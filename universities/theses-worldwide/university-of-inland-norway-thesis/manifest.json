@@ -1,0 +1,192 @@
+{
+  "id": "university-of-inland-norway-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "挪威内陆大学本科及硕士论文",
+    "en": "University of Inland Norway Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于挪威内陆大学本科及硕士论文和一般课程作业，采用校级通用封面和正文推荐设置。OniScholar 社区模板。",
+    "en": "Bachelor’s and master’s theses and written assignments using the common University of Inland Norway cover and recommended academic layout. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "University of Inland Norway common front page template (2026-09 and 2026-10) and Search & Write formal formatting guide",
+    "url": "https://www.inn.no/english/library/academic-and-assignment-writing/composition-of-written-assignments/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位阶段",
+        "en": "Cycle"
+      },
+      "description": "Select bachelor’s or master’s thesis.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "assignment"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor thesis"
+        },
+        "master": {
+          "zh": "两年制硕士",
+          "en": "Master thesis (120 credits)"
+        },
+        "assignment": {
+          "zh": "课程作业",
+          "en": "Written assignment"
+        }
+      },
+      "default": "bachelor"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select thesis language.",
+      "setup": true,
+      "options": [
+        "en",
+        "nb"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "nb": {
+          "zh": "书面挪威语",
+          "en": "Bokmål"
+        }
+      },
+      "default": "en"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false
+    },
+    "keys_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "3–5 keywords for English abstract.",
+      "setup": false
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位专业",
+        "en": "Degree programme"
+      },
+      "description": "Official programme name.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty or department"
+      },
+      "description": "Official faculty or institute name.",
+      "setup": true
+    },
+    "candidate": {
+      "type": "string",
+      "label": {
+        "zh": "考生编号",
+        "en": "Candidate number"
+      },
+      "description": "For anonymous assessments enter only candidate number; this replaces author names.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter translated English title for a Norwegian thesis.",
+      "setup": false
+    },
+    "keys_nb": {
+      "type": "string",
+      "label": {
+        "zh": "书面挪威语关键词",
+        "en": "Bokmål keywords"
+      },
+      "description": "Keywords in Bokmål.",
+      "setup": false
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose the font accepted for your programme.",
+      "setup": true,
+      "options": [
+        "times",
+        "calibri"
+      ],
+      "optionLabels": {
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        },
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        }
+      },
+      "default": "times"
+    },
+    "course_code": {
+      "type": "string",
+      "label": {
+        "zh": "课程代码",
+        "en": "Course code"
+      },
+      "description": "Course code in Studentweb.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of submission, e.g. 2026.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-nb",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateParams": []
+  },
+  "requires": "0.18.4"
+}

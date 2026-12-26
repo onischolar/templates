@@ -170,7 +170,7 @@
     counter(figure.where(kind:table)).update(0)
     counter(figure.where(kind:image)).update(0)
     counter(math.equation).update(0)
-    set heading(numbering:"Appendix A.1",supplement:[Appendix])
+    set heading(numbering:(..ns)=>if ns.pos().len()==1{[Appendix #numbering("A",ns.pos().first())]}else{numbering("A.1",..ns.pos())},supplement:[Appendix])
     set figure(numbering:n=>[#counter(heading).display("A")-#n])
     set math.equation(numbering:n=>[(#counter(heading).display("A")-#n)])
     at("appendix")

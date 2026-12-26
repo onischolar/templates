@@ -83,7 +83,7 @@
   show heading:set block(sticky:true,above:8pt,below:5.1pt)
   show heading.where(level:2):set text(size:10.5pt)
   show heading.where(level:3):set text(size:10.5pt)
-  show heading.where(level:4):set text(size:10.5pt,weight:"regular")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10.5pt,weight:"regular")
   let body=s("body")
   let first=body.fields().at("children",default:(body,)).find(x=>x.func()==heading)
   let intro=first!=none and first.depth==1 and first.body in ([引言],[前言],[绪论],[Introduction])

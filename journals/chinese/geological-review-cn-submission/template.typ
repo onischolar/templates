@@ -140,7 +140,7 @@
       manual
     }
     let group(e) = if e.lang == "zh" { 0 } else if e.lang == "ja" { 1 } else if e.lang == "en" { 2 } else if e.lang == "ru" { 3 } else { 4 }
-    let sorted = entries.sorted(key: e => (group(e), e.order))
+    let sorted = if entries.any(e=>e.label!=none){entries}else{entries.sorted(key: e => (group(e), e.order))}
     if sorted.len() > 0 {
       oni-bib-default(mode: "hanging", entries: sorted, hanging-indent: 2em, leading: lead, entry-spacing: lead)
     }

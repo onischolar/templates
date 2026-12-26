@@ -1,0 +1,143 @@
+{
+  "id": "open-university-graduate-thesis",
+  "name": {
+    "zh": "英国开放大学研究学位论文",
+    "en": "The Open University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于英国开放大学英文研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "English-language research master’s and doctoral monograph theses at The Open University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Graduate School Network, Thesis submission guidelines, effective 1 August 2026, §2",
+    "url": "https://university.open.ac.uk/students/research/support-z/thesis-submission-guidelines-effective-1-august-2026"
+  },
+  "slotOrder": [
+    "declaration",
+    "ai_declaration",
+    "contribution",
+    "abstract",
+    "abstract-en",
+    "lay-summary",
+    "dedication",
+    "acknowledgements",
+    "glossary",
+    "abbreviations",
+    "publications",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy (PhD)",
+        "Master of Philosophy (MPhil)",
+        "Professional Doctorate in Education (EdD)",
+        "Professional Doctorate in Health and Social Care (DHSC)",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy (PhD)": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy (PhD)"
+        },
+        "Master of Philosophy (MPhil)": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy (MPhil)"
+        },
+        "Professional Doctorate in Education (EdD)": {
+          "zh": "教育博士",
+          "en": "Professional Doctorate in Education (EdD)"
+        },
+        "Professional Doctorate in Health and Social Care (DHSC)": {
+          "zh": "健康与社会照护博士",
+          "en": "Professional Doctorate in Health and Social Care (DHSC)"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      },
+      "default": "Doctor of Philosophy (PhD)",
+      "setup": true
+    },
+    "other_degree": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter your official registered degree if Other is selected."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, July 2026.",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Body size"
+      },
+      "options": [
+        "12",
+        "11"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11"
+        }
+      },
+      "default": "12",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "setup": true,
+      "description": "For example, History."
+    },
+    "affiliated_centre": {
+      "type": "string",
+      "label": {
+        "zh": "附属研究中心",
+        "en": "Affiliated Research Centre"
+      },
+      "setup": true,
+      "description": "Enter only if your research is based at an ARC."
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisors"
+      },
+      "setup": true,
+      "description": "List all supervisors as registered."
+    }
+  }
+}

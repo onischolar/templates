@@ -60,7 +60,7 @@
   show heading:set text(font:cn,size:14pt,weight:"bold",top-edge:1em,bottom-edge:0pt)
   show heading.where(level:2):set text(size:10.5pt)
   show heading.where(level:3):set text(size:10.5pt)
-  show heading.where(level:4):set text(size:10.5pt,weight:"regular")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10.5pt,weight:"regular")
   show heading:set par(first-line-indent:0pt,leading:12.9pt,spacing:12.9pt,justify:false)
   show heading:set block(sticky:true,above:12.9pt,below:12.9pt)
   set math.equation(numbering:"(1)",number-align:right)

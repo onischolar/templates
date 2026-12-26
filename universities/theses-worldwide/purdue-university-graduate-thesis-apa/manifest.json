@@ -1,0 +1,122 @@
+{
+  "id": "purdue-university-graduate-thesis-apa",
+  "name": {
+    "zh": "普渡大学硕博学位论文（APA）",
+    "en": "Purdue University Thesis and Dissertation (APA)"
+  },
+  "description": {
+    "zh": "适用于普渡大学APA格式硕士、博士论文排版。OniScholar 社区模板。",
+    "en": "For Purdue University APA thesis and dissertation drafts. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Purdue OGSPS APA Thesis Template and Handbook, August 2026 v3 (published Nov. 2026)",
+    "url": "https://purdue.edu/academics/ogsps/thesis/templates/"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Use the full degree name, e.g. Master of Science.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Use the official primary department name.",
+      "setup": true
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校区地点",
+        "en": "Campus location"
+      },
+      "description": "Location in Indiana, e.g. West Lafayette, Indiana.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业学期",
+        "en": "Graduation term"
+      },
+      "description": "Use the official graduation term, e.g. December 2026.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee members"
+      },
+      "description": "One line per member: name and role | primary department."
+    },
+    "approved_by": {
+      "type": "string",
+      "label": {
+        "zh": "批准人",
+        "en": "Thesis Form Head"
+      },
+      "description": "Name as entered in Form 9 ETAF, without the department."
+    }
+  },
+  "slotOrder": [
+    "seal",
+    "dedication",
+    "acknowledgements",
+    "ai-disclosure",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "publications",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "approved_by"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

@@ -169,7 +169,7 @@
   show heading.where(level:2):set heading(numbering:if scientific{"1.1"}else{none},supplement:[Section])
   show heading.where(level:3):set heading(numbering:if scientific{"1.1.1"}else{none},supplement:[Section])
   show heading.where(level:4):set heading(numbering:if scientific{"1.1.1.1"}else{none},supplement:[Section])
-  show heading.where(level:5):set heading(numbering:if scientific{"1.1.1.1.1"}else{none},supplement:[Section])
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set heading(numbering:if scientific{"1.1.1.1.1"}else{none},supplement:[Section])
   show heading.where(level:2):set text(weight:"bold")
   show heading.where(level:3):set text(weight:"bold",style:"italic")
   show heading.where(level:2):set block(above:25.6pt,below:15.6pt,sticky:true)
@@ -177,7 +177,7 @@
   show heading.where(level:2):set par(first-line-indent:0pt,leading:single,spacing:single)
   show heading.where(level:3):set par(first-line-indent:0pt,leading:single,spacing:single)
   show heading.where(level:4): hd=>strong([#if hd.numbering!=none{context counter(heading).display(hd.numbering);h(.4em)}#hd.body. ])
-  show heading.where(level:5): hd=>strong(emph([#if hd.numbering!=none{context counter(heading).display(hd.numbering);h(.4em)}#hd.body. ]))
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)): hd=>strong(emph([#if hd.numbering!=none{context counter(heading).display(hd.numbering);h(.4em)}#hd.body. ]))
   set figure(numbering:if chapterwise{n=>[#counter(heading).get().first().#n]}else{"1"},gap:8pt)
   show figure:set block(above:43.2pt,below:43.2pt)
   show figure.where(kind:table):set figure.caption(position:top)
@@ -214,7 +214,7 @@
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:3.8pt,spacing:3.8pt,first-line-indent:0pt)
   counter(heading).update(0)
-  oni-run-in-headings(slot("body"))
+  oni-run-in-headings(slot("body"),levels:(4,5,6,7,8,9))
   if has(slot("bibliography")){
     heading(numbering:none,supplement:auto,[References])
     set par(leading:single,spacing:13.8pt,first-line-indent:0pt)
@@ -242,7 +242,7 @@
         counter(figure.where(kind:image)).update(0)
         h
       }
-      oni-run-in-headings(slot("appendix"))
+      oni-run-in-headings(slot("appendix"),levels:(4,5,6,7,8,9))
       if has(slot("abbreviations")){
         heading([Nomenclature and Symbols])
         slot("abbreviations")

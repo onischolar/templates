@@ -98,8 +98,12 @@
   if has(manual) or refs.len()>0{
     row([参考文献(References):],size:10pt,font:zh-strong,bold:true,a:left)
     if has(manual){render-bib(manual,size:9pt,leading:5pt,entry-spacing:5pt)}
-    let sorted=refs.filter(e=>e.lang=="zh").sorted(key:e=>e.at("order",default:e.index))+refs.filter(e=>e.lang!="zh").sorted(key:e=>e.at("order",default:e.index))
-    render-bib(oni-bib-default(mode:"hanging",entries:sorted),size:9pt,leading:5pt,entry-spacing:5pt,hanging-indent:1em)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      render-bib(oni-bib-default(mode:"hanging",entries:slots.bib_entries),size:9pt,leading:5pt,entry-spacing:5pt,hanging-indent:1em)
+    }else{
+      let sorted=refs.filter(e=>e.lang=="zh").sorted(key:e=>e.at("order",default:e.index))+refs.filter(e=>e.lang!="zh").sorted(key:e=>e.at("order",default:e.index))
+      render-bib(oni-bib-default(mode:"hanging",entries:sorted),size:9pt,leading:5pt,entry-spacing:5pt,hanging-indent:1em)
+    }
   }
   row(p("title_en"),font:latin-serif,size:16pt,bold:true,sticky:true)
   row(names(en:true),font:latin-serif,size:11pt,bold:true,sticky:true)

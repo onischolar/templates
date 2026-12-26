@@ -1,0 +1,163 @@
+{
+  "id": "yuntech-graduate-thesis",
+  "name": {
+    "zh": "國立雲林科技大學碩博士學位論文",
+    "en": "National Yunlin University of Science and Technology Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "適用於國立雲林科技大學碩博士學位論文的全校共同格式。OniScholar 社群範本。",
+    "en": "For the common master’s and doctoral thesis format of National Yunlin University of Science and Technology. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國立雲林科技大學114年9月1日課教組公告學位論文格式及樣式一至五",
+    "url": "https://aax.yuntech.edu.tw/index.php/ql-ct/student-paper"
+  },
+  "slotOrder": [
+    "recommendation",
+    "approval",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "preface",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "系所英文名",
+        "en": "Department in English"
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "English title"
+      },
+      "setup": true
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "Candidate in English"
+      },
+      "setup": true,
+      "description": "依學籍資料填寫英文姓名。"
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "setup": true,
+      "description": "填姓名及學位或職銜，例如王明博士。"
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文名",
+        "en": "Advisor in English"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC month and year"
+      },
+      "setup": true,
+      "description": "例如115年1月，提前畢業依實際離校年月。"
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文年月",
+        "en": "Date in English"
+      },
+      "setup": true,
+      "description": "例如 January 2026。"
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Defense date"
+      },
+      "description": "依民國年月日填寫。正式審定書須從校系統取得簽章後附入。"
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee"
+      },
+      "description": "每行一位，姓名填寫於審定書草稿。"
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "所長",
+        "en": "Dean"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_en",
+      "supervisor",
+      "supervisor_en",
+      "approval_date",
+      "committee",
+      "dean"
+    ],
+    "privateSlots": [
+      "recommendation",
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

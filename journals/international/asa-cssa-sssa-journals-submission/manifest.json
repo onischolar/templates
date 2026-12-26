@@ -1,0 +1,151 @@
+{
+  "id": "asa-cssa-sssa-journals-submission",
+  "name": {
+    "zh": "ASA/CSSA/SSSA 农学期刊投稿稿",
+    "en": "ASA/CSSA/SSSA Journal Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Agronomy Journal、Crop Science、Soil Science Society of America Journal、Agricultural & Environmental Letters、Agrosystems, Geosciences & Environment、Crop, Forage & Turfgrass Management、Journal of Environmental Quality、Journal of Plant Registrations、Natural Sciences Education、The Plant Genome、The Plant Phenome Journal、Urban Agriculture & Regional Food Systems、Vadose Zone Journal 共同投稿格式。",
+    "en": "For common submission formatting in Agronomy Journal, Crop Science, Soil Science Society of America Journal, Agricultural & Environmental Letters, Agrosystems, Geosciences & Environment, Crop, Forage & Turfgrass Management, Journal of Environmental Quality, Journal of Plant Registrations, Natural Sciences Education, The Plant Genome, The Plant Phenome Journal, Urban Agriculture & Regional Food Systems, and Vadose Zone Journal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ASA/CSSA/SSSA Publications Handbook and Style Manual, February 2024; current 2026 author instructions and official AJ, CS, SSSAJ manuscript DOCX and checklist",
+    "url": "https://www.agronomy.org/files/publications/style/style-manual.pdf"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "file_content": {
+      "type": "string",
+      "label": {
+        "zh": "文件类型",
+        "en": "File type"
+      },
+      "description": "For double-blind journals, export the manuscript anonymously and a separate named title page.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正文投稿稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "单独题名页",
+          "en": "Separate title page"
+        }
+      }
+    },
+    "section_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Section numbering"
+      },
+      "description": "Numbered headings follow the Word templates; the handbook also permits unnumbered headings.",
+      "default": "numbered",
+      "options": [
+        "numbered",
+        "unnumbered"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "unnumbered": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        }
+      }
+    },
+    "plain_language_summary": {
+      "type": "string",
+      "label": {
+        "zh": "通俗摘要",
+        "en": "Plain language summary"
+      },
+      "description": "Clear summary for nonspecialists, at most 1000 characters."
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性",
+        "en": "Data availability"
+      },
+      "description": "Give data repository and persistent identifier; remove identifying details for anonymous review."
+    },
+    "conflict_of_interest": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "State actual conflicts, or state if there are none. Identifying details belong in the named title page."
+    },
+    "author_contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "List each author and CRediT contributor roles. Moved to the named title page when anonymizing."
+    },
+    "supplemental_material": {
+      "type": "string",
+      "label": {
+        "zh": "补充材料",
+        "en": "Supplemental material"
+      },
+      "description": "Briefly describe supplemental files, without identifying details in an anonymous manuscript."
+    },
+    "generative_ai_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "生成式 AI 声明",
+        "en": "Generative AI declaration"
+      },
+      "description": "List actual AI tools, version and reasons, and your human review if applicable."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助信息",
+        "en": "Funding"
+      },
+      "description": "Funding organizations and grant identifiers; include on the separate title page if anonymized."
+    },
+    "anonymous_conflict_of_interest": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": "For anonymous review, enter a non-identifying conflict statement only."
+    }
+  },
+  "slotOrder": [
+    "symbols",
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_contributions",
+      "funding",
+      "conflict_of_interest"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

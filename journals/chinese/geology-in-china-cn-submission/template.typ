@@ -85,34 +85,49 @@
   if ok(slots.at("bib_manual",default:none)) or slots.bib_entries.len()>0 or ok(g("english_references")){
     row([References],font:latin-serif,weight:"bold",size:12pt,pitch:18pt,above:6pt,sticky:true)
     render-bib(slots.at("bib_manual",default:none),size:10.5pt,leading:5pt,hanging-indent:18pt)
-    let entries=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
-    let en=entries.filter(e=>e.lang!="zh")
-    let zh=entries.filter(e=>e.lang=="zh")
-    let filled=g("english_references").split("\n").map(line=>line.split("｜")).filter(line=>line.len()==2 and ok(line.last()))
-    if filled.len()>0{
-      set text(font:latin-serif,size:10.5pt)
-      for item in filled{
-        let native=en.find(e=>e.key==item.first())
-        if native!=none{
-          native.insert("body",text(item.last()))
-          oni-bib-default(mode:"hanging",entries:(native,),leading:5pt)
-        }else{
-          block(width:100%,above:5pt,below:5pt,{
-            set par(first-line-indent:0pt,hanging-indent:18pt,leading:5pt,spacing:5pt,justify:false)
-            par(text(item.last()))
-          })
+    if slots.bib_entries.any(e=>e.label!=none){
+      let filled=g("english_references").split("\n").map(line=>line.split("｜")).filter(line=>line.len()==2 and ok(line.last()))
+      let numeric=slots.bib_entries.map(e=>{
+        let item=filled.find(l=>l.first()==e.key)
+        if item!=none{
+          e.insert("body",if e.lang=="zh"{[#e.body#linebreak()#text(font:latin-serif,item.last())]}else{text(item.last())})
+        }
+        e
+      })
+      set text(size:10.5pt)
+      oni-bib-default(mode:"hanging",entries:numeric,leading:5pt)
+      let extras=filled.filter(l=>not numeric.any(e=>e.key==l.first()))
+      oni-bib-default(mode:"hanging",entries:extras.map(l=>(body:text(l.last()),target:none,label:none)),leading:5pt)
+    }else{
+      let entries=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
+      let en=entries.filter(e=>e.lang!="zh")
+      let zh=entries.filter(e=>e.lang=="zh")
+      let filled=g("english_references").split("\n").map(line=>line.split("｜")).filter(line=>line.len()==2 and ok(line.last()))
+      if filled.len()>0{
+        set text(font:latin-serif,size:10.5pt)
+        for item in filled{
+          let native=en.find(e=>e.key==item.first())
+          if native!=none{
+            native.insert("body",text(item.last()))
+            oni-bib-default(mode:"hanging",entries:(native,),leading:5pt)
+          }else{
+            block(width:100%,above:5pt,below:5pt,{
+              set par(first-line-indent:0pt,hanging-indent:18pt,leading:5pt,spacing:5pt,justify:false)
+              par(text(item.last()))
+            })
+          }
         }
       }
-    }
-    let remaining=en.filter(e=>not filled.any(l=>l.first()==e.key))
-    if remaining.len()>0{
-      set text(size:10.5pt)
-      oni-bib-default(mode:"hanging",entries:remaining,leading:5pt)
-    }
-    if zh.len()>0{
-      row([附中文参考文献],font:zh-strong,weight:"bold",size:12pt,pitch:18pt,above:6pt,sticky:true)
-      set text(size:10.5pt)
-      oni-bib-default(mode:"hanging",entries:zh,leading:5pt)
+      let remaining=en.filter(e=>not filled.any(l=>l.first()==e.key))
+      if remaining.len()>0{
+        set text(size:10.5pt)
+        oni-bib-default(mode:"hanging",entries:remaining,leading:5pt)
+      }
+      if zh.len()>0{
+        row([附中文参考文献],font:zh-strong,weight:"bold",size:12pt,pitch:18pt,above:6pt,sticky:true)
+        set text(size:10.5pt)
+        oni-bib-default(mode:"hanging",entries:zh,leading:5pt)
+      }
     }
   }
 }

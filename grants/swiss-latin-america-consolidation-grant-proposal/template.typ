@@ -31,20 +31,20 @@
   }
   let section(label, body, depth: 1) = if present(body) { heading(level: depth, label); prose(body) }
   if title != "" { block(above: 0pt, below: 6pt, sticky: true, text(size: 15pt, weight: "bold", title)) }
-  section([1. Abstract], value("abstract"))
+  section([1\. Abstract], value("abstract"))
   if keywords.len() > 0 { parbreak(); [#strong[Keywords:] #keywords.join("; ")] }
-  section([2. Relevance and Justification], value("relevance"))
-  section([3. State of the Art and Research Gap], value("research-gap"))
+  section([2\. Relevance and Justification], value("relevance"))
+  section([3\. State of the Art and Research Gap], value("research-gap"))
   if present(value("body")) or present(value("timeline")) {
     heading[4. Research Plan, Methods, and Timeframe]
     prose(value("body"))
     section([Milestones and Timeframe], value("timeline"), depth: 2)
   }
-  section([5. Expected Results and Follow-up], value("follow-up"))
-  section([6. Experience of the Applicants], value("team-experience"))
-  section([7. Promotion of Female and Emerging Researchers], value("researcher-development"))
-  section([8. Intended Intellectual Property Rights], value("intellectual-property"))
-  section([9. Ethical, Safety, and Regulatory Issues], value("ethics"))
+  section([5\. Expected Results and Follow-up], value("follow-up"))
+  section([6\. Experience of the Applicants], value("team-experience"))
+  section([7\. Promotion of Female and Emerging Researchers], value("researcher-development"))
+  section([8\. Intended Intellectual Property Rights], value("intellectual-property"))
+  section([9\. Ethical, Safety, and Regulatory Issues], value("ethics"))
   if present(value("bibliography")) and (slots.at("bibliography", default: none) not in (none, [], [ ])) {
     heading[10. Bibliography]
     render-bib(value("bibliography"), size: 11pt, leading: 3pt, entry-spacing: 3pt, hanging-indent: 0.5in)

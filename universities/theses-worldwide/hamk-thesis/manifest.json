@@ -1,0 +1,205 @@
+{
+  "id": "hamk-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "海门应用科学大学本科及硕士论文",
+    "en": "Häme University of Applied Sciences Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于海门应用科学大学本科及硕士学位论文（芬兰语、英语）。OniScholar 社区模板。",
+    "en": "Bachelor’s and master’s theses at Häme University of Applied Sciences in Finnish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "HAMK Thesis Template 2026, HAMK thesis guidance and 2026 referencing guide",
+    "url": "https://www.hamk.fi/en/student-pages/planning-your-studies/thesis/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Select bachelor’s or master’s thesis.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "default": "bachelor"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select thesis language.",
+      "setup": true,
+      "options": [
+        "en",
+        "fi"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fi": {
+          "zh": "芬兰语",
+          "en": "Finnish"
+        }
+      },
+      "default": "en"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree programme"
+      },
+      "description": "Official programme name.",
+      "setup": true
+    },
+    "term": {
+      "type": "string",
+      "label": {
+        "zh": "学期与年份",
+        "en": "Semester and year"
+      },
+      "description": "E.g. Autumn 2026.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Approval year.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Name or names of thesis supervisor(s).",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Title of translated abstract.",
+      "setup": false
+    },
+    "title_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语题名",
+        "en": "Finnish title"
+      },
+      "description": "Title of translated abstract.",
+      "setup": false
+    },
+    "programme_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "Programme in English"
+      },
+      "description": "Translated programme name, if needed.",
+      "setup": false
+    },
+    "programme_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语专业",
+        "en": "Programme in Finnish"
+      },
+      "description": "Translated programme name, if needed.",
+      "setup": false
+    },
+    "keys_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "3–5 keywords for English abstract.",
+      "setup": false
+    },
+    "keys_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语关键词",
+        "en": "Finnish keywords"
+      },
+      "description": "3–5 keywords for Finnish abstract.",
+      "setup": false
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "页数文字",
+        "en": "Page count"
+      },
+      "description": "Optional exact page count wording; otherwise body and appendix page counts are calculated.",
+      "setup": false
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Finnish degree title, e.g. Insinööri (AMK).",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fi",
+    "abstract-en",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "equations-list"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateParams": [
+      "supervisor"
+    ]
+  },
+  "requires": "0.18.4"
+}

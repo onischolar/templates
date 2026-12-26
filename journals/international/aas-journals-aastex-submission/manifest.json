@@ -1,0 +1,19 @@
+{
+  "id": "aas-journals-aastex-submission",
+  "name": {"zh": "美国天文学会 AAS 期刊投稿稿", "en": "AAS Journals AASTeX Manuscript"},
+  "description": {"zh": "适用于 The Astrophysical Journal、The Astrophysical Journal Letters、The Astrophysical Journal Supplement Series 和 The Astronomical Journal 的投稿稿。", "en": "For manuscript submissions to The Astrophysical Journal, The Astrophysical Journal Letters, The Astrophysical Journal Supplement Series, and The Astronomical Journal."},
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "the-astrophysical-journal",
+  "reference": {"label": "AASTeX v7.0.2 (1 June 2026) sample, manuscript preparation, Word template and AAS references instructions", "url": "https://journals.aas.org/aastex-package-for-manuscript-preparation/"},
+  "requires": "0.18.4",
+  "params": {
+    "layout": {"type": "string", "label": {"zh": "版式", "en": "Layout"}, "description": "Compact follows AASTeX v7.0.2; Word draft follows the permitted 12 pt Times New Roman layout.", "setup": true, "default": "compact", "options": ["compact", "draft"], "optionLabels": {"compact": {"zh": "AASTeX 紧凑稿", "en": "AASTeX compact"}, "draft": {"zh": "12pt Word 草稿", "en": "12 pt Word draft"}}},
+    "short_title": {"type": "string", "label": {"zh": "短标题", "en": "Short title"}, "description": "Running title, at most 44 characters. Enter the full words of an abbreviated title.", "default": ""},
+    "short_authors": {"type": "string", "label": {"zh": "短作者名", "en": "Short author list"}, "description": "For example, Smith et al.; leave blank if not needed.", "default": ""},
+    "collaboration": {"type": "string", "label": {"zh": "合作组名称", "en": "Collaboration"}, "description": "The name of the collaboration, e.g. The X Survey collaboration.", "default": ""}
+  },
+  "slotOrder": ["abstract", "body", "acknowledgements", "author-contributions", "facilities", "software", "appendix", "bibliography"],
+  "review": {"privateFields": ["short_authors", "collaboration"], "privateSlots": ["acknowledgements", "author-contributions"]}
+}

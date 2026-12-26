@@ -72,7 +72,11 @@
     set text(size:10.5pt)
     let manual=slots.at("bib_manual",default:none)
     if manual!=none {manual}
-    let entries=slots.bib_entries.sorted(key:e=>(if e.at("lang",default:"")=="zh"{0}else{1}, e.at("order",default:e.index)))
-    oni-bib-default(mode:"hanging",entries:entries,leading:5.25pt,hanging-indent:2em)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.25pt,hanging-indent:2em)
+    }else{
+      let entries=slots.bib_entries.sorted(key:e=>(if e.at("lang",default:"")=="zh"{0}else{1}, e.at("order",default:e.index)))
+      oni-bib-default(mode:"hanging",entries:entries,leading:5.25pt,hanging-indent:2em)
+    }
   }
 }

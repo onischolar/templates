@@ -96,7 +96,7 @@
   show heading.where(level:1):it=>if it.supplement==[abstract]{align(left,it)}else{align(center,it)}
   show heading.where(level:2):set text(size:14pt)
   show heading.where(level:3):set text(size:11pt)
-  show heading.where(level:4):set text(size:11pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:11pt)
   let chapter-num=n=>[#counter(heading).get().first()-#n]
   // Cross-chapter numbering is evaluated at the original figure.
   show figure.where(kind:table):set figure(supplement:[표],numbering:chapter-num)

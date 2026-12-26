@@ -103,9 +103,13 @@
   if has(manual) or entries.len()>0{
     heading(numbering:none)[#label([参考文献],[References])]
     if has(manual){manual}
-    let groups=("zh","ja","en","ru")
-    let es=groups.map(g=>ordered(entries.filter(e=>e.lang==g))).flatten()+ordered(entries.filter(e=>e.lang not in groups))
-    if es.len()>0{oni-bib-default(mode:"hanging",entries:es,hanging-indent:2em,leading:6pt,entry-spacing:6pt)}
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:6pt,entry-spacing:6pt)
+    }else{
+      let groups=("zh","ja","en","ru")
+      let es=groups.map(g=>ordered(entries.filter(e=>e.lang==g))).flatten()+ordered(entries.filter(e=>e.lang not in groups))
+      if es.len()>0{oni-bib-default(mode:"hanging",entries:es,hanging-indent:2em,leading:6pt,entry-spacing:6pt)}
+    }
   }
   let endmatter={
   if not en and has(m("title_en")){row(m("title_en"),font:latin-serif,size:14pt,weight:"bold",pos:center,sticky:true)}

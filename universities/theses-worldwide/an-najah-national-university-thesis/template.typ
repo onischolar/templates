@@ -83,8 +83,8 @@
   show heading.where(level:2):set block(above:lead+12pt,below:12pt)
   show heading.where(level:3):set text(size:size)
   show heading.where(level:3):set block(above:lead+12pt,below:6pt)
-  show heading.where(level:4):set text(size:size)
-  show heading.where(level:4):set block(above:lead+12pt,below:6pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:size)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(above:lead+12pt,below:6pt)
   let front(title,body,listed:true)={
     pagebreak(weak:true)
     heading(numbering:none,outlined:listed,title)

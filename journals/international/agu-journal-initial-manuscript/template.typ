@@ -58,6 +58,7 @@
   show heading:set block(above:14pt,below:8pt,sticky:true)
   show heading.where(level:3):set text(size:10pt,weight:"bold")
   show heading.where(level:4):it=>block(width:100%,sticky:true,text(it.body,size:10pt,weight:"bold",style:"italic"))
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10pt,weight:"bold",style:"italic")
   let plain=get("plain_language_summary")
   if plain!=""{heading(numbering:none)[Plain Language Summary];plain}
   set figure.caption(separator:[: ])

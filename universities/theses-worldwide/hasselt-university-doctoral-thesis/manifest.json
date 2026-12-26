@@ -1,0 +1,242 @@
+{
+  "id": "hasselt-university-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "哈瑟尔特大学及跨国林堡大学博士学位论文",
+    "en": "Hasselt University / tUL Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于哈瑟尔特大学、跨国林堡大学及以其为主办校的联合博士学位论文；建筑艺术学院专门版式除外。OniScholar 社区模板。",
+    "en": "Doctoral dissertations at Hasselt University and tUL, including joint degrees led by them. Excludes the separate Architecture and Art format. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UHasselt/tUL official doctoral layout, 2026 title-page templates and 2026-09 AI declaration; 17×24 cm text block specification",
+    "url": "https://www.uhasselt.be/en/research/phd/current-phd-students/step-by-step-plan-per-year/preparing-your-phd-thesis"
+  },
+  "params": {
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree institution"
+      },
+      "description": "Select the institution and joint-degree mode.",
+      "setup": true,
+      "options": [
+        "uh",
+        "tul",
+        "joint-uh",
+        "joint-tul"
+      ],
+      "default": "uh",
+      "optionLabels": {
+        "uh": {
+          "zh": "哈瑟尔特大学",
+          "en": "UHasselt"
+        },
+        "tul": {
+          "zh": "跨国林堡大学",
+          "en": "tUL"
+        },
+        "joint-uh": {
+          "zh": "哈瑟尔特联合博士",
+          "en": "Joint • UHasselt"
+        },
+        "joint-tul": {
+          "zh": "跨国林堡联合博士",
+          "en": "Joint • tUL"
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "description": "Select Dutch or English body and list headings.",
+      "setup": true,
+      "options": [
+        "en",
+        "nl"
+      ],
+      "default": "en",
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "nl": {
+          "zh": "荷兰语",
+          "en": "Dutch"
+        }
+      }
+    },
+    "output_mode": {
+      "type": "string",
+      "label": {
+        "zh": "封面模式",
+        "en": "Cover mode"
+      },
+      "description": "Use official cover and title page for final submission; body-only can be merged with official pages.",
+      "setup": true,
+      "options": [
+        "full",
+        "body"
+      ],
+      "default": "full",
+      "optionLabels": {
+        "full": {
+          "zh": "封面与正文",
+          "en": "Cover and thesis"
+        },
+        "body": {
+          "zh": "仅正文",
+          "en": "Body only"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Doctoral discipline"
+      },
+      "description": "Exact doctoral degree from My Doctoral File, e.g. Sciences: Mathematics.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Faculty name from My Doctoral File.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年份",
+        "en": "Defence year"
+      },
+      "description": "Calendar year, e.g. 2026.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Promoter"
+      },
+      "description": "Name and affiliation, e.g. Prof. Dr. Jane Example | UHasselt.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "合作院校",
+        "en": "Partner institution"
+      },
+      "description": "Joint degree: partner university name."
+    },
+    "partner_degree": {
+      "type": "string",
+      "label": {
+        "zh": "合作学位",
+        "en": "Partner degree"
+      },
+      "description": "Joint degree: title of the degree from the partner university."
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-promoters"
+      },
+      "description": "Names and affiliations, separate with semicolons."
+    },
+    "catalogue_id": {
+      "type": "string",
+      "label": {
+        "zh": "出版编号",
+        "en": "Deposit number"
+      },
+      "description": "Official D/... publication identifier when assigned."
+    },
+    "embargo": {
+      "type": "string",
+      "label": {
+        "zh": "公开声明",
+        "en": "Embargo disclaimer"
+      },
+      "description": "Paste the school’s official selected embargo wording, with defence and end dates if applicable."
+    },
+    "integrity": {
+      "type": "string",
+      "label": {
+        "zh": "诚信声明",
+        "en": "Integrity statement"
+      },
+      "description": "Paste the official integrity statement from the school’s Preparing your PhD thesis page."
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI申报",
+        "en": "AI declaration"
+      },
+      "description": "Select after confirming. Paste the completed official AI form wording in the AI declaration slot for final submission.",
+      "options": [
+        "none",
+        "no",
+        "yes"
+      ],
+      "default": "none",
+      "optionLabels": {
+        "none": {
+          "zh": "暂未填",
+          "en": "Not yet completed"
+        },
+        "no": {
+          "zh": "无实质AI使用",
+          "en": "No substantive AI use"
+        },
+        "yes": {
+          "zh": "有实质AI使用",
+          "en": "Substantive AI use"
+        }
+      }
+    },
+    "ai_date": {
+      "type": "string",
+      "label": {
+        "zh": "签字日期",
+        "en": "Signature date"
+      },
+      "description": "Date of signed AI declaration."
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "abstract-nl",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateParams": [
+      "supervisor",
+      "examiner"
+    ]
+  },
+  "requires": "0.18.4"
+}

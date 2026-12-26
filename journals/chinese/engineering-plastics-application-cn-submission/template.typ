@@ -84,7 +84,7 @@
   show heading:set block(sticky:true,above:5pt,below:4pt)
   show heading.where(level:2):set text(font:zh-fangsong,weight:"regular",size:10.5pt)
   show heading.where(level:3):set text(font:cn,weight:"regular",size:10.5pt)
-  show heading.where(level:4):set text(font:cn,weight:"regular",size:10pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(font:cn,weight:"regular",size:10pt)
   // Editorial guide calls for decimal headings; the published introduction has no number.
   let body=s("body")
   let body-heads=body.fields().at("children",default:(body,)).filter(h=>h.func()==heading)

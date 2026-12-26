@@ -1,6 +1,24 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Truncate the running title at a full Latin word; CJK grapheme boundaries remain valid.
+  let short-word(v, n, suffix: "") = {
+    let c = v.clusters()
+    if c.len() <= n { return v }
+    let word = regex("[\\p{Latin}\\p{N}\\p{M}]")
+    let k = calc.max(0, n)
+    let boundary = k
+    if k > 0 and c.at(k - 1).match(word) != none and c.at(k).match(word) != none {
+      while k > 0 and c.at(k - 1).match(word) != none { k -= 1 }
+    }
+    while k > 0 and c.at(k - 1).match(regex("^\\s$")) != none { k -= 1 }
+    if k == 0 {
+      // An overlong initial token is omitted rather than split.
+      let rest = c.slice(boundary).join("").replace(regex("^\\S+\\s*"), "")
+      if rest != "" and rest != v { short-word(rest, n, suffix: suffix) } else { "" }
+    } else { c.slice(0, k).join("") + suffix }
+  }
+
   // Preserve the original manuscript heading label on the real semantic heading.
   let labeled(h, target:none) = if target==none {h} else {[#h#target]}
 
@@ -42,7 +60,7 @@
  let flip()=pagebreak(weak:true)
  let w=612pt - 3.8cm - 2.5cm
  let short=m("short-title")
- let half=if z(short){short}else if not z(title){""}else{title.clusters().slice(0,calc.min(60,title.clusters().len())).join().replace(regex("^\\s+|\\s+$"),"")}
+ let half=if z(short){short}else if not z(title){""}else{short-word(title, 60)}
  let cover-author=if z(past){[#{name}, #past]}else{[#{name}]}
  let run-name=if blind{""}else{m("running-author",d:name)}
  let sponsor=if blind{""}else{m("supervisor")}

@@ -154,7 +154,7 @@
       set text(size: 12pt)
       set par(first-line-indent: 0pt, leading: 10pt, spacing: 10pt)
       slots.at("bib_manual", default: none)
-      oni-bib-default(mode: "grid", entries: ordered.map(e => e + (label: [],)), leading: 10pt, entry-spacing: 10pt)
+      oni-bib-default(mode: "grid", entries: if slots.bib_entries.any(e=>e.label!=none){slots.bib_entries}else{ordered.map(e => e + (label: [],))}, leading: 10pt, entry-spacing: 10pt)
     })
   } else if slots.bibliography not in (none, []) {
     pagebreak(weak: true); title([参考文献])

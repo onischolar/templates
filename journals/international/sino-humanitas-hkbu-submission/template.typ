@@ -100,23 +100,27 @@
       pagebreak(weak:true)
       row([引 用 書 目],size:18pt,weight:"bold",pos:center,above:12pt,below:18pt,sticky:true)
       if has(manual){manual}
-      let sort(e)={
-        let a=wanted.position(k=>k==e.key or k==e.id)
-        if a==none{wanted.len()+e.order}else{a}
-      }
-      let book(e)=e.type in ("book","classic","report","thesis","standard","manuscript")
-      let groups=(([中文],entries.filter(e=>e.lang=="zh")),([日文],entries.filter(e=>e.lang=="ja")),([其他外文],entries.filter(e=>e.lang!="zh" and e.lang!="ja"))).filter(g=>g.at(1).len()>0)
-      for (label,es) in groups{
-        if groups.len()>1{row(label,weight:"bold",sticky:true)}
-        let books=es.filter(book)
-        let articles=es.filter(e=>not book(e))
-        if books.len()>0{
-          if articles.len()>0{row([（一）專書],weight:"bold",sticky:true)}
-          oni-bib-default(mode:"hanging",entries:books.sorted(key:sort),hanging-indent:1em,leading:6pt,entry-spacing:6pt)
+      if slots.bib_entries.any(e=>e.label!=none){
+        oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:1em,leading:6pt,entry-spacing:6pt)
+      }else{
+        let sort(e)={
+          let a=wanted.position(k=>k==e.key or k==e.id)
+          if a==none{wanted.len()+e.order}else{a}
         }
-        if articles.len()>0{
-          if books.len()>0{row([（二）論文],weight:"bold",sticky:true)}
-          oni-bib-default(mode:"hanging",entries:articles.sorted(key:sort),hanging-indent:1em,leading:6pt,entry-spacing:6pt)
+        let book(e)=e.type in ("book","classic","report","thesis","standard","manuscript")
+        let groups=(([中文],entries.filter(e=>e.lang=="zh")),([日文],entries.filter(e=>e.lang=="ja")),([其他外文],entries.filter(e=>e.lang!="zh" and e.lang!="ja"))).filter(g=>g.at(1).len()>0)
+        for (label,es) in groups{
+          if groups.len()>1{row(label,weight:"bold",sticky:true)}
+          let books=es.filter(book)
+          let articles=es.filter(e=>not book(e))
+          if books.len()>0{
+            if articles.len()>0{row([（一）專書],weight:"bold",sticky:true)}
+            oni-bib-default(mode:"hanging",entries:books.sorted(key:sort),hanging-indent:1em,leading:6pt,entry-spacing:6pt)
+          }
+          if articles.len()>0{
+            if books.len()>0{row([（二）論文],weight:"bold",sticky:true)}
+            oni-bib-default(mode:"hanging",entries:articles.sorted(key:sort),hanging-indent:1em,leading:6pt,entry-spacing:6pt)
+          }
         }
       }
     }

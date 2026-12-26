@@ -1,0 +1,205 @@
+{
+  "id": "ndhu-graduate-thesis",
+  "name": {
+    "zh": "國立東華大學碩博士學位論文",
+    "en": "National Dong Hwa University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "適用於國立東華大學碩博士學位論文的校級共同書名頁與論文架構。OniScholar 社群範本。",
+    "en": "Common university-wide title page and thesis structure for National Dong Hwa University master’s and doctoral theses. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國立東華大學圖書資訊處論文格式說明及115年書名頁範例（2026年下載）",
+    "url": "https://cloud.ncl.edu.tw/ndhu/download.php"
+  },
+  "slotOrder": [
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "論文別",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所名稱",
+        "en": "Department"
+      },
+      "setup": true,
+      "description": {
+        "zh": "與審定書所載的系所名稱相同。",
+        "en": "Use the department name shown on the approval certificate."
+      }
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "系所英文名",
+        "en": "Department in English"
+      },
+      "setup": true,
+      "description": "填英文系所全稱，例如 Department of Applied Economics。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "Title in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "正式繳交需中、英文題名。",
+        "en": "English thesis title is required for the final submission."
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC year and month"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如115年1月。",
+        "en": "For example, 115年1月."
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "西元年月",
+        "en": "Date in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如 January 2026。",
+        "en": "For example, January 2026."
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "研究生英文姓名",
+        "en": "Student name in English"
+      },
+      "setup": false
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文姓名",
+        "en": "Advisor name in English"
+      },
+      "setup": false
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "版面語言",
+        "en": "Title page language"
+      },
+      "default": "zh",
+      "setup": true,
+      "options": [
+        "zh",
+        "en"
+      ],
+      "optionLabels": {
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      }
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "繳交版式",
+        "en": "Submission form"
+      },
+      "default": "electronic",
+      "setup": true,
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子檔",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "紙本",
+          "en": "Printed"
+        }
+      }
+    },
+    "approval_note": {
+      "type": "string",
+      "label": {
+        "zh": "審定書",
+        "en": "Approval certificate"
+      },
+      "setup": false,
+      "description": {
+        "zh": "將學位考試系統產生並簽妥的審定書置於 approval 區塊。",
+        "en": "Use the approval slot for the signed certificate produced by the university system."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "supervisor_en",
+      "author_en"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

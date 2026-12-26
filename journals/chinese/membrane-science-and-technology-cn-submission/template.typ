@@ -46,7 +46,7 @@
   show heading:set block(sticky:true,above:20.7pt,below:20.7pt)
   show heading.where(level:2):set text(font:zh-strong,size:10.5pt)
   show heading.where(level:3):set text(font:zh-serif,size:10.5pt)
-  show heading.where(level:4):set text(font:zh-serif,size:10.5pt,weight:"regular")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(font:zh-serif,size:10.5pt,weight:"regular")
   let notes=(
     if ok(g("received_date")) or ok(g("revised_date")){[#if ok(g("received_date")){[收稿日期：#g("received_date")]} #if ok(g("revised_date")){[修改稿收到日期：#g("revised_date")]}]},
     if not meta.is_blind and ok(g("funding")){[基金项目：#g("funding")]},

@@ -52,7 +52,7 @@
   show heading.where(level:1):set text(size:24pt,weight:"regular",top-edge:12pt)
   show heading.where(level:1):set align(center)
   show heading.where(level:1):set par(leading:12pt)
-  show heading.where(level:3):set text(size:14pt,weight:"bold",top-edge:12pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:14pt,weight:"bold",top-edge:12pt)
   let section-start() = pagebreak(weak:true)
   let prelim(title, body, outlined:false, start:true) = {
     if start {section-start()}

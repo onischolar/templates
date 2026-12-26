@@ -94,11 +94,11 @@
   show heading.where(level:2):set text(size:16pt)
   show heading.where(level:3):set text(size:14pt)
   show heading.where(level:4):set text(size:12pt,weight:"regular")
-  show heading.where(level:5):set text(size:12pt,style:"italic",weight:"regular")
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt,style:"italic",weight:"regular")
   show heading.where(level:2):set block(above:12pt,below:lead,sticky:true)
   show heading.where(level:3):set block(above:12pt,below:lead,sticky:true,inset:(left:12.5mm))
   show heading.where(level:4):set block(above:12pt,below:lead,sticky:true,inset:(left:12.5mm))
-  show heading.where(level:5):set block(above:12pt,below:lead,sticky:true,inset:(left:12.5mm))
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(above:12pt,below:lead,sticky:true,inset:(left:12.5mm))
   show ref:it=>{
     if it.element!=none and it.element.func()==heading and it.element.numbering==none{
       link(it.target,it.element.body)

@@ -116,9 +116,13 @@
     centered([参考文献], font: zh-strong, size: 10.5pt, weight: "bold", after: 5pt, keep: true)
     set par(justify: false)
     if visible(manual) { render-bib(manual, size: 9pt, leading: 4.5pt, entry-spacing: 4.5pt) }
-    let sorted = entries.sorted(key: e => (if e.at("lang", default: "en") == "zh" { 0 } else { 1 }, e.at("order", default: e.index)))
-    let numbered = sorted.enumerate().map(pair => pair.last() + (label: [\[#(pair.first() + 1)\]]))
-    if numbered.len() > 0 { render-bib(oni-bib-default(mode: "hanging", entries: numbered), size: 9pt, leading: 4.5pt, entry-spacing: 4.5pt) }
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      render-bib(oni-bib-default(mode: "hanging",entries:slots.bib_entries), size: 9pt, leading: 4.5pt, entry-spacing: 4.5pt)
+    }else{
+      let sorted = entries.sorted(key: e => (if e.at("lang", default: "en") == "zh" { 0 } else { 1 }, e.at("order", default: e.index)))
+      let numbered = sorted.enumerate().map(pair => pair.last() + (label: [\[#(pair.first() + 1)\]]))
+      if numbered.len() > 0 { render-bib(oni-bib-default(mode: "hanging", entries: numbered), size: 9pt, leading: 4.5pt, entry-spacing: 4.5pt) }
+    }
   }
   // The official annotated sample places the complete English section after references.
   if visible(field("title_en")) {

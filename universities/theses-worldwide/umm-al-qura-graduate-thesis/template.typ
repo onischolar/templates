@@ -91,8 +91,11 @@
         if has(keys){v(8pt);strong(if a{[الكلمات المفتاحية:]}else{[Keywords:]});h(.3em);keys}
       })
     }
-    abstract(true)
-    abstract(false)
+    let abstract-content(a)=if a==ar{s("abstract")}else if a{s("abstract_ar")}else{s("abstract_en")}
+    let abstract-keywords(a)=if a==ar{p("keywords")}else if a{p("keywords_ar")}else{p("keywords_en")}
+    for a in (true,false) {
+      if has(abstract-content(a)) or has(abstract-keywords(a)) {abstract(a)}
+    }
     if named and has(s("dedication")){front(tr([Dedication],[الإهداء]),s("dedication"))}
     if named and has(s("acknowledgements")){front(tr([Acknowledgements],[الشكر والتقدير]),s("acknowledgements"))}
     context{

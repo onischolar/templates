@@ -46,7 +46,7 @@
   show heading.where(level:2): set block(above:10pt,below:5pt)
   show heading.where(level:3): set text(size:10pt)
   show heading.where(level:3): set block(above:8pt,below:4pt)
-  show heading.where(level:4): set text(size:10pt,weight:"bold")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)): set text(size:10pt,weight:"bold")
   set math.equation(numbering:"(1)")
   show ref: it=>context {
     let e=it.element

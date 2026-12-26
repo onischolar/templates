@@ -1,0 +1,194 @@
+{
+  "id": "msca-doctoral-networks-part-b",
+  "name": {
+    "zh": "欧盟 MSCA 博士网络项目 Part B 申请书",
+    "en": "Horizon Europe MSCA Doctoral Networks – Part B"
+  },
+  "description": {
+    "zh": "适用于欧盟 Horizon Europe MSCA 博士网络项目 DN、DN-ID、DN-JD 及 RAISE DN 的 Part B1 和 Part B2 技术叙述附件。",
+    "en": "For the technical-description attachments (Part B1 and Part B2) of Horizon Europe MSCA Doctoral Networks, including DN, DN-ID, DN-JD and RAISE DN."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "European Commission HE MSCA DN Application Form V6.0 (4 April 2026), Guide for Applicants V5.1 (1 July 2026)",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/temp-form/af/af_he-msca-dn_en.pdf"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "part": {
+      "type": "string",
+      "label": {
+        "zh": "附件",
+        "en": "Part"
+      },
+      "description": "Choose B1 or B2 for separate export. The combined option is a working draft only.",
+      "setup": true,
+      "default": "b1",
+      "options": [
+        "b1",
+        "b2",
+        "draft"
+      ],
+      "optionLabels": {
+        "b1": {
+          "zh": "Part B1",
+          "en": "Part B1 (34 pages maximum)"
+        },
+        "b2": {
+          "zh": "Part B2",
+          "en": "Part B2 (no overall page limit)"
+        },
+        "draft": {
+          "zh": "合并草稿",
+          "en": "Combined draft"
+        }
+      }
+    },
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "项目类别",
+        "en": "Mode"
+      },
+      "description": "Select the Doctoral Networks implementation mode used in the portal.",
+      "setup": true,
+      "default": "DN",
+      "options": [
+        "DN",
+        "DN-ID",
+        "DN-JD"
+      ],
+      "optionLabels": {
+        "DN": {
+          "zh": "普通博士网络",
+          "en": "DN"
+        },
+        "DN-ID": {
+          "zh": "产业博士",
+          "en": "DN-ID"
+        },
+        "DN-JD": {
+          "zh": "联合博士",
+          "en": "DN-JD"
+        }
+      }
+    },
+    "call": {
+      "type": "string",
+      "label": {
+        "zh": "项目征集",
+        "en": "Call"
+      },
+      "description": "Use the identifier of the applicable call in the Funding and Tenders Portal.",
+      "setup": true,
+      "default": "HORIZON-MSCA-2026-DN-01-01",
+      "options": [
+        "HORIZON-MSCA-2026-DN-01-01",
+        "HORIZON-RAISE-2026-01-MSCA"
+      ]
+    },
+    "acronym": {
+      "type": "string",
+      "label": {
+        "zh": "项目简称",
+        "en": "Acronym"
+      },
+      "description": "Enter the project acronym listed in Part A; for example, OPEN-CARE.",
+      "setup": true
+    },
+    "b1_pages": {
+      "type": "number",
+      "label": {
+        "zh": "B1 页数",
+        "en": "B1 page count"
+      },
+      "description": "For B2, enter the actual number of B1 pages so that the footer numbering continues.",
+      "default": 0
+    },
+    "b2_pages": {
+      "type": "number",
+      "label": {
+        "zh": "B2 页数",
+        "en": "B2 page count"
+      },
+      "description": "For B1, enter the actual number of B2 pages if a combined total is desired.",
+      "default": 0
+    },
+    "margins": {
+      "type": "string",
+      "label": {
+        "zh": "页边距",
+        "en": "Margins"
+      },
+      "description": "25 mm matches the sample; 15 mm is the permitted minimum.",
+      "setup": true,
+      "default": "sample",
+      "options": [
+        "sample",
+        "minimum"
+      ],
+      "optionLabels": {
+        "sample": {
+          "zh": "25 mm 官样",
+          "en": "25 mm (official sample)"
+        },
+        "minimum": {
+          "zh": "15 mm 允许最小",
+          "en": "15 mm (permitted minimum)"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "organisations",
+    "nonacademic-organisations",
+    "declarations",
+    "abstract",
+    "excellence-objectives",
+    "body",
+    "dc-projects",
+    "innovation",
+    "excellence-methodology",
+    "method-integration",
+    "method-diversity",
+    "open-science",
+    "excellence-training",
+    "training-events",
+    "excellence-supervision",
+    "supervision-quality",
+    "joint-supervision",
+    "impact-structuring",
+    "impact-sustainability",
+    "impact-careers",
+    "impact-dissemination",
+    "impact-ip",
+    "impact-magnitude",
+    "impact-economic",
+    "impact-societal",
+    "implementation-workplan",
+    "work-packages",
+    "deliverables",
+    "milestones",
+    "dc-table",
+    "project-risks",
+    "joint-procedures",
+    "implementation-participants",
+    "consortium-composition",
+    "partner-roles",
+    "third-country-funding",
+    "recruitment",
+    "network",
+    "supervisory-board",
+    "environmental",
+    "participating-organisations",
+    "pre-agreement",
+    "ai-declaration",
+    "raise-scope",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ]
+}

@@ -40,14 +40,15 @@
   set text(font: ("Times New Roman",) + latin-serif, size: 11pt, lang: "en", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 17pt, all: false), leading: 2.6pt, spacing: 2.6pt, justify: true)
   set heading(numbering: "1.1.")
-  show heading: set par(first-line-indent: 0pt, justify: false)
-  show heading: set block(above: 13pt, below: 6pt, sticky: true)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(first-line-indent: 0pt, justify: false)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(above: 13pt, below: 6pt, sticky: true)
   show heading: set text(weight: "bold", size: 11pt)
   show heading.where(level: 1): set text(size: 12pt)
   show heading.where(level: 1): set block(above: 17pt, below: 7pt)
   show heading.where(level: 3): set text(weight: "regular")
+  show heading.where(level: 4).or(heading.where(level: 5)).or(heading.where(level: 6)).or(heading.where(level: 7)).or(heading.where(level: 8)).or(heading.where(level: 9)): set heading(numbering: none)
   show heading.where(level: 4): it => strong[#it.body. ]
-  show heading.where(level: 5): it => emph(strong[#it.body. ])
+  show heading.where(level: 5).or(heading.where(level: 6)).or(heading.where(level: 7)).or(heading.where(level: 8)).or(heading.where(level: 9)): it => emph(strong[#it.body. ])
   set footnote.entry(clearance: 6pt, gap: 3pt)
   show footnote.entry: set text(size: 9pt)
   set figure(gap: 10pt)
@@ -91,7 +92,7 @@
       }
     })
   }
-  if has(s("body")) { oni-run-in-headings(s("body")) }
+  if has(s("body")) { oni-run-in-headings(s("body"),levels:(4,5,6,7,8,9)) }
   if has(s("ethics")) { heading(numbering: none, [Ethics Statement]); s("ethics") }
   if has(s("ai-usage")) { heading(numbering: none, [AI Usage]); s("ai-usage") }
   if not blind and has(s("acknowledgements")) { heading(numbering: none, [Acknowledgments]); s("acknowledgements") }
@@ -101,7 +102,7 @@
   }
   if has(s("appendix")) {
     counter(heading).update(0)
-    set heading(numbering: "Appendix A.1")
-    oni-run-in-headings(s("appendix"))
+    set heading(numbering: (..ns) => if ns.pos().len()==1 {[Appendix #numbering("A",ns.pos().first())]} else {numbering("A.1",..ns.pos())}, supplement: [Appendix])
+    oni-run-in-headings(s("appendix"),levels:(4,5,6,7,8,9))
   }
 }

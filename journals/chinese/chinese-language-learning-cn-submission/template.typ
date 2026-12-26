@@ -111,10 +111,14 @@
   {
    set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
    {set par(first-line-indent:0pt,hanging-indent:18pt,leading:6.6pt,spacing:6.6pt);slots.at("bib_manual", default: none)}
-   let b=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
-   let renumbered=b.enumerate().map(((j,e))=>e+(label:[\[#(j+1)\]],))
-   oni-bib-default(mode:"hanging",entries:renumbered,hanging-indent:18pt,leading:6.6pt,entry-spacing:6.6pt)
-  }
+   if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+     oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:18pt,leading:6.6pt,entry-spacing:6.6pt)
+   }else{
+     let b=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
+     let renumbered=b.enumerate().map(((j,e))=>e+(label:[\[#(j+1)\]],))
+     oni-bib-default(mode:"hanging",entries:renumbered,hanging-indent:18pt,leading:6.6pt,entry-spacing:6.6pt)
+    }
+   }
  }
  let eng={
   if ok(m("title_en")){centerline(m("title_en"),16pt,latin-serif,below:6pt,bold:true)}

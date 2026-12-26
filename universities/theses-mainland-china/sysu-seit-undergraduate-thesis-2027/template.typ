@@ -90,23 +90,29 @@
     v(42pt)
     block(width:100%,inset:(left:192pt),flat([日　　期： #box(width:96pt,line(length:100%,stroke:.4pt))]))
   }
+  let kw=m("keywords_list",d:())
+  let ke=m("keywords_en_list",d:())
+  let cn-abstract=s("abstract") not in (none,[],[ ]) or kw.len()>0
+  let en-abstract=s("abstract-en") not in (none,[],[ ]) or ke.len()>0
   pagebreak()
   [#metadata(none)<sysu-abstract-first>]
-  mark([摘要])
-  bold-title([摘　要])
-  s("abstract")
-  let kw=m("keywords_list",d:())
-  if kw.len()>0 {flat([*关键词：*#kw.join("，")])}
-  pagebreak()
-  mark([ABSTRACT])
-  {
-    set text(font:latin-serif,lang:"en",region:"US")
-    block(width:100%,sticky:true,below:9pt,align(center,flat(face([ABSTRACT],f:latin-serif,z:16pt,w:"bold"))))
-    s("abstract-en")
-    let ke=m("keywords_en_list",d:())
-    if ke.len()>0 {flat([*Keywords:* #ke.join(", ")])}
+  if cn-abstract {
+    mark([摘要])
+    bold-title([摘　要])
+    s("abstract")
+    if kw.len()>0 {flat([*关键词：*#kw.join("，")])}
+    pagebreak()
   }
-  pagebreak()
+  if en-abstract {
+    mark([ABSTRACT])
+    {
+      set text(font:latin-serif,lang:"en",region:"US")
+      block(width:100%,sticky:true,below:9pt,align(center,flat(face([ABSTRACT],f:latin-serif,z:16pt,w:"bold"))))
+      s("abstract-en")
+      if ke.len()>0 {flat([*Keywords:* #ke.join(", ")])}
+    }
+    pagebreak()
+  }
   mark([目录])
   bold-title([目　录])
   show outline.entry: it=>link(it.element.location(),it.indented(it.prefix(),[#it.body() #box(width:1fr,it.fill) #context {

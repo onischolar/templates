@@ -1,0 +1,171 @@
+{
+  "id": "birmingham-city-graduate-thesis",
+  "name": {
+    "zh": "伯明翰城市大学研究学位论文",
+    "en": "Birmingham City University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于伯明翰城市大学哲学硕士、哲学博士及专业实践博士论文。OniScholar 社区模板。",
+    "en": "MPhil, PhD and professional doctorate theses at Birmingham City University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Research Degree Regulations Section G v3 (April 2018, current public link), G11 and Appendix 1; Guidance Notes May 2025 and 2025–26 repository specimens",
+    "url": "https://www.bcu.ac.uk/Download/Asset/85deb848-0f83-ea11-a94c-0003ff39cbaf"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "declaration",
+    "publications",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Education",
+        "Doctor of Business Administration",
+        "Doctor in an Area of Professional Practice"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "en": "Doctor of Philosophy",
+          "zh": "哲学博士"
+        },
+        "Master of Philosophy": {
+          "en": "Master of Philosophy",
+          "zh": "哲学硕士"
+        },
+        "Doctor of Education": {
+          "en": "Doctor of Education",
+          "zh": "教育博士"
+        },
+        "Doctor of Business Administration": {
+          "en": "Doctor of Business Administration",
+          "zh": "工商管理博士"
+        },
+        "Doctor in an Area of Professional Practice": {
+          "en": "Doctor in an Area of Professional Practice",
+          "zh": "专业实践博士"
+        }
+      },
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, July 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "cover_layout": {
+      "type": "string",
+      "label": {
+        "en": "Title-page layout",
+        "zh": "题名页版式"
+      },
+      "options": [
+        "specimen",
+        "centered"
+      ],
+      "default": "specimen",
+      "optionLabels": {
+        "specimen": {
+          "en": "Regulations specimen",
+          "zh": "规章样式（靠左）"
+        },
+        "centered": {
+          "en": "Centred",
+          "zh": "居中"
+        }
+      }
+    },
+    "folio_style": {
+      "type": "string",
+      "label": {
+        "en": "Page numbering",
+        "zh": "页码样式"
+      },
+      "options": [
+        "roman",
+        "continuous"
+      ],
+      "default": "roman",
+      "optionLabels": {
+        "roman": {
+          "en": "Roman preliminaries",
+          "zh": "前置罗马编号"
+        },
+        "continuous": {
+          "en": "Continuous Arabic",
+          "zh": "全稿阿拉伯编号"
+        }
+      }
+    },
+    "collaborating_establishment": {
+      "type": "string",
+      "label": {
+        "en": "Collaborating institution",
+        "zh": "合作机构"
+      },
+      "description": "Enter the collaborating institution, if applicable."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": "Optional if required by your faculty, e.g., 60,000."
+    }
+  }
+}

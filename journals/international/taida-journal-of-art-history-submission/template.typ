@@ -66,7 +66,7 @@
   show heading:set text(font:face,size:14pt,weight:if en{"bold"}else{"regular"})
   show heading.where(level:1):set text(size:15pt)
   show heading.where(level:3):set text(size:12pt)
-  show heading.where(level:4):set text(size:12pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt)
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(width:100%,above:12pt,below:12pt,sticky:true)
   show quote.where(block:true):it=>block(width:100%,inset:(left:2em),above:8pt,below:8pt,{
@@ -117,12 +117,16 @@
     pagebreak(weak:true)
     row(if en{[Bibliography]}else{[引用書目]},size:15pt,weight:if en{"bold"}else{"regular"},sticky:true)
     if has(manual){row(manual,size:11pt)}
-    bib-group(if en{[Primary Sources]}else{[傳統文獻]},ancient)
-    if modern.len()>0{
-      row(if en{[Secondary Studies]}else{[近人論著]},weight:"bold",sticky:true)
-      for es in (east,west){if es.len()>0{set text(font:face,size:11pt);oni-bib-default(mode:"hanging",entries:ordered(es),hanging-indent:2em,leading:6pt,entry-spacing:6pt)}}
+    if slots.bib_entries.any(e=>e.label!=none){
+      {set text(font:face,size:11pt);oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:6pt,entry-spacing:6pt)}
+    }else{
+      bib-group(if en{[Primary Sources]}else{[傳統文獻]},ancient)
+      if modern.len()>0{
+        row(if en{[Secondary Studies]}else{[近人論著]},weight:"bold",sticky:true)
+        for es in (east,west){if es.len()>0{set text(font:face,size:11pt);oni-bib-default(mode:"hanging",entries:ordered(es),hanging-indent:2em,leading:6pt,entry-spacing:6pt)}}
+      }
+      bib-group(if en{[Online Resources]}else{[網路論文與資料庫]},online)
     }
-    bib-group(if en{[Online Resources]}else{[網路論文與資料庫]},online)
   }
   if has(s("figures")) or has(s("tables")){
     pagebreak(weak:true)

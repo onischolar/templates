@@ -28,7 +28,7 @@
   show heading: set block(sticky: true, above: 16pt, below: 6pt)
   show heading: set text(weight: "bold", size: 14.3pt)
   show heading.where(level: 2): set text(size: 12pt)
-  show heading.where(level: 3): set text(size: 12pt, style: "italic")
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)): set text(size: 12pt, style: "italic")
   set math.equation(numbering: "(1)", number-align: right)
   show figure.where(kind: table): set figure.caption(position: top)
   set figure.caption(separator: [: ])

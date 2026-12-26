@@ -1,0 +1,137 @@
+{
+  "id": "california-state-university-los-angeles-graduate-thesis",
+  "name": {
+    "zh": "加州州立大学洛杉矶分校研究生学位论文",
+    "en": "California State University, Los Angeles Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于加州州立大学洛杉矶分校硕士论文、项目报告及教育博士学位论文。OniScholar 社区模板。",
+    "en": "For Cal State LA master’s theses, project reports, and EdD dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Cal State LA Thesis Format Checklist 2024, 2024–25 official master’s template and EdD template, current official sample pages",
+    "url": "https://www.calstatela.edu/graduate-student-success/graduate-thesis-project-and-dissertation-guidelines"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "project",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "project": {
+          "zh": "项目报告",
+          "en": "Project report"
+        },
+        "dissertation": {
+          "zh": "教育博士论文",
+          "en": "EdD dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "School or department"
+      },
+      "description": "Enter exact catalog name, e.g. Department of Psychology. EdD is preset.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science. EdD is preset.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Use the official discipline without options or concentrations.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month/year"
+      },
+      "description": "May, August or December and year.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Example: 2026.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Chair first, then members alphabetically. One name and role per line.",
+      "setup": true
+    },
+    "department_chair": {
+      "type": "string",
+      "label": {
+        "zh": "院系负责人",
+        "en": "Department chair"
+      },
+      "description": "Enter exact name and role; must match GS-13 form.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "body",
+    "figures",
+    "endnotes",
+    "glossary",
+    "bibliography",
+    "appendix",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "department_chair",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

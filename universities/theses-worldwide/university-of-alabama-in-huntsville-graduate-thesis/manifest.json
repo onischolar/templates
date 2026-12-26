@@ -1,0 +1,272 @@
+{
+  "id": "university-of-alabama-in-huntsville-graduate-thesis",
+  "name": {
+    "zh": "阿拉巴马大学亨茨维尔分校硕博士学位论文",
+    "en": "University of Alabama in Huntsville Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于阿拉巴马大学亨茨维尔分校硕士论文、博士论文和 DNP 研究项目的研究生院通用格式。OniScholar 社区模板。",
+    "en": "For UAH master’s theses, doctoral dissertations and DNP projects under general Graduate School formatting. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "UAH Graduate School Thesis, Dissertation, and DNP Project Manual, Summer 2026",
+    "url": "https://www.uah.edu/graduate/resources/thesis-dissertation-and-dnp-project/thesis-manual"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "DNP students should follow the program-specific template for additional requirements.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation",
+        "dnp"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "dnp": {
+          "zh": "DNP 项目",
+          "en": "DNP project"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Official graduate program, e.g. Materials Science.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation"
+      },
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Research advisor"
+      },
+      "description": "Example: Dr. Jane Doe.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "If different from research advisor."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One approved name per line; omit advisor and chair."
+    },
+    "department_chair": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Enter full title and name."
+    },
+    "college_dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "College dean"
+      },
+      "description": "Enter Graduate Dean here for interdisciplinary programs."
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate Dean"
+      },
+      "description": "Enter full title and name."
+    },
+    "joint_universities": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Joint universities"
+      },
+      "description": "One additional institution per line."
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "注册版权",
+        "en": "Registered copyright"
+      },
+      "description": "Include only if the manuscript copyright has been registered.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "无",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "有",
+          "en": "Yes"
+        }
+      },
+      "default": "no"
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "人工智能声明",
+        "en": "AI statement"
+      },
+      "description": "Required: enter the accurate AI-use disclosure using the official manual or approved program guidelines."
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题格式",
+        "en": "Heading system"
+      },
+      "description": "Confirm with advisor before choosing typography-only style.",
+      "setup": true,
+      "options": [
+        "decimal",
+        "alpha",
+        "plain"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "十进制",
+          "en": "Decimal"
+        },
+        "alpha": {
+          "zh": "字母数字",
+          "en": "Alphanumeric"
+        },
+        "plain": {
+          "zh": "无编号",
+          "en": "Typography only"
+        }
+      },
+      "default": "decimal"
+    },
+    "print_binding": {
+      "type": "string",
+      "label": {
+        "zh": "左边距",
+        "en": "Left margin"
+      },
+      "description": "Use 1.5 inches for hardcopy binding.",
+      "setup": true,
+      "options": [
+        "digital",
+        "bound"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "1 英寸",
+          "en": "1 inch"
+        },
+        "bound": {
+          "zh": "1.5 英寸",
+          "en": "1.5 inches"
+        }
+      },
+      "default": "digital"
+    },
+    "justify": {
+      "type": "string",
+      "label": {
+        "zh": "正文对齐",
+        "en": "Right margin"
+      },
+      "description": "Ragged right recommended.",
+      "options": [
+        "ragged",
+        "justify"
+      ],
+      "optionLabels": {
+        "ragged": {
+          "zh": "左对齐",
+          "en": "Ragged right"
+        },
+        "justify": {
+          "zh": "两端对齐",
+          "en": "Justified"
+        }
+      },
+      "default": "ragged"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "symbols",
+    "schemas",
+    "equations",
+    "abbreviations",
+    "glossary",
+    "epigraph",
+    "body",
+    "endnotes",
+    "bibliography",
+    "bibliography_additional",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "chair",
+      "committee",
+      "department_chair",
+      "college_dean",
+      "graduate_dean"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

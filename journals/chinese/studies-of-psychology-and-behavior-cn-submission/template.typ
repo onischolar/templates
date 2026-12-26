@@ -92,7 +92,7 @@
     let entries=slots.at("bib_entries",default:())
     let marked=g("meta_analysis_keys").split(regex("[\\s,，;；]+")).filter(has)
     if entries.any(e=>e.key in marked){row([\* 表示元分析所用文献],pos:left)}
-    let sorted=entries.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+entries.filter(e=>e.lang!="zh").sorted(key:e=>e.order)
+    let sorted=if entries.any(e=>e.label!=none){entries}else{entries.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+entries.filter(e=>e.lang!="zh").sorted(key:e=>e.order)}
     let corrections=g("reference_text").split("\n").map(l=>l.split("｜")).filter(x=>x.len()==2 and has(x.last()))
     let items=sorted.map(e=>{
       let v=corrections.find(x=>x.first()==e.key)

@@ -1,0 +1,60 @@
+{
+  "id": "springer-computer-science-proceedings-submission",
+  "name": {
+    "zh": "Springer 计算机科学会议论文集",
+    "en": "Springer Computer Science Proceedings"
+  },
+  "description": {
+    "zh": "适用于 Springer LNCS、LNAI、LNBI、CCIS、IFIP AICT、LNICST 与 LNBIP 会议论文。",
+    "en": "For Springer LNCS, LNAI, LNBI, CCIS, IFIP AICT, LNICST and LNBIP conference proceedings."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "springer-lecture-notes-in-computer-science",
+  "reference": {
+    "label": "Springer Computer Science Proceedings author guidelines (23 February 2026), Word SPLNPROC2510, and LNCS v2.25 (3 September 2026)",
+    "url": "https://www.springernature.com/gb/authors/publish-a-book/step-by-step-conference-proceedings"
+  },
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "disclosure",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper"
+      },
+      "description": "A4 follows the official Word file; Letter follows the publisher's current LaTeX sample. Text area stays the same.",
+      "setup": true,
+      "default": "a4",
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "us-letter": {
+          "zh": "Letter",
+          "en": "Letter"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "disclosure"
+    ]
+  }
+}

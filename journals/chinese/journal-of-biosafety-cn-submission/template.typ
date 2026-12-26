@@ -93,8 +93,12 @@
       set par(first-line-indent:0pt,leading:6.6pt,spacing:6.6pt,justify:false)
       let manual=s("bib_manual")
       if manual!=none{manual}
-      let entries=slots.bib_entries.sorted(key:e=>(if e.lang=="zh"{0}else{1},e.order))
-      oni-bib-default(mode:"hanging",entries:entries,leading:6.6pt)
+      if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+        oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6.6pt)
+      }else{
+        let entries=slots.bib_entries.sorted(key:e=>(if e.lang=="zh"{0}else{1},e.order))
+        oni-bib-default(mode:"hanging",entries:entries,leading:6.6pt)
+      }
     }
   }
 }

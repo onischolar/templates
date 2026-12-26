@@ -90,13 +90,13 @@
   show footnote.entry:set text(size:8pt)
   set heading(numbering:"1.1")
   show heading:set text(font:head-font,weight:"bold",size:if large{11pt}else{10.5pt})
-  show heading:set par(first-line-indent:0pt,justify:false,leading:2pt)
-  show heading:set block(above:9pt,below:4pt,sticky:true)
+  show heading.where(level:1).or(heading.where(level:2)):set par(first-line-indent:0pt,justify:false,leading:2pt)
+  show heading.where(level:1).or(heading.where(level:2)):set block(above:9pt,below:4pt,sticky:true)
   show heading.where(level:3):it=>context emph[#if it.numbering!=none {counter(heading).display(it.numbering)} #it.body. ]
   show heading.where(level:4):set heading(numbering:none)
-  show heading.where(level:5):set heading(numbering:none)
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set heading(numbering:none)
   show heading.where(level:4):it=>emph[#it.body. ]
-  show heading.where(level:5):it=>emph[#it.body. ]
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):it=>emph[#it.body. ]
   set figure(gap:7pt)
   set figure.caption(separator:[. ])
   show figure.caption:set text(size:9pt)
@@ -104,7 +104,7 @@
   show figure.caption:set align(center)
   show figure:set block(above:9pt,below:9pt)
   set math.equation(numbering:"(1)")
-  if has(s("body")){oni-run-in-headings(s("body"),levels:(3,4,5))}
+  if has(s("body")){oni-run-in-headings(s("body"),levels:(3,4,5,6,7,8,9))}
   if not blind and has(s("author-contributions")){heading(numbering:none,[Author Contributions]);s("author-contributions")}
   if not blind and has(s("acknowledgements")){heading(numbering:none,[Acknowledgments]);s("acknowledgements")}
   if has(s("bibliography")){
@@ -114,6 +114,6 @@
   if has(s("appendix")){
     counter(heading).update(0)
     set heading(numbering:"A.1")
-    oni-run-in-headings(s("appendix"),levels:(3,4,5))
+    oni-run-in-headings(s("appendix"),levels:(3,4,5,6,7,8,9))
   }
 }

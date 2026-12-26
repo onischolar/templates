@@ -181,8 +181,8 @@
     show heading.where(level:3):set text(size:12pt,weight:"bold")
     show heading.where(level:4):set align(left)
     show heading.where(level:4):set text(size:12pt,weight:"bold")
-    show heading.where(level:5):set align(left)
-    show heading.where(level:5):set text(size:12pt,weight:"bold")
+    show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set align(left)
+    show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt,weight:"bold")
     s("body")
   }
   if has(s("conclusion")){section(tr([ЗАКЛЮЧЕНИЕ],[CONCLUSION]),s("conclusion"),owned-heading:true)}
@@ -193,15 +193,17 @@
       set par(first-line-indent:0pt,leading:0pt,spacing:0pt,justify:false)
       if has(s("bib_manual")){s("bib_manual"); parbreak()}
     {
-        let entries=slots.at("bib_entries",default:()).sorted(key:e=>{
+        let raw=slots.at("bib_entries",default:())
+        let numeric=raw.any(e=>e.label!=none)
+        let entries=if numeric{raw}else{raw.sorted(key:e=>{
           let group=if e.at("type",default:"") in ("legislation","regulation","statute","webpage","report"){2}else if e.at("lang",default:"en") in ("bg","ru","uk","sr","mk"){0}else{1}
           (group,e.at("order",default:e.index))
-        })
+        })}
         if entries.len()>0{
-          let numbered=entries.enumerate().map(((i,e))=>{
+          let numbered=if numeric{entries}else{entries.enumerate().map(((i,e))=>{
             e.label=[#(i+1).]
             e
-          })
+          })}
           oni-bib-default(mode:"hanging",entries:numbered,leading:0pt,entry-spacing:0pt,hanging-indent:0pt)
         }
       }

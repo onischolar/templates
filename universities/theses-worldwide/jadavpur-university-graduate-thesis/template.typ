@@ -179,7 +179,7 @@
   show heading:set block(above:8pt,below:8pt,sticky:true)
   show heading:set text(size:12pt,top-edge:11pt,weight:"bold")
   show heading.where(level:2):set block(above:19pt,below:19pt,sticky:true)
-  show heading.where(level:3):set text(size:11pt,style:"italic")
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:11pt,style:"italic")
   let chapter(it,appendix:false) = {
     pagebreak(weak:true)
     counter(figure.where(kind:image)).update(0)

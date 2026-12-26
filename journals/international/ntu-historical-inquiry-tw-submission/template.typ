@@ -125,11 +125,15 @@
   if has(manual) or bib.len()>0{
     row(if en{[Bibliography]}else{[引用書目]},font:if en{latin-serif}else{zh-sans},size:12pt,above:15pt,sticky:true)
     if has(manual){row(manual,size:9pt)}
-    group(historic,if en{[I. Primary Sources]}else{[一、史料文獻]})
-    if near.len()>0{
-      row(if historic.len()>0{if en{[II. Secondary Studies]}else{[二、近人研究]}}else{if en{[I. Secondary Studies]}else{[一、近人研究]}},font:if en{latin-serif}else{zh-kai},size:12pt,sticky:true)
-      group(east,if en{[East Asian Sources]}else{[中日韓文]})
-      group(west,if en{[Western Sources]}else{[西文]})
+    if slots.bib_entries.any(e=>e.label!=none){
+      {set text(size:9pt);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:0pt,hanging-indent:10pt)}
+    }else{
+      group(historic,if en{[I. Primary Sources]}else{[一、史料文獻]})
+      if near.len()>0{
+        row(if historic.len()>0{if en{[II. Secondary Studies]}else{[二、近人研究]}}else{if en{[I. Secondary Studies]}else{[一、近人研究]}},font:if en{latin-serif}else{zh-kai},size:12pt,sticky:true)
+        group(east,if en{[East Asian Sources]}else{[中日韓文]})
+        group(west,if en{[Western Sources]}else{[西文]})
+      }
     }
   }
   let translated-title=if en{m("title_zh")}else{m("title_en")}

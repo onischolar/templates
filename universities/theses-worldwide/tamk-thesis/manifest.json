@@ -1,0 +1,234 @@
+{
+  "id": "tamk-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "坦佩雷应用科学大学本科及硕士学位论文",
+    "en": "Tampere University of Applied Sciences Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于坦佩雷应用科学大学2025年起本科及硕士通用学位论文（芬兰语、英语）。OniScholar 社区模板。",
+    "en": "Common-format bachelor’s and master’s theses at Tampere University of Applied Sciences for study cohorts starting in 2025, in Finnish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "TAMK report guide for students beginning studies in 2025 or later; December 2026 published English and Finnish Word templates, and August 2026 abstract guidance",
+    "url": "https://opiskelijanopas.tuni.fi/en/tamk/studying-0/tamks-report-guide/report-guide-using-guide?targeting_set=tamk_student"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Choose your degree level.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "default": "bachelor"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select Finnish or English for the main thesis.",
+      "setup": true,
+      "options": [
+        "fi",
+        "en"
+      ],
+      "optionLabels": {
+        "fi": {
+          "zh": "芬兰语",
+          "en": "Finnish"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "en"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree programme"
+      },
+      "description": "Exact degree programme name.",
+      "setup": true
+    },
+    "option": {
+      "type": "string",
+      "label": {
+        "zh": "方向",
+        "en": "Option"
+      },
+      "description": "Specialisation if applicable.",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "E.g. December 2026 or Joulukuu 2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter only if applicable.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Title of the English abstract.",
+      "setup": false
+    },
+    "title_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语题名",
+        "en": "Finnish title"
+      },
+      "description": "Title of the Finnish abstract.",
+      "setup": false
+    },
+    "programme_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "Programme in English"
+      },
+      "description": "English programme name for translated abstract.",
+      "setup": false
+    },
+    "programme_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语专业",
+        "en": "Programme in Finnish"
+      },
+      "description": "Finnish programme name for translated abstract.",
+      "setup": false
+    },
+    "author_form": {
+      "type": "string",
+      "label": {
+        "zh": "摘要作者名",
+        "en": "Abstract author names"
+      },
+      "description": "Enter surname, first name for each author, separated by &.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Lower-case initial letters; e.g. libraries, education.",
+      "setup": false
+    },
+    "keywords_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语关键词",
+        "en": "Finnish keywords"
+      },
+      "description": "Lower-case initial letters; e.g. kirjastot, koulutus.",
+      "setup": false
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "页数文字",
+        "en": "Page-count wording"
+      },
+      "description": "Optional exact official wording; otherwise actual total pages are calculated.",
+      "setup": false
+    },
+    "appendix_pages": {
+      "type": "string",
+      "label": {
+        "zh": "附录页数",
+        "en": "Appendix pages"
+      },
+      "description": "Number of appendix pages, e.g. 5.",
+      "setup": false
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用",
+        "en": "AI use"
+      },
+      "description": "Select truthfully; fill disclosure details and responsibility statement in the corresponding slot.",
+      "setup": false,
+      "options": [
+        "unspecified",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "no": {
+          "zh": "未使用",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Yes"
+        }
+      },
+      "default": "unspecified"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fi",
+    "abstract-en",
+    "ai-disclosure",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateParams": [
+      "author_form"
+    ]
+  }
+}

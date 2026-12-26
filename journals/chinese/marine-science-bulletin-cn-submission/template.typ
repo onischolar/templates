@@ -100,7 +100,7 @@
   show heading:set text(font:hei,size:11.76pt,weight:"regular",top-edge:1em,bottom-edge:0pt)
   show heading.where(level:2):set text(size:10.3pt)
   show heading.where(level:3):set text(font:cn,size:10.3pt)
-  show heading.where(level:4):set text(font:cn,size:10.3pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(font:cn,size:10.3pt)
   show heading:set par(first-line-indent:0pt,leading:5.46pt,spacing:5.46pt,justify:false)
   show heading:set block(sticky:true,above:7.8pt,below:5.46pt)
   show heading.where(level:1,numbering:none,outlined:false): h => {

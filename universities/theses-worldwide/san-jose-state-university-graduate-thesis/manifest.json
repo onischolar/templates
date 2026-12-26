@@ -1,0 +1,137 @@
+{
+  "id": "san-jose-state-university-graduate-thesis",
+  "name": {
+    "zh": "圣何塞州立大学硕博士学位论文",
+    "en": "San José State University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于圣何塞州立大学硕士学位论文及博士学位论文，包含 APA 与编号标题排法。OniScholar 社区模板。",
+    "en": "For San José State University master’s theses and doctoral dissertations, with APA and numbered heading layouts. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "SJSU College of Graduate Studies 14 Rules for Formatting (current 2026), official preliminary-page sample and Montezuma APA/numbered Word templates",
+    "url": "https://sites.google.com/sjsu.edu/thesisdissertationguide2021-22/formatting-rules-and-guides"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "heading_scheme": {
+      "type": "string",
+      "label": {
+        "zh": "标题样式",
+        "en": "Heading layout"
+      },
+      "description": "Choose the department-approved style. EdD uses APA.",
+      "setup": true,
+      "options": [
+        "apa",
+        "numbered"
+      ],
+      "optionLabels": {
+        "apa": {
+          "zh": "APA标题",
+          "en": "APA-style headings"
+        },
+        "numbered": {
+          "zh": "数字编号",
+          "en": "Numbered headings"
+        }
+      },
+      "default": "apa"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "School or department"
+      },
+      "description": "Exact official name, e.g. Department of Philosophy.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month/year"
+      },
+      "description": "May, August or December and year.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Example: 2026.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "One member per line: Name, degree | Department or employer. Match university records.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abbreviations",
+    "acronyms",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "epigraph"
+    ]
+  }
+}

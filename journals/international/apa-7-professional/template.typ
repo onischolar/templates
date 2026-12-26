@@ -3,6 +3,24 @@
 
 
 #let oni-template(meta: (:), slots: (:)) = {
+  // Truncate the running title at a full Latin word; CJK grapheme boundaries remain valid.
+  let short-word(v, n, suffix: "") = {
+    let c = v.clusters()
+    if c.len() <= n { return v }
+    let word = regex("[\\p{Latin}\\p{N}\\p{M}]")
+    let k = calc.max(0, n)
+    let boundary = k
+    if k > 0 and c.at(k - 1).match(word) != none and c.at(k).match(word) != none {
+      while k > 0 and c.at(k - 1).match(word) != none { k -= 1 }
+    }
+    while k > 0 and c.at(k - 1).match(regex("^\\s$")) != none { k -= 1 }
+    if k == 0 {
+      // An overlong initial token is omitted rather than split.
+      let rest = c.slice(boundary).join("").replace(regex("^\\S+\\s*"), "")
+      if rest != "" and rest != v { short-word(rest, n, suffix: suffix) } else { "" }
+    } else { c.slice(0, k).join("") + suffix }
+  }
+
   // Preserve a manuscript heading label when applying the required heading layout.
   let labelled-heading(old, replacement) = {
     let tag = old.at("label", default: none)
@@ -12,7 +30,7 @@
   show: oni-academic-defaults
   let head = meta.at("running_head", default: "")
   let run = upper(if head == "" { meta.title } else { head }).clusters()
-  let short = run.slice(0, calc.min(50, run.len())).join("")
+  let short = short-word(run.join(""), 50)
   set document(title: meta.title, author: meta.authors.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, header-ascent: 0.5in, header: context {
     set text(font: latin-serif, size: 12pt)

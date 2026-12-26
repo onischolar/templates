@@ -199,7 +199,7 @@
     heading(level:1,numbering:none,[References])
     let left=slots.bib_entries.filter(e=>e.at("lang",default:"en")!="zh")
     let right=slots.bib_entries.filter(e=>e.at("lang",default:"en")=="zh")
-    manual-and-structured-bib(slots,entries:left.sorted(key:e=>e.at("order",default:e.index))+right.sorted(key:e=>e.at("order",default:e.index)),
+    manual-and-structured-bib(slots,entries:if slots.bib_entries.any(e=>e.label!=none){slots.bib_entries}else{left.sorted(key:e=>e.at("order",default:e.index))+right.sorted(key:e=>e.at("order",default:e.index))},
       mode:"hanging",hanging-indent:14pt,leading:8.8pt,entry-spacing:8.8pt)
   }
   if not blind and seen(sn("acknowledgements")) {

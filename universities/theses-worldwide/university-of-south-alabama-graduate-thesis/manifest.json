@@ -1,0 +1,294 @@
+{
+  "id": "university-of-south-alabama-graduate-thesis",
+  "name": {
+    "zh": "南阿拉巴马大学硕博士学位论文",
+    "en": "University of South Alabama Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于南阿拉巴马大学硕士学位论文及博士学位论文，涵盖常规与累积论文组织。OniScholar 社区模板。",
+    "en": "For University of South Alabama master’s theses and doctoral dissertations, including cumulative article format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "University of South Alabama Graduate School Thesis/Dissertation Template, March 9 2026; Guide updated September 2022; official sample thesis",
+    "url": "https://www.southalabama.edu/colleges/graduateschool/resources/thesistemplate3.9.26.docx"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "degree_abbreviation": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Example: M. S. or Ph.D."
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Official degree major.",
+      "setup": true
+    },
+    "academic_college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Name of the official college.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month/year"
+      },
+      "description": "Example: May 2026.",
+      "setup": true
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Prior degrees"
+      },
+      "description": "One degree and awarding institution/year per line."
+    },
+    "abstract_name": {
+      "type": "string",
+      "label": {
+        "zh": "摘要署名",
+        "en": "Abstract author"
+      },
+      "description": "Surname first, then given name(s), matching legal name."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and title of the committee chair.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One member per line, not including committee chair."
+    },
+    "department_chair": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Name and title."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "研究生主任",
+        "en": "Graduate studies director"
+      },
+      "description": "Name and title."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate School dean"
+      },
+      "description": "Name and title."
+    },
+    "major_top": {
+      "type": "string",
+      "label": {
+        "zh": "章首页上边距",
+        "en": "Major heading top margin"
+      },
+      "options": [
+        "two",
+        "one"
+      ],
+      "optionLabels": {
+        "two": {
+          "zh": "2 英寸",
+          "en": "2 inches"
+        },
+        "one": {
+          "zh": "1 英寸",
+          "en": "1 inch"
+        }
+      },
+      "default": "two",
+      "setup": true
+    },
+    "page_position": {
+      "type": "string",
+      "label": {
+        "zh": "正文页码",
+        "en": "Body page number"
+      },
+      "options": [
+        "bottom",
+        "top"
+      ],
+      "optionLabels": {
+        "bottom": {
+          "zh": "页底居中",
+          "en": "Bottom center"
+        },
+        "top": {
+          "zh": "页眉右侧",
+          "en": "Top right"
+        }
+      },
+      "default": "bottom",
+      "setup": true
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure/Table numbering"
+      },
+      "options": [
+        "consecutive",
+        "chapter"
+      ],
+      "optionLabels": {
+        "consecutive": {
+          "zh": "连续",
+          "en": "Consecutive"
+        },
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        }
+      },
+      "default": "consecutive",
+      "setup": true
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "论文组织",
+        "en": "Thesis organization"
+      },
+      "options": [
+        "standard",
+        "cumulative"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "常规",
+          "en": "Standard"
+        },
+        "cumulative": {
+          "zh": "累积论文",
+          "en": "Cumulative articles"
+        }
+      },
+      "default": "standard",
+      "setup": true
+    },
+    "introduction_style": {
+      "type": "string",
+      "label": {
+        "zh": "引言编号",
+        "en": "Introduction"
+      },
+      "options": [
+        "numbered",
+        "unnumbered"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "作为第一章",
+          "en": "Chapter I"
+        },
+        "unnumbered": {
+          "zh": "单独引言",
+          "en": "Separate introduction"
+        }
+      },
+      "default": "numbered"
+    },
+    "copyright_notice": {
+      "type": "string",
+      "label": {
+        "zh": "版权说明",
+        "en": "Copyright notice"
+      },
+      "description": "For cumulative articles, enter permission/copyright information for the separate page."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee",
+      "department_chair",
+      "director",
+      "dean",
+      "abstract_name"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

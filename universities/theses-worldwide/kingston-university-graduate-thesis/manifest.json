@@ -1,0 +1,155 @@
+{
+  "id": "kingston-university-graduate-thesis",
+  "name": {
+    "zh": "金斯顿大学研究学位论文",
+    "en": "Kingston University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于金斯顿大学研究型硕士、MPhil及博士学位论文。OniScholar 社区模板。",
+    "en": "Research masters, MPhil and doctoral theses and dissertations at Kingston University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Postgraduate Researcher Handbook 2025–26, §3.16.5 pp.22–24 including sample title page; current university policy page",
+    "url": "https://assets.kingston.ac.uk/m/355f22b1d317f0f0/original/2025_09_Kingston_University_PGR_Handbook_2025-2026.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "publications",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Master of Arts by Research",
+        "Master of Science by Research",
+        "Master of Philosophy",
+        "Doctor of Philosophy",
+        "Doctor of Education",
+        "Doctor of Business Administration"
+      ],
+      "optionLabels": {
+        "Master of Arts by Research": {
+          "zh": "研究文学硕士",
+          "en": "Master of Arts by Research"
+        },
+        "Master of Science by Research": {
+          "zh": "研究理学硕士",
+          "en": "Master of Science by Research"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Doctor of Business Administration": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration"
+        }
+      },
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "Enter the month and year of submission or resubmission, e.g. December 2026.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle, if applicable."
+    },
+    "cover_author": {
+      "type": "string",
+      "label": {
+        "zh": "封面作者姓名",
+        "en": "Title-page name"
+      },
+      "description": "Enter your full name with family name in CAPITALS, e.g. Jordan TAYLOR.",
+      "setup": true
+    },
+    "collaborating_establishment": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Collaborating establishment"
+      },
+      "description": "Enter the formally approved partner institution, if applicable."
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "提交版式",
+        "en": "Submission format"
+      },
+      "options": [
+        "electronic",
+        "printed"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子稿",
+          "en": "Electronic"
+        },
+        "printed": {
+          "zh": "双面印刷",
+          "en": "Double-sided print"
+        }
+      },
+      "default": "electronic",
+      "setup": true
+    }
+  }
+}

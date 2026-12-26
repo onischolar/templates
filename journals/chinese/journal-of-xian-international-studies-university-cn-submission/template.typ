@@ -71,13 +71,17 @@
     set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
     if entries.len()>0{
       if has(manual){render-bib(manual,size:7.5pt,leading:4.5pt,entry-spacing:4.5pt)}
-      // Use the engine's author-surname rank within the two required groups.
-      let arranged=entries.sorted(key:e=>(if e.at("lang",default:"")=="zh"{1}else{0},e.order))
-      let numbered=()
-      for (i,e) in arranged.enumerate(){
-        numbered.push(e+(label:[\[#(i+1)\]]))
+      if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+        oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)
+      }else{
+        // Use the engine's author-surname rank within the two required groups.
+        let arranged=entries.sorted(key:e=>(if e.at("lang",default:"")=="zh"{1}else{0},e.order))
+        let numbered=()
+        for (i,e) in arranged.enumerate(){
+          numbered.push(e+(label:[\[#(i+1)\]]))
+        }
+        oni-bib-default(mode:"grid",entries:numbered,leading:4.5pt,entry-spacing:4.5pt)
       }
-      oni-bib-default(mode:"grid",entries:numbered,leading:4.5pt,entry-spacing:4.5pt)
     }else if has(manual){render-bib(manual,size:7.5pt,leading:4.5pt,entry-spacing:4.5pt)}
     else{render-bib(part("bibliography"),size:7.5pt,leading:4.5pt,entry-spacing:4.5pt)}
   }

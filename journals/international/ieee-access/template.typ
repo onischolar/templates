@@ -64,7 +64,7 @@
   show heading.where(level:2): upper
   show heading.where(level:3): set text(font:("Helvetica",)+latin-sans,size:9pt,fill:subgray)
   show heading.where(level:3): smallcaps
-  show heading.where(level:4): set text(font:("Helvetica",)+latin-sans,size:9pt,style:"italic")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)): set text(font:("Helvetica",)+latin-sans,size:9pt,style:"italic")
   set math.equation(numbering:"(1)")
   show ref: it=>context {
     let el=it.element

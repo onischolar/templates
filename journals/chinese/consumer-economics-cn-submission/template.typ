@@ -119,11 +119,11 @@
   v(15.6pt);H[\[参考文献\]]
   set par(first-line-indent:0pt,hanging-indent:0pt)
   {set text(size:9pt,top-edge:9pt,bottom-edge:0pt);set par(first-line-indent:0pt,spacing:6.1pt);(slots.at("bib_manual", default: none))}
-  for (j,e) in slots.bib_entries.sorted(key:e=>e.at("order",default:e.index)).enumerate(){
+  for (j,e) in (if slots.bib_entries.any(e=>e.label!=none){slots.bib_entries}else{slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))}).enumerate(){
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
    block(width:100%,breakable:true,below:6.1pt,{
     if e.target!=none{[#metadata(none)#label(e.target)]}
-    [#("["+str(j+1)+"] ")#e.body]
+    [#if e.label!=none{[#e.label ]}else{("["+str(j+1)+"] ")}#e.body]
    })
   }
  }

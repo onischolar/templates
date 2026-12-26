@@ -129,9 +129,13 @@
     set text(font: zh-serif, size: 9pt)
     set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt)
     if has(manual) { manual }
-    let ordered = refs.sorted(key: e => e.order)
-    if ordered.len() > 0 {
-      oni-bib-default(mode: "hanging", entries: ordered, leading: 4.5pt, entry-spacing: 4.5pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode: "hanging",entries:slots.bib_entries, leading: 4.5pt, entry-spacing: 4.5pt)
+    }else{
+      let ordered = refs.sorted(key: e => e.order)
+      if ordered.len() > 0 {
+        oni-bib-default(mode: "hanging", entries: ordered, leading: 4.5pt, entry-spacing: 4.5pt)
+      }
     }
   }
 }

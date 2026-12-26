@@ -85,28 +85,32 @@
     if has(manual) or entries.len()>0{
       row([引用書目],face:zh-strong,size:13pt,weight:"bold",pos:center,above:12pt,sticky:true)
       if has(manual){manual}
-      let is-old(e)=e.type=="classic" or e.key in traditional or e.id in traditional
-      let is-web(e)=e.type in ("webpage","post","post-weblog")
-      let old=entries.filter(is-old)
-      let web=entries.filter(e=>not is-old(e) and is-web(e))
-      let modern=entries.filter(e=>not is-old(e) and not is-web(e))
-      let sort(e,western:false)={
-        let a=wanted.position(k=>k==e.key or k==e.id)
-        if a==none{wanted.len()+if western{e.order}else{e.index}}else{a}
+      if slots.bib_entries.any(e=>e.label!=none){
+        oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:5pt,entry-spacing:5pt)
+      }else{
+        let is-old(e)=e.type=="classic" or e.key in traditional or e.id in traditional
+        let is-web(e)=e.type in ("webpage","post","post-weblog")
+        let old=entries.filter(is-old)
+        let web=entries.filter(e=>not is-old(e) and is-web(e))
+        let modern=entries.filter(e=>not is-old(e) and not is-web(e))
+        let sort(e,western:false)={
+          let a=wanted.position(k=>k==e.key or k==e.id)
+          if a==none{wanted.len()+if western{e.order}else{e.index}}else{a}
+        }
+        let ordered(es,western:false)=es.sorted(key:e=>sort(e,western:western))
+        let bib-group(es,caption,weight:"bold",western:false)=if es.len()>0{
+          row(caption,weight:weight,sticky:true)
+          oni-bib-default(mode:"hanging",entries:ordered(es,western:western),hanging-indent:2em,leading:5pt,entry-spacing:5pt)
+        }
+        bib-group(old,[一‧傳統文獻])
+        if modern.len()>0{
+          row([#if old.len()>0{[二]}else{[一]}‧近人論著],weight:"bold",sticky:true)
+          bib-group(modern.filter(e=>e.lang=="zh"),[中文],weight:"regular")
+          bib-group(modern.filter(e=>e.lang=="ja"),[日文],weight:"regular")
+          bib-group(modern.filter(e=>e.lang not in ("zh","ja")),[西文],weight:"regular",western:true)
+        }
+        bib-group(web,[#numbering("一",1 + int(old.len()>0) + int(modern.len()>0))‧網路資訊])
       }
-      let ordered(es,western:false)=es.sorted(key:e=>sort(e,western:western))
-      let bib-group(es,caption,weight:"bold",western:false)=if es.len()>0{
-        row(caption,weight:weight,sticky:true)
-        oni-bib-default(mode:"hanging",entries:ordered(es,western:western),hanging-indent:2em,leading:5pt,entry-spacing:5pt)
-      }
-      bib-group(old,[一‧傳統文獻])
-      if modern.len()>0{
-        row([#if old.len()>0{[二]}else{[一]}‧近人論著],weight:"bold",sticky:true)
-        bib-group(modern.filter(e=>e.lang=="zh"),[中文],weight:"regular")
-        bib-group(modern.filter(e=>e.lang=="ja"),[日文],weight:"regular")
-        bib-group(modern.filter(e=>e.lang not in ("zh","ja")),[西文],weight:"regular",western:true)
-      }
-      bib-group(web,[#numbering("一",1 + int(old.len()>0) + int(modern.len()>0))‧網路資訊])
     }
     if has(m("title_en")){row(m("title_en"),face:latin-serif,size:14pt,weight:"bold",pos:center,above:12pt,sticky:true)}
     if has(s("abstract-en")){row(s("abstract-en"),face:latin-serif,indent:2em)}

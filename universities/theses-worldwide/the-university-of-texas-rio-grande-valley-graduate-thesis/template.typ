@@ -238,9 +238,9 @@
   show heading.where(level:3):set text(weight:"bold")
   show heading.where(level:3):set align(left)
   show heading.where(level:4):set heading(numbering:none,supplement:[Section])
-  show heading.where(level:5):set heading(numbering:none,supplement:[Section])
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set heading(numbering:none,supplement:[Section])
   show heading.where(level:4):h=>strong[#h.body. ]
-  show heading.where(level:5):h=>strong(emph[#h.body. ])
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):h=>strong(emph[#h.body. ])
   show quote.where(block:true):set block(inset:(left:1in,right:1in))
   show quote.where(block:true):set par(leading:double,spacing:double,first-line-indent:0pt,justify:true)
   set figure(numbering:"1",gap:8pt)
@@ -257,7 +257,7 @@
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:single,spacing:single,first-line-indent:0pt)
   counter(heading).update(0)
-  oni-run-in-headings(at("body"))
+  oni-run-in-headings(at("body"),levels:(4,5,6,7,8,9))
   if has(at("bibliography")){
     heading(numbering:none,[REFERENCES])
     set par(leading:single,spacing:double,first-line-indent:0pt)
@@ -285,7 +285,7 @@
         #upper(h.body)
       ]))
     }
-    oni-run-in-headings(at("appendix"))
+    oni-run-in-headings(at("appendix"),levels:(4,5,6,7,8,9))
   }
   if visible and has(at("vita")){
     pagebreak(weak:true)

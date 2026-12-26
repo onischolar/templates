@@ -84,8 +84,12 @@
       set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt,justify:false)
       let manual=s("bib_manual")
       if manual!=none{manual}
-      let entries=slots.bib_entries.sorted(key:e=>((if e.lang=="zh"{0}else if e.lang=="ja"{1}else if e.lang=="en"{2}else if e.lang=="ru"{3}else{4}),e.order))
-      oni-bib-default(mode:"hanging",entries:entries,leading:5.25pt)
+      if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+        oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.25pt)
+      }else{
+        let entries=slots.bib_entries.sorted(key:e=>((if e.lang=="zh"{0}else if e.lang=="ja"{1}else if e.lang=="en"{2}else if e.lang=="ru"{3}else{4}),e.order))
+        oni-bib-default(mode:"hanging",entries:entries,leading:5.25pt)
+      }
     }
   }
   line(p("title_en"),font:latin-serif,size:12pt,weight:"bold",a:center,sticky:true,space:10pt)

@@ -96,9 +96,13 @@
   if has(manual) or all.len()>0{
     heading(numbering:none)[参考文献]
     if has(manual){manual}
-      if all.len()>0{
-      let ordered=all.sorted(key:e=>e.order).filter(e=>e.lang=="zh")+all.sorted(key:e=>e.order).filter(e=>e.lang!="zh")
-      oni-bib-default(mode:"hanging",entries:ordered,hanging-indent:2em,leading:6pt,entry-spacing:6pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:6pt,entry-spacing:6pt)
+    }else{
+        if all.len()>0{
+        let ordered=all.sorted(key:e=>e.order).filter(e=>e.lang=="zh")+all.sorted(key:e=>e.order).filter(e=>e.lang!="zh")
+        oni-bib-default(mode:"hanging",entries:ordered,hanging-indent:2em,leading:6pt,entry-spacing:6pt)
+      }
     }
   }
 }

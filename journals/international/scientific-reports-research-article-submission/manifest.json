@@ -1,0 +1,18 @@
+{
+  "id": "scientific-reports-research-article-submission",
+  "name": {"zh": "Scientific Reports 研究论文投稿", "en": "Scientific Reports Research Article"},
+  "description": {"zh": "适用于 Scientific Reports 的研究类 Article 投稿稿及单独补充材料，含通讯作者、数据可用性和利益冲突声明布局。", "en": "For Scientific Reports research Article submissions and standalone supplementary information."},
+  "category": "journal", "class": "article", "lang": "en-GB",
+  "citationStyle": "nature",
+  "requires": "0.18.4",
+  "reference": {"label": "Scientific Reports current Submission guidelines (Article, Manuscript, Data availability, Supplementary Information; accessed December 2026)", "url": "https://www.nature.com/srep/author-instructions/submission-guidelines"},
+  "params": {
+    "document_type": {"type":"string","label":{"zh":"文档类型","en":"Document"},"description":"Choose the main Article or its separately supplied Supplementary Information.","options":["article","supplement"],"optionLabels":{"article":{"zh":"研究论文","en":"Article"},"supplement":{"zh":"补充材料","en":"Supplementary Information"}},"default":"article","setup":true},
+    "data_availability": {"type":"string","label":{"zh":"数据可用性","en":"Data availability"},"description":"State where the study data are available or why access is restricted."},
+    "code_availability": {"type":"string","label":{"zh":"代码可用性","en":"Code availability"},"description":"State the location and access conditions for custom code, if applicable."},
+    "author_contributions": {"type":"string","label":{"zh":"作者贡献","en":"Author contributions"},"description":"Identify each author's specific research and manuscript contributions."},
+    "competing_interests": {"type":"string","label":{"zh":"利益冲突","en":"Competing interests"},"description":"Declare each author's competing interests or their absence."},
+    "funding": {"type":"string","label":{"zh":"经费资助","en":"Funding"},"description":"State the funders and grant or contribution numbers."},
+    "independent_author_note": {"type":"string","label":{"zh":"独立研究者","en":"Unaffiliated author"},"description":"For an unaffiliated author, give their name, independent status, city and country."}
+  }
+}

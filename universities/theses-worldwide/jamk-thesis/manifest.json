@@ -1,0 +1,191 @@
+{
+  "id": "jamk-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "于韦斯屈莱应用科学大学本科及硕士论文",
+    "en": "Jamk University of Applied Sciences Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于于韦斯屈莱应用科学大学本科及硕士学位论文（芬兰语、英语）。OniScholar 社区模板。",
+    "en": "Bachelor’s and master’s theses at Jamk University of Applied Sciences in Finnish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Jamk Project Reporting Instructions §4, §6, §7 and Thesis Guide, 2026 reporting format",
+    "url": "https://help.jamk.fi/raportointiohje/en/7-appearance-of-the-thesis/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Select bachelor’s or master’s thesis.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "default": "bachelor"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select thesis language.",
+      "setup": true,
+      "options": [
+        "en",
+        "fi"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fi": {
+          "zh": "芬兰语",
+          "en": "Finnish"
+        }
+      },
+      "default": "en"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree programme"
+      },
+      "description": "Official programme name.",
+      "setup": true
+    },
+    "term": {
+      "type": "string",
+      "label": {
+        "zh": "提交月份与年份",
+        "en": "Submission date"
+      },
+      "description": "Month spelled out and year, e.g. November 2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "The English title is required for Finnish-taught programmes; complete the English abstract as well.",
+      "setup": false
+    },
+    "title_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语题名",
+        "en": "Finnish title"
+      },
+      "description": "Title of translated abstract.",
+      "setup": false
+    },
+    "keys_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "3–5 keywords for English abstract.",
+      "setup": false
+    },
+    "keys_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语关键词",
+        "en": "Finnish keywords"
+      },
+      "description": "3–5 keywords for Finnish abstract.",
+      "setup": false
+    },
+    "permission": {
+      "type": "string",
+      "label": {
+        "zh": "开放获取许可",
+        "en": "Open access permission"
+      },
+      "description": "Select actual publication permission.",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not entered"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      },
+      "default": "unspecified",
+      "setup": false
+    },
+    "signature_date": {
+      "type": "string",
+      "label": {
+        "zh": "签字日期",
+        "en": "Signature date"
+      },
+      "description": "For theses started from 1 Aug 2026, complete the declaration and sign the finished PDF. Enter signing date; a typed name is not valid.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fi",
+    "abstract-en",
+    "miscellaneous",
+    "declaration",
+    "glossary",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "declaration",
+      "miscellaneous"
+    ],
+    "privateParams": [
+      "signature_date"
+    ]
+  },
+  "requires": "0.18.4"
+}

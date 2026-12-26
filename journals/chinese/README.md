@@ -377,7 +377,7 @@
 | [《古地理学报》投稿稿](journal-of-palaeogeography-cn-submission) | Journal of Palaeogeography (Chinese Edition) Submission | Zotero 中文样式 | [中国石油大学官方投稿须知及2026年28卷5期正式原刊](https://www.cup.edu.cn/journal/tgxz/index.htm) |
 | [古汉语研究](ancient-chinese-language-studies-cn-submission) | Research in Ancient Chinese Language | `chicago-author-date` | [湖南师范大学《古汉语研究》稿约](https://sdwxy.hunnu.edu.cn/info/1020/1149.htm) |
 | [《古脊椎动物学报（中英文）》投稿论文](vertebrata-palasiatica-submission) | Vertebrata PalAsiatica Submission | Zotero 中文样式 | [官方投稿指南（2021-03-30）、2021-11-18论文模板与基本参考文献格式](https://www.vertpala.ac.cn/CN/column/column3.shtml) |
-| [古生物学报投稿论文](acta-palaeontologica-sinica-cn-submission) | Acta Palaeontologica Sinica Submission | Zotero 中文样式 | [《古生物学报》官方2020征稿简则及2021稿件格式Word](http://gswxb.cnjournals.cn/gswxb/site/menu/2009093095442001) |
+| [古生物学报投稿论文](acta-palaeontologica-sinica-cn-submission) | Acta Palaeontologica Sinica Submission | Zotero 中文样式 | [《古生物学报》官方当前投稿指南（ScienceEngine），原2020征稿简则及2021稿件格式示例](https://www.sciengine.com/ActaPalaSin/authorCenter) |
 | [固体火箭技术投稿论文](journal-of-solid-rocket-technology-cn-submission) | Journal of Solid Rocket Technology Chinese Submission | Zotero 中文样式 | [《固体火箭技术》官网下载中心现行中文论文模板](https://gthjjs.spacejournal.cn/news/exportNewFile?id=495) |
 | [《固体力学学报》投稿稿](chinese-journal-of-solid-mechanics-cn-submission) | Chinese Journal of Solid Mechanics Submission | `chinese-gb7714-2005-numeric` | [2021年4月13日官网投稿格式Word及编辑部投稿须知](https://amss.hust.edu.cn/) |
 | [《故宫博物院院刊》中文投稿稿](palace-museum-journal-cn-submission) | Palace Museum Journal — Chinese Manuscript | Zotero 中文样式 | [《故宫博物院院刊》来稿规范及官方 DOCX](https://ggbw.cbpt.cnki.net/EditorCN/PromptPageInfo.aspx?c=3&t=v) |

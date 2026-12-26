@@ -130,18 +130,22 @@
     set text(size:10pt)
     set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
     if has(manual){manual}
-    let western=("en","de","fr","es","it","pt","nl","sv","da","no","fi","pl","cs","sk","el")
-    let group(e)={
-      let code=e.lang.split("-").first()
-      if code=="zh"{0}
-      else if code=="ja"{1}
-      else if code in western{2}
-      else if code=="ru"{3}
-      else{4}
-    }
-    let sequence=entries.sorted(key:e=>(group(e),e.order))
-    if sequence.len()>0{
-      oni-bib-default(mode:"hanging",entries:sequence,hanging-indent:2em,leading:5pt,entry-spacing:5pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:5pt,entry-spacing:5pt)
+    }else{
+      let western=("en","de","fr","es","it","pt","nl","sv","da","no","fi","pl","cs","sk","el")
+      let group(e)={
+        let code=e.lang.split("-").first()
+        if code=="zh"{0}
+        else if code=="ja"{1}
+        else if code in western{2}
+        else if code=="ru"{3}
+        else{4}
+      }
+      let sequence=entries.sorted(key:e=>(group(e),e.order))
+      if sequence.len()>0{
+        oni-bib-default(mode:"hanging",entries:sequence,hanging-indent:2em,leading:5pt,entry-spacing:5pt)
+      }
     }
   }
 }

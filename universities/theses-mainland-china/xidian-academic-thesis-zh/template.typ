@@ -284,7 +284,7 @@
       part("1",[基本情况],"biography")
       part("2",[教育背景],"education")
       if ("research-papers","research-patents","research-projects-awards").any(k=>k in slots){
-        heading([3. #results],level:2,numbering:none,outlined:false)
+        heading([3\. #results],level:2,numbering:none,outlined:false)
         part("3.1",[发表学术论文],"research-papers")
         part("3.2",[申请（授权）专利],"research-patents")
         part("3.3",[参与科研项目及获奖],"research-projects-awards")

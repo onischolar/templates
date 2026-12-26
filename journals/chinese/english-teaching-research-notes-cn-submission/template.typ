@@ -73,18 +73,20 @@
   let manual=(slots.at("bib_manual", default: none))
   if p(manual) or slots.bib_entries.len()>0{
     block(sticky:true,above:8pt,below:3pt,text(weight:"bold",[参考文献：]))
+    if slots.bib_entries.any(e=>e.label!=none) and p(manual){render-bib(manual,size:10.5pt,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:1.8em)}
     if slots.bib_entries.len()>0{
       let sorted=slots.bib_entries.sorted(key:e=>e.order)
-      let entries=sorted.filter(e=>e.lang!="zh")+sorted.filter(e=>e.lang=="zh")
+      let numeric=slots.bib_entries.any(e=>e.label!=none)
+      let entries=if numeric{slots.bib_entries}else{sorted.filter(e=>e.lang!="zh")+sorted.filter(e=>e.lang=="zh")}
       {
         set text(size:10.5pt)
         set par(first-line-indent:0pt,justify:false,leading:4.5pt,spacing:4.5pt)
         for (i,e) in entries.enumerate(){
-          grid(columns:(1.5em,1fr),column-gutter:.4em,align:left+top,text(str(i+1)+"."),[#par(e.body)#if e.target!=none{label(e.target)}])
+          grid(columns:(1.5em,1fr),column-gutter:.4em,align:left+top,if numeric{e.label}else{text(str(i+1)+".")},[#par(e.body)#if e.target!=none{label(e.target)}])
         }
       }
     }
-    if p(manual){render-bib(manual,size:10.5pt,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:1.8em)}
+    if p(manual) and not slots.bib_entries.any(e=>e.label!=none){render-bib(manual,size:10.5pt,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:1.8em)}
   }
   // Official Chinese sample does not require a bilingual abstract; render only if provided.
   if p(get("title_en")) or p(slot("abstract-en")) or meta.keywords_en_list.len()>0{

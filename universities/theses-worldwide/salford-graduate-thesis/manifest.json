@@ -1,0 +1,125 @@
+{
+  "id": "salford-graduate-thesis",
+  "name": {
+    "zh": "索尔福德大学研究学位论文",
+    "en": "University of Salford Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于索尔福德大学研究型硕士和博士学位论文的传统单卷格式。OniScholar 社区模板。",
+    "en": "Traditional single-volume research masters’ and doctoral theses at the University of Salford. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "2024/25 Code of Practice, Appendix 2 Regulations for the Form of Thesis, §§4–9; 2026/27 Code §7 refers to separate current Doctoral School Hub guide",
+    "url": "https://www.salford.ac.uk/sites/default/files/2024-09/FinalPGRCodeOfPractice2425.pdf"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "abstract",
+    "additional_material",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy (PhD)",
+        "Master of Philosophy (MPhil)",
+        "Master of Research (MRes)",
+        "Master of Science by Research (MSc)",
+        "Master of Laws by Research (LLM)",
+        "Professional Doctorate (DProf)",
+        "Doctor of Musical Arts (DMA)",
+        "Doctor of Engineering (EngD)"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy (PhD)": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy (PhD)"
+        },
+        "Master of Philosophy (MPhil)": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy (MPhil)"
+        },
+        "Master of Research (MRes)": {
+          "zh": "研究硕士",
+          "en": "Master of Research (MRes)"
+        },
+        "Master of Science by Research (MSc)": {
+          "zh": "理学研究硕士",
+          "en": "Master of Science by Research (MSc)"
+        },
+        "Master of Laws by Research (LLM)": {
+          "zh": "法学研究硕士",
+          "en": "Master of Laws by Research (LLM)"
+        },
+        "Professional Doctorate (DProf)": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate (DProf)"
+        },
+        "Doctor of Musical Arts (DMA)": {
+          "zh": "音乐艺术博士",
+          "en": "Doctor of Musical Arts (DMA)"
+        },
+        "Doctor of Engineering (EngD)": {
+          "zh": "工程博士",
+          "en": "Doctor of Engineering (EngD)"
+        }
+      },
+      "default": "Doctor of Philosophy (PhD)",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "For example, 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    }
+  }
+}

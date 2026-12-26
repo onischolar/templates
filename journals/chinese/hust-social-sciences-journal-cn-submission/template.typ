@@ -116,7 +116,7 @@
    }
  if named and has(s("acknowledgements")) {field("致谢：",s("acknowledgements"),z:9pt)}
  if slots.bibliography not in (none,[],[ ]) {
-  let ordered=slots-bib.sorted(key:e=>e.at("order",default:e.index))
+  let ordered=if slots-bib.any(e=>e.label!=none){slots-bib}else{slots-bib.sorted(key:e=>e.at("order",default:e.index))}
   block(breakable:false,above:8pt,{
    block(below:6pt,tx([参考文献],z:14pt,face:song))
    if slots.at("bib_manual", default: none)!=[]{slots.at("bib_manual", default: none)}

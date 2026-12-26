@@ -132,14 +132,14 @@
     }
     if named and filled(s("dedication")){front(tr([Dedication],[الإهداء]),s("dedication"))}
     if named and filled(s("acknowledgements")){front(tr([Acknowledgments],[الشكر والتقدير]),s("acknowledgements"))}
-    {
+    if filled(if ar{s("abstract")}else{s("abstract_ar")}) {
       set text(font:arabic-face,lang:"ar",dir:rtl,size:16pt)
       front([المستخلص],{
         let a=if ar{s("abstract")}else{s("abstract_ar")}
         if filled(a){set par(leading:0pt,spacing:0pt,first-line-indent:(amount:1cm,all:true));a}
       })
     }
-    {
+    if filled(if ar{s("abstract_en")}else{s("abstract")}) {
       set text(font:english-face,lang:"en",dir:ltr,size:14pt)
       front([Abstract],{
         let a=if ar{s("abstract_en")}else{s("abstract")}
@@ -157,8 +157,8 @@
     }
     if filled(s("symbols")){front(tr([List of Symbols],[قائمة الرموز]),s("symbols"))}
     if filled(s("abbreviations")){front(tr([Abbreviations],[قائمة الاختصارات]),s("abbreviations"))}
-    counter(page).update(0)
     pagebreak(weak:true)
+    counter(page).update(1)
   }
   set page(numbering:if has-body{"1"}else{none},header:if has-body{context align(if ar{left}else{right},counter(page).display("1"))}else{none},header-ascent:10mm,footer:none)
   set text(font:body-face,lang:lng,size:size,top-edge:size,bottom-edge:0pt)

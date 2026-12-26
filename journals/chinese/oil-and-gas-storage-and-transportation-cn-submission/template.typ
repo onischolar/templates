@@ -54,7 +54,7 @@
   },supplement:[节])
   show heading:set text(font:zh-serif,weight:"bold",size:10.5pt)
   show heading.where(level:1):set text(size:12pt)
-  show heading.where(level:4):set text(size:9pt,weight:"regular")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:9pt,weight:"regular")
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(above:3pt,below:3pt,sticky:true)
   show heading.where(level:1):it=>if intro and it.body==first.body {[]}else{it}

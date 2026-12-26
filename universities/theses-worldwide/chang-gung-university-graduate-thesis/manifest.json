@@ -1,0 +1,253 @@
+{
+  "id": "chang-gung-university-graduate-thesis",
+  "name": {
+    "zh": "長庚大學碩博士學位論文",
+    "en": "Chang Gung University Master’s Thesis and Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "適用於長庚大學碩博士學位論文及專業實務報告之校級共同格式。OniScholar 社群範本。",
+    "en": "Common university-wide format for master’s theses, doctoral dissertations and professional practice reports at Chang Gung University. A community template by OniScholar."
+  },
+  "lang": "zh-TW",
+  "category": "thesis",
+  "class": "thesis",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "長庚大學碩、博士學位論文（專業實務報告）格式規範（2025-09-05）",
+    "url": "https://www.cgu.edu.tw/academic/Subject/Detail/32073?isCms=true&nodeId=10875"
+  },
+  "slotOrder": [
+    "recommendation",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "work_type": {
+      "type": "string",
+      "label": {
+        "zh": "論文類型",
+        "en": "Work type"
+      },
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "report"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "學位論文",
+          "en": "Thesis/dissertation"
+        },
+        "report": {
+          "zh": "專業實務報告",
+          "en": "Professional practice report"
+        }
+      }
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "印製方式",
+        "en": "Edition"
+      },
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子檔",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "紙本（封面與封底）",
+          "en": "Print (front and back cover)"
+        }
+      }
+    },
+    "body_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文語言",
+        "en": "Body language"
+      },
+      "setup": true,
+      "default": "zh",
+      "options": [
+        "zh",
+        "en"
+      ],
+      "optionLabels": {
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "系所英文名",
+        "en": "Department in English"
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "Title in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "正式繳交時填寫完整英文題名。",
+        "en": "Enter the full English title for final submission."
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文名",
+        "en": "Author in English"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "setup": true,
+      "description": {
+        "zh": "填姓名及學位或職稱，例如陳教授 博士。",
+        "en": "Include the name and degree or academic title."
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC year and month"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如115年6月。",
+        "en": "For example, 115年6月."
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文名",
+        "en": "Advisor in English"
+      },
+      "setup": false
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "西元年月",
+        "en": "Gregorian date"
+      },
+      "setup": false,
+      "description": "例如 June 2026。"
+    },
+    "convener": {
+      "type": "string",
+      "label": {
+        "zh": "口試召集人",
+        "en": "Committee convener"
+      },
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee members"
+      },
+      "setup": false,
+      "description": {
+        "zh": "以分號分開各位委員姓名。",
+        "en": "Separate committee members’ names with semicolons."
+      }
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "系所主管",
+        "en": "Department chair"
+      },
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Defense date"
+      },
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_en",
+      "supervisor",
+      "supervisor_en",
+      "convener",
+      "committee",
+      "director",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "recommendation",
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

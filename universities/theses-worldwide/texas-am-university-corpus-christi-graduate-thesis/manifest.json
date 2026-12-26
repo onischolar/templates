@@ -1,0 +1,181 @@
+{
+  "id": "texas-am-university-corpus-christi-graduate-thesis",
+  "name": {
+    "zh": "得克萨斯农工大学科珀斯克里斯蒂分校硕博士学位论文",
+    "en": "Texas A&M University-Corpus Christi Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于得克萨斯农工大学科珀斯克里斯蒂分校硕士和博士学位论文的章式与分节式。OniScholar 社区模板。",
+    "en": "For Texas A&M University-Corpus Christi master’s theses and doctoral dissertations in chapter or section format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "TAMU-CC Graduate Education mandatory Chapter/Section templates (Spring 2023 annotated guides, current 2026 webpage) and formatting checklist 2025-02-17",
+    "url": "https://www.tamucc.edu/academics/graduate-education/dissertation-thesis.php"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis",
+      "description": "For official submission, follow the Graduate College’s mandatory template and approval procedure."
+    },
+    "structure": {
+      "type": "string",
+      "label": {
+        "zh": "论文组织",
+        "en": "Document structure"
+      },
+      "options": [
+        "chapter",
+        "section"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "章式",
+          "en": "Chapter method"
+        },
+        "section": {
+          "zh": "分节式",
+          "en": "Section method"
+        }
+      },
+      "default": "chapter",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Official program name.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month/year"
+      },
+      "description": "Example: May 2026.",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Prior degrees"
+      },
+      "description": "List one degree, institution, year per line. For foreign degrees, include country before year.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      },
+      "description": "Name and degree, as on the official approval page.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One name, degree per line, excluding the chair and graduate faculty representative.",
+      "setup": true
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席",
+        "en": "Co-chair"
+      },
+      "description": "Optional. Name and degree."
+    },
+    "graduate_representative": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院代表",
+        "en": "Graduate faculty representative"
+      },
+      "description": "Doctoral dissertations: enter representative name and degree."
+    },
+    "subheading_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "小节编号",
+        "en": "Subheading numbering"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "no": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "no"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee",
+      "cochair",
+      "graduate_representative"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

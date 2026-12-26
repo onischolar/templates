@@ -1,0 +1,131 @@
+{
+  "id": "nih-institutional-training-program-plan",
+  "name": {
+    "zh": "美国 NIH 机构研究培训计划申请附件",
+    "en": "NIH Institutional Research Training Program Plan Attachments"
+  },
+  "description": {
+    "zh": "适用于美国 NIH T 系列机构培训基金、使用 PHS 398 Research Training Program Plan 的国际培训及机构职业发展基金独立叙述附件。",
+    "en": "For separate narrative attachments in NIH institutional training (T), international training, and institutional career development applications using the PHS 398 Research Training Program Plan form."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NIH SF424 (R&R) Forms I G.420, revised December 2025; 2026 Page Limits and Format Attachments",
+    "url": "https://grants.nih.gov/grants/how-to-apply-application-guide/forms-i/general/g.420-phs-398-research-training-program-plan.htm"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "attachment": {
+      "type": "string",
+      "label": {
+        "zh": "附件",
+        "en": "Attachment"
+      },
+      "description": "Choose one independent PDF for upload; use the working draft to edit sections together. Follow the funding opportunity (NOFO).",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "program",
+        "conduct",
+        "reproducibility",
+        "leadership",
+        "progress",
+        "introduction",
+        "support",
+        "appendix",
+        "references"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "合并草稿",
+          "en": "Combined working draft"
+        },
+        "program": {
+          "zh": "项目计划",
+          "en": "Program Plan"
+        },
+        "conduct": {
+          "zh": "科研诚信培训",
+          "en": "Responsible Conduct of Research"
+        },
+        "reproducibility": {
+          "zh": "可重复性培训",
+          "en": "Enhancing Reproducibility"
+        },
+        "leadership": {
+          "zh": "共同负责人计划",
+          "en": "Multiple PD/PI Leadership Plan"
+        },
+        "progress": {
+          "zh": "续期进展报告",
+          "en": "Progress Report"
+        },
+        "introduction": {
+          "zh": "修订或重投简介",
+          "en": "Introduction to Application"
+        },
+        "support": {
+          "zh": "支持信",
+          "en": "Letters of Support"
+        },
+        "references": {
+          "zh": "参考文献",
+          "en": "Bibliography & References Cited"
+        },
+        "appendix": {
+          "zh": "附录（仅限获准材料）",
+          "en": "Appendix (permitted materials only)"
+        }
+      }
+    },
+    "program_type": {
+      "type": "string",
+      "label": {
+        "zh": "计划类型",
+        "en": "Program type"
+      },
+      "description": "Training follows G.420 A/B and a–g. Career development uses the specific NOFO's own headings in the body.",
+      "setup": true,
+      "default": "training",
+      "options": [
+        "training",
+        "career"
+      ],
+      "optionLabels": {
+        "training": {
+          "zh": "研究培训计划",
+          "en": "Training Program Plan"
+        },
+        "career": {
+          "zh": "机构职业发展",
+          "en": "Research Career Development Program Plan"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "background",
+    "abstract",
+    "administration",
+    "program-faculty",
+    "proposed-training",
+    "body",
+    "evaluation",
+    "candidates-retention",
+    "institution-environment",
+    "training-outcomes",
+    "conduct",
+    "reproducibility",
+    "leadership",
+    "progress-overview",
+    "trainee-progress",
+    "introduction",
+    "support-letters",
+    "appendix",
+    "bibliography"
+  ]
+}

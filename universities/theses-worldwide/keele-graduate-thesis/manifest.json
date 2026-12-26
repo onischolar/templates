@@ -1,0 +1,130 @@
+{
+  "id": "keele-graduate-thesis",
+  "name": {
+    "zh": "基尔大学研究学位论文",
+    "en": "Keele University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于基尔大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "MPhil, PhD and professional doctorate theses at Keele University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "PGR Examination Handbook v2.8 (July 2026) §§2.1, 3.2, 7.1; official title page v1.0 November 2025",
+    "url": "https://www.keele.ac.uk/media/keeleuniversity/sas/qa/currentpgrstudents/pgrcodeofpracticeguidancedocs/2026-07%20%28v2.8%29%20PGR%20Examination%20Handbook.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "publications",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy (PhD)",
+        "Master of Philosophy (MPhil)",
+        "Doctor of Medicine (DM)",
+        "Professional Doctorate",
+        "Doctor of Education (EdD)",
+        "Doctor of Business Administration (DBA)"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy (PhD)": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy (PhD)"
+        },
+        "Master of Philosophy (MPhil)": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy (MPhil)"
+        },
+        "Doctor of Medicine (DM)": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine (DM)"
+        },
+        "Professional Doctorate": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate"
+        },
+        "Doctor of Education (EdD)": {
+          "zh": "教育博士",
+          "en": "Doctor of Education (EdD)"
+        },
+        "Doctor of Business Administration (DBA)": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration (DBA)"
+        }
+      },
+      "default": "Doctor of Philosophy (PhD)",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "Use the submission month and year for examination, and Senate month and year for final library deposit.",
+      "setup": true
+    },
+    "font_kind": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "default": "serif",
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Body size"
+      },
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11pt",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12pt",
+          "en": "12 pt"
+        }
+      },
+      "default": "12",
+      "setup": true
+    }
+  }
+}

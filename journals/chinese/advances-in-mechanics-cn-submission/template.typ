@@ -106,12 +106,16 @@
   if exists(manual) or entries.len()>0 {
     heading(numbering:none)[参考文献]
     if exists(manual) {render-bib(manual,size:9pt,leading:4.5pt,entry-spacing:4.5pt)}
-    let lang-order(e)=("zh","ja","en","ru").position(x=>x==e.at("lang",default:"en"))
-    let sorted=entries.sorted(key:e=>{
-      let rank=lang-order(e)
-      (if rank==none{4}else{rank},e.at("order",default:e.index))
-    })
-    render-bib(oni-bib-default(mode:"hanging",entries:sorted),size:9pt,leading:4.5pt,entry-spacing:4.5pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      render-bib(oni-bib-default(mode:"hanging",entries:slots.bib_entries),size:9pt,leading:4.5pt,entry-spacing:4.5pt)
+    }else{
+      let lang-order(e)=("zh","ja","en","ru").position(x=>x==e.at("lang",default:"en"))
+      let sorted=entries.sorted(key:e=>{
+        let rank=lang-order(e)
+        (if rank==none{4}else{rank},e.at("order",default:e.index))
+      })
+      render-bib(oni-bib-default(mode:"hanging",entries:sorted),size:9pt,leading:4.5pt,entry-spacing:4.5pt)
+    }
   }
   let ens = au.filter(a=>exists(a.at("name_en",default:"")))
   if exists(m("title_en")) or exists(s("abstract-en")) or ens.len()>0 or meta.keywords_en_list.len()>0 {

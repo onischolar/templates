@@ -93,7 +93,7 @@
   set heading(numbering:if intro{(..ns)=>ns.pos().enumerate().map(((i,n))=>str(if i==0{n - 1}else{n})).join(".")}else{"1.1"})
   show heading:set text(font:cn,size:14pt,weight:"bold",top-edge:1em,bottom-edge:0pt)
   show heading.where(level:2):set text(size:10.5pt);show heading.where(level:3):set text(size:10.5pt)
-  show heading.where(level:4):set text(size:10.5pt,weight:"regular")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10.5pt,weight:"regular")
   show heading:set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt,justify:false)
   show heading:set block(sticky:true,above:7.8pt,below:5.1pt)
   set math.equation(numbering:"(1)",number-align:right)

@@ -1,0 +1,147 @@
+{
+  "id": "derby-graduate-thesis",
+  "name": {
+    "zh": "德比大学研究学位论文",
+    "en": "University of Derby Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于德比大学研究型硕士、博士学位论文及发表成果评析。OniScholar 社区模板。",
+    "en": "Research degree theses and published-work critical appraisals at the University of Derby. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Postgraduate Research Regulations, August 2024, §§6.5.4–6.5.11 and Appendix 2 (PDF linked by current regulations page)",
+    "url": "https://www.derby.ac.uk/media/derbyacuk/assets/organisation/academic-regulations/documents/PGR-Regs-2024-2025--Finalised.pdf"
+  },
+  "slotOrder": [
+    "dedication",
+    "abbreviations",
+    "declaration",
+    "ethical_approval",
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Education",
+        "Doctor of Business Administration",
+        "Professional Doctorate",
+        "Masters by Research"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "en": "Doctor of Philosophy",
+          "zh": "哲学博士"
+        },
+        "Master of Philosophy": {
+          "en": "Master of Philosophy",
+          "zh": "哲学硕士"
+        },
+        "Doctor of Education": {
+          "en": "Doctor of Education",
+          "zh": "教育博士"
+        },
+        "Doctor of Business Administration": {
+          "en": "Doctor of Business Administration",
+          "zh": "工商管理博士"
+        },
+        "Professional Doctorate": {
+          "en": "Professional Doctorate",
+          "zh": "专业博士"
+        },
+        "Masters by Research": {
+          "en": "Masters by Research",
+          "zh": "研究型硕士"
+        }
+      },
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, July 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "en": "College",
+        "zh": "学院"
+      },
+      "setup": true
+    },
+    "cover_year": {
+      "type": "string",
+      "label": {
+        "en": "Cover year",
+        "zh": "封面年份"
+      },
+      "description": "For example, 2026.",
+      "setup": true
+    },
+    "published_works": {
+      "type": "string",
+      "label": {
+        "en": "Published Works route",
+        "zh": "发表成果途径"
+      },
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "en": "No",
+          "zh": "否"
+        },
+        "yes": {
+          "en": "Yes",
+          "zh": "是"
+        }
+      },
+      "default": "no",
+      "setup": true
+    },
+    "bibliography_title": {
+      "type": "string",
+      "label": {
+        "en": "Reference list heading",
+        "zh": "书目标题"
+      },
+      "options": [
+        "References",
+        "Bibliography"
+      ],
+      "default": "References",
+      "optionLabels": {
+        "References": {
+          "en": "References",
+          "zh": "参考文献"
+        },
+        "Bibliography": {
+          "en": "Bibliography",
+          "zh": "书目"
+        }
+      }
+    }
+  }
+}

@@ -119,7 +119,7 @@
   show heading.where(level:1):it=>align(center,it)
   show heading.where(level:2):set text(size:14pt)
   show heading.where(level:3):set text(size:14pt)
-  show heading.where(level:4):set text(size:14pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:14pt)
   let chapter-num=n=>[#counter(heading).get().first()-#n]
   show figure.where(kind:table):set figure(supplement:if science{[Table]}else{[표]},numbering:if science{chapter-num}else{"1"})
   show figure.where(kind:image):set figure(supplement:if science{[Figure]}else{[그림]},numbering:if science{chapter-num}else{"1"})

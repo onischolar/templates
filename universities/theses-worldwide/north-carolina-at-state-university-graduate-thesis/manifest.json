@@ -1,0 +1,211 @@
+{
+  "id": "north-carolina-at-state-university-graduate-thesis",
+  "name": {
+    "zh": "北卡罗来纳农工州立大学硕博士学位论文",
+    "en": "North Carolina A&T State University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于北卡罗来纳农工州立大学硕士学位论文、博士学位论文及博士项目论文。OniScholar 社区模板。",
+    "en": "For North Carolina A&T State University master’s theses, doctoral dissertations and doctoral projects. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Graduate College current formatting guidelines (2026; Word template updated February 2026); Thesis and Dissertation Digital Handbook, revised May 2018",
+    "url": "https://hub.ncat.edu/policies/graduate/formatting-guidelines.php"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "options": [
+        "thesis",
+        "dissertation",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        },
+        "project": {
+          "zh": "博士项目",
+          "en": "Doctoral project"
+        }
+      },
+      "default": "thesis",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Official program or major.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Major professor"
+      },
+      "description": "Full name and title.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One member per line, not including major professor or department chair."
+    },
+    "department_chair": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Full name and title."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Graduate College dean"
+      },
+      "description": "Full name and title as officially listed."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year the document was completed.",
+      "setup": true
+    },
+    "heading_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "小节编号",
+        "en": "Subheading numbers"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "no": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "yes",
+      "setup": true
+    },
+    "figure_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure/table numbering"
+      },
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续",
+          "en": "Consecutive"
+        },
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        }
+      },
+      "default": "continuous",
+      "setup": true
+    },
+    "paragraph_alignment": {
+      "type": "string",
+      "label": {
+        "zh": "段落对齐",
+        "en": "Text alignment"
+      },
+      "options": [
+        "left",
+        "justified"
+      ],
+      "optionLabels": {
+        "left": {
+          "zh": "靠左",
+          "en": "Left aligned"
+        },
+        "justified": {
+          "zh": "两端对齐",
+          "en": "Justified"
+        }
+      },
+      "default": "left"
+    }
+  },
+  "slotOrder": [
+    "vita",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee",
+      "department_chair",
+      "dean"
+    ],
+    "privateSlots": [
+      "vita",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

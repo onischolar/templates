@@ -196,7 +196,7 @@
     }else{x}
   }
   if slots.bibliography!=none and slots.bibliography!=[]{
-    let labeled=slots.bib_entries.sorted(key: e => e.at("order", default: e.index)).enumerate().map(((i,r))=>(..r,label:[\[#(i + 1)\]]))
+    let labeled=if slots.bib_entries.any(e=>e.label!=none){slots.bib_entries}else{slots.bib_entries.sorted(key: e => e.at("order", default: e.index)).enumerate().map(((i,r))=>(..r,label:[\[#(i + 1)\]]))}
     title([参考文献],render-bib(slots.at("bib_manual", default: none)+oni-bib-default(mode:"hanging",entries:labeled),size:12pt,leading:10pt,entry-spacing:0pt))
   }
   if not anonymous and "publications" in slots{title([在读期间科研成果],text(size:10.5pt,slots.publications))}

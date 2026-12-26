@@ -130,10 +130,14 @@
     row(if en{[References]}else{[参考文献]},bold:true,a:center,sticky:true)
     let manual=slots.at("bib_manual",default:none)
     if has(manual){render-bib(manual,size:10.5pt,leading:5pt,hanging-indent:2em)}
-    let refs=slots.at("bib_entries",default:())
-    if refs.len()>0{
-      let sorted=refs.filter(e=>e.lang=="zh").sorted(key:e=>e.at("order",default:e.index))+refs.filter(e=>e.lang!="zh").sorted(key:e=>e.at("order",default:e.index))
-      render-bib(oni-bib-default(mode:"hanging",entries:sorted),size:10.5pt,leading:5pt,hanging-indent:2em)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      render-bib(oni-bib-default(mode:"hanging",entries:slots.bib_entries),size:10.5pt,leading:5pt,hanging-indent:2em)
+    }else{
+      let refs=slots.at("bib_entries",default:())
+      if refs.len()>0{
+        let sorted=refs.filter(e=>e.lang=="zh").sorted(key:e=>e.at("order",default:e.index))+refs.filter(e=>e.lang!="zh").sorted(key:e=>e.at("order",default:e.index))
+        render-bib(oni-bib-default(mode:"hanging",entries:sorted),size:10.5pt,leading:5pt,hanging-indent:2em)
+      }
     }
   }
 }

@@ -202,8 +202,10 @@
   }
   if slots.bibliography!=none and slots.bibliography!=[]{
     new();heading([参考文献],numbering:none)
-    let entries=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
-    let labeled=entries.enumerate().map(((i,e))=>e+(label:[\[#(i + 1)\]],))
+    let raw=slots.bib_entries
+    let numeric=raw.any(e=>e.label!=none)
+    let entries=if numeric{raw}else{raw.sorted(key:e=>e.at("order",default:e.index))}
+    let labeled=if numeric{entries}else{entries.enumerate().map(((i,e))=>e+(label:[\[#(i + 1)\]],))}
     render-bib([#slots.at("bib_manual", default: none)#oni-bib-default(mode:"grid",entries:labeled)],size:10.5pt,leading:9.5pt,entry-spacing:0pt)
   }
   let ack()=if not blind and "acknowledgements" in slots{

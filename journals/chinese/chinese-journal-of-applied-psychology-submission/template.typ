@@ -91,9 +91,13 @@
   if has(manual) or entries.len()>0{
     heading(numbering:none)[#label([参考文献],[References])]
     if has(manual){set par(first-line-indent:0pt);manual}
-    let sorted=entries.sorted(key:e=>e.order)
-    let ordered=sorted.filter(e=>e.lang=="zh")+sorted.filter(e=>e.lang!="zh")
-    oni-bib-default(mode:"hanging",entries:ordered,hanging-indent:2em,leading:6pt,entry-spacing:6pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:6pt,entry-spacing:6pt)
+    }else{
+      let sorted=entries.sorted(key:e=>e.order)
+      let ordered=sorted.filter(e=>e.lang=="zh")+sorted.filter(e=>e.lang!="zh")
+      oni-bib-default(mode:"hanging",entries:ordered,hanging-indent:2em,leading:6pt,entry-spacing:6pt)
+    }
   }
   if not meta.is_blind{
     if has(m("author_bio")){row([#label([作者简介：],[Author biography:]) #m("author_bio")],size:10.5pt)}

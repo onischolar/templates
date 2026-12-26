@@ -57,14 +57,15 @@
   }
   set heading(numbering:"1.1",supplement:[节])
   show heading:set text(font:zh-serif,size:10.5pt,weight:"bold")
-  show heading:set par(first-line-indent:0pt,leading:9.5pt,spacing:9.5pt,justify:false)
-  show heading:set block(sticky:true,above:9.5pt,below:9.5pt)
+  show heading.where(level:1).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set par(first-line-indent:0pt,leading:9.5pt,spacing:9.5pt,justify:false)
+  show heading.where(level:1).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(sticky:true,above:9.5pt,below:9.5pt)
   show heading.where(level:1): it => {
     if it.body in ([引言],[前言],[绪论]) {
       counter(heading).update(0)
       block(width:100%,sticky:true,above:9.5pt,below:9.5pt,it.body)
     } else {it}
   }
+  show heading.where(level:2).or(heading.where(level:3)):it=>context strong[#if it.numbering!=none {numbering(it.numbering,..counter(heading).at(it.location()));h(.25em)}#it.body　]
   set figure(numbering:"1",gap:4pt)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])

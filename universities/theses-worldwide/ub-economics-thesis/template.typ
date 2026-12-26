@@ -222,7 +222,7 @@
   set heading(numbering:if bachelor{"I.1.1."}else{"1.1."})
   show heading.where(level:2):set text(size:if bachelor{12pt}else{13pt})
   show heading.where(level:3):set text(size:12pt,weight:if bachelor{"regular"}else{"bold"},style:if bachelor{"italic"}else{"normal"})
-  show heading.where(level:4):set text(size:12pt,weight:"regular",style:"italic")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt,weight:"regular",style:"italic")
   show footnote.entry:set text(size:if bachelor{size - 3pt}else if master{8pt}else{10pt})
   show footnote.entry:set par(leading:1.5pt,spacing:1.5pt,first-line-indent:0pt)
   set footnote.entry(clearance:pitch)

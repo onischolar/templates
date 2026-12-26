@@ -80,7 +80,11 @@
       (if rank==none{4}else{rank},e.at("order",default:e.index))
     })
     if ok(manual){render-bib(manual,size:10.5pt,leading:5.5pt)}
-    render-bib(oni-bib-default(mode:"hanging",entries:sorted),size:10.5pt,leading:5.5pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      render-bib(oni-bib-default(mode:"hanging",entries:slots.bib_entries),size:10.5pt,leading:5.5pt)
+    }else{
+      render-bib(oni-bib-default(mode:"hanging",entries:sorted),size:10.5pt,leading:5.5pt)
+    }
   }
   if ok(get("title_en")){row(get("title_en"),font:latin-serif,fs:15pt,pitch:21pt,weight:"bold",where:center,sticky:true)}
   let en=au.filter(a=>ok(a.at("name_en",default:"")))

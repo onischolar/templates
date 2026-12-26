@@ -1,0 +1,122 @@
+{
+  "id": "bradford-graduate-thesis",
+  "name": {
+    "zh": "布拉德福德大学研究学位论文",
+    "en": "University of Bradford Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于布拉德福德大学研究型硕士和博士学位论文的单卷格式。OniScholar 社区模板。",
+    "en": "Single-volume PhD, MPhil and professional doctorate theses at the University of Bradford. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Regulation 10 (2025/26), §§19–20; University sample layout 2014, archived copy",
+    "url": "https://www.bradford.ac.uk/__data/assets/file/0018/44091/Amended-Regulation-10-Final-202526.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "publications",
+    "declaration",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Business Administration",
+        "Professional Doctorate"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Business Administration": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration"
+        },
+        "Professional Doctorate": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate"
+        }
+      },
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "首次提交年",
+        "en": "Year of first submission"
+      },
+      "description": "Enter the year of the original submission before the viva, e.g. 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty and school"
+      },
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Use the approved subtitle (up to 30 words) and expand any acronyms in the main title."
+    },
+    "abstract_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "关键词",
+        "en": "Keywords"
+      },
+      "description": "Up to ten approved index keywords, separated by commas."
+    }
+  }
+}

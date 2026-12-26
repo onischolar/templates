@@ -116,7 +116,7 @@
     let west=entries.filter(e=>e.lang not in ("zh","ja")).sorted(key:order)
     let east=entries.filter(e=>e.lang in ("zh","ja")).sorted(key:order)
     let ordered=west+east
-    let numbered=ordered.enumerate().map(((i,e))=>{let v=e;v.insert("label",[ #str(i+1).]);v})
+    let numbered=if entries.any(e=>e.label!=none){entries}else{ordered.enumerate().map(((i,e))=>{let v=e;v.insert("label",[ #str(i+1).]);v})}
     oni-bib-default(mode:"hanging",entries:numbered,hanging-indent:2em,leading:7pt,entry-spacing:7pt)
   }
   if has(s("appendix")){heading(numbering:none,if en{[Appendix]}else{[附錄]});s("appendix")}

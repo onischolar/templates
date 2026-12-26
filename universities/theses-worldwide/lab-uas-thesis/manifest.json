@@ -1,0 +1,198 @@
+{
+  "id": "lab-uas-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "harvard-cite-them-right",
+  "name": {
+    "zh": "LAB应用科学大学本科及硕士论文",
+    "en": "LAB University of Applied Sciences Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于LAB应用科学大学本科及硕士学位论文（芬兰语及英语）。OniScholar 社区模板。",
+    "en": "Bachelor’s and master’s theses at LAB University of Applied Sciences in Finnish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "LAB Thesis report templates and Bachelor’s/Master’s thesis guidebooks 2026",
+    "url": "https://elab.lab.fi/en/completing-studies/theses/thesis-bachelors-degree"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Select bachelor’s or master’s thesis.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "default": "bachelor"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select thesis language.",
+      "setup": true,
+      "options": [
+        "en",
+        "fi"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fi": {
+          "zh": "芬兰语",
+          "en": "Finnish"
+        }
+      },
+      "default": "en"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree programme"
+      },
+      "description": "Official programme name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Approval year.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "For a Finnish-language thesis, enter the English title and complete the English abstract.",
+      "setup": false
+    },
+    "title_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语题名",
+        "en": "Finnish title"
+      },
+      "description": "Title of translated abstract.",
+      "setup": false
+    },
+    "keys_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "3–5 keywords for English abstract.",
+      "setup": false
+    },
+    "keys_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语关键词",
+        "en": "Finnish keywords"
+      },
+      "description": "3–5 keywords for Finnish abstract.",
+      "setup": false
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree and field of study; e.g. Bachelor of Engineering, Mechanical Engineering.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "委托单位",
+        "en": "Commissioning organization"
+      },
+      "description": "Optional client or commissioning institution.",
+      "setup": false
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "是否使用 AI",
+        "en": "Use of AI"
+      },
+      "description": "Report actual use. AI disclosure is required for final submission; provide tool details and responsibility declaration in the AI statement.",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "使用",
+          "en": "Used"
+        },
+        "no": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not entered"
+        }
+      },
+      "default": "unspecified",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "ai-statement",
+    "abstract",
+    "abstract-fi",
+    "abstract-en",
+    "glossary",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "ai-statement"
+    ],
+    "privateParams": [
+      "partner"
+    ]
+  },
+  "requires": "0.18.4"
+}

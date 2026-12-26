@@ -1,0 +1,308 @@
+{
+  "id": "yuan-ze-university-graduate-thesis",
+  "name": {
+    "zh": "元智大學碩博士學位論文",
+    "en": "Yuan Ze University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "適用於元智大學碩士及博士學位論文。OniScholar 社群範本。",
+    "en": "For master’s and doctoral theses at Yuan Ze University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "元智大學教務處研究所學位論文格式規範條例（2023.11.23修訂，2026年現行）及電子檔轉檔說明",
+    "url": "https://www.yzu.edu.tw/admin/aa/index.php/tw/2016-01-14-06-58-46/2017-04-13-06-25-12/98-2016-03-23-06-06-30"
+  },
+  "slotOrder": [
+    "approval",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "論文別",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所名稱",
+        "en": "Department"
+      },
+      "setup": true,
+      "description": {
+        "zh": "填寫校方正式系所名。",
+        "en": "Use the official department or institute name."
+      }
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "系所英文名",
+        "en": "Department in English"
+      },
+      "setup": true,
+      "description": "填英文系所全稱，例如 Department of Applied Economics。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "Title in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "正式繳交需中、英文題名。",
+        "en": "English thesis title is required for the final submission."
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC year and month"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如115年1月。",
+        "en": "For example, 115年1月."
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "西元年月",
+        "en": "Date in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如 January 2026。",
+        "en": "For example, January 2026."
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "研究生英文姓名",
+        "en": "Student name in English"
+      },
+      "setup": false
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文姓名",
+        "en": "Advisor name in English"
+      },
+      "setup": false
+    },
+    "line_height": {
+      "type": "string",
+      "label": {
+        "zh": "英文行距",
+        "en": "English spacing"
+      },
+      "setup": false,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "2倍",
+          "en": "Double spaced"
+        }
+      }
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "學位英文名稱",
+        "en": "Degree in English"
+      },
+      "setup": false,
+      "description": {
+        "zh": "例如 Master of Engineering。",
+        "en": "For example, Master of Engineering."
+      }
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "專業英文名稱",
+        "en": "Major in English"
+      },
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee"
+      },
+      "setup": false,
+      "description": {
+        "zh": "召集人置首，姓名及職稱用分號分隔。",
+        "en": "Chair first; separate names and titles with semicolons."
+      }
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "系所主管",
+        "en": "Department head"
+      },
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Defense date"
+      },
+      "setup": false
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "章節編號",
+        "en": "Heading numbering"
+      },
+      "setup": true,
+      "default": "chapter",
+      "options": [
+        "chapter",
+        "numeric"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "第一章、第一節",
+          "en": "Chinese chapter and section"
+        },
+        "numeric": {
+          "zh": "一、及1-1",
+          "en": "Numeric sections"
+        }
+      }
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "繳交版式",
+        "en": "Submission edition"
+      },
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子檔（無審定書）",
+          "en": "Electronic (no certificate)"
+        },
+        "print": {
+          "zh": "紙本（含審定書）",
+          "en": "Print (with certificate)"
+        }
+      }
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "學院英文名稱",
+        "en": "College in English"
+      },
+      "setup": false
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "學號",
+        "en": "Student ID"
+      },
+      "setup": false
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "學年度學期",
+        "en": "Academic year and term"
+      },
+      "setup": false,
+      "description": {
+        "zh": "例如115學年度第1學期。",
+        "en": "For example, Semester 1, academic year 115."
+      }
+    },
+    "approval_note": {
+      "type": "string",
+      "label": {
+        "zh": "審定書",
+        "en": "Approval certificate"
+      },
+      "setup": false,
+      "description": {
+        "zh": "紙本可在approval區塊插入簽妥的審定書；電子檔不印，以保護個資。",
+        "en": "Insert the signed certificate in the print approval slot; it is excluded from electronic copies for privacy."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_en",
+      "supervisor",
+      "supervisor_en",
+      "student_id",
+      "committee",
+      "director",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

@@ -113,7 +113,7 @@
   show heading.where(level:2):set text(size:14pt,weight:"regular")
   show heading.where(level:2):set block(above:12pt,below:22.5pt,sticky:true)
   show heading.where(level:3):set text(size:12pt)
-  show heading.where(level:4):set text(size:12pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt)
   show figure:set block(above:8pt,below:8pt)
   show figure.where(kind:table):set figure(supplement:[Tableau],numbering:n=>numbering("1.1",counter(heading).get().first(),n))
   show figure.where(kind:image):set figure(supplement:[Figure],numbering:n=>numbering("1.1",counter(heading).get().first(),n))

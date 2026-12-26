@@ -1,0 +1,22 @@
+{
+  "id":"ceur-workshop-proceedings-submission",
+  "name":{"zh":"CEUR Workshop Proceedings 会议论文","en":"CEUR Workshop Proceedings Paper"},
+  "description":{"zh":"适用于 CEUR Workshop Proceedings（CEURART）计算机科学会议与研讨会的单栏论文。","en":"For single-column computer science workshop and conference papers using the CEURART proceedings format."},
+  "class":"article",
+  "category":"journal",
+  "lang":"en-US",
+  "citationStyle":"elsevier-with-titles",
+  "reference":{"label":"CEUR-WS How to Submit, CEURART official July 2026 package (19 July 2026 sample and LibreOffice template)","url":"https://ceur-ws.org/HOWTOSUBMIT.html"},
+  "requires":"0.18.4",
+  "params":{
+    "event_name":{"type":"string","label":{"zh":"会议及日期地点","en":"Event and dates"},"description":"Full event name, dates and city as given by proceedings editors.","setup":true},
+    "copyright_year":{"type":"string","label":{"zh":"版权年份","en":"Copyright year"},"description":"Year of paper production, usually the event year.","setup":true},
+    "copyright_type":{"type":"string","label":{"zh":"版权类型","en":"Copyright type"},"description":"Select the required author, Crown or US government copyright clause.","default":"author","options":["author","crown","us-government"],"optionLabels":{"author":{"zh":"作者版权","en":"Author copyright"},"crown":{"zh":"王室版权","en":"Crown copyright"},"us-government":{"zh":"美国政府作品","en":"US government work"}}},
+    "subtitle":{"type":"string","label":{"zh":"副题名","en":"Subtitle"},"description":"Optional subtitle as listed in the proceedings."},
+    "title_note":{"type":"string","label":{"zh":"题名注","en":"Title note"},"description":"Optional title footnote for the article."},
+    "equal_contribution":{"type":"string","label":{"zh":"共同贡献者","en":"Equal contributors"},"description":"Names of equal contributors, separated by commas."},
+    "generative_ai_declaration":{"type":"string","label":{"zh":"生成式 AI 声明","en":"Generative AI declaration"},"description":"Declare tools and purposes, or state if no generative AI was used. Do not omit in the final manuscript."}
+  },
+  "slotOrder":["abstract","body","acknowledgements","bibliography","appendix"],
+  "review":{"privateFields":["title_note","equal_contribution"],"privateSlots":["acknowledgements"]}
+}

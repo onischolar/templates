@@ -95,9 +95,13 @@
   if has(manual) or refs.len()>0{
     row([参考文献 (References)],font:zh-strong,bold:true,a:left,sticky:true)
     if has(manual){render-bib(manual,size:10.5pt,leading:5pt,hanging-indent:2em); parbreak()}
-    {
-      let ordered=refs.filter(e=>e.lang=="zh").sorted(key:e=>e.at("order",default:e.index))+refs.filter(e=>e.lang!="zh").sorted(key:e=>e.at("order",default:e.index))
-      render-bib(oni-bib-default(entries:ordered,mode:"hanging"),size:10.5pt,leading:5pt,hanging-indent:2em)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      render-bib(oni-bib-default(entries:slots.bib_entries,mode:"hanging"),size:10.5pt,leading:5pt,hanging-indent:2em)
+    }else{
+      {
+        let ordered=refs.filter(e=>e.lang=="zh").sorted(key:e=>e.at("order",default:e.index))+refs.filter(e=>e.lang!="zh").sorted(key:e=>e.at("order",default:e.index))
+        render-bib(oni-bib-default(entries:ordered,mode:"hanging"),size:10.5pt,leading:5pt,hanging-indent:2em)
+      }
     }
   }
   if has(s("appendix")){s("appendix")}

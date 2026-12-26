@@ -61,7 +61,7 @@
   show heading.where(level:1):set text(size:if en{12pt}else{16pt})
   show heading.where(level:1):set align(center)
   show heading.where(level:3):set text(size:12pt)
-  show heading.where(level:4):set text(size:12pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt)
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(width:100%,above:12pt,below:12pt,sticky:true)
   show quote.where(block:true):it=>block(width:100%,inset:(left:if en{.5in}else{3em}),above:6pt,below:6pt,{
@@ -92,7 +92,11 @@
   if has(s("tables")){s("tables")}
   if has(s("notes")){s("notes")}
   let manual=s("bib_manual")
-  if en{
+  if en and slots.bib_entries.any(e=>e.label!=none){
+    row([References],font:latin-serif,size:16pt,weight:"bold",pos:center,sticky:true)
+    if has(manual){manual}
+    oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:6pt,entry-spacing:6pt)
+  }else if en{
     if has(manual){footnote(manual)}
   }else{
     let entries=s("bib_entries")
@@ -111,12 +115,16 @@
       pagebreak(weak:true)
       row([徵引書目],size:16pt,weight:"bold",pos:center,sticky:true)
       if has(manual){manual}
+      if slots.bib_entries.any(e=>e.label!=none){
+        oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:6pt,entry-spacing:6pt)
+      }else{
       if trad.len()>0{row([〔傳統文獻〕],size:14pt,weight:"bold",sticky:true);bib-group(trad)}
       if near.len()>0{
         row([〔近人論著〕],size:14pt,weight:"bold",sticky:true)
         bib-group(near.filter(e=>e.lang=="zh"))
         bib-group(near.filter(e=>e.lang=="ja"))
         bib-group(near.filter(e=>e.lang!="zh" and e.lang!="ja"))
+      }
       }
     }
     if has(s("selected-bibliography")){

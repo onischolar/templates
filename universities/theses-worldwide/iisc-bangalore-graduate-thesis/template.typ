@@ -102,7 +102,7 @@
   show heading.where(level: 1): set heading(hanging-indent: 0pt)
   show heading.where(level: 1): set block(below: 18pt)
   show heading.where(level: 3): set text(size: 14pt)
-  show heading.where(level: 4): set text(size: 12pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)): set text(size: 12pt)
   let front(h, c, listed: true) = {
     pagebreak(weak: true)
     v(24mm)

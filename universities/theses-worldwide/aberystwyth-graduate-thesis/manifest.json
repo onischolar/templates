@@ -1,0 +1,188 @@
+{
+  "id": "aberystwyth-graduate-thesis",
+  "name": {
+    "zh": "阿伯里斯特威斯大学研究学位论文",
+    "en": "Aberystwyth University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于阿伯里斯特威斯大学英文单卷研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "English-language single-volume research masters’ and doctoral theses at Aberystwyth University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Procedure for Submission of Theses for Examination, October 2023 PDF currently linked, Presentation of Theses and mandatory declarations",
+    "url": "https://www.aber.ac.uk/en/academic-registry/students/pg-issues/research/theses-sub-proc/"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "additional_material",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy (PhD)",
+        "Master of Philosophy (MPhil)",
+        "LLM (Research)",
+        "Professional Doctorate (DProf)",
+        "Doctor of Agriculture (DAg)"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy (PhD)": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy (PhD)"
+        },
+        "Master of Philosophy (MPhil)": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy (MPhil)"
+        },
+        "LLM (Research)": {
+          "zh": "法律研究硕士",
+          "en": "LLM (Research)"
+        },
+        "Professional Doctorate (DProf)": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate (DProf)"
+        },
+        "Doctor of Agriculture (DAg)": {
+          "zh": "农业博士",
+          "en": "Doctor of Agriculture (DAg)"
+        }
+      },
+      "default": "Doctor of Philosophy (PhD)",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, July 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "论文字数",
+        "en": "Word count"
+      },
+      "description": "Enter the official thesis word count, excluding appendices and references."
+    },
+    "signed_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signed date"
+      },
+      "description": "Enter your actual date of signing. Sign all applicable declarations yourself."
+    },
+    "originality_statement": {
+      "type": "string",
+      "label": {
+        "zh": "声明原文",
+        "en": "Declaration wording"
+      },
+      "description": "Copy the exact DECLARATION text from the mandatory university form unchanged."
+    },
+    "investigation_statement": {
+      "type": "string",
+      "label": {
+        "zh": "声明一原文",
+        "en": "Statement 1 wording"
+      },
+      "description": "Copy the exact STATEMENT 1 text from the mandatory university form, including the correction note if applicable."
+    },
+    "correction_note": {
+      "type": "string",
+      "label": {
+        "zh": "校订说明原文",
+        "en": "Correction note"
+      },
+      "description": "Paste the official correction-services explanatory note, if separate."
+    },
+    "access_statement": {
+      "type": "string",
+      "label": {
+        "zh": "声明二原文",
+        "en": "Statement 2 wording"
+      },
+      "description": "Paste the exact official STATEMENT 2 wording. Sign it only if unrestricted access applies."
+    },
+    "embargo_statement": {
+      "type": "string",
+      "label": {
+        "zh": "延迟公开声明",
+        "en": "Bar-on-access wording"
+      },
+      "description": "Paste the alternative official STATEMENT 2 wording unchanged; only sign this section if a bar on access is approved."
+    },
+    "access_mode": {
+      "type": "string",
+      "label": {
+        "zh": "公开方式",
+        "en": "Access mode"
+      },
+      "options": [
+        "open",
+        "embargo"
+      ],
+      "default": "open",
+      "optionLabels": {
+        "open": {
+          "zh": "公开",
+          "en": "Open access"
+        },
+        "embargo": {
+          "zh": "批准限制",
+          "en": "Approved bar"
+        }
+      }
+    }
+  }
+}

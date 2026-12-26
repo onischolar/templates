@@ -100,14 +100,14 @@
     if named and has(slot("acknowledgements")){
       front(tr([Acknowledgements],[الشكر والتقدير]),{set text(size:if ar{14pt}else{12pt});set par(first-line-indent:(amount:1cm,all:true),justify:true);slot("acknowledgements")})
     }
-    {
+    if has(if ar{slot("abstract")}else{slot("abstract_ar")}) {
       set text(font:ar-face,lang:"ar",dir:rtl,size:14pt,top-edge:14pt)
       front([مستخلص الرسالة باللغة العربية],{
         set par(first-line-indent:(amount:1cm,all:true),leading:0pt,spacing:0pt,justify:true)
         if ar{slot("abstract")}else{slot("abstract_ar")}
       })
     }
-    {
+    if has(if ar{slot("abstract_en")}else{slot("abstract")}) {
       set text(font:latin-serif,lang:"en",dir:ltr,size:12pt,top-edge:12pt)
       front([Abstract],{
         set par(first-line-indent:(amount:1cm,all:true),leading:0pt,spacing:0pt,justify:true)

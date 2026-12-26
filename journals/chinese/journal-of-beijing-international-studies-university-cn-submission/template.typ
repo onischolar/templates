@@ -146,9 +146,13 @@
   if sorted.len() > 0 or has(manual) {
     block(sticky: true, above: 10pt, below: 6pt, text(font: zh-strong)[参考文献：])
     if has(manual) { render-bib(manual, size: 10.5pt, leading: 4.5pt, hanging-indent: 2em) }
-    if sorted.len() > 0 {
-      let numbered = sorted.enumerate().map(((i,e)) => e + (label: [［#(i+1)］],))
-      render-bib(oni-bib-default(mode: "hanging", entries: numbered), size: 10.5pt, leading: 4.5pt, hanging-indent: 2em)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      render-bib(oni-bib-default(mode: "hanging",entries:slots.bib_entries), size: 10.5pt, leading: 4.5pt, hanging-indent: 2em)
+    }else{
+      if sorted.len() > 0 {
+        let numbered = sorted.enumerate().map(((i,e)) => e + (label: [［#(i+1)］],))
+        render-bib(oni-bib-default(mode: "hanging", entries: numbered), size: 10.5pt, leading: 4.5pt, hanging-indent: 2em)
+      }
     }
   }
   if named {

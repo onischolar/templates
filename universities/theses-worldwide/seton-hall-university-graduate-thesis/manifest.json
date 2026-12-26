@@ -1,0 +1,192 @@
+{
+  "id": "seton-hall-university-graduate-thesis",
+  "name": {
+    "zh": "西东大学硕博士学位论文与毕业研究项目",
+    "en": "Seton Hall University Thesis, Dissertation and Scholarly Project"
+  },
+  "description": {
+    "zh": "适用于西东大学按图书馆统一基本格式提交的硕士、博士学位论文及毕业研究项目。OniScholar 社区模板。",
+    "en": "For Seton Hall University theses, dissertations and scholarly projects using the Libraries’ basic format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Seton Hall University Libraries Basic Style Guidelines and current dissertation/thesis/final project checklist and front-matter Word templates, December 2026",
+    "url": "https://library.shu.edu/dissertations-services/guidelines"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "project": {
+          "zh": "研究项目",
+          "en": "Scholarly project"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree name, e.g. Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Program title, e.g. Computer Science.",
+      "setup": false
+    },
+    "academic_college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official college name for the approval page.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation"
+      },
+      "description": "Degree year, e.g. 2026.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of copyright; defaults to the graduation year if supplied."
+    },
+    "section_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "小节编号",
+        "en": "Section numbering"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "no": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "yes"
+    },
+    "figure_caption": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption position"
+      },
+      "description": "Match your discipline style guide. APA usually places figure titles above.",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "上方",
+          "en": "Above"
+        },
+        "bottom": {
+          "zh": "下方",
+          "en": "Below"
+        }
+      },
+      "default": "top"
+    },
+    "academic_unit": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name for both title and approval pages.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Adviser or mentor"
+      },
+      "description": "Name, degree and role, same on title and approval pages.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "One name, degree and role per line."
+    },
+    "approval_term": {
+      "type": "string",
+      "label": {
+        "zh": "答辩学期",
+        "en": "Defense term"
+      },
+      "description": "Semester and year of successful defense, e.g. Fall 2026.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "dedication",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

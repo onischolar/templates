@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
@@ -132,26 +132,36 @@
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
     if slots.bib_entries.len()>0{
       slots.at("bib_manual",default:none)
-      let plain(c)={
-        if c.has("text"){c.text}
-        else if c.has("children"){c.children.map(plain).join("")}
-        else if c.has("body"){plain(c.body)}
-        else{""}
-      }
-      let manual-order=g("reference_order").split(" ").filter(has)
-      let all=slots.bib_entries.sorted(key:e=>e.order)
-      let sort-key(e)=lower(ov.at(e.key,default:plain(e.body)))
-      let ordered=all.sorted(key:e=>sort-key(e))
-      if manual-order.len()>0{
-        ordered=ordered.sorted(key:e=>{
-          let i=manual-order.position(x=>x==e.key)
-          if i==none{manual-order.len()+ordered.position(x=>x.key==e.key)}else{i}
+      if slots.bib_entries.any(e=>e.label!=none){
+        let numeric=slots.bib_entries.map(e=>{
+          if has(ov.at(e.key,default:none)){
+            e.insert("body",ov.at(e.key))
+          }
+          e
         })
-      }
-      set par(first-line-indent:0pt,hanging-indent:2em,leading:4pt,spacing:4pt)
-      for e in ordered{
-        [#par(if has(ov.at(e.key,default:none)){ov.at(e.key)}
-          else{e.body})#if e.target!=none{label(e.target)}]
+        oni-bib-default(mode:"hanging",entries:numeric,leading:4pt,entry-spacing:4pt)
+      }else{
+        let plain(c)={
+          if c.has("text"){c.text}
+          else if c.has("children"){c.children.map(plain).join("")}
+          else if c.has("body"){plain(c.body)}
+          else{""}
+        }
+        let manual-order=g("reference_order").split(" ").filter(has)
+        let all=slots.bib_entries.sorted(key:e=>e.order)
+        let sort-key(e)=lower(ov.at(e.key,default:plain(e.body)))
+        let ordered=all.sorted(key:e=>sort-key(e))
+        if manual-order.len()>0{
+          ordered=ordered.sorted(key:e=>{
+            let i=manual-order.position(x=>x==e.key)
+            if i==none{manual-order.len()+ordered.position(x=>x.key==e.key)}else{i}
+          })
+        }
+        set par(first-line-indent:0pt,hanging-indent:2em,leading:4pt,spacing:4pt)
+        for e in ordered{
+          [#par(if has(ov.at(e.key,default:none)){ov.at(e.key)}
+            else{e.body})#if e.target!=none{label(e.target)}]
+        }
       }
     }else{render-bib(slots.bibliography,size:9pt,leading:4pt)}
   }

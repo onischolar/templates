@@ -1,0 +1,187 @@
+{
+  "id": "polytechnique-montreal-graduate-thesis",
+  "name": {
+    "zh": "蒙特利尔综合理工学院硕博士学位论文",
+    "en": "Polytechnique Montréal Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于蒙特利尔综合理工学院硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s and doctoral theses at Polytechnique Montréal. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "fr-CA",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Guide de présentation des mémoires et thèses, 21 janvier 2026; gabarit Word 15 septembre 2025 et exemple officiel bilingue 2025",
+    "url": "https://guides.biblio.polymtl.ca/these/guides"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "options": [
+        "masters",
+        "doctoral",
+        "joint"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "joint": {
+          "zh": "联合培养",
+          "en": "Joint doctorate"
+        }
+      },
+      "default": "masters",
+      "setup": true
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "options": [
+        "fr",
+        "en"
+      ],
+      "optionLabels": {
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "fr",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Official degree name, e.g. Maîtrise ès sciences appliquées.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Official program name, e.g. Génie mécanique.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year, or complete date as required.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Publication year, e.g. 2026.",
+      "setup": false
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员会",
+        "en": "Examination jury"
+      },
+      "description": "One member and role per line; e.g. Camille Dupont, membre.",
+      "setup": false
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语关键词",
+        "en": "French keywords"
+      },
+      "description": "French keywords, separated by commas.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords, separated by commas.",
+      "setup": false
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语题名",
+        "en": "French title"
+      },
+      "description": "French title if the manuscript is in English.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title if the manuscript is in French.",
+      "setup": false
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养院校",
+        "en": "Partner institution"
+      },
+      "description": "Name of the partner university in the joint doctorate.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "acknowledgements-en",
+    "preface",
+    "abstract",
+    "abstract-fr",
+    "abstract-en",
+    "extended-abstract",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

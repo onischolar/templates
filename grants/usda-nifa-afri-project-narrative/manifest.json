@@ -1,0 +1,20 @@
+{
+  "id":"usda-nifa-afri-project-narrative",
+  "name":{"zh":"美国 USDA NIFA AFRI 项目研究计划","en":"USDA NIFA AFRI Project Narrative and Attachments"},
+  "description":{"zh":"适用于美国农业部 NIFA AFRI Foundational and Applied Science（FAS）与 Strengthening Agricultural Systems（SAS）项目的研究计划、项目摘要和参考文献附件。","en":"For the Project Narrative, Project Summary, and Bibliography attachments in USDA NIFA AFRI Foundational and Applied Science (FAS) and Strengthening Agricultural Systems (SAS) applications."},
+  "category":"report",
+  "class":"article",
+  "lang":"en-US",
+  "citationStyle":"elsevier-with-titles",
+  "reference":{"label":"FY 2026 AFRI FAS Part IV C (November 2025), SAS Part IV C (December 2025), NIFA Application Guide (March 2026)","url":"https://www.nifa.usda.gov/afri-request-applications-resources"},
+  "requires":"0.18.4",
+  "params":{
+    "attachment":{"type":"string","label":{"zh":"附件","en":"Attachment"},"description":"Export each attachment separately for application upload; combined draft is for editing only.","setup":true,"default":"draft","options":["draft","summary","narrative","references"],"optionLabels":{"draft":{"zh":"合并草稿","en":"Combined draft"},"summary":{"zh":"项目摘要","en":"Project Summary"},"narrative":{"zh":"研究计划","en":"Project Narrative"},"references":{"zh":"参考文献","en":"Bibliography & References Cited"}}},
+    "program":{"type":"string","label":{"zh":"计划类型","en":"Program"},"description":"FAS or SAS. Consult the current NOFO and select its grant type.","setup":true,"default":"fas","options":["fas","sas"],"optionLabels":{"fas":{"zh":"基础与应用科学","en":"Foundational and Applied Science (FAS)"},"sas":{"zh":"强化农业系统","en":"Strengthening Agricultural Systems (SAS)"}}},
+    "grant_type":{"type":"string","label":{"zh":"资助类型","en":"Grant type"},"description":"FAS standard/workshop 18 pages; seed/equipment/sabbatical/rapid response 7. SAS CAP 18 pages.","setup":true,"default":"standard","options":["standard","workshop","seed","equipment","sabbatical","rapid","cap"],"optionLabels":{"standard":{"zh":"标准项目","en":"Standard / strengthening"},"workshop":{"zh":"研讨会","en":"Workshop"},"seed":{"zh":"种子项目","en":"Seed"},"equipment":{"zh":"设备项目","en":"Equipment"},"sabbatical":{"zh":"学术休假","en":"Sabbatical"},"rapid":{"zh":"快速响应","en":"Rapid response"},"cap":{"zh":"协同农业项目","en":"CAP / strengthening CAP"}}},
+    "application_type":{"type":"string","label":{"zh":"申请类别","en":"Application type"},"description":"Select resubmission or renewal if applicable; the response page precedes the narrative.","setup":true,"default":"new","options":["new","resubmission","renewal","renewal-resubmission"],"optionLabels":{"new":{"zh":"新申请","en":"New"},"resubmission":{"zh":"重新提交","en":"Resubmission"},"renewal":{"zh":"续期","en":"Renewal"},"renewal-resubmission":{"zh":"续期重投","en":"Renewal resubmission"}}},
+    "previous_number":{"type":"string","label":{"zh":"原申请编号","en":"Previous proposal number"},"description":"For a resubmission, enter the previous proposal number as assigned by the agency."},
+    "commodity_topic":{"type":"string","label":{"zh":"商品委员会主题","en":"Commodity board topic"},"description":"If applying to FAS A1811, enter the specific commodity board topic for the summary's final sentence."}
+  },
+  "slotOrder":["abstract","previous-review","progress-report","introduction","body","rationale","objectives","methods","timetable","workshop-justification","previous-meetings","organising-committee","workshop-agenda","workshop-announcement","sabbatical-interests","sabbatical-project","sabbatical-capabilities","sabbatical-future","equipment-need","seed-competitiveness","additional-project-types","acknowledgements","appendix","center-of-excellence","bibliography"]
+}

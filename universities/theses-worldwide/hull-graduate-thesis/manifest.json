@@ -1,0 +1,241 @@
+{
+  "id": "hull-graduate-thesis",
+  "name": {
+    "zh": "赫尔大学研究生学位论文",
+    "en": "University of Hull Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于赫尔大学硕士和博士学位论文，含编号及不编号小节两种格式。OniScholar 社区模板。",
+    "en": "Masters’ dissertations and doctoral theses at the University of Hull, in the numbered and unnumbered subsection formats. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "University Library Numbered/Unnumbered Thesis and Dissertation templates, 22 May 2025, plus February 2019 Library guidance",
+    "url": "https://libguides.hull.ac.uk/officesoftware/word#templates"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "publications",
+    "abstract",
+    "abbreviations",
+    "funding",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Master of Science",
+        "Master of Arts",
+        "Master of Research",
+        "Doctor of Education",
+        "Doctor of Business Administration"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Research": {
+          "zh": "研究硕士",
+          "en": "Master of Research"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Doctor of Business Administration": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration"
+        }
+      },
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, July 2026.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "manuscript_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "毕业论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis",
+      "setup": true
+    },
+    "fulfilment": {
+      "type": "string",
+      "label": {
+        "zh": "学位完成要求",
+        "en": "Fulfilment"
+      },
+      "options": [
+        "fulfilment",
+        "partial fulfilment"
+      ],
+      "optionLabels": {
+        "fulfilment": {
+          "zh": "全部",
+          "en": "Fulfilment"
+        },
+        "partial fulfilment": {
+          "zh": "部分",
+          "en": "Partial fulfilment"
+        }
+      },
+      "default": "fulfilment",
+      "setup": true
+    },
+    "heading_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "小节编号",
+        "en": "Subsection numbers"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "no": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "yes",
+      "setup": true
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订边",
+        "en": "Binding margin"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "左40mm",
+          "en": "40 mm left"
+        },
+        "no": {
+          "zh": "左20mm",
+          "en": "20 mm left"
+        }
+      },
+      "default": "yes",
+      "setup": true
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "options": [
+        "current",
+        "old",
+        "serif"
+      ],
+      "optionLabels": {
+        "current": {
+          "zh": "Aptos 12pt",
+          "en": "Aptos 12 pt"
+        },
+        "old": {
+          "zh": "Calibri 11pt",
+          "en": "Calibri 11 pt"
+        },
+        "serif": {
+          "zh": "Times New Roman 12pt",
+          "en": "Times New Roman 12 pt"
+        }
+      },
+      "default": "current",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright statement"
+      },
+      "description": "Enter the statement required on the official title page."
+    }
+  }
+}

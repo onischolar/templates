@@ -1,0 +1,302 @@
+{
+  "id": "california-state-university-sacramento-graduate-thesis",
+  "name": {
+    "zh": "加州州立大学萨克拉门托分校研究生论文",
+    "en": "California State University, Sacramento Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于加州州立大学萨克拉门托分校硕士学位论文及项目、博士学位论文、听力学与物理治疗博士项目。OniScholar 社区模板。",
+    "en": "For Sacramento State graduate theses, dissertations and projects, including AuD and DPT formats. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Sacramento State Graduate Studies current accessible official Word templates (dissertation November 3, 2026)",
+    "url": "https://www.csus.edu/graduate-studies/current-students/thesis-project-dissertation.html"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "project",
+        "dissertation",
+        "aud",
+        "dpt"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "project": {
+          "zh": "硕士项目",
+          "en": "Master’s project"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "aud": {
+          "zh": "听力学博士项目",
+          "en": "AuD research project"
+        },
+        "dpt": {
+          "zh": "物理治疗博士项目",
+          "en": "DPT project"
+        }
+      },
+      "default": "thesis"
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作形式",
+        "en": "Collaboration"
+      },
+      "description": "For master’s thesis/project; add each collaborator as an author.",
+      "setup": true,
+      "options": [
+        "solo",
+        "same",
+        "different"
+      ],
+      "optionLabels": {
+        "solo": {
+          "zh": "单作者",
+          "en": "Individual"
+        },
+        "same": {
+          "zh": "同院系合作",
+          "en": "Same department"
+        },
+        "different": {
+          "zh": "跨院系合作",
+          "en": "Different departments"
+        }
+      },
+      "default": "solo"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Example: Civil Engineering.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Use Special Major for the special major format.",
+      "setup": true
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "毕业学期",
+        "en": "Semester"
+      },
+      "description": "Example: Spring.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Year"
+      },
+      "description": "Example: 2026.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "One member per line; include role, e.g. Dr. A. Lee, Committee Chair.",
+      "setup": true
+    },
+    "format_approver": {
+      "type": "string",
+      "label": {
+        "zh": "格式审批人",
+        "en": "Format approver"
+      },
+      "description": "Name and title: Graduate Coordinator or Department Chair.",
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Font size"
+      },
+      "setup": true,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      },
+      "default": "12"
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Prior degrees"
+      },
+      "description": "Doctoral cover: one degree, institution and year per line."
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Approved concentration, or special major title."
+    },
+    "second_department": {
+      "type": "string",
+      "label": {
+        "zh": "第二院系",
+        "en": "Second department"
+      },
+      "description": "Cross-department collaboration only."
+    },
+    "second_degree": {
+      "type": "string",
+      "label": {
+        "zh": "第二学位",
+        "en": "Second degree"
+      },
+      "description": "Cross-department collaboration only."
+    },
+    "second_major": {
+      "type": "string",
+      "label": {
+        "zh": "第二专业",
+        "en": "Second major"
+      },
+      "description": "Cross-department collaboration only."
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      },
+      "default": "no"
+    },
+    "bibliography_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference title"
+      },
+      "options": [
+        "references",
+        "bibliography",
+        "works-cited"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "works-cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      },
+      "default": "references"
+    },
+    "second_format_approver": {
+      "type": "string",
+      "label": {
+        "zh": "第二格式审批人",
+        "en": "Second format approver"
+      },
+      "description": "Cross-department collaboration: second Graduate Coordinator or Department Chair."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "vita",
+    "abstract",
+    "illustrations",
+    "software_specifications",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "prior_degrees",
+      "committee",
+      "format_approver",
+      "second_format_approver"
+    ],
+    "privateSlots": [
+      "vita",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

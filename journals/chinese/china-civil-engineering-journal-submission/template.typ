@@ -115,7 +115,7 @@
   show heading.where(level:1):set text(font:hei,size:12pt,top-edge:12pt,weight:"bold")
   show heading.where(level:2):set text(font:hei,size:10.5pt,top-edge:10.5pt,weight:"bold")
   show heading.where(level:3):set text(font:song,size:10.5pt,weight:"regular")
-  show heading.where(level:4):set text(font:song,size:9pt,weight:"bold")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(font:song,size:9pt,weight:"bold")
   show raw.where(block:true):oni-raw-block
   show link:l=>{show regex("\\S{37,}"):x=>x.text.clusters().chunks(10).map(v=>v.join()).join(sym.zws);l}
   set math.equation(numbering:"(1)",number-align:end,supplement:[式])

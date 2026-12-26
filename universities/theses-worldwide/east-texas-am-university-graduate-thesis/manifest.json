@@ -1,0 +1,340 @@
+{
+  "id": "east-texas-am-university-graduate-thesis",
+  "name": {
+    "zh": "东得克萨斯农工大学硕博士学位论文",
+    "en": "East Texas A&M University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于东得克萨斯农工大学常规硕士学位论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For standard theses and dissertations at East Texas A&M University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "TDS 2024–25 Formatting Guide, posted January 2026, and current TDS guide",
+    "url": "https://www.etamu.edu/tds/templates-formatting-guides/"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Use the approved TDS template and submission procedure for formal review.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full degree, without major, e.g. Master of Science.",
+      "setup": true
+    },
+    "degree_abbreviation": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "For abstract, e.g. MS or PhD.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation"
+      },
+      "description": "May, August or December and year, e.g. December 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Name without degree designation.",
+      "setup": true
+    },
+    "advisor_degree": {
+      "type": "string",
+      "label": {
+        "zh": "导师学位",
+        "en": "Advisor degree"
+      },
+      "description": "For abstract, e.g. PhD or EdD."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One name per line, excluding advisor; omit titles."
+    },
+    "department_head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department head"
+      },
+      "description": "Name without titles."
+    },
+    "college_dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "College dean"
+      },
+      "description": "Name without titles."
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate School dean"
+      },
+      "description": "Name without titles."
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "setup": true,
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      },
+      "default": "times"
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "setup": true,
+      "options": [
+        "12",
+        "11",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        },
+        "11": {
+          "zh": "11 pt",
+          "en": "11 pt"
+        },
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        }
+      },
+      "default": "12"
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Consult your advisor before omitting the copyright page.",
+      "setup": true,
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "有",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "无",
+          "en": "Omit"
+        }
+      },
+      "default": "yes"
+    },
+    "figure_caption": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption"
+      },
+      "description": "Choose the position required by your departmental style.",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "上方",
+          "en": "Above"
+        },
+        "bottom": {
+          "zh": "下方",
+          "en": "Below"
+        }
+      },
+      "default": "top"
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表和公式编号",
+        "en": "Figure/Table/Equation numbering"
+      },
+      "options": [
+        "sequence",
+        "chapter"
+      ],
+      "optionLabels": {
+        "sequence": {
+          "zh": "连续",
+          "en": "Consecutive"
+        },
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        }
+      },
+      "default": "sequence"
+    },
+    "toc_prelim": {
+      "type": "string",
+      "label": {
+        "zh": "目录前置页",
+        "en": "Preliminary contents"
+      },
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不列",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "列出",
+          "en": "Include"
+        }
+      },
+      "default": "no"
+    },
+    "toc_depth": {
+      "type": "string",
+      "label": {
+        "zh": "目录深度",
+        "en": "Contents depth"
+      },
+      "description": "Include levels consistently.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "optionLabels": {
+        "2": {
+          "zh": "二级",
+          "en": "2 levels"
+        },
+        "3": {
+          "zh": "三级",
+          "en": "3 levels"
+        },
+        "4": {
+          "zh": "四级",
+          "en": "4 levels"
+        },
+        "5": {
+          "zh": "五级",
+          "en": "5 levels"
+        },
+        "6": {
+          "zh": "六级",
+          "en": "6 levels"
+        }
+      },
+      "default": "6"
+    },
+    "title_breaks": {
+      "type": "string",
+      "label": {
+        "zh": "题名分行",
+        "en": "Title line breaks"
+      },
+      "description": "Optional: reproduce the title with explicit line breaks, longest line first."
+    },
+    "vita_address": {
+      "type": "string",
+      "label": {
+        "zh": "联系地址",
+        "en": "Professional address"
+      },
+      "description": "Use a current professional address rather than a private home address."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee",
+      "department_head",
+      "college_dean",
+      "graduate_dean",
+      "vita_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

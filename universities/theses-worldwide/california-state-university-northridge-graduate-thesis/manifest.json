@@ -1,0 +1,201 @@
+{
+  "id": "california-state-university-northridge-graduate-thesis",
+  "name": {
+    "zh": "加州州立大学北岭分校硕博学位论文",
+    "en": "California State University, Northridge Thesis, Dissertation and Graduate Project"
+  },
+  "description": {
+    "zh": "适用于加州州立大学北岭分校硕士论文、博士论文及研究生项目报告。OniScholar 社区模板。",
+    "en": "For CSUN theses, doctoral dissertations and graduate project reports. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "CSUN Graduate Studies, Thesis & Dissertation Format Guide and Graduate Project Guidelines (current Nov 2024 / Mar 2025 files)",
+    "url": "https://www.csun.edu/graduate-studies/evaluations/thesis-dissertation/thesis-dissertation-formatting"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "project": {
+          "zh": "项目报告",
+          "en": "Graduate project"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "学位专业",
+        "en": "Degree program"
+      },
+      "description": "Use the official program name on your student record.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month/year"
+      },
+      "description": "Use the degree conferral month: May, August or December.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "One member per line; put chair last and append , Chair.",
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Text size"
+      },
+      "setup": true,
+      "options": [
+        "10",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      },
+      "default": "12"
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "章标题样式",
+        "en": "Chapter headings"
+      },
+      "options": [
+        "bold",
+        "caps",
+        "plain"
+      ],
+      "optionLabels": {
+        "bold": {
+          "zh": "标题式粗体",
+          "en": "Title case, bold"
+        },
+        "caps": {
+          "zh": "全大写常规",
+          "en": "Uppercase, regular"
+        },
+        "plain": {
+          "zh": "标题式常规",
+          "en": "Title case, regular"
+        }
+      },
+      "default": "bold"
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      }
+    },
+    "collaborators": {
+      "type": "string",
+      "label": {
+        "zh": "合作人",
+        "en": "Project collaborators"
+      },
+      "description": "Joint graduate project only: names, one per line."
+    },
+    "bibliography_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference section title"
+      },
+      "options": [
+        "references",
+        "bibliography",
+        "works-cited"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "works-cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      },
+      "default": "references"
+    }
+  },
+  "slotOrder": [
+    "preface",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "illustrations",
+    "abstract",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "copyright_year",
+      "collaborators"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

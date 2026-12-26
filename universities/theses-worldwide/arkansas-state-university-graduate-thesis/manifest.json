@@ -1,0 +1,230 @@
+{
+  "id": "arkansas-state-university-graduate-thesis",
+  "name": {
+    "zh": "阿肯色州立大学硕博士学位论文",
+    "en": "Arkansas State University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于阿肯色州立大学硕士学位论文及博士学位论文的 ProQuest 版式。OniScholar 社区模板。",
+    "en": "For Arkansas State University master’s theses and doctoral dissertations in the Graduate School ProQuest layout. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "A-State Graduate School Guide to Theses and Dissertations, Spring 2026 (April revision and current Word guide)",
+    "url": "https://kb.astate.edu/books/thesis-and-dissertation-resources/page/guide-to-theses-and-dissertations"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Graduate School recommends Word; final ProQuest manuscript must be PDF.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation"
+      },
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Full name and title.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One member per line, excluding chair."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional; enter the year only if registered copyright is selected."
+    },
+    "chapter_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "章编号",
+        "en": "Chapter numbering"
+      },
+      "setup": true,
+      "options": [
+        "arabic",
+        "roman"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic"
+        },
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman"
+        }
+      },
+      "default": "arabic"
+    },
+    "section_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "节编号",
+        "en": "Section numbering"
+      },
+      "description": "Choose the style required by your discipline.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        },
+        "yes": {
+          "zh": "十进制",
+          "en": "Decimal"
+        }
+      },
+      "default": "no"
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Choose the style required by your discipline.",
+      "options": [
+        "consecutive",
+        "chapter"
+      ],
+      "optionLabels": {
+        "consecutive": {
+          "zh": "连续",
+          "en": "Consecutive"
+        },
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        }
+      },
+      "default": "consecutive"
+    },
+    "appendix_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "附录编号",
+        "en": "Appendix numbering"
+      },
+      "options": [
+        "letter",
+        "number"
+      ],
+      "optionLabels": {
+        "letter": {
+          "zh": "字母",
+          "en": "Letters"
+        },
+        "number": {
+          "zh": "数字",
+          "en": "Numbers"
+        }
+      },
+      "default": "letter",
+      "description": "Numeric appendix titles use A1.1-style object numbers to distinguish them from chapter numbers."
+    },
+    "bibliography_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Bibliography title"
+      },
+      "description": "Select a heading with your committee chair.",
+      "options": [
+        "references",
+        "bibliography",
+        "works"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "REFERENCES"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "BIBLIOGRAPHY"
+        },
+        "works": {
+          "zh": "引用文献",
+          "en": "WORKS CITED"
+        }
+      },
+      "default": "references"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "body",
+    "endnotes",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

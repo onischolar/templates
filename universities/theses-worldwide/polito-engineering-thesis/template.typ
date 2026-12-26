@@ -156,12 +156,12 @@
   show heading:set text(size:if phd{26pt}else if materials{14pt}else{24pt},weight:"bold")
   show heading.where(level:2):set text(size:if phd{16pt}else if materials{14pt}else{17.2pt},weight:if materials{"regular"}else{"bold"},style:if materials{"italic"}else{"normal"})
   show heading.where(level:3):set text(size:if materials{12pt}else{14pt},weight:if materials{"regular"}else{"bold"})
-  show heading.where(level:4):set text(size:size)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:size)
   show heading:set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
   show heading:set block(above:0pt,below:if materials{28pt}else{18pt},sticky:true)
   show heading.where(level:2):set block(above:if materials{12pt}else{pitch},below:if materials{lead}else{pitch})
   show heading.where(level:3):set block(above:if materials{12pt}else{lead},below:if materials{lead}else{pitch})
-  show heading.where(level:4):set block(above:lead,below:lead)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(above:lead,below:lead)
   let part(t,c,listed:false,owned-heading:false)={
     chapter-break()
     let slot-nodes=if c.has("children"){c.children}else{(c,)}

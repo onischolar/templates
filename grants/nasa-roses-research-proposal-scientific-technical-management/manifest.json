@@ -1,0 +1,14 @@
+{
+  "id": "nasa-roses-research-proposal-scientific-technical-management",
+  "name": {"zh":"NASA ROSES 科学、技术与管理研究计划","en":"NASA ROSES Science, Technical and Management Proposal"},
+  "description":{"zh":"适用于 NASA ROSES 空间与地球科学研究计划的 S/T/M 正文、开放科学及数据管理计划和相关提案附件。","en":"For NASA ROSES research proposals, including the Science/Technical/Management section, open science and data management plan, and associated narrative attachments."},
+  "category":"report","class":"article","lang":"en-US","citationStyle":"elsevier-with-titles","requires":"0.18.4",
+  "reference":{"label":"ROSES-2025 Summary of Solicitation, Amendment 59, June 15 2026; Table 1 and IV(b), DAPR March 2025","url":"https://nspires.nasaprs.com/external/viewrepositorydocument/cmdocumentid=1053488/solicitationId=%7B2A1D139B-B9C7-CE8C-2E81-223FD08460F9%7D/viewSolicitationDocument=1/ROSES25_SoS_Amend_59_061526_v2.pdf"},
+  "params":{
+    "attachment":{"type":"string","label":{"zh":"附件","en":"Attachment"},"description":"The proposal, separate Expertise and Resources, or NSPIRES summary. The summary is copied to the online cover page.","setup":true,"default":"proposal","options":["proposal","expertise","summary"],"optionLabels":{"proposal":{"zh":"研究计划","en":"Proposal document"},"expertise":{"zh":"非匿名专家与资源","en":"Expertise and Resources Not Anonymized"},"summary":{"zh":"在线摘要草稿","en":"NSPIRES summary draft"}}},
+    "review":{"type":"string","label":{"zh":"评审方式","en":"Review mode"},"description":"Select DAPR when the program element requires it. Anonymize all content yourself, including the title, table data and figures.","setup":true,"default":"named","options":["named","dapr"],"optionLabels":{"named":{"zh":"实名评审","en":"Named review"},"dapr":{"zh":"双匿名评审","en":"Dual-anonymous review (DAPR)"}}},
+    "contents":{"type":"boolean","label":{"zh":"目录","en":"Contents"},"description":"Include the optional one-page table of contents.","setup":true,"default":false},
+    "osdmp_location":{"type":"string","label":{"zh":"数据管理计划位置","en":"OSDMP placement"},"description":"The usual OSDMP is outside the S/T/M page limit; choose within when the specific program requires it.","setup":true,"default":"separate","options":["separate","within"],"optionLabels":{"separate":{"zh":"正文后独立","en":"After references (separate section)"},"within":{"zh":"正文内","en":"Within S/T/M"}}}
+  },
+  "slotOrder":["abstract","body","osdmp","work-effort","work-effort-anonymous","expertise","biosketches","current-pending","support-letters","budget-justification","budget-details","facilities","acknowledgements","bibliography"]
+}

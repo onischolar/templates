@@ -1,0 +1,264 @@
+{
+  "id": "chosun-university-graduate-thesis",
+  "name": {
+    "zh": "朝鲜大学硕士／博士学位论文",
+    "en": "Chosun University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国朝鲜大学研究生院的韩文、英文学位论文。OniScholar 社区模板。",
+    "en": "For Korean- and English-language master’s and doctoral theses at Chosun University. A community template by OniScholar."
+  },
+  "lang": "ko-KR",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "September 2026 thesis-writing manual for February 2027 graduation, Attachment 6 (current official HWP)",
+    "url": "https://grad.chosun.ac.kr/bbs/grad/108/170540/download.do"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s or doctoral degree.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "masters"
+    },
+    "body_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "description": "Use Korean or English for the main text.",
+      "setup": true,
+      "options": [
+        "ko",
+        "en"
+      ],
+      "optionLabels": {
+        "ko": {
+          "zh": "韩语",
+          "en": "Korean"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "ko"
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位学科",
+        "en": "Degree field"
+      },
+      "description": "Enter the Korean degree field, e.g. 공학.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系名",
+        "en": "Department (Korean)"
+      },
+      "description": "Enter the Korean department name.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系名",
+        "en": "Department (English)"
+      },
+      "description": "Enter the official English department name."
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month"
+      },
+      "description": "Enter the graduation month, e.g. 2027년 2월.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor (Korean)"
+      },
+      "description": "Enter the advisor’s Korean name.",
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师名",
+        "en": "Advisor (English)"
+      },
+      "description": "Enter the English advisor name."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the official English title exactly as registered; used on the inner title and English abstract.",
+      "setup": true
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean title"
+      },
+      "description": "For English manuscripts, enter the corresponding Korean title."
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者名",
+        "en": "Author (English)"
+      },
+      "description": "Enter the English candidate name for the abstract."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Use a subtitle only when necessary."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "List reviewers in Korean, chair first, with affiliation and position, one per line. Signatures are added separately."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords, separated by commas."
+    },
+    "author_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文作者名",
+        "en": "Author (Korean)"
+      },
+      "description": "Enter your Korean name for the cover, if required."
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Award date"
+      },
+      "description": "Enter full award date for inner title, e.g. 2027년 2월 25일."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month"
+      },
+      "description": "Use the official review submission month, e.g. 2026년 10월."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批年月",
+        "en": "Approval month"
+      },
+      "description": "For the 2027 February cohort, e.g. 2026년 12월 (master’s) or 2027년 1월 (doctorate)."
+    },
+    "co_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor (Korean)"
+      },
+      "description": "Enter the official Korean name of a co-advisor, if applicable."
+    },
+    "co_advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文共同导师",
+        "en": "Co-advisor (English)"
+      },
+      "description": "Enter the English name of a co-advisor if applicable."
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "韩文字体",
+        "en": "Korean font"
+      },
+      "description": "The manual recommends Shin Myeongjo or Gulim for Korean and Times New Roman for English.",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "明朝体",
+          "en": "Shin Myeongjo"
+        },
+        "sans": {
+          "zh": "圆体",
+          "en": "Gulim"
+        }
+      },
+      "default": "serif"
+    }
+  },
+  "slotOrder": [
+    "symbols",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en",
+      "author_en",
+      "committee",
+      "author_ko",
+      "co_advisor",
+      "co_advisor_en"
+    ],
+    "privateSlots": []
+  }
+}

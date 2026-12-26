@@ -116,7 +116,11 @@
   if slots.at("bibliography",default:none) not in (none,[]){
     printed([参考文献],font:sans,weight:"bold",above:8pt,below:4pt,keep:true)
     render-bib(slots.at("bib_manual", default: none),size:10.5pt,leading:5pt,entry-spacing:5pt)
-    let entries=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index)).enumerate().map(((i,e))=>e+(label:[\[#(i+1)\]],))
-    render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,leading:5pt,entry-spacing:5pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      render-bib(oni-bib-default(mode:"hanging",entries:slots.bib_entries),size:10.5pt,leading:5pt,entry-spacing:5pt)
+    }else{
+      let entries=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index)).enumerate().map(((i,e))=>e+(label:[\[#(i+1)\]],))
+      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,leading:5pt,entry-spacing:5pt)
+    }
   }
 }

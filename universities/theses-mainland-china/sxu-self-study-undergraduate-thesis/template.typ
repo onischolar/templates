@@ -118,7 +118,7 @@
     sec([参考文献],above:31.5pt,below:11pt)
     let ordered=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
     let grouped=ordered.filter(e=>e.lang=="zh")+ordered.filter(e=>e.lang!="zh")
-    let labeled=grouped.enumerate().map(((i,e))=>e+(label:[\[#(i + 1)\]],))
+    let labeled=if slots.bib_entries.any(e=>e.label!=none){slots.bib_entries}else{grouped.enumerate().map(((i,e))=>e+(label:[\[#(i + 1)\]],))}
     render-bib(({render-bib((slots.at("bib_manual", default: none)), leading:5.25pt, entry-spacing:5.25pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:labeled,leading:5.25pt,entry-spacing:5.25pt)}}))
   }
   if has("appendix"){

@@ -221,12 +221,14 @@
       set text(size: 12pt)
       set par(leading: 2pt, spacing: 12pt, justify: false)
       render-bib(slots.at("bib_manual", default: none))
-      let sorted = slots.bib_entries.sorted(key: e => e.at("order", default: e.index))
+      let raw = slots.bib_entries
+      let numeric = raw.any(e => e.label != none)
+      let sorted = if numeric { raw } else { raw.sorted(key: e => e.at("order", default: e.index)) }
       if sorted.len() > 0 {
-        oni-bib-default(mode: "numbered", entries: sorted.enumerate().map(((i, e)) => {
+        oni-bib-default(mode: "numbered", entries: if numeric { sorted } else { sorted.enumerate().map(((i, e)) => {
           e.label = [#(i + 1).]
           e
-        }))
+        }) })
       }
     })
   }

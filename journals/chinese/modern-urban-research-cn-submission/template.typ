@@ -93,8 +93,12 @@
     set par(first-line-indent: 0pt, justify: false)
     set text(size: 10.5pt)
     if has(manual) { render-bib(manual, leading: 5pt, entry-spacing: 5pt) }
-    let ordered = entries.sorted(key: e => e.order)
-    let numbered = ordered.enumerate().map(((i, e)) => e + (label: [\[#(i + 1)\]]))
-    if numbered.len() > 0 { oni-bib-default(mode: "hanging", entries: numbered, hanging-indent: 2em, leading: 5pt, entry-spacing: 5pt) }
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode: "hanging",entries:slots.bib_entries, hanging-indent: 2em, leading: 5pt, entry-spacing: 5pt)
+    }else{
+      let ordered = entries.sorted(key: e => e.order)
+      let numbered = ordered.enumerate().map(((i, e)) => e + (label: [\[#(i + 1)\]]))
+      if numbered.len() > 0 { oni-bib-default(mode: "hanging", entries: numbered, hanging-indent: 2em, leading: 5pt, entry-spacing: 5pt) }
+    }
   }
 }

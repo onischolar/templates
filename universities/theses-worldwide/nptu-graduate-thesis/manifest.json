@@ -1,0 +1,267 @@
+{
+  "id": "nptu-graduate-thesis",
+  "name": {
+    "zh": "國立屏東大學碩博士學位論文",
+    "en": "National Pingtung University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "適用於國立屏東大學碩博士學位論文及學位報告的校級共同封面A款與論文架構。OniScholar 社群範本。",
+    "en": "University-wide cover format A and thesis structure at National Pingtung University for master’s and doctoral theses and degree reports. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國立屏東大學圖書館博碩士論文系統（112.05.25教務會議A款、現行電子論文繳交規範）",
+    "url": "https://cloud.ncl.edu.tw/nptu/upload.php"
+  },
+  "slotOrder": [
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "論文別",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所名稱",
+        "en": "Department"
+      },
+      "setup": true,
+      "description": {
+        "zh": "填校名之後的學院、系所及學程班別全稱。",
+        "en": "Enter college, department and program name without the university name."
+      }
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "系所英文名",
+        "en": "Department in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如Department of Education, College of Education。",
+        "en": "E.g. Department of Education, College of Education."
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "Title in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "正式繳交需中、英文題名。",
+        "en": "English thesis title is required for the final submission."
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC year and month"
+      },
+      "setup": true,
+      "description": {
+        "zh": "填實際論文上傳日期的民國年月，例如115年6月。",
+        "en": "Actual submission month in ROC calendar, e.g. 115年6月."
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "西元年月",
+        "en": "Date in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如 June 2026，不加逗號。",
+        "en": "For example, June 2026, without a comma."
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "研究生英文姓名",
+        "en": "Student name in English"
+      },
+      "setup": true
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文姓名",
+        "en": "Advisor name in English"
+      },
+      "setup": false
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "繳交版式",
+        "en": "Submission form"
+      },
+      "default": "electronic",
+      "setup": true,
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子檔",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "紙本",
+          "en": "Printed"
+        }
+      }
+    },
+    "report_type": {
+      "type": "string",
+      "label": {
+        "zh": "學位作品類型",
+        "en": "Degree work type"
+      },
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "written",
+        "technical",
+        "professional"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "論文",
+          "en": "Thesis or Dissertation"
+        },
+        "written": {
+          "zh": "書面報告",
+          "en": "Written Report"
+        },
+        "technical": {
+          "zh": "技術報告",
+          "en": "Technical Report"
+        },
+        "professional": {
+          "zh": "專業實務報告",
+          "en": "Professional Practice Report"
+        }
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee"
+      },
+      "description": {
+        "zh": "主席置首，以分號分隔姓名及職稱。",
+        "en": "Chair first; separate names and titles with semicolons."
+      },
+      "setup": false
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同指導教授",
+        "en": "Co-advisor"
+      },
+      "setup": false
+    },
+    "co_supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "共同指導教授英文",
+        "en": "Co-advisor in English"
+      },
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "系主任／所長",
+        "en": "Department chair"
+      },
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Defense date"
+      },
+      "setup": false
+    },
+    "approval_note": {
+      "type": "string",
+      "label": {
+        "zh": "口試合格證明",
+        "en": "Approval certificate"
+      },
+      "description": {
+        "zh": "正式繳交需將親筆簽名審定書置於 approval 區塊，或依學校方式插入。",
+        "en": "For submission, insert the signed approval certificate in the approval slot or as instructed by the university."
+      },
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_en",
+      "supervisor",
+      "supervisor_en",
+      "committee",
+      "director",
+      "defense_date",
+      "co_supervisor",
+      "co_supervisor_en"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

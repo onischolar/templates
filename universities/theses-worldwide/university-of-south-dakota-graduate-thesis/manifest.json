@@ -1,0 +1,248 @@
+{
+  "id": "university-of-south-dakota-graduate-thesis",
+  "name": {
+    "zh": "南达科他大学硕博士学位论文",
+    "en": "University of South Dakota Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于南达科他大学硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For University of South Dakota graduate theses and dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "USD Graduate School Guide to Preparing Your Thesis or Dissertation, publicly accessible school portal edition (2020 PDF metadata; current graduate resources page)",
+    "url": "https://my.usd.edu/SimpleContentPortlet/content/cd2d09fa-5aeb-4f45-98a6-5122da082531/Guide-to-Preparing-Your-Thesis-or-Dissertation.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree name, e.g. Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Program title, e.g. Computer Science.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation"
+      },
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional for dissertations only; use the degree completion year."
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose a readable, consistent typeface in the style appropriate for your discipline.",
+      "options": [
+        "arial",
+        "times"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        },
+        "times": {
+          "zh": "衬线",
+          "en": "Serif"
+        }
+      },
+      "default": "arial"
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "options": [
+        "12",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        },
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        }
+      },
+      "default": "12"
+    },
+    "section_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "小节编号",
+        "en": "Section numbering"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "no": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "yes"
+    },
+    "figure_caption": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption position"
+      },
+      "description": "Match your discipline style guide. APA usually places figure titles above.",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "上方",
+          "en": "Above"
+        },
+        "bottom": {
+          "zh": "下方",
+          "en": "Below"
+        }
+      },
+      "default": "top"
+    },
+    "academic_unit": {
+      "type": "string",
+      "label": {
+        "zh": "系部",
+        "en": "Division or department"
+      },
+      "description": "Official division or department name.",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Prior degrees"
+      },
+      "description": "Degree, institution and year on separate lines.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Chairperson"
+      },
+      "description": "Name as it should appear below the signature line.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Names only, one per line."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "论文导师",
+        "en": "Thesis adviser"
+      },
+      "description": "Name as it should appear below the abstract signature line."
+    },
+    "page_position": {
+      "type": "string",
+      "label": {
+        "zh": "正文页码",
+        "en": "Narrative page numbers"
+      },
+      "options": [
+        "center",
+        "right"
+      ],
+      "optionLabels": {
+        "center": {
+          "zh": "底部居中",
+          "en": "Bottom center"
+        },
+        "right": {
+          "zh": "右上角",
+          "en": "Upper right"
+        }
+      },
+      "default": "center"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee",
+      "advisor"
+    ]
+  }
+}

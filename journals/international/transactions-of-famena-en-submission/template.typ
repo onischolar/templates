@@ -2,6 +2,24 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  // Truncate the running title at a full Latin word; CJK grapheme boundaries remain valid.
+  let short-word(v, n, suffix: "") = {
+    let c = v.clusters()
+    if c.len() <= n { return v }
+    let word = regex("[\\p{Latin}\\p{N}\\p{M}]")
+    let k = calc.max(0, n)
+    let boundary = k
+    if k > 0 and c.at(k - 1).match(word) != none and c.at(k).match(word) != none {
+      while k > 0 and c.at(k - 1).match(word) != none { k -= 1 }
+    }
+    while k > 0 and c.at(k - 1).match(regex("^\\s$")) != none { k -= 1 }
+    if k == 0 {
+      // An overlong initial token is omitted rather than split.
+      let rest = c.slice(boundary).join("").replace(regex("^\\S+\\s*"), "")
+      if rest != "" and rest != v { short-word(rest, n, suffix: suffix) } else { "" }
+    } else { c.slice(0, k).join("") + suffix }
+  }
+
  let s(k)=slots.at(k,default:none)
  let p(k)=meta.at(k,default:"")
  let ok(v)=v not in (none,"",[],[ ])
@@ -11,14 +29,14 @@
  let B(c,above:0pt,below:0pt,sticky:false)=block(width:100%,above:above,below:below,sticky:sticky,c)
  let wrap(v)=v.replace(regex("[@._+/-]"),u=>u.text+str(sym.zws))
  let mail(v)=link("mailto:"+v,wrap(v))
- let moving(v)=v.replace(regex("[^ ]{18}"),q=>q.text+str(sym.zws))
- let short(v)=if v.len()>140{v.slice(0,137)+"…"}else{v}
+ let moving(v)=v
+ let short(v)=if v.clusters().len()>140{short-word(v,137,suffix:"…")}else{v}
  let run-title=short(if ok(p("short_title")){p("short_title")}else{meta.title})
  let run-auth=if authors.len()==0{""}else{short(if ok(p("author_short")){p("author_short")}else{authors.map(a=>a.name).join(", ")})}
  let hd(v)=T(moving(v),z:10pt)
  let limited(v)={
    let x=v
-   while x.len()>12 and measure(hd(x),width:220pt).height > 33.1pt{x=x.slice(0,x.len()-8)+"…"}
+   while x.len()>12 and measure(hd(x),width:220pt).height > 33.1pt{x=short-word(x.replace(regex("…$"),""),calc.max(1,x.clusters().len()-8),suffix:"…")}
    hd(x)
  }
  let pg-head=context{

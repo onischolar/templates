@@ -21,7 +21,7 @@
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:2):set text(weight:"medium",style:"italic")
   show heading.where(level:3):set text(size:11pt,weight:"medium",style:"italic")
-  show heading.where(level:4):set text(size:10pt,weight:"medium",style:"italic")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10pt,weight:"medium",style:"italic")
   block(width:100%,sticky:true,below:12pt,text(meta.title,size:16pt,weight:"bold"))
   if names.len()>0{
     block(width:100%,above:6pt,names.join([, ]))

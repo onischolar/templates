@@ -121,17 +121,25 @@
     else if c.has("body") { content-text(c.body) }
     else { "" }
   }
-  if entries-en.len() > 0 or translated.len() > 0 or filled("bib_manual") {
+  if entries.any(e=>e.label!=none){
     heading(numbering: none)[References]
     if filled("bib_manual") { render-bib(take("bib_manual"), size: 9pt, leading: 4.5pt, entry-spacing: 4.5pt) }
-    let all-en = entries-en + translated.map(t => (body: text(t), target: none, label: none))
     set text(font: latin-serif, size: 9pt)
-    oni-bib-default(mode: "hanging", entries: all-en.sorted(key: e => lower(content-text(e.body))), hanging-indent: 2em, leading: 4.5pt, entry-spacing: 4.5pt)
-  }
-  if entries-zh.len() > 0 {
-    heading(numbering: none)[附中文参考文献]
-    set text(size: 9pt)
-    oni-bib-default(mode: "hanging", entries: entries-zh.sorted(key: e => e.order), hanging-indent: 2em, leading: 4.5pt, entry-spacing: 4.5pt)
+    oni-bib-default(mode: "hanging", entries: entries, hanging-indent: 2em, leading: 4.5pt, entry-spacing: 4.5pt)
+    oni-bib-default(mode: "hanging", entries: translated.map(t => (body: text(t), target: none, label: none)), hanging-indent: 2em, leading: 4.5pt, entry-spacing: 4.5pt)
+  }else{
+    if entries-en.len() > 0 or translated.len() > 0 or filled("bib_manual") {
+      heading(numbering: none)[References]
+      if filled("bib_manual") { render-bib(take("bib_manual"), size: 9pt, leading: 4.5pt, entry-spacing: 4.5pt) }
+      let all-en = entries-en + translated.map(t => (body: text(t), target: none, label: none))
+      set text(font: latin-serif, size: 9pt)
+      oni-bib-default(mode: "hanging", entries: all-en.sorted(key: e => lower(content-text(e.body))), hanging-indent: 2em, leading: 4.5pt, entry-spacing: 4.5pt)
+    }
+    if entries-zh.len() > 0 {
+      heading(numbering: none)[附中文参考文献]
+      set text(size: 9pt)
+      oni-bib-default(mode: "hanging", entries: entries-zh.sorted(key: e => e.order), hanging-indent: 2em, leading: 4.5pt, entry-spacing: 4.5pt)
+    }
   }
   if filled("appendix") {
     heading(numbering: none)[附录]

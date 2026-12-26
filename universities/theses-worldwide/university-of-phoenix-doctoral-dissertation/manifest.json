@@ -1,0 +1,183 @@
+{
+  "id": "university-of-phoenix-doctoral-dissertation",
+  "name": {
+    "zh": "菲尼克斯大学传统博士学位论文",
+    "en": "University of Phoenix Traditional Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于菲尼克斯大学博士研究学院传统博士学位论文（Traditional Dissertation）。OniScholar 社区模板。",
+    "en": "For University of Phoenix College of Doctoral Studies traditional dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "University of Phoenix College of Doctoral Studies Dissertation Guide, v13.1, July 31 2026, pp. 60–64 and 2026 template change log",
+    "url": "https://www.phoenix.edu/content/dam/edu/doctoral-studies/doc/cds-dissertation-guide-and-alignment-handbook.pdf"
+  },
+  "params": {
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full degree, e.g. Doctor of Education.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Degree year, e.g. 2026.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席姓名",
+        "en": "Chair name"
+      },
+      "description": "Full name as recorded by the institution.",
+      "setup": true
+    },
+    "chair_degree": {
+      "type": "string",
+      "label": {
+        "zh": "主席学位",
+        "en": "Chair degree"
+      },
+      "description": "Degree abbreviation, e.g. EdD.",
+      "setup": true
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席",
+        "en": "Co-chair"
+      },
+      "description": "Full name if a co-chair is assigned."
+    },
+    "cochair_degree": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席学位",
+        "en": "Co-chair degree"
+      },
+      "description": "Degree abbreviation if applicable."
+    },
+    "urm": {
+      "type": "string",
+      "label": {
+        "zh": "研究方法委员",
+        "en": "Research methodologist"
+      },
+      "description": "Full name, without degree suffix.",
+      "setup": true
+    },
+    "urm_degree": {
+      "type": "string",
+      "label": {
+        "zh": "方法委员学位",
+        "en": "Methodologist degree"
+      },
+      "description": "Degree abbreviation, e.g. PhD.",
+      "setup": true
+    },
+    "validator": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Panel validator"
+      },
+      "description": "Full name, without degree suffix.",
+      "setup": true
+    },
+    "validator_degree": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员学位",
+        "en": "Validator degree"
+      },
+      "description": "Degree abbreviation, e.g. EdD.",
+      "setup": true
+    },
+    "other_members": {
+      "type": "string",
+      "label": {
+        "zh": "其他委员",
+        "en": "Other committee members"
+      },
+      "description": "Name only, one per line; use only if applicable."
+    },
+    "vice_provost": {
+      "type": "string",
+      "label": {
+        "zh": "副教务长",
+        "en": "Vice Provost"
+      },
+      "description": "Name and degree as specified by current CDS instructions.",
+      "default": "Hinrich Eylers, PhD"
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Date approved"
+      },
+      "description": "Enter actual approved date after institutional review."
+    },
+    "toc_depth": {
+      "type": "string",
+      "label": {
+        "zh": "目录层级",
+        "en": "Contents depth"
+      },
+      "description": "Include APA levels 1–3; level 4 is optional.",
+      "options": [
+        "4",
+        "5"
+      ],
+      "optionLabels": {
+        "4": {
+          "zh": "至APA三级",
+          "en": "Through APA Level 3"
+        },
+        "5": {
+          "zh": "至APA四级",
+          "en": "Through APA Level 4"
+        }
+      },
+      "default": "4"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "cochair",
+      "urm",
+      "validator",
+      "other_members",
+      "approval_date"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

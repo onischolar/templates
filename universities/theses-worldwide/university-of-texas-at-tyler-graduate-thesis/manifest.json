@@ -1,0 +1,207 @@
+{
+  "id": "university-of-texas-at-tyler-graduate-thesis",
+  "name": {
+    "zh": "得克萨斯大学泰勒分校硕博士学位论文",
+    "en": "University of Texas at Tyler Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于得克萨斯大学泰勒分校硕博士学位论文的 APA 7 常规和多论文组织。OniScholar 社区模板。",
+    "en": "For UT Tyler master’s theses and doctoral dissertations in standard or approved multi-paper APA 7 format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "UT Tyler Graduate School Thesis and Dissertation Guide, November 2025; APA 7 and multi-paper sample pages",
+    "url": "https://www.uttyler.edu/archive/graduate/thesis_and_dissertation_guide_rev_nov_2025.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Format review requires Word, except mathematics students; final upload is PDF.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "structure": {
+      "type": "string",
+      "label": {
+        "zh": "论文组织",
+        "en": "Organization"
+      },
+      "description": "Portfolio format needs departmental approval.",
+      "setup": true,
+      "options": [
+        "standard",
+        "portfolio"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "常规",
+          "en": "Standard"
+        },
+        "portfolio": {
+          "zh": "多论文",
+          "en": "Multi-paper portfolio"
+        }
+      },
+      "default": "standard"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "系或专业",
+        "en": "Department"
+      },
+      "description": "Full official department or school name.",
+      "setup": true
+    },
+    "academic_college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Full college name, e.g. College of Engineering.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name with degree or title, e.g. Jane Doe, Ph.D.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation"
+      },
+      "description": "Enter month and year, e.g. May 2026.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Example: April 18, 2026.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One name and degree per line, excluding the chair."
+    },
+    "department_chair": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Name and degree."
+    },
+    "college_dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "College dean"
+      },
+      "description": "Name and degree."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional. Enter the year to include the copyright page."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Optional shortened title, in words. If omitted, automatically shortened."
+    },
+    "print_binding": {
+      "type": "string",
+      "label": {
+        "zh": "左边距",
+        "en": "Left margin"
+      },
+      "description": "1.5 inches for printed/bound copies.",
+      "options": [
+        "digital",
+        "bound"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "1 英寸",
+          "en": "1 inch"
+        },
+        "bound": {
+          "zh": "1.5 英寸",
+          "en": "1.5 inches"
+        }
+      },
+      "default": "digital"
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee",
+      "department_chair",
+      "college_dean"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

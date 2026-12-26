@@ -163,10 +163,10 @@
       set par(first-line-indent:31.7pt,leading:5.25pt,spacing:5.25pt,justify:true)
       if ok(manual){manual}
       let entries=slots.bib_entries.sorted(key:e=>e.order)
-      let ordered=entries.filter(e=>e.lang=="zh")+entries.filter(e=>e.lang!="zh")
+      let ordered=if slots.bib_entries.any(e=>e.label!=none){slots.bib_entries}else{entries.filter(e=>e.lang=="zh")+entries.filter(e=>e.lang!="zh")}
       for e in ordered{
         if e.target!=none{[#metadata(none)#label(e.target)]}
-        par(e.body)
+        par(if e.label==none{e.body}else{[#e.label #e.body]})
       }
     }
   }

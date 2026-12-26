@@ -1,0 +1,16 @@
+{
+  "id":"spie-conference-proceedings-submission",
+  "name":{"zh":"SPIE 会议论文集稿件","en":"SPIE Proceedings Manuscript"},
+  "description":{"zh":"适用于 Proceedings of SPIE 的会议论文稿。支持 US Letter 和 A4 两种官方版式。","en":"For conference papers in the Proceedings of SPIE, with the official US Letter and A4 paper sizes."},
+  "lang":"en-US",
+  "class":"article",
+  "category":"journal",
+  "citationStyle":"spie-proceedings",
+  "requires":"0.18.4",
+  "reference":{"label":"SPIE Proceedings author-published sample (v3.4) and current 2024 Letter/A4 Word sample instructions","url":"https://www.overleaf.com/latex/templates/spie-proceedings-style-template-and-guidelines-for-authors/qpkhfttzvnhz"},
+  "params":{
+    "paper":{"type":"string","default":"us-letter","label":{"zh":"纸张","en":"Paper size"},"options":["us-letter","a4"],"optionLabels":{"us-letter":{"zh":"US Letter","en":"US Letter"},"a4":{"zh":"A4","en":"A4"}},"setup":true}
+  },
+  "slotOrder":["abstract","body","appendix","acknowledgements","bibliography"],
+  "review":{"privateSlots":["acknowledgements"]}
+}

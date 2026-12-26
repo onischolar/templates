@@ -87,11 +87,15 @@
     set text(font: zh-serif, size: 9pt)
     set par(first-line-indent: 0pt, leading: 5.25pt, spacing: 5.25pt)
     if has(manual) { manual }
-    let seq = ("zh", "ja", "en", "ru")
-    let ordered = seq.map(l => refs.filter(e => e.lang == l).sorted(key: e => e.order)).flatten()
-    ordered += refs.filter(e => e.lang not in seq).sorted(key: e => e.order)
-    if ordered.len() > 0 {
-      oni-bib-default(mode: "hanging", entries: ordered, leading: 5.25pt, entry-spacing: 5.25pt, hanging-indent: 18pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode: "hanging",entries:slots.bib_entries, leading: 5.25pt, entry-spacing: 5.25pt, hanging-indent: 18pt)
+    }else{
+      let seq = ("zh", "ja", "en", "ru")
+      let ordered = seq.map(l => refs.filter(e => e.lang == l).sorted(key: e => e.order)).flatten()
+      ordered += refs.filter(e => e.lang not in seq).sorted(key: e => e.order)
+      if ordered.len() > 0 {
+        oni-bib-default(mode: "hanging", entries: ordered, leading: 5.25pt, entry-spacing: 5.25pt, hanging-indent: 18pt)
+      }
     }
   }
 }

@@ -139,9 +139,13 @@
   if has(manual) or (not note-only and refs.len() > 0) {
     row([参考文献], font: zh-strong, size: 12pt, pitch: 18pt, bold: true, above: 10pt, below: 6pt, sticky: true)
     if has(manual) { render-bib(manual, size: 10.5pt, leading: 6pt) }
-    if not note-only and refs.len() > 0 {
-      let ordered = refs.filter(e => e.lang == "zh").sorted(key: e => e.order) + refs.filter(e => e.lang != "zh").sorted(key: e => e.order)
-      render-bib(oni-bib-default(entries: ordered.map(e => (..e, label: none)), mode: "hanging", hanging-indent: 0pt), size: 10.5pt, leading: 6pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      render-bib(oni-bib-default(entries:slots.bib_entries, mode: "hanging", hanging-indent: 0pt), size: 10.5pt, leading: 6pt)
+    }else{
+      if not note-only and refs.len() > 0 {
+        let ordered = refs.filter(e => e.lang == "zh").sorted(key: e => e.order) + refs.filter(e => e.lang != "zh").sorted(key: e => e.order)
+        render-bib(oni-bib-default(entries: ordered.map(e => (..e, label: none)), mode: "hanging", hanging-indent: 0pt), size: 10.5pt, leading: 6pt)
+      }
     }
   }
   row(f("title_en"), font: latin-serif, size: 14pt, pitch: 20pt, where: center, above: 14pt, below: 6pt, bold: true, sticky: true)

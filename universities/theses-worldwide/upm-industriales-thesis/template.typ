@@ -2,6 +2,24 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  // Truncate the running title at a full Latin word; CJK grapheme boundaries remain valid.
+  let short-word(v, n, suffix: "") = {
+    let c = v.clusters()
+    if c.len() <= n { return v }
+    let word = regex("[\\p{Latin}\\p{N}\\p{M}]")
+    let k = calc.max(0, n)
+    let boundary = k
+    if k > 0 and c.at(k - 1).match(word) != none and c.at(k).match(word) != none {
+      while k > 0 and c.at(k - 1).match(word) != none { k -= 1 }
+    }
+    while k > 0 and c.at(k - 1).match(regex("^\\s$")) != none { k -= 1 }
+    if k == 0 {
+      // An overlong initial token is omitted rather than split.
+      let rest = c.slice(boundary).join("").replace(regex("^\\S+\\s*"), "")
+      if rest != "" and rest != v { short-word(rest, n, suffix: suffix) } else { "" }
+    } else { c.slice(0, k).join("") + suffix }
+  }
+
   show: oni-academic-defaults
   let val(k,d:"") = {
     let x=meta.at(k,default:d)
@@ -211,7 +229,7 @@
     if query(target).any(x=>x.outlined){unnum(c,listed:phd);outline(title:none,target:target);next()}
   }
   if phd{lists();part("symbols",[Abreviaturas y Acrónimos],listed:true);chapter-break()}
-  let header-title=val("running_title",d:if title.len()>64{title.slice(0,64)+"…"}else{title})
+  let header-title=val("running_title",d:if title.clusters().len()>64{short-word(title,64,suffix:"…")}else{title})
   set page(margin:(top:if phd{28.7mm}else{25mm},bottom:25mm,x:25mm),numbering:"1",footer-descent:if phd{15%}else{14%},
     footer:context if not blank-page(){
       let n=counter(page).display("1")
@@ -242,7 +260,7 @@
   show heading.where(level:1):set text(size:if phd{20pt}else{sz+3pt})
   show heading.where(level:2):set text(size:if phd{16pt}else{sz})
   show heading.where(level:3):set text(size:if phd{14pt}else{sz})
-  show heading.where(level:4):set text(size:sz)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:sz)
   show heading.where(level:1):set block(above:if phd{24pt}else{lead},below:if phd{pitch+19.25pt}else{lead},sticky:true)
   show heading.where(level:2):set block(above:if phd{18pt}else{lead},below:lead,sticky:true)
   show heading.where(level:3):set block(above:if phd{18pt}else{lead},below:lead,sticky:true)

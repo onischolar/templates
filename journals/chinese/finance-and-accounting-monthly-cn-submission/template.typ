@@ -83,13 +83,13 @@
     let sorted=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
     let zh=sorted.filter(e=>e.lang=="zh")
     let external=sorted.filter(e=>e.lang!="zh")
-    for group in (zh,external) {
+    for group in (if slots.bib_entries.any(e=>e.label!=none){(slots.bib_entries,)}else{(zh,external)}) {
       if group.len()>0 {
         if group==external and zh.len()>0 {v(4pt)}
         for e in group {
           block(width:100%,below:5pt,{
             set par(hanging-indent:18pt)
-            [#if e.target!=none {[#metadata(none)#label(e.target)]}#e.body]
+            [#if e.target!=none {[#metadata(none)#label(e.target)]}#if e.label!=none{[#e.label ]}#e.body]
           })
         }
       }

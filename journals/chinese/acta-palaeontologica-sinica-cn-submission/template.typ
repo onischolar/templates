@@ -128,11 +128,15 @@
     heading(numbering: none)[参考文献 (References)]
     set par(justify: false)
     if present(manual) { render-bib(manual, size: 8pt, leading: 3pt, entry-spacing: 3pt) }
-    if entries != none and entries.len() > 0 {
-      // Preserve the engine's complete bilingual items; use its native language
-      // and collation fields, with Chinese originals first as prescribed.
-      let ordered = entries.sorted(key: e => (if e.at("lang", default: "en") == "zh" { 0 } else { 1 }, e.at("order", default: e.index)))
-      render-bib(oni-bib-default(mode: "hanging", entries: ordered), size: 8pt, leading: 3pt, entry-spacing: 3pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      render-bib(oni-bib-default(mode: "hanging",entries:slots.bib_entries), size: 8pt, leading: 3pt, entry-spacing: 3pt)
+    }else{
+      if entries != none and entries.len() > 0 {
+        // Preserve the engine's complete bilingual items; use its native language
+        // and collation fields, with Chinese originals first as prescribed.
+        let ordered = entries.sorted(key: e => (if e.at("lang", default: "en") == "zh" { 0 } else { 1 }, e.at("order", default: e.index)))
+        render-bib(oni-bib-default(mode: "hanging", entries: ordered), size: 8pt, leading: 3pt, entry-spacing: 3pt)
+      }
     }
   }
 }

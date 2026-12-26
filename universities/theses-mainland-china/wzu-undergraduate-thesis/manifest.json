@@ -1,0 +1,216 @@
+{
+  "id": "wzu-undergraduate-thesis",
+  "name": {
+    "zh": "温州大学本科毕业设计（论文）",
+    "en": "Wenzhou University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于温州大学本科毕业论文及毕业设计说明书的通用撰写版式。OniScholar 社区模板。",
+    "en": "For undergraduate theses and graduation project reports at Wenzhou University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "温州大学本科毕业设计（论文）的撰写规范及要求（2017届手册30–32页），校级封皮及化材示范78–87页",
+    "url": "https://chem.wzu.edu.cn/__local/2/59/C9/AE8AA73C0150743EE38D3EF10D6_97A58BB7_158D5C.pdf?e=.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "foreign-translation"
+  ],
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true,
+      "description": {
+        "zh": "一名教师，姓名及职称全称，例如王明教授。",
+        "en": "One supervisor, full name and academic rank."
+      }
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Thesis language"
+      },
+      "setup": true,
+      "default": "zh",
+      "options": [
+        "zh",
+        "en"
+      ],
+      "optionLabels": {
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      }
+    },
+    "class_id": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      },
+      "setup": true
+    },
+    "document_kind": {
+      "type": "string",
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "design"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "本科毕业论文",
+          "en": "Thesis"
+        },
+        "design": {
+          "zh": "本科毕业设计",
+          "en": "Design project"
+        }
+      },
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "setup": true
+    },
+    "heading_style": {
+      "type": "string",
+      "default": "decimal",
+      "options": [
+        "decimal",
+        "chapter",
+        "cjk"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "1、1.1、1.1.1",
+          "en": "Decimal"
+        },
+        "chapter": {
+          "zh": "第一章、第一节、一",
+          "en": "Chapter and section"
+        },
+        "cjk": {
+          "zh": "一、（一）、1",
+          "en": "Chinese enumeration"
+        }
+      },
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届别",
+        "en": "Graduation year"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例：2027。",
+        "en": "For example: 2027."
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      },
+      "setup": true
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "学院英文名",
+        "en": "College in English"
+      },
+      "setup": false
+    },
+    "name_en": {
+      "type": "string",
+      "label": {
+        "zh": "姓名拼音",
+        "en": "Romanized name"
+      },
+      "setup": false
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文名",
+        "en": "Advisor in English"
+      },
+      "setup": false
+    },
+    "postal_code": {
+      "type": "string",
+      "label": {
+        "zh": "邮编",
+        "en": "Postal code"
+      },
+      "setup": false,
+      "default": "325027"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "class_id",
+      "supervisor",
+      "name_en",
+      "supervisor_en"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

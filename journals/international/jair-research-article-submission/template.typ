@@ -25,7 +25,7 @@
   show heading: set block(sticky:true,above:10pt,below:3pt)
   show heading: set text(size:10.9pt,weight:"bold")
   show heading.where(level:3): set text(size:10pt,style:"italic")
-  show heading.where(level:4): set text(size:10pt,weight:"regular",style:"italic")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)): set text(size:10pt,weight:"regular",style:"italic")
   show figure.where(kind:image): f => {
     show grid: g => block(breakable: false, sticky: true, g)
     f

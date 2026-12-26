@@ -1,0 +1,166 @@
+{
+  "id": "eic-accelerator-full-proposal-part-b",
+  "name": {
+    "zh": "欧盟 EIC Accelerator 项目申请书 Part B",
+    "en": "EIC Accelerator — Short and Full Proposal Part B"
+  },
+  "description": {
+    "zh": "适用于欧盟 Horizon Europe EIC Accelerator 创新加速计划的短提案（第一阶段）和完整提案（第二阶段）Part B 技术描述附件。",
+    "en": "For the EIC Accelerator stage 1 short proposal and stage 2 full proposal (Part B) under Horizon Europe, including Open and Challenge topics."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "European Commission EIC Accelerator Stage 1 V3.0 (23 October 2026), Stage 2 V2.2 (26 October 2026)",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/temp-form/af/af_he-eic-accelerator_en.pdf"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "申请阶段",
+        "en": "Stage"
+      },
+      "description": "The 2027 short proposal is limited to 12 pages; the full proposal to 20, including cover.",
+      "setup": true,
+      "default": "full",
+      "options": [
+        "short",
+        "full"
+      ],
+      "optionLabels": {
+        "short": {
+          "zh": "第一阶段短提案",
+          "en": "Stage 1 — Short"
+        },
+        "full": {
+          "zh": "第二阶段完整提案",
+          "en": "Stage 2 — Full"
+        }
+      }
+    },
+    "topic": {
+      "type": "string",
+      "label": {
+        "zh": "项目主题",
+        "en": "Topic"
+      },
+      "description": "For the full proposal, select Open or a 2027 Challenge. The short proposal uses the general call.",
+      "setup": true,
+      "default": "open",
+      "options": [
+        "open",
+        "ocean",
+        "cities",
+        "fusion",
+        "carbon"
+      ],
+      "optionLabels": {
+        "open": {
+          "zh": "开放主题",
+          "en": "EIC Accelerator Open"
+        },
+        "ocean": {
+          "zh": "海洋观测",
+          "en": "Advanced in-situ Ocean Observation"
+        },
+        "cities": {
+          "zh": "气候中和智慧城市",
+          "en": "Climate-Neutral and Smart Cities"
+        },
+        "fusion": {
+          "zh": "聚变电站",
+          "en": "Alternative Concepts and Key Enabling Technologies for Fusion Power Plants"
+        },
+        "carbon": {
+          "zh": "碳移除与利用",
+          "en": "Carbon Removal and Utilisation"
+        }
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助方式",
+        "en": "Funding"
+      },
+      "description": "Choose the funding type applied for in the portal.",
+      "setup": true,
+      "default": "blended",
+      "options": [
+        "blended",
+        "grant",
+        "equity"
+      ],
+      "optionLabels": {
+        "blended": {
+          "zh": "混合融资",
+          "en": "Blended finance"
+        },
+        "grant": {
+          "zh": "仅赠款",
+          "en": "Grant only"
+        },
+        "equity": {
+          "zh": "仅股权",
+          "en": "Equity only"
+        }
+      }
+    },
+    "company": {
+      "type": "string",
+      "label": {
+        "zh": "申请机构",
+        "en": "Applicant organisation"
+      },
+      "description": "Enter the legal organisation name from Part A.",
+      "setup": true
+    },
+    "country": {
+      "type": "string",
+      "label": {
+        "zh": "国家",
+        "en": "Country"
+      },
+      "description": "Country of the applicant organisation, as listed in Part A.",
+      "setup": true
+    },
+    "step_impact": {
+      "type": "boolean",
+      "label": {
+        "zh": "STEP 影响",
+        "en": "STEP impact"
+      },
+      "description": "Enable only for Challenge proposals within the scope of STEP.",
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "participants",
+    "challenge-alignment",
+    "abstract",
+    "novelty",
+    "body",
+    "trl",
+    "ip-strategy",
+    "market",
+    "business-model",
+    "broader-impact",
+    "challenge-impact",
+    "step-impact",
+    "team",
+    "team-table",
+    "governance-table",
+    "investment",
+    "commercialisation",
+    "investment-leverage",
+    "risk-management",
+    "team-cvs",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ]
+}

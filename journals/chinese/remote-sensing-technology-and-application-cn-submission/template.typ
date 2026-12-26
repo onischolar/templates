@@ -101,7 +101,7 @@
   show heading:set text(font:zh-strong,size:10.5pt,weight:"regular")
   show heading.where(level:1):set text(font:zh-fangsong,size:12.9pt,weight:"regular")
   show heading.where(level:2):set text(font:zh-strong,size:9.7pt,weight:"bold")
-  show heading.where(level:3):set text(font:zh-kai,size:9.7pt,weight:"regular")
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(font:zh-kai,size:9.7pt,weight:"regular")
   show heading:set par(first-line-indent:0pt,justify:false,leading:3.5pt,spacing:3.5pt)
   show heading:set block(sticky:true,above:4.5pt,below:4.5pt)
   show heading.where(level:1):set block(above:5pt,below:5pt)

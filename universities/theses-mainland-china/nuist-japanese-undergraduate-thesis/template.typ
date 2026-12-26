@@ -167,11 +167,11 @@
     let listed=jp-rows.filter(e=>e.key in manual).sorted(key:e=>manual.enumerate().find(p=>p.last()==e.key).first())
     let unlisted=jp-rows.filter(e=>e.key not in manual).sorted(key:e=>lower(e.key))
     let others=es.filter(e=>not jp(e)).sorted(key:e=>e.at("order",default:e.index))
-    let rows=others.filter(e=>e.lang.starts-with("zh"))+listed+unlisted+others.filter(e=>not e.lang.starts-with("zh"))
+    let rows=if es.any(e=>e.label!=none){es}else{others.filter(e=>e.lang.starts-with("zh"))+listed+unlisted+others.filter(e=>not e.lang.starts-with("zh"))}
     let i=0
     for e in rows{
         i+=1
-        let row=par([#sym.bracket.l#i#sym.bracket.r #text(punct(e.body),font:if e.lang.starts-with("zh") and not jp(e){fang}else{face},size:10.5pt)])
+        let row=par([#if e.label!=none{e.label}else{[#sym.bracket.l#i#sym.bracket.r]} #text(punct(e.body),font:if e.lang.starts-with("zh") and not jp(e){fang}else{face},size:10.5pt)])
         if e.target==none{row}else{[#row#label(e.target)]}
     }
   }

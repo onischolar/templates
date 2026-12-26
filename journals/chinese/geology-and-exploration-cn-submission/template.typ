@@ -145,6 +145,14 @@
   let chinese=entries.filter(e=>e.lang=="zh")
   let en-manual=slot("references-en")
   let manual=slot("bib_manual")
+  if slots.bib_entries.any(e=>e.label!=none){
+    line([(References)],font:latin-serif,size:10.5pt,bold:true,a:center,sticky:true)
+    set text(size:9pt)
+    set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
+    if filled(en-manual){en-manual}
+    if filled(manual){manual}
+    oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4pt)
+  }else{
   if foreign.len()>0 or filled(en-manual){
     line([(References)],font:latin-serif,size:10.5pt,bold:true,a:center,sticky:true)
     set text(font:latin-serif,size:9pt)
@@ -160,6 +168,7 @@
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
     if filled(manual){manual}
     oni-bib-default(mode:"hanging",entries:chinese,leading:4pt)
+  }
   }
   if filled(slot("notes")){line([(注释)],font:zh-serif,size:10.5pt,a:center,sticky:true);slot("notes")}
   if filled(field("title_en")) or filled(slot("abstract-en")) or meta.keywords_en_list.len()>0{

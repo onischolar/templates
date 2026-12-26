@@ -104,11 +104,15 @@
     pagebreak(weak:true)
     line-row([徵引書目],fs:16pt,font:zh-strong,weight:"bold",edge:center,gap:12pt)
     if has(manual){render-bib(manual,size:11pt,leading:6pt,entry-spacing:6pt,hanging-indent:2em)}
-    for (title,es) in (([一、專書],entries.filter(book)),([二、論文],entries.filter(e=>not book(e)))){
-      if es.len()>0{
-        line-row(title,fs:12pt,font:zh-strong,weight:"bold",gap:8pt)
-        for group in (es.filter(e=>e.lang=="zh"),es.filter(e=>e.lang=="ja"),es.filter(e=>e.lang!="zh" and e.lang!="ja")){
-          if group.len()>0{oni-bib-default(mode:"hanging",entries:group.sorted(key:order),leading:6pt,entry-spacing:6pt,hanging-indent:2em)}
+    if slots.bib_entries.any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt,hanging-indent:2em)
+    }else{
+      for (title,es) in (([一、專書],entries.filter(book)),([二、論文],entries.filter(e=>not book(e)))){
+        if es.len()>0{
+          line-row(title,fs:12pt,font:zh-strong,weight:"bold",gap:8pt)
+          for group in (es.filter(e=>e.lang=="zh"),es.filter(e=>e.lang=="ja"),es.filter(e=>e.lang!="zh" and e.lang!="ja")){
+            if group.len()>0{oni-bib-default(mode:"hanging",entries:group.sorted(key:order),leading:6pt,entry-spacing:6pt,hanging-indent:2em)}
+          }
         }
       }
     }

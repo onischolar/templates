@@ -1,0 +1,154 @@
+{
+  "id": "stirling-graduate-thesis",
+  "name": {
+    "zh": "斯特灵大学研究学位论文",
+    "en": "University of Stirling Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于斯特灵大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Stirling. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Code of Practice: Research Degrees (updated 18 December 2025), §§83–86",
+    "url": "https://www.stir.ac.uk/about/professional-services/student-academic-and-corporate-services/academic-registry/policy-and-procedure/code-of-practice-research-degrees/"
+  },
+  "slotOrder": [
+    "abstract",
+    "ethical_approval",
+    "ai_declaration",
+    "similarity_consent",
+    "contribution",
+    "declaration",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Management",
+        "Doctor of Education",
+        "Doctor of Applied Social Research",
+        "Doctor of Professional Health Studies",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Management": {
+          "zh": "管理博士",
+          "en": "Doctor of Management"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Doctor of Applied Social Research": {
+          "zh": "应用社会研究博士",
+          "en": "Doctor of Applied Social Research"
+        },
+        "Doctor of Professional Health Studies": {
+          "zh": "专业健康研究博士",
+          "en": "Doctor of Professional Health Studies"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      },
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "other_degree": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter your official registered degree if Other is selected."
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, July 2026.",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Body size"
+      },
+      "options": [
+        "12",
+        "11"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11"
+        }
+      },
+      "default": "12",
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线体",
+          "en": "serif"
+        },
+        "sans": {
+          "zh": "Arial",
+          "en": "sans"
+        }
+      },
+      "default": "serif",
+      "setup": true
+    }
+  }
+}

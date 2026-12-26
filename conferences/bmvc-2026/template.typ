@@ -1,6 +1,24 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  // Truncate the running title at a full Latin word; CJK grapheme boundaries remain valid.
+  let short-word(v, n, suffix: "") = {
+    let c = v.clusters()
+    if c.len() <= n { return v }
+    let word = regex("[\\p{Latin}\\p{N}\\p{M}]")
+    let k = calc.max(0, n)
+    let boundary = k
+    if k > 0 and c.at(k - 1).match(word) != none and c.at(k).match(word) != none {
+      while k > 0 and c.at(k - 1).match(word) != none { k -= 1 }
+    }
+    while k > 0 and c.at(k - 1).match(regex("^\\s$")) != none { k -= 1 }
+    if k == 0 {
+      // An overlong initial token is omitted rather than split.
+      let rest = c.slice(boundary).join("").replace(regex("^\\S+\\s*"), "")
+      if rest != "" and rest != v { short-word(rest, n, suffix: suffix) } else { "" }
+    } else { c.slice(0, k).join("") + suffix }
+  }
+
   show:oni-academic-defaults
   let blind=meta.is_blind
   let aa=if blind{()}else{meta.authors}
@@ -13,7 +31,7 @@
   let raw-short=p("running_title")
   let short=if raw-short in ("",none){meta.title}else{raw-short}
   let cs=short.clusters()
-  let short=if cs.len()>42{cs.slice(0,41).join()+"…"}else{short}
+  let short=if cs.len()>42{short-word(short, 41, suffix:"…")}else{short}
   let namehead=text(size:9pt,style:"italic")[#who: #upper(short)]
   let head=context {
     let f=text(size:9pt,weight:"bold",counter(page).display("1"))
@@ -40,7 +58,7 @@
   set heading(numbering:"1.1")
   show heading:set text(font:latin-serif,size:11pt,fill:blue,weight:"bold")
   show heading.where(level:1):set text(size:13pt)
-  show heading.where(level:3):set text(size:9pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:9pt)
   show heading:set par(justify:false,first-line-indent:0pt)
   show heading:set block(above:10pt,below:5pt)
   set math.equation(numbering:"(1)")

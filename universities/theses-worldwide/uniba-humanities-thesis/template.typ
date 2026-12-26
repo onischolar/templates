@@ -96,7 +96,7 @@
   show heading:set text(size:16pt,weight:"bold")
   show heading.where(level:2):set text(size:14pt,weight:"regular",style:"italic")
   show heading.where(level:3):set text(size:12pt,weight:"bold")
-  show heading.where(level:4):set text(size:12pt,weight:"regular",style:"italic")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt,weight:"regular",style:"italic")
   show heading:set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
   show heading:set block(above:pitch,below:lead,sticky:true)
   show heading.where(level:1):set block(above:0pt,below:pitch,sticky:true)

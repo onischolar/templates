@@ -1,6 +1,24 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Truncate the running title at a full Latin word; CJK grapheme boundaries remain valid.
+  let short-word(v, n, suffix: "") = {
+    let c = v.clusters()
+    if c.len() <= n { return v }
+    let word = regex("[\\p{Latin}\\p{N}\\p{M}]")
+    let k = calc.max(0, n)
+    let boundary = k
+    if k > 0 and c.at(k - 1).match(word) != none and c.at(k).match(word) != none {
+      while k > 0 and c.at(k - 1).match(word) != none { k -= 1 }
+    }
+    while k > 0 and c.at(k - 1).match(regex("^\\s$")) != none { k -= 1 }
+    if k == 0 {
+      // An overlong initial token is omitted rather than split.
+      let rest = c.slice(boundary).join("").replace(regex("^\\S+\\s*"), "")
+      if rest != "" and rest != v { short-word(rest, n, suffix: suffix) } else { "" }
+    } else { c.slice(0, k).join("") + suffix }
+  }
+
   let blind=meta.is_blind; let aa=if blind{()}else{meta.authors}
   let get(k)=meta.at(k,default:"")
   let has(k)=k in slots
@@ -65,7 +83,7 @@
   let footer-note=if details==[] {[]}else{line(length:41mm,stroke:.4pt);v(2pt);details}
   let heading-matter=context{
     let p=here().page(); let h=get("running_title")
-    let ttl=if en-body and get("title_en")!=""{get("title_en")}else{meta.title}; let short=if h!=""{h}else{ttl.clusters().slice(0,calc.min(if en-body{56}else{23},ttl.clusters().len())).join("")}
+    let ttl=if en-body and get("title_en")!=""{get("title_en")}else{meta.title}; let short=if h!=""{h}else{short-word(ttl, if en-body{56}else{23})}
     let vno=get("volume");let ino=get("issue")
     let zh-v=if vno==""{[]}else{[第 #vno 卷]}
     let zh-i=if ino==""{[]}else{[第 #ino 期]}

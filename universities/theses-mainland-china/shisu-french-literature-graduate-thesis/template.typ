@@ -141,7 +141,11 @@
       let web=entries.filter(e=>e.type in digital)
       set text(size:12pt,font:faces)
       {set par(first-line-indent:0pt,leading:9pt,spacing:9pt);slots.at("bib_manual", default: none)}
-      oni-bib-default(mode:"plain",entries:intl+cn+web,leading:9pt,entry-spacing:9pt)
+      if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+        oni-bib-default(mode:"plain",entries:slots.bib_entries,leading:9pt,entry-spacing:9pt)
+      }else{
+        oni-bib-default(mode:"plain",entries:intl+cn+web,leading:9pt,entry-spacing:9pt)
+      }
     }
   }
   if "appendix" in slots{

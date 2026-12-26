@@ -95,7 +95,7 @@
   show heading:set par(justify:false)
   show heading.where(level:2):set text(size:18pt,weight:"bold")
   show heading.where(level:3):set text(size:14pt,weight:"regular")
-  show heading.where(level:4):set text(size:12pt,style:"italic",weight:"regular")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt,style:"italic",weight:"regular")
   show figure:set block(above:8pt,below:8pt)
   show figure.where(kind:image):set figure(supplement:[Figure],numbering:"1")
   show figure.where(kind:table):set figure(supplement:l([Tableau],[Table]),numbering:"1")

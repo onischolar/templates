@@ -1,0 +1,196 @@
+{
+  "id": "south-dakota-state-university-graduate-thesis",
+  "name": {
+    "zh": "南达科他州立大学硕博士学位论文",
+    "en": "South Dakota State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于南达科他州立大学硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For South Dakota State University graduate theses and dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "South Dakota State University Graduate School Thesis and Dissertation Guidelines, current December 2026 (2026 accessibility requirements)",
+    "url": "https://www.sdstate.edu/graduate-school/thesis-dissertation-guidelines"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree name, e.g. Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Program title, e.g. Computer Science.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation"
+      },
+      "description": "Degree completion year, e.g. 2026.",
+      "setup": true
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose one of the three fonts listed in the current official ADA guidelines.",
+      "options": [
+        "arial",
+        "aptos",
+        "calibri"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "aptos": {
+          "zh": "Aptos",
+          "en": "Aptos"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        }
+      },
+      "default": "arial"
+    },
+    "section_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "小节编号",
+        "en": "Section numbering"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "no": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "yes"
+    },
+    "figure_caption": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption position"
+      },
+      "description": "Match your discipline style guide. APA usually places figure titles above.",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "上方",
+          "en": "Above"
+        },
+        "bottom": {
+          "zh": "下方",
+          "en": "Below"
+        }
+      },
+      "default": "top"
+    },
+    "specialization": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialization"
+      },
+      "description": "Enter only an officially transcript-approved specialization."
+    },
+    "chapter_mode": {
+      "type": "string",
+      "label": {
+        "zh": "章节模式",
+        "en": "Chapter mode"
+      },
+      "options": [
+        "chapter",
+        "section"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "分章",
+          "en": "Chapters"
+        },
+        "section": {
+          "zh": "连续章节",
+          "en": "Continuous headings"
+        }
+      },
+      "default": "chapter"
+    }
+  },
+  "slotOrder": [
+    "acceptance",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "vita",
+    "index",
+    "glossary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acceptance",
+      "dedication",
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

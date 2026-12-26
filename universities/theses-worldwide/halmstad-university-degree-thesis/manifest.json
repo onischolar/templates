@@ -1,0 +1,199 @@
+{
+  "id": "halmstad-university-degree-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "哈尔姆斯塔德大学本科及硕士学位论文",
+    "en": "Halmstad University Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于哈尔姆斯塔德大学本科及硕士学位论文（瑞典语、英语）。OniScholar 社区模板。",
+    "en": "Bachelor’s and master’s degree theses and degree projects at Halmstad University in Swedish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Halmstad University current thesis template (2024-11) and official front cover (2021-10), pages updated May 2026",
+    "url": "https://www.hh.se/student-web/content-a-z/thesis-templates.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位阶段",
+        "en": "Cycle"
+      },
+      "description": "Select bachelor’s or master’s thesis.",
+      "setup": true,
+      "options": [
+        "project",
+        "bachelor",
+        "master-one",
+        "master"
+      ],
+      "optionLabels": {
+        "project": {
+          "zh": "毕业设计",
+          "en": "Degree project"
+        },
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor thesis"
+        },
+        "master-one": {
+          "zh": "一年制硕士",
+          "en": "Master thesis (60 credits)"
+        },
+        "master": {
+          "zh": "两年制硕士",
+          "en": "Master thesis (120 credits)"
+        }
+      },
+      "default": "bachelor"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select thesis language.",
+      "setup": true,
+      "options": [
+        "en",
+        "sv"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "sv": {
+          "zh": "瑞典语",
+          "en": "Swedish"
+        }
+      },
+      "default": "en"
+    },
+    "term": {
+      "type": "string",
+      "label": {
+        "zh": "考试日期",
+        "en": "Examination date"
+      },
+      "description": "Use ISO date, e.g. 2026-12-16.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false
+    },
+    "keys_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "3–5 keywords for English abstract.",
+      "setup": false
+    },
+    "course": {
+      "type": "string",
+      "label": {
+        "zh": "课程名称",
+        "en": "Course name"
+      },
+      "description": "Official course name.",
+      "setup": true
+    },
+    "credits": {
+      "type": "string",
+      "label": {
+        "zh": "学分",
+        "en": "Credits"
+      },
+      "description": "Number of higher education credits.",
+      "setup": true
+    },
+    "keys_sv": {
+      "type": "string",
+      "label": {
+        "zh": "瑞典语关键词",
+        "en": "Swedish keywords"
+      },
+      "description": "Separate keywords with semicolons.",
+      "setup": false
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "课程或专业",
+        "en": "Programme or course"
+      },
+      "description": "Programme or course name and credits as in Ladok.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "主修领域",
+        "en": "Main area"
+      },
+      "description": "Enter the main field and credits if applicable.",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "City on the cover, e.g. Halmstad.",
+      "setup": true
+    },
+    "cover_mode": {
+      "type": "string",
+      "label": {
+        "zh": "封面方式",
+        "en": "Cover mode"
+      },
+      "description": "For final submission, use the official school cover and merge it manually; body-only preserves its counted page.",
+      "setup": true,
+      "options": [
+        "preview",
+        "body-only"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "预览封面",
+          "en": "Community cover preview"
+        },
+        "body-only": {
+          "zh": "正文（合并官方封面）",
+          "en": "Body only (merge official cover)"
+        }
+      },
+      "default": "preview"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-sv",
+    "abstract-en",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateParams": [
+      "city"
+    ]
+  },
+  "requires": "0.18.4"
+}

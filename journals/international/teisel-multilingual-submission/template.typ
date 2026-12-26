@@ -113,7 +113,7 @@
     show heading.where(level:2):set text(size:11pt)
     show heading.where(level:2):set block(above:16pt,below:9.5pt,sticky:true)
     show heading.where(level:3):set text(size:11pt,style:"italic")
-    show heading.where(level:4):set text(size:10pt,style:"italic")
+    show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10pt,style:"italic")
     show figure.where(kind:image):set figure(supplement:tr([Figura],[Figura],[Figure]),numbering:"1")
     show figure.where(kind:table):set figure(supplement:tr([Tabla],[Taula],[Table]),numbering:"1")
     // The original journal places both kinds of caption above their objects.

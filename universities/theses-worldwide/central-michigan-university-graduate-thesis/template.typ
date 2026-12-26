@@ -1,6 +1,24 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  // Truncate the running title at a full Latin word; CJK grapheme boundaries remain valid.
+  let short-word(v, n, suffix: "") = {
+    let c = v.clusters()
+    if c.len() <= n { return v }
+    let word = regex("[\\p{Latin}\\p{N}\\p{M}]")
+    let k = calc.max(0, n)
+    let boundary = k
+    if k > 0 and c.at(k - 1).match(word) != none and c.at(k).match(word) != none {
+      while k > 0 and c.at(k - 1).match(word) != none { k -= 1 }
+    }
+    while k > 0 and c.at(k - 1).match(regex("^\\s$")) != none { k -= 1 }
+    if k == 0 {
+      // An overlong initial token is omitted rather than split.
+      let rest = c.slice(boundary).join("").replace(regex("^\\S+\\s*"), "")
+      if rest != "" and rest != v { short-word(rest, n, suffix: suffix) } else { "" }
+    } else { c.slice(0, k).join("") + suffix }
+  }
+
   show: oni-figures
   let has(x) = x not in (none, "", [], [ ], ())
   let m(k, d: "") = {
@@ -11,7 +29,7 @@
   let named = not m("is_blind", d: false)
   let authors = if named { m("authors", d: ()).map(a => a.at("name", default: "")).filter(has) } else { () }
   let raw-head = upper(if has(m("running_head")) { m("running_head") } else { m("title") }).clusters()
-  let short-head = raw-head.slice(0, calc.min(50, raw-head.len()))
+  let short-head = short-word(raw-head.join(""), 50).clusters()
   let doc-kind = (thesis: "Thesis", dissertation: "Dissertation", "journal-articles": "Journal Articles", books: "Book(s)").at(m("document_type", d: "dissertation"), default: "Dissertation")
   let next() = pagebreak(weak: true)
   let lead = 15.6pt
@@ -23,7 +41,7 @@
     let folio = counter(page).display("1")
     let limit = 468pt - measure(folio).width - 12pt
     while short.len() > 0 and measure(short.join("")).width > limit {
-      short = short.slice(0, short.len() - 1)
+      short = short-word(short.join(""), short.len() - 1).clusters()
     }
     grid(columns: (1fr, auto), column-gutter: 1em, short.join(""), folio)
   })

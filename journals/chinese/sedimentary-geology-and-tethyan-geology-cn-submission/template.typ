@@ -80,9 +80,13 @@
   if present(manual) or refs.len()>0 {
     line([参考文献],font:zh-strong,weight:"bold",above:6pt,sticky:true)
     if present(manual) {render-bib(manual,size:10.5pt,leading:5.25pt,entry-spacing:5.25pt)}
-    if refs.len()>0 {
-      let ordered=refs.filter(e=>e.lang!="zh").sorted(key:e=>e.order)+refs.filter(e=>e.lang=="zh").sorted(key:e=>e.order)
-      oni-bib-default(mode:"hanging",entries:ordered,leading:5.25pt,entry-spacing:5.25pt,hanging-indent:21pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.25pt,entry-spacing:5.25pt,hanging-indent:21pt)
+    }else{
+      if refs.len()>0 {
+        let ordered=refs.filter(e=>e.lang!="zh").sorted(key:e=>e.order)+refs.filter(e=>e.lang=="zh").sorted(key:e=>e.order)
+        oni-bib-default(mode:"hanging",entries:ordered,leading:5.25pt,entry-spacing:5.25pt,hanging-indent:21pt)
+      }
     }
   }
 }

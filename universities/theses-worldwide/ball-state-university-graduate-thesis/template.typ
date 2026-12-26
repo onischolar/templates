@@ -128,7 +128,8 @@
     show:oni-academic-defaults
     set text(font:latin-serif,size:size,lang:"en",top-edge:size,bottom-edge:0pt)
     set par(first-line-indent:(amount:.5in,all:true),leading:double,spacing:double)
-    set heading(numbering:if numeric=="chapters"{n=>[Chapter #n:]}else if numeric=="decimal"{"1."}else{none},supplement:[Chapter],outlined:true)
+    set heading(numbering:if numeric=="decimal"{"1.1"}else{none},supplement:[Section],outlined:true)
+    show heading.where(level:1):set heading(numbering:if numeric=="chapters"{n=>[Chapter #n:]}else if numeric=="decimal"{"1."}else{none},supplement:[Chapter])
     show heading:set par(first-line-indent:0pt)
     show heading:set text(size:size,weight:"bold")
     show heading:set block(above:double+6pt,below:double,sticky:true)
@@ -136,6 +137,7 @@
     show heading.where(level:3):set align(left)
     show heading.where(level:4):set align(left)
     show heading.where(level:5):set align(left)
+    show heading.where(level:6):set align(left)
     show heading.where(level:1): h=>{
       pagebreak(weak:true)
       align(center,h)
@@ -144,6 +146,7 @@
     show heading.where(level:3):set heading(numbering:if numeric=="decimal"{"1.1.1"}else{none},supplement:[Section])
     show heading.where(level:4):set heading(numbering:if numeric=="decimal"{"1.1.1.1"}else{none},supplement:[Section])
     show heading.where(level:5):set heading(numbering:if numeric=="decimal"{"1.1.1.1.1"}else{none},supplement:[Section])
+    show heading.where(level:6):set heading(numbering:if numeric=="decimal"{"1.1.1.1.1.1"}else{none},supplement:[Section])
     show quote.where(block:true):set block(inset:(left:.5in,right:.5in))
     show quote.where(block:true):set par(leading:single,spacing:single,first-line-indent:0pt)
     show footnote.entry:set par(leading:single,spacing:single,first-line-indent:0pt)
@@ -176,6 +179,12 @@
       counter(figure.where(kind:image)).update(0)
       counter(math.equation).update(0)
       set heading(numbering:"A.1",supplement:[Appendix])
+      show heading.where(level:1):set heading(numbering:"A.1",supplement:[Appendix])
+      show heading.where(level:2):set heading(numbering:if numeric=="decimal"{"A.1"}else{none},supplement:[Appendix])
+      show heading.where(level:3):set heading(numbering:if numeric=="decimal"{"A.1"}else{none},supplement:[Appendix])
+      show heading.where(level:4):set heading(numbering:if numeric=="decimal"{"A.1"}else{none},supplement:[Appendix])
+      show heading.where(level:5):set heading(numbering:if numeric=="decimal"{"A.1"}else{none},supplement:[Appendix])
+      show heading.where(level:6):set heading(numbering:if numeric=="decimal"{"A.1"}else{none},supplement:[Appendix])
       set figure(numbering:n=>[#counter(heading).display("A").#n])
       set math.equation(numbering:n=>[(#counter(heading).display("A").#n)])
       show heading.where(level:1):h=>{

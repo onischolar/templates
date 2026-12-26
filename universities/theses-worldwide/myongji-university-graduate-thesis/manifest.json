@@ -1,0 +1,217 @@
+{
+  "id": "myongji-university-graduate-thesis",
+  "name": {
+    "zh": "明知大学硕士／博士学位论文",
+    "en": "Myongji University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国明知大学研究生院韩文与英文学位论文。OniScholar 社区模板。",
+    "en": "For Korean- and English-language master’s and doctoral theses at Myongji University. A community template by OniScholar."
+  },
+  "lang": "ko-KR",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "December 7, 2026 final graduate-thesis review notice (2027 February graduation), Annex 1-1 to 1-5, FAQ",
+    "url": "https://gs.mju.ac.kr/bbs/gs/195/237800/artclView.do"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s or doctoral degree.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "masters"
+    },
+    "body_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "description": "Use Korean or English for the main text.",
+      "setup": true,
+      "options": [
+        "ko",
+        "en"
+      ],
+      "optionLabels": {
+        "ko": {
+          "zh": "韩语",
+          "en": "Korean"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "ko"
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位学科",
+        "en": "Degree field"
+      },
+      "description": "Enter the official degree field, e.g. Engineering or 공학.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系名",
+        "en": "Department (Korean)"
+      },
+      "description": "Enter the Korean department name.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系名",
+        "en": "Department (English)"
+      },
+      "description": "Enter the official English department name."
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month"
+      },
+      "description": "Enter the same award month for all three sheets, e.g. 2027년 2월 (Korean) or February 2027 (English).",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor (Korean)"
+      },
+      "description": "Enter the advisor’s Korean name.",
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师名",
+        "en": "Advisor (English)"
+      },
+      "description": "Enter the English advisor name, family name first without comma."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Use the approved English title, capitalizing major words.",
+      "setup": true
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean title"
+      },
+      "description": "Enter the approved Korean title for the Korean abstract."
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者名",
+        "en": "Author (English)"
+      },
+      "description": "Use family name then given name without comma, e.g. Hong Gildong or Hong Gil-dong."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Use a subtitle only when necessary."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "Enter every committee member’s name, chair first, one per line. Do not add signatures or seals in the electronic PDF."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords, separated by commas."
+    },
+    "author_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文作者名",
+        "en": "Author (Korean)"
+      },
+      "description": "Enter your Korean name for the cover, if required."
+    },
+    "co_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor (Korean)"
+      },
+      "description": "Enter a second advisor’s name when applicable."
+    },
+    "co_advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文共同导师",
+        "en": "Co-advisor (English)"
+      },
+      "description": "Enter the second advisor’s English name when applicable."
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en",
+      "author_en",
+      "committee",
+      "author_ko",
+      "co_advisor",
+      "co_advisor_en"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -83,8 +83,10 @@
   if en {abstract-page(english:true);abstract-page()}else{abstract-page();abstract-page(english:true)}
   set heading(numbering:"1.1.1",supplement:[#L("节","Section")])
   show heading:set text(font:zh-serif,size:12pt,weight:"bold")
-  show heading:set par(first-line-indent:0pt,justify:false)
-  show heading:set block(sticky:true,above:6pt,below:6pt)
+  show heading.where(level:1).or(heading.where(level:3)).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set par(first-line-indent:0pt,justify:false) if not en
+  show heading:set par(first-line-indent:0pt,justify:false) if en
+  show heading.where(level:1).or(heading.where(level:3)).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(sticky:true,above:6pt,below:6pt) if not en
+  show heading:set block(sticky:true,above:6pt,below:6pt) if en
   set math.equation(numbering:"(1)",supplement:[#L("式","Equation")])
   show figure.where(kind:image):set figure(supplement:[#L("图","Fig.")])
   show figure.where(kind:table):set figure(supplement:[#L("表","Table")])

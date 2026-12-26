@@ -1,0 +1,175 @@
+{
+  "id": "unc-wilmington-graduate-thesis",
+  "name": {
+    "zh": "北卡罗来纳大学威尔明顿分校硕博士学位论文",
+    "en": "University of North Carolina Wilmington Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于北卡罗来纳大学威尔明顿分校硕士论文及博士学位论文的校级公共格式。OniScholar 社区模板。",
+    "en": "For University of North Carolina Wilmington master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "UNCW Graduate School front matter requirements (current MFA handbook); UNCW institutional repository 2025–2026 examples and 2023 faculty sample",
+    "url": "https://uncw.edu/myuncw/academics/colleges/chssa/departments/writing/student-resources/grad-students/handbook/exam-thesis"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "academic_unit": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Academic unit"
+      },
+      "description": "Official department, college or school.",
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Conferral year"
+      },
+      "description": "Four-digit year.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One member per line; do not add the chair here.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      },
+      "description": "Full name of committee chair.",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Graduate School dean"
+      },
+      "description": "Name of the Graduate School dean, if needed."
+    },
+    "signatures": {
+      "type": "string",
+      "label": {
+        "zh": "签字栏",
+        "en": "Signature lines"
+      },
+      "options": [
+        "typed",
+        "signed"
+      ],
+      "optionLabels": {
+        "typed": {
+          "zh": "电子确认",
+          "en": "Typed names"
+        },
+        "signed": {
+          "zh": "签名线",
+          "en": "Signature lines"
+        }
+      },
+      "default": "typed"
+    },
+    "chapter_style": {
+      "type": "string",
+      "label": {
+        "zh": "章编号",
+        "en": "Chapter style"
+      },
+      "options": [
+        "numbered",
+        "chapter",
+        "unnumbered"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "数字",
+          "en": "Numbered"
+        },
+        "chapter": {
+          "zh": "Chapter",
+          "en": "Chapter 1:"
+        },
+        "unnumbered": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "numbered",
+      "setup": true
+    },
+    "journal_name": {
+      "type": "string",
+      "label": {
+        "zh": "遵循期刊",
+        "en": "Journal name"
+      },
+      "description": "If your school requires a separate journal-format statement, enter the journal name."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "chair",
+      "dean"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

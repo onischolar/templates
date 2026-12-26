@@ -114,7 +114,7 @@
       render-bib(manual,size:7.5pt,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:15pt)
  parbreak()}
     {
-      let ordered=refs.sorted(key:e=>(if e.lang=="zh" {1}else{0},e.order))
+      let ordered=if refs.any(e=>e.label!=none){refs}else{refs.sorted(key:e=>(if e.lang=="zh" {1}else{0},e.order))}
       oni-bib-default(mode:"hanging",entries:ordered,hanging-indent:15pt,leading:4.5pt,entry-spacing:4.5pt)
     }
   }

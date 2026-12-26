@@ -1,0 +1,104 @@
+{
+  "id": "westminster-graduate-thesis",
+  "name": {
+    "zh": "威斯敏斯特大学研究学位论文",
+    "en": "University of Westminster Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于威斯敏斯特大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Westminster. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Research Degree Handbook 2026/27, pp.43–44, Appendix A, Appendix F",
+    "url": "https://www.westminster.ac.uk/sites/default/public-files/general-documents/research-degree-handbook-2026-27.pdf"
+  },
+  "slotOrder": [
+    "ai_declaration",
+    "software_contribution",
+    "ai_use",
+    "other_contribution",
+    "abstract",
+    "accompanying_material",
+    "preface",
+    "acknowledgements",
+    "declaration",
+    "definitions",
+    "abbreviations",
+    "body",
+    "appendix",
+    "glossary",
+    "bibliography",
+    "further_reading"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        }
+      },
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "Use examination submission month/year, or award month/year for the final thesis (not conferment date).",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作单位",
+        "en": "Collaborating establishment"
+      },
+      "description": "Enter the collaborating institution only if applicable.",
+      "setup": true
+    }
+  }
+}

@@ -80,7 +80,7 @@
   show heading.where(level:1):set text(size:18pt)
   show heading.where(level:1):set align(center)
   show heading.where(level:3):set text(size:12pt)
-  show heading.where(level:4):set text(size:12pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt)
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(width:100%,above:12pt,below:12pt,sticky:true)
   show quote.where(block:true):it=>block(width:100%,inset:(left:3em),above:6pt,below:6pt,{
@@ -133,9 +133,13 @@
     pagebreak(weak:true)
     row([引用書目],size:18pt,weight:"bold",pos:center,sticky:true)
     if has(manual){row(manual)}
-    if trad.len()>0{bib-title([一、傳統文獻]);bib-group(trad)}
-    if near.len()>0{bib-title([#numbering("一、",if trad.len()>0{2}else{1})近人論著]);bib-group(east);bib-group(west)}
-    if web.len()>0{bib-title([#numbering("一、",1 + if trad.len()>0{1}else{0} + if near.len()>0{1}else{0})電子資源]);bib-group(web)}
+    if slots.bib_entries.any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:6pt,entry-spacing:6pt)
+    }else{
+      if trad.len()>0{bib-title([一、傳統文獻]);bib-group(trad)}
+      if near.len()>0{bib-title([#numbering("一、",if trad.len()>0{2}else{1})近人論著]);bib-group(east);bib-group(west)}
+      if web.len()>0{bib-title([#numbering("一、",1 + if trad.len()>0{1}else{0} + if near.len()>0{1}else{0})電子資源]);bib-group(web)}
+    }
   }
   if has(s("selected-bibliography")){
     row([Selected Bibliography],font:latin-serif,size:16pt,weight:"bold",pos:center,above:18pt,below:12pt,sticky:true)

@@ -1,0 +1,188 @@
+{
+  "id": "hdm-stuttgart-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "斯图加特媒体大学本科及硕士论文",
+    "en": "Hochschule der Medien Stuttgart Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于斯图加特媒体大学信息与传播学院发布的本科及硕士论文通用示例版式。OniScholar 社区模板。",
+    "en": "Bachelor’s and master’s theses using the common Information and Communication faculty format at Hochschule der Medien Stuttgart. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "HdM Information and Communication faculty, thesis.docx / thesis-arial11.docx (September 2017, still published December 2026), §§5–6",
+    "url": "https://hdm-stuttgart.de/~riekert/theses/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Select the thesis type.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "default": "bachelor"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select German or English headings.",
+      "setup": true,
+      "options": [
+        "de",
+        "en"
+      ],
+      "optionLabels": {
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "de"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Official study programme.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Matriculation number.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "地点与日期",
+        "en": "Place and date"
+      },
+      "description": "Submission place and date, e.g. Köln, 15.12.2026.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "First examiner or supervising professor.",
+      "setup": false
+    },
+    "examiner": {
+      "type": "string",
+      "label": {
+        "zh": "第二评阅人",
+        "en": "Second examiner"
+      },
+      "description": "Name and title of second examiner.",
+      "setup": false
+    },
+    "font_mode": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Select the official Times New Roman 12 pt or Arial 11 pt version.",
+      "setup": true,
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman 12",
+          "en": "Times New Roman 12"
+        },
+        "arial": {
+          "zh": "Arial 11",
+          "en": "Arial 11"
+        }
+      },
+      "default": "times"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle."
+    },
+    "keywords_de": {
+      "type": "string",
+      "label": {
+        "zh": "德文关键词",
+        "en": "German keywords"
+      },
+      "description": "List at least five German keywords."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "List at least five English keywords."
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-de",
+    "abstract-en",
+    "abbreviations",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "glossary",
+    "bibliography",
+    "index"
+  ],
+  "review": {
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ],
+    "privateParams": [
+      "student_id",
+      "address",
+      "email",
+      "supervisor",
+      "examiner"
+    ]
+  }
+}

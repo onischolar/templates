@@ -96,9 +96,13 @@
   if refs.len()>0 or has(manual){
     block(sticky:true,above:7.2pt,below:5pt,text(font:zh-strong,weight:"bold",size:14pt)[参考文献：])
     if has(manual){render-bib(manual,size:10.5pt,leading:7.2pt); parbreak()}
-    {
-      let ordered=refs.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+refs.filter(e=>e.lang!="zh").sorted(key:e=>e.order)
-      render-bib(oni-bib-default(entries:ordered,mode:"hanging",hanging-indent:0pt),size:10.5pt,leading:7.2pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      render-bib(oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:0pt),size:10.5pt,leading:7.2pt)
+    }else{
+      {
+        let ordered=refs.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+refs.filter(e=>e.lang!="zh").sorted(key:e=>e.order)
+        render-bib(oni-bib-default(entries:ordered,mode:"hanging",hanging-indent:0pt),size:10.5pt,leading:7.2pt)
+      }
     }
   }
   if has(p("title_en")){row(p("title_en"),at:center,size:14pt,font:latin-serif,weight:"bold",gap:10pt,sticky:true)}

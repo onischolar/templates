@@ -110,7 +110,7 @@
   show heading.where(level:2):set text(size:13pt,weight:"bold",fill:black)
   show heading.where(level:3):set text(size:11pt,weight:"bold",fill:black)
   show heading.where(level:4):set text(size:11pt,weight:"regular",fill:black)
-  show heading.where(level:5):set text(size:11pt,weight:"regular",fill:black)
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:11pt,weight:"regular",fill:black)
   show figure.where(kind:table):set figure(supplement:[Tableau],numbering:"1")
   show figure.where(kind:image):set figure(supplement:[Figure],numbering:"1")
   show figure.where(kind:table):set figure.caption(position:top,separator:[ : ])

@@ -1,0 +1,157 @@
+{
+  "id": "teesside-graduate-thesis",
+  "name": {
+    "zh": "提赛德大学研究学位论文",
+    "en": "Teesside University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于提赛德大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "MPhil and PhD research degree theses at Teesside University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "RDC-E Submission and Examination Regulations, version 10 effective 1 September 2024, next review July 2027, E1.3/1.9",
+    "url": "https://connect.tees.ac.uk/docs/publicdocumentslibraries/default-document-library/legal-and-governance-services/RDC-E-General-Examination-Regulations-for-Higher-Degrees-by-Research.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "publications",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy (PhD)",
+        "Master of Philosophy (MPhil)"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy (PhD)": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy (PhD)"
+        },
+        "Master of Philosophy (MPhil)": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy (MPhil)"
+        }
+      },
+      "default": "Doctor of Philosophy (PhD)",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, July 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      }
+    },
+    "collaborating_establishment": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Collaborating establishment"
+      },
+      "description": "Enter the collaborating institution, if applicable."
+    },
+    "font_kind": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman 12pt",
+          "en": "Times New Roman 12 pt"
+        },
+        "sans": {
+          "zh": "Arial 11pt",
+          "en": "Arial 11 pt"
+        }
+      },
+      "default": "serif",
+      "setup": true
+    },
+    "output_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export content"
+      },
+      "options": [
+        "thesis",
+        "abstract"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "完整论文",
+          "en": "Full thesis"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        }
+      },
+      "default": "thesis",
+      "setup": true
+    }
+  }
+}

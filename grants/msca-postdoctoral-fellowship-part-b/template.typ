@@ -75,7 +75,7 @@
   if not b2{
     if has(s("abstract")){prose(s("abstract"));parbreak()}
     if ("objectives","methodology","supervision-training","experience-skills").any(k=>has(s(k))){
-      heading(numbering:none,[1. Excellence])
+      heading(numbering:none,[1\. Excellence])
       section([1.1 Quality and pertinence of the project’s research and innovation objectives (and the extent to which they are ambitious, and go beyond the state of the art)],"objectives")
       section([1.2 Soundness of the proposed methodology (including interdisciplinary approaches, consideration of the gender dimension and other diversity aspects if relevant for the research project, and the quality of open science practices).],"methodology")
       section([1.3 Quality of the supervision, training and of the two-way transfer of knowledge between the researcher and the host],"supervision-training")
@@ -83,13 +83,13 @@
     }
     if has(s("body")){prose(s("body"))}
     if ("career-perspectives","dissemination-exploitation","expected-impacts").any(k=>has(s(k))){
-      heading(numbering:none,[2. Impact])
+      heading(numbering:none,[2\. Impact])
       section([2.1 Credibility of the measures to enhance the career perspectives and employability of the researcher and contribution to his/her skills development],"career-perspectives")
       section([2.2 Suitability and quality of the measures to maximise expected outcomes and impacts, as set out in the dissemination and exploitation plan, including communication activities],"dissemination-exploitation")
       section([2.3 The magnitude and importance of the project’s contribution to the expected scientific, societal and economic impacts],"expected-impacts")
     }
     if has(s("work-plan")) or has(s("host-capacity")){
-      heading(numbering:none,[3. Quality and Efficiency of the Implementation])
+      heading(numbering:none,[3\. Quality and Efficiency of the Implementation])
       section([3.1 Quality and effectiveness of the work plan, assessment of risks and appropriateness of the effort assigned to work packages],"work-plan")
       section([3.2 Quality and capacity of the host institutions and participating organisations, including hosting arrangements],"host-capacity")
     }
@@ -97,13 +97,13 @@
     print-refs()
   }else{
     if has(s("researcher-cv")) or has(s("body")){
-      heading(numbering:none,[4. CV of the researcher])
+      heading(numbering:none,[4\. CV of the researcher])
       if has(s("researcher-cv")){prose(s("researcher-cv"))}
       if has(s("body")){prose(s("body"))}
     }
     print-refs()
     if has(s("organisation-overview")) or has(s("organisation-capacity")){
-      heading(numbering:none,[5. Capacity of the Participating Organisation(s)])
+      heading(numbering:none,[5\. Capacity of the Participating Organisation(s)])
       if has(s("organisation-overview")){
         block(width:100%,above:12.65pt,below:6pt,sticky:true,strong([5.1 Template table: #emph([Overview of Participating Organisations])]))
         {set table(stroke:0.5pt+black,inset:5pt,fill:(x,y)=>if y==0{rgb("#d9d9d9")}else{none});s("organisation-overview")}
@@ -113,9 +113,9 @@
         {set table(stroke:0.5pt+black,inset:5pt);s("organisation-capacity")}
       }
     }
-    section([6. Additional ethics information],"additional-ethics",level:1)
-    section([7. Additional information on security screening],"security-screening",level:1)
-    section([8. Environmental considerations in light of the MSCA Green Charter],"green-charter",level:1)
-    if global{section([9. Required for Global Fellowships only: Letter of commitment from the associated partner hosting the outgoing phase],"commitment-letter",level:1)}
+    section([6\. Additional ethics information],"additional-ethics",level:1)
+    section([7\. Additional information on security screening],"security-screening",level:1)
+    section([8\. Environmental considerations in light of the MSCA Green Charter],"green-charter",level:1)
+    if global{section([9\. Required for Global Fellowships only: Letter of commitment from the associated partner hosting the outgoing phase],"commitment-letter",level:1)}
   }
 }

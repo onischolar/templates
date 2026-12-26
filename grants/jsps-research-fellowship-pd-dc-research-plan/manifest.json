@@ -1,0 +1,16 @@
+{
+  "id": "jsps-research-fellowship-pd-dc-research-plan",
+  "name": {"zh": "日本学术振兴会 JSPS 特别研究员申请书", "en": "JSPS Research Fellowship PD/DC Application"},
+  "description": {"zh": "适用于日本学术振兴会特别研究员 PD、DC1、DC2 研究计划与自我分析申请内容文件。","en":"For the JSPS Research Fellowship for Young Scientists PD, DC1 and DC2 application content file."},
+  "class":"article",
+  "category":"report",
+  "lang":"ja-JP",
+  "citationStyle":"apa",
+  "reference":{"label":"2027 JSPS PD/DC application content forms and Instructions (February 2026, v1.1, IV)","url":"https://www.jsps.go.jp/j-pd/pd_sin.html"},
+  "requires":"0.18.4",
+  "params":{
+    "fellowship":{"type":"string","label":{"zh":"申请类别","en":"Fellowship"},"description":"DC1/DC2: six pages; PD: seven pages. Keep the required pages and write within each section's page limit.","setup":true,"default":"DC1","options":["DC1","DC2","PD"],"optionLabels":{"DC1":{"zh":"DC1","en":"DC1"},"DC2":{"zh":"DC2","en":"DC2"},"PD":{"zh":"PD","en":"PD"}}},
+    "registered_name":{"type":"string","label":{"zh":"申请人注册名","en":"Registered name"},"description":"Enter your registered name exactly as in the application information.","setup":true,"default":""}
+  },
+  "slotOrder":["abstract","research-background","body","research-cont","host-laboratory","ethics","self-analysis","self-analysis-cont","bibliography"]
+}

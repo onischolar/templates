@@ -61,8 +61,10 @@
   }
   set heading(numbering:if en{none}else{fmt})
   show heading:set text(font:face,size:12pt,weight:"bold")
-  show heading:set par(first-line-indent:0pt,justify:false)
-  show heading:set block(width:100%,above:6pt,below:6pt,sticky:true)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set par(first-line-indent:0pt,justify:false) if en
+  show heading:set par(first-line-indent:0pt,justify:false) if not en
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(width:100%,above:6pt,below:6pt,sticky:true) if en
+  show heading:set block(width:100%,above:6pt,below:6pt,sticky:true) if not en
   show heading.where(level:1):set align(center)
   show heading.where(level:3):it=>if en{emph(it)}else{it}
   show heading.where(level:4):it=>if en{strong[#it.body. ]}else{it}

@@ -47,7 +47,7 @@
   show heading:set block(above:8pt,below:8pt,sticky:true)
   show heading.where(level:1):set align(center)
   show heading.where(level:2):set text(size:10.5pt)
-  show heading.where(level:3):set text(size:10.5pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10.5pt)
   show heading.where(level:2):set align(left)
   show ref:it=>{
     if it.element!=none and it.element.func()==heading and it.element.numbering==none{link(it.target,it.element.body)}else{it}
@@ -80,8 +80,12 @@
     set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
     let manual=slots.at("bib_manual",default:none)
     if manual!=none{manual}
-    let entries=slots.bib_entries.sorted(key:e=>(if e.at("lang",default:"")=="zh"{1}else{0},e.at("order",default:e.index)))
-    oni-bib-default(mode:"hanging",entries:entries,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:2em)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:2em)
+    }else{
+      let entries=slots.bib_entries.sorted(key:e=>(if e.at("lang",default:"")=="zh"{1}else{0},e.at("order",default:e.index)))
+      oni-bib-default(mode:"hanging",entries:entries,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:2em)
+    }
   }
   if has(s("appendix")){
     heading(outlined:false,numbering:none)[附录]

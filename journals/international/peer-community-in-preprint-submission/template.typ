@@ -80,7 +80,7 @@
   show heading:set text(size:11pt,weight:"bold")
   show heading.where(level:1):it=>block(width:100%,sticky:true,align(center,text(it.body,size:12pt,weight:"bold")))
   show heading.where(level:3):set text(style:"italic",weight:"regular")
-  show heading.where(level:4):set text(style:"italic",size:10pt,weight:"bold")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(style:"italic",size:10pt,weight:"bold")
   set figure(gap:6pt)
   set figure.caption(separator:[. ])
   show figure.where(kind:image):set figure(supplement:[Figure])

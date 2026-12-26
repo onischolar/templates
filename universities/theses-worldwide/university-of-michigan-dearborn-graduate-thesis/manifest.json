@@ -1,0 +1,198 @@
+{
+  "id": "university-of-michigan-dearborn-graduate-thesis",
+  "name": {
+    "zh": "密歇根大学迪尔伯恩分校硕博士学位论文",
+    "en": "University of Michigan-Dearborn Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于密歇根大学迪尔伯恩分校硕士学位论文及博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Michigan-Dearborn master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "UM-Dearborn Graduate Studies: current Thesis and Dissertation Formatting Guidelines for Deep Blue Archiving (2026 consulted), 2024 formatting checklist",
+    "url": "https://umdearborn.edu/office-graduate-studies/thesis-and-dissertation-formatting-guidelines-deep-blue-archiving"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Official name of the degree program.",
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Conferral year"
+      },
+      "description": "Four-digit year.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee"
+      },
+      "description": "One member per line with rank and full name. Chair(s) first; other members alphabetized by surname.",
+      "setup": true
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱",
+        "en": "University email"
+      },
+      "description": "Enter your @umich.edu email address.",
+      "setup": true
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID iD"
+      },
+      "description": "Required for doctoral dissertation. Example: 0000-0002-1825-0097."
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "double",
+        "one_half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one_half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "double",
+      "setup": true
+    },
+    "font_name": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      },
+      "default": "times",
+      "setup": true
+    },
+    "numbering_scheme": {
+      "type": "string",
+      "label": {
+        "zh": "图表公式编号",
+        "en": "Numbering"
+      },
+      "options": [
+        "chapter",
+        "consecutive"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        },
+        "consecutive": {
+          "zh": "连续",
+          "en": "Consecutive"
+        }
+      },
+      "default": "chapter",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional; four-digit copyright year."
+    }
+  },
+  "slotOrder": [
+    "frontispiece",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abstract",
+    "abbreviations",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "email",
+      "orcid"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

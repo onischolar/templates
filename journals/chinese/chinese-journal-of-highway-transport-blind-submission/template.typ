@@ -85,7 +85,7 @@
   show heading:set text(font:sans,size:12pt)
   show heading.where(level:1):set text(size:14pt)
   show heading.where(level:3):set text(font:zh-kai)
-  show heading.where(level:4):set text(font:zh-kai,size:10.5pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(font:zh-kai,size:10.5pt)
   show heading:set par(first-line-indent:0pt)
   show heading:set block(sticky:true,above:3.15pt,below:3.15pt)
   show heading.where(level:1):set block(above:15.15pt,below:9.15pt)

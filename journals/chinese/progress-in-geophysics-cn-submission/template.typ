@@ -90,17 +90,25 @@
     else if c.has("body") { plain(c.body) }
     else { "" }
   }
-  if western.len() > 0 or translations.len() > 0 or has("bib_manual") {
+  if entries.any(e=>e.label!=none){
     heading(numbering: none)[References]
     set text(font: latin-serif + zh-serif, size: 9pt)
     if has("bib_manual") { render-bib(s("bib_manual"), size: 9pt, leading: 4pt, entry-spacing: 4pt) }
-    let combined = western + translations.map(t => (body: text(t), target: none, label: none))
-    let ordered = combined.sorted(key: e => lower(plain(e.body)))
-    oni-bib-default(mode: "hanging", entries: ordered, hanging-indent: 2em, leading: 4pt, entry-spacing: 4pt)
-  }
-  if chinese.len() > 0 {
-    heading(numbering: none)[附中文参考文献]
-    set text(size: 9pt)
-    oni-bib-default(mode: "hanging", entries: chinese.sorted(key: e => e.order), hanging-indent: 2em, leading: 4pt, entry-spacing: 4pt)
+    oni-bib-default(mode: "hanging", entries: entries, hanging-indent: 2em, leading: 4pt, entry-spacing: 4pt)
+    oni-bib-default(mode: "hanging", entries: translations.map(t => (body: text(t), target: none, label: none)), hanging-indent: 2em, leading: 4pt, entry-spacing: 4pt)
+  }else{
+    if western.len() > 0 or translations.len() > 0 or has("bib_manual") {
+      heading(numbering: none)[References]
+      set text(font: latin-serif + zh-serif, size: 9pt)
+      if has("bib_manual") { render-bib(s("bib_manual"), size: 9pt, leading: 4pt, entry-spacing: 4pt) }
+      let combined = western + translations.map(t => (body: text(t), target: none, label: none))
+      let ordered = combined.sorted(key: e => lower(plain(e.body)))
+      oni-bib-default(mode: "hanging", entries: ordered, hanging-indent: 2em, leading: 4pt, entry-spacing: 4pt)
+    }
+    if chinese.len() > 0 {
+      heading(numbering: none)[附中文参考文献]
+      set text(size: 9pt)
+      oni-bib-default(mode: "hanging", entries: chinese.sorted(key: e => e.order), hanging-indent: 2em, leading: 4pt, entry-spacing: 4pt)
+    }
   }
 }

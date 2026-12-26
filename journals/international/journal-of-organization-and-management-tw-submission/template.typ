@@ -106,7 +106,7 @@
     heading(numbering:none,if english{[References]}else{[參考文獻]})
     if has(manual){render-bib(manual,size:12pt,leading:6pt,entry-spacing:6pt,hanging-indent:2em)}
     let ordered=entries.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+entries.filter(e=>e.lang!="zh").sorted(key:e=>e.order)
-    let numbered=ordered.enumerate().map(((i,e))=>e+(label:[#(i+1).],))
+    let numbered=if entries.any(e=>e.label!=none){entries}else{ordered.enumerate().map(((i,e))=>e+(label:[#(i+1).],))}
     if ordered.len()>0{oni-bib-default(mode:"hanging",entries:numbered,hanging-indent:2em,leading:6pt,entry-spacing:6pt)}
   }
   if has(s("appendix")){heading(numbering:none,if english{[Appendix]}else{[附錄]});s("appendix")}

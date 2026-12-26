@@ -1,0 +1,241 @@
+{
+  "id": "cmu-taiwan-graduate-thesis",
+  "name": {
+    "zh": "中國醫藥大學碩博士學位論文",
+    "en": "China Medical University, Taiwan Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "適用於臺灣中國醫藥大學碩博士學位論文的校級共同書名頁及論文架構。OniScholar 社群範本。",
+    "en": "Common university-wide title page and thesis structure for master’s and doctoral theses at China Medical University, Taiwan. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "nlm-citation-sequence-superscript",
+  "reference": {
+    "label": "中國醫藥大學研究生教務組論文編印項目及順序、學位論文電子上傳格式參考（2026年現行）",
+    "url": "https://gsa.cmu.edu.tw/~gsa/?q=zh-hant%2Fnode%2F12"
+  },
+  "slotOrder": [
+    "approval",
+    "ethics",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "論文別",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所名稱",
+        "en": "Department"
+      },
+      "setup": true,
+      "description": {
+        "zh": "填寫校方正式系所名。",
+        "en": "Use the official department or institute name."
+      }
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "系所英文名",
+        "en": "Department in English"
+      },
+      "setup": true,
+      "description": "填英文系所全稱，例如 Department of Applied Economics。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "Title in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "正式繳交需中、英文題名。",
+        "en": "English thesis title is required for the final submission."
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC year and month"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如115年6月。",
+        "en": "Example: 115年6月."
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "研究生英文姓名",
+        "en": "Student name in English"
+      },
+      "setup": false
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文姓名",
+        "en": "Advisor name in English"
+      },
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee"
+      },
+      "setup": false,
+      "description": {
+        "zh": "召集人置首，姓名及職稱用分號分隔。",
+        "en": "Chair first; separate names and titles with semicolons."
+      }
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "系所主管",
+        "en": "Department head"
+      },
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Defense date"
+      },
+      "setup": false
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "學號",
+        "en": "Student ID"
+      },
+      "setup": false
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "繳交版式",
+        "en": "Submission edition"
+      },
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子論文",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "紙本含封皮",
+          "en": "Printed with cover"
+        }
+      }
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同指導教授",
+        "en": "Co-advisor"
+      },
+      "setup": false
+    },
+    "co_supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "共同指導教授英文",
+        "en": "Co-advisor in English"
+      },
+      "setup": false
+    },
+    "approval_note": {
+      "type": "string",
+      "label": {
+        "zh": "審定書",
+        "en": "Approval certificate"
+      },
+      "setup": false,
+      "description": {
+        "zh": "正式簽署版可置於approval區塊。",
+        "en": "The signed certificate may be provided through the approval slot."
+      }
+    },
+    "ethics_note": {
+      "type": "string",
+      "label": {
+        "zh": "學術倫理聲明書",
+        "en": "Ethics statement"
+      },
+      "setup": false,
+      "description": {
+        "zh": "正式簽署版可置於ethics區塊。",
+        "en": "The signed university statement may be provided through the ethics slot."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "author_en",
+      "supervisor",
+      "supervisor_en",
+      "co_supervisor",
+      "co_supervisor_en",
+      "committee",
+      "director",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "ethics",
+      "acknowledgements"
+    ]
+  }
+}

@@ -158,9 +158,11 @@
       [#strong(if en{[Keywords:]}else{[Anahtar Sözcükler:]}) #kw.join(", ")]
     }
   }
-  summary()
-  fresh()
-  {set text(lang:"en");summary(en:true)}
+  if s("abstract") not in (none,[],[ ]) or meta.keywords_list.len()>0 {summary()}
+  if s("abstract-en") not in (none,[],[ ]) or meta.keywords_en_list.len()>0 {
+    fresh()
+    {set text(lang:"en");summary(en:true)}
+  }
   if named and has("acknowledgements"){
     fresh()
     front([ÖN SÖZ VE TEŞEKKÜR])

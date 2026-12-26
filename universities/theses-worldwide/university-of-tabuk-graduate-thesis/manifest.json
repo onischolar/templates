@@ -1,0 +1,42 @@
+{
+  "id": "university-of-tabuk-graduate-thesis",
+  "name": {
+    "zh": "塔布克大学阿拉伯语硕士／博士学位论文",
+    "en": "University of Tabuk Arabic Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于沙特阿拉伯塔布克大学阿拉伯语硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For Arabic-language master’s and doctoral theses at the University of Tabuk. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "ar-SA",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "University of Tabuk, Guide to writing theses and research projects, official version published December 24, 2025, sections 3 and 6",
+    "url": "https://www.ut.edu.sa/sites/default/files/2025-12/guide_to_writing_theses_and_research_projects_at_the_university_of_tabuk.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string", "label": {"zh": "学位", "en": "Degree"},
+      "description": "Select master’s or doctoral thesis.",
+      "options": ["masters", "doctorate"], "optionLabels": {"masters":{"zh":"硕士","en":"Master’s"},"doctorate":{"zh":"博士","en":"Doctorate"}},
+      "default": "masters", "setup": true
+    },
+    "college": {"type":"string","label":{"zh":"学院","en":"College"},"description":"Enter the official Arabic college name.","setup":true},
+    "department": {"type":"string","label":{"zh":"系名","en":"Department"},"description":"Enter the official Arabic department name.","setup":true},
+    "program": {"type":"string","label":{"zh":"专业","en":"Specialization"},"description":"Enter the exact Arabic specialization name.","setup":true},
+    "student_id": {"type":"string","label":{"zh":"学号","en":"Student number"},"description":"Enter your official university number.","setup":true},
+    "supervisor": {"type":"string","label":{"zh":"导师","en":"Supervisor"},"description":"Enter the supervisor’s name preceded by academic rank.","setup":true},
+    "co_supervisor": {"type":"string","label":{"zh":"共同导师","en":"Co-supervisor"},"description":"Enter the co-supervisor’s name and academic rank if applicable."},
+    "title_en": {"type":"string","label":{"zh":"英文题名","en":"English title"},"description":"Enter the approved English title; it is shown in uppercase on the cover.","setup":true},
+    "author_en": {"type":"string","label":{"zh":"英文姓名","en":"Author (English)"},"description":"Enter your English name for the optional English summary."},
+    "graduation": {"type":"string","label":{"zh":"毕业年份","en":"Gregorian year"},"description":"Enter the Gregorian submission year, e.g. 2027.","setup":true},
+    "hijri_year": {"type":"string","label":{"zh":"回历年份","en":"Hijri year"},"description":"Enter the corresponding Hijri submission year.","setup":true},
+    "committee": {"type":"string","label":{"zh":"评审委员","en":"Examiners"},"description":"Enter each examiner’s name on a separate line, excluding the supervisor, who is printed first."},
+    "keywords_en": {"type":"string","label":{"zh":"英文关键词","en":"English keywords"},"description":"Enter the English keywords, separated by commas."}
+  },
+  "slotOrder": ["emblem","acknowledgements","abstract","abstract-en","body","bibliography","appendix"],
+  "review": {"privateFields":["student_id","supervisor","co_supervisor","author_en","committee"],"privateSlots":["emblem","acknowledgements"]}
+}

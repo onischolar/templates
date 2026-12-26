@@ -147,7 +147,7 @@
   show heading.where(level:1):set block(above:18pt,below:24pt)
   show heading.where(level:2):set text(size:18pt)
   show heading.where(level:2):set block(below:16pt)
-  show heading.where(level:4):set text(size:12pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt)
   let f(t,body,listed:true)={h0(t,listed:listed);body;next()}
   if doctor and named and has("acknowledgements") {f([Vorwort],s("acknowledgements"))}
   if has("abstract") {

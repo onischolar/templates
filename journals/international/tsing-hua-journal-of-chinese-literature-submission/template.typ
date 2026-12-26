@@ -97,33 +97,37 @@
       if en{pagebreak(weak:true)}
       row(if en{[Works Cited]}else{[引用書目]},size:if en{12pt}else{14pt},weight:if en{"regular"}else{"bold"},pos:center,above:12pt,sticky:true)
       if has(manual){manual}
-      if en{
-        oni-bib-default(mode:"hanging",entries:entries,hanging-indent:.5in,leading:12pt,entry-spacing:12pt)
+      if slots.bib_entries.any(e=>e.label!=none){
+        oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:if en{.5in}else{2em},leading:if en{12pt}else{6pt},entry-spacing:if en{12pt}else{6pt})
       }else{
-        let is-old(e)=e.type=="classic" or e.key in traditional or e.id in traditional
-        let is-news(e)=e.type in ("article-newspaper","article-magazine")
-        let is-web(e)=e.type in ("webpage","post","post-weblog")
-        let old=entries.filter(is-old)
-        let news=entries.filter(e=>not is-old(e) and is-news(e))
-        let web=entries.filter(e=>not is-old(e) and is-web(e))
-        let modern=entries.filter(e=>not is-old(e) and not is-news(e) and not is-web(e))
-        let sort(e,western:false)={
-          let a=wanted.position(k=>k==e.key or k==e.id)
-          if a==none{wanted.len()+if western{e.order}else{e.index}}else{a}
-        }
-        let ordered(es,western:false)=es.sorted(key:e=>sort(e,western:western))
-        let print-entries(es)={
-          let cjk=es.filter(e=>e.lang in ("zh","ja","ko"))
-          let other=es.filter(e=>e.lang not in ("zh","ja","ko"))
-          if cjk.len()>0{oni-bib-default(mode:"hanging",entries:ordered(cjk),hanging-indent:2em,leading:6pt,entry-spacing:6pt)}
-          if other.len()>0{oni-bib-default(mode:"hanging",entries:ordered(other,western:true),hanging-indent:2em,leading:6pt,entry-spacing:6pt)}
-        }
-        let section=0
-        for (caption,es) in (([傳統文獻],old),([近人論著],modern),([報刊文獻],news),([網路資料],web)){
-          if es.len()>0{
-            section+=1
-            row([#numbering("一、",section)#caption],weight:"bold",sticky:true)
-            print-entries(es)
+        if en{
+          oni-bib-default(mode:"hanging",entries:entries,hanging-indent:.5in,leading:12pt,entry-spacing:12pt)
+        }else{
+          let is-old(e)=e.type=="classic" or e.key in traditional or e.id in traditional
+          let is-news(e)=e.type in ("article-newspaper","article-magazine")
+          let is-web(e)=e.type in ("webpage","post","post-weblog")
+          let old=entries.filter(is-old)
+          let news=entries.filter(e=>not is-old(e) and is-news(e))
+          let web=entries.filter(e=>not is-old(e) and is-web(e))
+          let modern=entries.filter(e=>not is-old(e) and not is-news(e) and not is-web(e))
+          let sort(e,western:false)={
+            let a=wanted.position(k=>k==e.key or k==e.id)
+            if a==none{wanted.len()+if western{e.order}else{e.index}}else{a}
+          }
+          let ordered(es,western:false)=es.sorted(key:e=>sort(e,western:western))
+          let print-entries(es)={
+            let cjk=es.filter(e=>e.lang in ("zh","ja","ko"))
+            let other=es.filter(e=>e.lang not in ("zh","ja","ko"))
+            if cjk.len()>0{oni-bib-default(mode:"hanging",entries:ordered(cjk),hanging-indent:2em,leading:6pt,entry-spacing:6pt)}
+            if other.len()>0{oni-bib-default(mode:"hanging",entries:ordered(other,western:true),hanging-indent:2em,leading:6pt,entry-spacing:6pt)}
+          }
+          let section=0
+          for (caption,es) in (([傳統文獻],old),([近人論著],modern),([報刊文獻],news),([網路資料],web)){
+            if es.len()>0{
+              section+=1
+              row([#numbering("一、",section)#caption],weight:"bold",sticky:true)
+              print-entries(es)
+            }
           }
         }
       }

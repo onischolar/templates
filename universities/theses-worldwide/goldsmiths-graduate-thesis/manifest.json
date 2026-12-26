@@ -1,0 +1,96 @@
+{
+  "id": "goldsmiths-graduate-thesis",
+  "name": {
+    "zh": "伦敦大学金史密斯学院研究学位论文",
+    "en": "Goldsmiths, University of London Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于伦敦大学金史密斯学院MPhil和PhD学位论文。OniScholar 社区模板。",
+    "en": "MPhil and PhD theses at Goldsmiths, University of London. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "CG1 Guidelines for Research Degree Candidate and Supervisors, §3.2 pp.9–10 (current examination page links August 2021 issue)",
+    "url": "https://www.gold.ac.uk/media/docs/students/CG1---Guidelines-for-Research-Degree-Candidate-and-Supervisors-.pdf"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "ethical_approval",
+    "declaration",
+    "additional_material",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        }
+      },
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, July 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    }
+  }
+}

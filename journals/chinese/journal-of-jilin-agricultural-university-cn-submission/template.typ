@@ -79,8 +79,8 @@
   },supplement:[节])
   show heading:set text(font:zh-strong,size:10.5pt)
   show heading.where(level:1):set text(size:12pt)
-  show heading:set par(first-line-indent:0pt,justify:false)
-  show heading:set block(above:8pt,below:6pt,sticky:true)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(above:8pt,below:6pt,sticky:true)
   show heading.where(level:1):it=>if intro and it.body==first.body {[]}else{it}
   show heading.where(level:3):it=>text(font:zh-kai,size:10.5pt)[
     #if it.numbering!=none {context numbering(it.numbering,..counter(heading).at(it.location()))} #it.body#h(1em)

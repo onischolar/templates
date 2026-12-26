@@ -132,12 +132,17 @@
   }
   if has("ai-documentation") { part([Dokumentation verwendeter KI-Hilfsmittel], s("ai-documentation")) }
   let manual = slots.at("bib_manual", default: none)
-  let entries = slots.bib_entries.sorted(key: e => e.at("order", default: e.index))
+  let raw = slots.bib_entries
+  let numeric = raw.any(e => e.label != none)
+  let entries = if numeric { raw } else { raw.sorted(key: e => e.at("order", default: e.index)) }
   if manual not in (none, []) or entries.len() > 0 {
     next()
     plain([Literaturverzeichnis])
     set par(justify: true, leading: lead, spacing: lead)
     if manual not in (none, []) { manual }
+    if numeric {
+      oni-bib-default(mode: "hanging", entries: entries, leading: lead, hanging-indent: 1.5em)
+    } else {
     let primary-keys = g("primary_sources").split(regex("[,\\s]+")).filter(k => k != "")
     let primary = entries.filter(e => e.key in primary-keys or e.id in primary-keys)
     let secondary = entries.filter(e => not (e.key in primary-keys or e.id in primary-keys))
@@ -148,6 +153,7 @@
     if secondary.len() > 0 {
       plain([Sekundärliteratur], listed: false)
       oni-bib-default(mode: "hanging", entries: secondary, leading: lead, hanging-indent: 1.5em)
+    }
     }
   }
   if doctoral {

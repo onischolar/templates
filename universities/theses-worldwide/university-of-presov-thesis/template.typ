@@ -65,8 +65,8 @@
   show heading:set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
   show heading:set block(sticky:true,above:21pt,below:16pt)
   show heading.where(level:1):set block(above:0pt,below:22pt)
-  show heading.where(level:3):set block(below:14.5pt)
-  show heading.where(level:3):set text(size:12pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(below:14.5pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt)
   show heading.where(level:1,numbering:"1.1.1"):h=>{
     pagebreak(weak:true)
     upper(h)

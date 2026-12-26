@@ -66,7 +66,7 @@
   show heading:set text(font:cn,size:14pt,weight:"regular",top-edge:1em,bottom-edge:0pt)
   show heading.where(level:2):set text(size:10.5pt,weight:"bold")
   show heading.where(level:3):set text(size:10.5pt,font:kai,weight:"regular")
-  show heading.where(level:4):set text(size:10.5pt,weight:"regular")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10.5pt,weight:"regular")
   show heading:set par(first-line-indent:0pt,leading:5.85pt,spacing:5.85pt,justify:false)
   show heading:set block(sticky:true,above:8pt,below:5.85pt)
   show heading.where(level:1):it=>context{

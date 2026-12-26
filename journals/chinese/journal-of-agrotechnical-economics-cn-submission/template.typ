@@ -140,7 +140,7 @@
   let order(e)=e.at("order",default:e.index)
   let eng=xs.filter(x=>x.lang!="zh").sorted(key:order)
   let han=xs.filter(x=>x.lang=="zh").sorted(key:order)
-  manual-and-structured-bib(slots,mode:"hanging",entries:eng+han,hanging-indent:15pt,leading:6pt,entry-spacing:6pt)
+  manual-and-structured-bib(slots,mode:"hanging",entries:if xs.any(e=>e.label!=none){xs}else{eng+han},hanging-indent:15pt,leading:6pt,entry-spacing:6pt)
  }
  if ok(m("title_en")) or ok(s("abstract-en")) or meta.keywords_en_list.len()>0{
   v(15pt)

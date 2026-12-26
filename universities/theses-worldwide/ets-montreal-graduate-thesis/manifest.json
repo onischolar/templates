@@ -1,0 +1,242 @@
+{
+  "id": "ets-montreal-graduate-thesis",
+  "name": {
+    "zh": "蒙特利尔高等技术学院硕博士学位论文及研究项目",
+    "en": "École de technologie supérieure Graduate Thesis and Project Report"
+  },
+  "description": {
+    "zh": "适用于蒙特利尔高等技术学院硕士、博士学位论文与研究项目。OniScholar 社区模板。",
+    "en": "For master’s and doctoral theses and project reports at École de technologie supérieure. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "fr-CA",
+  "citationStyle": "ecole-de-technologie-superieure-apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Gabarit Word 2026; Guide de rédaction et liste de vérification de mise en page 2026",
+    "url": "https://www.etsmtl.ca/programmes-formations/guides-et-gabarits-de-redaction"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "options": [
+        "masters",
+        "doctoral",
+        "project"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "project": {
+          "zh": "研究项目",
+          "en": "Project report"
+        }
+      },
+      "default": "masters",
+      "setup": true
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "options": [
+        "fr",
+        "en"
+      ],
+      "optionLabels": {
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "fr",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Official degree abbreviation, e.g. M. Sc. A. or Ph. D.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Official program, e.g. Génie informatique.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year, or complete date as required.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Publication year, e.g. 2026.",
+      "setup": false
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员会",
+        "en": "Examination jury"
+      },
+      "description": "One member per line: full name, role; for ÉTS add | affiliation.",
+      "setup": false
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语关键词",
+        "en": "French keywords"
+      },
+      "description": "French keywords, separated by commas.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords, separated by commas.",
+      "setup": false
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语题名",
+        "en": "French title"
+      },
+      "description": "French title if the manuscript is in English.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title if the manuscript is in French.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Official defense date.",
+      "setup": false
+    },
+    "licence": {
+      "type": "string",
+      "label": {
+        "zh": "版权许可",
+        "en": "Copyright licence"
+      },
+      "options": [
+        "reserved",
+        "cc"
+      ],
+      "optionLabels": {
+        "reserved": {
+          "zh": "保留权利",
+          "en": "All rights reserved"
+        },
+        "cc": {
+          "zh": "共享许可",
+          "en": "Creative Commons"
+        }
+      },
+      "default": "reserved",
+      "setup": true
+    },
+    "article_format": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Manuscript format"
+      },
+      "options": [
+        "classic",
+        "articles"
+      ],
+      "optionLabels": {
+        "classic": {
+          "zh": "经典论文",
+          "en": "Classic"
+        },
+        "articles": {
+          "zh": "论文集",
+          "en": "By articles"
+        }
+      },
+      "default": "classic"
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养单位",
+        "en": "Cotutelle institution"
+      },
+      "description": "For a joint doctorate, enter the partner institution."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "acknowledgements-en",
+    "preface",
+    "abstract",
+    "abstract-fr",
+    "abstract-en",
+    "extended-abstract",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "appendices",
+    "additional-bibliography"
+  ]
+}

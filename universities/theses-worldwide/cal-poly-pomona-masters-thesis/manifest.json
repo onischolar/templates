@@ -1,0 +1,217 @@
+{
+  "id": "cal-poly-pomona-masters-thesis",
+  "name": {
+    "zh": "加州州立理工大学波莫纳分校硕士论文及项目",
+    "en": "Cal Poly Pomona Master’s Thesis and Project"
+  },
+  "description": {
+    "zh": "适用于加州州立理工大学波莫纳分校硕士学位论文及研究项目。OniScholar 社区模板。",
+    "en": "For California State Polytechnic University, Pomona master’s theses and projects. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Cal Poly Pomona University Library Thesis Formatting Checklist (February 2025) and Graduate Thesis or Project Formatting Guidelines (February 19, 2024)",
+    "url": "https://www.cpp.edu/gradstudies/documents/formatting-checklist-2025.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士学位论文",
+          "en": "Thesis"
+        },
+        "project": {
+          "zh": "项目论文",
+          "en": "Project"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Use the official program or department name.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Example: Chemistry.",
+      "setup": true
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "提交学期",
+        "en": "Semester"
+      },
+      "description": "Example: Spring.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Example: 2026.",
+      "setup": true
+    },
+    "font_name": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font"
+      },
+      "description": "Use one school-approved typeface consistently.",
+      "setup": true,
+      "options": [
+        "Times New Roman",
+        "Arial",
+        "Calibri"
+      ],
+      "optionLabels": {
+        "Times New Roman": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "Arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "Calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        }
+      },
+      "default": "Times New Roman"
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Font size"
+      },
+      "description": "Use one size consistently.",
+      "setup": true,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      },
+      "default": "12"
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Chair name as approved.",
+      "setup": true
+    },
+    "chair_title": {
+      "type": "string",
+      "label": {
+        "zh": "主席职称",
+        "en": "Chair’s position"
+      },
+      "description": "Example: Professor of Chemistry."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "One block per member, name and position on separate lines; blank line separates members."
+    },
+    "bibliography_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference section title"
+      },
+      "options": [
+        "references",
+        "bibliography",
+        "works-cited"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "works-cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      },
+      "default": "references"
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee_chair",
+      "chair_title",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

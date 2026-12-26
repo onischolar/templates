@@ -81,9 +81,9 @@
       render-bib(slot("bib_manual"), size: 10.5pt, leading: 6pt, entry-spacing: 6pt)
     }
     let chinese(e) = e.at("lang", default: "") == "zh"
-    let ordered = entries.filter(chinese).sorted(key: e => e.order) + entries.filter(e => not chinese(e)).sorted(key: e => e.order)
+    let ordered = if entries.any(e=>e.label!=none){entries}else{entries.filter(chinese).sorted(key: e => e.order) + entries.filter(e => not chinese(e)).sorted(key: e => e.order)}
     for e in ordered {
-      let line = par(e.body)
+      let line = par(if e.label==none{e.body}else{[#e.label #e.body]})
       if e.at("target", default: none) != none { [#line#label(e.target)] } else { line }
     }
   } else if has(slot("bibliography")) {

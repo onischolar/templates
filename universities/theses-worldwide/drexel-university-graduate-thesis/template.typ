@@ -181,7 +181,9 @@
         v(27.6pt)
         let manual=slots.at("bib_manual",default:none)
         if manual!=none{render-bib(manual,size:12pt,leading:single,entry-spacing:leading,hanging-indent:36pt)}
-        for e in slots.at("bib_entries",default:()).sorted(key:e=>e.at("order",default:e.index)){
+        let raw=slots.at("bib_entries",default:())
+        let entries=if raw.any(e=>e.label!=none){raw}else{raw.sorted(key:e=>e.at("order",default:e.index))}
+        for e in entries{
           block(breakable:false,above:leading,below:0pt,oni-bib-default(mode:"hanging",entries:(e,),hanging-indent:36pt,leading:single,entry-spacing:leading))
         }
       }

@@ -114,7 +114,7 @@
     })
     // The current Word adds a separate abbreviations list before the abstract.
     if filled(s("abbreviations")){front([LIST OF ABBREVIATIONS],s("abbreviations"))}
-    front([ABSTRACT],{
+    if filled(s("abstract")) {front([ABSTRACT],{
       set par(first-line-indent:0pt,leading:10pt,spacing:10pt)
       grid(columns:(108pt,10pt,1fr),align:left+top,
         [Full Name],[:],candidate,
@@ -125,9 +125,9 @@
       v(14pt)
       set par(first-line-indent:0pt,leading:15.6pt,spacing:27.6pt,justify:true)
       s("abstract")
-    })
-    pagebreak()
-    {
+    })}
+    if filled(s("abstract-ar")) {
+      pagebreak(weak:true)
       set text(lang:"ar",font:latin-serif,size:12pt,top-edge:12pt)
       [#metadata(none) <kfupm-abstract-ar>]
       set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:true)

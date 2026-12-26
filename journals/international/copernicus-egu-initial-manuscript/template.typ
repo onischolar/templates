@@ -48,6 +48,7 @@
   show heading.where(level:1):set block(above:24pt)
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:4):it=>block(width:100%,sticky:true,text(it.body,size:11pt,style:"italic",weight:"regular"))
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:11pt,style:"italic",weight:"regular")
   set figure.caption(separator:[: ])
   show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.where(kind:table):set figure(supplement:[Table])

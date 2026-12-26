@@ -111,11 +111,11 @@
       v(10pt)
       c
     }
-    if ar or has(slot("abstract_ar")){
+    if has(if ar{slot("abstract")}else{slot("abstract_ar")}) {
       set text(font:ar-font,lang:"ar",dir:rtl,size:14pt,top-edge:14pt)
       front([الخلاصة],{set par(first-line-indent:(amount:1cm,all:true),justify:true,leading:7pt,spacing:7pt);if ar{slot("abstract")}else{slot("abstract_ar")}})
     }
-    {
+    if has(if ar{slot("abstract_en")}else{slot("abstract")}) {
       set text(font:latin-serif,lang:"en",dir:ltr,size:12pt,top-edge:12pt)
       front([Abstract],{set par(first-line-indent:(amount:1cm,all:true),justify:true,leading:6pt,spacing:6pt);if ar{slot("abstract_en")}else{slot("abstract")}})
     }

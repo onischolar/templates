@@ -88,11 +88,15 @@
       tag([参考文献])
       let manual-bib=slots.at("bib_manual", default: none)
       if has(manual-bib){manual-bib}
-      if refs.len()>0{
-        let order(e)=e.at("order",default:e.index)
-        let non-zh=refs.filter(e=>e.at("lang",default:"")!="zh").sorted(key:order)
-        let zh=refs.filter(e=>e.at("lang",default:"")=="zh").sorted(key:order)
-        oni-bib-default(mode:"hanging",entries:non-zh+zh,hanging-indent:1.8em,leading:5pt,entry-spacing:5pt)
+      if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+        oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:1.8em,leading:5pt,entry-spacing:5pt)
+      }else{
+        if refs.len()>0{
+          let order(e)=e.at("order",default:e.index)
+          let non-zh=refs.filter(e=>e.at("lang",default:"")!="zh").sorted(key:order)
+          let zh=refs.filter(e=>e.at("lang",default:"")=="zh").sorted(key:order)
+          oni-bib-default(mode:"hanging",entries:non-zh+zh,hanging-indent:1.8em,leading:5pt,entry-spacing:5pt)
+        }
       }
     }
     if has(s("appendix")){tag([附录]);s("appendix")}

@@ -1,0 +1,104 @@
+{
+  "id": "asme-conference-proceedings-submission",
+  "name": {
+    "zh": "ASME 会议论文",
+    "en": "ASME Conference Proceedings Paper"
+  },
+  "description": {
+    "zh": "适用于美国机械工程师学会（ASME）各会议的双栏论文，包括 IMECE、Turbo Expo、IDETC/CIE 等会议论文集。",
+    "en": "Two-column proceedings papers for ASME conferences, including IMECE, Turbo Expo and IDETC/CIE."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-society-of-mechanical-engineers",
+  "reference": {
+    "label": "ASME Guide to Conference Publications, Formatting the Paper (current); Formatting Final Paper v1.3, Nov 2021; ASME QNDE official sample",
+    "url": "https://www.asme.org/publications-submissions/proceedings/formatting-the-paper"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "conference_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Conference name"
+      },
+      "description": "Name and abbreviation stated by the conference.",
+      "setup": true
+    },
+    "conference_date_place": {
+      "type": "string",
+      "label": {
+        "zh": "时间及地点",
+        "en": "Date and location"
+      },
+      "description": "Conference dates and city, e.g. July 14–19, 2027, Portland, OR, USA.",
+      "setup": true
+    },
+    "paper_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper number"
+      },
+      "description": "Full assigned identifier, e.g. IMECE2027-12345.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Fill only if the conference requests its copyright line."
+    },
+    "previous_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "原所属单位",
+        "en": "Previous affiliation"
+      },
+      "description": "Optional first-page note identifying the author and previous institution."
+    },
+    "title_case": {
+      "type": "string",
+      "label": {
+        "zh": "题名大小写",
+        "en": "Title capitalization"
+      },
+      "default": "upper",
+      "options": [
+        "upper",
+        "as-entered"
+      ],
+      "description": "Use As entered when scientific symbols or terms require lowercase.",
+      "optionLabels": {
+        "upper": {
+          "zh": "全大写",
+          "en": "Uppercase"
+        },
+        "as-entered": {
+          "zh": "保留原样",
+          "en": "As entered"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "symbols",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "previous_affiliation"
+    ]
+  }
+}

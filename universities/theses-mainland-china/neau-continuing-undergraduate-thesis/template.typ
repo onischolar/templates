@@ -109,15 +109,21 @@
   let early(code)=page(..geo,header:head,header-ascent:10mm,footer:page-num("I"),footer-descent:10mm,numbering:"I",code)
   early({
     counter(page).update(1)
-    front-title([中文摘要])
-    if "abstract" in slots{abstract-body(slots.abstract)}
-    if meta.keywords_list.len()>0{v(step);row([#strong[关键词：]#meta.keywords_list.join("；")])}
-    next()
-    if g("title_en")!=""{row(g("title_en"),n:18pt,font:latin-serif,centered:true,pitch:21pt)}
-    front-title([Abstract])
-    if "abstract-en" in slots{abstract-body(slots.at("abstract-en"),font:latin-serif)}
-    if meta.keywords_en_list.len()>0{v(step);row([#strong[Key words:] #meta.keywords_en_list.join("; ")],font:latin-serif)}
-    next()
+    let cn-abstract=slots.at("abstract",default:none)
+    let en-abstract=slots.at("abstract-en",default:none)
+    if cn-abstract not in (none,[],[ ]) or meta.keywords_list.len()>0 {
+      front-title([中文摘要])
+      if cn-abstract not in (none,[],[ ]) {abstract-body(cn-abstract)}
+      if meta.keywords_list.len()>0{v(step);row([#strong[关键词：]#meta.keywords_list.join("；")])}
+      next()
+    }
+    if en-abstract not in (none,[],[ ]) or meta.keywords_en_list.len()>0 {
+      if g("title_en")!=""{row(g("title_en"),n:18pt,font:latin-serif,centered:true,pitch:21pt)}
+      front-title([Abstract])
+      if en-abstract not in (none,[],[ ]) {abstract-body(en-abstract,font:latin-serif)}
+      if meta.keywords_en_list.len()>0{v(step);row([#strong[Key words:] #meta.keywords_en_list.join("; ")],font:latin-serif)}
+      next()
+    }
     row([目　录],n:18pt,font:hei,bold:true,centered:true,pitch:22pt)
     context{
     let first-body=query(<neau-body>).first(default:none)

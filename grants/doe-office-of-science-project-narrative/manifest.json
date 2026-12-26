@@ -1,0 +1,247 @@
+{
+  "id": "doe-office-of-science-project-narrative",
+  "name": {
+    "zh": "美国能源部科学办公室 DOE Office of Science 研究计划",
+    "en": "U.S. DOE Office of Science Project Narrative"
+  },
+  "description": {
+    "zh": "适用于美国能源部科学办公室年度公开科研基金申报的 Project Narrative、项目摘要和预申请。",
+    "en": "For U.S. DOE Office of Science annual open-call project narratives, project summary/abstract, and pre-applications."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "cambridge-university-press-note",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "FY 2027 Continuation of Solicitation DE-FOA-0003665, amendment 000002, 17 December 2026, Part 1 and Part 2 Version 4.2",
+    "url": "https://simpler.grants.gov/opportunity/53270f52-3c80-4fe0-bd26-d9411d9b251e"
+  },
+  "params": {
+    "attachment": {
+      "type": "string",
+      "label": {
+        "zh": "附件",
+        "en": "Attachment"
+      },
+      "description": "Narrative is Field 8, summary is Field 7 and pre-application is an independent PAMS upload. Combined draft is for editing only.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "narrative",
+        "summary",
+        "preapplication"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "合并草稿",
+          "en": "Combined draft"
+        },
+        "narrative": {
+          "zh": "研究计划",
+          "en": "Project Narrative"
+        },
+        "summary": {
+          "zh": "项目摘要",
+          "en": "Project Summary / Abstract"
+        },
+        "preapplication": {
+          "zh": "预申请",
+          "en": "Pre-application"
+        }
+      }
+    },
+    "collaborative": {
+      "type": "boolean",
+      "label": {
+        "zh": "跨机构合作",
+        "en": "Collaborative application"
+      },
+      "description": "Include the separate title-page supplement for a multi-institutional collaborative application.",
+      "setup": true,
+      "default": false
+    },
+    "application_type": {
+      "type": "string",
+      "label": {
+        "zh": "申请类型",
+        "en": "Application type"
+      },
+      "description": "Include a progress report and previous DOE award number when renewing.",
+      "setup": true,
+      "default": "new",
+      "options": [
+        "new",
+        "renewal"
+      ],
+      "optionLabels": {
+        "new": {
+          "zh": "新申请",
+          "en": "New application"
+        },
+        "renewal": {
+          "zh": "续期",
+          "en": "Renewal application"
+        }
+      }
+    },
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "申请机构",
+        "en": "Applicant institution"
+      },
+      "description": "Institution submitting the grant, e.g., Example University.",
+      "setup": true
+    },
+    "pi_job_title": {
+      "type": "string",
+      "label": {
+        "zh": "负责人职称",
+        "en": "PI job title"
+      },
+      "description": "Principal Investigator’s job title for the pre-application title page."
+    },
+    "pi_phone": {
+      "type": "string",
+      "label": {
+        "zh": "负责人电话",
+        "en": "PI telephone"
+      },
+      "description": "Telephone number (include country/area code)."
+    },
+    "pi_email": {
+      "type": "string",
+      "label": {
+        "zh": "负责人邮箱",
+        "en": "PI email"
+      },
+      "description": "Email address of the lead PI."
+    },
+    "street_address": {
+      "type": "string",
+      "label": {
+        "zh": "街道地址",
+        "en": "Street address"
+      },
+      "description": "Physical street address, city, state and ZIP code."
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "邮寄地址",
+        "en": "Postal address"
+      },
+      "description": "Correspondence or mailing address, including ZIP code."
+    },
+    "administrative_contact": {
+      "type": "string",
+      "label": {
+        "zh": "行政联系人",
+        "en": "Administrative contact"
+      },
+      "description": "Name, telephone and email address of administrative contact."
+    },
+    "program_office": {
+      "type": "string",
+      "label": {
+        "zh": "科学办公室",
+        "en": "DOE/SC program office"
+      },
+      "description": "Office or division corresponding to the selected topic.",
+      "setup": true
+    },
+    "technical_contact": {
+      "type": "string",
+      "label": {
+        "zh": "技术联系人",
+        "en": "Technical contact"
+      },
+      "description": "Name and contact information of the DOE/SC technical contact."
+    },
+    "award_number": {
+      "type": "string",
+      "label": {
+        "zh": "原资助编号",
+        "en": "Award number"
+      },
+      "description": "For renewal applications, enter the previous award number."
+    },
+    "pams_number": {
+      "type": "string",
+      "label": {
+        "zh": "PAMS 编号",
+        "en": "PAMS tracking number"
+      },
+      "description": "Pre-application tracking number, if applicable."
+    },
+    "research_area": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Research area"
+      },
+      "description": "Applicable research area(s) named in Section III of the NOFO.",
+      "setup": true
+    },
+    "nofo_number": {
+      "type": "string",
+      "label": {
+        "zh": "NOFO 编号",
+        "en": "NOFO number"
+      },
+      "description": "Funding opportunity announcement number, e.g., DE-FOA-0003665.",
+      "default": "DE-FOA-0003665"
+    },
+    "infrastructure": {
+      "type": "string",
+      "label": {
+        "zh": "基础设施项目",
+        "en": "Infrastructure project"
+      },
+      "description": "State whether the project involves U.S. public infrastructure construction, alteration, maintenance or repair.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not yet specified"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "budget-summary",
+    "collaboration-leadership",
+    "collaboration-resources",
+    "collaboration-training",
+    "collaboration-budget",
+    "background",
+    "objectives",
+    "progress-report",
+    "body",
+    "timetable",
+    "acknowledgements",
+    "bibliography",
+    "facilities",
+    "equipment",
+    "dmsp",
+    "synergistic-activities",
+    "foreign-connections",
+    "appendix"
+  ]
+}

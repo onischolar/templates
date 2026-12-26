@@ -1,0 +1,108 @@
+{
+  "id": "eic-pathfinder-research-proposal-part-b",
+  "name": {
+    "zh": "欧盟 EIC Pathfinder 研究提案 Part B",
+    "en": "EIC Pathfinder Research Proposal Part B"
+  },
+  "description": {
+    "zh": "适用于欧盟 Horizon Europe EIC Pathfinder Open 首轮短提案、第二轮完整提案及 Pathfinder Challenges 技术提案。",
+    "en": "For Horizon Europe EIC Pathfinder Open stage 1 short proposals, stage 2 full proposals, and Pathfinder Challenges Part B technical descriptions."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "elsevier-with-titles",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "EIC 2027 Work Programme; Open stage1 V5.1 15.11.2025, Open stage2 V7.2 15.11.2026, Challenges V4.2 17.06.2026",
+    "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-pathfinder/eic-pathfinder-open-0_en"
+  },
+  "params": {
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "提案类别",
+        "en": "Proposal type"
+      },
+      "description": "Open stage 1: ten pages; stage 2: 23 pages; Challenges: 30 pages. Use the call-specific form.",
+      "setup": true,
+      "default": "open-full",
+      "options": [
+        "open-short",
+        "open-full",
+        "challenge"
+      ],
+      "optionLabels": {
+        "open-short": {
+          "zh": "Open 首轮短提案",
+          "en": "Open stage 1 (10 pages)"
+        },
+        "open-full": {
+          "zh": "Open 第二轮完整提案",
+          "en": "Open stage 2 (23 pages)"
+        },
+        "challenge": {
+          "zh": "Challenges",
+          "en": "Challenges (30 pages)"
+        }
+      }
+    },
+    "call_identifier": {
+      "type": "string",
+      "label": {
+        "zh": "征集编号",
+        "en": "Call identifier"
+      },
+      "description": "For a specific Challenge, enter the official topic identifier, e.g., HORIZON-EIC-2027-PATHFINDERCHALLENGES-01-01."
+    },
+    "call_name": {
+      "type": "string",
+      "label": {
+        "zh": "征集名称",
+        "en": "Call name"
+      },
+      "description": "For a specific Challenge, use the official challenge name in the portal."
+    },
+    "form_tables": {
+      "type": "boolean",
+      "label": {
+        "zh": "显示工作包表",
+        "en": "Work package tables"
+      },
+      "description": "Show official empty table structures when their corresponding manuscript slots are not filled.",
+      "setup": true,
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "vision",
+    "breakthrough",
+    "objectives",
+    "methodology",
+    "body",
+    "global-problem",
+    "global-solution",
+    "transformative-effects",
+    "communication",
+    "disruptive-innovation",
+    "key-actors",
+    "challenge-objectives",
+    "novelty",
+    "plausibility",
+    "potential-impact",
+    "innovation-potential",
+    "work-plan",
+    "allocation",
+    "consortium",
+    "wp-list",
+    "wp-description",
+    "deliverables",
+    "milestones",
+    "risks",
+    "staff-effort",
+    "subcontracting",
+    "purchase-costs",
+    "bibliography"
+  ]
+}

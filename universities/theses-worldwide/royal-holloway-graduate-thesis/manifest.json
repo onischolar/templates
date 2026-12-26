@@ -1,0 +1,130 @@
+{
+  "id": "royal-holloway-graduate-thesis",
+  "name": {
+    "zh": "伦敦大学皇家霍洛威学院研究学位论文",
+    "en": "Royal Holloway, University of London Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于伦敦大学皇家霍洛威学院MPhil及PhD传统专著式学位论文。OniScholar 社区模板。",
+    "en": "MPhil and PhD monograph theses at Royal Holloway, University of London. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Instructions and Notes on Submission for Research Degrees, April 2026, §3(a–i)",
+    "url": "https://intranet.royalholloway.ac.uk/doctoral-school/assets/docs/pdf/instructions-and-notes-on-submission.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "ai_declaration",
+    "acknowledgements",
+    "dedication",
+    "abstract",
+    "notes_for_readers",
+    "body",
+    "appendix",
+    "glossary",
+    "abbreviations",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        }
+      },
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, July 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "authorship": {
+      "type": "string",
+      "label": {
+        "zh": "作者声明",
+        "en": "Authorship"
+      },
+      "options": [
+        "sole",
+        "coauthored"
+      ],
+      "default": "sole",
+      "optionLabels": {
+        "sole": {
+          "zh": "独立完成",
+          "en": "Sole-authored"
+        },
+        "coauthored": {
+          "zh": "含合著成果",
+          "en": "Includes co-authored work"
+        }
+      },
+      "description": "For co-authored work, submit the separate official declaration form; do not include it in the thesis.",
+      "setup": true
+    },
+    "signed_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明签署日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the date on which you sign your own declaration."
+    }
+  }
+}

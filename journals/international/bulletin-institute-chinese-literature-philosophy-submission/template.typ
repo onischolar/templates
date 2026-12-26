@@ -96,8 +96,12 @@
   if has(manual) or entries.len()>0{
     line-row([徵引書目],fs:14pt,font:zh-strong,weight:"bold",gap:6pt)
     if has(manual){render-bib(manual,size:12pt,leading:6pt,entry-spacing:6pt,hanging-indent:2em)}
-    for group in (entries.filter(e=>e.lang=="zh"),entries.filter(e=>e.lang=="ja"),entries.filter(e=>e.lang!="zh" and e.lang!="ja")){
-      if group.len()>0{oni-bib-default(mode:"hanging",entries:group.sorted(key:order),leading:6pt,entry-spacing:6pt,hanging-indent:2em)}
+    if slots.bib_entries.any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt,hanging-indent:2em)
+    }else{
+      for group in (entries.filter(e=>e.lang=="zh"),entries.filter(e=>e.lang=="ja"),entries.filter(e=>e.lang!="zh" and e.lang!="ja")){
+        if group.len()>0{oni-bib-default(mode:"hanging",entries:group.sorted(key:order),leading:6pt,entry-spacing:6pt,hanging-indent:2em)}
+      }
     }
   }
   line-row(g("title_en"),stick:has(s("abstract-en")),fs:14pt,font:latin-serif,en:true,weight:"bold",edge:center,gap:6pt)

@@ -66,7 +66,7 @@
   let blank-verso(loc)=calc.even(loc.page()) and query(<xpu-recto>).any(x=>x.location().page()+1==loc.page())
   let folio(fmt)=context{
     let p=counter(page).get().first()
-    if fmt!="1" or not blank-verso(here()){align(if calc.odd(p){right}else{left},text(counter(page).display(fmt),size:10.5pt))}
+    if fmt!="1" or (not blank-verso(here()) and query(<xpu-main-start>).any(x=>x.location().page()<=here().page())){align(if calc.odd(p){right}else{left},text(counter(page).display(fmt),size:10.5pt))}
   }
   let running(t)=context {
     let v=if calc.odd(counter(page).get().first()){t}else{[西安工程大学硕士学位论文]}
@@ -81,12 +81,15 @@
   }
   let authored-en=if field("author_en")!=""{field("author_en")}else{names.join(", ")}
   counter(page).update(1)
+  if slot("abstract") not in (none,[],[ ]) or meta.keywords_list.len()>0 {
   frontpart([摘　要],{
     [#metadata(none)<xpu-zhabs>]
     if "abstract" in slots{slots.abstract}
     if meta.keywords_list.len()>0{parbreak();[#b([关键词：])#meta.keywords_list.join("；")]}
     if get("paper_type")!=""{parbreak();[#b([论文类型：])#get("paper_type")]}
   })
+  }
+  if slot("abstract-en") not in (none,[],[ ]) or meta.keywords_en_list.len()>0 {
   frontpart([ABSTRACT],{
     [#metadata(none)<xpu-enabs>]
     if "abstract-en" in slots{slot("abstract-en")}
@@ -95,6 +98,7 @@
     }
     if meta.keywords_en_list.len()>0{[#b([KEY WORDS:]) #meta.keywords_en_list.join("; ")]}
   })
+  }
   frontpart([目　录],{
     let toc(dst,t)=context{let m=query(dst);if m.len()>0{link(dst,[#t #box(width:1fr,repeat([.])) #numbering("I",counter(page).at(m.first().location()).first())]);parbreak()}}
     toc(<xpu-zhabs>,[摘要]);toc(<xpu-enabs>,[ABSTRACT]);outline(title:none,depth:3)
@@ -106,9 +110,11 @@
       let h=headings.last()
       if h.numbering==none{h.body}else{[#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]}
     }
-    if not blank-verso(here()){running(top)}
+    if not blank-verso(here()) and query(<xpu-main-start>).any(x=>x.location().page()<=here().page()){running(top)}
   },footer:folio("1"),header-ascent:31%,footer-descent:28%)
+  pagebreak(weak:true,to:"odd")
   counter(page).update(1)
+  [#metadata(none)<xpu-main-start>]
   set heading(numbering:"1.1")
   show heading.where(level:1): it=>{
     block(width:100%,above:15pt,below:14pt,sticky:true,

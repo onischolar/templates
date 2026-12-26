@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let named=not meta.is_blind
@@ -140,34 +140,49 @@
         if q.len()>1 and q.first()!=""{tr.insert(q.first(),q.slice(1).join("="))}
       }
     }
-    let entries=slots.bib_entries.sorted(key:e=>e.order)
-    let plain-text(c)={
-      if c.has("text"){c.text}
-      else if c.has("children"){c.children.map(plain-text).join("")}
-      else if c.has("body"){plain-text(c.body)}
-      else{""}
-    }
-    let primary=entries.filter(e=>e.lang!="zh" or p(tr.at(e.key,default:none))).sorted(key:e=>lower(if e.lang=="zh"{tr.at(e.key)}else{plain-text(e.body)}))
-    let chinese=entries.filter(e=>e.lang=="zh")
-    let ent(e,c,target:true)={
-      set par(first-line-indent:0pt,hanging-indent:1.5em,leading:3pt,spacing:3pt,justify:true)
-      [#par(c)#if target and e.target!=none{label(e.target)}]
-    }
-    if primary.len()>0 or manual not in (none,[],[ ],""){
+    if slots.bib_entries.any(e=>e.label!=none){
       heading(numbering:none)[References]
-      {
-        set text(font:latin-serif,size:9pt)
-        if manual not in (none,[],[ ],""){
-          render-bib(manual,size:9pt,leading:3pt,entry-spacing:3pt,hanging-indent:1.5em)
-        }
-        for e in primary{ent(e,if e.lang=="zh"{tr.at(e.key)}else{e.body})}
+      set text(font:latin-serif,size:9pt)
+      if manual not in (none,[],[ ],""){
+        render-bib(manual,size:9pt,leading:3pt,entry-spacing:3pt,hanging-indent:1.5em)
       }
-    }
-    if chinese.len()>0{
-      heading(level:2,numbering:none)[附中文参考文献]
-      {
-        set text(size:9pt)
-        for e in chinese{ent(e,e.body,target:not p(tr.at(e.key,default:none)))}
+      let numeric=slots.bib_entries.map(e=>{
+        if e.lang=="zh" and p(tr.at(e.key,default:none)){
+          e.insert("body",[#e.body#linebreak()#text(font:latin-serif,tr.at(e.key))])
+        }
+        e
+      })
+      oni-bib-default(mode:"hanging",entries:numeric,hanging-indent:1.5em,leading:3pt,entry-spacing:3pt)
+    }else{
+      let entries=slots.bib_entries.sorted(key:e=>e.order)
+      let plain-text(c)={
+        if c.has("text"){c.text}
+        else if c.has("children"){c.children.map(plain-text).join("")}
+        else if c.has("body"){plain-text(c.body)}
+        else{""}
+      }
+      let primary=entries.filter(e=>e.lang!="zh" or p(tr.at(e.key,default:none))).sorted(key:e=>lower(if e.lang=="zh"{tr.at(e.key)}else{plain-text(e.body)}))
+      let chinese=entries.filter(e=>e.lang=="zh")
+      let ent(e,c,target:true)={
+        set par(first-line-indent:0pt,hanging-indent:1.5em,leading:3pt,spacing:3pt,justify:true)
+        [#par(c)#if target and e.target!=none{label(e.target)}]
+      }
+      if primary.len()>0 or manual not in (none,[],[ ],""){
+        heading(numbering:none)[References]
+        {
+          set text(font:latin-serif,size:9pt)
+          if manual not in (none,[],[ ],""){
+            render-bib(manual,size:9pt,leading:3pt,entry-spacing:3pt,hanging-indent:1.5em)
+          }
+          for e in primary{ent(e,if e.lang=="zh"{tr.at(e.key)}else{e.body})}
+        }
+      }
+      if chinese.len()>0{
+        heading(level:2,numbering:none)[附中文参考文献]
+        {
+          set text(size:9pt)
+          for e in chinese{ent(e,e.body,target:not p(tr.at(e.key,default:none)))}
+        }
       }
     }
   }

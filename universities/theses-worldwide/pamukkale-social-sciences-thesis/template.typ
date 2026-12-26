@@ -188,9 +188,11 @@
     let words=if en{meta.keywords_en_list}else{meta.keywords_list}
     if words.len()>0{set par(first-line-indent:0pt,justify:false);[#strong(if en{[Keywords:]}else{[Anahtar Kelimeler:]}) #words.join(", ")]}
   }
-  summary()
-  fresh()
-  {set text(lang:"en");summary(en:true)}
+  if s("abstract") not in (none,[],[ ]) or meta.keywords_list.len()>0 {summary()}
+  if s("abstract-en") not in (none,[],[ ]) or meta.keywords_en_list.len()>0 {
+    fresh()
+    {set text(lang:"en");summary(en:true)}
+  }
   fresh()
   let special(c)=up(as-text(c)) in ("GİRİŞ","INTRODUCTİON","BULGULAR","TARTIŞMA","SONUÇ","SONUÇLAR","CONCLUSİON")
   let ordinal(n)=("BİRİNCİ","İKİNCİ","ÜÇÜNCÜ","DÖRDÜNCÜ","BEŞİNCİ","ALTINCI","YEDİNCİ","SEKİZİNCİ","DOKUZUNCU","ONUNCU").at(n - 1,default:str(n))

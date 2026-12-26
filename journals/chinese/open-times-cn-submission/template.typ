@@ -85,13 +85,17 @@
     front([参考文献：],font:zh-strong,weight:"bold",sticky:true,above:10pt,below:6pt)
     set par(justify:false)
     if has(manual){manual}
-    let ordered=(refs.filter(e=>e.lang=="zh").sorted(key:e=>e.order)
-      + refs.filter(e=>e.lang=="ja").sorted(key:e=>e.order)
-      + refs.filter(e=>e.lang=="en").sorted(key:e=>e.order)
-      + refs.filter(e=>e.lang not in ("zh","ja","en")).sorted(key:e=>e.order))
-    if ordered.len()>0{
-      set text(size:10.5pt)
-      oni-bib-default(mode:"hanging",entries:ordered,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:1em)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:1em)
+    }else{
+      let ordered=(refs.filter(e=>e.lang=="zh").sorted(key:e=>e.order)
+        + refs.filter(e=>e.lang=="ja").sorted(key:e=>e.order)
+        + refs.filter(e=>e.lang=="en").sorted(key:e=>e.order)
+        + refs.filter(e=>e.lang not in ("zh","ja","en")).sorted(key:e=>e.order))
+      if ordered.len()>0{
+        set text(size:10.5pt)
+        oni-bib-default(mode:"hanging",entries:ordered,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:1em)
+      }
     }
   }
   context {

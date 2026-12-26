@@ -1,0 +1,105 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+
+#let oni-template(meta: (:), slots: (:)) = {
+  show: oni-academic-defaults
+  show: oni-figures
+  let attachment = meta.at("attachment", default: "proposal")
+  let anonymous = (meta.at("review", default: "named") == "dapr" or meta.at("is_blind", default: false)) and attachment != "expertise"
+  let title = meta.at("title", default: "")
+  let authors = meta.at("authors", default: ())
+  let src(k) = slots.at(k, default: none)
+  let has(k) = src(k) not in (none, "", [], [ ])
+  let bib = has("bibliography") or slots.at("bib_manual", default: none) != none or slots.at("bib_entries", default: ()).len() > 0
+  let inline-plan = meta.at("osdmp_location", default: "separate") == "within"
+  let put(k, parent: 1) = if has(k) {
+    set heading(offset: parent)
+    src(k)
+    parbreak()
+  }
+  let aff(a) = a.at("affiliation_list", default: ()).map(u => if u.at("name_en", default: "") != "" { u.name_en } else { u.at("name", default: "") }).filter(x => x != "").dedup().join("; ")
+  set document(title: title)
+  set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: center + bottom)
+  // The solicitation limits solid text to 15 characters/inch and 5.5 lines/inch.
+  set text(font: latin-sans, size: 12pt, fill: black, lang: "en", top-edge: 1em, bottom-edge: 0pt)
+  set par(leading: 3pt, spacing: 6pt, first-line-indent: 0pt, justify: false)
+  set heading(numbering: none, outlined: true)
+  show heading: set text(size: 12pt, weight: "bold")
+  show heading: set block(above: 9pt, below: 4pt, sticky: true)
+  show heading.where(level: 3): set text(style: "italic")
+  show heading.where(level: 4): set text(weight: "regular", style: "italic")
+  show heading.where(level: 5): set text(weight: "regular", style: "italic")
+  show heading.where(level: 6): set text(weight: "regular", style: "italic")
+  show heading.where(level: 7): set text(weight: "regular", style: "italic")
+  show heading.where(level: 8): set text(weight: "regular", style: "italic")
+  set table(align: left + top, inset: (x: 4pt, y: 4pt))
+  show table.cell: set text(size: 12pt, hyphenate: true)
+  show table.cell: set par(leading: 3pt, spacing: 3pt, first-line-indent: 0pt)
+  set figure(gap: 6pt)
+  show figure: set block(above: 7pt, below: 7pt)
+  show figure.caption: set text(size: 12pt)
+  show figure.where(kind: table): set figure.caption(position: top)
+  show footnote.entry: set text(size: 12pt, top-edge: 1em, bottom-edge: 0pt)
+  show footnote.entry: set par(leading: 3pt, spacing: 3pt, first-line-indent: 0pt)
+  set math.equation(numbering: "(1)")
+  let section(name, key) = if has(key) {
+    heading(level: 1, name)
+    put(key)
+  }
+  let personnel = {
+    if anonymous {
+      section("Table of Personnel and Work Effort", "work-effort-anonymous")
+    } else if has("work-effort") {
+      section("Table of Personnel and Work Effort", "work-effort")
+    } else if authors.len() > 0 {
+      heading(level: 1, "Table of Personnel and Work Effort")
+      table(columns: (1.2fr, 1.3fr, 1fr, 1fr), align: left + top,
+        table.header([*Personnel*], [*Institution*], [*NASA-funded effort*], [*Other effort*]),
+        ..authors.map(a => (a.at("name", default: ""), aff(a), [], [])).flatten())
+    }
+  }
+  let plan = section("Open Science and Data Management Plan", "osdmp")
+  if attachment == "summary" {
+    if title != "" { text(weight: "bold", title); parbreak() }
+    if has("abstract") { src("abstract") }
+    else if has("body") { src("body") }
+  } else if attachment == "expertise" {
+    heading(level: 1, "Expertise and Resources Not Anonymized")
+    put("expertise")
+    personnel
+    section("Biographical Sketches / CVs", "biosketches")
+    section("Current and Pending Support", "current-pending")
+    section("Statements of Commitment and Support", "support-letters")
+    section("Facilities and Equipment", "facilities")
+  } else {
+    if meta.at("contents", default: false) {
+      outline(title: "Table of Contents", depth: 2)
+      pagebreak(weak: true)
+    }
+    if title != "" { text(weight: "bold", title); parbreak() }
+    heading(level: 1, "Science/Technical/Management")
+    put("body")
+    if inline-plan { plan }
+    if bib {
+      heading(level: 1, "References")
+      render-bib(slots.bibliography, size: 12pt, leading: 3pt, entry-spacing: 3pt)
+    }
+    if not inline-plan and has("osdmp") {
+      pagebreak(weak: true)
+      plan
+    }
+    personnel
+    if not anonymous {
+      section("Biographical Sketches / CVs", "biosketches")
+      section("Current and Pending Support", "current-pending")
+      section("Statements of Commitment and Support", "support-letters")
+    }
+    section("Budget Narrative", "budget-justification")
+    section("Budget Details", "budget-details")
+    if not anonymous {
+      section("Facilities and Equipment", "facilities")
+      // Optional acknowledgement text is retained in an ordinary named proposal.
+      put("acknowledgements")
+    }
+  }
+}

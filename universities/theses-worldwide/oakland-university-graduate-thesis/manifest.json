@@ -1,0 +1,127 @@
+{
+  "id": "oakland-university-graduate-thesis",
+  "name": {
+    "zh": "奥克兰大学（美国）硕博士学位论文",
+    "en": "Oakland University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于美国奥克兰大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For Oakland University (Michigan) master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Oakland University Graduate School Thesis and Dissertation Formatting Guidelines (January 2026), official master’s and doctoral preliminary page templates",
+    "url": "https://docs.google.com/document/d/1mMIamG7aa5wYD8hIc3kqO3b-WhzgQUxWckdGvnq-7m8/edit?usp=sharing"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位专业",
+        "en": "Degree and discipline"
+      },
+      "description": "Example: Master of Science in Biology.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "description": "The year the degree is conferred, not submission year.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Advisory committee"
+      },
+      "description": "One person per line. Put the chair first, e.g. Dr. A. Lee, Ph.D., Chair.",
+      "setup": true
+    },
+    "adviser": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Adviser"
+      },
+      "description": "Name used on abstract.",
+      "setup": true
+    },
+    "rights": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright notice"
+      },
+      "options": [
+        "reserved",
+        "military"
+      ],
+      "optionLabels": {
+        "reserved": {
+          "zh": "保留权利",
+          "en": "All rights reserved"
+        },
+        "military": {
+          "zh": "按军方要求省略",
+          "en": "Omit at military request"
+        }
+      },
+      "default": "reserved"
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abstract",
+    "abbreviations",
+    "symbols",
+    "nomenclature",
+    "glossary",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "adviser"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

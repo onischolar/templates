@@ -113,9 +113,13 @@
     set text(size: 10pt)
     set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt, justify: true)
     if has(manual) { manual }
-    let ordered = entries.sorted(key: e => (if e.lang == "zh" { 1 } else { 0 }, e.order))
-    if ordered.len() > 0 {
-      oni-bib-default(mode: "hanging", entries: ordered, hanging-indent: 2em, leading: 5pt, entry-spacing: 5pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode: "hanging",entries:slots.bib_entries, hanging-indent: 2em, leading: 5pt, entry-spacing: 5pt)
+    }else{
+      let ordered = entries.sorted(key: e => (if e.lang == "zh" { 1 } else { 0 }, e.order))
+      if ordered.len() > 0 {
+        oni-bib-default(mode: "hanging", entries: ordered, hanging-indent: 2em, leading: 5pt, entry-spacing: 5pt)
+      }
     }
   }
   if has(field("title_en")) or has(slot("abstract-en")) {

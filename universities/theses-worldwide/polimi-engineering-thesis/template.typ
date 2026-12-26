@@ -142,10 +142,10 @@
   show heading:set block(sticky:true,above:0pt,below:if phd{0pt}else{22pt})
   show heading.where(level:2):set text(size:if phd{14.35pt}else if bachelor{14pt}else{18pt})
   show heading.where(level:3):set text(size:if phd{12pt}else if bachelor{12pt}else{14pt})
-  show heading.where(level:4):set text(size:if phd{10pt}else{12pt})
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:if phd{10pt}else{12pt})
   show heading.where(level:2):set block(above:pitch,below:if phd{1pt}else{12pt})
   show heading.where(level:3):set block(above:pitch,below:12pt)
-  show heading.where(level:4):set block(above:lead,below:lead)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(above:lead,below:lead)
   show heading.where(level:2): h=>{
     if phd{block(width:100%,{h;line(length:100%,stroke:.4pt)})}
     else{h}

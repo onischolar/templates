@@ -1,0 +1,212 @@
+{
+  "id": "minnesota-state-university-mankato-graduate-thesis",
+  "name": {
+    "zh": "明尼苏达州立大学曼凯托分校硕博士学位论文",
+    "en": "Minnesota State University, Mankato Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于明尼苏达州立大学曼凯托分校硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For Minnesota State University, Mankato theses and dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Minnesota State University, Mankato Graduate Studies Format and Style Guidelines, current December 2026, official title/endorsement/abstract samples",
+    "url": "https://grad.mnsu.edu/capstones/formatting-and-style-guidelines/"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree name, e.g. Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Program title, e.g. Computer Science.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation"
+      },
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "No prescribed font. Choose a clear, consistent typeface.",
+      "options": [
+        "arial",
+        "times"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        },
+        "times": {
+          "zh": "衬线",
+          "en": "Serif"
+        }
+      },
+      "default": "arial"
+    },
+    "section_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "小节编号",
+        "en": "Section numbering"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "no": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "yes"
+    },
+    "figure_caption": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption position"
+      },
+      "description": "Match your discipline style guide. APA usually places figure titles above.",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "上方",
+          "en": "Above"
+        },
+        "bottom": {
+          "zh": "下方",
+          "en": "Below"
+        }
+      },
+      "default": "top"
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Concentration"
+      },
+      "description": "Optional formal degree concentration."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Name and title beneath the signature line.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One member name and title per line."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Approval date"
+      },
+      "description": "Exact approval date, e.g. December 1, 2026.",
+      "setup": true
+    },
+    "abstract_number": {
+      "type": "string",
+      "label": {
+        "zh": "摘要页码",
+        "en": "Abstract page number"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      },
+      "default": "yes"
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

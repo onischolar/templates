@@ -58,13 +58,13 @@
   if not first and not blind{bounded-table([List of participants],"participants")}
   if has(s("abstract")){prose(s("abstract"));parbreak()}
   if has(s("objectives-ambition")) or has(s("methodology")) {
-    heading(numbering:none,[1. Excellence])
+    heading(numbering:none,[1\. Excellence])
     section([1.1 Objectives and ambition],"objectives-ambition")
     section([1.2 Methodology],"methodology")
   }
   if has(s("body")){prose(s("body"))}
   if has(s("impact-pathways")) or (not first and has(s("dissemination"))) {
-    heading(numbering:none,[2. Impact])
+    heading(numbering:none,[2\. Impact])
     section([2.1 Project’s pathways towards impact],"impact-pathways")
     if not first{section([2.2 Measures to maximise impact - Dissemination, exploitation and communication],"dissemination")}
   }
@@ -92,7 +92,7 @@
       }
     }
     if has(s("work-plan")) or has(s("consortium-capacity")){
-      heading(numbering:none,[3. Quality and efficiency of the implementation])
+      heading(numbering:none,[3\. Quality and efficiency of the implementation])
       section([3.1 Work plan and resources],"work-plan")
       section([3.2 Capacity of participants and consortium as a whole],"consortium-capacity")
     }

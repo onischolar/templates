@@ -53,7 +53,7 @@
   show heading:set par(first-line-indent:0pt,justify:false,leading:7pt,spacing:7pt)
   show heading:set text(font:zh-strong,size:14pt,weight:"bold")
   show heading:set align(center)
-  show heading.where(level:3):set text(size:12pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt)
   set math.equation(numbering:"(1)",supplement:[式])
   set figure(gap:4pt)
   show figure.where(kind:image):set figure(supplement:[图],numbering:"1")

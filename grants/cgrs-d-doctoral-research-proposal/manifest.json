@@ -1,0 +1,129 @@
+{
+  "id": "cgrs-d-doctoral-research-proposal",
+  "name": {
+    "zh": "加拿大 CGRS-D 博士科研奖学金研究计划",
+    "en": "Canada Graduate Research Scholarship – Doctoral Research Proposal"
+  },
+  "description": {
+    "zh": "适用于加拿大 NSERC、SSHRC、CIHR 三机构 CGRS-D 博士研究奖学金的研究计划、书目和相关叙述附件，支持英语和法语。",
+    "en": "For CGRS D doctoral research proposals, references and related narrative attachments for NSERC, SSHRC and CIHR, in English or French."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "CGRS D 2026 NSERC / SSHRC / CIHR official application instructions",
+    "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/canada-graduate-research-scholarship-doctoral-program"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "agency": {
+      "type": "string",
+      "label": {
+        "zh": "资助机构",
+        "en": "Agency"
+      },
+      "description": "Choose the agency's application portal; each has independent attachments and page limits.",
+      "setup": true,
+      "default": "nserc",
+      "options": [
+        "nserc",
+        "sshrc",
+        "cihr"
+      ],
+      "optionLabels": {
+        "nserc": {
+          "zh": "NSERC 自然科学与工程",
+          "en": "NSERC – Natural Sciences and Engineering"
+        },
+        "sshrc": {
+          "zh": "SSHRC 人文社科",
+          "en": "SSHRC – Social Sciences and Humanities"
+        },
+        "cihr": {
+          "zh": "CIHR 健康研究",
+          "en": "CIHR – Health Research"
+        }
+      }
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "English or French. CIHR permits longer French attachments.",
+      "setup": true,
+      "default": "en",
+      "options": [
+        "en",
+        "fr"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        },
+        "fr": {
+          "zh": "法文",
+          "en": "French"
+        }
+      }
+    },
+    "attachment": {
+      "type": "string",
+      "label": {
+        "zh": "附件",
+        "en": "Attachment"
+      },
+      "description": "Select an attachment or combined draft. If CIHR training or eligibility has its own citations, create a separate document.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "proposal",
+        "references",
+        "training",
+        "eligibility"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "合并草稿",
+          "en": "Combined working draft"
+        },
+        "proposal": {
+          "zh": "研究计划／摘要",
+          "en": "Research proposal / summary"
+        },
+        "references": {
+          "zh": "书目（NSERC、SSHRC）",
+          "en": "Bibliography (NSERC / SSHRC)"
+        },
+        "training": {
+          "zh": "培训期望（CIHR）",
+          "en": "Training expectations (CIHR)"
+        },
+        "eligibility": {
+          "zh": "研究资格说明（NSERC）",
+          "en": "Subject eligibility (NSERC)"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "study-stage",
+    "background",
+    "objectives",
+    "methods",
+    "body",
+    "significance",
+    "acknowledgements",
+    "appendix",
+    "training-expectations",
+    "research-eligibility",
+    "bibliography-extra",
+    "bibliography"
+  ]
+}

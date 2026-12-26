@@ -73,12 +73,16 @@
    [参考文献]
   })
   {set par(first-line-indent:0pt,hanging-indent:16pt,leading:7.5pt,spacing:7.5pt);slots.at("bib_manual", default: none)}
-  let entries=slots.bib_entries
-  let rank(e)=e.at("order",default:e.index)
-  let ens=entries.filter(e=>e.lang=="en").sorted(key:rank)
-  let zhs=entries.filter(e=>e.lang=="zh").sorted(key:rank)
-  let others=entries.filter(e=>e.lang not in ("en","zh")).sorted(key:rank)
-  let listing=ens+zhs+others
-  oni-bib-default(mode:"hanging",entries:listing,hanging-indent:16pt,leading:7.5pt,entry-spacing:7.5pt)
- }
+  if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+    oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:16pt,leading:7.5pt,entry-spacing:7.5pt)
+  }else{
+    let entries=slots.bib_entries
+    let rank(e)=e.at("order",default:e.index)
+    let ens=entries.filter(e=>e.lang=="en").sorted(key:rank)
+    let zhs=entries.filter(e=>e.lang=="zh").sorted(key:rank)
+    let others=entries.filter(e=>e.lang not in ("en","zh")).sorted(key:rank)
+    let listing=ens+zhs+others
+    oni-bib-default(mode:"hanging",entries:listing,hanging-indent:16pt,leading:7.5pt,entry-spacing:7.5pt)
+   }
+  }
 }

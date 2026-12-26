@@ -1,0 +1,245 @@
+{
+  "id": "university-of-central-arkansas-graduate-thesis",
+  "name": {
+    "zh": "中阿肯色大学硕博士学位论文",
+    "en": "University of Central Arkansas Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于中阿肯色大学硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Central Arkansas graduate theses and dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "UCA Graduate School Thesis and Dissertation Guide, revised September 15, 2026, pp. 49–66 (Appendices A–D)",
+    "url": "https://docs.google.com/document/d/1Sw8Z0fi7JMjWoMzxA800cL28DD44yICFnBnJ2-2itts/edit?usp=sharing"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree name, e.g. Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Program title, e.g. Computer Science.",
+      "setup": true
+    },
+    "academic_college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Full name of the college, e.g. College of Education.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation"
+      },
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional copyright page: enter the degree year, e.g. 2026."
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Use a consistent, clear font; Times New Roman or Arial are examples in the guide.",
+      "options": [
+        "arial",
+        "times"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        }
+      },
+      "default": "times"
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "options": [
+        "12",
+        "11",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        },
+        "11": {
+          "zh": "11 pt",
+          "en": "11 pt"
+        },
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        }
+      },
+      "default": "12"
+    },
+    "body_justify": {
+      "type": "string",
+      "label": {
+        "zh": "正文对齐",
+        "en": "Body alignment"
+      },
+      "options": [
+        "left",
+        "justify"
+      ],
+      "optionLabels": {
+        "left": {
+          "zh": "左对齐",
+          "en": "Left"
+        },
+        "justify": {
+          "zh": "两端对齐",
+          "en": "Justified"
+        }
+      },
+      "default": "left"
+    },
+    "appendix_cover": {
+      "type": "string",
+      "label": {
+        "zh": "附录分隔页",
+        "en": "Appendix title pages"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "使用",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "不使用",
+          "en": "Omit"
+        }
+      },
+      "default": "yes"
+    },
+    "section_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "小节编号",
+        "en": "Section numbering"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "no": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "yes"
+    },
+    "figure_caption": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption position"
+      },
+      "description": "Match your discipline style guide. APA usually places figure titles above.",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "上方",
+          "en": "Above"
+        },
+        "bottom": {
+          "zh": "下方",
+          "en": "Below"
+        }
+      },
+      "default": "top"
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "vita",
+    "abstract",
+    "symbols",
+    "abbreviations",
+    "glossary",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

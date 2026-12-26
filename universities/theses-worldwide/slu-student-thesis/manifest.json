@@ -1,0 +1,358 @@
+{
+  "id": "slu-student-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "瑞典农业科学大学本科及硕士学位论文",
+    "en": "Swedish University of Agricultural Sciences Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于瑞典农业科学大学本科及硕士学位论文和独立项目（瑞典语、英语）。OniScholar 社区模板。",
+    "en": "First- and second-cycle student theses and independent degree projects at the Swedish University of Agricultural Sciences in Swedish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "SLU student thesis template v4.6.2 EN and uppsatsmall v4.6 SV (2026-07-01), official library Canvas 1097",
+    "url": "https://canvas.slu.se/courses/1097/pages/template-for-student-theses"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位阶段",
+        "en": "Cycle"
+      },
+      "description": "Select bachelor’s or master’s thesis. Second-cycle projects require a popular science summary.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "第一阶段（本科）",
+          "en": "First cycle"
+        },
+        "master": {
+          "zh": "第二阶段（硕士）",
+          "en": "Second cycle"
+        }
+      },
+      "default": "bachelor"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select thesis language.",
+      "setup": true,
+      "options": [
+        "en",
+        "sv"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "sv": {
+          "zh": "瑞典语",
+          "en": "Swedish"
+        }
+      },
+      "default": "en"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Name or names of thesis supervisor(s).",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Title of translated abstract.",
+      "setup": false
+    },
+    "keys_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "3–5 keywords for English abstract.",
+      "setup": false
+    },
+    "course": {
+      "type": "string",
+      "label": {
+        "zh": "课程名称",
+        "en": "Course name"
+      },
+      "description": "Official course name.",
+      "setup": false
+    },
+    "course_code": {
+      "type": "string",
+      "label": {
+        "zh": "课程代码",
+        "en": "Course code"
+      },
+      "description": "Official course code.",
+      "setup": false
+    },
+    "credits": {
+      "type": "string",
+      "label": {
+        "zh": "学分",
+        "en": "Credits"
+      },
+      "description": "Number of higher education credits.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Official school or department name.",
+      "setup": false
+    },
+    "examiner": {
+      "type": "string",
+      "label": {
+        "zh": "评审教师",
+        "en": "Examiner"
+      },
+      "description": "Name of examiner.",
+      "setup": true
+    },
+    "title_sv": {
+      "type": "string",
+      "label": {
+        "zh": "瑞典语题名",
+        "en": "Swedish title"
+      },
+      "description": "For an English thesis, enter the Swedish title if applicable.",
+      "setup": false
+    },
+    "keys_sv": {
+      "type": "string",
+      "label": {
+        "zh": "瑞典语关键词",
+        "en": "Swedish keywords"
+      },
+      "description": "Separate keywords with semicolons.",
+      "setup": false
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Official programme or education name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年份",
+        "en": "Publication year"
+      },
+      "description": "Year of publication, e.g. 2026.",
+      "setup": true
+    },
+    "place": {
+      "type": "string",
+      "label": {
+        "zh": "出版地",
+        "en": "Place of publication"
+      },
+      "description": "Campus or city, e.g. Alnarp.",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name.",
+      "setup": true
+    },
+    "coordinator": {
+      "type": "string",
+      "label": {
+        "zh": "课程负责院系",
+        "en": "Coordinating department"
+      },
+      "description": "Course coordinating department.",
+      "setup": false
+    },
+    "assistant_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Assistant supervisor"
+      },
+      "description": "Names, university and department if applicable.",
+      "setup": false
+    },
+    "level": {
+      "type": "string",
+      "label": {
+        "zh": "学位等级代码",
+        "en": "Level code"
+      },
+      "description": "Enter official level code and cycle, e.g. G2E or A2E.",
+      "setup": false
+    },
+    "series": {
+      "type": "string",
+      "label": {
+        "zh": "丛书名",
+        "en": "Series title"
+      },
+      "description": "Series title, if applicable.",
+      "setup": false
+    },
+    "part_no": {
+      "type": "string",
+      "label": {
+        "zh": "丛书编号",
+        "en": "Part number"
+      },
+      "description": "Part number, if applicable.",
+      "setup": false
+    },
+    "issn": {
+      "type": "string",
+      "label": {
+        "zh": "ISSN",
+        "en": "ISSN"
+      },
+      "description": "ISSN for series, if applicable.",
+      "setup": false
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "研究组",
+        "en": "Unit"
+      },
+      "description": "Unit or section, if applicable.",
+      "setup": false
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权说明",
+        "en": "Copyright statement"
+      },
+      "description": "State only permissions actually obtained for your materials.",
+      "setup": false
+    },
+    "cover_picture": {
+      "type": "string",
+      "label": {
+        "zh": "封面图来源",
+        "en": "Cover image source"
+      },
+      "description": "If using a permitted cover picture in final version, enter source.",
+      "setup": false
+    },
+    "paragraph_style": {
+      "type": "string",
+      "label": {
+        "zh": "段落方式",
+        "en": "Paragraph style"
+      },
+      "description": "Choose first-line indent or paragraph spacing; remain consistent.",
+      "setup": true,
+      "options": [
+        "indent",
+        "space"
+      ],
+      "optionLabels": {
+        "indent": {
+          "zh": "缩进",
+          "en": "Indent"
+        },
+        "space": {
+          "zh": "段间距",
+          "en": "Space"
+        }
+      },
+      "default": "indent"
+    },
+    "permission": {
+      "type": "string",
+      "label": {
+        "zh": "出版许可",
+        "en": "Publication consent"
+      },
+      "description": "Select only after every author has read SLU’s publication terms and confirmed the actual choice.",
+      "setup": false,
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "待确认",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "全体同意",
+          "en": "All authors agree"
+        },
+        "no": {
+          "zh": "不同意",
+          "en": "No consent"
+        }
+      },
+      "default": "unspecified"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-sv",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "popular-summary",
+    "appendix"
+  ],
+  "review": {
+    "privateParams": [
+      "supervisor",
+      "assistant_supervisor",
+      "examiner",
+      "permission"
+    ]
+  },
+  "requires": "0.18.4"
+}

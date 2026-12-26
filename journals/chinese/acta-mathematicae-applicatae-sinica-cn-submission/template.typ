@@ -66,7 +66,7 @@
   set heading(numbering:"1.1")
   show heading:set text(font:hei,weight:"bold",size:12pt)
   show heading.where(level:2):set text(size:10.5pt)
-  show heading.where(level:3):set text(size:10.5pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10.5pt)
   show heading:set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt,justify:false)
   show heading:set block(sticky:true,above:12pt,below:5.1pt)
   show figure.where(kind:"theorem").or(figure.where(kind:"lemma"),figure.where(kind:"corollary"),figure.where(kind:"definition"),figure.where(kind:"proposition"),figure.where(kind:"remark"),figure.where(kind:"example")):f=>{

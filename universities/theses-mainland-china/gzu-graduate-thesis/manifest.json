@@ -1,0 +1,269 @@
+{
+  "id": "gzu-graduate-thesis",
+  "name": {
+    "zh": "贵州大学硕博士学位论文",
+    "en": "Guizhou University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于贵州大学学术型、专业型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For academic and professional master’s and doctoral theses at Guizhou University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E8%B4%B5%E5%B7%9E%E5%A4%A7%E5%AD%A6/%E8%B4%B5%E5%B7%9E%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "贵州大学研究生学位论文格式（2026年9月起执行）",
+    "url": "https://gs.gzu.edu.cn/_t1216/2026/0309/c11844a265407/page.htm"
+  },
+  "slotOrder": [
+    "committee",
+    "declaration",
+    "authorization",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "preface",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        }
+      }
+    },
+    "degree_category": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类",
+        "en": "Degree discipline"
+      },
+      "setup": true,
+      "description": {
+        "zh": "实体装订封面：学术博深红、专业博深绿、学术硕深蓝、专业硕黄色。",
+        "en": "Physical binding: academic PhD dark red, professional PhD dark green, academic master dark blue, professional master yellow."
+      },
+      "options": [
+        "学术",
+        "专业"
+      ],
+      "default": "学术",
+      "optionLabels": {
+        "学术": {
+          "zh": "学术学位",
+          "en": "Academic degree"
+        },
+        "专业": {
+          "zh": "专业学位",
+          "en": "Professional degree"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      },
+      "setup": true,
+      "description": {
+        "zh": "如2026年6月。",
+        "en": "For example, June 2026."
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "setup": true,
+      "description": {
+        "zh": "英文题名，正式提交中英文题名均须填写。",
+        "en": "English thesis title, required for the final submission."
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "setup": false
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Classification"
+      },
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "setup": false
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC分类号",
+        "en": "UDC classification"
+      },
+      "setup": false
+    },
+    "research_direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      },
+      "setup": true
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Committee chair"
+      },
+      "setup": false
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee members"
+      },
+      "setup": false,
+      "description": {
+        "zh": "填写各委员姓名、单位及职称，每人用分号隔开。",
+        "en": "Enter university, name and rank for each member; separate members with semicolons."
+      }
+    },
+    "committee_secretary": {
+      "type": "string",
+      "label": {
+        "zh": "答辩秘书",
+        "en": "Committee secretary"
+      },
+      "setup": false
+    },
+    "defense_location": {
+      "type": "string",
+      "label": {
+        "zh": "答辩地点",
+        "en": "Defense venue"
+      },
+      "setup": false
+    },
+    "embargo": {
+      "type": "string",
+      "label": {
+        "zh": "解密年份",
+        "en": "Declassification year"
+      },
+      "setup": false
+    },
+    "show_lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表清单",
+        "en": "Lists of figures and tables"
+      },
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不列",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "列出",
+          "en": "Include"
+        }
+      },
+      "default": "no",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "committee_chair",
+      "committee_members",
+      "committee_secretary",
+      "defense_date",
+      "defense_location"
+    ],
+    "privateSlots": [
+      "declaration",
+      "authorization",
+      "committee",
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "id": "th-koeln-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "科隆应用技术大学本科及硕士论文",
+    "en": "TH Köln Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于科隆应用技术大学跨学科通用本科及硕士论文版式。OniScholar 社区模板。",
+    "en": "Common-format bachelor’s and master’s theses at TH Köln. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "TH Köln Schreibzentrum, Word template for scientific theses (November 2024) and current cross-disciplinary guidance",
+    "url": "https://www.th-koeln.de/studium/abschlussarbeiten_5336.php"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Select the thesis type.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "default": "bachelor"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select German or English headings.",
+      "setup": true,
+      "options": [
+        "de",
+        "en"
+      ],
+      "optionLabels": {
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "de"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Exact academic degree, e.g. Bachelor of Science.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Official study programme.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official faculty name.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Matriculation number.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "地点与日期",
+        "en": "Place and date"
+      },
+      "description": "Submission place and date, e.g. Köln, 15.12.2026.",
+      "setup": true
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "地址",
+        "en": "Address"
+      },
+      "description": "Postal address if required by your faculty.",
+      "setup": false
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email"
+      },
+      "description": "Student email address.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "First examiner or supervising professor.",
+      "setup": false
+    },
+    "examiner": {
+      "type": "string",
+      "label": {
+        "zh": "第二评阅人",
+        "en": "Second examiner"
+      },
+      "description": "Name and title of second examiner.",
+      "setup": false
+    },
+    "declaration_place": {
+      "type": "string",
+      "label": {
+        "zh": "声明位置",
+        "en": "Declaration placement"
+      },
+      "description": "Use the placement specified by your faculty.",
+      "setup": false,
+      "options": [
+        "back",
+        "front"
+      ],
+      "optionLabels": {
+        "back": {
+          "zh": "文末",
+          "en": "End matter"
+        },
+        "front": {
+          "zh": "封面后",
+          "en": "After title page"
+        }
+      },
+      "default": "back"
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "abstract-de",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ],
+    "privateParams": [
+      "student_id",
+      "address",
+      "email",
+      "supervisor",
+      "examiner"
+    ]
+  }
+}

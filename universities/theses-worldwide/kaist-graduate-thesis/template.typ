@@ -122,7 +122,7 @@
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(above:lead,below:lead,sticky:true)
   show heading.where(level:2):set text(size:12pt)
-  show heading.where(level:3):set text(size:11pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:11pt)
   show figure.where(kind:table):set figure(supplement:[표],numbering:"1")
   show figure.where(kind:image):set figure(supplement:[그림],numbering:"1")
   show figure.where(kind:table):set figure.caption(position:top)
@@ -173,14 +173,14 @@
     })
     v(14pt)
     if "abstract" in slots {
-      heading(numbering:none,outlined:false,level:3,[한글 초록])
+      {show heading:set text(size:11pt);heading(numbering:none,outlined:false,level:1,[한글 초록])}
       s("abstract")
       if meta.keywords.len()>0{block(width:100%,above:lead,[핵심 낱말: #meta.keywords])}
     }
     if "abstract-en" in slots {
       v(10pt)
       set text(lang:"en",region:"US")
-      heading(numbering:none,outlined:false,level:3,[Abstract])
+      {show heading:set text(size:11pt);heading(numbering:none,outlined:false,level:1,[Abstract])}
       s("abstract-en")
       if g("keywords_en")!=""{block(width:100%,above:lead,[Keywords: #g("keywords_en")])}
     }

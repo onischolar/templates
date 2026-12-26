@@ -61,7 +61,7 @@
   show heading.where(level:2): set text(size:if modern {9pt} else if traditional and not small and not medium {11pt} else {10pt},weight:if modern {"regular"} else {"bold"});
      show heading.where(level:3): set text(size:if contemporary {9pt} else if traditional and small {10pt} else {sz},style:if contemporary {"italic"} else {"normal"},weight:if contemporary or (traditional and medium) {"regular"} else {"bold"})
   show heading.where(level:2): set block(above:11pt,below:if traditional {3pt} else {2pt}); show heading.where(level:3): set block(above:11pt,below:3pt)
-  show heading.where(level:4): set block(above:6pt,below:3pt); show heading.where(level:4): set text(size:sz,weight:"regular")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)): set block(above:6pt,below:3pt); show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)): set text(size:sz,weight:"regular")
   set math.equation(numbering:"(1)")
   show ref: it=>context {
     let e=it.element

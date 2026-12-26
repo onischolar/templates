@@ -36,7 +36,7 @@
  show link:set text(fill:black)
  show heading:set text(font:sans,weight:"regular",size:16pt,top-edge:12pt,bottom-edge:0pt)
  show heading.where(level:3):set text(size:14pt)
- show heading.where(level:4):set text(size:14pt)
+ show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:14pt)
  show heading:set par(first-line-indent:0pt,leading:lead,justify:false)
  show heading:set block(above:lead,below:lead,sticky:true)
  if preview {

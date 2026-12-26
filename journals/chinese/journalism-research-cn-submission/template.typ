@@ -118,7 +118,7 @@
     set par(justify:false)
     block(width:100%,sticky:true,above:12pt,below:8pt,text(font:sans,weight:"bold")[参考文献：])
     let entries=slots.at("bib_entries",default:())
-    let sorted=entries.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+entries.filter(e=>e.lang=="ja").sorted(key:e=>e.order)+entries.filter(e=>e.lang not in ("zh","ja")).sorted(key:e=>e.order)
+    let sorted=if entries.any(e=>e.label!=none){entries}else{entries.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+entries.filter(e=>e.lang=="ja").sorted(key:e=>e.order)+entries.filter(e=>e.lang not in ("zh","ja")).sorted(key:e=>e.order)}
     let corrections=g("reference_text").split("\n").map(l=>l.split("｜")).filter(x=>x.len()==2 and has(x.last()))
     let items=sorted.map(e=>{let v=corrections.find(x=>x.first()==e.key);if v!=none{e.insert("body",text(v.last()))};e})
     render-bib(slots.at("bib_manual", default: none),size:9pt,leading:5.5pt,entry-spacing:4pt)

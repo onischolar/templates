@@ -89,7 +89,7 @@
       v(55pt)
     },bold:true)
     // Keep English then Arabic to match the current university long template.
-    {
+    if filled(if ar{s("abstract_en")}else{s("abstract")}) {
       set text(lang:"en",dir:ltr)
       front([Abstract],{
         let e=if ar{get("title_en")}else{title}
@@ -100,7 +100,7 @@
         if filled(ab){ab}
       })
     }
-    {
+    if filled(if ar{s("abstract")}else{s("abstract_ar")}) {
       set text(lang:"ar",dir:rtl)
       front([ملخص (باللغة العربية)],{
         if filled(get("title_ar")) and not ar{centered(get("title_ar"),size:14pt)}

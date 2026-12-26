@@ -1,0 +1,182 @@
+{
+  "id": "california-state-university-long-beach-graduate-thesis",
+  "name": {
+    "zh": "加州州立大学长滩分校学位论文",
+    "en": "California State University, Long Beach Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于加州州立大学长滩分校硕士、博士学位论文及毕业项目报告。OniScholar 社区模板。",
+    "en": "For CSULB theses, dissertations and project reports. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "CSULB Format Manual for Theses and Dissertations (2019, current 2025 accessible edition), Mini Manuscript",
+    "url": "https://www.csulb.edu/thesis-and-dissertation-office/csulb-format-manual"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "project": {
+          "zh": "项目报告",
+          "en": "Project report"
+        }
+      },
+      "default": "thesis"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Example: Department of Metallurgy.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the university’s full official degree name.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee members"
+      },
+      "description": "One name and degree per line; add (Chair) or (Co-Chair) after the appropriate name.",
+      "setup": true
+    },
+    "designee": {
+      "type": "string",
+      "label": {
+        "zh": "学院指定人",
+        "en": "College designee"
+      },
+      "description": "Full name, academic degree.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month/year"
+      },
+      "description": "Use the term completion month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "previous_degree": {
+      "type": "string",
+      "label": {
+        "zh": "前置学位",
+        "en": "Previous degree"
+      },
+      "description": "Example: B.S., 2024, University of California, Irvine."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      }
+    },
+    "heading_scheme": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Subheading numbering"
+      },
+      "setup": true,
+      "options": [
+        "unnumbered",
+        "hierarchical"
+      ],
+      "optionLabels": {
+        "unnumbered": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "hierarchical": {
+          "zh": "分级编号",
+          "en": "Hierarchical"
+        }
+      },
+      "default": "unnumbered"
+    },
+    "bibliography_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference section title"
+      },
+      "options": [
+        "references",
+        "bibliography",
+        "works-cited"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "works-cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      },
+      "default": "references"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "works",
+    "preface",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "designee",
+      "previous_degree",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

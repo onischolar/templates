@@ -1,0 +1,255 @@
+{
+  "id": "university-of-arkansas-at-little-rock-graduate-thesis",
+  "name": {
+    "zh": "阿肯色大学小石城分校硕博士学位论文",
+    "en": "University of Arkansas at Little Rock Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于阿肯色大学小石城分校硕士学位论文、博士学位论文及符合校规的文章式论文。OniScholar 社区模板。",
+    "en": "For UA Little Rock graduate theses and dissertations, including article-based manuscripts. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "UA Little Rock Thesis and Dissertation Guidelines, November 21, 2025; Word 365 template October 9, 2026",
+    "url": "https://ualr.edu/gradschool/thesis-and-dissertation-information/"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree name, e.g. Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Program title, e.g. Computer Science.",
+      "setup": true
+    },
+    "academic_unit": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Official department name.",
+      "setup": true
+    },
+    "academic_college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official college name.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation"
+      },
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name, academic title and department.",
+      "setup": true
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "联合指导教师",
+        "en": "Co-chair"
+      },
+      "description": "If applicable, name and academic title."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One name, role or title and affiliation per line."
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate Dean"
+      },
+      "description": "Current name and academic title."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the degree."
+    },
+    "duplication_permission": {
+      "type": "string",
+      "label": {
+        "zh": "复制授权",
+        "en": "Duplication authorization"
+      },
+      "description": "Required: read the university duplication statement and confirm authorization before final submission.",
+      "options": [
+        "blank",
+        "confirm"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "暂不填写",
+          "en": "Leave blank"
+        },
+        "confirm": {
+          "zh": "使用校方声明",
+          "en": "Include university statement"
+        }
+      },
+      "default": "blank",
+      "setup": true
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "The 2026 Word example uses Arial.",
+      "options": [
+        "arial",
+        "times"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        }
+      },
+      "default": "arial"
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "options": [
+        "12",
+        "11",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        },
+        "11": {
+          "zh": "11 pt",
+          "en": "11 pt"
+        },
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        }
+      },
+      "default": "12"
+    },
+    "section_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "小节编号",
+        "en": "Section numbering"
+      },
+      "description": "Use the discipline’s preferred heading style.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        },
+        "yes": {
+          "zh": "十进制",
+          "en": "Decimal"
+        }
+      },
+      "default": "no"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "protocol",
+    "symbols",
+    "abbreviations",
+    "glossary",
+    "preface",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "cochair",
+      "committee",
+      "graduate_dean"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "protocol"
+    ]
+  }
+}

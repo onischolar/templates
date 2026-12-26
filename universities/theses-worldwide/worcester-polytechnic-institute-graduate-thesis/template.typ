@@ -135,7 +135,7 @@
       show heading.where(level:1):set heading(numbering:"1",supplement:[Chapter])
       show heading.where(level:1):set block(above:0pt,below:leading)
       show heading.where(level:3):set text(style:"italic",size:size)
-      show heading.where(level:4):set text(size:size)
+      show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:size)
       set table(align:left+top)
       show table.cell:set par(leading:single,spacing:single,first-line-indent:0pt)
       set figure(numbering:"1",gap:4pt)

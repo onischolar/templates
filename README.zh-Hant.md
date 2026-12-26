@@ -41,17 +41,17 @@
 
 ## 範本分類
 
-共 4476 套範本。點開分類可以看到每套範本的引文樣式和依據的格式規範。
+共 4608 套範本。點開分類可以看到每套範本的引文樣式和依據的格式規範。
 
 | 分類 | 數量 |
 |---|---:|
 | [中文期刊](journals/chinese) | 1972 |
-| [國際期刊](journals/international) | 382 |
-| [會議論文](conferences) | 38 |
-| [內地高校學位論文](universities/theses-mainland-china) | 525 |
-| [港澳臺及海外學位論文](universities/theses-worldwide) | 861 |
+| [國際期刊](journals/international) | 388 |
+| [會議論文](conferences) | 46 |
+| [內地高校學位論文](universities/theses-mainland-china) | 533 |
+| [港澳臺及海外學位論文](universities/theses-worldwide) | 955 |
 | [開題、實習與課程報告](universities/reports) | 348 |
-| [計畫申請與結案](grants) | 339 |
+| [計畫申請與結案](grants) | 355 |
 | [通用範本](general) | 11 |
 
 ## 範本結構

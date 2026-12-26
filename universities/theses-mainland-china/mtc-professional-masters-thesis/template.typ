@@ -107,17 +107,23 @@
   let front(t,c)=page(..sheet,header:align(center,text(t,size:10.5pt))+rule(),footer:folio("I"),header-ascent:22%,footer-descent:19%,{
     cent(t,16pt);v(16pt);c
   })
-  front([摘要],{
-    [#metadata(none)<mtc-zh>]
-    if "abstract" in slots{slots.abstract}
-    if meta.keywords_list.len()>0{parbreak();[#b([关键词：])#meta.keywords_list.join("；")]}
-  })
-  front([Abstract],{
-    [#metadata(none)<mtc-en>]
-    set par(first-line-indent:0pt)
-    if "abstract-en" in slots{slot("abstract-en")}
-    if meta.keywords_en_list.len()>0{parbreak();[#b([Keywords:]) #meta.keywords_en_list.join("; ")]}
-  })
+  let cn-abstract=slot("abstract")
+  let en-abstract=slot("abstract-en")
+  if cn-abstract not in (none,[],[ ]) or meta.keywords_list.len()>0 {
+    front([摘要],{
+      [#metadata(none)<mtc-zh>]
+      if cn-abstract not in (none,[],[ ]) {cn-abstract}
+      if meta.keywords_list.len()>0{parbreak();[#b([关键词：])#meta.keywords_list.join("；")]}
+    })
+  }
+  if en-abstract not in (none,[],[ ]) or meta.keywords_en_list.len()>0 {
+    front([Abstract],{
+      [#metadata(none)<mtc-en>]
+      set par(first-line-indent:0pt)
+      if en-abstract not in (none,[],[ ]) {en-abstract}
+      if meta.keywords_en_list.len()>0{parbreak();[#b([Keywords:]) #meta.keywords_en_list.join("; ")]}
+    })
+  }
   if slot("symbols")!=[]{front([符号说明],{[#metadata(none)<mtc-symbols>];slot("symbols")})}
   set page(..sheet,header:context{
     let position=here().page()

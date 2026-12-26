@@ -1,0 +1,257 @@
+{
+  "id": "jazan-university-graduate-thesis",
+  "name": {
+    "zh": "吉赞大学硕士／博士学位论文",
+    "en": "Jazan University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于沙特阿拉伯吉赞大学阿拉伯语及英语的硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For Arabic- and English-language master’s and doctoral theses at Jazan University. A community template by OniScholar."
+  },
+  "lang": "ar-SA",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Graduate Studies Deanship, Guidelines for Writing Theses, 1st ed. 1437/2016, current official edition linked in 1447; sections IV–V",
+    "url": "https://www.jazanu.edu.sa/sites/default/files/2022-01/thesis.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose a master’s or doctoral thesis.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "default": "masters",
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "body_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "description": "Choose Arabic or English for the main text.",
+      "setup": true,
+      "options": [
+        "ar",
+        "en"
+      ],
+      "default": "ar",
+      "optionLabels": {
+        "ar": {
+          "zh": "阿拉伯语",
+          "en": "Arabic"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Enter the approved title in the other manuscript language.",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official faculty name in Arabic.",
+      "setup": true
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学部",
+        "en": "Faculty (English)"
+      },
+      "description": "Enter the official faculty name in English."
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系名",
+        "en": "Department"
+      },
+      "description": "Enter the official Arabic department name.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系名",
+        "en": "Department (English)"
+      },
+      "description": "Enter the official English department name."
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Specialization"
+      },
+      "description": "Enter the general and specific specialization in Arabic.",
+      "setup": true
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学科",
+        "en": "Specialization (English)"
+      },
+      "description": "Enter the general and specific specialization in English."
+    },
+    "degree_name_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位名称",
+        "en": "English degree name"
+      },
+      "description": "Enter the full English degree name if different from Master of Science/Doctor of Philosophy."
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter the university registration number.",
+      "setup": true
+    },
+    "author_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿文姓名",
+        "en": "Author (Arabic)"
+      },
+      "description": "Enter the name as officially registered in Arabic."
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "Author (English)"
+      },
+      "description": "Enter the name as officially registered in English."
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor name and academic rank in Arabic.",
+      "setup": true
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "Supervisor (English)"
+      },
+      "description": "Enter the supervisor name and academic rank in English."
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the co-supervisor’s name and rank, if any, in Arabic."
+    },
+    "co_supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文共同导师",
+        "en": "Co-supervisor (English)"
+      },
+      "description": "Enter the co-supervisor’s name and rank, if any, in English."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Enter four examiner rows, one per line: name | academic degree | specialization. Supervisor and co-supervisor first."
+    },
+    "date_hijri": {
+      "type": "string",
+      "label": {
+        "zh": "回历提交日期",
+        "en": "Hijri date"
+      },
+      "description": "Enter Hijri month and year, e.g. رجب 1448.",
+      "setup": true
+    },
+    "date_gregorian": {
+      "type": "string",
+      "label": {
+        "zh": "公历提交日期",
+        "en": "Gregorian date"
+      },
+      "description": "Enter Gregorian month and year, e.g. January 2027.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the defense month and year in both calendar systems."
+    }
+  },
+  "slotOrder": [
+    "body",
+    "bibliography",
+    "abstract",
+    "abstract-en",
+    "emblem",
+    "dedication",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "supervisor_en",
+      "co_supervisor",
+      "co_supervisor_en",
+      "committee",
+      "author_en",
+      "author_ar"
+    ],
+    "privateSlots": [
+      "emblem",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

@@ -83,8 +83,9 @@
   if slots.bibliography!=none {
     heading(numbering:none)[参考文献]
     let translations=meta.at("reference_english",default:(:))
-    let entries=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
-    let ordered=entries.filter(e=>e.lang.starts-with("zh"))+entries.filter(e=>not e.lang.starts-with("zh"))
+    let numeric=slots.bib_entries.any(e=>e.label!=none)
+    let entries=if numeric{slots.bib_entries}else{slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))}
+    let ordered=if numeric{entries}else{entries.filter(e=>e.lang.starts-with("zh"))+entries.filter(e=>not e.lang.starts-with("zh"))}
     let prepared=ordered.map(e=>{
       let original=translations.at(e.key,default:"")
       if e.lang=="zh" and original!="" {e + (body:[#e.body#linebreak()#text(lang:"en",original)],)}else{e}

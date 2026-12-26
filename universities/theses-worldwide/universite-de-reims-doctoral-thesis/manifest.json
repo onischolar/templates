@@ -1,0 +1,309 @@
+{
+  "id": "universite-de-reims-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "兰斯香槟-阿登大学博士学位论文",
+    "en": "Université de Reims Champagne-Ardenne Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于兰斯香槟-阿登大学普通及联合培养研究型博士学位论文，不含医学职业学位。OniScholar 社区模板。",
+    "en": "Research doctoral theses at Université de Reims Champagne-Ardenne, including cotutelle, excluding professional medical degrees. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "URCA Guide du doctorant (2018), pp.62–69 (indexed archival text); live national thesis deposit 2024REIML005 and 2023 deposited samples",
+    "url": "https://theses.fr/api/v1/document/2024REIML005"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "培养类型",
+        "en": "Programme type"
+      },
+      "description": "Select regular doctorate or international cotutelle.",
+      "setup": true,
+      "options": [
+        "regular",
+        "joint"
+      ],
+      "default": "regular",
+      "optionLabels": {
+        "regular": {
+          "zh": "普通博士",
+          "en": "Doctorate"
+        },
+        "joint": {
+          "zh": "联合培养",
+          "en": "International cotutelle"
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "description": "French by default; approved English thesis requires a substantial French summary of around 20 pages.",
+      "setup": true,
+      "options": [
+        "fr",
+        "en"
+      ],
+      "default": "fr",
+      "optionLabels": {
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Official recommendation is single spacing; it may be increased.",
+      "setup": true,
+      "options": [
+        "single",
+        "onehalf"
+      ],
+      "default": "single",
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      }
+    },
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士生院",
+        "en": "Doctoral school"
+      },
+      "description": "Official doctoral school number and name, e.g. Sciences humaines et sociales (555).",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Official doctoral discipline.",
+      "setup": true
+    },
+    "research_unit": {
+      "type": "string",
+      "label": {
+        "zh": "研究机构",
+        "en": "Research unit"
+      },
+      "description": "Official laboratory name."
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Given name SURNAME, title and institution; principal supervisor first.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Date and place as registered, e.g. 18 décembre 2026.",
+      "setup": true
+    },
+    "author_display": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Cover name using given name and uppercase SURNAME, with accents; e.g. Marie DUBOIS."
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养院校",
+        "en": "Partner university"
+      },
+      "description": "Official cotutelle university name."
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Given name SURNAME, title and institution."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会",
+        "en": "Jury"
+      },
+      "description": "Separate members by semicolons: name | title | affiliation | role; use given name SURNAME."
+    },
+    "laboratory_address": {
+      "type": "string",
+      "label": {
+        "zh": "研究机构地址",
+        "en": "Lab address"
+      },
+      "description": "Official research unit address."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Exact English title, required for French manuscript."
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文题名",
+        "en": "French title"
+      },
+      "description": "Exact French title, required for an English manuscript."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords for the English abstract."
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文关键词",
+        "en": "French keywords"
+      },
+      "description": "French keywords for the French abstract."
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialty"
+      },
+      "description": "Official specialty, where applicable."
+    },
+    "font_mode": {
+      "type": "string",
+      "label": {
+        "zh": "正文风格",
+        "en": "Body style"
+      },
+      "description": "Choose serif (12 pt) or sans-serif (12 pt), as seen in deposited theses.",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "default": "serif",
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif body"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif body"
+        }
+      }
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "封面模式",
+        "en": "Cover mode"
+      },
+      "description": "Digital: title page counts as 1. Print: add identical uncounted outer cover.",
+      "setup": true,
+      "options": [
+        "digital",
+        "print"
+      ],
+      "default": "digital",
+      "optionLabels": {
+        "digital": {
+          "zh": "电子版",
+          "en": "Digital"
+        },
+        "print": {
+          "zh": "印刷版",
+          "en": "Print"
+        }
+      }
+    },
+    "toc_mode": {
+      "type": "string",
+      "label": {
+        "zh": "目录位置",
+        "en": "Contents layout"
+      },
+      "description": "Choose full contents at front, or short summary at front and full table at end.",
+      "options": [
+        "front",
+        "both"
+      ],
+      "default": "front",
+      "optionLabels": {
+        "front": {
+          "zh": "完整目录在前",
+          "en": "Full contents at front"
+        },
+        "both": {
+          "zh": "简目录前全文目录后",
+          "en": "Summary front, full contents end"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-fr",
+    "abstract-en",
+    "extended-abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "index",
+    "declaration"
+  ],
+  "review": {
+    "privateParams": [
+      "supervisor",
+      "examiner"
+    ]
+  },
+  "requires": "0.18.4"
+}

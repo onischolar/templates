@@ -109,13 +109,17 @@
   if has(bib) or has(manual) {
     block(sticky: true, above: lead, below: lead, text(font: zh-strong, size: 12pt, weight: "bold")[参考文献])
     if has(manual) { render-bib(manual, size: 10.5pt, leading: 6pt, entry-spacing: 6pt, hanging-indent: 21pt) }
-    let entries = slots.at("bib_entries", default: ())
-    let ordered = entries.sorted(key: e => e.at("order", default: e.index))
-    let groups = ordered.filter(e => e.lang == "zh") + ordered.filter(e => e.lang != "zh" and e.lang != "ru") + ordered.filter(e => e.lang == "ru")
-    if groups.len() > 0 {
-      set text(size: 10.5pt)
-      oni-bib-default(mode: "hanging", entries: groups, leading: 6pt, entry-spacing: 6pt, hanging-indent: 21pt)
-    } else if not has(manual) { render-bib(bib, size: 10.5pt, leading: 6pt, entry-spacing: 6pt, hanging-indent: 21pt) }
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode: "hanging",entries:slots.bib_entries, leading: 6pt, entry-spacing: 6pt, hanging-indent: 21pt)
+    }else{
+      let entries = slots.at("bib_entries", default: ())
+      let ordered = entries.sorted(key: e => e.at("order", default: e.index))
+      let groups = ordered.filter(e => e.lang == "zh") + ordered.filter(e => e.lang != "zh" and e.lang != "ru") + ordered.filter(e => e.lang == "ru")
+      if groups.len() > 0 {
+        set text(size: 10.5pt)
+        oni-bib-default(mode: "hanging", entries: groups, leading: 6pt, entry-spacing: 6pt, hanging-indent: 21pt)
+      } else if not has(manual) { render-bib(bib, size: 10.5pt, leading: 6pt, entry-spacing: 6pt, hanging-indent: 21pt) }
+    }
   }
   english-byline
   english-abstract

@@ -45,6 +45,7 @@
   }
   show heading.where(level:3):run-title
   show heading.where(level:4):run-title
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10pt)
   show quote.where(block:true): q=>block(inset:(x:10pt),{q.body;if q.attribution!=none {align(right,[— #q.attribution])}})
   set math.equation(numbering:"(1)")
   show ref: it=>context {

@@ -64,7 +64,7 @@
   show heading:set text(size:10pt,weight:"bold")
   show heading.where(level:2):set text(style:"italic",weight:"regular")
   show heading.where(level:3):set text(style:"italic",weight:"bold")
-  show heading.where(level:4):set text(style:"italic",weight:"regular",size:9pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(style:"italic",weight:"regular",size:9pt)
   set figure(gap:4pt)
   set figure.caption(separator:[. ])
   show figure.where(kind:image):set figure(supplement:[Fig.])

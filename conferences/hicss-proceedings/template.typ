@@ -17,7 +17,7 @@
   show heading: set par(justify: false, first-line-indent: 0pt)
   show heading.where(level: 1).or(heading.where(level: 2)): set block(above: 12pt, below: 12pt, sticky: true)
   show heading.where(level: 2): set text(size: 11pt)
-  show heading.where(level: 3): set text(size: 10pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)): set text(size: 10pt)
   show heading.where(level: 3): h => context {
     let n = counter(heading).at(h.location())
     [#strong[#numbering("1.1.1.", ..n) #h.body.] ]

@@ -1,0 +1,261 @@
+{
+  "id": "nbu-graduate-thesis",
+  "name": {
+    "zh": "宁波大学硕博士学位论文",
+    "en": "Ningbo University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于宁波大学博士、学术硕士、专业硕士学位论文。OniScholar 社区模板。",
+    "en": "For doctoral, academic master’s and professional master’s theses at Ningbo University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "宁波大学研究生学位论文撰写格式标准（2022年6月23日）及官方封面、写作模板",
+    "url": "https://math.nbu.edu.cn/info/1976/45972.htm"
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "publications-blind",
+    "acknowledgements"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "options": [
+        "master",
+        "master-professional",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "学术硕士",
+          "en": "Academic Master’s"
+        },
+        "master-professional": {
+          "zh": "专业硕士",
+          "en": "Professional Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Major"
+      },
+      "setup": true,
+      "description": {
+        "zh": "专业硕士填专业学位类别，其他填专业名称。",
+        "en": "Professional degree category if applicable, otherwise major name."
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      },
+      "setup": true,
+      "description": "例如2026年12月。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "setup": true,
+      "description": {
+        "zh": "提交版须填英文题名。",
+        "en": "English thesis title, required in the submitted thesis."
+      }
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "Major in English"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名",
+        "en": "Supervisor in English"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文日期",
+        "en": "Date in English"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "Candidate name in English"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Confidentiality"
+      },
+      "options": [
+        "公开",
+        "内部",
+        "秘密"
+      ],
+      "optionLabels": {
+        "公开": {
+          "zh": "公开",
+          "en": "Public"
+        },
+        "内部": {
+          "zh": "内部",
+          "en": "Internal"
+        },
+        "秘密": {
+          "zh": "秘密",
+          "en": "Secret"
+        }
+      },
+      "default": "公开",
+      "setup": false
+    },
+    "research_direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向或领域",
+        "en": "Research direction/field"
+      },
+      "setup": true,
+      "description": {
+        "zh": "专业硕士填专业学位领域，其他填研究方向。",
+        "en": "Professional degree field if applicable, otherwise research direction."
+      }
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "协作导师",
+        "en": "Co-supervisor"
+      },
+      "setup": false
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC分类号",
+        "en": "UDC classification"
+      },
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "setup": false
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Heading numbering"
+      },
+      "options": [
+        "decimal",
+        "humanities"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "1、1.1、1.1.1",
+          "en": "1, 1.1, 1.1.1"
+        },
+        "humanities": {
+          "zh": "第一章、第一节、一、（一）",
+          "en": "Chinese chapter and section numbers"
+        }
+      },
+      "default": "decimal",
+      "setup": false,
+      "description": {
+        "zh": "文法社科可选择章、节式编号；引言可单独不编号。",
+        "en": "Humanities and social science theses can use chapter-and-section numbering."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "co_supervisor",
+      "supervisor_en",
+      "author_en"
+    ],
+    "privateSlots": [
+      "declaration",
+      "authorization",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

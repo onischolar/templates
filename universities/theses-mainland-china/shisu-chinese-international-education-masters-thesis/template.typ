@@ -134,7 +134,7 @@
     else{
       {set par(first-line-indent:0pt,hanging-indent:2em,leading:9pt,spacing:9pt); (slots.at("bib_manual", default: none))}
       let es=(e.filter(x=>x.lang!="zh")+e.filter(x=>x.lang=="zh"))
-      oni-bib-default(mode:"hanging",entries:es.enumerate().map(((i,x))=>x+(label:[\[#(i+1)\]],)),leading:9pt,entry-spacing:9pt)
+      oni-bib-default(mode:"hanging",entries:if slots.bib_entries.any(e=>e.label!=none){slots.bib_entries}else{es.enumerate().map(((i,x))=>x+(label:[\[#(i+1)\]],))},leading:9pt,entry-spacing:9pt)
     }
   }
   if "appendix" in slots{

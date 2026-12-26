@@ -90,12 +90,14 @@
   if ok(s("bibliography")){
     block(sticky:true,above:10pt,below:8pt)[#text(size:10.5pt,weight:"bold")[参 考 文 献]]
     let corrected=g("reference_override").split("\n").map(l=>l.split("｜")).filter(l=>l.len()==2 and ok(l.last()))
-    let entries=slots.at("bib_entries",default:()).sorted(key:e=>e.order)
+    let base=slots.at("bib_entries",default:())
+    let numeric=base.any(e=>e.label!=none)
+    let entries=if numeric{base}else{base.sorted(key:e=>e.order)}
     if entries.len()>0{
       set text(size:9pt)
       set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
       render-bib(slots.at("bib_manual",default:none),size:9pt,leading:6pt)
-      let grouped=entries.filter(e=>e.lang!="zh")+entries.filter(e=>e.lang=="zh")
+      let grouped=if numeric{entries}else{entries.filter(e=>e.lang!="zh")+entries.filter(e=>e.lang=="zh")}
       let actual=grouped.map(e=>{
         let o=corrected.find(l=>l.first()==e.key)
         if o!=none{e.insert("body",text(o.last()))}

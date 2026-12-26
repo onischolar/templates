@@ -1,0 +1,187 @@
+{
+  "id": "ntou-taiwan-graduate-thesis",
+  "name": {
+    "zh": "國立臺灣海洋大學碩博士學位論文",
+    "en": "National Taiwan Ocean University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "適用於國立臺灣海洋大學碩士及博士學位論文。OniScholar 社群範本。",
+    "en": "For master’s and doctoral theses at National Taiwan Ocean University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國立臺灣海洋大學博、碩士學位論文格式規範（114年8月6日修正）",
+    "url": "https://academic.ntou.edu.tw/p/405-1005-5183%2Cc1144.php?Lang=zh-tw"
+  },
+  "slotOrder": [
+    "approval",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "論文別",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所名稱",
+        "en": "Department"
+      },
+      "setup": true,
+      "description": {
+        "zh": "實體封皮：海運鐵灰、生命淺黃、海科深藍、工土黃、電資淺藍、人社蘋果綠、法政紫、國際淺灰藍。",
+        "en": "Physical cover colours are assigned by college; use the university’s cover colour listed in its 2025 regulations."
+      }
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "系所英文名",
+        "en": "Department in English"
+      },
+      "setup": true,
+      "description": "填英文系所全稱，例如 Department of Applied Economics。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "Title in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "正式繳交需中、英文題名。",
+        "en": "English thesis title is required for the final submission."
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC year and month"
+      },
+      "setup": true,
+      "description": {
+        "zh": "填民國紀年，例如115年6月。",
+        "en": "ROC calendar year and month, e.g. 115年6月."
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "西元年月",
+        "en": "Date in English"
+      },
+      "setup": true,
+      "description": "例如 June 2026。"
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "審查委員",
+        "en": "Committee"
+      },
+      "description": {
+        "zh": "每位考試委員姓名以分號分隔，簽名線留空供親簽。",
+        "en": "Separate committee names with semicolons; signature lines are left blank for signatures."
+      },
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "學位考試日期",
+        "en": "Defense date"
+      },
+      "description": "填民國年月日。",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "研究生英文姓名",
+        "en": "Student name in English"
+      },
+      "setup": false
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文姓名",
+        "en": "Advisor name in English"
+      },
+      "setup": false
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "學院英文名稱",
+        "en": "College in English"
+      },
+      "setup": false
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "學位英文名稱",
+        "en": "Degree in English"
+      },
+      "setup": false,
+      "description": {
+        "zh": "如 Doctor of Science 或 Master of Engineering。",
+        "en": "E.g. Doctor of Science or Master of Engineering."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_en",
+      "supervisor",
+      "supervisor_en",
+      "committee",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

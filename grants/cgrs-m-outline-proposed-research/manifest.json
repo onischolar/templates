@@ -1,0 +1,82 @@
+{
+  "id": "cgrs-m-outline-proposed-research",
+  "name": {
+    "zh": "加拿大 CGRS-M 硕士科研奖学金研究计划",
+    "en": "Canada Graduate Research Scholarship – Master's Research Proposal",
+    "fr": "Bourses d'études supérieures en recherche du Canada - maîtrise"
+  },
+  "description": {
+    "zh": "适用于加拿大 CIHR、NSERC、SSHRC 三机构 CGRS-M 硕士研究奖学金的两页研究计划与参考文献附件，支持英文及法文。",
+    "en": "For the combined research outline and bibliography attachment of the Canada Graduate Research Scholarship – Master's (CIHR, NSERC and SSHRC), in English or French."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NSERC CGRS M application instructions (28 August 2026) and Research Portal standards (16 July 2025)",
+    "url": "https://nserc-crsng.canada.ca/en/canada-graduate-research-scholarship-masters-program-instructions-completing-application"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Choose US Letter or A4, both allowed by the Research Portal.",
+      "setup": true,
+      "default": "us-letter",
+      "options": [
+        "us-letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "us-letter": {
+          "zh": "Letter",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      }
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose English or French for the attachment headings.",
+      "setup": true,
+      "default": "en",
+      "options": [
+        "en",
+        "fr"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        },
+        "fr": {
+          "zh": "法文",
+          "en": "French"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "objectives",
+    "methods",
+    "body",
+    "significance",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ]
+}

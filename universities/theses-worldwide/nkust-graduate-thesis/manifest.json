@@ -1,0 +1,316 @@
+{
+  "id": "nkust-graduate-thesis",
+  "name": {
+    "zh": "國立高雄科技大學碩博士學位論文",
+    "en": "National Kaohsiung University of Science and Technology Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "適用於國立高雄科技大學碩士及博士學位論文。OniScholar 社群範本。",
+    "en": "For master’s and doctoral theses at National Kaohsiung University of Science and Technology. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "reference": {
+    "label": "國立高雄科技大學教務處學位論文撰寫體例參考（114年1月修訂，2026學年度現行）",
+    "url": "https://mis.nkust.edu.tw/p/406-1097-29775%2Cr755.php?Lang=zh-tw"
+  },
+  "slotOrder": [
+    "recommendation",
+    "approval",
+    "copyright",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "論文別",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所名稱",
+        "en": "Department"
+      },
+      "setup": true,
+      "description": {
+        "zh": "填寫校方正式系所名。",
+        "en": "Use the official department or institute name."
+      }
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "系所英文名",
+        "en": "Department in English"
+      },
+      "setup": true,
+      "description": "填英文系所全稱，例如 Department of Applied Economics。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "Title in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "正式繳交需中、英文題名。",
+        "en": "English thesis title is required for the final submission."
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC year and month"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如115年1月。",
+        "en": "For example, 115年1月."
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "西元年月",
+        "en": "Date in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如 January 2026。",
+        "en": "For example, January 2026."
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "研究生英文姓名",
+        "en": "Student name in English"
+      },
+      "setup": false
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文姓名",
+        "en": "Advisor name in English"
+      },
+      "setup": false
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "章節體例",
+        "en": "Heading numbering"
+      },
+      "setup": true,
+      "default": "western",
+      "options": [
+        "western",
+        "chinese"
+      ],
+      "optionLabels": {
+        "western": {
+          "zh": "西式",
+          "en": "Western"
+        },
+        "chinese": {
+          "zh": "中式",
+          "en": "Chinese"
+        }
+      }
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "學位英文名稱",
+        "en": "Degree in English"
+      },
+      "setup": false,
+      "description": {
+        "zh": "例如 Master of Engineering。",
+        "en": "For example, Master of Engineering."
+      }
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "專業英文名稱",
+        "en": "Major in English"
+      },
+      "setup": false
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校區",
+        "en": "Campus"
+      },
+      "setup": false,
+      "description": {
+        "zh": "系所要求審定書加註校區時填寫。",
+        "en": "Complete if the department requires a campus on the approval certificate."
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee"
+      },
+      "setup": false,
+      "description": {
+        "zh": "召集人置首，姓名及職稱用分號分隔。",
+        "en": "Chair first; separate names and titles with semicolons."
+      }
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "系所主管",
+        "en": "Department head"
+      },
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Defense date"
+      },
+      "setup": false
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同指導教授",
+        "en": "Co-advisor"
+      },
+      "setup": false
+    },
+    "rights": {
+      "type": "string",
+      "label": {
+        "zh": "著作權歸屬",
+        "en": "Copyright ownership"
+      },
+      "setup": false,
+      "options": [
+        "undecided",
+        "student",
+        "joint",
+        "coadvisor"
+      ],
+      "default": "undecided",
+      "optionLabels": {
+        "undecided": {
+          "zh": "未勾選",
+          "en": "Unselected"
+        },
+        "student": {
+          "zh": "研究生單獨",
+          "en": "Student alone"
+        },
+        "joint": {
+          "zh": "與指導教授共有",
+          "en": "Joint with advisor"
+        },
+        "coadvisor": {
+          "zh": "與兩位教授共有",
+          "en": "Joint with both advisors"
+        }
+      }
+    },
+    "line_height": {
+      "type": "string",
+      "label": {
+        "zh": "英文行距",
+        "en": "English spacing"
+      },
+      "setup": false,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "2倍",
+          "en": "Double spaced"
+        }
+      }
+    },
+    "copyright_note": {
+      "type": "string",
+      "label": {
+        "zh": "著作權協議書",
+        "en": "Copyright agreement"
+      },
+      "setup": false,
+      "description": {
+        "zh": "正式繳交以學位考試系統產生並簽妥的版本為準，可置於copyright區塊。",
+        "en": "For submission, use the signed agreement generated by the examination system in the copyright slot."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_en",
+      "supervisor",
+      "supervisor_en",
+      "committee",
+      "director",
+      "defense_date",
+      "co_supervisor"
+    ],
+    "privateSlots": [
+      "recommendation",
+      "approval",
+      "copyright",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

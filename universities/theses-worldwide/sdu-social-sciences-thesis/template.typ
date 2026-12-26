@@ -162,10 +162,14 @@
     let words=if en{meta.keywords_en_list}else{meta.keywords_list}
     if words.len()>0{set par(first-line-indent:0pt,justify:false);[#strong(if en{[Key Words:]}else{[Anahtar Sözcükler:]}) #words.join(", ")]}
   }
-  fresh()
-  summary()
-  fresh()
-  {set text(lang:"en");summary(en:true)}
+  if s("abstract") not in (none,[],[ ]) or meta.keywords_list.len()>0 {
+    fresh()
+    summary()
+  }
+  if s("abstract-en") not in (none,[],[ ]) or meta.keywords_en_list.len()>0 {
+    fresh()
+    {set text(lang:"en");summary(en:true)}
+  }
   if named and (has("preface") or private("funding")!=""){
     fresh()
     title([ÖNSÖZ])

@@ -1,0 +1,179 @@
+{
+  "id": "grand-valley-state-university-graduate-thesis",
+  "name": {
+    "zh": "大峡谷州立大学硕博士学位论文",
+    "en": "Grand Valley State University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于大峡谷州立大学硕士及博士学位论文，涵盖传统章节及期刊稿件组织。OniScholar 社区模板。",
+    "en": "For Grand Valley State University master’s theses and doctoral dissertations in traditional or manuscript format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Grand Valley State University Manual for the Preparation of Theses and Dissertations 2026–27 v1, official title and approval Word samples",
+    "url": "https://cms5.gvsu.edu/cms5/asset/3a073f0a-dec1-4434-a49b-b8490b1f9356/4a2a5b26-5114-4a6a-aa25-0ff56282349f/manual-_preparation_of_theses_and_dissertations2026-27_v1.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "academic_unit": {
+      "type": "string",
+      "label": {
+        "zh": "学术单位",
+        "en": "Academic unit"
+      },
+      "description": "Use official academic unit name.",
+      "setup": true
+    },
+    "academic_college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Academic college"
+      },
+      "description": "Name of college on the official approval form.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month/year"
+      },
+      "description": "Use the degree conferral month and year.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Chair first, then each member on a separate line. Obtain the official signatures for submission.",
+      "setup": true
+    },
+    "font_name": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Choose an approved 12 pt typeface.",
+      "setup": true,
+      "options": [
+        "times",
+        "arial",
+        "calibri",
+        "courier",
+        "garamond"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        },
+        "courier": {
+          "zh": "Courier",
+          "en": "Courier"
+        },
+        "garamond": {
+          "zh": "Garamond",
+          "en": "Garamond"
+        }
+      },
+      "default": "times"
+    },
+    "bibliography_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference title"
+      },
+      "options": [
+        "references",
+        "bibliography",
+        "works-cited"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "works-cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      },
+      "default": "references"
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abstract",
+    "symbols",
+    "abbreviations",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

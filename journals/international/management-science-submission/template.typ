@@ -45,7 +45,7 @@
   show heading:set block(above:10pt,below:4pt,sticky:true)
   show heading.where(level:1):set text(size:13pt)
   show heading.where(level:3):set text(size:10pt)
-  show heading.where(level:4):set text(size:10pt,style:"italic")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10pt,style:"italic")
   set math.equation(numbering:"(1)",number-align:right)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:c=>context{

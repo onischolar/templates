@@ -1,0 +1,225 @@
+{
+  "id": "nuk-graduate-thesis",
+  "name": {
+    "zh": "國立高雄大學碩博士學位論文",
+    "en": "National University of Kaohsiung Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "適用於國立高雄大學碩博士學位論文的校級共同封面、摘要、審定書與論文架構。OniScholar 社群範本。",
+    "en": "Common university-wide cover, abstracts, approval certificate and thesis structure at National University of Kaohsiung. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國立高雄大學課務組第19–21、27項及圖資館電子學位論文編排（2026年現行網頁）",
+    "url": "https://daa.nuk.edu.tw/p/405-1005-4855%2Cc737.php?Lang=zh-tw"
+  },
+  "slotOrder": [
+    "embargo",
+    "authorization",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "論文別",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所名稱",
+        "en": "Department"
+      },
+      "setup": true,
+      "description": {
+        "zh": "填寫學校正式系所名稱。",
+        "en": "Enter the official department or institute name."
+      }
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "系所英文名",
+        "en": "Department in English"
+      },
+      "setup": true,
+      "description": "填英文系所全稱，例如 Department of Applied Economics。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "Title in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "正式繳交需中、英文題名。",
+        "en": "English thesis title is required for the final submission."
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC year and month"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如115年1月。",
+        "en": "For example, 115年1月."
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "研究生英文姓名",
+        "en": "Student name in English"
+      },
+      "setup": false
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文姓名",
+        "en": "Advisor name in English"
+      },
+      "setup": false
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "繳交版式",
+        "en": "Submission form"
+      },
+      "default": "electronic",
+      "setup": true,
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子檔",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "紙本",
+          "en": "Printed"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "學號",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "supervisor_department": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授單位",
+        "en": "Advisor affiliation"
+      },
+      "description": {
+        "zh": "例如國立高雄大學應用化學系。",
+        "en": "For example, Department of Applied Chemistry, National University of Kaohsiung."
+      },
+      "setup": false
+    },
+    "supervisor_department_en": {
+      "type": "string",
+      "label": {
+        "zh": "教授英文單位",
+        "en": "Advisor affiliation in English"
+      },
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee"
+      },
+      "description": {
+        "zh": "召集人置首，姓名用分號分隔；簽名線供親筆簽署。",
+        "en": "Chair first; separate names with semicolons. Signatures are handwritten."
+      },
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "系主任／所長",
+        "en": "Department chair"
+      },
+      "setup": false
+    },
+    "authorization_note": {
+      "type": "string",
+      "label": {
+        "zh": "授權書",
+        "en": "Authorization"
+      },
+      "description": {
+        "zh": "將研究生署名的系統授權書置於 authorization 區塊。",
+        "en": "Insert the signed university-system copyright authorization in the authorization slot."
+      },
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "supervisor_en",
+      "committee",
+      "director",
+      "author_en"
+    ],
+    "privateSlots": [
+      "embargo",
+      "authorization",
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

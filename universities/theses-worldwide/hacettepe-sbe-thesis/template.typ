@@ -214,6 +214,7 @@
     }
     show heading.where(level:2):h=>block(sticky:true,above:24pt,below:18pt,inset:(left:1cm),text(size:size,weight:"bold",[#numbering(h.numbering,..counter(heading).at(h.location())) #upc(h.body)]))
     show heading.where(level:3):h=>block(sticky:true,above:24pt,below:18pt,inset:(left:1cm),text(size:size,weight:"bold",h))
+    show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:size,weight:"bold")
     s("body")
   }
   if has("bibliography"){next();front-title([KAYNAKÇA]);render-bib(s("bibliography"),size:size,leading:lead,hanging-indent:1cm)}

@@ -115,9 +115,13 @@
     block(width: 100%, above: lead, below: lead, sticky: true, strong[参考文献])
     set par(first-line-indent: 0pt, leading: lead, spacing: lead, justify: true)
     if has(manual) { manual }
-    let ordered = entries.sorted(key: e => (if e.lang == "zh" { 0 } else { 1 }, e.order))
-    if ordered.len() > 0 {
-      oni-bib-default(mode: "hanging", entries: ordered, hanging-indent: 21pt, leading: lead, entry-spacing: lead)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode: "hanging",entries:slots.bib_entries, hanging-indent: 21pt, leading: lead, entry-spacing: lead)
+    }else{
+      let ordered = entries.sorted(key: e => (if e.lang == "zh" { 0 } else { 1 }, e.order))
+      if ordered.len() > 0 {
+        oni-bib-default(mode: "hanging", entries: ordered, hanging-indent: 21pt, leading: lead, entry-spacing: lead)
+      }
     }
   }
 }

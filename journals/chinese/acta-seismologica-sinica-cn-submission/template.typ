@@ -135,10 +135,10 @@
         else{2}
       }
       let manual=g("reference_order").split(" ").filter(has)
-      let ordered=slots.bib_entries.sorted(key:e=>{
+      let ordered=if slots.bib_entries.any(e=>e.label!=none){slots.bib_entries}else{slots.bib_entries.sorted(key:e=>{
         let i=manual.position(x=>x==e.key)
         (rank(e),if i==none{manual.len()+e.order}else{i})
-      })
+      })}
       let entries=ordered.map(e=>{
         e.insert("body",ov.at(e.key,default:e.body))
         e

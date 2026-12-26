@@ -137,13 +137,15 @@
         counter(math.equation).update(0)
       }
     }
-    set heading(numbering:n=>[#chapter-word #n:],supplement:none)
+    set heading(numbering:none,supplement:none)
+    show heading.where(level:1):set heading(numbering:n=>[#chapter-word #n:],supplement:none)
     show heading.where(level:2).or(heading.where(level:3)).or(heading.where(level:4)).or(heading.where(level:5)):set heading(numbering:none)
     show heading.where(level:1):set align(center)
     show heading.where(level:2):set text(size:12pt,weight:"bold",style:"italic")
     show heading.where(level:3):set text(size:size,weight:"bold")
     show heading.where(level:4):set text(size:size,weight:"regular",style:"italic")
     show heading.where(level:5):set text(size:size,weight:"regular")
+    show heading.where(level:6):set text(size:size,weight:"regular")
     set figure(numbering:if chapter-based{n=>[#counter(heading).get().first().#n]}else{"1"},gap:6pt)
     set math.equation(numbering:if chapter-based{n=>[(#counter(heading).get().first().#n)]}else{"(1)"})
     show figure.caption:set text(size:9pt)
@@ -169,7 +171,7 @@
     if has(s("appendix")){
       next()
       counter(heading).update(0)
-      set heading(numbering:n=>[Appendix #numbering("A",n):],supplement:none)
+      show heading.where(level:1):set heading(numbering:n=>[Appendix #numbering("A",n):],supplement:none)
       set figure(numbering:if chapter-based{n=>[#numbering("A",counter(heading).get().first()).#n]}else{"1"})
       set math.equation(numbering:if chapter-based{n=>[(#numbering("A",counter(heading).get().first()).#n)]}else{"(1)"})
       show heading.where(level:1):h=>{

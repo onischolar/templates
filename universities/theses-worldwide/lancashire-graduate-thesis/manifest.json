@@ -1,0 +1,177 @@
+{
+  "id": "lancashire-graduate-thesis",
+  "name": {
+    "zh": "兰开夏大学研究学位论文",
+    "en": "University of Lancashire Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于兰开夏大学研究型硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s, PhD and professional doctorate theses at the University of Lancashire. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Academic Regulations for Postgraduate Research 2026–27, A7; Research Assessment Handbook 2017–18, §4 and Appendix 4; 2025/26 repository specimens",
+    "url": "https://www.lancashire.ac.uk/assets/student-contracts/2026-27/research-student-contracts/academic-regulations-postgraduate-research-2026-27.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "introduction",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Master of Research",
+        "Master of Science by Research",
+        "Master of Arts by Research",
+        "Doctor of Medicine (Research)",
+        "Professional Doctorate",
+        "Doctor of Education",
+        "Doctor of Business Administration"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "en": "Doctor of Philosophy",
+          "zh": "哲学博士"
+        },
+        "Master of Philosophy": {
+          "en": "Master of Philosophy",
+          "zh": "哲学硕士"
+        },
+        "Master of Research": {
+          "en": "Master of Research",
+          "zh": "研究硕士"
+        },
+        "Master of Science by Research": {
+          "en": "Master of Science by Research",
+          "zh": "研究型理学硕士"
+        },
+        "Master of Arts by Research": {
+          "en": "Master of Arts by Research",
+          "zh": "研究型文学硕士"
+        },
+        "Doctor of Medicine (Research)": {
+          "en": "Doctor of Medicine (Research)",
+          "zh": "医学博士"
+        },
+        "Professional Doctorate": {
+          "en": "Professional Doctorate",
+          "zh": "专业博士"
+        },
+        "Doctor of Education": {
+          "en": "Doctor of Education",
+          "zh": "教育博士"
+        },
+        "Doctor of Business Administration": {
+          "en": "Doctor of Business Administration",
+          "zh": "工商管理博士"
+        }
+      },
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, July 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "folio_style": {
+      "type": "string",
+      "label": {
+        "zh": "页码样式",
+        "en": "Page numbering"
+      },
+      "options": [
+        "roman",
+        "continuous"
+      ],
+      "default": "roman",
+      "optionLabels": {
+        "roman": {
+          "zh": "前置罗马编号",
+          "en": "Roman preliminaries"
+        },
+        "continuous": {
+          "zh": "全稿阿拉伯编号",
+          "en": "Continuous Arabic"
+        }
+      }
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷次",
+        "en": "Volume"
+      },
+      "description": "For example, Volume I of II, if applicable."
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Qualifications"
+      },
+      "description": "Optional existing qualifications after the author’s name."
+    },
+    "collaborating_establishment": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Collaborating institution"
+      },
+      "description": "Enter the collaborating institution if applicable."
+    }
+  }
+}

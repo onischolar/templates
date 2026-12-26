@@ -35,7 +35,7 @@
   set par(leading: 6pt, spacing: 6pt)
   show heading: set text(size: 14pt)
   show heading.where(level: 2): set text(size: 12pt, weight: "bold")
-  show heading.where(level: 3): set text(size: 12pt, weight: "bold")
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)): set text(size: 12pt, weight: "bold")
   show link: x => {
     if repr(x.dest).starts-with("\"http") { underline(text(fill: rgb("#0000ee"), x)) } else { x }
   }

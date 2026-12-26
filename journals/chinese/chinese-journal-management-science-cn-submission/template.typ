@@ -67,7 +67,7 @@
   show heading: set par(first-line-indent: 0pt, leading: 3.5pt, spacing: 3.5pt, justify: false)
   show heading: set block(above: 8pt, below: 5pt, sticky: true)
   show heading.where(level: 3): set text(size: 10.5pt, weight: "bold")
-  show heading.where(level: 4): set text(size: 10.5pt, weight: "regular")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)): set text(size: 10.5pt, weight: "regular")
   set math.equation(numbering: "（1）", number-align: right)
   set figure.caption(separator: h(.6em))
   show figure.where(kind: image): set figure(supplement: [图])

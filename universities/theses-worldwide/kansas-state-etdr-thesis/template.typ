@@ -35,8 +35,8 @@
  show heading.where(level:3):set align(left)
  show heading.where(level:4):set text(size:12pt)
  show heading.where(level:4):set align(left)
- show heading.where(level:5):set text(size:12pt,style:"italic")
- show heading.where(level:5):set align(left)
+ show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt,style:"italic")
+ show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set align(left)
  let single(b)={set par(first-line-indent:0pt,justify:false,leading:1.8pt,spacing:1.8pt);b}
  let centerline(b)=block(width:100%,above:0pt,below:0pt,align(center,single(if b=="" {box(height:12pt)}else{b})))
  let heading-page(c,listed:true,target:none)=labeled(heading(c,outlined:listed,level:1,numbering:none,bookmarked:true),target:target)

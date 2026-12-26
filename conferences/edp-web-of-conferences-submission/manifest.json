@@ -1,0 +1,16 @@
+{
+  "id":"edp-web-of-conferences-submission",
+  "name":{"zh":"EDP Web of Conferences 会议论文","en":"EDP Web of Conferences Paper"},
+  "description":{"zh":"适用于 EPJ、E3S、MATEC、BIO、SHS、ITM Web of Conferences 会议论文，提供 170×250 mm 单栏与 A4 双栏版式。","en":"For proceedings papers in the EPJ, E3S, MATEC, BIO, SHS and ITM Web of Conferences series in 170 × 250 mm single-column or A4 two-column format."},
+  "class":"article",
+  "category":"journal",
+  "lang":"en-US",
+  "citationStyle":"elsevier-with-titles",
+  "reference":{"label":"EDP Sciences Web of Conferences camera-ready guidelines (current 2026) and Word 17 × 25 cm / A4 templates","url":"https://www.webofconferences.org/doc_journal/instructions/congress_submission_guidelines_print-ready_pdfs_en.pdf"},
+  "requires":"0.18.4",
+  "params":{
+    "layout":{"type":"string","label":{"zh":"版式","en":"Layout"},"description":"Select the paper size and columns requested by the conference.","setup":true,"default":"single","options":["single","double"],"optionLabels":{"single":{"zh":"170×250 mm 单栏","en":"170 × 250 mm, one column"},"double":{"zh":"A4 双栏","en":"A4, two columns"}}}
+  },
+  "slotOrder":["abstract","body","acknowledgements","appendix","bibliography"],
+  "review":{"privateSlots":["acknowledgements"]}
+}

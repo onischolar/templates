@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
@@ -143,26 +143,38 @@
     set par(first-line-indent:0pt,hanging-indent:2em,leading:5pt,spacing:5pt)
     if slots.bib_entries.len()>0{
       slots.at("bib_manual",default:none)
-      let all=slots.bib_entries.sorted(key:e=>e.order)
-      let is-chinese(e)=e.lang=="zh"
-      let zh=all.filter(is-chinese)
-      let en=all.filter(e=>not is-chinese(e)).map(e=>(
-        key:lower(ov.at(e.key,default:plain(e.body))),
-        content:[#par(ov.at(e.key,default:e.body))#if e.target!=none{label(e.target)}]
-      ))
-      for e in zh{
-        if has(tr.at(e.key,default:none)){
-          en.push((key:lower(tr.at(e.key)),content:par(text(font:latin-serif,tr.at(e.key)))))
-        }
-      }
-      for e in en.sorted(key:e=>e.key){e.content}
-      let sorted=if manual-order.len()>0{
-        zh.sorted(key:e=>{
-          let i=manual-order.position(x=>x==e.key)
-          if i==none{manual-order.len()+e.order}else{i}
+      if slots.bib_entries.any(e=>e.label!=none){
+        let numeric=slots.bib_entries.map(e=>{
+          let c=ov.at(e.key,default:e.body)
+          if e.lang=="zh" and has(tr.at(e.key,default:none)){
+            c=[#c#linebreak()#text(font:latin-serif,tr.at(e.key))]
+          }
+          e.insert("body",c)
+          e
         })
-      }else{zh}
-      for e in sorted{[#par(ov.at(e.key,default:e.body))#if e.target!=none{label(e.target)}]}
+        oni-bib-default(mode:"hanging",entries:numeric,leading:5pt,entry-spacing:5pt)
+      }else{
+        let all=slots.bib_entries.sorted(key:e=>e.order)
+        let is-chinese(e)=e.lang=="zh"
+        let zh=all.filter(is-chinese)
+        let en=all.filter(e=>not is-chinese(e)).map(e=>(
+          key:lower(ov.at(e.key,default:plain(e.body))),
+          content:[#par(ov.at(e.key,default:e.body))#if e.target!=none{label(e.target)}]
+        ))
+        for e in zh{
+          if has(tr.at(e.key,default:none)){
+            en.push((key:lower(tr.at(e.key)),content:par(text(font:latin-serif,tr.at(e.key)))))
+          }
+        }
+        for e in en.sorted(key:e=>e.key){e.content}
+        let sorted=if manual-order.len()>0{
+          zh.sorted(key:e=>{
+            let i=manual-order.position(x=>x==e.key)
+            if i==none{manual-order.len()+e.order}else{i}
+          })
+        }else{zh}
+        for e in sorted{[#par(ov.at(e.key,default:e.body))#if e.target!=none{label(e.target)}]}
+      }
     }else{render-bib(slots.bibliography,size:9pt,leading:5pt)}
   }
 }

@@ -185,7 +185,7 @@
   set math.equation(numbering:n=>[(#counter(heading).get().first().#n)])
   show heading.where(level:2):set text(size:17pt)
   show heading.where(level:3):set text(size:14pt)
-  show heading.where(level:4):set text(size:12pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt)
   let chapter(it,appendix:false) = {
     pagebreak(weak:true)
     counter(figure.where(kind:image)).update(0)

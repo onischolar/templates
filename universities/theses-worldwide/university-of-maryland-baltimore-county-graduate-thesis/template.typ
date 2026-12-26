@@ -143,7 +143,8 @@
     counter(page).update(1)
     next()
     counter(heading).update(0)
-    set heading(numbering:if is-apa{none}else{n=>[Chapter #n:]},supplement:[Chapter])
+    set heading(numbering:none,supplement:[Chapter])
+    show heading.where(level:1):set heading(numbering:if is-apa{none}else{n=>[Chapter #n:]},supplement:[Chapter])
     show heading.where(level:2):set heading(numbering:none)
     show heading.where(level:3):set heading(numbering:none)
     show heading.where(level:4):set heading(numbering:none)
@@ -152,6 +153,7 @@
     show heading.where(level:3):set text(size:12pt,weight:"bold")
     show heading.where(level:4):set text(size:12pt,style:"italic",weight:"bold")
     show heading.where(level:5):set text(size:12pt,style:"italic",weight:"regular")
+    show heading.where(level:6):set text(size:12pt,style:"italic",weight:"regular")
     set table(align:left+top,inset:4pt)
     show table.cell:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
     show figure.caption:set text(size:11pt)
@@ -163,8 +165,8 @@
     if has(s("body")){
       if not is-apa{
         show heading.where(level:1):set block(above:0pt)
-        show heading.where(level:4).or(heading.where(level:5)):set block(above:24pt,below:12pt,sticky:true)
-        show heading.where(level:4).or(heading.where(level:5)):set par(first-line-indent:0pt)
+        show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):set block(above:24pt,below:12pt,sticky:true)
+        show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):set par(first-line-indent:0pt)
         show heading.where(level:1):it=>{
           next()
           it
@@ -183,7 +185,7 @@
     if has(s("appendix")){
       next()
       counter(heading).update(0)
-      set heading(numbering:(..n)=>[Appendix #numbering("A",n.pos().first()):],supplement:none)
+      show heading.where(level:1):set heading(numbering:n=>[Appendix #numbering("A",n):],supplement:none)
       s("appendix")
     }
     if has(s("glossary")){

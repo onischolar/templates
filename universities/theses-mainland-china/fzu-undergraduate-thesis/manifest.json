@@ -1,0 +1,130 @@
+{
+  "id": "fzu-undergraduate-thesis",
+  "name": {
+    "zh": "福州大学本科毕业设计（论文）",
+    "en": "Fuzhou University Undergraduate Thesis and Design"
+  },
+  "description": {
+    "zh": "适用于福州大学理工类、文法经管类本科毕业设计（论文）。OniScholar 社区模板。",
+    "en": "For science and engineering and liberal arts undergraduate theses and designs at Fuzhou University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "福州大学本科生毕业设计（论文）撰写规范（2017年1月修订，2023官网页）及福大教〔2015〕7号封面与承诺书",
+    "url": "https://xjzz.fzu.edu.cn/info/1083/3979.htm"
+  },
+  "slotOrder": [
+    "declaration",
+    "declaration-teacher",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "params": {
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科类别",
+        "en": "Discipline"
+      },
+      "setup": true,
+      "default": "stem",
+      "options": [
+        "stem",
+        "arts"
+      ],
+      "optionLabels": {
+        "stem": {
+          "zh": "理工类",
+          "en": "Science and engineering"
+        },
+        "arts": {
+          "zh": "文法经管类",
+          "en": "Arts, law, economics and management"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Grade"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师",
+        "en": "Internal supervisor"
+      },
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校外指导教师",
+        "en": "External supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Date"
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "co_supervisor"
+    ],
+    "privateSlots": [
+      "declaration",
+      "declaration-teacher",
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "id": "university-of-colorado-colorado-springs-graduate-thesis",
+  "name": {
+    "zh": "科罗拉多大学科罗拉多斯普林斯分校硕博士学位论文",
+    "en": "University of Colorado Colorado Springs Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于科罗拉多大学科罗拉多斯普林斯分校硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For UCCS graduate theses and dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "UCCS Graduate School Thesis and Dissertation Manual, revised August 2022 (current graduation page)",
+    "url": "https://graduateschool.uccs.edu/sites/g/files/kjihxj1431/files/inline-files/UCCS%20Thesis%20and%20Dissertation%20Manual_2022.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree name, e.g. Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Program title, e.g. Computer Science.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation"
+      },
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional copyright page: enter the degree year, e.g. 2026."
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Use a consistent, clear font; Times New Roman or Arial are examples in the guide.",
+      "options": [
+        "arial",
+        "times"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        }
+      },
+      "default": "times"
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "options": [
+        "12",
+        "11",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        },
+        "11": {
+          "zh": "11 pt",
+          "en": "11 pt"
+        },
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        }
+      },
+      "default": "12"
+    },
+    "body_justify": {
+      "type": "string",
+      "label": {
+        "zh": "正文对齐",
+        "en": "Body alignment"
+      },
+      "options": [
+        "left",
+        "justify"
+      ],
+      "optionLabels": {
+        "left": {
+          "zh": "左对齐",
+          "en": "Left"
+        },
+        "justify": {
+          "zh": "两端对齐",
+          "en": "Justified"
+        }
+      },
+      "default": "left"
+    },
+    "figure_caption": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption position"
+      },
+      "description": "Match your discipline style guide. APA usually places figure titles above.",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "上方",
+          "en": "Above"
+        },
+        "bottom": {
+          "zh": "下方",
+          "en": "Below"
+        }
+      },
+      "default": "bottom"
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Prior degrees"
+      },
+      "description": "Each degree, university and year on a separate line.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Official name only, no academic titles or degrees.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Official name only, one per line, in Signature and Agreement Form order."
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Advisor title"
+      },
+      "description": "Example: Associate Professor; no degree suffix."
+    },
+    "degree_short": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Example: Ph.D., Psychology; exact degree and title."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "送审日期",
+        "en": "Submission date"
+      },
+      "description": "Most recent Graduate School submission date."
+    },
+    "candidate_sort": {
+      "type": "string",
+      "label": {
+        "zh": "摘要署名",
+        "en": "Abstract name"
+      },
+      "description": "Surname, given and middle names; same name as title page."
+    },
+    "page_style": {
+      "type": "string",
+      "label": {
+        "zh": "页码显示",
+        "en": "Page number style"
+      },
+      "options": [
+        "all",
+        "omit"
+      ],
+      "default": "all",
+      "optionLabels": {
+        "all": {
+          "zh": "所有正文页",
+          "en": "All pages except title and copyright"
+        },
+        "omit": {
+          "zh": "章节首码隐藏",
+          "en": "Suppress major division opening pages"
+        }
+      }
+    },
+    "page_position": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number location"
+      },
+      "options": [
+        "bottom-center",
+        "bottom-right",
+        "top-right"
+      ],
+      "default": "bottom-center"
+    },
+    "chapter_format": {
+      "type": "string",
+      "label": {
+        "zh": "章编号",
+        "en": "Chapter numbering"
+      },
+      "options": [
+        "I",
+        "1"
+      ],
+      "default": "I",
+      "optionLabels": {
+        "I": {
+          "zh": "罗马数字",
+          "en": "Roman"
+        },
+        "1": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee",
+      "advisor_title",
+      "candidate_sort"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

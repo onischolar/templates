@@ -64,7 +64,7 @@
   show heading.where(level:1):set text(font:zh-fangsong+latin-serif,size:14pt)
   show heading.where(level:2):set text(font:zh-sans+latin-serif,weight:"bold")
   show heading.where(level:3):set text(font:zh-kai+latin-serif)
-  show heading.where(level:4):set text(font:zh-sans+latin-serif,size:10.5pt,weight:"bold")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(font:zh-sans+latin-serif,size:10.5pt,weight:"bold")
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   set figure.caption(separator:h(.55em))
   show figure.caption:set align(center)

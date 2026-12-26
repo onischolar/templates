@@ -174,10 +174,14 @@
     let words=if en{meta.keywords_en_list}else{meta.keywords_list}
     if words.len()>0{set par(first-line-indent:0pt);[#strong(if en{[Keywords:]}else{[Anahtar Kelimeler:]}) #words.join(", ")]}
   }
-  fresh()
-  summary()
-  fresh()
-  {set text(lang:"en");summary(en:true)}
+  if s("abstract") not in (none,[],[ ]) or meta.keywords_list.len()>0 {
+    fresh()
+    summary()
+  }
+  if s("abstract-en") not in (none,[],[ ]) or meta.keywords_en_list.len()>0 {
+    fresh()
+    {set text(lang:"en");summary(en:true)}
+  }
   context{
     for (t,k) in (([Şekiller Listesi],image),([Tablolar Listesi],table)){
       if query(figure.where(kind:k,outlined:true)).len()>0{

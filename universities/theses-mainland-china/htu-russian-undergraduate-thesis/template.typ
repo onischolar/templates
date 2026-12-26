@@ -169,7 +169,7 @@
     let es=slots.bib_entries
     let sort-key=e=>e.at("order",default:e.index)
     let by-language=es.filter(e=>e.lang!="zh").sorted(key:sort-key)+es.filter(e=>e.lang=="zh").sorted(key:sort-key)
-    oni-bib-default(entries:by-language.enumerate().map(((i,e))=>e+(label:[\[#(i+1)\]])),leading:7pt,entry-spacing:7pt)
+    oni-bib-default(entries:if es.any(e=>e.label!=none){es}else{by-language.enumerate().map(((i,e))=>e+(label:[\[#(i+1)\]]))},leading:7pt,entry-spacing:7pt)
   }
   if signed and "acknowledgements" in slots {skip();section([Благодарность]);slots.acknowledgements}
   if "appendix" in slots {skip();section([Приложение]);slots.appendix}

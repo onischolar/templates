@@ -210,10 +210,10 @@
     {
         let entries=slots.at("bib_entries",default:())
         if entries.len()>0{
-          let numbered=entries.sorted(key:e=>e.at("order",default:e.index)).enumerate().map(((i,e))=>{
+          let numbered=if entries.any(e=>e.label!=none){entries}else{entries.sorted(key:e=>e.at("order",default:e.index)).enumerate().map(((i,e))=>{
             e.label=[#(i+1).]
             e
-          })
+          })}
           oni-bib-default(mode:"hanging",entries:numbered,leading:lead,entry-spacing:lead,hanging-indent:0pt)
         }
       }

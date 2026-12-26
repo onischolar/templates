@@ -1,0 +1,147 @@
+{
+  "id": "must-macao-graduate-thesis",
+  "name": {
+    "zh": "澳門科技大學碩博士學位論文",
+    "en": "Macau University of Science and Technology Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "適用於澳門科技大學碩士及博士學位論文的研究生院通用格式。OniScholar 社群範本。",
+    "en": "For the Graduate School’s common master’s and doctoral thesis format at Macau University of Science and Technology. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%BE%B3%E9%96%80%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8/%E6%BE%B3%E9%96%80%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8.csl",
+  "reference": {
+    "label": "澳門科技大學研究生學位論文寫作指導（2025年9月修訂）及現行扉頁格式",
+    "url": "https://sgs.must.edu.mo/academic.regulations/file/view/id-566.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "biography",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "論文別",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "Title in English"
+      },
+      "setup": true,
+      "description": {
+        "zh": "正式提交需填英文題名及中文題名。",
+        "en": "English and Chinese titles are required for the final submission."
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC year and month"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如2026年6月。",
+        "en": "For example, June 2026."
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "學號",
+        "en": "Student number"
+      },
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "學院",
+        "en": "Faculty"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "課程",
+        "en": "Program"
+      },
+      "setup": true,
+      "description": {
+        "zh": "填課程全名，如工商管理博士課程。",
+        "en": "Enter the full degree program name, e.g. Doctor of Business Administration."
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "專業",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": {
+        "zh": "英文正文稿件請在此填寫中文題名。",
+        "en": "Enter the Chinese title here if the manuscript’s main title is in English."
+      },
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  }
+}

@@ -31,7 +31,7 @@
   show heading:set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
   show heading:set block(sticky:true,above:lead,below:lead)
   show heading.where(level:2):set text(size:10.3pt,font:zh-strong)
-  show heading.where(level:3):set text(size:10.3pt,font:zh-serif,weight:"regular")
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10.3pt,font:zh-serif,weight:"regular")
   let en-names=authors.filter(a=>ok(a.at("name_en",default:none))).map(a=>a.name_en)
   let notes=if meta.is_blind{()}else{
     let n=(

@@ -102,7 +102,7 @@
       render-bib(manual,size:9pt,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:18pt)
  parbreak()}
     {
-      let ordered=refs.sorted(key:e=>(group(e),e.order))
+      let ordered=if refs.any(e=>e.label!=none){refs}else{refs.sorted(key:e=>(group(e),e.order))}
       oni-bib-default(mode:"hanging",entries:ordered,hanging-indent:18pt,leading:4.5pt,entry-spacing:4.5pt)
     }
   }

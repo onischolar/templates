@@ -71,7 +71,7 @@
     show heading.where(level:1):set text(size:16pt)
     show heading.where(level:2):set text(size:14pt)
     show heading.where(level:3):set text(size:12pt)
-    show heading.where(level:4):set text(size:12pt,style:"italic")
+    show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:12pt,style:"italic")
     show heading:set block(above:18pt,below:10.5pt,sticky:true)
     set figure(numbering:"1",gap:6pt)
     show figure.caption:set text(size:11pt)

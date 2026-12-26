@@ -1,0 +1,231 @@
+{
+  "id": "hannam-university-graduate-thesis",
+  "name": {
+    "zh": "韩南大学硕士／博士学位论文",
+    "en": "Hannam University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国韩南大学一般研究生院硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s and doctoral theses at Hannam University Graduate School. A community template by OniScholar."
+  },
+  "lang": "ko-KR",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "2026-2 final submission notice and Annex 2, Article 62 (May 12, 2026 revision)",
+    "url": "https://gra.hannam.ac.kr/notice-2/?mod=document&pageid=2&uid=699"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s or doctoral degree.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "masters"
+    },
+    "body_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "description": "Select the manuscript language. The three required cover sheets are always Korean.",
+      "setup": true,
+      "options": [
+        "ko",
+        "en",
+        "de",
+        "fr",
+        "ja",
+        "zh"
+      ],
+      "optionLabels": {
+        "ko": {
+          "zh": "韩语",
+          "en": "Korean"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "ja": {
+          "zh": "日语",
+          "en": "Japanese"
+        },
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        }
+      },
+      "default": "ko"
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Select an allowed body font size.",
+      "setup": true,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      },
+      "default": "11"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系名",
+        "en": "Department (Korean)"
+      },
+      "description": "Enter the Korean department name.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month"
+      },
+      "description": "Use the award month, e.g. 2027년 2월; the same date is printed on all three required title and approval sheets.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor (Korean)"
+      },
+      "description": "Enter the advisor’s Korean name.",
+      "setup": true
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean title"
+      },
+      "description": "Required Korean cover title if the manuscript is in another language."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Use a subtitle only when necessary."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "List the Korean committee names, chair first, one per line. The approval sheet requires original signatures."
+    },
+    "author_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文作者名",
+        "en": "Author (Korean)"
+      },
+      "description": "Enter your Korean name for the cover, if required."
+    },
+    "abstract_language": {
+      "type": "string",
+      "label": {
+        "zh": "摘要语言",
+        "en": "Abstract language"
+      },
+      "description": "Select the language of the abstract in the main summary slot.",
+      "options": [
+        "ko",
+        "en",
+        "de",
+        "fr"
+      ],
+      "optionLabels": {
+        "ko": {
+          "zh": "韩语",
+          "en": "Korean"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        }
+      },
+      "default": "ko"
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "abstract",
+    "abstract-en",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee",
+      "author_ko"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}
