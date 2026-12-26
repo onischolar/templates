@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(x=>x.name)}
@@ -106,12 +107,7 @@
     counter(page).update(1);title([目　　录]);toc;new()
   }
   counter(page).update(1);counter(heading).update(0)
-  set footnote(numbering:n=>context{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{all.slice(0,calc.min(n,all.len())).filter(x=>x.location().page()==current.location().page()).len()}
-    if i <= 20{str.from-unicode(0x245f+i)}else if i <= 35{str.from-unicode(0x3250+i - 20)}else{numbering("(1)",i)}
-  })
+  
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
   show figure.where(kind:image):set figure(supplement:[图])
@@ -131,7 +127,7 @@
     new()
     title([主要参考文献],listed:true)
     render-bib(slots.at("bib_manual",default:none),size:12pt,leading:6pt)
-    let listed=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index)).enumerate().map(((i,e))=>e+(label:[\[#(i + 1)\]],))
+    let listed=if slots.bib_entries.any(e=>e.label!=none){slots.bib_entries}else{slots.bib_entries.sorted(key:e=>e.at("order",default:e.index)).enumerate().map(((i,e))=>e+(label:[\[#(i + 1)\]],))}
     render-bib(oni-bib-default(mode:"hanging",entries:listed),size:12pt,leading:6pt)
   }else if slots.at("bibliography",default:none) not in (none,[],[ ]){new();title([主要参考文献],listed:true);render-bib(slots.bibliography,size:12pt,leading:6pt)}
   if "appendix" in slots{new();title([附　录],listed:true);slots.appendix}

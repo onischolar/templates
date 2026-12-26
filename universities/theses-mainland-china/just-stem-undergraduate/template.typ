@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("1"))
   let g(k,d:"")=meta.at(k,default:d)
   let p(k)=if meta.is_blind{""}else{g(k)}
   let names=if meta.is_blind{()}else{meta.authors.map(a=>a.name)}
@@ -191,12 +192,7 @@
   show footnote.entry:set par(leading:0pt)
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:e=>{show regex("[A-Za-z]+"):set text(font:english,size:9pt);e}
-  set footnote(numbering:n=>context{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{all.slice(0,calc.min(n,all.len())).filter(x=>x.location().page()==current.location().page()).len()}
-    str(i)
-  })
+  
   {show regex("[A-Za-z]+"):m=>context if text.size==12pt{text(m,font:english,size:14pt)}else{m};slots.body}
   if not meta.is_blind and "acknowledgements" in slots{new();title([致谢]);slots.acknowledgements}
   if slots.bibliography!=none{

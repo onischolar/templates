@@ -14,6 +14,7 @@
   let udc=if g("udc")!=""{g("udc")}else if kind=="公共管理硕士"{"35"}else{"34"}; let secrecy=if g("secrecy")==""{"公开"}else{g("secrecy")}
   let academy=if g("academy")==""{"文法学院"}else{g("academy")}
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   set document(title:meta.title,author:names); set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   leaf({
@@ -224,11 +225,6 @@
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:0pt)
   set math.equation(supplement:[式],number-align:right)
   show math.equation.where(block:true):set block(above:6pt,below:6pt)
-  set footnote(numbering:n=>context{
-    let all=query(footnote); let x=all.at(n - 1,default:none)
-    let j=if x==none{n}else{all.slice(0,calc.min(n,all.len())).filter(a=>a.location().page()==x.location().page()).len()}
-    if j<=20{str.from-unicode(0x245f+j)}else if j<=35{str.from-unicode(0x3250+j - 20)}else{numbering("(1)",j)}
-  })
   set footnote.entry(gap:1em)
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
@@ -239,8 +235,9 @@
   let reset()={
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
   }
-  let missing=slots.bib_entries.filter(x=>x.type in ("legislation","bill") or x.key in g("exclude_bib_keys").split(","))
-    .filter(x=>x.at("target",default:none)!=none).map(x=>label(x.target))
+  let numeric=slots.bib_entries.any(e=>e.label!=none)
+  let missing=if numeric{()}else{slots.bib_entries.filter(x=>x.type in ("legislation","bill") or x.key in g("exclude_bib_keys").split(","))
+    .filter(x=>x.at("target",default:none)!=none).map(x=>label(x.target))}
   show link:x=>if x.dest in missing{x.body}else{x}
   let i=0;let j=0
   for x in content{
@@ -254,9 +251,9 @@
   br()
   set page(..sheet,header:none,footer:folio("1"),footer-descent:5mm,numbering:none); let omit=g("exclude_bib_keys").split(",")
   let entries=slots.bib_entries.filter(x=>x.type not in ("legislation","bill") and x.key not in omit).sorted(key:x=>x.at("order",default:x.index))
-  let ordered=entries.filter(x=>x.lang=="zh")+entries.filter(x=>x.lang!="zh")
+  let ordered=if numeric{slots.bib_entries}else{entries.filter(x=>x.lang=="zh")+entries.filter(x=>x.lang!="zh")}
   if ordered.len()>0 or slots.at("bib_manual", default: none) not in (none,[],[ ]){
-    let data=ordered.enumerate().map(((j,x))=>x+(label:[\[#(j + 1)\]],))
+    let data=if numeric{ordered}else{ordered.enumerate().map(((j,x))=>x+(label:[\[#(j + 1)\]],))}
     section([参考文献],[References],render-bib(slots.at("bib_manual", default: none)+if data.len()>0{oni-bib-default(mode:"grid",entries:data,leading:9.5pt,entry-spacing:9.5pt)}else{[]},
       size:10.5pt,leading:9.5pt,entry-spacing:9.5pt))
   }

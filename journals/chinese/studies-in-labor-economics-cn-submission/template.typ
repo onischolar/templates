@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
@@ -57,13 +58,6 @@
     counter(page).update(1)
     row(meta.title,size:18pt,weight:"bold",pos:center,below:12pt,sticky:true)
   }
-  let the-note(n)=context {
-    let entries=query(footnote)
-    let here=entries.at(n - 1,default:none)
-    let count=if here==none {n}else{entries.slice(0,n).filter(f=>f.location().page()==here.location().page()).len()}
-    if count<=50 {numbering("①",calc.max(count,1))}else{[(#count)]}
-  }
-  set footnote(numbering:the-note)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
   let hnum(..args)={
@@ -114,9 +108,13 @@
   if has(manual) or entries.len()>0 {
     row([参考文献：],weight:"bold",above:12pt,sticky:true)
     if has(manual) {render-bib(manual,size:10.5pt,leading:12pt,entry-spacing:12pt)}
-    if entries.len()>0 {
-      let ordered=entries.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+entries.filter(e=>e.lang!="zh").sorted(key:e=>e.order)
-      oni-bib-default(mode:"hanging",entries:ordered,hanging-indent:21pt,leading:12pt,entry-spacing:12pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:21pt,leading:12pt,entry-spacing:12pt)
+    }else{
+      if entries.len()>0 {
+        let ordered=entries.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+entries.filter(e=>e.lang!="zh").sorted(key:e=>e.order)
+        oni-bib-default(mode:"hanging",entries:ordered,hanging-indent:21pt,leading:12pt,entry-spacing:12pt)
+      }
     }
   }
 }

@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
+ set footnote(numbering: page-footnotes("①"))
  let named=not meta.is_blind
  let auths=if named{meta.authors}else{()}
  let m(k)=meta.at(k,default:none)
@@ -35,13 +36,6 @@
  set page(paper:"a4",margin:25mm,header:none,footer:none,numbering:none)
  set text(font:(latin-serif,zh-serif).flatten(),size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt)
  set par(first-line-indent:(amount:24pt,all:true),justify:true,leading:6pt,spacing:6pt)
- set footnote(numbering:i=>context{
-  let ns=query(footnote)
-  let n=ns.at(i - 1,default:none)
-  let first=if fund{1}else{0}
-  let count=if n==none or i<=first{1}else{ns.slice(first,i).filter(h=>h.location().page()==n.location().page()).len()}
-  numbering("①",count)
- })
  set footnote.entry(separator:line(length:34mm,stroke:.45pt),clearance:10pt,gap:3pt)
  show footnote.entry:set text(font:zh-serif,size:9.5pt,top-edge:9.5pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
@@ -66,6 +60,7 @@
   align(center,block(sticky:true,below:9pt,[
    #text(font:zh-strong,size:19pt,weight:"bold",meta.title)#if fund{footnote(numbering:i=>"",[基金项目：#m("funding")])}
   ]))
+  counter(footnote).update(0)
   if ok(m("subtitle")){align(center,block(sticky:true,below:9pt,text(size:14pt,[——#m("subtitle")])) )}
   authors()
   fld("作者职称：",m("author_titles"))

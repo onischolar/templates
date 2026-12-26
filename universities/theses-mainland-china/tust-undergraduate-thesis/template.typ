@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   // Preserve a manuscript heading label when applying the required heading layout.
   let labelled-heading(old, replacement) = {
     let tag = old.at("label", default: none)
@@ -136,21 +137,14 @@
       text([#if humanities and d>1{h(2em)}#marker#it.body],font:if humanities or d>=4{face}else{black},
         size:s,weight:if d>=4{"regular"}else{"bold"})))
   }
-  let note-number(n)=context{
-    let notes=query(footnote).filter(it=>it.has("body"))
-    let item=notes.at(n - 1,default:none)
-    if item==none{numbering("①",n)}else{
-      numbering("①",notes.slice(0,n).filter(it=>it.location().page()==item.location().page()).len())
-    }
-  }
-  set footnote(numbering:note-number)
+  
   show footnote.entry:set text(size:9pt,font:face)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:0pt,justify:false)
   set footnote.entry(indent:0pt,gap:2pt)
   show footnote.entry:it=>{
     let loc=it.note.location()
     let n=counter(footnote).at(loc).first()
-    [#link(loc,note-number(n))#h(1em)#it.note.body]
+    [#link(loc,numbering(it.note.numbering,..counter(footnote).at(it.note.location())))#h(1em)#it.note.body]
   }
   let summary(english,c,keys)={
     v(21pt)

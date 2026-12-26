@@ -2,6 +2,7 @@
 #let oni-template(meta:(:),slots:(:))={
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%BD%E9%99%85%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6/%E5%9B%BD%E9%99%85%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6.csl")
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show:oni-figures.with(layout:parts=>{
     let captions=block(width:100%,sticky:parts.above,align(center,[#parts.words#parts.captions]))
     if parts.above{captions;parts.body}else{parts.body;captions}
@@ -33,12 +34,6 @@
     else{numbering("(1)",n)}
   }
   // The current official guide restarts the circled footnote counter on each page.
-  set footnote(numbering:n=>{
-    let all=query(footnote)
-    let item=all.at(n - 1,default:none)
-    let i=if item==none{n}else{all.slice(0,n).filter(f=>f.location().page()==item.location().page()).len()}
-    circ(i)+" "
-  })
   show footnote.entry:set text(font:zh-serif,size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   row(meta.title,size:22pt,font:zh-strong,bold:true,a:center,above:10pt,below:11pt,sticky:true)

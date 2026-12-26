@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show:oni-figures.with(translated:(image:[Fig.],table:[Table]),layout:parts=>{
     let captions=block(width:100%,sticky:parts.above,align(center,[#parts.words#parts.captions]))
     if parts.above{captions;parts.body}else{parts.body;captions}
@@ -41,15 +42,7 @@
     })
   }
   let circle(n)=if n>0 and n<=20{str.from-unicode(0x245f+n)}else if n<=35 and n>20{str.from-unicode(0x3251+n - 21)}else if n<=50 and n>35{str.from-unicode(0x32b1+n - 36)}else{str(n)}
-  set footnote(numbering:n=>{
-    let all=query(footnote)
-    let metadata-note=query(<mrd-metadata-note>).at(0,default:none)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{
-      all.slice(0,n).filter(f=>f.location().page()==current.location().page() and (metadata-note==none or f.location()!=metadata-note.location())).len()
-    }
-    circle(i)
-  })
+  
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   let notes=not meta.is_blind and (has(p("funding")) or has(p("received")) or has(p("revised")) or has(p("author_bio")) or has(p("correspondence")) or emails.len()>0)

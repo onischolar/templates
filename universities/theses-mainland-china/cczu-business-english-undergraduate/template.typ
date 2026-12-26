@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("1"))
   let g(k,d:"")=meta.at(k,default:d)
   let p(k)=if meta.is_blind{""}else{g(k)}
   let authors=if meta.is_blind{()}else{meta.authors.map(a=>a.name)}
@@ -185,12 +186,7 @@
   set math.equation(numbering:n=>[(#number(es,n))],number-align:right)
   show footnote.entry:set par(leading:0pt)
   show footnote.entry:set text(font:face,size:9pt)
-  set footnote(numbering:n=>{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{all.slice(0,calc.min(n,all.len())).filter(x=>x.location().page()==current.location().page()).len()}
-    str(i)
-  })
+  
   slots.body
   if slots.bibliography!=none{new();title([References]);v(8pt)
     render-bib(slots.bibliography,size:12pt,leading:6pt)}

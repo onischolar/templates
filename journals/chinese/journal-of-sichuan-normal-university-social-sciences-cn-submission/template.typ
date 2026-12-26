@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let present(x)=x not in (none,"",[],[ ])
   let field(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:none)
@@ -51,13 +52,6 @@
   }
 
   // The official footnote rules use circled numbers; article pages restart at ①.
-  let page-note(n)=context {
-    let records=query(footnote)
-    let loc=records.at(n - 1,default:none)
-    let local=if loc==none {n}else{records.slice(0,n).filter(x=>x.location().page()==loc.location().page()).len()}
-    numbering("①",calc.max(local,1))
-  }
-  set footnote(numbering:page-note)
   set footnote.entry(separator:line(length:100%,stroke:.45pt),clearance:7pt,indent:0pt,gap:3pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt,justify:false)

@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let filled(x)=x not in (none,"",[],[ ])
   let field(k)=meta.at(k,default:"")
   let part(k)=slots.at(k,default:none)
@@ -59,13 +60,6 @@
     content
   }))
   // Historical Research uses circled note numbers restarting on each actual page.
-  let circled(n)=context{
-    let targets=query(footnote)
-    let current=targets.at(n - 1,default:none)
-    let ordinal=if current==none{n}else{targets.slice(0,n).filter(v=>v.location().page()==current.location().page()).len()}
-    numbering("①",calc.max(1,ordinal))
-  }
-  set footnote(numbering:circled)
   set footnote.entry(separator:line(length:35%,stroke:.5pt),indent:0pt,clearance:7pt,gap:3pt)
   show footnote.entry: set text(font:zh-kai,size:8.9pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:4.6pt,spacing:4.6pt,justify:true)

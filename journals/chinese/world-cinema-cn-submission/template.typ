@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let has(x) = x not in (none, "", [], [ ])
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
@@ -53,13 +54,6 @@
     if has(g("contact")) { info([联系方式：], g("contact")) }
     if has(g("funding")) { info([基金项目：], g("funding")) }
   }
-  let perpage(n) = context {
-    let all = query(footnote)
-    let note = all.at(n - 1, default: none)
-    let i = if note == none { n } else { all.slice(0,n).filter(f => f.location().page() == note.location().page()).len() }
-    numbering("①", calc.max(i,1))
-  }
-  set footnote(numbering: perpage)
   set footnote.entry(separator: line(length: 33%, stroke: 0.5pt), clearance: 8pt, gap: 3pt, indent: 0pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt, justify: true)

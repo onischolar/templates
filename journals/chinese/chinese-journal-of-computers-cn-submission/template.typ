@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("1"))
   let blind=meta.is_blind; let aa=if blind{()}else{meta.authors}
   let get(k)=meta.at(k,default:"")
   let has(k)=k in slots
@@ -132,15 +133,10 @@
     block(above:if lv==1{9pt}else{6pt},below:if lv==1{5pt}else{3pt},sticky:true,plain(it,font:font,size:size,weight:if lv<=2{"bold"}else{"regular"},lead:3pt))
   }
   let fn=counter(footnote)
-  let page-number(i,p)=context{
-    let on=query(footnote).filter(f=>f.location().page()==p)
-    let at=if on.len()>0{fn.at(on.first().location()).at(0,default:i)}else{i}
-    str(calc.max(1,i - at + 1))
-  }
-  set footnote(numbering:i=>context page-number(i,here().page()))
+  
   set footnote.entry(indent:0pt,clearance:7pt,gap:2pt,separator:line(length:38mm,stroke:.4pt))
   show footnote.entry:it=>context {
-    let l=it.note.location(); plain([#link(l,super(page-number(fn.at(l).first(),l.page())))#h(.6em)#it.note.body],size:7.5pt,lead:3pt)
+    let l=it.note.location(); plain([#link(l,super(numbering(it.note.numbering,..counter(footnote).at(it.note.location()))))#h(.6em)#it.note.body],size:7.5pt,lead:3pt)
   }
   set math.equation(supplement:[式],numbering:"(1)",number-align:right)
   show math.equation:set text(size:10.5pt); show math.equation.where(block:true):set block(above:6pt,below:6pt)

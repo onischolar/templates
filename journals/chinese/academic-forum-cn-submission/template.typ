@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let exists(x)=x not in (none,"",[],[ ])
   let data(k)=meta.at(k,default:"")
   let section(k)=slots.at(k,default:none)
@@ -70,13 +71,6 @@
     if exists(section("abstract-en")) { row([#strong[Abstract: ]#section("abstract-en")],font:latin-serif) }
     if meta.keywords_en_list.len() > 0 { row([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],font:latin-serif,after:10pt) }
   }
-  let local-number(n)=context {
-    let notes=query(footnote)
-    let note=notes.at(n - 1,default:none)
-    let m=if note == none { n } else {notes.slice(0,n).filter(x=>x.location().page() == note.location().page()).len()}
-    numbering("①",calc.max(m,1))
-  }
-  set footnote(numbering:local-number)
   set footnote.entry(separator:line(length:33%,stroke:.5pt),clearance:8pt,indent:0pt,gap:3pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)

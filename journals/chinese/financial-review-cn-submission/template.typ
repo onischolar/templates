@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let get(k) = meta.at(k, default: "")
   let slot(k) = slots.at(k, default: none)
   let has(x) = x not in (none, "", [], [ ])
@@ -32,15 +33,6 @@
   }
   let star(_) = text("*")
   let fn-counter = counter(footnote)
-  let page-note(n, p) = context {
-    let first = query(footnote).find(x => x.location().page() == p and x.numbering != star)
-    let i = if first != none { calc.max(1, n - fn-counter.at(first.location()).first() + 1) } else { n }
-    if i <= 20 { str.from-unicode(9311 + i) }
-    else if i <= 35 { str.from-unicode(12860 + i) }
-    else if i <= 50 { str.from-unicode(12941 + i) }
-    else { str(i) }
-  }
-  set footnote(numbering: n => context page-note(n, here().page()))
   set footnote.entry(separator: line(length: 30%, stroke: 0.5pt), clearance: 7pt, gap: 2pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt, top-edge: 1em, bottom-edge: 0pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 1.8pt, spacing: 1.8pt, justify: true)
@@ -159,8 +151,12 @@
     set text(font: zh-serif, size: 9pt)
     set par(first-line-indent: 0pt, leading: 1.8pt, spacing: 1.8pt)
     if has(manual) { manual }
-    let ordered = refs.filter(e => e.lang == "zh").sorted(key: e => e.order) + refs.filter(e => e.lang != "zh").sorted(key: e => e.order)
-    if ordered.len() > 0 { oni-bib-default(mode: "hanging", entries: ordered, hanging-indent: 0pt, leading: 1.8pt, entry-spacing: 1.8pt) }
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode: "hanging",entries:slots.bib_entries, hanging-indent: 0pt, leading: 1.8pt, entry-spacing: 1.8pt)
+    }else{
+      let ordered = refs.filter(e => e.lang == "zh").sorted(key: e => e.order) + refs.filter(e => e.lang != "zh").sorted(key: e => e.order)
+      if ordered.len() > 0 { oni-bib-default(mode: "hanging", entries: ordered, hanging-indent: 0pt, leading: 1.8pt, entry-spacing: 1.8pt) }
+    }
   }
   if has(meta.at("title_en", default: "")) or has(slot("abstract-en")) {
     v(12pt)

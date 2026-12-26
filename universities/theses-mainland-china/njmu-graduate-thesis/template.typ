@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("1"))
   let p(k, default: "") = meta.at(k, default: default)
   let named = not meta.is_blind
   let doctor = p("doctoral", default:false)
@@ -79,13 +80,7 @@
   show figure.caption: set par(first-line-indent:0pt,justify:false)
   show figure.caption: set text(size:10.5pt)
   set math.equation(numbering:"(1)",supplement:[式])
-  set footnote(numbering:n=>context{
-    let notes=query(footnote)
-    if n>0 and n<=notes.len() {
-      let page=notes.at(n - 1).location().page()
-      str(notes.slice(0,n).filter(f=>f.location().page()==page).len())
-    }else{str(n)}
-  })
+  
   show footnote.entry: set text(size:9pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:3pt)
   let h(title)=heading(numbering:none,title)

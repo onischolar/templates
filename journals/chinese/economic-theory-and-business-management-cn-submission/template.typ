@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
   let has(v)=v not in ("",none,[],())
@@ -47,16 +48,12 @@
   let star(_)=text("*")
   let fc=counter(footnote)
   let circ(n)=if n<=20{str.from-unicode(9311+n)}else if n<=35{str.from-unicode(12860+n)}else if n<=50{str.from-unicode(12941+n)}else{str(n)}
-  let mark(n,p)=context{
-    let first=query(footnote).find(x=>x.location().page()==p and x.numbering!=star)
-    circ(if first==none{n}else{calc.max(1,n - fc.at(first.location()).first()+1)})
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
+  
   show footnote.entry:e=>context{
     let loc=e.note.location()
     set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
-    block(width:100%,[#link(loc,if e.note.numbering==star{star(1)}else{mark(fc.at(loc).first(),loc.page())})#h(.5em)#e.note.body])
+    block(width:100%,[#link(loc,numbering(e.note.numbering,..counter(footnote).at(e.note.location())))#h(.5em)#e.note.body])
   }
   set footnote.entry(indent:0pt,clearance:12pt,gap:3pt)
   let intro=if named{(
@@ -68,7 +65,7 @@
   ).filter(has).join()}else{[]}
   row([#meta.title#if has(intro){footnote(numbering:star,intro)}],
     font:zh-strong,size:26pt,weight:"regular",pos:center,below:8pt,sticky:true)
-  if has(intro){fc.update(0)}
+
   if has(g("subtitle")){row(g("subtitle"),size:12pt,pos:center,below:6pt,sticky:true)}
   if authors.len()>0{row(authors.map(a=>a.name).join("　"),size:12pt,font:zh-fangsong,pos:center,below:8pt,sticky:true)}
   if has(s("abstract")){row([#text(font:zh-strong)[提　　要]#h(1em)#s("abstract")],font:zh-fangsong,below:2pt)}

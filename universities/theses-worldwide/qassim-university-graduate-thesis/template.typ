@@ -58,16 +58,11 @@
     centerline(get("date"),if a{16pt}else{12pt})
   }
   show:oni-academic-defaults.with(continued:(i,last)=>if i>0{block(width:100%,{align(center,L([Continued],[تابع]));v(5pt)})},repeat-caption:true)
+  set footnote(numbering: page-footnotes("(1)"))
   set document(title:if filled(meta.title){meta.title}else{L([Thesis],[الرسالة العلمية])},author:if filled(author){(author,)}else{()})
   set page(paper:"a4",margin:margins,header:none,footer:none)
   set text(font:if arabic{ar-font}else{latin-serif},lang:lang,size:fontsize)
   set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
-  set footnote(numbering:n=>{
-    let notes=query(footnote)
-    let anchor=notes.at(n - 1,default:none)
-    let index=if anchor==none{n}else{notes.slice(0,n).filter(it=>it.location().page()==anchor.location().page()).len()}
-    [(#index)]
-  })
   set footnote.entry(separator:line(length:3.5cm,stroke:.5pt),clearance:12pt,gap:6pt)
   show footnote.entry:set text(size:if arabic{14pt}else{12pt})
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)

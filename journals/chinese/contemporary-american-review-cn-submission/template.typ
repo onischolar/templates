@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:),slots: (:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let exists(x)=x not in (none,"",[],[ ])
   let val(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:none)
@@ -12,13 +13,6 @@
   set text(font:zh-serif,size:11pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   // Journal sample uses per-page circled notes, with location from the actual body anchor.
-  let note-number(n)=context{
-    let notes=query(footnote)
-    let curr=notes.at(n - 1,default:none)
-    let local=if curr==none{n}else{notes.slice(0,n).filter(x=>x.location().page()==curr.location().page()).len()}
-    numbering("①",calc.max(local,1))
-  }
-  set footnote(numbering:note-number)
   set footnote.entry(separator:line(length:28%,stroke:.5pt),indent:0pt,clearance:8pt,gap:3pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)

@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
@@ -49,13 +50,7 @@
   },footer:context {
     align(if calc.odd(here().page()){right}else{left},boxtext(str(here().page()),sz:9pt,font:latin-serif))
   })
-  set footnote(numbering:i=>context {
-    let all=query(footnote)
-    let n=all.at(i - 1,default:none)
-    numbering("①",if n==none {1}else{
-      all.slice(0,i).filter(x=>x.numbering!=title-star and x.numbering!=mail-star and x.location().page()==n.location().page()).len()
-    })
-  })
+  
   show footnote:it=>{
     if it.numbering==title-star or it.numbering==mail-star {it}
     else {

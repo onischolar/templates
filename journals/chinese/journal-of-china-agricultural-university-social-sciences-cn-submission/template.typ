@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show:oni-figures
   let s(k)=slots.at(k,default:none)
   let p(k)=meta.at(k,default:"")
@@ -33,15 +34,6 @@
       align(at,c)
     })
   }
-  set footnote(numbering:n=>{
-    let all=query(footnote)
-    let meta-note=query(<cau-metadata-note>).at(0,default:none)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{
-      all.slice(0,n).filter(f=>f.location().page()==current.location().page() and (meta-note==none or f.location()!=meta-note.location())).len()
-    }
-    if i>0 and i<=20{str.from-unicode(0x245f+i)}else{str(i)}
-  })
   row(meta.title,at:center,size:18pt,font:zh-strong,bold:true,gap:10pt,sticky:true)
   if authors.len()>0{
     let contact=authors.map(a=>a.at("email",default:"")).filter(has).dedup().join("；")
@@ -53,9 +45,10 @@
         if has(p("correspondence")){[#p("correspondence")（通信作者）];parbreak()}
         if has(p("phone")){[联系电话：#p("phone")];parbreak()}
         if has(p("email")) or has(contact){[E-mail：#if has(p("email")){p("email")}else{contact}]}
-      }) <cau-metadata-note>]
+      }) ]
     }],at:center,size:12pt,sticky:true)
   }
+  counter(footnote).update(0)
   if has(s("abstract")){row([#strong[\[摘　要\]　]#s("abstract")])}
   if meta.keywords_list.len()>0{row([#strong[\[关键词\]　]#meta.keywords_list.join("；")])}
   set heading(numbering:(..ns)=>{

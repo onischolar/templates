@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let has(x) = x not in (none, "", [], [ ])
   let val(key) = meta.at(key, default: "")
   let section(key) = slots.at(key, default: none)
@@ -48,22 +49,12 @@
   }
   // Circular superscript references are numbered by the actual page of
   // their semantic note anchors; unnumbered identification is excluded.
-  let number-on-page(n) = context {
-    let anchors = query(footnote)
-    let anchor = anchors.at(n - 1, default: none)
-    let count = if anchor == none { n } else {
-      let page-no = anchor.location().page()
-      let found = anchors.slice(0,n).filter(a => a.location().page() == page-no).len()
-      found - if notes.len() > 0 and anchors.first().location().page() == page-no { 1 } else { 0 }
-    }
-    numbering("①", calc.max(1,count))
-  }
-  set footnote(numbering: number-on-page)
   set footnote.entry(separator: line(length: 35%, stroke: .5pt), indent: 0pt, clearance: 8pt, gap: 4pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt, justify: true)
   centered(meta.title, family: zh-strong, size: 20pt, weight: "bold", gap: 10pt)
   if notes.len() > 0 { footnote(numbering: _ => [], notes.join(linebreak())) }
+  counter(footnote).update(0)
   if authors.len() > 0 {
     centered(authors.map(a => identity(a)).join("　"), size: 12pt)
     if distinct.len() > 0 { centered(units(), size: 11pt, gap: 9pt, sticky: false) }

@@ -23,6 +23,7 @@
   let under(c,size:11pt)=block(width:100%,inset:(bottom:1.4pt),stroke:(bottom:.5pt),align(center,text(size:size,c)))
   set document(title:meta.title,author:names)
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   set text(font:song,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:3pt,spacing:0pt,justify:true)
   let compact=(str(meta.title).clusters().len()>35 or g("title_en").clusters().len()>115 or
@@ -79,7 +80,7 @@
     let num=if it.numbering==none{[]}else{numbering(it.numbering,..counter(heading).at(it.location()))}
     let al=if d==1{center}else{left}
     set par(first-line-indent:0pt,leading:sz*.25,justify:false)
-    align(al,block(sticky:true,above:if d==1{48pt}else if d<=3{6pt}else{0pt},below:if d==1{24pt}else{3pt},
+    align(al,block(sticky:true,above:if d==1{48pt}else if d<=3{6pt}else{3pt},below:if d==1{24pt}else{3pt},
       text([#if d>1{h(2em)}#num#it.body],font:if d<=2{hei}else{song},size:sz,
         weight:if d==3 or it.body==English-title{"bold"}else{"regular"})))
   }
@@ -111,18 +112,12 @@
     centered([东北师范大学学士学位论文],font:hei,size:12pt))}
   set page(..a4,numbering:"1",header:hdr,header-ascent:23%,footer:folio("1"),footer-descent:20%)
   counter(page).update(1)
-  let note-display(n)=context{
-    let notes=query(footnote).filter(o=>o.has("body"))
-    let item=notes.at(n - 1,default:none)
-    if item==none{numbering("①",n)}else{numbering("①",notes.slice(0,n).filter(o=>o.location().page()==item.location().page()).len())}
-  }
-  set footnote(numbering:note-display)
   set footnote.entry(indent:0pt,gap:2pt)
   show footnote.entry:set text(font:song,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2.5pt,justify:false)
   show footnote.entry:it=>{
     let loc=it.note.location()
-    [#link(loc,note-display(counter(footnote).at(loc).first()))#h(.65em)#it.note.body]
+    [#link(loc,numbering(it.note.numbering,..counter(footnote).at(it.note.location())))#h(.65em)#it.note.body]
   }
   let chapter=counter("nenu-chapter")
   let appendix=counter("nenu-appendix")

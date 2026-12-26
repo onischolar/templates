@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let preserve-heading(old, new) = {
     let tag = if old == none { none } else { old.at("label", default: none) }
     if tag == none { new } else { [#new#tag] }
@@ -25,12 +26,7 @@
     else{numbering(("一、","（一）","1.","（1）","①").at(p.len() - 3,default:"1."),i)}
   }
   let circles="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()
-  set footnote(numbering:i=>context {
-    let previous=query(footnote)
-    let fn=previous.at(i - 1,default:none)
-    let n=if fn!=none{previous.slice(0,i).filter(x=>x.location().page()==fn.location().page()).len()}else{1}
-    circles.at(n - 1,default:str(n))
-  })
+  
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(leading:2pt,first-line-indent:0pt)
   set footnote.entry(separator:line(length:25%,stroke:.5pt))

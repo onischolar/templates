@@ -4,6 +4,7 @@
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
   let emit-auto = other-style and slots.bib_entries.len()>0
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let param(key) = meta.at(key, default: "")
   let get(key) = slots.at(key, default: [])
@@ -31,14 +32,6 @@
   // Note-style citation targets have no printed bibliography in this journal.
   let targets = slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
   show link: it => if not other-style and it.dest in targets { it.body } else { it }
-  set footnote(numbering:n=>context {
-    let all-notes = query(footnote)
-    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
-    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
-    let notes = all-notes.filter(f => f.location().page() == anchor-page)
-    let start = if notes.len()>0 {counter(footnote).at(notes.first().location()).first()} else {n}
-    numbering("①",calc.max(1,n - start + 1))
-  })
   set footnote.entry(separator:line(length:32%,stroke:0.5pt),gap:4pt,clearance:9pt)
   show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:1em,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)

@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let get(k) = meta.at(k, default: "")
   let names = meta.authors.map(a => a.name)
   let real(k) = if meta.is_blind { "" } else { get(k) }
@@ -96,13 +97,6 @@
   show figure.caption: set par(justify: false, first-line-indent: 0pt, leading: 7.35pt)
   set figure.caption(separator: h(0.5em))
 
-  set footnote(numbering: n => context {
-    let notes = query(footnote)
-    if n > 0 and n <= notes.len() {
-      let sheet = notes.at(n - 1).location().page()
-      numbering("①", notes.slice(0, n).filter(f => f.location().page() == sheet).len())
-    } else { numbering("①", n) }
-  })
   let folio(n) = context align(center, text(size: 10.5pt, counter(page).display(n)))
   let section(label, body, list: true) = {
     pagebreak(weak: true)
@@ -172,8 +166,10 @@
   }
   if "conclusion" in slots { section([结语], slots.conclusion) }
   if slots.bib_entries.len() > 0 {
-    let rows = slots.bib_entries.sorted(key: e => e.at("order", default: e.index))
-    let labeled = rows.enumerate().map(((j, e)) => e + (label: [\[#(j + 1)\]],))
+    let raw = slots.bib_entries
+    let numeric = raw.any(e => e.label != none)
+    let rows = if numeric { raw } else { raw.sorted(key: e => e.at("order", default: e.index)) }
+    let labeled = if numeric { rows } else { rows.enumerate().map(((j, e)) => e + (label: [\[#(j + 1)\]],)) }
     section([参考文献], {slots.at("bib_manual", default: none);oni-bib-default(mode: "grid", entries: labeled)})
   } else if slots.bibliography != none and slots.bibliography != [] { section([参考文献], render-bib(slots.bibliography)) }
   if "appendix" in slots { reset(); section([附录], oni-chapter-numbering(appendix: true, slots.appendix)) }

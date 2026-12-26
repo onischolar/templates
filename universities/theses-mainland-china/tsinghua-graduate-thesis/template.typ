@@ -2,6 +2,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))=context{
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let b=meta.is_blind
@@ -209,19 +210,13 @@
     f
   }
   set math.equation(number-align:right); show math.equation.where(block:true):set block(above:6pt,below:6pt)
-  let notes=counter(footnote); let mark(n,pn)={
-    let a=query(footnote)
-    if n>0 and n<=a.len(){
-      numbering("①",a.slice(0,n).filter(f=>f.location().page()==pn).len())
-    }else{numbering("①",n)}
-  }
-  set footnote(numbering:n=>context mark(n,here().page())); set footnote.entry(indent:0pt)
+  set footnote.entry(indent:0pt)
   show footnote.entry:x=>context{
     let l=x.note.location()
     block(width:100%,breakable:false,{
       set text(font:cn,size:9pt,top-edge:1em,bottom-edge:0pt)
       set par(first-line-indent:0pt,hanging-indent:13.5pt,leading:2pt,spacing:2pt)
-      [#link(l,mark(notes.at(l).first(),l.page()))#h(.5em)#x.note.body]
+      [#link(l,numbering(x.note.numbering, ..counter(footnote).at(x.note.location())))#h(.5em)#x.note.body]
     })
   }
   let chapters(src,ap:false)={

@@ -2,6 +2,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let val(k) = meta.at(k, default: "")
   let part(k) = slots.at(k, default: none)
   let has(k) = part(k) not in (none, [])
@@ -10,16 +11,6 @@
   set page(paper: "a4", margin: (x: 31.75mm, y: 25.4mm), numbering: "1")
   set text(font: zh-serif, size: 12pt, lang: "zh")
   set par(first-line-indent: (amount: 2em, all: true), leading: 6pt, spacing: 6pt, justify: true)
-  let mark(n) = context {
-    let notes = query(footnote)
-    let this = notes.at(n - 1, default: none)
-    if this == none { numbering("①", n) }
-    else {
-      let page = this.location().page()
-      numbering("①", notes.slice(0, n).filter(g => g.location().page() == page).len())
-    }
-  }
-  set footnote(numbering: mark)
   set footnote.entry(separator: line(length: 30%, stroke: .4pt), indent: 0pt, gap: 3pt, clearance: 8pt)
   show footnote.entry: set text(font: zh-serif, size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: true)

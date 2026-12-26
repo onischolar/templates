@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let has(k)=s(k) not in (none,[])
@@ -89,13 +90,6 @@
     })
   }
   let c=counter(footnote)
-  set footnote(numbering:n=>context{
-    let notes=query(footnote)
-    let f=notes.find(x=>c.at(x.location()).first()==n)
-    let p=if f==none{here().page()}else{f.location().page()}
-    let first=notes.find(x=>x.location().page()==p)
-    [#numbering("①",if first==none{n}else{calc.max(1,n - c.at(first.location()).first()+1)})]
-  })
   set footnote.entry(separator:line(length:30%,stroke:.4pt),gap:4pt,clearance:10pt)
   show footnote.entry:set text(size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)

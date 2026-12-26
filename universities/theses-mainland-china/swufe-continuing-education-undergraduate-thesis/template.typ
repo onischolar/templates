@@ -29,6 +29,7 @@
     else{[(#a.last())#h(.5em)]}
   }
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("1"))
   set document(title:meta.title,author:names)
   set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,justify:true,spacing:6pt)
@@ -137,10 +138,6 @@
   show math.equation:set par(leading:0pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
-  set footnote(numbering:i=>context {
-    let refs=query(footnote);let a=refs.at(i - 1,default:none)
-    if a==none{"1"}else{str(refs.slice(0,i).filter(q=>q.location().page()==a.location().page()).len())}
-  })
   let layout(seq,appendix:false)={
     let chapter=0
     for x in seq{

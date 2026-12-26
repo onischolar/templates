@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
@@ -40,15 +41,6 @@
   let field(tag, value, en: false) = if has(value) {
     line-row([#strong(tag)#value], font: if en { latin-serif } else { zh-serif }, en: en)
   }
-  set footnote(numbering: n => context {
-    let info = query(<suibe-author-info>).at(0, default: none)
-    let all-notes = query(footnote)
-    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
-    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
-    let notes = all-notes.filter(f => f.location().page() == anchor-page and (info == none or f.location() != info.location()))
-    let start = if notes.len() > 0 { counter(footnote).at(notes.first().location()).first() } else { n }
-    numbering("①", calc.max(1, n - start + 1))
-  })
   line-row([#meta.title#if named and has(g("funding")) { [#footnote(numbering: _ => "*", [基金项目：#g("funding")]) <suibe-author-info>] }], fs: 18pt, font: zh-strong, weight: "bold", edge: center, gap: 10pt)
   if named and has(g("funding")) { counter(footnote).update(0) }
   line-row(byline(), fs: 12pt, font: zh-serif, edge: center)
@@ -117,14 +109,18 @@
   if has(bib) or has(manual) {
     block(sticky: true, above: lead, below: lead, text(font: zh-strong, size: 12pt, weight: "bold")[参考文献])
     if has(manual) { render-bib(manual, size: 10.5pt, leading: 6pt, entry-spacing: 6pt) }
-    let entries = slots.at("bib_entries", default: ())
-    let sorted = entries.sorted(key: e => e.at("order", default: e.index))
-    let groups = sorted.filter(e => e.lang == "zh") + sorted.filter(e => e.lang != "zh")
-    if groups.len() > 0 {
-      let numbered = groups.enumerate().map(((i,e)) => e + (label: [\[#(i+1)\]],))
-      set text(size: 10.5pt)
-      oni-bib-default(mode: "hanging", entries: numbered, hanging-indent: 2em, leading: 6pt, entry-spacing: 6pt)
-    } else if not has(manual) { render-bib(bib, size: 10.5pt, leading: 6pt, entry-spacing: 6pt) }
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode: "hanging",entries:slots.bib_entries, hanging-indent: 2em, leading: 6pt, entry-spacing: 6pt)
+    }else{
+      let entries = slots.at("bib_entries", default: ())
+      let sorted = entries.sorted(key: e => e.at("order", default: e.index))
+      let groups = sorted.filter(e => e.lang == "zh") + sorted.filter(e => e.lang != "zh")
+      if groups.len() > 0 {
+        let numbered = groups.enumerate().map(((i,e)) => e + (label: [\[#(i+1)\]],))
+        set text(size: 10.5pt)
+        oni-bib-default(mode: "hanging", entries: numbered, hanging-indent: 2em, leading: 6pt, entry-spacing: 6pt)
+      } else if not has(manual) { render-bib(bib, size: 10.5pt, leading: 6pt, entry-spacing: 6pt) }
+    }
   }
   if named {
     field([作者简介：], g("author_bio"))

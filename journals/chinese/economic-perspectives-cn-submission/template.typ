@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
   let has(x)=x not in (none,[],(),"")
@@ -42,19 +43,13 @@
       ])
     })
   }
-  let foot=counter(footnote)
   let star(_)=text("*")
-  let mark(n,p)=context{
-    let first=query(footnote).find(x=>x.location().page()==p and x.numbering!=star)
-    numbering("①",if first==none{n}else{calc.max(1,n - foot.at(first.location()).first() + 1)})
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
   set footnote.entry(indent:0pt,clearance:11pt,gap:3pt)
   show footnote.entry:e=>context{
     let loc=e.note.location()
     set text(font:zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:true)
-    [#h(2em)#link(loc,if e.note.numbering==star{text("*")}else{mark(foot.at(loc).first(),loc.page())})#h(.4em)#e.note.body]
+    [#h(2em)#link(loc,numbering(e.note.numbering,..counter(footnote).at(e.note.location())))#h(.4em)#e.note.body]
   }
   set math.equation(numbering:"(1)",supplement:[式])
   set figure(gap:5pt)

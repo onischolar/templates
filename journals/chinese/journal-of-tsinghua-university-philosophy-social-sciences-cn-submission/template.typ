@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6%EF%BC%88%E4%BA%BA%E6%96%87%E7%A4%BE%E7%A7%91%EF%BC%89/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6%EF%BC%88%E4%BA%BA%E6%96%87%E7%A4%BE%E7%A7%91%EF%BC%89.csl")
   let emit-auto = other-style and slots.bib_entries.len()>0
   show:oni-academic-defaults
@@ -47,12 +48,7 @@
   }
   row(meta.title,size:18pt,font:zh-serif,bold:true,a:center,sticky:true)
   row(authorline(),size:11pt,font:zh-serif,a:center,sticky:names.len()>0)
-  set footnote(numbering:n=>{
-    let notes=query(footnote)
-    let cur=notes.at(n - 1,default:none)
-    let i=if cur==none{n}else{notes.slice(0,n).filter(x=>x.location().page()==cur.location().page()).len()}
-    if i>0 and i<=20{str.from-unicode(0x245f+i)}else{str(i)}
-  })
+  
   set footnote.entry(clearance:8pt,gap:3pt,indent:0pt,separator:line(length:35%,stroke:.5pt))
   show footnote.entry:set text(size:9pt,font:zh-serif)
   show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)

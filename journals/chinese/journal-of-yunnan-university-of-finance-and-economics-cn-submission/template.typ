@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults.with(continued:(i,last)=>if i==0 {none}else{[表#counter(figure.where(kind:table)).display()（续）]})
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let field(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:none)
@@ -42,16 +43,7 @@
     }
     pagebreak()
   }
-  let per-page(n)=context {
-    let notes=query(footnote)
-    let target=notes.at(n - 1,default:none)
-    let local=if target==none {n}else {
-      let pg=target.location().page()
-      notes.slice(0,n).filter(a=>a.location().page()==pg).len()
-    }
-    numbering("①",calc.max(local,1))
-  }
-  set footnote(numbering:per-page)
+  
   set footnote.entry(separator:line(length:30%,stroke:.4pt),clearance:7pt,gap:3pt,indent:0pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,justify:true)

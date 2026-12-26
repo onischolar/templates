@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let phd=false
   let g(k)=meta.at(k,default:"")
   let b=meta.is_blind
@@ -188,12 +189,7 @@
     }else{it}
   }
   let circ(n)=if n>=1 and n<=20{str.from-unicode(0x245f+n)}else{[（#n）]}
-  set footnote(numbering:n=>context{
-    let loc=here()
-    let first=query(footnote).find(x=>x.location().page()==loc.page())
-    let baseline=if first==none{n}else{counter(footnote).at(first.location()).first()}
-    circ(calc.max(1,n - baseline + 1))
-  })
+  
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
   set figure.caption(separator:h(.65em))

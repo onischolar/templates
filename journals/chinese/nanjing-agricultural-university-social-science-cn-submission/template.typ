@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let get(k)={let v=meta.at(k,default:"");if v==none{""}else{v}}
@@ -83,16 +84,11 @@
     align(if it.level==1{center}else{left},text(font:if it.level==2{zh-strong}else{zh-serif},size:if it.level==1{12pt}else{10.5pt},weight:if it.level==1{"bold"}else{"regular"},[#n#it.body]))
   })
   let foot=counter(footnote)
-  let mark(n,p)=context{
-    let first=query(footnote).find(x=>x.location().page()==p)
-    circ(if first==none{n}else{calc.max(1,n - foot.at(first.location()).first() + 1)})
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
   show footnote.entry:e=>context{
     let loc=e.note.location()
     set text(font:zh-serif,size:9pt)
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-    block(width:100%,[#h(2em)#link(loc,mark(foot.at(loc).first(),loc.page()))#h(.5em)#e.note.body])
+    block(width:100%,[#h(2em)#link(loc,numbering(e.note.numbering,..counter(footnote).at(e.note.location())))#h(.5em)#e.note.body])
   }
   set math.equation(numbering:"(1)",number-align:right)
   show footnote.entry:set text(font:zh-serif,size:8.5pt)

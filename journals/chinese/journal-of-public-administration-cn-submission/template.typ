@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let has(x) = x not in (none, "", [], [ ])
   let get(k) = meta.at(k, default: "")
   let slot(k) = slots.at(k, default: none)
@@ -52,15 +53,7 @@
   if named { field([基金项目：], get("funding")) }
   v(10pt)
   let fc = counter(footnote)
-  let circled(n, p) = context {
-    let first = query(footnote).find(x => x.location().page() == p)
-    let i = if first != none { calc.max(1, n - fc.at(first.location()).first() + 1) } else { n }
-    if i <= 20 { str.from-unicode(9311 + i) }
-    else if i <= 35 { str.from-unicode(12860 + i) }
-    else if i <= 50 { str.from-unicode(12941 + i) }
-    else { str(i) }
-  }
-  set footnote(numbering: n => context circled(n, here().page()))
+  
   set footnote.entry(separator: line(length: 33%, stroke: 0.4pt), clearance: 6pt, gap: 3pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: true)
@@ -128,9 +121,13 @@
   if refs.len() > 0 or has(manual) {
     block(width: 100%, above: 10pt, below: 5pt, sticky: true, text(font: zh-strong, weight: "bold")[参考文献])
     if has(manual) { manual }
-    let ordered = refs.filter(e => e.lang == "zh").sorted(key: e => e.order) + refs.filter(e => e.lang != "zh").sorted(key: e => e.order)
-    if ordered.len() > 0 {
-      oni-bib-default(mode: "hanging", entries: ordered, leading: lead, entry-spacing: lead, hanging-indent: 21pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode: "hanging",entries:slots.bib_entries, leading: lead, entry-spacing: lead, hanging-indent: 21pt)
+    }else{
+      let ordered = refs.filter(e => e.lang == "zh").sorted(key: e => e.order) + refs.filter(e => e.lang != "zh").sorted(key: e => e.order)
+      if ordered.len() > 0 {
+        oni-bib-default(mode: "hanging", entries: ordered, leading: lead, entry-spacing: lead, hanging-indent: 21pt)
+      }
     }
   }
 }

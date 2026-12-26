@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let blind=meta.is_blind
   let names=if blind {()}else{meta.authors.map(a=>a.name)}
   let g(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
@@ -94,12 +95,6 @@
         ..t.children.filter(c=>c!=a),table.hline(stroke:1.5pt))
     }
   }
-  set footnote(numbering:n=>context{
-    let all=query(footnote)
-    let ref=all.at(n - 1,default:none)
-    if ref==none{numbering("①",n)}
-    else{numbering("①",all.slice(0,n).filter(f=>f.location().page()==ref.location().page()).len())}
-  })
   show footnote.entry:set text(font:song,size:9pt)
   show footnote.entry:set par(leading:3.5pt,spacing:3.5pt,first-line-indent:0pt,justify:false)
   let section(n,t,k,empty:false)={

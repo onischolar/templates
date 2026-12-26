@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
@@ -27,12 +28,6 @@
   let lead = 2.1pt
   set text(font: zh-serif, size: 10.5pt, lang: "zh", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 21pt, all: true), leading: lead, spacing: lead, justify: true)
-  set footnote(numbering: n => context {
-    let notes = query(footnote).filter(f => f.location().page() == here().page())
-    let start = if notes.len() > 0 { counter(footnote).at(notes.first().location()).first() } else { n }
-    let ix = calc.max(1, n - start + 1)
-    if ix <= 50 { numbering("①", ix) } else { [(#ix)] }
-  })
   set footnote.entry(separator: line(length:33%,stroke:.5pt),gap:3pt,clearance:5pt)
   show footnote.entry: set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:2.1pt,spacing:2.1pt)
@@ -113,12 +108,16 @@
   if has(bib) or has(manual){
     block(width:100%,sticky:true,above:12.6pt,below:lead,align(center,text(font:zh-strong,size:10.5pt)[\[参考文献\]]))
     if has(manual){render-bib(manual,size:9pt,leading:2pt,entry-spacing:2pt)}
-    let entries=slots.at("bib_entries",default:())
-    let sorted=entries.sorted(key:e=>e.at("order",default:e.index))
-    let grouped=sorted.filter(e=>e.lang=="zh")+sorted.filter(e=>e.lang!="zh")
-    if grouped.len()>0{
-      set text(size:9pt)
-      oni-bib-default(mode:"hanging",entries:grouped.enumerate().map(((i,e))=>e+(label:[\[#(i+1)\]],)),hanging-indent:18pt,leading:2pt,entry-spacing:2pt)
-    }else if not has(manual){render-bib(bib,size:9pt,leading:2pt,entry-spacing:2pt)}
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:18pt,leading:2pt,entry-spacing:2pt)
+    }else{
+      let entries=slots.at("bib_entries",default:())
+      let sorted=entries.sorted(key:e=>e.at("order",default:e.index))
+      let grouped=sorted.filter(e=>e.lang=="zh")+sorted.filter(e=>e.lang!="zh")
+      if grouped.len()>0{
+        set text(size:9pt)
+        oni-bib-default(mode:"hanging",entries:grouped.enumerate().map(((i,e))=>e+(label:[\[#(i+1)\]],)),hanging-indent:18pt,leading:2pt,entry-spacing:2pt)
+      }else if not has(manual){render-bib(bib,size:9pt,leading:2pt,entry-spacing:2pt)}
+    }
   }
 }

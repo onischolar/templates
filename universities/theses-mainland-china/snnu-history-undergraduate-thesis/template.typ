@@ -31,6 +31,7 @@
   }
   let circles="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   set document(title:meta.title,author:authors)
   set text(font:f,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,justify:true,spacing:6pt)
@@ -134,11 +135,6 @@
   show math.equation:set par(leading:0pt)
   show footnote.entry:set text(font:f,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt)
-  set footnote(numbering:i=>context {
-    let ns=query(footnote);let a=ns.at(i - 1,default:none)
-    let j=if a==none{1}else{ns.slice(0,i).filter(q=>q.location().page()==a.location().page()).len()}
-    if j<=circles.len(){circles.at(j - 1)}else{[#j]}
-  })
   let layout(xs,appendix:false)={
     let chapter=0
     let first=if appendix{xs.position(root)}else{none}

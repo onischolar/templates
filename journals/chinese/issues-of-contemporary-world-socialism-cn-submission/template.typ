@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:),slots: (:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let nonempty(x)=x not in (none,"",[],[ ])
   let val(k)=meta.at(k,default:"")
   let item(k)=slots.at(k,default:none)
@@ -11,13 +12,6 @@
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:7pt,spacing:7pt,justify:true)
   // Determine the page of the original body anchor, rather than the rendered note.
-  let note-number(n)=context{
-    let notes=query(footnote)
-    let anchor=notes.at(n - 1,default:none)
-    let local=if anchor==none{n}else{notes.slice(0,n).filter(f=>f.location().page()==anchor.location().page()).len()}
-    numbering("①",calc.max(local,1))
-  }
-  set footnote(numbering:note-number)
   set footnote.entry(separator:line(length:28%,stroke:.5pt),indent:0pt,clearance:8pt,gap:3pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)

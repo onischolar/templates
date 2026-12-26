@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let given(x) = x not in (none, "", [], [ ])
   let info(k) = meta.at(k, default: "")
   let content(k) = slots.at(k, default: none)
@@ -48,21 +49,12 @@
   }
   // The original has its own note series on each printed page; the initial
   // unnumbered author/funding note is not part of the series.
-  let local-note(n) = context {
-    let list = query(footnote)
-    let item = list.at(n - 1, default: none)
-    let earlier = if item == none { n } else {
-      let page-id = item.location().page()
-      list.slice(0,n).filter(f => f.location().page() == page-id).len() - if metadata-notes.len() > 0 and list.first().location().page() == page-id {1} else {0}
-    }
-    numbering("①",calc.max(1,earlier))
-  }
-  set footnote(numbering: local-note)
   set footnote.entry(separator: line(length: 100%, stroke: .45pt), indent: 0pt, gap: 4pt, clearance: 9pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: true)
   middle(meta.title, 20pt, family: zh-serif, weight: "bold", after: 10pt)
   if metadata-notes.len() > 0 { footnote(numbering: _ => [], metadata-notes.join(linebreak())) }
+  counter(footnote).update(0)
   if authors.len() > 0 {
     middle(names(), 12pt)
     if unique.len() > 0 { middle([（#affiliations()）], 11pt, family: zh-fangsong) }

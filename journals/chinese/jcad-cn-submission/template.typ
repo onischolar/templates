@@ -46,7 +46,6 @@
   let issue(k,prefix,suffix)=if g(k)!=""{[#prefix#g(k)#suffix]}else{[]}
   let header=context{
     let n=here().page()
-    counter(footnote).update(0)
     let name=[计算机辅助设计与图形学学报]
     let vol=[#issue("volume",[第],[卷]) #issue("issue",[第],[期])]
     let short=if g("short_title")!=""{g("short_title")}else{meta.title}
@@ -92,6 +91,7 @@
     v(6pt)
   }
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   set document(title:meta.title,author:people.map(a=>a.name))
   let foot-h=measure(block(width:480.25pt,foot())).height
   let under=foot-h>0pt and foot-h < 150pt
@@ -141,7 +141,6 @@
     }else{t}
   }
   set math.equation(numbering:"(1)",supplement:[式],number-align:right)
-  set footnote(numbering:n=>numbering("①",n))
   set footnote.entry(separator:line(length:29mm,stroke:.5pt),clearance:4pt,gap:2pt,indent:0pt)
   show footnote.entry:set text(font:face,size:8pt,top-edge:1em,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:7.4pt,spacing:7.4pt,justify:true)

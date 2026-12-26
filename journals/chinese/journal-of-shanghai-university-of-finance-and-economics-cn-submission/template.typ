@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:),slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let has(x)=x not in (none,"",[],[ ])
   let get(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:none)
@@ -76,15 +77,6 @@
     if has(get(k)){marks.push([#label#get(k)])}
   }
   if marks.len()>0{row(marks.join(h(1em)),size:9pt)}
-  let note-num(n)=context{
-    let notes=query(footnote)
-    let current=notes.at(n - 1,default:none)
-    if current==none{numbering("①",n)}else{
-      let local=notes.slice(0,n).filter(f=>f.location().page()==current.location().page()).len()
-      numbering("①",calc.max(1,local))
-    }
-  }
-  set footnote(numbering:note-num)
   set footnote.entry(separator:line(length:35%,stroke:.5pt),indent:0pt,clearance:8pt,gap:3pt)
   show footnote.entry:set text(font:zh-serif,size:7.5pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)

@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
   let ok(x)=x not in (none,[],[ ],"",())
@@ -52,13 +53,6 @@
   let foot=counter(footnote)
   let star(_)=text("*")
   let circ(n)=if n<=20{str.from-unicode(9311+n)}else if n<=35{str.from-unicode(12860+n)}else if n<=50{str.from-unicode(12941+n)}else{str(n)}
-  set footnote(numbering:n=>{
-    let notes=query(footnote).filter(x=>x.numbering!=star)
-    let mark=notes.find(f=>foot.at(f.location()).first()==n)
-    let p=if mark==none{here().page()}else{mark.location().page()}
-    let first=notes.find(f=>f.location().page()==p)
-    circ(if first==none{n}else{calc.max(1,n - foot.at(first.location()).first() + 1)})
-  })
   set footnote.entry(separator:line(length:30%,stroke:.4pt),gap:3pt,clearance:11pt)
   show footnote.entry:set text(font:zh-fangsong,size:7.8pt,top-edge:7.8pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt)
@@ -96,7 +90,7 @@
   show heading.where(level:1):set align(center)
   show heading.where(level:1):set block(above:24pt,below:16pt)
   show heading.where(level:2):it=>pad(left:2em,it)
-  show heading.where(level:3):set text(font:zh-fangsong,size:10.3pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(font:zh-fangsong,size:10.3pt)
   show heading.where(level:3):it=>pad(left:2em,it)
   set figure(numbering:"1",gap:5pt)
   show figure:set block(above:8pt,below:8pt)
@@ -122,8 +116,12 @@
       set text(font:zh-fangsong,size:7.8pt)
       set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
       if ok(manual){manual}
-      let ordered=entries.filter(e=>e.lang!="zh")+entries.filter(e=>e.lang=="zh")
-      oni-bib-default(mode:"hanging",entries:ordered,hanging-indent:2em,leading:4pt)
+      if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+        oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:4pt)
+      }else{
+        let ordered=entries.filter(e=>e.lang!="zh")+entries.filter(e=>e.lang=="zh")
+        oni-bib-default(mode:"hanging",entries:ordered,hanging-indent:2em,leading:4pt)
+      }
     }
   }
   row(g("title_en"),size:12pt,pitch:17pt,font:latin-serif,weight:"bold",pos:center,above:15pt,below:5pt,sticky:true)

@@ -39,6 +39,7 @@
     if g("funding")!=""{v(8pt);bio-row([基金项目：],g("funding"))}
   })
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   set document(title:meta.title,author:names)
   if not blind and g("bio_only")==true{return bio()}
   let pg=context align(if calc.odd(here().page()){right}else{left},text(str(here().page()),font:face,size:9pt))
@@ -77,21 +78,13 @@
   }
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
-  let foot=counter(footnote)
-  let mark(n,where)=context{
-    let on=query(footnote).filter(k=>k.location().page()==where)
-    let base=if on.len()>0{foot.at(on.first().location()).at(0,default:n)}else{n}
-    let i=calc.max(1,n - base + 1)
-    if i<=20{str.from-unicode(9311+i)}else{str(i)}
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
   let native-entry-targets=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
   show footnote.entry:it=>context{
     show link:l=>if human and l.dest in native-entry-targets{l.body}else{l}
     show emph:e=>if human{text(e.body,style:"normal")}else{e}
     let loc=it.note.location()
     block(breakable:true,[
-      #link(loc,mark(foot.at(loc).at(0,default:1),loc.page()))#h(.65em)#it.note.body
+      #link(loc,numbering(it.note.numbering, ..counter(footnote).at(it.note.location())))#h(.65em)#it.note.body
     ])
   }
   let flatten-note(x)={

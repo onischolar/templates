@@ -2,6 +2,7 @@
 #let oni-template(meta:(:),slots:(:))={
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let two=meta.at("manuscript_kind",default:"research")=="commentary"
   let face=(..latin-serif,..zh-serif)
   let head=(..latin-serif,..zh-sans)
@@ -54,21 +55,13 @@
     align(if heading-item.level==1{center}else{left},text([#n#heading-item.body],font:if heading-item.level<=2{head}else{face},size:if heading-item.level==1{size+2pt}else{size},weight:if heading-item.level<=2{"bold"}else{"regular"}))
   })
   let foot=counter(footnote)
-  let mark(n,p)=context{
-    let start=query(footnote).find(x=>x.location().page()==p)
-    let k=if start==none{n}else{calc.max(1,n - foot.at(start.location()).first()+1)}
-    if k<=20{str.from-unicode(9311+k)}
-    else if k<=35{str.from-unicode(12860 + k)}
-    else if k<=50{str.from-unicode(12941 + k)}else{str(k)}
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
   let native=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
   show footnote.entry:e=>context{
     let loc=e.note.location()
     set text(font:(..latin-serif,..zh-fangsong),size:10.5pt)
     set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
     show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
-    block([#link(loc,mark(foot.at(loc).first(),loc.page()))#h(.55em)#e.note.body])
+    block([#link(loc,numbering(e.note.numbering,..counter(footnote).at(e.note.location())))#h(.55em)#e.note.body])
   }
   let flatten(b)={
     if b.func()==footnote{flatten(b.body)}

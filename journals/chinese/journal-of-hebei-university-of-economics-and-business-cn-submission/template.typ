@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let m(key)=meta.at(key,default:"")
   let s(key)=slots.at(key,default:none)
@@ -53,13 +54,6 @@
   let codes=(("classification","中图分类号"),("document_code","文献标识码")).filter(((key,label))=>has(m(key)))
   if codes.len()>0 {line(codes.map(((key,label))=>[#text(font:zh-strong)[#label：]#m(key)]).join([　　]),size:10pt)}
   let front-note=notes.len()>0
-  let note-number(n)=context {
-    let items=query(footnote).slice(if front-note {1}else{0})
-    let el=items.at(n - 1,default:none)
-    let own=if el==none {n}else{items.slice(0,n).filter(f=>f.location().page()==el.location().page()).len()}
-    if own<=50 {numbering("①",calc.max(own,1))}else{[(#own)]}
-  }
-  set footnote(numbering:note-number)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set heading(numbering:(..args)=>{

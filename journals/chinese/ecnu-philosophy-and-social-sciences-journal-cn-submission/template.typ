@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let named=not meta.at("is_blind",default:false)
   let a=if named{meta.at("authors",default:())}else{()}
   let val(k)=meta.at(k,default:none)
@@ -101,13 +102,7 @@
   show figure.caption:set align(center)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
   set table(stroke:(x:none,y:.5pt),align:center,inset:(x:3pt,y:3pt))
-  set footnote(numbering:n=>context{
-    let all-notes = query(footnote)
-    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
-    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
-    let prior = all-notes.filter(f => f.location().page() < anchor-page).len()
-    numbering("①",calc.max(1,n - prior))
-  })
+  
   set footnote.entry(clearance:6pt,gap:4pt,indent:0pt,separator:line(length:30%,stroke:.45pt))
   show footnote.entry:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)

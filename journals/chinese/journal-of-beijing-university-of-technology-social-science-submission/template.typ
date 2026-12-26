@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("1"))
   let figure-layout(p)={
     let caps=block(width:100%,sticky:p.above,above:if p.above{0pt}else{4pt},below:if p.above{6pt}else{0pt},{
       set text(font:if p.above{zh-strong}else{zh-serif},size:9pt,weight:if p.above{"bold"}else{"regular"})
@@ -60,22 +61,11 @@
   }
   show footnote.entry:set text(size:9pt,font:zh-serif)
   show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
-  let mark(n)=context {
-    let notes=query(footnote)
-    let this=notes.at(n - 1,default:none)
-    if this==none{str(n)}
-    else{
-      let page=this.location().page()
-      let meta-locs=query(<bjut-journal-metadata-note>).map(x=>x.location())
-      let count=notes.slice(0,n).filter(x=>x.location().page()==page and x.location() not in meta-locs).len()
-      if count>0{str(count)}else{[]}
-    }
-  }
-  set footnote(numbering:mark)
-  let first-note=if info.len()>0{[#footnote(numbering:_=>[],info.join(parbreak()))<bjut-journal-metadata-note>]}
+  let first-note=if info.len()>0{[#footnote(numbering:_=>[],info.join(parbreak()))]}
   // The official title begins approximately 120 pt from the A4 top edge.
   v(36pt)
   row([#meta.title#first-note],size:22pt,font:zh-strong,bold:true,a:center,sticky:true,space:16pt)
+  counter(footnote).update(0)
   if has(f("subtitle")){row([——#f("subtitle")],font:zh-sans,size:12pt,a:center,sticky:true)}
   row(authorline(),size:12pt,font:zh-fangsong,a:center,sticky:names.len()>0)
   let u=unitline()

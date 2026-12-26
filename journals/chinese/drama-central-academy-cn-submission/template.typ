@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
   let has(x)=x not in (none,[],[ ],"",())
@@ -26,18 +27,6 @@
   let hasbio=infos.len()>0
   let fund=if named{g("funding")}else{""}
   let hasfund=has(fund)
-  let circ(n)=if n<=20{str.from-unicode(9311+n)}else if n<=35{str.from-unicode(12860+n)}else if n<=50{str.from-unicode(12941+n)}else{str(n)}
-  // Printed note numbers restart on the marker's page, not the page holding its continuation.
-  let restart(n)=context{
-    let all=query(footnote)
-    let mark=all.find(f=>counter(footnote).at(f.location()).first()==n)
-    if mark==none{circ(n)}else{
-      let pg=mark.location().page()
-      let previous=all.filter(f=>f.location().page()==pg and counter(footnote).at(f.location()).first()<=n)
-      let adjustment=if hasbio and all.len()>0 and all.first().location().page()==pg{if hasfund{0}else{-1}}else{0}
-      circ(calc.max(1,previous.len()+adjustment))
-    }
-  }
   let row(c,fs:10.5pt,font:face,weight:"regular",pos:left,above:5.5pt,below:5.5pt,pitch:16pt)=block(width:100%,above:above,below:below,{
     set text(font:font,size:fs,weight:weight,top-edge:fs,bottom-edge:0pt)
     set par(first-line-indent:0pt,justify:pos==left,leading:calc.max(2pt,pitch - fs),spacing:5.5pt)
@@ -47,7 +36,6 @@
   set page(width:185mm,height:260mm,margin:(x:30mm,top:34mm,bottom:21mm),numbering:"1",number-align:center+bottom,footer-descent:16pt)
   set text(font:face,size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:5.5pt,spacing:21.5pt,justify:true)
-  set footnote(numbering:restart)
   set footnote.entry(separator:line(length:80pt,stroke:.5pt),gap:5pt,clearance:10pt,indent:0pt)
   show footnote.entry:set text(size:9pt,font:face,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:true)

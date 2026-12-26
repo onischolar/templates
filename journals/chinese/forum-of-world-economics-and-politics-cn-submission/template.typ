@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
+ set footnote(numbering: page-footnotes("①"))
  let get(k,default:"")=meta.at(k,default:default)
  let has(k)=slots.at(k,default:none) not in (none,[],[ ],"")
  let a=if meta.is_blind{()}else{meta.authors}
@@ -45,12 +46,6 @@
  if has("abstract"){field([摘　要],slots.abstract,font:kai)}
  if meta.keywords_list.len()>0{field([关键词],meta.keywords_list.join("　"),font:kai)}
  v(7pt)
- set footnote(numbering:i=>{
-  let ns=query(footnote)
-  let f=ns.at(i - 1,default:none)
-  let j=if f==none{1}else{ns.slice(0,i).filter(q=>q.location().page()==f.location().page()).len()}
-  if j<=20{str.from-unicode(0x245f+j)}else{str(j)}
- })
  set footnote.entry(separator:line(length:30%,stroke:.45pt),clearance:10pt,gap:3pt,indent:0pt)
  show footnote.entry:set text(size:7.8pt,top-edge:7.8pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
@@ -85,7 +80,7 @@
   let manual=slots.at("bib_manual", default: none)
   render-bib(manual,size:8.2pt,leading:5pt,entry-spacing:5pt)
   let ordered=entries.sorted(key:e=>(if e.lang=="zh"{0}else{1},e.at("order",default:e.index)))
-  if ordered.len()>0{render-bib(oni-bib-default(mode:"hanging",entries:ordered.enumerate().map(((i,e))=>(..e,label:[\[#(i+1)\]]))),size:8.2pt,leading:5pt,entry-spacing:5pt)}
+  if ordered.len()>0{render-bib(oni-bib-default(mode:"hanging",entries:if entries.any(e=>e.label!=none){entries}else{ordered.enumerate().map(((i,e))=>(..e,label:[\[#(i+1)\]]))}),size:8.2pt,leading:5pt,entry-spacing:5pt)}
  }
  if has("abstract-en") or get("title_en")!=""{
   block(width:100%,above:lead,below:lead,{

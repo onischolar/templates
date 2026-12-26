@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
   let has(v)=v not in ("",none,[],())
@@ -22,16 +23,11 @@
   set par(first-line-indent:(amount:2em,all:true),leading:5.1pt,spacing:5.1pt,justify:true)
   let fc=counter(footnote)
   let circ(n)=if n<=50{numbering("①",n)}else{str(n)}
-  let mark(n,p)=context{
-    let first=query(footnote).find(x=>x.location().page()==p)
-    circ(if first==none{n}else{calc.max(1,n - fc.at(first.location()).first()+1)})
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
   show footnote.entry:e=>context{
     let loc=e.note.location()
     set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
-    block(width:100%,[#link(loc,mark(fc.at(loc).first(),loc.page()))#h(.5em)#e.note.body])
+    block(width:100%,[#link(loc,numbering(e.note.numbering,..counter(footnote).at(e.note.location())))#h(.5em)#e.note.body])
   }
   set footnote.entry(indent:0pt,clearance:12pt,gap:4pt,separator:line(length:35mm,stroke:.4pt))
   row(meta.title,font:zh-serif,size:18pt,weight:"bold",pos:center,above:8pt,below:8pt,sticky:true)

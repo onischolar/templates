@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let m(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
@@ -9,21 +10,10 @@
   let named = not meta.is_blind
   let people = if named { meta.authors } else { () }
   let star(_) = text("*")
-  let page-mark(n) = context {
-    let notes = query(footnote)
-    let current = notes.at(n - 1, default: none)
-    if current == none { numbering("①", n) }
-    else {
-      let page = current.location().page()
-      let peers = notes.slice(0,n).filter(e => e.location().page() == page and e.numbering != star)
-      numbering("①", calc.max(1, peers.len()))
-    }
-  }
   set document(title: meta.title, author: people.map(a => a.name))
   set page(paper: "a4", margin: 25mm, numbering: "1", number-align: bottom + center)
   set text(font: zh-serif, size: 10.5pt, lang: "zh", top-edge: 10.5pt, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 2em, all: true), leading: 7.9pt, spacing: 7.9pt, justify: true)
-  set footnote(numbering: page-mark)
   set footnote.entry(separator: line(length: 38%, stroke: .4pt), indent: 0pt, gap: 3pt, clearance: 8pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt, top-edge: 9pt, bottom-edge: 0pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt, justify: true)
@@ -35,6 +25,7 @@
     })
   }
   front([#meta.title#if named and has(m("funding")) { footnote(numbering: star, m("funding")) }], size: 20pt, font: zh-strong, weight: "bold", where: center, sticky: true)
+  counter(footnote).update(0)
   if people.len() > 0 { front(people.map(a => a.name).join("　"), font: zh-kai, size: 12pt, where: center, sticky: true) }
   if has(s("abstract")) { front([#strong[【内容提要】]#s("abstract")], font: zh-kai) }
   if meta.keywords_list.len() > 0 { front([#strong[【关键词】]#meta.keywords_list.join("；")], font: zh-kai) }

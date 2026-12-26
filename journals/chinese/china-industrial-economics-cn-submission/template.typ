@@ -18,23 +18,17 @@
   }
   let field(label,key,private:false)=if m(key)!="" and not (private and blind){lineblock([#label #m(key)])}
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   set document(title:meta.title,author:authors.map(x=>x.name))
   let margins=(210mm - 42*size)/2
   set page(paper:"a4",margin:(x:margins,y:25mm),header:none,footer:none)
   set text(font:cn,size:size,top-edge:1em,bottom-edge:0pt,lang:"zh")
   set par(first-line-indent:(amount:2em,all:true),leading:pitch - size,spacing:pitch - size,justify:true)
   let circle="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()
-  let local-note(f)={
-    let loc=f.location()
-    let n=query(selector(footnote).before(loc,inclusive:true)).filter(it=>it.location().page()==loc.page()).len()
-    circle.at(n - 1,default:"("+str(n)+")")
-  }
-  set footnote(numbering:_=>[])
-  show footnote:f=>context [#super(local-note(f))#f]
   show footnote.entry:e=>context {
     set text(size:9pt)
     set par(leading:4pt,spacing:4pt,first-line-indent:0pt)
-    [#local-note(e.note) #e.note.body]
+    [#link(e.note.location(),numbering(e.note.numbering,..counter(footnote).at(e.note.location()))) #e.note.body]
   }
   lineblock(meta.title,fs:18pt,font:cn,weight:"bold",edge:center)
   if authors.len()>0{lineblock(authors.map(x=>x.name).join("，"),edge:center)}

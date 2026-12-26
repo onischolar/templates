@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[])
@@ -36,14 +37,6 @@
     labels((([中图分类号：],g("clc")),([论 文 编 号：],number)),width:30mm)
     if g("classification")!=""{parbreak();[密级：#g("classification")]}
   }
-  let notes(n)=context{
-    let all-notes=query(footnote)
-    let anchor=all-notes.find(f=>counter(footnote).at(f.location()).first()==n)
-    let anchor-page=if anchor==none{here().page()}else{anchor.location().page()}
-    let page-notes=all-notes.filter(f=>f.location().page()==anchor-page)
-    let pos=page-notes.position(f=>counter(footnote).at(f.location()).first()==n)
-    numbering("①",if pos==none{n}else{pos+1})
-  }
   let continued=(page,last)=>if page>0{context{
     let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
     if f!=none and f.caption!=none{
@@ -67,7 +60,7 @@
   set document(title:meta.title,author:names)
   set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),justify:true,leading:6pt,spacing:6pt)
-  set footnote(numbering:notes)
+  
   set footnote.entry(indent:0pt,gap:.5em)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:0pt,hanging-indent:1.5em)

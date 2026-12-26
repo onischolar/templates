@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  set footnote(numbering: page-footnotes("①"))
   // Preserve a manuscript heading label when applying the required heading layout.
   let labelled-heading(old, replacement) = {
     let tag = old.at("label", default: none)
@@ -157,13 +158,6 @@
     }
     piece(part, calc.max(1, idx))
   }
-  set footnote(numbering: n => context {
-    let q = query(footnote)
-    if n > 0 and n <= q.len() {
-      let p = q.at(n - 1).location().page()
-      numbering("①", q.slice(0,n).filter(x => x.location().page() == p).len())
-    } else { numbering("①", n) }
-  })
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, justify: true)
   display(slots.body)

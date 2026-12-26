@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let named=not meta.is_blind
   let authors=if named {meta.authors}else{()}
   let val(k)=meta.at(k,default:none)
@@ -40,15 +41,6 @@
   let jel=if present(val("jel")) {val("jel").split(";").filter(present)}else{()}
   set page(width:184mm,height:260mm,margin:(x:20mm,y:19mm),header:none,footer:none)
   set document(title:meta.title,author:authors.map(x=>x.name))
-  set footnote(numbering:i=>context {
-    let notes=query(footnote)
-    let src=notes.at(i - 1,default:none)
-    let start=if band.len()>0 {1}else{0}
-    let local=if src==none or i<=start {1}else{
-      notes.slice(start,i).filter(n=>n.location().page()==src.location().page()).len()
-    }
-    numbering("①",local)
-  })
   show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   set heading(numbering:(..ns)=>{
@@ -88,10 +80,10 @@
   if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
     section([参考文献：])
     flow((slots.at("bib_manual", default: none)),font:zh-serif,sz:9pt,advance:13.5pt)
-    for (idx,e) in slots.bib_entries.sorted(key:e=>e.at("order",default:e.index)).enumerate() {
+    for (idx,e) in (if slots.bib_entries.any(e=>e.label!=none){slots.bib_entries}else{slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))}).enumerate() {
       flow(block(width:100%,inset:(left:16pt),below:4.5pt,{
         set par(first-line-indent:(amount:-16pt,all:true))
-        [#if e.target!=none {[#metadata(none)#label(e.target)]}#(idx+1). #e.body]
+        [#if e.target!=none {[#metadata(none)#label(e.target)]}#if e.label!=none{e.label}else{[#(idx+1).]} #e.body]
       }),font:if e.lang=="zh" {zh-serif}else{latin-serif},sz:9pt,advance:13.5pt,locale:if e.lang=="zh" {"zh"}else{"en"})
     }
   }

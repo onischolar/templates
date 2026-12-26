@@ -35,6 +35,7 @@
   let fmt(loc)=if on-body(loc){"1"}else{"I"}
   let folio=context if not blank(here()){cen(counter(page).display(fmt(here())),n:9pt,font:latin-serif)}
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
@@ -183,12 +184,6 @@
   show math.equation:set par(leading:0pt)
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
-  set footnote(numbering:i=>context {
-    let ns=query(footnote)
-    let n=ns.at(i - 1,default:none)
-    let j=if n==none{1}else{ns.slice(0,i).filter(x=>x.location().page()==n.location().page()).len()}
-    if j<=20{("①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()).at(j - 1)}else{str(j)}
-  })
   let reset()={
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
   }

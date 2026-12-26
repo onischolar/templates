@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let blind = meta.is_blind
   let has(x) = x not in (none, "", [], ())
   let g(k) = {let v=meta.at(k,default:"");if v==none{""}else{v}}
@@ -189,15 +190,6 @@
   show figure.caption:set align(center)
   show figure.caption:set text(font:zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   show figure.caption:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
-  set footnote(numbering:n=>context {
-    let q=query(footnote).filter(f=>f.numbering != none)
-    let x=q.at(n - 1,default:none)
-    if x==none {str(n)} else {
-      let pp=x.location().page()
-      let ix=q.slice(0,n).filter(f=>f.location().page()==pp).len()
-      if ix in range(1,21){("①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()).at(ix - 1)}else{str(ix)}
-    }
-  })
   show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(leading:3pt,spacing:3pt,first-line-indent:0pt,hanging-indent:1.5em,justify:true)
   show table:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)

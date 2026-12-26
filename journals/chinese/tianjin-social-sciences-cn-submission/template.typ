@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures.with(layout: p => {
     let cap = block(width: 100%, sticky: p.above, below: if p.above {5pt} else {0pt}, above: if p.above {0pt} else {5pt}, {
       set text(font: zh-serif, size: 10.5pt, top-edge: 10.5pt, bottom-edge: 0pt)
@@ -50,15 +51,6 @@
     pagebreak(weak: true)
   }
   // Native notes use a physical-page-local ordinal while retaining their semantic links.
-  let note-num(n) = context {
-    let notes = query(footnote)
-    let target = notes.at(n - 1, default: none)
-    if target == none { numbering("①", n) } else {
-      let pg = target.location().page()
-      numbering("①", calc.max(1, notes.slice(0, n).filter(f => f.location().page() == pg).len()))
-    }
-  }
-  set footnote(numbering: note-num)
   set footnote.entry(separator: line(length: 35%, stroke: .5pt), clearance: 8pt, gap: 4pt, indent: 0pt)
   show footnote.entry: set text(font: zh-serif, size: 10pt, top-edge: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt, justify: false)

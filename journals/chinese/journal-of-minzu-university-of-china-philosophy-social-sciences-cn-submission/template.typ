@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+    set footnote(numbering: page-footnotes("①"))
   let used(x) = x not in (none, "", [], [ ])
   let val(k) = meta.at(k, default: "")
   let slot(k) = slots.at(k, default: none)
@@ -89,13 +90,6 @@
         else{notes}
       }
     }
-    let page-count(n)=context{
-      let all=query(footnote)
-      let f=all.at(n - 1,default:none)
-      let i=if f==none{n}else{all.slice(0,n).filter(x=>x.location().page()==f.location().page()).len()}
-      numbering("①",calc.max(i,1))
-    }
-    set footnote(numbering:page-count)
     set footnote.entry(separator:line(length:42%,stroke:.5pt),clearance:9pt,indent:0pt,gap:3pt)
     show footnote.entry:set text(font:zh-serif,size:9pt)
     show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)

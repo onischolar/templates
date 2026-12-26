@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let valid(x)=x not in (none,"",[],[ ])
@@ -19,15 +20,6 @@
     align(where,c)
   })
   // Reset footnote signs on each page, preserving native footnote anchors and entry rendering.
-  let note-number(n)=context {
-    let notes=query(footnote)
-    let this=notes.at(n - 1,default:none)
-    let index=if this==none {n} else {
-      notes.slice(0,n).filter(f=>f.location().page()==this.location().page()).len()
-    }
-    numbering("①",calc.max(1,index))
-  }
-  set footnote(numbering:note-number)
   set footnote.entry(separator:line(length:38%,stroke:.45pt),indent:0pt,clearance:9pt,gap:3pt)
   show footnote.entry:set text(font:zh-serif,size:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt,justify:true)
@@ -51,7 +43,7 @@
   show heading:set text(font:zh-serif,size:12pt)
   show heading.where(level:1):set align(center)
   show heading.where(level:2):set text(size:10.5pt,weight:"bold")
-  show heading.where(level:3):set text(size:10.5pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10.5pt)
   show heading:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
   show heading:set block(above:6pt,below:6pt,sticky:true)
   set figure(numbering:"1")

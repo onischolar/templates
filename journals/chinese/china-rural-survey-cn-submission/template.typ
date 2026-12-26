@@ -2,6 +2,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let get(k)=meta.at(k,default:"")
   let cn=zh-serif+latin-serif
   let hei=zh-sans+latin-serif
@@ -16,7 +17,7 @@
     set text(font:kai)
     [#text(font:hei,label)#body]
   })
-  set footnote(numbering:"①")
+  
   set footnote.entry(indent:0pt,gap:4pt,clearance:5pt)
   show footnote.entry:set text(size:9.5pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt,justify:false)
@@ -24,7 +25,7 @@
     let loc=it.note.location()
     let later=query(selector(footnote).after(loc,inclusive:false)).any(n=>n.location().page()==loc.page())
     let line=block(width:100%,{
-      link(loc,numbering("①",..counter(footnote).at(loc)))
+      link(loc,numbering(it.note.numbering,..counter(footnote).at(it.note.location())))
       h(2em)
       it.note.body
     })
@@ -34,7 +35,7 @@
   set page(paper:"a4",margin:(left:25.5mm,right:31.5mm,top:36mm,bottom:33mm),
     header-ascent:2.6mm,footer-descent:1mm,
     header:context{
-      counter(footnote).update(0)
+
       let p=counter(page).get().first()
       if p==1{
         if get("issue")!=""{move(dy:2.5pt,align(right,text(font:hei,size:9pt,get("issue"))))}

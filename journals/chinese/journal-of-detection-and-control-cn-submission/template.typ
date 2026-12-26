@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures.with(translated:(table:[Table],image:[Fig.]))
   let get(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:none)
@@ -42,6 +43,7 @@
     align(where,c)
   })
   row([#meta.title#if notes.len()>0{footnote(numbering:"*",notes.join(linebreak()))}],fs:18pt,face:zh-strong,where:center,weight:"bold")
+  counter(footnote).update(0)
   if authors.len()>0{row(author-names(),fs:12pt,face:zh-kai,where:center)}
   if units.len()>0{row([（#addresses()）],fs:10.5pt,where:center)}
   if has(slot("abstract")){row([#strong[摘要：]#slot("abstract")])}
@@ -57,14 +59,6 @@
   show heading:set par(first-line-indent:0pt,leading:5.25pt,justify:false)
   show heading:set block(above:5.25pt,below:5.25pt,sticky:true)
   show heading:h=>align(left,h)
-  set footnote(numbering:n=>{
-    let fnotes=query(footnote)
-    let current=fnotes.at(n - 1,default:none)
-    let i=if current==none{n}else{
-      fnotes.slice(if notes.len()>0{1}else{0},n).filter(f=>f.location().page()==current.location().page()).len()
-    }
-    if i>0 and i<=20{str.from-unicode(0x245f+i)}else{str(i)}
-  })
   set figure(numbering:"1",gap:5pt)
   set figure.caption(separator:h(.5em))
   show figure.caption:set text(size:9pt)

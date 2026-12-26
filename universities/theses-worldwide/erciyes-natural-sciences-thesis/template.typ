@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes(n => "*" * n))
   let value(k,d:"")={let v=meta.at(k,default:d);if v==none{d}else{str(v)}}
   let get(k)=slots.at(k,default:none)
   let present(k)=get(k) not in (none,[])
@@ -183,16 +184,7 @@
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:1.8pt,spacing:1.8pt)
   set math.equation(numbering:n=>[(#heading-counter.get().first().#n)],supplement:[Denklem])
   // Academic notes use a page-local series of stars; evaluate at the numbered note's actual location.
-  let fn-star(n)=context{
-    let fs=query(footnote)
-    let pos=fs.at(n - 1,default:none)
-    if pos==none{"*"}else{
-      let p=pos.location().page()
-      let count=fs.slice(0,n).filter(f=>f.location().page()==p).len()
-      str("*")*count
-    }
-  }
-  set footnote(numbering:fn-star)
+  
   show footnote:set super(typographic:false,baseline:0pt,size:1em)
   show footnote.entry:set super(typographic:false,baseline:0pt,size:1em)
   show footnote.entry:e=>{show super:x=>x+h(.5em);e}

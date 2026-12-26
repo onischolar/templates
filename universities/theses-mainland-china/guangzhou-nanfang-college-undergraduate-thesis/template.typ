@@ -14,14 +14,6 @@
     set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:0pt)
     text(t,font:font,size:size,weight:if bold{"bold"}else{"regular"})
   }))
-  let note-mark(n)={
-    let all-notes=query(footnote)
-    let anchor=all-notes.find(f=>counter(footnote).at(f.location()).first()==n)
-    let anchor-page=if anchor==none{here().page()}else{anchor.location().page()}
-    let same=all-notes.filter(f=>f.location().page()==anchor-page)
-    let k=same.position(f=>counter(footnote).at(f.location()).first()==n)
-    numbering("①",if k==none{n}else{k+1})
-  }
   let continued=(page,last)=>if page>0{context{
     let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
     if f!=none{
@@ -30,6 +22,7 @@
     }
   }}
   show:oni-academic-defaults.with(continued:continued)
+  set footnote(numbering: page-footnotes("①"))
   show:oni-figures.with(layout:p=>{
     p.words
     if p.above{
@@ -175,13 +168,12 @@
   show table:set text(font:zh-serif,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:3pt,spacing:0pt)
   set math.equation(supplement:[式],numbering:x=>[（#num(x)）],number-align:right)
-  set footnote(numbering:note-mark)
   set footnote.entry(indent:0pt)
   show footnote.entry:it=>context{
     let l=it.note.location()
     set text(font:zh-serif,size:10.5pt)
     set par(first-line-indent:0pt,hanging-indent:1.5em,leading:3pt,spacing:0pt)
-    [#link(l,note-mark(counter(footnote).at(l).first()))#h(.5em)#it.note.body]
+    [#link(l,numbering(it.note.numbering, ..counter(footnote).at(it.note.location())))#h(.5em)#it.note.body]
   }
   let numeric=g("style") in (none,"","china-national-standard-gb-t-7714-2015-numeric")
   show link:it=>{

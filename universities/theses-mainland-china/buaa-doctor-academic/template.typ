@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let get(k, default: "") = meta.at(k, default: default)
   let private(k) = if meta.is_blind { "" } else { get(k) }
   let hide-name = meta.is_blind and get("suppress_brand") == true
@@ -127,13 +128,7 @@
     }
     it
   }
-  set footnote(numbering: n => context {
-    let q = query(footnote)
-    if n > 0 and n <= q.len() {
-      let p = q.at(n - 1).location().page()
-      numbering("①", q.slice(0, n).filter(x => x.location().page() == p).len())
-    } else { numbering("①", n) }
-  })
+  
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(leading: 1.8pt, spacing: 1.8pt, hanging-indent: 1.5em, first-line-indent: 0pt, justify: true)
   set footnote.entry(indent: 0pt, gap: 0.5em)

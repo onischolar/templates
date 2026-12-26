@@ -2,6 +2,7 @@
 #let oni-template(meta:(:),slots:(:))={
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%94%BF%E6%B2%BB%E5%AD%A6%E7%A0%94%E7%A9%B6/%E6%94%BF%E6%B2%BB%E5%AD%A6%E7%A0%94%E7%A9%B6.csl")
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let authors=if meta.is_blind{()}else{meta.authors}
   let get(k)=meta.at(k,default:"")
   let fmt(x,s:10pt,f:zh-serif,w:"regular")=text(x,font:f,size:s,weight:w)
@@ -30,26 +31,16 @@
       else{plain(pad(left:2em,fmt([#b#h.body],f:zh-sans)))})
   }
   let circ(n)=if n<=20{str.from-unicode(9311+n)}else{str(n)}
-  let restart(n)=context{
-    let notes=query(footnote)
-    let current=notes.at(n - 1,default:none)
-    if current==none{circ(n)}else{
-      let p=current.location().page()
-      let count=notes.slice(0,n).filter(x=>x.location().page()==p).len()
-      circ(calc.max(1,count - (if hasstar and notes.first().location().page()==p{1}else{0})))
-    }
-  }
-  set footnote(numbering:restart)
   set footnote.entry(gap:3pt,indent:1em)
   let native=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
   show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
   show footnote.entry:e=>context{
     let loc=e.note.location()
     let n=counter(footnote).at(loc).first()
-    let mark=if hasstar and n==1{text("*")}else{restart(n)}
+    let mark=numbering(e.note.numbering,..counter(footnote).at(e.note.location()))
     set text(font:zh-serif,size:8pt)
     set par(first-line-indent:0pt,leading:4.8pt,spacing:4.8pt)
-    block([#link(loc,mark)#h(.6em)#e.note.body])
+    block([#link(loc,numbering(e.note.numbering,..counter(footnote).at(e.note.location())))#h(.6em)#e.note.body])
   }
   let flatten(b)={
     if b.func()==footnote{flatten(b.body)}

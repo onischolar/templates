@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:),slots: (:)) = {
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({[（续）];v(4pt)})},repeat-caption:true)
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
@@ -12,15 +13,6 @@
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:bottom+right)
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:9.6pt,spacing:9.6pt,justify:true)
-  set footnote(numbering:n=>context{
-    let all-notes=query(footnote)
-    let anchor=all-notes.find(f=>counter(footnote).at(f.location()).first()==n)
-    let anchor-page=if anchor==none{here().page()}else{anchor.location().page()}
-    let on-page=all-notes.filter(f=>f.location().page()==anchor-page)
-    let first=if on-page.len()>0{counter(footnote).at(on-page.first().location()).first()}else{n}
-    let local=calc.max(1,n - first + 1)
-    if local<=50{numbering("①",local)}else{numbering("1",local)}
-  })
   set footnote.entry(separator:line(length:45mm,stroke:.5pt),clearance:8pt,gap:3pt)
   show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)

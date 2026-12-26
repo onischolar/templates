@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let preserve-heading(old, new) = {
     let tag = if old == none { none } else { old.at("label", default: none) }
     if tag == none { new } else { [#new#tag] }
@@ -161,13 +162,7 @@
   set page(..dims,header:header,header-ascent:10mm,footer:folio("1"),footer-descent:10mm,numbering:none)
   counter(page).update(1);[#metadata(none)<upc-body>]
   show footnote.entry:set text(size:10.5pt)
-  set footnote(numbering:n=>context{
-    let entries=query(footnote)
-    let at=entries.at(n - 1,default:none)
-    let first=if at!=none{entries.position(e=>e.location().page()==at.location().page())}else{0}
-    let i=n - if first==none{0}else{first}
-    if i<=20{str.from-unicode(0x2460 + i - 1)}else{str(i)}
-  })
+  
   set figure(gap:5.5pt)
   set figure.caption(separator:h(.65em))
   show figure.caption:set text(font:face,size:10.5pt,weight:"bold")

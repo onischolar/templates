@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let has(k)=s(k) not in (none,[])
@@ -59,16 +60,6 @@
     if g("corresponding_author")!=""{[#text(font:zh-sans)[通讯作者：]#g("corresponding_author")]},
     if has("acknowledgements"){[#text(font:zh-sans)[致谢：]#s("acknowledgements")]}).filter(x=>x!=none)
   }
-  let fnum(n)=context{
-    let all=query(footnote)
-    let note=all.at(n - 1,default:none)
-    if note==none{numbering("①",n)}else{
-      let page=note.location().page()
-      let count=all.slice(0,n).filter(x=>x.location().page()==page).len()
-      numbering("①",calc.max(1,count - (if notes.len()>0 and all.first().location().page()==page{1}else{0})))
-    }
-  }
-  set footnote(numbering:fnum)
   set footnote.entry(separator:line(length:35%,stroke:.4pt),gap:2pt,clearance:9pt)
   show footnote.entry:set text(font:zh-kai,size:8.83pt,top-edge:8.83pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4.3pt,spacing:4.3pt)
@@ -80,6 +71,7 @@
     }))
   full([#meta.title#if notes.len()>0{footnote(numbering:_=>if g("funding")!=""{"*"}else{[]},notes.join(linebreak()))}],
     size:22.5pt,weight:"bold",where:center,gap:16pt,stick:true)
+  counter(footnote).update(0)
   if authors.len()>0{
     full(name-line(),font:zh-kai,size:13.68pt,where:center,gap:13pt,stick:true)
     if unit-line!=[]{full(unit-line,font:zh-kai,where:center,gap:12pt,stick:true)}

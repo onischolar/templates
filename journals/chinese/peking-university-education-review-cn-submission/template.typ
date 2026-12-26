@@ -1,7 +1,26 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  // Truncate the running title at a full Latin word; CJK grapheme boundaries remain valid.
+  let short-word(v, n, suffix: "") = {
+    let c = v.clusters()
+    if c.len() <= n { return v }
+    let word = regex("[\\p{Latin}\\p{N}\\p{M}]")
+    let k = calc.max(0, n)
+    let boundary = k
+    if k > 0 and c.at(k - 1).match(word) != none and c.at(k).match(word) != none {
+      while k > 0 and c.at(k - 1).match(word) != none { k -= 1 }
+    }
+    while k > 0 and c.at(k - 1).match(regex("^\\s$")) != none { k -= 1 }
+    if k == 0 {
+      // An overlong initial token is omitted rather than split.
+      let rest = c.slice(boundary).join("").replace(regex("^\\S+\\s*"), "")
+      if rest != "" and rest != v { short-word(rest, n, suffix: suffix) } else { "" }
+    } else { c.slice(0, k).join("") + suffix }
+  }
+
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let g(k)=meta.at(k,default:"")
@@ -22,7 +41,7 @@
     c
   }))
   let running=if has(g("running_title")){g("running_title")}else{meta.title}
-  let short=if running.clusters().len()>28{running.clusters().slice(0,27).join()+"…"}else{running}
+  let short=if running.clusters().len()>28{short-word(running,27,suffix:"…")}else{running}
   let year=if has(g("year")){[ #g("year") 年]}else{[]}
   let vol-issue=if has(g("volume")) and has(g("issue")){[第 #g("volume") 卷第 #g("issue") 期]}else{[]}
   set page(width:186mm,height:261mm,margin:(x:30.5mm,top:103.6pt,bottom:60.4pt),header-ascent:13.5%,
@@ -59,16 +78,6 @@
   show heading.where(level:3):set text(font:zh-serif,size:fs,weight:"bold")
   // The first author/funding note has its own marker ①; explanatory notes
   // begin again at ① on their calls' page, including continued note bodies.
-  set footnote(numbering:n=>context{
-    if author-note and n==1{circle(1)}else{
-      let all-notes=query(footnote).filter(f=>not author-note or counter(footnote).at(f.location()).first()!=1)
-      let mark=all-notes.find(f=>counter(footnote).at(f.location()).first()==n)
-      let pg=if mark!=none{mark.location().page()}else{here().page()}
-      let notes=all-notes.filter(f=>f.location().page()==pg)
-      let first=if notes.len()>0{counter(footnote).at(notes.first().location()).first()}else{n}
-      circle(calc.max(1,n - first + 1))
-    }
-  })
   set footnote.entry(separator:line(length:33%,stroke:.33pt),gap:2pt,clearance:10pt)
   show footnote.entry:set text(size:7.3pt,font:zh-serif,top-edge:1em,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3.8pt,spacing:3.8pt)

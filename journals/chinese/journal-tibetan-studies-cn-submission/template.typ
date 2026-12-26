@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let get(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:none)
@@ -42,14 +43,7 @@
   show heading:set par(first-line-indent:0pt,leading:17.2pt,justify:false)
   show heading:set block(above:17.2pt,below:17.2pt,sticky:true)
   show heading:h=>if h.level==1{align(center,h)}else{align(left,block(inset:(left:2em),h))}
-  set footnote(numbering:n=>{
-    let notes=query(footnote)
-    let f=notes.at(n - 1,default:none)
-    let i=if f==none{n}else{
-      notes.slice(if funding{1}else{0},n).filter(x=>x.location().page()==f.location().page()).len()
-    }
-    if i>0 and i<=20{str.from-unicode(0x245f+i)}else{str(i)}
-  })
+  
   set figure(numbering:"1",gap:6pt)
   set figure.caption(separator:h(.5em))
   show figure.caption:set text(size:12pt)

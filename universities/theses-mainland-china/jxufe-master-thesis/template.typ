@@ -46,6 +46,7 @@ SOFTWARE.
     if n<=3{[#numbering("1.1",..v)#h(1em)]}else if n==4{[(#k)#h(.5em)]}else{circ(k)+h(.5em)}
   }
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),justify:true,leading:7.5pt,spacing:0pt)
@@ -205,11 +206,6 @@ SOFTWARE.
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:0pt)
   set math.equation(supplement:[式],number-align:right)
   show math.equation.where(block:true):set block(above:12pt,below:12pt)
-  set footnote(numbering:i=>context{
-    let nt=query(footnote);let f=nt.at(i - 1,default:none)
-    let n=if f==none{1}else{nt.slice(0,i).filter(q=>q.location().page()==f.location().page()).len()}
-    circ(n)
-  })
   show footnote.entry:set text(font:face,size:10.5pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
   show super:set text(font:latin-serif)

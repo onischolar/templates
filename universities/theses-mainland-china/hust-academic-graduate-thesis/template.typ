@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("1"))
   // Preserve the original manuscript heading label on the real semantic heading.
   let labeled(h, target:none) = if target==none {h} else {[#h#target]}
 
@@ -96,11 +97,6 @@
   if s("symbols")!=[]{section([符号说明],{set text(size:10.5pt,top-edge:1em,bottom-edge:0pt);set par(leading:5.5pt,spacing:5.5pt);s("symbols")},outlined:false)}
   pagebreak(weak:true);set page(numbering:"1",footer:footer("1"));counter(page).update(1)
   set heading(numbering:"1.1")
-  set footnote(numbering:n=>context{
-    let entries=query(footnote)
-    let ph=entries.at(n - 1,default:none)
-    if ph==none{numbering("1",n)}else{numbering("1",entries.slice(0,n).filter(e=>e.location().page()==ph.location().page()).len())}
-  })
   show figure.caption:set align(center)
   show figure.caption:set text(size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt)

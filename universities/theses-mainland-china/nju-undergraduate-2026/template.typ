@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("1"))
   let names = meta.authors.map(a => a.name)
   let id = meta.at("student_id", default: "")
   let title-en = meta.at("title_en", default: "")
@@ -69,13 +70,7 @@
   show figure.caption: set figure.caption(separator: h(1em))
   show figure.caption: set block(above: 6pt, below: 6pt)
   show table: set text(size: 10.5pt)
-  set footnote(numbering: n => context {
-    let notes = query(footnote)
-    if n > 0 and n <= notes.len() {
-      let sheet = notes.at(n - 1).location().page()
-      numbering("1", notes.slice(0, n).filter(f => f.location().page() == sheet).len())
-    } else { numbering("1", n) }
-  })
+  
   show footnote.entry: set text(size: 10.5pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 0.25em)
 

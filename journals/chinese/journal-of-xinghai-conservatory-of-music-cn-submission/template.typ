@@ -4,6 +4,7 @@
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl")
   let emit-auto = other-style and slots.bib_entries.len()>0
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
@@ -44,14 +45,6 @@
   }
   let targets = slots.bib_entries.filter(e => e.target != none).map(e => label(e.target))
   show link: it => if not other-style and it.dest in targets { it.body } else { it }
-  set footnote(numbering: n => context {
-    let all-notes = query(footnote)
-    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
-    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
-    let notes = all-notes.filter(f => f.location().page() == anchor-page)
-    let start = if notes.len() > 0 { counter(footnote).at(notes.first().location()).first() } else { n }
-    numbering("①", calc.max(1, n - start + 1))
-  })
   let notes = if named {
     (if has(g("funding")) { [基金项目：#g("funding")] }, if has(g("author_bio")) { [作者简介：#g("author_bio")] }, if has(g("correspondence")) { [通信作者：#g("correspondence")] } else if has(g("corresponding_name")) or has(g("correspondence_en")) { [通信作者：#g("corresponding_name") #g("correspondence_en")] }).filter(has)
   } else { () }

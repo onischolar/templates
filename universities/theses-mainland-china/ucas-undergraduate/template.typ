@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let names = meta.authors.map(a => a.name)
   let margins = (x: 3.17cm, y: 2.54cm)
   let val(key) = meta.at(key, default: "")
@@ -107,14 +108,7 @@
     item
   }
   let circles = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()
-  set footnote(numbering: n => context {
-    let notes = query(footnote)
-    let local = if n > 0 and n <= notes.len() {
-      let sheet = notes.at(n - 1).location().page()
-      notes.slice(0, n).filter(f => f.location().page() == sheet).len()
-    } else { n }
-    circles.at(local - 1, default: [（#local）])
-  })
+  
   show footnote.entry: set text(size: 10.5pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 0.25em)
   show outline.entry: set par(first-line-indent: 0pt)

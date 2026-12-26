@@ -2,6 +2,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k)=slots.at(k,default:[])
   let has(x)=x not in ("",[],[ ],none)
@@ -129,12 +130,6 @@
         pad(left:24pt,flat(tx(value,z:if l==1{14pt}else{12pt},f:if l==1{zh-sans}else{cn}))))
     }
   }
-  set footnote(numbering:i=>context{
-    let ns=query(footnote)
-    let n=ns.at(i - 1,default:none)
-    let on-page=if n==none{1}else{ns.slice(0,i).filter(x=>x.location().page()==n.location().page()).len()}
-    numbering("①",on-page)
-  })
   show footnote.entry:set text(font:cn,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   show figure:set align(center)
@@ -175,9 +170,13 @@
     if entries.len()>0{
       let manual=slots.at("bib_manual", default: none)
       if has(manual){render-bib(manual,size:12pt,leading:10pt,entry-spacing:10pt);parbreak()}
+      if entries.any(e=>e.label!=none){
+        oni-bib-default(mode:"hanging",entries:entries,leading:10pt,entry-spacing:10pt)
+      }else{
       let is-cn=e=>e.at("lang",default:"")=="zh"
       let seq=entries.filter(is-cn)+entries.filter(e=>not is-cn(e)).sorted(key:e=>e.at("order",default:e.index))
       for (i,e) in seq.enumerate(){[#if e.target!=none {[#metadata(none)#label(e.target)]}#(i + 1).#h(.25em)#e.body];parbreak()}
+      }
     }else{render-bib(s("bibliography"),size:12pt,leading:10pt,entry-spacing:10pt)}
   }
   if not blind and has(s("acknowledgements")){

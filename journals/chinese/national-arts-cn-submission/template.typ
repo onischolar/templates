@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let g(k)=meta.at(k,default:"")
@@ -29,7 +30,6 @@
   }
   set document(title:meta.title,author:authors.map(a=>a.name))
   let header=context{
-    counter(footnote).update(0)
     set text(font:zh-sans,size:9.1pt)
     let running=if calc.rem(counter(page).get().first(),2)==1{meta.title}else{[民族艺术　投稿稿]}
     align(if calc.rem(counter(page).get().first(),2)==1{right}else{left},if measure(running,width:width).height<=12pt{running}else{[民族艺术　投稿稿]})
@@ -41,7 +41,6 @@
   set columns(gutter:gutter)
   set text(font:face,size:size,lang:"zh",top-edge:size,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:lead,spacing:lead,justify:true)
-  set footnote(numbering:"①")
   set footnote.entry(gap:5pt,clearance:12pt,separator:line(length:60pt,stroke:.4pt),indent:0pt)
   show footnote.entry:set text(font:face,size:8.9pt,top-edge:8.9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5.2pt,spacing:5.2pt)

@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
   let has(v)=v not in ("",none,[],())
@@ -21,16 +22,12 @@
   set par(first-line-indent:(amount:2em,all:true),leading:5.5pt,spacing:5.5pt,justify:true)
   let fc=counter(footnote)
   let circ(n)=if n<=50{numbering("①",n)}else{str(n)}
-  let mark(n,p)=context {
-    let first=query(footnote).find(x=>x.location().page()==p)
-    circ(if first==none{n}else{calc.max(1,n - fc.at(first.location()).first()+1)})
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
+  
   show footnote.entry:e=>context{
     let loc=e.note.location()
     set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
-    block(width:100%,[#link(loc,mark(fc.at(loc).first(),loc.page()))#h(.5em)#e.note.body])
+    block(width:100%,[#link(loc,numbering(e.note.numbering,..counter(footnote).at(e.note.location())))#h(.5em)#e.note.body])
   }
   set footnote.entry(indent:0pt,clearance:12pt,gap:4pt,separator:line(length:35mm,stroke:.4pt))
   let title()=row(meta.title,font:zh-strong,size:18pt,weight:"bold",pos:center,above:8pt,below:9pt,sticky:true)
@@ -105,10 +102,14 @@
       e
     })
     if has(manual){render-bib(manual,size:9pt,leading:4.5pt,hanging-indent:18pt)}
-    if exact.len()>0{
-      set text(size:9pt)
-      set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
-      oni-bib-default(mode:"hanging",entries:exact,leading:4.5pt)
+    if slots.at("bib_entries",default:()).any(e=>e.label!=none){
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt)
+    }else{
+      if exact.len()>0{
+        set text(size:9pt)
+        set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
+        oni-bib-default(mode:"hanging",entries:exact,leading:4.5pt)
+      }
     }
   }
 }

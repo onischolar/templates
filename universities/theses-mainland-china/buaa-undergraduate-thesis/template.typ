@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[])
@@ -17,14 +18,6 @@
     set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:0pt)
     text(t,font:font,size:size,weight:if bold{"bold"}else{"regular"})
   }))
-  let note-mark(n)=context{
-    let notes=query(footnote)
-    let anchor=notes.find(f=>counter(footnote).at(f.location()).first()==n)
-    let anchor-page=if anchor==none{here().page()}else{anchor.location().page()}
-    let group=notes.filter(f=>f.location().page()==anchor-page)
-    let idx=group.position(f=>counter(footnote).at(f.location()).first()==n)
-    numbering("①",if idx==none{n}else{idx+1})
-  }
   let continued=(page,last)=>if page>0{context{
     let t=query(selector(figure.where(kind:table)).before(here())).last(default:none)
     if t!=none and t.caption!=none{
@@ -50,7 +43,7 @@
   set document(title:meta.title,author:names)
   set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),justify:true,leading:6pt,spacing:6pt)
-  set footnote(numbering:note-mark)
+  
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   page(..sheet,header:none,footer:none,numbering:none,{

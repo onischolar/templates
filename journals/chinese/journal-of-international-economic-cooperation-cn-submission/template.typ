@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show:oni-figures.with(layout:parts=>{
     let captions=block(width:100%,sticky:parts.above,align(center,[#parts.words#parts.captions]))
     if parts.above{captions;parts.body}else{parts.body;captions}
@@ -32,13 +33,6 @@
     })
   }
   let circle(n)=if n>0 and n<=20{str.from-unicode(0x245f+n)}else if n>20 and n<=35{str.from-unicode(0x3251+n - 21)}else if n>35 and n<=50{str.from-unicode(0x32b1+n - 36)}else{numbering("(1)",n)}
-  set footnote(numbering:n=>{
-    let all=query(footnote)
-    let meta-note=query(<iec-author-note>).at(0,default:none)
-    let f=all.at(n - 1,default:none)
-    let i=if f==none{n}else{all.slice(0,n).filter(x=>x.location().page()==f.location().page() and (meta-note==none or x.location()!=meta-note.location())).len()}
-    circle(i)
-  })
   set footnote.entry(indent:2em,gap:0pt)
   show footnote.entry:set text(font:zh-fangsong,size:9pt,top-edge:1em,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:0pt,spacing:0pt,justify:true)
@@ -50,8 +44,9 @@
       if has(zh-aff){[作者单位：#zh-aff] ;parbreak()}
       if has(p("correspondence")) or has(contact){[通讯作者：#if has(p("correspondence")){p("correspondence")}else{contact}];parbreak()}
       if has(s("acknowledgements")){s("acknowledgements")}
-    }) <iec-author-note>]}],a:center,sticky:true,below:14pt)
+    }) ]}],a:center,sticky:true,below:14pt)
   }
+  counter(footnote).update(0)
   if has(s("abstract")){row([#text(font:zh-strong,weight:"bold")[内容提要] #s("abstract")],size:10.5pt,above:3pt,below:3pt)}
   if meta.keywords_list.len()>0{row([#text(font:zh-strong,weight:"bold")[关键词] #meta.keywords_list.join("　")],size:10.5pt,above:3pt,below:3pt)}
   if has(p("clc")){row([#text(font:zh-strong,weight:"bold")[中图分类号] #p("clc")],size:10.5pt,above:3pt,below:3pt)}

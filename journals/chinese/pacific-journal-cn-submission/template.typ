@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let has(x)=x not in (none,"",[],[ ])
   let get(k)=meta.at(k,default:"")
   let part(k)=slots.at(k,default:none)
@@ -86,17 +87,6 @@
   let has-note=notes.len()>0
   // The first metadata note has no circle; reference notes follow their
   // actual anchoring page, restarting at one.
-  let note-number(n)=context{
-    let a=query(footnote)
-    let anchor=a.at(n - 1,default:none)
-    let ordinal=if anchor==none{n}else{
-      let page-no=anchor.location().page()
-      let count=a.slice(0,n).filter(v=>v.location().page()==page-no).len()
-      count - (if has-note and a.first().location().page()==page-no{1}else{0})
-    }
-    numbering("①",calc.max(1,ordinal))
-  }
-  set footnote(numbering:note-number)
   set footnote.entry(separator:line(length:45%,stroke:.5pt),indent:0pt,clearance:7pt,gap:3pt)
   show footnote.entry:set text(font:zh-serif,size:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)

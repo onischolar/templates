@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let named=not meta.is_blind
   let authors=if named {meta.authors.map(a=>a.name)}else {()}
   let present(v)=v not in (none,"",[],[ ])
@@ -201,12 +202,6 @@
   c(meta.title,16pt)
   if param("subtitle")!="" {v(10pt);c([—#param("subtitle")],16pt)}
   v(15pt)
-  set footnote(numbering:i=>context{
-    let ns=query(footnote)
-    let it=ns.at(i - 1,default:none)
-    let n=if it==none {1}else {ns.slice(0,i).filter(x=>x.location().page()==it.location().page()).len()}
-    if n<=20 {str.from-unicode(0x2460 + n - 1)}else {numbering("（1）",n)}
-  })
   show footnote: set text(size:14pt,font:zh-serif)
   show footnote.entry: set text(font:zh-serif,size:10.5pt,top-edge:10.5pt)
   show footnote.entry: set par(first-line-indent:21pt,leading:5pt,spacing:5pt)
@@ -238,7 +233,7 @@
       let first=it.depth==1 and n<=1
       let s=if it.depth==1 {14pt}else {12pt}
       let f=if it.depth==1 {zh-sans}else {zh-serif}
-      let trail=if it.depth==1 and not first {33.03pt}else {0pt}
+      let trail=if it.depth==1 and not first {33.03pt}else if it.depth==1 {0pt}else {leading}
       block(sticky:true,above:trail,below:leading,inset:(left:if it.depth>=4 or (art and it.depth==3) {fi}else {0pt}),{
         set par(first-line-indent:0pt,justify:false,leading:leading,spacing:leading)
         let marker=if first and intro-name(it.body) {[]}else {[#numbering(it.numbering,..counter(heading).at(it.location()))#h(.35em)]}

@@ -2,6 +2,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%BD%E9%99%85%E6%94%BF%E6%B2%BB%E7%A0%94%E7%A9%B6/%E5%9B%BD%E9%99%85%E6%94%BF%E6%B2%BB%E7%A0%94%E7%A9%B6.csl")
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let v(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: [])
   let has(k) = s(k) not in (none, [])
@@ -13,17 +14,6 @@
   set text(font: zh-serif, size: body-size, lang: "zh", top-edge: body-size, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 2em, all: true), leading: lead, spacing: lead, justify: true)
   let note-info = not meta.is_blind and (authors.len() > 0 or v("funding") != "" or v("author_bio") != "" or v("contact") != "" or has("acknowledgements"))
-  let circled(n) = context {
-    let notes = query(footnote)
-    let current = notes.at(n - 1, default: none)
-    if current == none { numbering("①", n) }
-    else {
-      let p = current.location().page()
-      let count = notes.slice(0,n).filter(x => x.location().page() == p).len()
-      numbering("①", calc.max(1, count - if note-info and notes.first().location().page() == p { 1 } else { 0 }))
-    }
-  }
-  set footnote(numbering: circled)
   set footnote.entry(separator: line(length: 36%, stroke: .4pt), indent: 0pt, gap: 3pt, clearance: 10pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt, top-edge: 9pt, bottom-edge: 0pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt, justify: true)
@@ -59,6 +49,7 @@
     if has("acknowledgements") { s("acknowledgements") }
   }
   single([#meta.title#if note-info { footnote(numbering: _ => "*", info) }], font: zh-serif, size: 26pt, weight: "bold", gap: 14pt)
+  counter(footnote).update(0)
   if authors.len() > 0 { single(authors.map(a => a.name).join("　"), font: zh-kai, size: 14pt, gap: 8pt) }
   if has("abstract") or meta.keywords_list.len() > 0 {
     block(width: 100%, inset: (x: 4mm), above: 12pt, below: 12pt, {

@@ -38,6 +38,7 @@
   }
   let head={set par(spacing:0pt);c([苏州大学本科生毕业设计（论文）],n:9pt,f:face,w:"regular");v(3pt);line(length:100%,stroke:.5pt)}
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("1"))
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
@@ -80,7 +81,7 @@
     let n=h.level
     set text(font:sans,weight:"bold",size:if n<=2{15pt}else{12pt})
     set par(first-line-indent:0pt,leading:6pt,justify:false)
-    align(if n==1{center}else{left},block(above:0pt,below:18pt,sticky:true,h))
+    align(if n==1{center}else{left},block(above:18pt,below:18pt,sticky:true,h))
   }
   let section(t,b,listed:true)={new();heading(t,numbering:none,outlined:listed);b}
   let body=nodes(slots.body)
@@ -134,11 +135,6 @@
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:0pt)
   set math.equation(supplement:[式],number-align:right)
   show math.equation:set par(leading:0pt)
-  set footnote(numbering:i=>context{
-    let ns=query(footnote)
-    let x=ns.at(i - 1,default:none)
-    str(if x==none{1}else{ns.slice(0,i).filter(n=>n.location().page()==x.location().page()).len()})
-  })
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:0pt)
   let reset()={

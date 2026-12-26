@@ -84,6 +84,7 @@
     }
   }
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:10pt,spacing:10pt,justify:true)
@@ -212,11 +213,6 @@
   })}
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt)
-  set footnote(numbering:i=>context{
-    let ns=query(footnote);let a=ns.at(i - 1,default:none)
-    let j=if a==none{1}else{ns.slice(0,i).filter(q=>q.location().page()==a.location().page()).len()}
-    if j<=20{str.from-unicode(0x245f+j)}else{str(j)}
-  })
   let spread(xs,ap:false)={
     let ch=0
     if ap and not xs.any(chapter){[#metadata(none)<sxu-app>];section([附录],"Appendix")}

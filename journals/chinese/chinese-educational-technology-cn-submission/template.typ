@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let get(k)=meta.at(k,default:"")
@@ -35,14 +36,7 @@
   }
   set page(paper:"a4",margin:(x:31.75mm,y:25.4mm),numbering:none,header:none,footer:none)
   let corresponding-mark(n)="①"
-  set footnote(numbering:n=>context{
-    let all=query(footnote)
-    let item=all.at(n - 1,default:none)
-    let ordinary=if item==none{n}else{
-      all.slice(0,calc.min(n,all.len())).filter(x=>x.numbering not in ("*",corresponding-mark) and x.location().page()==item.location().page()).len()
-    }
-    circle-number(calc.max(1,ordinary))
-  })
+  
   show footnote.entry:set text(font:kai,size:9pt)
   show footnote.entry:set par(leading:4pt,spacing:4pt,first-line-indent:0pt)
   let funding=if named{get("funding")}else{""}

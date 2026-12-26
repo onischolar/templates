@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   show: oni-caption-en-above
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
@@ -79,16 +80,12 @@
   set math.equation(numbering:"(1)",number-align:right)
   let circ(n)=if n<=20{str.from-unicode(9311+n)}else if n<=35{str.from-unicode(12860+n)}else if n<=50{str.from-unicode(12941+n)}else{str(n)}
   let foot=counter(footnote)
-  let mark(n,p)=context{
-    let first=query(footnote).find(x=>x.location().page()==p)
-    circ(if first==none{n}else{calc.max(1,n - foot.at(first.location()).first() + 1)})
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
+  
   show footnote.entry:e=>context{
     let loc=e.note.location()
     set text(font:zh-serif,size:9pt)
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-    block(width:100%,[#link(loc,mark(foot.at(loc).first(),loc.page()))#h(.5em)#e.note.body])
+    block(width:100%,[#link(loc,numbering(e.note.numbering,..counter(footnote).at(e.note.location())))#h(.5em)#e.note.body])
   }
   show figure.where(kind:image):set figure(supplement:[图],gap:2pt)
   show figure.where(kind:table):set figure(supplement:[表],gap:5pt)

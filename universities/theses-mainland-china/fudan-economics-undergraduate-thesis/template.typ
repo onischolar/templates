@@ -13,14 +13,6 @@
     set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:0pt)
     text(body,font:font,size:size,weight:if bold{"bold"}else{"regular"})
   }))
-  let note-mark(n)=context{
-    let notes=query(footnote)
-    let anchor=notes.find(f=>counter(footnote).at(f.location()).first()==n)
-    let page=if anchor==none{here().page()}else{anchor.location().page()}
-    let same=notes.filter(f=>f.location().page()==page and (not star or counter(footnote).at(f.location()).first()!=1))
-    let pos=same.position(f=>counter(footnote).at(f.location()).first()==n)
-    numbering("①",if pos==none{n}else{pos+1})
-  }
   let continued=(page,last)=>if page>0{context{
     let tab=query(selector(figure.where(kind:table)).before(here())).last(default:none)
     if tab!=none and tab.caption!=none{
@@ -34,6 +26,7 @@
     }else{[（续表）]}
   }}
   show:oni-academic-defaults.with(continued:continued)
+  set footnote(numbering: page-footnotes("①"))
   show:oni-figures.with(layout:p=>{
     if p.above{p.words;p.captions;p.body}else{p.body;p.captions}
     if p.note!=none{block(above:3pt,width:100%,align(left,text(p.note,size:9pt,font:zh-serif)))}
@@ -42,12 +35,12 @@
   set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:12pt,spacing:12pt,justify:true)
   set document(title:meta.title,author:names)
-  set footnote(numbering:note-mark)
   set footnote.entry(indent:0pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set page(..sheet,header:running,header-ascent:10mm,footer:none,numbering:none)
   centered([#meta.title#if star{footnote(numbering:"*",g("title_note"))}],size:16pt)
+  counter(footnote).update(0)
   if not meta.is_blind and names.len()>0{
     v(12pt)
     centered([经济学院 #names.first()],size:12pt,font:zh-kai,bold:false)

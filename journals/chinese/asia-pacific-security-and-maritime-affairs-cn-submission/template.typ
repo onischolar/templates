@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta: (:),slots: (:)) = {
+  set footnote(numbering: page-footnotes("①"))
   show: oni-academic-defaults.with(continued:(page,last)=>if page==0{none}else{
     block(width:100%,align(right,[续表]))
   })
@@ -45,15 +46,6 @@
   }
   if marks.len()>0{intro-row("",marks.join(h(1em)),indent:6mm)}
   // The journal's printed issue restarts the circled note numbers on every page.
-  let circled-note(n)=context{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{
-      all.slice(0,n).filter(x=>x.location().page()==current.location().page()).len()
-    }
-    numbering("①",calc.max(i,1))
-  }
-  set footnote(numbering:circled-note)
   set footnote.entry(separator:line(length:35%,stroke:.5pt),indent:0pt,clearance:9pt,gap:3pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)

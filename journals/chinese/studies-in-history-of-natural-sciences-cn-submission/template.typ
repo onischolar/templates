@@ -44,15 +44,11 @@
   }
  }
  show:oni-academic-defaults
+ set footnote(numbering: page-footnotes("①"))
  set document(title:meta.title,author:authors.map(a=>a.name))
  set page(paper:"a4",margin:(x:31.75mm,y:25.4mm),header:none,footer:none,numbering:none)
  set text(font:sng,lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
  set par(first-line-indent:(amount:21pt,all:true),justify:true,leading:5.1pt,spacing:5.1pt)
- set footnote(numbering:i=>context{
-  let q=query(footnote)
-  let n=q.at(i - 1,default:none)
-  numbering("①",if n==none{1}else{q.slice(0,i).filter(x=>x.numbering!=editorial-note and x.location().page()==n.location().page()).len()})
- })
  set footnote.entry(indent:7.5pt,separator:line(length:30mm,stroke:.45pt),clearance:8pt,gap:2pt)
  show footnote.entry:set text(font:sng,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)

@@ -28,6 +28,7 @@
     }
   }}
   show:oni-academic-defaults.with(continued:continued)
+  set footnote(numbering: page-footnotes("1"))
   show:oni-figures.with(layout:p=>{
     p.words
     if p.above{
@@ -43,15 +44,6 @@
   set document(title:meta.title,author:names)
   set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),justify:true,leading:8pt,spacing:8pt)
-  let note-mark(n)=context{
-    let notes=query(footnote)
-    let anchor=notes.find(f=>counter(footnote).at(f.location()).first()==n)
-    let anchor-page=if anchor==none{here().page()}else{anchor.location().page()}
-    let group=notes.filter(f=>f.location().page()==anchor-page)
-    let idx=group.position(f=>counter(footnote).at(f.location()).first()==n)
-    numbering("1",if idx==none{n}else{idx+1})
-  }
-  set footnote(numbering:note-mark)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   page(..sheet,header:none,footer:none,numbering:none,{

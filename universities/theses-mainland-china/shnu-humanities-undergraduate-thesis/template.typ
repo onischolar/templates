@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k, d: "") = meta.at(k, default:d)
   let blind = meta.is_blind
   let p(k) = if blind {""} else {g(k)}
@@ -102,13 +103,6 @@
   show table:set text(size:10pt)
   show table:set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
   show footnote.entry:set text(size:9pt)
-  let circ(i)=context{
-    let notes=query(footnote)
-    let n=notes.at(i - 1,default:none)
-    let j=if n==none{1}else{notes.slice(0,i).filter(x=>x.location().page()==n.location().page()).len()}
-    if j <= 20{numbering("①",j)}else{str(j)}
-  }
-  set footnote(numbering:circ)
   show quote.where(block:true): q=>block(inset:(x:2em),above:8pt,below:8pt,{
     set text(size:12pt,font:zh-fangsong)
     set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt)

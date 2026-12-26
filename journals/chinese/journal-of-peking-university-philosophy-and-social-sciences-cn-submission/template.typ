@@ -3,6 +3,7 @@
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA.csl")
   let emit-auto = other-style and slots.bib_entries.len() > 0
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let records=authors.map(a=>a.affiliation_list).flatten()
@@ -45,14 +46,6 @@
   let star(_)=text("*")
   let blank(_)=text("")
   let circ(n)=if n<=20{str.from-unicode(9311+n)}else if n<=35{str.from-unicode(12860+n)}else if n<=50{str.from-unicode(12941+n)}else{str(n)}
-  set footnote(numbering:n=>{
-    let foot=counter(footnote)
-    let notes=query(footnote).filter(x=>x.numbering!=blank and x.numbering!=star)
-    let mark=notes.find(f=>foot.at(f.location()).first()==n)
-    let page=if mark==none{here().page()}else{mark.location().page()}
-    let first=notes.find(f=>f.location().page()==page)
-    circ(if first==none{n}else{calc.max(1,n - foot.at(first.location()).first()+1)})
-  })
   set footnote.entry(separator:line(length:32%,stroke:.4pt),gap:3pt,clearance:10pt)
   show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3.4pt,spacing:3.4pt,justify:false)

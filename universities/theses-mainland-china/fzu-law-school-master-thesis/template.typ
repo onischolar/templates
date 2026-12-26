@@ -7,6 +7,7 @@
   }
 
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let academic=meta.at("degree",default:"academic")!="professional"
@@ -87,18 +88,11 @@
   let header=context align(center,text(if calc.odd(counter(page).get().first()){meta.title}else{caption},font:cw,size:10.5pt))
   set page(header:header,footer:context align(center,text(counter(page).display("1"),font:latin-serif,size:10.5pt)))
   counter(page).update(1)
-  let foot=counter(footnote)
-  let mark(n,p)=context{
-    let first=query(footnote).filter(k=>k.location().page()==p).at(0,default:none)
-    let i=if first==none{n}else{n - foot.at(first.location()).first() + 1}
-    if i>0 and i<=20{str.from-unicode(9311+i)}else{str(i)}
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
   show footnote.entry:set text(font:cw,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show footnote.entry:x=>context{
     let q=x.note.location()
-    block(breakable:false,[#link(q,mark(foot.at(q).first(),q.page()))#h(.6em)#x.note.body])
+    block(breakable:false,[#link(q,numbering(x.note.numbering, ..counter(footnote).at(x.note.location())))#h(.6em)#x.note.body])
   }
   let flatten(x)={
     if x.func()==footnote{flatten(x.body)}
@@ -170,7 +164,9 @@
     }
     start([参考文献],{
       render-bib(slots.at("bib_manual", default: none),size:10.5pt,leading:7pt,entry-spacing:7pt)
-      if g("compact_references")==true{formatted(entries.sorted(key:group))}
+      if slots.bib_entries.any(e=>e.label!=none){
+        render-bib(oni-bib-default(mode:"hanging",entries:slots.bib_entries),size:10.5pt,leading:7pt,entry-spacing:7pt,hanging-indent:0pt)
+      }else if g("compact_references")==true{formatted(entries.sorted(key:group))}
       else{
         let idx=0
         for (g,t) in bucket.enumerate(){

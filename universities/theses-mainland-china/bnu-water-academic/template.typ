@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let g(k,d:"")=meta.at(k,default:d)
   let blind=meta.is_blind
   let doctor=g("doctoral",d:false)
@@ -127,11 +128,7 @@
   set page(footer:foot("1"),numbering:"1")
   counter(page).update(1);counter(heading).update(0)
   set heading(numbering:"1.1")
-  set footnote(numbering:n=>context {
-    let current=query(footnote).filter(x=>x.location().page()==here().page())
-    let first=if current.len()==0 {n}else{counter(footnote).at(current.first().location()).first()}
-    numbering("①",calc.max(1,n - first + 1))
-  })
+  
   show footnote.entry:set text(size:9pt)
   show footnote.entry:set par(leading:1.2pt,spacing:1.2pt,justify:true)
   set figure.caption(separator:h(1em))

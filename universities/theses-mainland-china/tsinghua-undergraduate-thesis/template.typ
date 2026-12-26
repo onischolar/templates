@@ -31,6 +31,7 @@
     }else{[（续）]}
   }}
   show:oni-academic-defaults.with(continued:cont)
+  set footnote(numbering: page-footnotes("①"))
   show:oni-figures.with(translated:(image:[Fig],table:[Table]),layout:p=>{
     if p.above{p.words;p.captions;p.body}else{p.body;p.captions}
     if p.note!=none{
@@ -159,22 +160,13 @@
   set table(inset:(x:4pt,y:3pt),align:center+horizon,stroke:(_,y)=>if y==0{(top:1.5pt,bottom:1pt)})
   set math.equation(supplement:[式],number-align:right)
   show math.equation.where(block:true):set block(above:6pt,below:6pt)
-  let note-mark(n)=context{
-    let all-notes=query(footnote)
-    let anchor=all-notes.find(f=>counter(footnote).at(f.location()).first()==n)
-    let anchor-page=if anchor==none{here().page()}else{anchor.location().page()}
-    let same=all-notes.filter(f=>f.location().page()==anchor-page)
-    let k=same.position(f=>counter(footnote).at(f.location()).first()==n)
-    numbering("①",if k==none{n}else{k+1})
-  }
-  set footnote(numbering:note-mark)
   set footnote.entry(indent:0pt)
   show footnote.entry:set text(font:cn,size:9pt)
   show footnote.entry:it=>context{
     let l=it.note.location()
     set text(font:cn,size:9pt)
     set par(first-line-indent:0pt,hanging-indent:13.5pt,leading:3pt,spacing:0pt)
-    [#link(l,note-mark(counter(footnote).at(l).first()))#h(.5em)#it.note.body]
+    [#link(l,numbering(it.note.numbering,..counter(footnote).at(it.note.location())))#h(.5em)#it.note.body]
   }
   let reset-figures()={
     counter(figure.where(kind:image)).update(0)

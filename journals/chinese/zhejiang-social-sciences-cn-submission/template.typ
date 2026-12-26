@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show:oni-figures
   let s(k)=slots.at(k,default:none)
   let p(k)=meta.at(k,default:"")
@@ -18,12 +19,7 @@
       align(a,c)
     })
   }
-  set footnote(numbering:n=>{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{all.slice(0,n).filter(f=>f.location().page()==current.location().page()).len()}
-    numbering("(1)",i)
-  })
+  
   show footnote.entry:set text(font:zh-serif,size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   if not meta.is_blind and (authors.len()>0 or (p("author_bio"),p("contact"),p("funding"),s("acknowledgements")).any(has)){

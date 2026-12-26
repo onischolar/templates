@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   show: oni-caption-en-above
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
@@ -75,24 +76,20 @@
   }}else{"1.1"})
   show heading:set text(font:zh-strong,size:14pt,weight:"bold")
   show heading.where(level:2):set text(size:11pt)
-  show heading.where(level:3):set text(font:zh-serif,size:10.5pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(font:zh-serif,size:10.5pt)
   show heading:set par(first-line-indent:0pt,leading:7.65pt,spacing:7.65pt,justify:false)
   show heading:set block(sticky:true,above:7.8pt,below:7.8pt)
   show heading.where(level:2):set block(above:5.1pt,below:5.1pt)
-  show heading.where(level:3):set block(above:5.1pt,below:5.1pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(above:5.1pt,below:5.1pt)
   set math.equation(numbering:"(1)",number-align:right)
   let circ(n)=if n<=20{str.from-unicode(9311+n)}else if n<=35{str.from-unicode(12860+n)}else if n<=50{str.from-unicode(12941+n)}else{str(n)}
   let foot=counter(footnote)
-  let mark(n,p)=context{
-    let first=query(footnote).find(x=>x.location().page()==p)
-    circ(if first==none{n}else{calc.max(1,n - foot.at(first.location()).first() + 1)})
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
+  
   show footnote.entry:e=>context{
     let loc=e.note.location()
     set text(font:zh-serif,size:9pt)
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-    block(width:100%,[#link(loc,mark(foot.at(loc).first(),loc.page()))#h(.5em)#e.note.body])
+    block(width:100%,[#link(loc,numbering(e.note.numbering,..counter(footnote).at(e.note.location())))#h(.5em)#e.note.body])
   }
   show figure.where(kind:image):set figure(supplement:[图],gap:2pt)
   show figure.where(kind:table):set figure(supplement:[表],gap:5pt)

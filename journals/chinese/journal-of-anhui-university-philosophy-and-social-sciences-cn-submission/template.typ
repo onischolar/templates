@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let filled(x) = x not in (none, "", [], [ ])
   let field(k) = meta.at(k, default: "")
   let slot(k) = slots.at(k, default: none)
@@ -11,15 +12,6 @@
   set text(font: zh-serif, size: 12pt, lang: "zh", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 2em, all: true), leading: 6pt, spacing: 6pt, justify: true)
   // Both citations and author's explanatory notes restart from ① on each page.
-  let local-index(n) = context {
-    let all-notes = query(footnote)
-    let entry = all-notes.at(n - 1, default: none)
-    let count = if entry == none { n } else {
-      all-notes.slice(0, n).filter(f => f.location().page() == entry.location().page()).len()
-    }
-    numbering("①", calc.max(count, 1))
-  }
-  set footnote(numbering: local-index)
   set footnote.entry(indent: 0pt, gap: 3pt, clearance: 9pt, separator: line(length: 35%, stroke: 0.5pt))
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 3.5pt, spacing: 3.5pt, justify: false)

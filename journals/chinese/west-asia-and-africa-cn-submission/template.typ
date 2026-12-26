@@ -5,6 +5,7 @@
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BD%93%E4%BB%A3%E4%BA%9A%E5%A4%AA/%E5%BD%93%E4%BB%A3%E4%BA%9A%E5%A4%AA.csl")
   let emit-auto = other-style and slots.bib_entries.len()>0
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show:oni-figures
   let s(k)=slots.at(k,default:none)
   let p(k)=meta.at(k,default:"")
@@ -28,13 +29,6 @@
     })
   }
   let circle(n)=if n>0 and n<=20{str.from-unicode(0x245f+n)}else if n>20 and n<=35{str.from-unicode(0x3251+n - 21)}else if n>35 and n<=50{str.from-unicode(0x32b1+n - 36)}else{numbering("(1)",n)}
-  set footnote(numbering:n=>{
-    let notes=query(footnote)
-    let info=query(<waa-funding-note>).at(0,default:none)
-    let f=notes.at(n - 1,default:none)
-    let i=if f==none{n}else{notes.slice(0,n).filter(x=>x.location().page()==f.location().page() and (info==none or info.location()!=x.location())).len()}
-    circle(i)
-  })
   set footnote.entry(indent:0pt)
   show footnote.entry:set text(font:zh-serif,size:8pt)
   show footnote.entry:set par(first-line-indent:0pt,hanging-indent:1em,leading:3.5pt,spacing:3.5pt,justify:true)

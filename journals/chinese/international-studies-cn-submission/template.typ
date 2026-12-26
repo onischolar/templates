@@ -4,6 +4,7 @@
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%B0%E4%BB%A3%E5%9B%BD%E9%99%85%E5%85%B3%E7%B3%BB/%E7%8E%B0%E4%BB%A3%E5%9B%BD%E9%99%85%E5%85%B3%E7%B3%BB.csl")
   let emit-auto = other-style and slots.bib_entries.len()>0
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("[1]"))
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let get(k) = meta.at(k, default: "")
@@ -38,11 +39,6 @@
   // The source uses footnotes only; suppress the engine’s links to the absent bibliography.
   let bibliography-targets = slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
   show link: it => if not other-style and it.dest in bibliography-targets { it.body } else { it }
-  set footnote(numbering: n => context {
-    let notes = query(footnote).filter(f => f.location().page() == here().page())
-    let start = if notes.len()>0 { counter(footnote).at(notes.first().location()).first() } else { n }
-    numbering("[1]", calc.max(1,n - start + 1))
-  })
   set footnote.entry(separator:line(length:32%,stroke:.5pt), gap:4pt, clearance:9pt)
   show footnote.entry: set text(size:9pt,font:zh-serif,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:3pt,spacing:3pt)

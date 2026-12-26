@@ -38,6 +38,7 @@
   }))
   let plain(x)=block({set par(first-line-indent:0pt);x})
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("1"))
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:7pt,spacing:7pt,justify:true)
@@ -202,12 +203,6 @@
   set math.equation(numbering:"(1)",number-align:right)
   show footnote.entry:set par(leading:0pt)
   show footnote.entry:set text(font:face,size:9pt)
-  set footnote(numbering:n=>context{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{all.slice(0,calc.min(n,all.len())).filter(x=>x.location().page()==current.location().page()).len()}
-    str(i)
-  })
   slots.body
   if not meta.is_blind and "acknowledgements" in slots{new();title([谢　辞]);slots.acknowledgements}
   if slots.bibliography!=none{new();title([参考文献]);render-bib(slots.bibliography,size:12pt,leading:7pt)}

@@ -2,6 +2,7 @@
 #let oni-template(meta:(:), slots:(:))={
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA.csl")
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let get(k)=meta.at(k,default:"")
@@ -26,14 +27,6 @@
   // True page-based numbering applies both to manual notes and generated notes.
   let targets=slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
   show link:it=>if not other-style and (it.dest in targets) {it.body}else{it}
-  set footnote(numbering:n=>context{
-    let all-notes=query(footnote)
-    let mark=all-notes.find(f=>counter(footnote).at(f.location()).first()==n)
-    let page-no=if mark!=none{mark.location().page()}else{here().page()}
-    let notes=all-notes.filter(f=>f.location().page()==page-no)
-    let start=if notes.len()>0{counter(footnote).at(notes.first().location()).first()}else{n}
-    circle(calc.max(1,n - start + 1))
-  })
   set footnote.entry(separator:line(length:34%,stroke:.5pt),gap:3.5pt,clearance:12pt)
   show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)

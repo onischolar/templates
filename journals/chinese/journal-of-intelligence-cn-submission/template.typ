@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let val(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: [])
   let has(k) = s(k) not in (none, [])
@@ -16,16 +17,6 @@
   set par(first-line-indent: (amount: 2em, all: true), leading: lead, spacing: lead, justify: true)
   let has-grant = not meta.is_blind and val("funding") != ""
   let has-info = not meta.is_blind and (has-grant or val("author_bio") != "" or val("corresponding_bio") != "")
-  let circle(n) = context {
-    let notes = query(footnote)
-    let this = notes.at(n - 1, default: none)
-    if this == none { numbering("①", n) } else {
-      let p = this.location().page()
-      let count = notes.slice(0,n).filter(f => f.location().page() == p).len()
-      numbering("①", calc.max(1, count - if has-info and notes.first().location().page() == p { 1 } else { 0 }))
-    }
-  }
-  set footnote(numbering: circle)
   set footnote.entry(separator: line(length: 35%, stroke: .4pt), indent: 0pt, gap: 3pt, clearance: 9pt)
   show footnote.entry: set text(font: zh-serif, size: 7.5pt, top-edge: 7.5pt, bottom-edge: 0pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 6pt, spacing: 6pt, justify: false)
@@ -47,6 +38,7 @@
     #if units.len()>1 { [#(i+1). ] }#if en { translated(n).name_en } else { n }
   ]).join(if en { [; ] } else { [；] })
   full([#meta.title#if has-info { footnote(numbering: _ => if has-grant { "*" } else { "" }, info) }], font: zh-kai, size: 26pt, pitch: 34pt, where: center, gap: 8pt)
+  counter(footnote).update(0)
   if people.len() > 0 { full(byline(), font: zh-fangsong, size: 14pt, pitch: 22pt, where: center, gap: 6pt) }
   if units.len() > 0 { full([（#orgs()）], size: 9pt, pitch: 15pt, where: center) }
   if has("abstract") {

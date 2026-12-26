@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults.with(continued:(none,"续表","续表"))
+  set footnote(numbering: page-footnotes("①"))
   let s(k)=slots.at(k,default:none)
   let p(k)=meta.at(k,default:"")
   let has(x)=x not in (none,[],[ ],"",())
@@ -66,12 +67,6 @@
   show table.cell:set text(size:10.5pt)
   show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
-  set footnote(numbering:n=>{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{all.slice(0,n).filter(f=>f.location().page()==current.location().page()).len()}
-    if i<=20{str.from-unicode(0x245f+i)}else{str(i)}
-  })
   show footnote.entry:set text(size:10.5pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   if has(s("body")){s("body")}

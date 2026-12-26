@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let present(x)=x not in (none,"",[],[ ])
   let get(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:none)
@@ -12,13 +13,6 @@
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   // The editorial guidelines restart the circled footnote sequence independently on every page.
-  let page-number(n)=context{
-    let notes=query(footnote)
-    let f=notes.at(n - 1,default:none)
-    let local=if f==none{n}else{notes.slice(0,n).filter(x=>x.location().page()==f.location().page()).len()}
-    numbering("①",calc.max(local,1))
-  }
-  set footnote(numbering:page-number)
   set footnote.entry(indent:0pt,gap:3pt,clearance:9pt,separator:line(length:30%,stroke:.5pt))
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)

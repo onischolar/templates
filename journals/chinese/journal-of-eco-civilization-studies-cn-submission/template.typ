@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:))={
   show:oni-academic-defaults.with(continued:(page,last)=>if page==0{none}else{block(width:100%,sticky:true,below:4pt,align(right,text(font:zh-strong,size:10pt,[续表])))})
+  set footnote(numbering: page-footnotes("①"))
   let ok(x)=x not in (none,"",[],[ ])
   let value(k)=meta.at(k,default:"")
   let section(k)=slots.at(k,default:none)
@@ -15,13 +16,6 @@
   set page(paper:"a4",margin:(left:25.4mm,right:25.4mm,top:25.4mm,bottom:25.4mm),numbering:"1",number-align:bottom+center)
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:5pt,spacing:5pt,justify:true)
-  let circled(n)=context{
-    let notes=query(footnote)
-    let note=notes.at(n - 1,default:none)
-    let i=if note==none{n}else{notes.slice(0,n).filter(x=>x.location().page()==note.location().page()).len()}
-    numbering("①",calc.max(i,1))
-  }
-  set footnote(numbering:circled)
   set footnote.entry(separator:line(length:33%,stroke:.5pt),indent:0pt,clearance:8pt,gap:3pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)

@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:),slots: (:)) = {
   show: oni-academic-defaults.with(continued:(i,last)=>if i > 0{block({[（续）];v(4pt)})},repeat-caption:true)
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
@@ -15,13 +16,6 @@
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:bottom+center)
   set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:5.25pt,spacing:5.25pt,justify:true)
-  set footnote(numbering:n=>context{
-    let notes=query(footnote).filter(f=>f.location().page()==here().page())
-    let start=if notes.len()>0{counter(footnote).at(notes.first().location()).first()}else{n}
-    let title-star=if has(title-note) and start==1{1}else{0}
-    let ix=calc.max(1,n - start + 1 - title-star)
-    if ix <= 50{numbering("①",ix)}else{[(#ix)]}
-  })
   set footnote.entry(separator:line(length:100%,stroke:.5pt),clearance:8pt,gap:4pt)
   show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
@@ -34,6 +28,7 @@
     })
   }
   row([#meta.title#if has(title-note){footnote(numbering:_=>"*",title-note)}],face:zh-sans,size:18pt,weight:"regular",below:12pt,sticky:true)
+  counter(footnote).update(0)
   if authors.len()>0{
     row(authors.map(a=>a.name).join("　"),size:12pt,below:10pt,sticky:true)
   }

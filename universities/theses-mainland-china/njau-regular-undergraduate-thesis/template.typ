@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let sheet=(paper:"a4",margin:(left:25mm,right:20mm,top:20mm,bottom:20mm))
   let face=latin-serif+zh-serif
   let g(k)=meta.at(k,default:"")
@@ -151,12 +152,7 @@
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
   set footnote.entry(separator:line(length:52.5mm,stroke:1pt))
-  set footnote(numbering:i=>context {
-    let ns=query(footnote)
-    let n=ns.at(i - 1,default:none)
-    let j=if n==none{1}else{ns.slice(0,i).filter(x=>x.location().page()==n.location().page()).len()}
-    if j<=20{("①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()).at(j - 1)}else{str(j)}
-  })
+  
   let series(xs,app:false)={
     let i=0
     for x in xs{

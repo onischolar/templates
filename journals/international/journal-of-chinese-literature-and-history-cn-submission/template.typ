@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
@@ -27,13 +28,6 @@
   let lead = 8pt
   set text(font: zh-serif, size: 12pt, lang: "zh", region: "TW", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 24pt, all: true), leading: lead, spacing: lead, justify: true)
-  let per-page(n)=context{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{all.slice(0,n).filter(x=>x.location().page()==current.location().page()).len()}
-    numbering("①",calc.max(i,1))
-  }
-  set footnote(numbering:per-page)
   let bibliography-targets=slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
   show link:it=>if it.dest in bibliography-targets {it.body}else{it}
   set footnote.entry(separator: line(length: 33%, stroke: 0.4pt), clearance: 7pt, gap: 4pt)

@@ -42,6 +42,7 @@
     ..labels.map(((lab,x))=>(text(lab,font:face,size:14pt),block(width:100%,inset:(bottom:4pt))[#x])).flatten())))
   let children(t)=if t.func()==[].func(){t.children}else{(t,)}
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("(1)"))
   set document(title:meta.title,author:authors)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
@@ -222,12 +223,6 @@
       f
     }
   }
-  set footnote(numbering:n=>context{
-    let entries=query(footnote)
-    let it=entries.at(n - 1,default:none)
-    let local=if it==none{n}else{entries.slice(0,calc.min(n,entries.len())).filter(x=>x.location().page()==it.location().page()).len()}
-    [(#local)]
-  })
   show footnote.entry:set text(font:kai,size:10.5pt)
   slots.body
   if slots.bibliography!=none{

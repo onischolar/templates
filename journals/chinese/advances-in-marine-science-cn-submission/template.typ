@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-caption-en-above
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -63,14 +64,7 @@
   show heading:set block(sticky:true,above:6pt,below:6pt)
   show heading:set par(first-line-indent:0pt,justify:false)
   set math.equation(numbering:"(1)",number-align:end)
-  set footnote(numbering:n=>{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{
-      all.slice(0,n).filter(f=>f.location().page()==current.location().page()).len()
-    }
-    if i<=20{str.from-unicode(0x245f+i)}else{str(i)}
-  })
+  
   set footnote.entry(clearance:12pt,gap:3pt,indent:0pt,separator:line(length:35%,stroke:.5pt))
   show footnote.entry:set text(size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
@@ -111,9 +105,10 @@
     set par(first-line-indent:0pt,leading:7.2pt,spacing:7.2pt)
     if slots.bib_entries.len()>0{
       render-bib(slots.at("bib_manual",default:none),size:9pt,leading:7.2pt)
-      let all=slots.bib_entries.sorted(key:e=>e.order)
-      let grouped=all.filter(e=>e.lang=="zh")+all.filter(e=>e.lang!="zh")
-      if order.len()>0{
+      let numeric=slots.bib_entries.any(e=>e.label!=none)
+      let all=if numeric{slots.bib_entries}else{slots.bib_entries.sorted(key:e=>e.order)}
+      let grouped=if numeric{all}else{all.filter(e=>e.lang=="zh")+all.filter(e=>e.lang!="zh")}
+      if not numeric and order.len()>0{
         grouped=grouped.sorted(key:e=>{let i=order.position(x=>x==e.key);(if e.lang=="zh"{0}else{1000000})+(if i==none{order.len()+e.order}else{i})})
       }
       let entries=grouped.map(e=>{

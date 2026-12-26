@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let g(k)={let v=meta.at(k,default:"");if v==none{""}else{v}}
@@ -56,18 +57,10 @@
   }
   let front-note=notes.join(linebreak())
   let is-front(f)=notes.len()>0 and f.body==front-note
-  let circles="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()
-  let local-note(f)={
-    let loc=f.location()
-    let n=query(selector(footnote).before(loc,inclusive:true)).filter(it=>it.location().page()==loc.page() and not is-front(it)).len()
-    circles.at(n - 1,default:"("+str(n)+")")
-  }
-  set footnote(numbering:_=>[])
-  show footnote:f=>context{if is-front(f){f}else{[#super(local-note(f))#f]}}
   show footnote.entry:e=>context{
     set text(font:cn,size:9pt)
     set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
-    if is-front(e.note){e.note.body}else{[#local-note(e.note) #e.note.body]}
+    if is-front(e.note){e.note.body}else{[#link(e.note.location(),numbering(e.note.numbering,..counter(footnote).at(e.note.location()))) #e.note.body]}
   }
   context{
     let natural=measure(text(font:hei,size:15pt,weight:"bold",meta.title)).width

@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let has(x)=x not in (none,"",[],[ ])
@@ -59,14 +60,6 @@
   show heading:set par(first-line-indent:0pt,justify:false)
   set math.equation(numbering:"(1)",number-align:end)
   // Page-local circled notes in the native footnote context.
-  set footnote(numbering:n=>{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{
-      all.slice(0,n).filter(f=>f.location().page()==current.location().page()).len()
-    }
-    if i<=20{str.from-unicode(0x245f+i)}else{str(i)}
-  })
   set footnote.entry(clearance:12pt,gap:3pt,indent:0pt,separator:line(length:35%,stroke:.5pt))
   let targets=slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
   // Note citations link to a bibliography by default. In a note-only journal

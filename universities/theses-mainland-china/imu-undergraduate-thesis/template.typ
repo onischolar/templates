@@ -21,6 +21,7 @@
     ("学　　生",au.join("、")),("指导教师",p("advisor")))
   let rule(c,n:11pt)=block(width:100%,stroke:(bottom:.45pt),inset:(bottom:1pt),cen(c,n:n))
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("1"))
   set document(title:meta.title,author:au)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),spacing:6pt,leading:6pt,justify:true)
@@ -105,17 +106,10 @@
   show table:set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
   set math.equation(supplement:[公式],number-align:right)
   show math.equation:set par(leading:0pt)
-  let phon=counter(footnote)
-  let foot-num(n,p)=context{
-    let notes=query(footnote).filter(x=>x.location().page()==p)
-    let base=if notes.len()>0{phon.at(notes.first().location()).at(0,default:n)}else{n}
-    str(calc.max(1,n - base + 1))
-  }
-  set footnote(numbering:n=>context foot-num(n,here().page()))
   set footnote.entry(indent:0pt)
   show footnote.entry:it=>context{
     let l=it.note.location()
-    block(breakable:false,[#link(l,foot-num(phon.at(l).first(),l.page()))#h(1em)#it.note.body])
+    block(breakable:false,[#link(l,numbering(it.note.numbering, ..counter(footnote).at(it.note.location())))#h(1em)#it.note.body])
   }
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)

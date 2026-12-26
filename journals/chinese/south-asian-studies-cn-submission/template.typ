@@ -2,6 +2,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let get(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:none)
@@ -12,11 +13,6 @@
   set page(paper:"a4",margin:28mm,numbering:"1",number-align:center+bottom)
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
-  set footnote(numbering:n=>context{
-    let notes=query(footnote).filter(f=>f.location().page()==here().page())
-    let first=if notes.len()>0{counter(footnote).at(notes.first().location()).first()}else{n}
-    numbering("①",calc.max(1,n - first + 1))
-  })
   set footnote.entry(separator:line(length:30%,stroke:.5pt),gap:3pt,clearance:8pt)
   show footnote.entry:set text(font:zh-serif,size:10pt,top-edge:10pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:true)

@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let has(k)=s(k) not in (none,[])
@@ -112,13 +113,6 @@
   let mail=authors.filter(a=>a.at("email",default:"") not in ("",none)).map(a=>[#a.name：#a.email])
   if mail.len()>0{notes.push([#text(font:zh-sans)[电子邮箱：]#mail.join("；")])}
   let foot=counter(footnote)
-  set footnote(numbering:n=>context{
-    let ns=query(footnote).filter(f=>f.numbering!=fund-number)
-    let m=ns.find(f=>foot.at(f.location()).first()==n)
-    let p=if m==none{here().page()}else{m.location().page()}
-    let first=ns.find(f=>f.location().page()==p)
-    numbering("①",if first==none{n}else{calc.max(1,n - foot.at(first.location()).first()+1)})
-  })
   set footnote.entry(separator:line(length:25%,stroke:.4pt),gap:3pt,clearance:10pt)
   show footnote.entry:set text(font:zh-serif,size:8.25pt,top-edge:8.25pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt)

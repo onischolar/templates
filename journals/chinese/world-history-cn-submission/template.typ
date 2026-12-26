@@ -4,6 +4,7 @@
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   let emit-auto = other-style and slots.bib_entries.len()>0
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let p(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -33,14 +34,6 @@
     }
     pagebreak()
   }
-  set footnote(numbering:n=>context{
-    let all-notes = query(footnote)
-    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
-    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
-    let notes = all-notes.filter(f => f.location().page() == anchor-page)
-    let start=if notes.len()>0{counter(footnote).at(notes.first().location()).first()}else{n}
-    numbering("①",calc.max(1,n - start + 1))
-  })
   set footnote.entry(separator:line(length:33%,stroke:.5pt),gap:4pt,clearance:9pt)
   show footnote.entry:set text(font:zh-serif,size:10pt,top-edge:1em,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)

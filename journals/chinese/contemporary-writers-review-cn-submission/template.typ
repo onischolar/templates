@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let has(x) = x not in (none, "", [], [ ])
   let get(k) = meta.at(k, default: "")
   let slot(k) = slots.at(k, default: none)
@@ -14,15 +15,7 @@
   set text(font: zh-serif, size: 12pt, lang: "zh", fill: black, top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 24pt, all: true), leading: lead, spacing: lead, justify: true)
   let fc = counter(footnote)
-  let circled(n, p) = context {
-    let first = query(footnote).find(f => f.location().page() == p)
-    let i = if first != none { calc.max(1, n - fc.at(first.location()).first() + 1) } else { n }
-    if i <= 20 { str.from-unicode(9311 + i) }
-    else if i <= 35 { str.from-unicode(12860 + i) }
-    else if i <= 50 { str.from-unicode(12941 + i) }
-    else { str(i) }
-  }
-  set footnote(numbering: n => context circled(n, here().page()))
+  
   set footnote.entry(separator: line(length: 33%, stroke: 0.4pt), clearance: 6pt, gap: 3pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: true)

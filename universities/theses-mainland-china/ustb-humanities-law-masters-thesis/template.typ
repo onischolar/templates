@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("[1]"))
   let face=latin-serif+zh-serif
   let g(k)=meta.at(k,default:"")
   let duplex=meta.at("duplex",default:true)
@@ -183,12 +184,7 @@
 
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  set footnote(numbering:n=>context{
-    let ns=query(footnote)
-    let me=ns.at(n - 1,default:none)
-    let k=if me==none{n}else{ns.slice(0,n).filter(f=>f.location().page()==me.location().page()).len()}
-    [\[#k\]]
-  })
+  
   let reset()={
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
   }
@@ -229,8 +225,10 @@
       if all.len()==0{render-bib(slots.bibliography,size:12pt,leading:7pt,entry-spacing:11pt)}
       else{
         {set par(first-line-indent:0pt,leading:7pt,spacing:11pt);(slots.at("bib_manual", default: none))}
-        if z.len()>0{strong([一、中文类]);entries(z)}
-        if other.len()>0{strong([二、外文类]);entries(other)}
+        if slots.bib_entries.any(e=>e.label!=none){oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:7pt,entry-spacing:11pt)}else{
+          if z.len()>0{strong([一、中文类]);entries(z)}
+          if other.len()>0{strong([二、外文类]);entries(other)}
+        }
       }
     })
   }

@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let g(k)={let x=meta.at(k,default:"");if x==none{""}else{x}}
@@ -71,23 +72,17 @@
   show heading:set text(font:zh-strong,size:13pt,weight:"regular")
   show heading.where(level:1):set align(center)
   show heading.where(level:2):set text(size:10pt)
-  show heading.where(level:3):set text(font:zh-serif,size:10pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(font:zh-serif,size:10pt)
   show heading:set par(first-line-indent:0pt,leading:pitch - 10pt,spacing:pitch - 10pt,justify:false)
   show heading:set block(sticky:true,above:6pt,below:pitch - 10pt)
   set math.equation(numbering:"(1)")
   let foot=counter(footnote)
   let circ(n)=if n<=20{numbering("①",n)}else{str(n)}
-  let mark(n,p)=context{
-    let first=query(footnote).find(x=>x.location().page()==p)
-    let local=if first==none{n}else{calc.max(1,n - foot.at(first.location()).first()+1)}
-    circ(local+if p==1 and not blind and ok(g("author_bio")){1}else{0})
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
   show footnote.entry:e=>context{
     let loc=e.note.location()
     set text(font:zh-serif,size:8.9pt)
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-    block(width:100%,[#link(loc,mark(foot.at(loc).first(),loc.page()))#h(.7em)#e.note.body])
+    block(width:100%,[#link(loc,numbering(e.note.numbering,..counter(footnote).at(e.note.location())))#h(.7em)#e.note.body])
   }
   show figure.where(kind:image):set figure(supplement:[图],gap:4pt)
   show figure.where(kind:table):set figure(supplement:[表],gap:4pt)

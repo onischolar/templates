@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let named=not meta.is_blind
   let authors=if named {meta.authors}else{()}
   let value(k)=meta.at(k,default:none)
@@ -36,15 +37,6 @@
     .filter(((_,k))=>named and filled(value(k)))
   set page(paper:"a4",margin:(x:90pt,y:72pt),header:none,footer:none)
   set document(title:meta.title,author:authors.map(a=>a.name))
-  set footnote(numbering:i=>context {
-    let ns=query(footnote)
-    let n=ns.at(i - 1,default:none)
-    let start=if band.len()>0 {1}else{0}
-    let page-index=if n==none or i<=start {1}else{
-      ns.slice(start,i).filter(h=>h.location().page()==n.location().page()).len()
-    }
-    numbering("①",page-index)
-  })
   set footnote.entry(separator:line(length:75pt,stroke:.45pt))
   show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)

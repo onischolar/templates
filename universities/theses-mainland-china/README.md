@@ -1,6 +1,6 @@
 # 内地高校学位论文 · Theses, mainland China
 
-541 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
+548 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
 
 | 模板 | Template | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -78,6 +78,7 @@
 | [大连海事大学研究生学位论文](dlmu-graduate-thesis) | Dalian Maritime University Graduate Thesis | `gb-t-7714-2015-numeric` | [大连海事大学研究生院：研究生学位论文／毕业论文撰写规范](https://grs.dlmu.edu.cn/info/1146/6511.htm) |
 | [大连理工大学中文硕士学位论文](dlut-regular-masters-thesis) | Dalian University of Technology Chinese-Language Master’s Thesis | `gb-t-7714-2015-numeric` | [大连理工大学学位论文格式规范](https://gs.dlut.edu.cn/info/1210/13916.htm) |
 | [德州科技职业学院继续教育学院专科毕业论文](dztvc-continuing-vocational-thesis) | Dezhou Vocational College of Science and Technology continuing-education vocational thesis | `gb-t-7714-2015-numeric` | [德州科技职业学院继续教育学院2024级高起专2026通知附件2毕业论文格式Word样张](https://www.dztvc.edu.cn/yx-bkjy/students/2026-09-15/14912.html) |
+| [电子科技大学本科毕业设计（论文）](uestc-undergraduate-thesis) | University of Electronic Science and Technology of China Bachelor’s Thesis | Zotero 中文样式 | [电子科技大学2025年本科毕业设计（论文）工作手册（2026届答辩通知明确采用），附件二及第三部分](https://www.sice.uestc.edu.cn/info/1140/16239.htm) |
 | [电子科技大学研究生学位论文](uestc-graduate-thesis) | University of Electronic Science and Technology of China Graduate Thesis | `china-national-standard-gb-t-7714-2015-numeric` | [电子科技大学研究生学位论文撰写规范（2022年1月修订，2025年9月3日更新）与四类封面原件](https://gr.uestc.edu.cn/info/1074/4090.htm) |
 | [东北财经大学工商管理学院本科毕业论文](dufe-business-undergraduate-thesis) | Dongbei University of Finance and Economics School of Business Administration Undergraduate Thesis | `gb-t-7714-2015-author-date` | [东北财经大学工商管理学院毕业论文工作通知与附件4、5](https://sba.dufe.edu.cn/content_101380.html) |
 | [东北大学本部硕士与博士学位论文](neu-shenyang-graduate) | Northeastern University Shenyang graduate thesis | `gb-t-7714-2015-numeric` | [东北大学本部研究生论文排版参考](https://github.com/sci-m-wang/NEU-Thesis/tree/f0f7e73152df5e4e43ca666451bec8b9185f35b2) |
@@ -117,6 +118,7 @@
 | [复旦大学夜大学本科毕业论文](fudan-cce-undergraduate-thesis) | Fudan University Continuing Education Evening Undergraduate Thesis | `gb-t-7714-2015-numeric` | [复旦大学终身教育学院夜大学2027年春季毕业论文安排、封套及正文规定](https://cce.fudan.edu.cn/10/97/c14015a790679/page.htm) |
 | [广东财经大学继续教育学院自考本科毕业论文（设计）](gdufe-continuing-undergraduate-thesis) | Guangdong University of Finance and Economics Continuing Education Undergraduate Thesis | `gb-t-7714-2015-numeric` | [2027年上半年自考本科毕业论文（设计）·附件4 格式要求及模板](https://ae.gdufe.edu.cn/2026/1216/c4855a246845/page.htm) |
 | [广东财经大学理工类本科毕业论文（设计）](gdufe-stem-undergraduate-thesis) | Guangdong University of Finance and Economics STEM Undergraduate Thesis | Zotero 中文样式 | [教务处理工类本科毕业论文写作规范及格式模板](https://dlyhjjjxy.gdufe.edu.cn/2025/0515/c11532a219944/page.htm) |
+| [广东财经大学硕士学位论文](gdufe-masters-thesis) | Guangdong University of Finance and Economics Master’s Thesis | `gb-t-7714-2015-numeric` | [广东财经大学硕士学位论文写作规范（粤财大〔2015〕79号；2026夏季毕业通知仍援引）](https://mba.gdufe.edu.cn/_upload/article/files/33/49/40a73da7474aafc50f01f0f5838a/3addf034-1ae0-4f4e-b1f2-d86d9d2ce73e.pdf) |
 | [广东东软学院本科毕业设计（论文）](nuit-undergraduate-thesis) | Neusoft Institute Guangdong Undergraduate Thesis | Zotero 中文样式 | [东软学院校〔2025〕118号](https://www.nuit.edu.cn/jwb/jxgl/gzzd1/xxjxglgzzd/content_11679) |
 | [广东工业大学本科毕业设计（论文）](gdut-undergraduate-thesis) | Guangdong University of Technology undergraduate graduation project and thesis | `gb-t-7714-2015-numeric` | [广东工业大学本科生毕业设计（论文）格式规范及样张](https://jwc.gdut.edu.cn/__local/7/47/04/DE5863E84842A35904A682C2BBC_FB62B53E_3ADEF2.pdf#page=16) |
 | [广东工业大学硕博士学位论文](gdut-graduate-thesis) | Guangdong University of Technology Master’s and Doctoral Thesis | `gb-t-7714-2015-numeric` | [广东工业大学研究生学位论文撰写规范及格式模板（2023年9月修订）](https://yjs.gdut.edu.cn/info/1124/3519.htm) |
@@ -124,6 +126,7 @@
 | [广西大学本科毕业设计（论文）](gxu-undergraduate-thesis) | Guangxi University Undergraduate Thesis | `china-national-standard-gb-t-7714-2015-numeric` | [广西大学本科生毕业设计（论文）基本规范要求](https://jwc.gxu.edu.cn/info/1418/3006.htm) |
 | [广西大学研究生学位论文](gxu-graduate-thesis) | Guangxi University Graduate Thesis | `china-national-standard-gb-t-7714-2025-numeric` | [广西大学研究生手册暨导师手册（2026版）](https://yjsc.gxu.edu.cn/info/1054/4936.htm) |
 | [广西科技大学普通本科毕业设计（论文）](gxust-regular-undergraduate-thesis) | Guangxi University of Science and Technology Undergraduate Thesis | Zotero 中文样式 | [科大教发〔2024〕32号 本科毕业设计（论文）规范](https://www.gxust.edu.cn/__local/2/F1/AC/A9347782250547D27D7030D44E1_9DAAA7FF_3541DF.pdf#page=1) |
+| [广西民族大学本科毕业论文（设计）正文](gxun-undergraduate-thesis) | Guangxi Minzu University Undergraduate Thesis and Design Report | `gb-t-7714-2015-numeric` | [教务〔2025〕42号（2025届）写作规范；教务〔2025〕183号（2026届）装订存档规范](https://jwc.gxmzu.edu.cn/__local/8/34/A7/DA854FAAFC6730558CDDD8B4DFE_2E0AB953_32F5E.pdf) |
 | [广西师范大学本科毕业论文](gxnu-undergraduate-thesis) | Guangxi Normal University Undergraduate Thesis | `gb-t-7714-2015-note` | [广西师范大学本科生毕业论文（设计）工作管理规定（2016年修订，师政教学〔2016〕209号）](https://xxgk.gxnu.edu.cn/_upload/article/files/eb/7c/6af6e0a246e59a3d4ccb9cc4398b/9bc97fb7-b981-497b-a805-51e01abeb511.pdf) |
 | [广西艺术学院硕士学位论文](gxau-masters-thesis) | Guangxi Arts University Master’s Thesis | Zotero 中文样式 | [广西艺术学院硕士研究生学位论文格式要求及附件](https://yjsc.gxau.edu.cn/yjspy/xwlw/content_189687) |
 | [广州大学普通本科毕业论文（设计）](gzhu-undergraduate-thesis) | Guangzhou University undergraduate theses and capstone reports | `gb-t-7714-2015-numeric` | [广州大学官方排版规范](https://maths.gzhu.edu.cn/info/1197/4281.htm) |
@@ -182,6 +185,7 @@
 | [河南师范大学英语专业文学方向本科毕业论文](htu-english-literature-undergraduate-thesis) | Henan Normal University Undergraduate English Literature Thesis | `modern-language-association` | [河南师范大学外国语学院《本科毕业论文模板（文学方向）》，2026年9月版](https://www.htu.edu.cn/fl/2026/0419/c3455a380380/page.htm) |
 | [河南师范大学英语专业语言学方向本科毕业论文](htu-english-linguistics-undergraduate-thesis) | Henan Normal University Undergraduate English Linguistics Thesis | `gb-t-7714-2015-author-date` | [河南师范大学外国语学院《本科毕业论文模板（语言学方向）》，2026年9月版](https://www.htu.edu.cn/fl/2026/0419/c3455a380380/page.htm) |
 | [河西学院经济管理学院本科毕业论文（设计）](hxu-economics-undergraduate-thesis) | Hexi University Economics and Management Undergraduate Thesis | `gb-t-7714-2015-numeric` | [经济管理学院本科生毕业论文（设计）撰写规范与要求（2024年4月修订）](https://jgxy.hxu.edu.cn/info/1178/3245.htm) |
+| [黑龙江大学本科毕业论文（设计）](hlju-undergraduate-thesis) | Heilongjiang University Undergraduate Thesis and Graduation Project | `gb-t-7714-2015-numeric` | [黑龙江大学本科毕业论文（设计）管理办法（2026-01-08），附件1撰写规范及附件1-1文科、1-2理工模板](https://xxbgs.hlju.edu.cn/info/1121/1084.htm) |
 | [衡阳师范学院硕士学位论文](hynu-masters-thesis) | Hengyang Normal University Master’s Thesis | `chinese-gb7714-2005-numeric` | [衡阳师范学院硕士研究生学位论文撰写规范（2026）](https://msxy.hynu.edu.cn/info/1198/3594.htm) |
 | [湖北经济学院法商学院普通本科毕业论文（设计）](hbfs-regular-undergraduate-thesis) | HBFS General Undergraduate Thesis | `gb-t-7714-2015-numeric` | [湖北经济学院法商学院本科毕业论文规范（通用版）及附件2、3、6](https://www.hbfs.edu.cn/jwjx/7d/9c/c4364a359836/pagem.htm) |
 | [湖北经济学院法商学院外语本科学位论文](hbfs-english-undergraduate-thesis) | HBFS English Undergraduate Thesis | `gb-t-7714-2015-author-date` | [湖北经济学院法商学院文法系正式论文模板，附件7](https://www.hbfs.edu.cn/wyx/81/48/c6864a360776/pagem.htm) |
@@ -286,6 +290,7 @@
 | [南京农业大学普通本科毕业论文](njau-regular-undergraduate-thesis) | NJAU undergraduate thesis | `chinese-gb7714-2005-numeric` | [南京农业大学本科毕业论文撰写规范与自然科学当届通知](https://nx.njau.edu.cn/info/1112/10915.htm) |
 | [南京农业大学人文社科类硕士与博士学位论文](njau-humanities-graduate-thesis) | Nanjing Agricultural University graduate thesis (humanities and social sciences) | `china-national-standard-gb-t-7714-2015-author-date` | [南京农业大学研究生学位论文格式规范（人文社科类）](https://grasch.njau.edu.cn/info/1011/4128.htm) |
 | [南京农业大学自然科学类硕士与博士学位论文](njau-natural-graduate-thesis) | Nanjing Agricultural University graduate thesis (natural sciences) | `china-national-standard-gb-t-7714-2015-author-date` | [南京农业大学研究生学位论文格式规范（自然科学类）](https://grasch.njau.edu.cn/info/1011/4128.htm) |
+| [南京审计大学本科毕业论文（非英语专业）](nau-undergraduate-thesis) | Nanjing Audit University Undergraduate Thesis (Non-English Majors) | `gb-t-7714-2015-author-date` | [南京审计大学本科生毕业论文（设计）工作规范附件1、5（教务处2024-03-08；2026-09-20同名通知）](https://jw.nau.edu.cn/2024/0308/c8251a125773/page.htm) |
 | [南京师范大学理工类本科毕业论文（设计）](njnu-undergraduate-stem-thesis) | Nanjing Normal University Undergraduate STEM Thesis | `china-national-standard-gb-t-7714-2015-numeric` | [南京师范大学本科理工科毕业论文 LaTeX 模板](https://www.overleaf.com/latex/templates/nan-jing-shi-fan-da-xue-ben-ke-bi-ye-lun-wen-mo-ban/pfwjkmbvykdx) |
 | [南京师范大学硕士学位论文](njnu-master-thesis) | Nanjing Normal University Master’s Thesis | `china-national-standard-gb-t-7714-2015-numeric` | [南京师范大学博硕士论文格式及硕士封面原件镜像](https://github.com/markliuchina/NNU_Master_Thesis_SJTUTex/tree/9259d171d91839ebe432ffeea5ec780092ff4022/nnu_thesis_format_ref) |
 | [南京师范大学中北学院美术与设计学院本科毕业论文（设计）](nnudy-arts-design-undergraduate-thesis) | NNU Zhongbei College Arts and Design Undergraduate Thesis | `china-national-standard-gb-t-7714-2015-numeric` | [美术与设计学院本科生毕业设计（论文）撰写参考规范及模版](https://msx.nnudy.edu.cn/c701/20250430/i40403.html) |
@@ -380,6 +385,7 @@
 | [上海中医药大学继续教育中药学学位论文](shutcm-continuing-education-pharmacy-thesis) | SHUTCM continuing education Chinese pharmacy thesis | `gb-t-7714-2015-numeric` | [上海中医药大学中药学专业论文规范](https://jxjy.shutcm.edu.cn/2925/list.htm) |
 | [上海中医药大学研究生学位论文](shutcm-graduate-thesis) | Shanghai University of Traditional Chinese Medicine Graduate Thesis | `gb-t-7714-2015-numeric` | [上海中医药大学研究生院：研究生学位论文写作指南](https://yjsy.shutcm.edu.cn/2024/0923/c1150a162167/page.htm) |
 | [深圳大学本科毕业论文（设计）](szu-undergraduate-thesis) | Shenzhen University Undergraduate Thesis | `china-national-standard-gb-t-7714-2015-numeric` | [深圳大学教务部本科毕业论文（设计）撰写规范及要求](https://jwb.szu.edu.cn/info/1358/2010.htm) |
+| [深圳大学硕博士学位论文](szu-graduate-thesis) | Shenzhen University Master’s and Doctoral Thesis | `gb-t-7714-2015-numeric` | [深圳大学研究生学位论文基本要求及格式规范（2024年1月）；2026年人工智能工具使用指导意见](https://gra.szu.edu.cn/info/1041/3551.htm) |
 | [石河子大学水利建筑工程学院本科毕业论文（设计）](shzu-water-civil-undergraduate-thesis) | Shihezi University Water Conservancy and Civil Engineering undergraduate thesis | Zotero 中文样式 | [石河子大学本科毕业论文（设计）格式、书写规范](https://sjxy.shzu.edu.cn/2024/0428/c6912a201855/page.htm) |
 | [石河子大学研究生学位论文](shzu-graduate-thesis) | Shihezi University graduate thesis | Zotero 中文样式 | [石河子大学学位论文格式要求与写作规范](https://yjsh.shzu.edu.cn/2021/0315/c9076a154304/page.htm) |
 | [首都师范大学本科生毕业论文（设计）](cnu-regular-undergraduate) | Capital Normal University undergraduate thesis | `china-national-standard-gb-t-7714-2015-numeric` | [首都师范大学普通本科毕业论文格式规范](https://jwc.cnu.edu.cn/sjjx/glwj/9f3a1a4bb41247e2802e5296c9dc18f9.htm) |
@@ -421,6 +427,7 @@
 | [武汉大学硕士、博士学位论文](whu-graduate-thesis) | Wuhan University Master’s and Doctoral Thesis | Zotero 中文样式 | [武汉大学硕士学位论文印制规定及博士学位论文撰写及印制规格规定（2022-06-12）](https://www.sgg.whu.edu.cn/info/1337/1186.htm) |
 | [武汉大学新闻与传播学院研究生学位论文](whu-journalism-graduate-thesis) | Wuhan University journalism and communication graduate thesis | `chinese-gb7714-2005-author-date` | [武汉大学新闻与传播学院 2026 届研究生论文版式及模板](https://journal.whu.edu.cn/graduate/notice/20251218qgky) |
 | [武汉工程大学本科毕业设计（论文）](wit-undergraduate-thesis) | Wuhan Institute of Technology Undergraduate Thesis | `gb-t-7714-2015-numeric` | [武汉工程大学本科毕业设计（论文）撰写格式要求（2016修订版，校属数理学院官方全文；2023版本科生院附件另见查证清单）](https://ss.wit.edu.cn/info/1030/13511.htm) |
+| [武汉科技大学本科毕业设计（论文）](wust-undergraduate-thesis) | Wuhan University of Science and Technology Undergraduate Thesis and Design | `gb-t-7714-2015-numeric` | [武汉科技大学本科毕业设计（论文）基本规范（武科大教发〔2024〕39号）](https://jwc.wust.edu.cn/info/1832/41652.htm) |
 | [武汉科技大学硕士与博士学位论文](wust-graduate-thesis) | Wuhan University of Science and Technology Graduate Thesis and Dissertation | `gb-t-7714-2015-numeric` | [武科大研发〔2023〕3号武汉科技大学关于学位论文撰写格式统一要求的规定](https://jxjyxy.wust.edu.cn/__local/3/8B/AC/14538DB2A7877F967AEB45431CD_078EFF29_3E96F.pdf) |
 | [武汉理工大学本科毕业设计（论文）](whut-bachelor-thesis) | Wuhan University of Technology undergraduate thesis | Zotero 中文样式 | [武汉理工大学本科生毕业设计（论文）撰写规范](https://stle.whut.edu.cn/bks/jxwj/202412/P020241231655117071212.pdf#page=41) |
 | [武汉理工大学硕博学位论文](whut-graduate-thesis) | Wuhan University of Technology graduate thesis | `gb-t-7714-2015-numeric` | [武汉理工大学学位论文（印刷）参考格式](https://github.com/lxidea/WHUT-dissertation-latex/tree/4b14674498c91d16f9b7d26ccf387dc0c39cf9b0/official-format) |

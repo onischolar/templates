@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let get(k)=meta.at(k,default:"")
   let ok(x)=x not in (none,"",[],[ ])
   let named=not meta.is_blind
@@ -32,18 +33,14 @@
   })
   let foot=counter(footnote)
   let star(_)= text("*")
-  let mark(n,p)=context{
-    let first=query(footnote).find(x=>x.location().page()==p and x.numbering!=star)
-    circ(if first==none{n}else{calc.max(1,n - foot.at(first.location()).first() + 1)})
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
+  
   let native=slots.at("bib_entries",default:()).filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
   show footnote.entry:e=>context{
     let loc=e.note.location()
     set text(font:zh-serif,size:9pt)
     set par(first-line-indent:0pt,leading:4.3pt,spacing:4.3pt)
     show link:l=>if l.dest in native{l.body}else{l}
-    block(width:100%,[#h(2em)#link(loc,if e.note.numbering==star{text("*")}else{mark(foot.at(loc).first(),loc.page())})#h(.5em)#e.note.body])
+    block(width:100%,[#h(2em)#link(loc,numbering(e.note.numbering,..counter(footnote).at(e.note.location())))#h(.5em)#e.note.body])
   }
   let flatten(b)={
     if b.func()==footnote{flatten(b.body)}

@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let has(x) = x not in (none, "", [], [ ])
   let get(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
@@ -31,15 +32,11 @@
   let fn = counter(footnote)
   let star(_) = text("*")
   let circle(n) = if n <= 20 { numbering("①", n) } else { str(n) }
-  let page-note(n, p) = context {
-    let first = query(footnote).find(f => f.location().page() == p and f.numbering != star)
-    circle(if first == none { n } else { calc.max(1, n - fn.at(first.location()).first() + 1) })
-  }
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 25.4mm, numbering: "1", number-align: bottom + center)
   set text(font: zh-serif, size: 10.5pt, lang: "zh", fill: black, top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 21pt, all: true), leading: lead, spacing: lead, justify: true)
-  set footnote(numbering: n => context page-note(n, here().page()))
+  
   set footnote.entry(separator: line(length: 35%, stroke: 0.4pt), clearance: 7pt, gap: 3pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt)
@@ -63,7 +60,7 @@
     if named and has(get("corresponding_name")) and has(get("correspondence_en")) { [通信作者：#get("corresponding_name")；E-mail: #get("correspondence_en")] },
   ).filter(has)
   centered([#meta.title#if notes.len() > 0 { footnote(numbering: star, notes.join(linebreak())) }], sz: 18pt, bold: true)
-  if notes.len() > 0 { fn.update(0) }
+
   centered(names(), sz: 12pt)
   let cn = addresses()
   if has(cn) { centered([（#cn）]) }

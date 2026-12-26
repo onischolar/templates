@@ -52,6 +52,7 @@
   let fn=counter(footnote)
   let circ(i)=if i<=20 and i>0{str.from-unicode(0x2460+i - 1)}else{str(i)}
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   set document(title:meta.title,author:aa.map(a=>a.name))
   set page(paper:"a4",margin:(left:17mm,right:17mm,top:22mm,bottom:15mm),columns:2,header:head,header-ascent:6mm)
   set columns(gutter:21.25pt)
@@ -98,13 +99,6 @@
     let n=if d==1{12pt}else{10.5pt}
     block(sticky:true,above:if d==1{13pt}else{9pt},below:6pt,lines(it,font:hei,n:n,bold:d<=2,gap:5pt))
   }
-  set footnote(numbering:i=>context{
-    let here-p=here().page()
-    let notes=query(footnote)
-    let first=notes.slice(if has-credit and notes.len()>0{1}else{0}).find(f=>f.location().page()==here-p)
-    let base=if first==none{i}else{fn.at(first.location()).first()}
-    circ(calc.max(1,i - base + 1))
-  })
   set footnote.entry(indent:0pt,clearance:6pt,gap:3pt,separator:line(length:35mm,stroke:.4pt))
   show footnote.entry:set text(font:cn,size:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt)

@@ -37,6 +37,7 @@
     grid(columns:(one,1fr),column-gutter:8pt,align:bottom,text(k,font:serif),row([#val]));v(5pt)
   }
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("1"))
   set document(title:meta.title,author:people)
   set text(font:serif,size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:0pt,justify:true)
@@ -155,17 +156,10 @@
   show table:set par(first-line-indent:0pt,leading:5.5pt,spacing:0pt)
   set math.equation(supplement:[公式],number-align:right)
   show math.equation:set par(leading:0pt)
-  let phon=counter(footnote)
-  let foot-num(n,p)=context{
-    let notes=query(footnote).filter(x=>x.location().page()==p)
-    let base=if notes.len()>0{phon.at(notes.first().location()).at(0,default:n)}else{n}
-    str(calc.max(1,n - base + 1))
-  }
-  set footnote(numbering:n=>context foot-num(n,here().page()))
   set footnote.entry(indent:0pt)
   show footnote.entry:it=>context{
     let l=it.note.location()
-    block(breakable:false,[#link(l,foot-num(phon.at(l).first(),l.page()))#h(1em)#it.note.body])
+    block(breakable:false,[#link(l,numbering(it.note.numbering, ..counter(footnote).at(it.note.location())))#h(1em)#it.note.body])
   }
   show footnote.entry:set text(font:serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)

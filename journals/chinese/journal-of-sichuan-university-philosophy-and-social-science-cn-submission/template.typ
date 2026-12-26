@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures.with(layout: p => {
     let caps = block(width: 100%, sticky: p.above, above: if p.above {0pt} else {4pt}, below: if p.above {4pt} else {0pt}, {
       set text(font: zh-strong, size: 9pt, weight: "bold")
@@ -75,16 +76,7 @@
     row([#if has(f("clc")) {[#strong[中图分类号：]#f("clc")]}#if has(f("document_code")) {h(2em);[#strong[文献标志码：]#f("document_code")]}], below: 5.25pt)
   }
   // The consecutive semantic footnotes display a fresh circled sequence on each page.
-  let mark(n) = context {
-    let notes = query(footnote)
-    let this = notes.at(n - 1, default: none)
-    if this == none {numbering("①", n)}
-    else {
-      let page = this.location().page()
-      numbering("①", notes.slice(0, n).filter(g => g.location().page() == page).len())
-    }
-  }
-  set footnote(numbering: mark)
+  
   set footnote.entry(separator: line(length: 30%, stroke: .4pt), gap: 3pt, clearance: 8pt, indent: 0pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt, top-edge: 1em, bottom-edge: 0pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt, justify: true)

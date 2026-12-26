@@ -14,14 +14,6 @@
     set par(first-line-indent:0pt,leading:6pt,spacing:0pt,justify:false)
     text(body,font:font,size:size,weight:if bold{"bold"}else{"regular"})
   }))
-  let note-num(n)=context{
-    let all=query(footnote)
-    let anchor=all.find(f=>counter(footnote).at(f.location()).first()==n)
-    let p=if anchor==none{here().page()}else{anchor.location().page()}
-    let same=all.filter(f=>f.location().page()==p)
-    let i=same.position(f=>counter(footnote).at(f.location()).first()==n)
-    numbering("①",if i==none{n}else{i+1})
-  }
   let continuation=(page,last)=>if page>0{context{
     let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
     if f!=none{
@@ -33,6 +25,7 @@
     }
   }}
   show:oni-academic-defaults.with(continued:continuation)
+  set footnote(numbering: page-footnotes("①"))
   show:oni-figures.with(layout:p=>{
     p.words
     if p.above{
@@ -47,7 +40,6 @@
   })
   set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:11.4pt,spacing:11.4pt,justify:true)
-  set footnote(numbering:note-num)
   set footnote.entry(indent:0pt)
   show footnote.entry:set text(font:zh-serif,size:10.5pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:10pt,spacing:10pt)

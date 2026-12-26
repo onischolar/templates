@@ -2,6 +2,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let doctor = meta.at("doctoral", default: false) == true
   let degree = if doctor {"博士"} else {"硕士"}
   let university = "北京大学"
@@ -119,13 +120,6 @@
   show figure.caption.where(position: top): set block(above: 12pt, below: 6pt)
   show table: set text(size: 11pt)
   set table(inset:(x:.35em,y:3pt),stroke:(x,y)=>(top:if y==0{.9pt}else{none},bottom:if y==0{.5pt}else{none}))
-  set footnote(numbering: n => context {
-    let notes = query(footnote)
-    if n > 0 and n <= notes.len() {
-      let page = notes.at(n - 1).location().page()
-      numbering("①", notes.slice(0, n).filter(f => f.location().page() == page).len())
-    } else { numbering("①", n) }
-  })
   show footnote.entry: set text(size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 0.2em, justify: true)
   set page(paper: "a4", margin: margins, header-ascent: 0.55cm,

@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let has(x) = x not in (none, "", [], [ ])
   let param(k) = meta.at(k, default: "")
   let slot(k) = slots.at(k, default: none)
@@ -70,15 +71,6 @@
     }
   }
   // The editor requires a fresh sequence on every page.
-  let page-note(n) = context {
-    let notes = query(footnote)
-    let current = notes.at(n - 1, default: none)
-    let k = if current == none { n } else {
-      notes.slice(0, n).filter(x => x.location().page() == current.location().page()).len()
-    }
-    numbering("①", calc.max(k, 1))
-  }
-  set footnote(numbering: page-note)
   set footnote.entry(separator: line(length: 33%, stroke: .5pt), clearance: 9pt, indent: 0pt, gap: 3pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt, justify: false)

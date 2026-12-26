@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let named=not meta.is_blind
   let au=if named{meta.authors}else{()}
   let g(k)=meta.at(k,default:"")
@@ -84,15 +85,6 @@
   show heading.where(level:1):set block(above:15.8pt,below:15.8pt)
   show heading.where(level:2):set block(inset:(left:21pt))
   show heading.where(level:3):set text(font:zh-serif,size:10.5pt,weight:"regular")
-  let restart(n)=context{
-    let ns=query(footnote)
-    let mark=ns.at(n - 1,default:none)
-    if mark==none{numbering("①",n)}else{
-      let p=mark.location().page()
-      numbering("①",ns.slice(0,n).filter(x=>x.location().page()==p).len())
-    }
-  }
-  set footnote(numbering:restart)
   set footnote.entry(separator:line(length:33%,stroke:.5pt),clearance:12pt,gap:4pt)
   show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt)

@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let param(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:none)
@@ -18,16 +19,6 @@
     set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:pos==left)
     align(pos,c)
   })
-  let local-note(n)=context {
-    let list=query(footnote)
-    let mark=list.at(n - 1,default:none)
-    let local=if mark==none {n}else {
-      let pg=mark.location().page()
-      list.slice(0,n).filter(a=>a.location().page()==pg).len()
-    }
-    numbering("①",calc.max(local,1))
-  }
-  set footnote(numbering:local-note)
   set footnote.entry(separator:line(length:30%,stroke:.4pt),clearance:7pt,gap:3pt,indent:0pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,justify:true)

@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let available(x) = x not in (none, "", [], [ ])
   let data(k) = meta.at(k, default: "")
   let content(k) = slots.at(k, default: none)
@@ -34,17 +35,6 @@
   let identity-note = notes.len() > 0
   // The journal expressly uses circled footnote numbers restarting on
   // the physical page and an asterisk for author or project information.
-  let circled-number(n) = context {
-    let anchors = query(footnote)
-    let marker = anchors.at(n - 1, default: none)
-    let ordinal = if marker == none { n } else {
-      let pg = marker.location().page()
-      let local = anchors.slice(0,n).filter(a => a.location().page() == pg).len()
-      local - if identity-note and anchors.first().location().page() == pg { 1 } else { 0 }
-    }
-    numbering("①", calc.max(1, ordinal))
-  }
-  set footnote(numbering: circled-number)
   set footnote.entry(separator: line(length: 40%, stroke: .45pt), gap: 3pt, clearance: 10pt, indent: 0pt)
   show footnote.entry: set text(font: zh-serif, size: 10.5pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 3pt, spacing: 3pt, justify: true)

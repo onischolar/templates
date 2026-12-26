@@ -31,6 +31,7 @@
     }
   }
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   set document(title:meta.title,author:names)
   set text(font:song,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:0pt,justify:true)
@@ -163,12 +164,6 @@
   show table:set text(font:song,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt)
   set math.equation(number-align:right,supplement:[式])
-  set footnote(numbering:i=>context {
-    let ns=query(footnote)
-    let n=ns.at(i - 1,default:none)
-    let j=if n==none{1}else{ns.slice(0,i).filter(x=>x.location().page()==n.location().page()).len()}
-    if j <= 20{"①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters().at(j - 1)}else{str(j)}
-  })
   show footnote.entry:set text(font:zh-fangsong,size:10.5pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt)
   let reset()={

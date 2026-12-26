@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let g(k,d:"")=meta.at(k,default:d)
   let blind=meta.is_blind
   let private(k)=if blind{""}else{g(k)}
@@ -163,20 +164,11 @@
     it
   })
   let phon=counter(footnote)
-  let note-mark(n,p)=context {
-    let on-page=query(footnote).filter(f=>f.location().page()==p)
-    let base=if on-page.len()>0{phon.at(on-page.first().location()).at(0,default:n)}else{n}
-    let i=calc.max(1,n - base + 1)
-    if i <= 20{str.from-unicode(9311+i)}
-    else if i <= 35{str.from-unicode(12860+i)}
-    else if i <= 50{str.from-unicode(12941+i)}
-    else{box(circle(stroke:.4pt,inset:1pt,text(size:.65em,str(i))))}
-  }
-  set footnote(numbering:n=>context note-mark(n,here().page()))
+  
   set footnote.entry(indent:0pt)
   show footnote.entry:it=>context {
     let loc=it.note.location()
-    block(breakable:false,[#link(loc,note-mark(phon.at(loc).first(),loc.page()))#h(1em)#it.note.body])
+    block(breakable:false,[#link(loc,numbering(it.note.numbering,..counter(footnote).at(it.note.location())))#h(1em)#it.note.body])
   }
   show footnote.entry:set text(font:face,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)

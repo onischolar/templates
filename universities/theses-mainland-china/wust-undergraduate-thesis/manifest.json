@@ -1,0 +1,178 @@
+{
+  "id": "wust-undergraduate-thesis",
+  "name": {
+    "zh": "武汉科技大学本科毕业设计（论文）",
+    "en": "Wuhan University of Science and Technology Undergraduate Thesis and Design"
+  },
+  "description": {
+    "zh": "适用于武汉科技大学本科理工、医科、外语、文科及艺术类毕业设计（论文）。OniScholar 社区模板。",
+    "en": "For undergraduate theses and designs in science, engineering, medicine, languages, humanities and arts at WUST. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.17",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "武汉科技大学本科毕业设计（论文）基本规范（武科大教发〔2024〕39号）",
+    "url": "https://jwc.wust.edu.cn/info/1832/41652.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix",
+    "review",
+    "review-bibliography"
+  ],
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师",
+        "en": "Internal supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Date"
+      },
+      "setup": true,
+      "description": {
+        "zh": "例如二〇二六年六月。",
+        "en": "Use the Chinese-style date, e.g. 二〇二六年六月."
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科类别",
+        "en": "Discipline"
+      },
+      "options": [
+        "science",
+        "humanities",
+        "medicine",
+        "art",
+        "languages"
+      ],
+      "optionLabels": {
+        "science": {
+          "zh": "理工",
+          "en": "Science and engineering"
+        },
+        "humanities": {
+          "zh": "文科",
+          "en": "Humanities"
+        },
+        "medicine": {
+          "zh": "医科",
+          "en": "Medicine"
+        },
+        "art": {
+          "zh": "艺术",
+          "en": "Arts"
+        },
+        "languages": {
+          "zh": "外语",
+          "en": "Languages"
+        }
+      },
+      "default": "science",
+      "setup": true,
+      "description": {
+        "zh": "医科将综述及综述参考文献单独填入正文后的相应槽位。",
+        "en": "Medicine includes a separate review and its references after the main thesis."
+      }
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "options": [
+        "thesis",
+        "design"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "毕业论文",
+          "en": "Thesis"
+        },
+        "design": {
+          "zh": "毕业设计",
+          "en": "Design"
+        }
+      },
+      "default": "thesis",
+      "setup": true
+    },
+    "print_sides": {
+      "type": "string",
+      "label": {
+        "zh": "打印方式",
+        "en": "Printing"
+      },
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single-sided"
+        },
+        "double": {
+          "zh": "双面",
+          "en": "Double-sided"
+        }
+      },
+      "default": "single",
+      "setup": false,
+      "description": {
+        "zh": "双面打印时正文从右页开始。",
+        "en": "The main text starts on a right-hand page for double-sided printing."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

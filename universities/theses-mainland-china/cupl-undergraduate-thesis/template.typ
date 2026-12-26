@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   // Preserve the manuscript's original semantic heading label when replacing its printed title.
   let tagged-h(old, hd) = {
     let tag = if old == none { none } else { old.at("label", default: none) }
@@ -43,12 +44,7 @@
     (before,after)
   }
   let circles="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()
-  set footnote(numbering:i=>context {
-    let previous=query(footnote)
-    let fn=previous.at(i - 1,default:none)
-    let n=if fn!=none{previous.slice(0,i).filter(x=>x.location().page()==fn.location().page()).len()}else{1}
-    circles.at(n - 1,default:str(n))
-  })
+  
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(leading:2pt,first-line-indent:0pt)
   set footnote.entry(separator:line(length:25%,stroke:.5pt))

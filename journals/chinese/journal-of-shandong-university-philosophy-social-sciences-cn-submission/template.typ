@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
@@ -51,20 +52,14 @@
       set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
       for c in notes {block(c)}
     })
-    counter(footnote).update(0)
+
   }
   if has(s("abstract")) {row([#text(font:zh-strong,weight:"bold")[摘要：]#s("abstract")],font:zh-kai,size:10pt)}
   if meta.keywords_list.len()>0 {row([#text(font:zh-strong,weight:"bold")[关键词：]#meta.keywords_list.join("；")],font:zh-kai,size:10pt)}
   let ids=(("classification","中图分类号"),("document_code","文献标识码")).filter(((k,l))=>has(m(k)))
   if ids.len()>0 {row(ids.map(((k,l))=>[*#l：*#m(k)]).join([　　]),size:9pt)}
   let has-front-note=notes.len()>0
-  let page-note(n)=context {
-    let list=query(footnote).slice(if has-front-note {1}else{0})
-    let el=list.at(n - 1,default:none)
-    let local=if el==none {n}else{list.slice(0,n).filter(f=>f.location().page()==el.location().page()).len()}
-    if local<=50 {numbering("①",calc.max(local,1))}else{[(#local)]}
-  }
-  set footnote(numbering:page-note)
+  
   show footnote.entry:set text(font:zh-serif,size:8.5pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   let hnum(..args)={

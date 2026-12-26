@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   show: oni-academic-defaults
   show: oni-figures
@@ -14,11 +15,7 @@
   set page(paper:"a4",margin:(x:29mm,y:25mm),numbering:"1",number-align:left+bottom)
   set text(font:zh-serif,size:11pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:5.5pt,spacing:5.5pt,justify:true)
-  set footnote(numbering:n=>context{
-    let notes=query(footnote).filter(f=>f.location().page()==here().page())
-    let start=if notes.len()>0{counter(footnote).at(notes.first().location()).first()}else{n}
-    numbering("①",calc.max(1,n - start + 1))
-  })
+  
   set footnote.entry(separator:line(length:33%,stroke:.5pt),gap:4pt,clearance:9pt)
   show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:1em,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)

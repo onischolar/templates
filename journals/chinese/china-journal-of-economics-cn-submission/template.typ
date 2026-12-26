@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults.with(continued: (i, last) => if i > 0 { block({ [（续）]; v(4pt) }) }, repeat-caption: true)
+  set footnote(numbering: page-footnotes("1"))
   show: oni-figures
   let m(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
@@ -14,11 +15,7 @@
   set page(paper: "a4", margin: 25.4mm, numbering: "1", number-align: bottom + center)
   set text(font: zh-fangsong, size: 10.5pt, top-edge: 10.5pt, bottom-edge: 0pt, lang: "zh")
   set par(first-line-indent: (amount: 2em, all: true), leading: 4.5pt, spacing: 4.5pt, justify: true)
-  set footnote(numbering: n => context {
-    let same = query(footnote).filter(f => f.location().page() == here().page())
-    let base = if same.len() > 0 { counter(footnote).at(same.first().location()).first() } else { n }
-    numbering("1", calc.max(n - base + 1, 1))
-  })
+  
   set footnote.entry(separator: line(length: 43mm, stroke: .5pt), gap: 3pt, clearance: 7pt)
   show footnote.entry: set text(font: zh-fangsong, size: 9pt, top-edge: 9pt, bottom-edge: 0pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)

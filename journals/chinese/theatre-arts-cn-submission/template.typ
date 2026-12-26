@@ -1,7 +1,26 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:), slots:(:))={
+  // Truncate the running title at a full Latin word; CJK grapheme boundaries remain valid.
+  let short-word(v, n, suffix: "") = {
+    let c = v.clusters()
+    if c.len() <= n { return v }
+    let word = regex("[\\p{Latin}\\p{N}\\p{M}]")
+    let k = calc.max(0, n)
+    let boundary = k
+    if k > 0 and c.at(k - 1).match(word) != none and c.at(k).match(word) != none {
+      while k > 0 and c.at(k - 1).match(word) != none { k -= 1 }
+    }
+    while k > 0 and c.at(k - 1).match(regex("^\\s$")) != none { k -= 1 }
+    if k == 0 {
+      // An overlong initial token is omitted rather than split.
+      let rest = c.slice(boundary).join("").replace(regex("^\\S+\\s*"), "")
+      if rest != "" and rest != v { short-word(rest, n, suffix: suffix) } else { "" }
+    } else { c.slice(0, k).join("") + suffix }
+  }
+
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA.csl")
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let get(k)=meta.at(k,default:"")
@@ -15,7 +34,7 @@
       let odd=calc.odd(page-no)
       let short=if p(get("running_title")){get("running_title")}else{meta.title}
       let pub=if p(get("year")) and p(get("issue")){[#get("year") 年第 #get("issue") 期#if p(get("total_issue")){[（总第 #get("total_issue") 期）]}]}else{[]}
-      let htitle=text(font:zh-sans,size:8.5pt,if short.clusters().len()>26{short.clusters().slice(0,25).join()+"…"}else{short})
+      let htitle=text(font:zh-sans,size:8.5pt,if short.clusters().len()>26{short-word(short,25,suffix:"…")}else{short})
       set par(first-line-indent:0pt,leading:2pt,spacing:0pt)
       let folio=text(font:latin-serif,size:11.3pt,str(page-no))
       let rule=line(angle:90deg,length:21pt,stroke:.6pt)
@@ -41,14 +60,6 @@
   // True page-based numbering applies both to manual notes and generated notes.
   let targets=slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
   show link:it=>if not other-style and (it.dest in targets) {it.body}else{it}
-  set footnote(numbering:n=>context{
-    let all-notes=query(footnote)
-    let mark=all-notes.find(f=>counter(footnote).at(f.location()).first()==n)
-    let page-no=if mark!=none{mark.location().page()}else{here().page()}
-    let notes=all-notes.filter(f=>f.location().page()==page-no)
-    let start=if notes.len()>0{counter(footnote).at(notes.first().location()).first()}else{n}
-    circle(calc.max(1,n - start + 1))
-  })
   set footnote.entry(separator:line(length:100%,stroke:.5pt),gap:3pt,clearance:11pt)
   show footnote.entry:set text(font:zh-serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt)

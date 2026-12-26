@@ -3,6 +3,7 @@
 #let oni-template(meta:(:),slots:(:))={
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%96%E7%95%8C%E7%BB%8F%E6%B5%8E%E4%B8%8E%E6%94%BF%E6%B2%BB/%E4%B8%96%E7%95%8C%E7%BB%8F%E6%B5%8E%E4%B8%8E%E6%94%BF%E6%B2%BB.csl")
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("[1]"))
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let has(k)=s(k) not in (none,[])
@@ -48,16 +49,6 @@
      },
      if g("funding")!="" or has("acknowledgements"){[#text("*")#if g("funding")!=""{g("funding")}#if has("acknowledgements"){[ #s("acknowledgements")]}]}).filter(x=>x!=none)
   }
-  let fn(n)=context{
-    let all=query(footnote)
-    let mark=all.at(n - 1,default:none)
-    if mark==none{[\[#n\]]}else{
-      let p=mark.location().page()
-      let count=all.slice(0,n).filter(x=>x.location().page()==p).len()
-      [\[#(calc.max(1,count - (if notes.len()>0 and all.first().location().page()==p{1}else{0})))\]]
-    }
-  }
-  set footnote(numbering:fn)
   set footnote.entry(separator:line(length:35%,stroke:.4pt),gap:2pt,clearance:10pt)
   show footnote.entry:set text(font:zh-serif,size:7.84pt,top-edge:7.84pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3.8pt,spacing:3.8pt)
@@ -69,6 +60,7 @@
     }))
   full([#meta.title#if not meta.is_blind and (g("funding")!="" or has("acknowledgements")){super(text("*"))}#if notes.len()>0{footnote(numbering:_=>[],text(font:zh-kai,notes.join(linebreak())))}],
     font:zh-serif,fs:20.4pt,weight:"bold",where:center,gap:pitch,stick:true)
+  counter(footnote).update(0)
   if g("subtitle")!=""{full([——#g("subtitle")],fs:14pt,where:center,gap:8pt,stick:true)}
   if authors.len()>0{full(authors.map(a=>a.name).join("　"),font:zh-kai,fs:11.76pt,where:right,gap:12pt,stick:true)}
   if has("abstract") or meta.keywords_list.len()>0{

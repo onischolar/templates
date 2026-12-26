@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let present(x) = x not in (none, "", [], [ ])
   let value(k) = meta.at(k, default: "")
   let part(k) = slots.at(k, default: none)
@@ -15,16 +16,6 @@
 
   // Native page footnotes with circled signs; funding is a separate star note.
   let has-funding = not meta.is_blind and present(value("funding"))
-  let local-number(n) = context {
-    let all = query(footnote)
-    let note = all.at(n - 1, default: none)
-    let index = if note == none { n } else {
-      let page = note.location().page()
-      all.slice(0,n).filter(f => f.location().page() == page).len() - if has-funding and all.first().location().page() == page { 1 } else { 0 }
-    }
-    numbering("①", calc.max(1,index))
-  }
-  set footnote(numbering: local-number)
   set footnote.entry(separator: line(length: 36%, stroke: .4pt), clearance: 12pt, indent: 0pt, gap: 3pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt, justify: true)
@@ -36,6 +27,7 @@
     })
   }
   title-row([#meta.title#if has-funding {footnote(numbering: _ => [\*], value("funding"))}], face: zh-strong, size: 22pt, pitch: 30pt, gap: 17pt, sticky: true)
+  counter(footnote).update(0)
   if writers.len() > 0 {
     title-row(writers.map(a => a.name).join("　"), face: zh-kai, size: 14pt, pitch: 22pt, gap: 18pt)
   }

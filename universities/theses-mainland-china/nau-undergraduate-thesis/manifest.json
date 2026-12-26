@@ -1,0 +1,188 @@
+{
+  "id": "nau-undergraduate-thesis",
+  "name": {
+    "zh": "南京审计大学本科毕业论文（非英语专业）",
+    "en": "Nanjing Audit University Undergraduate Thesis (Non-English Majors)"
+  },
+  "description": {
+    "zh": "适用于南京审计大学非英语专业本科毕业论文及其装订前置材料。OniScholar 社区模板。",
+    "en": "For undergraduate theses and bound front matter in non-English majors at Nanjing Audit University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "reference": {
+    "label": "南京审计大学本科生毕业论文（设计）工作规范附件1、5（教务处2024-03-08；2026-09-20同名通知）",
+    "url": "https://jw.nau.edu.cn/2024/0308/c8251a125773/page.htm"
+  },
+  "requires": "0.18.17",
+  "params": {
+    "output_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出范围",
+        "en": "Export scope"
+      },
+      "description": "选择装订前置材料和论文全文，或仅导出论文全文。",
+      "setup": true,
+      "options": [
+        "archive",
+        "manuscript"
+      ],
+      "optionLabels": {
+        "archive": {
+          "zh": "装订前置材料及全文",
+          "en": "Bound front matter and thesis"
+        },
+        "manuscript": {
+          "zh": "仅论文全文",
+          "en": "Thesis only"
+        }
+      },
+      "default": "archive"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "填写学校注册学号。",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "填写学院全称。",
+      "setup": true
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      },
+      "description": "例如：审计学2301。",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "填写专业全称。",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校内导师",
+        "en": "Internal supervisor"
+      },
+      "description": "填写指导老师姓名。",
+      "setup": true
+    },
+    "supervisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor title"
+      },
+      "description": "例如：副教授。",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "例如：二〇二六年六月。",
+      "setup": true
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题层级",
+        "en": "Heading style"
+      },
+      "description": "选中文层级或理工科数字分级。",
+      "setup": true,
+      "options": [
+        "chinese",
+        "decimal"
+      ],
+      "optionLabels": {
+        "chinese": {
+          "zh": "中文序号",
+          "en": "Chinese numbering"
+        },
+        "decimal": {
+          "zh": "数字序号",
+          "en": "Decimal numbering"
+        }
+      },
+      "default": "chinese"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "论文实际副标题；没有则留空。",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      },
+      "description": "填写对应英文题目。",
+      "setup": false
+    },
+    "external_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师",
+        "en": "External supervisor"
+      },
+      "description": "未设校外导师可留空。",
+      "setup": false
+    },
+    "external_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师单位",
+        "en": "External affiliation"
+      },
+      "description": "填写校外导师所在单位。",
+      "setup": false
+    },
+    "lists": {
+      "type": "boolean",
+      "label": {
+        "zh": "图表清单",
+        "en": "Figure and table lists"
+      },
+      "description": "插图较多时列出插图及附表清单。",
+      "default": false,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

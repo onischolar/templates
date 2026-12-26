@@ -1,0 +1,217 @@
+{
+  "id": "gdufe-masters-thesis",
+  "name": {
+    "zh": "广东财经大学硕士学位论文",
+    "en": "Guangdong University of Finance and Economics Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于广东财经大学学术学位与专业学位硕士论文。OniScholar 社区模板。",
+    "en": "For academic and professional master’s theses at Guangdong University of Finance and Economics. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "广东财经大学硕士学位论文写作规范（粤财大〔2015〕79号；2026夏季毕业通知仍援引）",
+    "url": "https://mba.gdufe.edu.cn/_upload/article/files/33/49/40a73da7474aafc50f01f0f5838a/3addf034-1ae0-4f4e-b1f2-d86d9d2ce73e.pdf"
+  },
+  "requires": "0.18.17",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      },
+      "description": "选择学术学位或专业学位。",
+      "setup": true,
+      "options": [
+        "academic",
+        "professional"
+      ],
+      "optionLabels": {
+        "academic": {
+          "zh": "学术学位",
+          "en": "Academic"
+        },
+        "professional": {
+          "zh": "专业学位",
+          "en": "Professional"
+        }
+      },
+      "default": "academic"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      },
+      "description": "填写学科专业或专业学位名称。",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor"
+      },
+      "description": "例如：王明 教授。",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "填写学校注册学号。",
+      "setup": true
+    },
+    "entry_date": {
+      "type": "string",
+      "label": {
+        "zh": "入学时间",
+        "en": "Admission date"
+      },
+      "description": "例如：2024年9月。",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文日期",
+        "en": "Thesis date"
+      },
+      "description": "例如：2026年6月。",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉题名",
+        "en": "Running title"
+      },
+      "description": "长题名可填完整词语组成的简短题名。",
+      "setup": false
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "Classification"
+      },
+      "description": "填写中图分类号。",
+      "setup": false
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC",
+        "en": "UDC"
+      },
+      "description": "按学校要求填写国际十进分类号。",
+      "setup": false
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Confidentiality"
+      },
+      "description": "按学校审核结果填写。",
+      "setup": false
+    },
+    "serial": {
+      "type": "string",
+      "label": {
+        "zh": "编号",
+        "en": "Serial number"
+      },
+      "description": "由学校统一编号时填写。",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "例如：2026年5月20日。",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "例如：2026年6月5日。",
+      "setup": false
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Committee chair"
+      },
+      "description": "填写答辩委员会主席姓名。",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee members"
+      },
+      "description": "填写答辩委员姓名。",
+      "setup": false
+    },
+    "numbering_style": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Heading numbering"
+      },
+      "description": "文科可选择第一章、第一节的编号方式。",
+      "setup": false,
+      "options": [
+        "decimal",
+        "text"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "数字编号",
+          "en": "Decimal"
+        },
+        "text": {
+          "zh": "中文章、节",
+          "en": "Chinese chapter/section"
+        }
+      },
+      "default": "decimal"
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "postscript",
+    "acknowledgements"
+  ]
+}

@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures.with(layout: p => {
     let caps = block(width: 100%, sticky: p.above, above: if p.above {0pt} else {4pt}, below: if p.above {6pt} else {0pt}, {
       set text(font: zh-sans, size: 9pt, weight: "bold", top-edge: 9pt, bottom-edge: 0pt)
@@ -40,18 +41,7 @@
       align(where, c)
     })
   }
-  let mark(n) = context {
-    let notes = query(footnote)
-    let this = notes.at(n - 1, default: none)
-    if this == none {numbering("①", n)}
-    else {
-      let page = this.location().page()
-      let metadata-locs = query(<njnu-journal-metadata-note>).map(g => g.location())
-      let count = notes.slice(0,n).filter(g => g.location().page() == page and g.location() not in metadata-locs).len()
-      if count > 0 {numbering("①",count)} else {[]}
-    }
-  }
-  set footnote(numbering: mark)
+  
   set footnote.entry(separator: line(length: 30%, stroke: .4pt), gap: 3pt, clearance: 8pt, indent: 0pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt, top-edge: 1em, bottom-edge: 0pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: true)
@@ -94,7 +84,7 @@
   show heading.where(level: 3): set block(above: 5.25pt, below: 5.25pt, sticky: true)
   show heading.where(level: 3): it => pad(left: 24pt, it)
   show heading.where(level: 4): set text(font: zh-kai,size:10.5pt)
-  show heading.where(level: 5): set text(font: zh-kai,size:10.5pt)
+  show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)): set text(font: zh-kai,size:10.5pt)
   show quote.where(block: true): it => block(width: 100%, {
     set text(font: zh-kai, size: 10.5pt)
     set par(first-line-indent: (amount: 2em, all: true), leading: 7.3pt, spacing: 7.3pt)

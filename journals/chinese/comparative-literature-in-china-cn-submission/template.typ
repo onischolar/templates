@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let exists(x)=x not in (none,"",[],[ ])
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
@@ -76,15 +77,7 @@
 
   // Circled explanatory and indirect citation notes start anew on every page.
   // Indirect citations are entered as footnotes by the author; direct quotes use MLA.
-  let perpage(n)=context{
-    let all=query(footnote)
-    let f=all.at(n - 1,default:none)
-    let i=if f==none{n}else{
-      all.slice(0,n).filter(x=>x.location().page()==f.location().page()).len()
-    }
-    numbering("①",calc.max(1,i))
-  }
-  set footnote(numbering:perpage)
+  
   set footnote.entry(separator:line(length:33%,stroke:.45pt),clearance:7pt,indent:0pt,gap:2pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2.25pt,spacing:2.25pt,justify:true)

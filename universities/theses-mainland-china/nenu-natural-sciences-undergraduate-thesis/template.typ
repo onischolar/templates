@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("[1]"))
   // Preserve a manuscript heading label when applying the required heading layout.
   let labelled-heading(old, replacement) = {
     let tag = old.at("label", default: none)
@@ -80,7 +81,7 @@
     let num=if it.numbering==none{[]}else{numbering(it.numbering,..counter(heading).at(it.location()))}
     let al=if it.numbering==none and d==1{center}else{left}
     set par(first-line-indent:0pt,leading:sz*.25,justify:false)
-    align(al,block(sticky:true,above:if d==1{48pt}else if d<=3{6pt}else{0pt},below:if d==1{24pt}else{3pt},
+    align(al,block(sticky:true,above:if d==1{48pt}else if d<=3{6pt}else{3pt},below:if d==1{24pt}else{3pt},
       text([#num#it.body],font:if d<=2{hei}else{song},size:sz,
         weight:if d==3 or it.body==English-title{"bold"}else{"regular"})))
   }
@@ -110,18 +111,13 @@
   let hdr=align(center,line(length:100%,stroke:.5pt))
   set page(..a4,numbering:"1",header:hdr,header-ascent:23%,footer:folio("1"),footer-descent:20%)
   counter(page).update(1)
-  let note-display(n)=context{
-    let notes=query(footnote).filter(o=>o.has("body"))
-    let item=notes.at(n - 1,default:none)
-    if item==none{numbering("[1]",n)}else{numbering("[1]",notes.slice(0,n).filter(o=>o.location().page()==item.location().page()).len())}
-  }
-  set footnote(numbering:note-display)
+  
   set footnote.entry(indent:0pt,gap:2pt)
   show footnote.entry:set text(font:song,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2.5pt,justify:false)
-  show footnote.entry:it=>{
+  show footnote.entry:it=>context {
     let loc=it.note.location()
-    [#link(loc,note-display(counter(footnote).at(loc).first()))#h(.65em)#it.note.body]
+    [#link(loc,numbering(it.note.numbering,..counter(footnote).at(it.note.location())))#h(.65em)#it.note.body]
   }
   let locnum(n,loc)=str(n)
   let fig-num(n)=str(n)

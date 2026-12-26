@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let face=zh-serif
   let fmt(x,s:12pt,f:face,w:"regular")=text([#x],font:f,size:s,weight:w)
   let plain(x)=block(width:100%,{set par(first-line-indent:0pt);x})
@@ -27,15 +28,7 @@
   }
   let circ(n)=if n<=20{str.from-unicode(9311+n)}else{[（#n）]}
   let identity=not meta.is_blind and (authors.len()>0 or get("funding")!="" or slots.at("author-note",default:none)!=none or slots.at("acknowledgements",default:none)!=none)
-  let restart(n)=context{
-    let notes=query(footnote);let current=notes.at(n - 1,default:none)
-    if current==none{circ(n)}else{
-      let page=current.location().page()
-      let count=notes.slice(0,n).filter(x=>x.location().page()==page).len()
-      circ(calc.max(1,count))
-    }
-  }
-  set footnote(numbering:restart)
+  
   show footnote.entry:set text(font:face,size:7.5pt)
   show footnote.entry:set par(first-line-indent:(amount:2em,all:true),leading:2pt,spacing:0pt)
   let author-note={

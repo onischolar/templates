@@ -4,6 +4,7 @@
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
  let named=not meta.is_blind
  let people=if named{meta.authors}else{()}
  let m(k)=meta.at(k,default:none)
@@ -19,11 +20,7 @@
  set page(paper:"a4",margin:25mm,header:none,footer:none,numbering:none)
  set text(font:basis,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt)
  set par(first-line-indent:(amount:24pt,all:true),justify:true,leading:6pt,spacing:6pt)
-  set footnote(numbering:i=>context{
-   let notes=query(footnote)
-   let n=notes.at(i - 1,default:none)
-   numbering("①",if n==none{1}else{notes.slice(0,i).filter(h=>h.location().page()==n.location().page()).len()})
-  })
+  
   set footnote.entry(separator:line(length:32mm,stroke:.45pt),clearance:10pt,gap:3pt)
   show footnote.entry:set text(font:basis,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)

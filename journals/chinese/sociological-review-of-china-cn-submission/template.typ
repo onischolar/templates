@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let has(k)=s(k) not in (none,[])
@@ -42,17 +43,6 @@
     if g("funding")!=""{[#text(font:zh-sans)[基金项目：]#g("funding")]},
     if has("acknowledgements"){[#text(font:zh-sans)[致谢：]#s("acknowledgements")]}).filter(x=>x!=none)
   }
-  let rn(n)=context{
-    let all=query(footnote)
-    let mark=all.at(n - 1,default:none)
-    if mark==none{numbering("①",n)}else{
-      let page=mark.location().page()
-      let count=all.slice(0,n).filter(x=>x.location().page()==page).len()
-      let i=calc.max(1,count - (if notes.len()>0 and all.first().location().page()==page{1}else{0}))
-      numbering("①",i)
-    }
-  }
-  set footnote(numbering:rn)
   set footnote.entry(separator:line(length:35%,stroke:.4pt),gap:3pt,clearance:9pt)
   show footnote.entry:set text(font:zh-serif,size:8pt,top-edge:8pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:true)

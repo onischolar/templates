@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults.with(table-align:left)
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures.with(layout:p=>{
     let captions={p.words;block(width:100%,align(left,p.captions),sticky:p.above)}
     if p.above{captions;p.body}else{p.body;captions}
@@ -48,13 +49,7 @@
     let ea=authors.filter(a=>has(a.at("name_en",default:"")))
     if ea.len()>0{row(ea.map(a=>a.name_en).join(", "),face:latin-sans)}
   }
-  set footnote(numbering:n=>{
-    let n=n - if notes.len()>0{1}else{0}
-    let all=query(footnote).slice(if notes.len()>0{1}else{0})
-    let f=all.at(n - 1,default:none)
-    let i=if f==none{n}else{all.slice(0,n).filter(x=>x.location().page()==f.location().page()).len()}
-    if i<=20 and i>0{str.from-unicode(0x245f+i)}else{str(i)}
-  })
+  counter(footnote).update(0)
   if has(slot("abstract")){row([#strong[摘　要/] #slot("abstract")])}
   if meta.keywords_list.len()>0{row([#strong[关键词/] #meta.keywords_list.join("；")])}
   if has(slot("abstract-en")){row([#strong[ABSTRACT/] #slot("abstract-en")],face:latin-sans)}

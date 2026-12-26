@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:), slots:(:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures.with(layout:p=>{
     if p.above{
       p.caption
@@ -55,15 +56,7 @@
     if filled(field("jel")){line-block([#strong[JEL Classification: ]#field("jel")],font:latin-serif,size:9pt)}
 
   }
-  set footnote(numbering:n=>context {
-    let all-notes = query(footnote)
-    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
-    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
-    let notes = all-notes.filter(f => f.location().page() == anchor-page)
-    let start=if notes.len()>0{counter(footnote).at(notes.first().location()).first()}else{n}
-    let i=calc.max(1,n - start + 1)
-    if i<=50{numbering("①",i)}else{[(#i)]}
-  })
+  
   set footnote.entry(separator:line(length:42mm,stroke:.5pt),gap:3pt,clearance:8pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)

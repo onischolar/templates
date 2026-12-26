@@ -1,0 +1,215 @@
+{
+  "id": "szu-graduate-thesis",
+  "name": {
+    "zh": "深圳大学硕博士学位论文",
+    "en": "Shenzhen University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于深圳大学学术学位与专业学位硕士、博士学位论文的校级共同格式。OniScholar 社区模板。",
+    "en": "Common graduate thesis format for research and professional master’s and doctoral degrees at Shenzhen University. A community template by OniScholar."
+  },
+  "lang": "zh",
+  "category": "thesis",
+  "class": "thesis",
+  "requires": "0.18.17",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "深圳大学研究生学位论文基本要求及格式规范（2024年1月）；2026年人工智能工具使用指导意见",
+    "url": "https://gra.szu.edu.cn/info/1041/3551.htm"
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "publications",
+    "ai_declaration",
+    "supervisor_review",
+    "defense_decision"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "setup": true,
+      "default": "academic-master",
+      "options": [
+        "academic-master",
+        "professional-master",
+        "academic-doctor",
+        "professional-doctor"
+      ],
+      "optionLabels": {
+        "academic-master": {
+          "zh": "学术硕士",
+          "en": "Academic master’s"
+        },
+        "professional-master": {
+          "zh": "专业硕士",
+          "en": "Professional master’s"
+        },
+        "academic-doctor": {
+          "zh": "学术博士",
+          "en": "Academic doctorate"
+        },
+        "professional-doctor": {
+          "zh": "专业博士",
+          "en": "Professional doctorate"
+        }
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Heading numbering"
+      },
+      "setup": true,
+      "default": "science",
+      "options": [
+        "science",
+        "humanities"
+      ],
+      "optionLabels": {
+        "science": {
+          "zh": "理工类",
+          "en": "Science and engineering"
+        },
+        "humanities": {
+          "zh": "文科类",
+          "en": "Humanities"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类或学位类别",
+        "en": "Discipline or degree category"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "成文日期",
+        "en": "Date"
+      },
+      "setup": true,
+      "description": {
+        "zh": "填写汉字年月，例如二〇二六年六月。",
+        "en": "Use Chinese characters for the year and month."
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "setup": true,
+      "description": {
+        "zh": "用于英文摘要页眉，不在内封显示。",
+        "en": "Used in the English abstract running head, not on the inner cover."
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "Classification"
+      },
+      "setup": false,
+      "description": "例如 G250.7。"
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC",
+        "en": "UDC"
+      },
+      "setup": false
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Confidentiality"
+      },
+      "setup": false,
+      "default": "公开"
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师",
+        "en": "External supervisor"
+      },
+      "setup": false,
+      "description": {
+        "zh": "专业学位若有第二导师时填写。",
+        "en": "For professional degrees, add the external supervisor if applicable."
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true,
+      "description": {
+        "zh": "填写研究生信息系统中的学号。",
+        "en": "Enter your student identification number."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "student_id"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications",
+      "supervisor_review",
+      "defense_decision",
+      "ai_declaration",
+      "authorization"
+    ]
+  }
+}

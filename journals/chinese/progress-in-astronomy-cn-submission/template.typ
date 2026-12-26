@@ -56,6 +56,7 @@
   }
  }
  show:oni-academic-defaults
+ set footnote(numbering: page-footnotes(n => "❶❷❸❹❺❻❼❽❾❿".clusters().at(n - 1, default: numbering("①", n))))
  set document(title:meta.title,author:a.map(p=>p.name))
  set page(paper:"a4",margin:(left:25mm,right:36.5mm,top:89pt,bottom:60.5mm),header-ascent:9pt,footer:none,
   header:context{
@@ -84,12 +85,6 @@
   })
  set text(font:song,lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
  set par(first-line-indent:(amount:21pt,all:true),justify:true,leading:5.25pt,spacing:5.25pt)
- set footnote(numbering:i=>context{
-  let notes=query(footnote)
-  let self=notes.at(i - 1,default:none)
-  let n=if self==none{1}else{notes.slice(0,i).filter(x=>x.numbering!=first-note and x.location().page()==self.location().page()).len()}
-  "❶❷❸❹❺❻❼❽❾❿".clusters().at(n - 1,default:numbering("①",n))
- })
  set footnote.entry(separator:line(length:105pt,stroke:.45mm),clearance:7pt,indent:19pt)
  show footnote.entry:set text(font:song,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)

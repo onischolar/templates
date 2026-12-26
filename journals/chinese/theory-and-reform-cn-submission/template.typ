@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let get(k, d: "") = meta.at(k, default: d)
   let slot(k) = slots.at(k, default: none)
   let ok(x) = x not in (none, "", [], [ ])
@@ -22,17 +23,6 @@
     }
     if ok(get("contact")) { notes.push([联系信息：#get("contact")]) }
   }
-  let page-mark(n) = context {
-    let all = query(footnote)
-    let current = all.at(n - 1, default: none)
-    let count = if current == none { n } else {
-      let pg = current.location().page()
-      let same = all.slice(0,n).filter(x => x.location().page() == pg).len()
-      same - if notes.len() > 0 and all.first().location().page() == pg {1} else {0}
-    }
-    numbering("①", calc.max(1,count))
-  }
-  set footnote(numbering: page-mark)
   set footnote.entry(separator: line(length: 38%, stroke: 0.45pt), indent: 0pt, clearance: 9pt, gap: 3pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)

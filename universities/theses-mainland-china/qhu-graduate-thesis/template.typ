@@ -27,6 +27,7 @@
       block(width:100%,stroke:(bottom:.45pt),inset:(bottom:3pt),cen(b,n:15pt,f:face)))).flatten())
   let signs(a,b:"")=grid(columns:(1fr,1fr),row-gutter:5pt,[#a：#line(length:24mm,stroke:.4pt)],[#b], [日期：　　年　月　日],if b!=""{[日期：　　年　月　日]}else{[]})
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("1"))
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
@@ -219,12 +220,6 @@
   set math.equation(numbering:"(1)",number-align:right)
   show footnote.entry:set par(leading:0pt)
   show footnote.entry:set text(font:face,size:9pt)
-  set footnote(numbering:n=>context{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{all.slice(0,calc.min(n,all.len())).filter(x=>x.location().page()==current.location().page()).len()}
-    str(i)
-  })
   slots.body
   if slots.bibliography!=none{new();title([参考文献]);render-bib(slots.bibliography,size:10.5pt,leading:5.5pt)}
   if not blind and "publications" in slots{

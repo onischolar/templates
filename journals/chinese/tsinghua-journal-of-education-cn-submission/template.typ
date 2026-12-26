@@ -2,6 +2,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl")
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: [])
   let has(x) = x not in (none, [], (), "")
@@ -75,17 +76,6 @@
   let cite-targets = slots.bib_entries.filter(e => e.at("target", default: none) != none).map(e => label(e.target))
   show link: l => if not other-style and (l.dest in cite-targets) { l.body } else { l }
   let circ(n) = if n <= 20 { numbering("①", n) } else { str(n) }
-  let restart(n) = context {
-    let all = query(footnote)
-    let mark = all.at(n - 1, default: none)
-    if mark == none { circ(n) }
-    else {
-      let p = mark.location().page()
-      let idx = all.slice(0,n).filter(x => x.location().page() == p).len()
-      circ(calc.max(1, idx - (if notes.len() > 0 and all.first().location().page() == p { 1 } else { 0 })))
-    }
-  }
-  set footnote(numbering: restart)
   set footnote.entry(separator: line(length: 42%, stroke: .4pt), gap: 2pt, clearance: 9pt, indent: 0pt)
   show footnote.entry: set text(font: zh-serif, size: 8.83pt, top-edge: 8.83pt, bottom-edge: 0pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 3.7pt, spacing: 3.7pt)

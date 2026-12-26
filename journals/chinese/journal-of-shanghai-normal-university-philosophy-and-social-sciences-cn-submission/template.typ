@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
@@ -30,15 +31,7 @@
   let bibliography-targets=slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
   show link:it=>if it.dest in bibliography-targets {it.body}else{it}
   let has-title-notes = named and (has(g("funding")) or has(g("author_bio")) or has(g("correspondence")) or has(g("corresponding_name")) or has(g("correspondence_en")))
-  set footnote(numbering:n=>context {
-    let every-note=query(footnote)
-    let all-notes=if has-title-notes and every-note.len()>0{every-note.slice(1)}else{every-note}
-    let anchor=all-notes.find(f=>counter(footnote).at(f.location()).first()==n)
-    let anchor-page=if anchor==none{here().page()}else{anchor.location().page()}
-    let notes=all-notes.filter(f=>f.location().page()==anchor-page)
-    let local=notes.position(f=>counter(footnote).at(f.location()).first()==n)
-    numbering("①",if local==none{n}else{local+1})
-  })
+  
   set footnote.entry(separator: line(length: 33%, stroke: 0.4pt), clearance: 7pt, gap: 4pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt)

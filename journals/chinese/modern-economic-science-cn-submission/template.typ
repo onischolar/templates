@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let exists(v) = v not in (none, "", [], [ ])
   let field(k) = meta.at(k, default: "")
   let docpart(k) = slots.at(k, default: none)
@@ -53,16 +54,7 @@
       if exists(field(key)) { metadata.push([#text(font: zh-strong, weight: "bold", label)：#field(key)]) }
     }
   }
-  let circle(n) = context {
-    let notes = query(footnote)
-    let item = notes.at(n - 1, default: none)
-    let ordinal = if item == none { n } else {
-      let p = item.location().page()
-      notes.slice(0,n).filter(x => x.location().page() == p).len() - if metadata.len() > 0 and notes.first().location().page() == p { 1 } else { 0 }
-    }
-    numbering("①", calc.max(1, ordinal))
-  }
-  set footnote(numbering: circle)
+  
   set footnote.entry(separator: line(length: 100%, stroke: .45pt), indent: 0pt, clearance: 9pt, gap: 4pt)
   show footnote.entry: set text(font: zh-serif, size: 8.5pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: true)

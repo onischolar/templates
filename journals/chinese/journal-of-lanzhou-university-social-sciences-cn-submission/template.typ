@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let exists(v) = v not in (none, "", [], [ ])
   let value(k) = meta.at(k, default: "")
   let section(k) = slots.at(k, default: none)
@@ -78,15 +79,6 @@
     }
   }
   // Explanatory notes are distinct from the numeric bibliographic citations.
-  let page-note(n) = context {
-    let notes = query(footnote)
-    let f = notes.at(n - 1, default: none)
-    let local = if f == none { n } else {
-      notes.slice(0, n).filter(x => x.location().page() == f.location().page()).len()
-    }
-    numbering("①", calc.max(local, 1))
-  }
-  set footnote(numbering: page-note)
   set footnote.entry(separator: line(length: 34%, stroke: .5pt), clearance: 8pt, indent: 0pt, gap: 3pt)
   show footnote.entry: set text(font: zh-serif, size: 8pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 3.5pt, spacing: 3.5pt, justify: false)

@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("1"))
   let field(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:[])
   let exists(x)=x!=none and x!="" and x!=[]
@@ -138,13 +139,7 @@
     it
   }
   show math.equation.where(block:true):set math.equation(numbering:n=>[（#numbering("1-1",calc.max(1,counter(heading).get().first()),n)）])
-  set footnote(numbering:n=>context {
-    let notes=query(footnote)
-    let ref=notes.at(n - 1,default:none)
-    if ref==none {n} else {
-      notes.slice(0,n).filter(f=>f.location().page()==ref.location().page()).len()
-    }
-  })
+  
   slots.body
   if (slots.at("bibliography", default: none) not in (none, [], [ ])) {
     heading(level:1,numbering:none,[参考文献])

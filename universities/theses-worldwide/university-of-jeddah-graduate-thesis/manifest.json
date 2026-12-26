@@ -1,0 +1,184 @@
+{
+  "id": "university-of-jeddah-graduate-thesis",
+  "name": {
+    "zh": "吉达大学硕士、博士学位论文",
+    "en": "University of Jeddah Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于吉达大学阿拉伯语和英文学位论文。OniScholar 社区模板。",
+    "en": "For Arabic and English master’s theses and doctoral dissertations at the University of Jeddah. A community template by OniScholar."
+  },
+  "lang": "ar-SA",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "apa",
+  "requires": "0.18.17",
+  "reference": {
+    "label": "دليل كتابة الرسائل العلمية بجامعة جدة (2019, Graduate Studies Deanship original; current graduate regulations refer to the guide)",
+    "url": "https://albayanres.com/library/book/download/1693990228.pdf"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Language"
+      },
+      "description": "Arabic or English (English with Arabic abstract and summary).",
+      "setup": true,
+      "options": [
+        "arabic",
+        "english"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "阿拉伯语",
+          "en": "Arabic"
+        },
+        "english": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "arabic"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master or doctorate.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "PhD"
+        }
+      },
+      "default": "master"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field"
+      },
+      "description": "Enter your official program or major field.",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Enter college name in Arabic for the internal title page.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系名",
+        "en": "Department"
+      },
+      "description": "Enter department name in Arabic for the internal title page.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter name(s) exactly as approved.",
+      "setup": true
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor academic rank"
+      },
+      "description": "Enter academic title or rank.",
+      "setup": true
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名译名",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language.",
+      "setup": true
+    },
+    "defense_hijri": {
+      "type": "string",
+      "label": {
+        "zh": "回历答辩日期",
+        "en": "Hijri defense date"
+      },
+      "description": "e.g. رجب 1448 هـ",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "公历答辩日期",
+        "en": "Gregorian defense date"
+      },
+      "description": "e.g. March 2027.",
+      "setup": true
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿拉伯语题名",
+        "en": "Arabic title"
+      },
+      "description": "For English manuscripts, enter the Arabic title.",
+      "setup": false
+    },
+    "keywords_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿拉伯语关键词",
+        "en": "Arabic keywords"
+      },
+      "description": "For English manuscripts, enter the Arabic abstract keywords.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee members"
+      },
+      "description": "One name per line: internal, external, co-advisor, advisor. Leave blank before approval.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "emblem",
+    "verse",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-ar",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "cv",
+    "summary"
+  ]
+}

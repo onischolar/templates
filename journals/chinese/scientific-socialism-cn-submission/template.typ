@@ -15,14 +15,8 @@
   set text(font:zh-serif,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:7pt,spacing:7pt,justify:true)
   let mark(n)=if n<=50 {numbering("①",calc.max(1,n))}else{[(#n)]}
-  let page-number(n)=context {
-    let notes=query(footnote)
-    let f=notes.at(n - 1,default:none)
-    let local=if f==none {n}else{notes.slice(0,n).filter(x=>x.location().page()==f.location().page()).len()}
-    mark(local)
-  }
   let end-label(n)=label("scientific-socialism-note-"+str(n))
-  set footnote(numbering:if end-mode {mark}else{page-number})
+  set footnote(numbering: if end-mode {mark}else{page-footnotes("①")})
   set footnote.entry(separator:if end-mode {[]}else{line(length:35%,stroke:.4pt)},clearance:if end-mode {0pt}else{6pt},gap:if end-mode {0pt}else{3pt},indent:0pt)
   show footnote.entry:set text(font:zh-serif,size:9.5pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)

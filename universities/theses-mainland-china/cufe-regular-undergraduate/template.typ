@@ -26,6 +26,7 @@
   let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
   let folio=context cen(counter(page).display("1"),n:10.5pt)
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:10pt,spacing:10pt,justify:true)
@@ -110,12 +111,6 @@
   show footnote.entry:set text(font:face,size:10.5pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
   set footnote.entry(separator:line(length:52.5mm,stroke:1pt))
-  set footnote(numbering:i=>context {
-    let ns=query(footnote)
-    let n=ns.at(i - 1,default:none)
-    let j=if n==none{1}else{ns.slice(0,i).filter(x=>x.location().page()==n.location().page()).len()}
-    if j<=20{("①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()).at(j - 1)}else{str(j)}
-  })
   slots.body
   if slots.bibliography!=none and slots.bibliography!=[]{
     let refs=slots.bib_entries

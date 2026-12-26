@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-caption-en-above
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -87,18 +88,10 @@
   set heading(numbering:(..nums)=>[#numbering("1.1.1",nums.pos().first()-1,..nums.pos().slice(1))#h(1em)],supplement:none)
   show heading.where(level:1):set text(font:zh-strong,size:12pt,weight:"bold")
   show heading.where(level:2):set text(font:zh-strong,size:10pt,weight:"bold")
-  show heading.where(level:3):set text(font:zh-strong,size:10pt)
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(font:zh-strong,size:10pt)
   show heading:set block(sticky:true,above:6pt,below:6pt)
   show heading:set par(first-line-indent:0pt,justify:false)
   set math.equation(numbering:"(1)",number-align:end)
-  set footnote(numbering:n=>{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{
-      all.slice(0,n).filter(f=>f.location().page()==current.location().page()).len()
-    }
-    if i<=20{str.from-unicode(0x245f+i)}else{str(i)}
-  })
   set footnote.entry(clearance:12pt,gap:3pt,indent:0pt,separator:line(length:35%,stroke:.5pt))
   show footnote.entry:set text(size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)

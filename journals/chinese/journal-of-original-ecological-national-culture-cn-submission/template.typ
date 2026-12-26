@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
@@ -42,15 +43,6 @@
   }
   let targets = slots.bib_entries.filter(e => e.target != none).map(e => label(e.target))
   show link: it => if it.dest in targets { it.body } else { it }
-  set footnote(numbering: n => context {
-    let info = query(<yst-author-info>).at(0, default: none)
-    let all-notes = query(footnote)
-    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
-    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
-    let notes = all-notes.filter(f => f.location().page() == anchor-page and (info == none or f.location() != info.location()))
-    let start = if notes.len() > 0 { counter(footnote).at(notes.first().location()).first() } else { n }
-    numbering("①", calc.max(1, n - start + 1))
-  })
   let notes = if named {
     (if has(g("received")) { [收稿日期：#g("received")] }, if has(g("funding")) { [基金项目：#g("funding")] }, if has(g("author_bio")) { [作者简介：#g("author_bio")] }, if has(g("correspondence")) { [通信作者：#g("correspondence")] } else if has(g("corresponding_name")) or has(g("correspondence_en")) { [通信作者：#g("corresponding_name") #g("correspondence_en")] }).filter(has)
   } else { () }

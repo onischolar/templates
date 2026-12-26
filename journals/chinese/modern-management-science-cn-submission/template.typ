@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show:oni-figures.with(layout:p=>{
     let caps=block(width:100%,sticky:p.above,above:if p.above{0pt}else{4pt},below:if p.above{4pt}else{0pt},{
       set text(font:zh-serif,size:10.5pt,weight:"regular")
@@ -47,15 +48,7 @@
   row(authorline(),size:11pt,font:zh-serif,a:center,sticky:names.len()>0)
   let units=unitline()
   if units.len()>0{row([（#units.join("；")）],size:10.5pt,a:center,sticky:true)}
-  set footnote(numbering:n=>{
-    let all=query(footnote)
-    let md=query(<modern-management-meta-note>).at(0,default:none)
-    let cur=all.at(n - 1,default:none)
-    let i=if cur==none{n}else{
-      all.slice(0,n).filter(f=>f.location().page()==cur.location().page() and (md==none or f.location()!=md.location())).len()
-    }
-    if i>0 and i<=20{str.from-unicode(0x245f+i)}else{str(i)}
-  })
+  
   set footnote.entry(clearance:8pt,gap:3pt,indent:0pt,separator:line(length:35%,stroke:.5pt))
   show footnote.entry:set text(size:9pt,font:zh-serif)
   show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)

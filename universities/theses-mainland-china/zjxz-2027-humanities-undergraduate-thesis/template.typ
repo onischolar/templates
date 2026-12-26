@@ -3,6 +3,7 @@
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
+ set footnote(numbering: page-footnotes("①"))
  let named=not meta.is_blind
  let author=if named {meta.authors}else{()}
  let names=author.map(a=>a.name).join("、")
@@ -130,11 +131,6 @@
   if s("abstract-en")!=[] {absline([英文摘要],[Abstract: ],s("abstract-en"),eng:true)}
   if meta.keywords_en_list.len()>0 {absline([英文关键词],[Key Words: ],meta.keywords_en_list.join("; "),eng:true)}
  }
- set footnote(numbering:i=>context {
-  let ns=query(footnote)
-  let a=ns.at(i - 1,default:none)
-  numbering("①",if a==none {1}else{ns.slice(0,i).filter(x=>x.location().page()==a.location().page()).len()})
- })
  show footnote.entry:set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
  show footnote.entry:set par(leading:6pt,spacing:6pt,first-line-indent:0pt)
  show raw.where(block:true):oni-raw-block

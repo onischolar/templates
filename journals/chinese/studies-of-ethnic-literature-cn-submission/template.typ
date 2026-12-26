@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let s(k)=slots.at(k,default:none)
   let p(k)=meta.at(k,default:"")
   let has(x)=x not in (none,[],[ ],"",())
@@ -53,12 +54,6 @@
     else if n<=50{str.from-unicode(0x32b1+n - 36)}
     else{numbering("(1)",n)}
   }
-  set footnote(numbering:n=>{
-    let all=query(footnote)
-    let current=all.at(n - 1,default:none)
-    let i=if current==none{n}else{all.slice(0,n).filter(f=>f.location().page()==current.location().page()).len()}
-    circle(i)
-  })
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set heading(numbering:(..ns)=>{

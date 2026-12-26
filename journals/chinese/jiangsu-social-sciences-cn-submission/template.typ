@@ -2,6 +2,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("[1]"))
   show: oni-figures
   let get(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:none)
@@ -18,16 +19,11 @@
     set par(first-line-indent:0pt,justify:where==left,leading:calc.max(1pt,pitch - fs),spacing:calc.max(1pt,pitch - fs))
     align(where,c)
   })
-  set footnote(numbering:n=>{
-    let notes=query(footnote)
-    let f=notes.at(n - 1,default:none)
-    let i=if f==none{n}else{notes.slice(if funding{1}else{0},n).filter(x=>x.location().page()==f.location().page()).len()}
-    [\[#i\]]
-  })
   set footnote.entry(separator:line(length:30%,stroke:.5pt),clearance:9pt,gap:3pt,indent:0pt)
   show footnote.entry:set text(size:8.5pt,top-edge:8.5pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt,justify:true)
   row([#meta.title#if funding{footnote(numbering:"*",get("funding"))}],fs:25pt,face:zh-serif,weight:"bold",where:center,gap:12pt,pitch:31pt)
+  counter(footnote).update(0)
   if authors.len()>0{row(names,fs:14pt,face:zh-strong,where:center,gap:9pt,pitch:20pt)}
   if has(slot("abstract")){row([#text(font:zh-strong)[内容提要]　#slot("abstract")],gap:7pt)}
   if meta.keywords_list.len()>0{row([#text(font:zh-strong)[关键词]　#meta.keywords_list.join("　")])}

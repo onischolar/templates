@@ -28,6 +28,7 @@
     }else{[（续表）]}
   }}
   show:oni-academic-defaults.with(continued:continued)
+  set footnote(numbering: page-footnotes("①"))
   show:oni-figures
   set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),justify:true,leading:8pt,spacing:8pt)
@@ -115,14 +116,6 @@
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:0pt)
   set table(inset:(x:4pt,y:3pt),align:center+horizon)
   set math.equation(supplement:[式],number-align:right)
-  let note-mark(n)=context{
-    let notes=query(footnote)
-    let anchor=notes.find(x=>counter(footnote).at(x.location()).first()==n)
-    let page=if anchor==none{here().page()}else{anchor.location().page()}
-    let k=notes.filter(x=>x.location().page()==page).position(x=>counter(footnote).at(x.location()).first()==n)
-    numbering("①",if k==none{n}else{k+1})
-  }
-  set footnote(numbering:note-mark)
   show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(leading:3pt,spacing:3pt)
   let chapters(body,app:false)={

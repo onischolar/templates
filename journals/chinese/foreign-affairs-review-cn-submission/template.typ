@@ -2,6 +2,7 @@
 #let oni-template(meta:(:),slots:(:))={
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%A4%96%E4%BA%A4%E8%AF%84%E8%AE%BA/%E5%A4%96%E4%BA%A4%E8%AF%84%E8%AE%BA.csl")
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let has(k)=s(k) not in (none,[])
@@ -32,18 +33,8 @@
     })
   }
   let hasstar=not meta.is_blind and (authors.len()>0 or g("funding")!="" or g("author_bio")!="" or g("contact")!="" or has("acknowledgements"))
-  let restart(n)=context{
-    let ns=query(footnote)
-    let current=ns.at(n - 1,default:none)
-    if current==none{numbering("①",n)}else{
-      let pg=current.location().page()
-      let count=ns.slice(0,n).filter(x=>x.location().page()==pg).len()
-      numbering("①",calc.max(1,count - (if hasstar and ns.first().location().page()==pg{1}else{0})))
-    }
-  }
   let cite-targets=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
   show link:l=>if not other-style and (l.dest in cite-targets) {l.body}else{l}
-  set footnote(numbering:restart)
   set footnote.entry(separator:line(length:25%,stroke:.4pt),gap:2.5pt,clearance:9pt)
   show footnote.entry:set text(font:zh-serif,size:7.28pt,top-edge:1em,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
@@ -74,6 +65,7 @@
   if authors.len()>0{
     full([#authors.map(a=>a.name).join("　")#if hasstar{footnote(numbering:_=>"*",star-note)}],font:zh-kai,size:13.1pt,where:left,gap:pitch)
   }
+  counter(footnote).update(0)
   if has("abstract") or meta.keywords_list.len()>0{
     block(width:100%,inset:(x:7.4mm),above:pitch,below:pitch,{
       set text(font:zh-fangsong)

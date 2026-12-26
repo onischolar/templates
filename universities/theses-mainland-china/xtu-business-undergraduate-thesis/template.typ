@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  set footnote(numbering: page-footnotes("①"))
   let margin=(top:30mm,right:20mm,bottom:25mm,left:30mm)
   let sheet=(paper:"a4",margin:margin)
   let zhfont=zh-serif
@@ -145,11 +146,7 @@
   show footnote.entry:set text(font:zhfont,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:0pt,spacing:0pt)
   show footnote.entry:set align(left)
-  set footnote(numbering:i=>context {
-    let n=query(footnote);let at=n.at(i - 1,default:none)
-    let j=if at==none{1}else{n.slice(0,i).filter(x=>x.location().page()==at.location().page()).len()}
-    if j<=circ.len(){circ.at(j - 1)}else{str(j)}
-  })
+  
   let many-equations()=query(math.equation.where(block:true)).len() > 3
   let reset(app)={
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)

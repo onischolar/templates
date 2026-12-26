@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("1"))
   let blind=meta.is_blind==true
   let authors=if blind {()} else {meta.authors}
   let song=latin-serif.slice(0,2)+zh-serif
@@ -75,13 +76,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show table: set text(font:song,size:10.5pt)
   show table: set par(leading:11.5pt,spacing:11.5pt,first-line-indent:0pt)
-  set footnote(numbering:n=>context {
-    let notes=query(footnote)
-    let ref=notes.at(n - 1,default:none)
-    if ref==none {n} else {
-      notes.slice(0,n).filter(f=>f.location().page()==ref.location().page()).len()
-    }
-  })
+  
   slots.body
   if (slots.at("bibliography", default: none) not in (none, [], [ ])) {
     block(above:10pt,below:10pt,sticky:true,strong[参考文献：])

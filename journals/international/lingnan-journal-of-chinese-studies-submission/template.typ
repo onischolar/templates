@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:),slots: (:)) = {
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({[（續）];v(4pt)})},repeat-caption:true)
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
@@ -12,14 +13,6 @@
   set page(paper:"a4",margin:28mm,numbering:"1",number-align:bottom+center)
   set text(font:zh-serif,size:12pt,lang:"zh",region:"TW",top-edge:12pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
-  set footnote(numbering:n=>context{
-    let all-notes = query(footnote)
-    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
-    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
-    let notes = all-notes.filter(f => f.location().page() == anchor-page)
-    let start=if notes.len()>0{counter(footnote).at(notes.first().location()).first()}else{n}
-    numbering("①",calc.max(1,n - start + 1))
-  })
   set footnote.entry(separator:line(length:45mm,stroke:.5pt),gap:4pt,clearance:8pt)
   show footnote.entry:set text(font:zh-serif,size:10pt,top-edge:10pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
@@ -105,21 +98,25 @@
   if has(manual) or entries.len()>0{
     row([徵引書目],face:zh-strong,size:12pt,weight:"bold",above:12pt,sticky:true)
     if has(manual){manual}
-    let wanted=if has(m("bib_order")){str(m("bib_order")).split().filter(has)}else{()}
-    let chinese=entries.filter(e=>e.lang=="zh").sorted(key:e=>{
-      let n=wanted.position(k=>k==e.key or k==e.id)
-      if n==none{wanted.len()+e.index}else{n}
-    })
-    let foreign=entries.filter(e=>e.lang!="zh").sorted(key:e=>e.order)
-    let listed(es)=es.enumerate().map(((i,e))=>{let copy=e;copy.insert("label",text(str(i+1)+"."));copy})
-    set text(font:zh-serif,size:11pt,top-edge:11pt,bottom-edge:0pt)
-    if chinese.len()>0{
-      if foreign.len()>0{row([中文書目],size:11pt,weight:"bold",sticky:true)}
-      oni-bib-default(mode:"hanging",entries:listed(chinese),hanging-indent:2em,leading:5.5pt,entry-spacing:5.5pt)
-    }
-    if foreign.len()>0{
-      if chinese.len()>0{row(if foreign.any(e=>e.lang!="en"){[外文書目]}else{[英文書目]},size:11pt,weight:"bold",sticky:true)}
-      oni-bib-default(mode:"hanging",entries:listed(foreign),hanging-indent:2em,leading:5.5pt,entry-spacing:5.5pt)
+    if slots.bib_entries.any(e=>e.label!=none){
+      {set text(font:zh-serif,size:11pt,top-edge:11pt,bottom-edge:0pt);oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:2em,leading:5.5pt,entry-spacing:5.5pt)}
+    }else{
+      let wanted=if has(m("bib_order")){str(m("bib_order")).split().filter(has)}else{()}
+      let chinese=entries.filter(e=>e.lang=="zh").sorted(key:e=>{
+        let n=wanted.position(k=>k==e.key or k==e.id)
+        if n==none{wanted.len()+e.index}else{n}
+      })
+      let foreign=entries.filter(e=>e.lang!="zh").sorted(key:e=>e.order)
+      let listed(es)=es.enumerate().map(((i,e))=>{let copy=e;copy.insert("label",text(str(i+1)+"."));copy})
+      set text(font:zh-serif,size:11pt,top-edge:11pt,bottom-edge:0pt)
+      if chinese.len()>0{
+        if foreign.len()>0{row([中文書目],size:11pt,weight:"bold",sticky:true)}
+        oni-bib-default(mode:"hanging",entries:listed(chinese),hanging-indent:2em,leading:5.5pt,entry-spacing:5.5pt)
+      }
+      if foreign.len()>0{
+        if chinese.len()>0{row(if foreign.any(e=>e.lang!="en"){[外文書目]}else{[英文書目]},size:11pt,weight:"bold",sticky:true)}
+        oni-bib-default(mode:"hanging",entries:listed(foreign),hanging-indent:2em,leading:5.5pt,entry-spacing:5.5pt)
+      }
     }
   }
 }

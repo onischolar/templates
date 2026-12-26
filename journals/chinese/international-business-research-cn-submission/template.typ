@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
@@ -58,13 +59,6 @@
   }
   chinese-abstract
   if has(g("classification")) { field([中图分类号：], g("classification")) }
-  let perpage(n) = context {
-    let all = query(footnote)
-    let note = all.at(n - 1, default: none)
-    let i = if note == none { n } else { all.slice(0,n).filter(f => f.location().page() == note.location().page()).len() }
-    numbering("①", calc.max(i,1))
-  }
-  set footnote(numbering: perpage)
   set heading(numbering: (..args) => {
     let n = args.pos()
     if n.len() == 1 { numbering("一、", n.last()) }

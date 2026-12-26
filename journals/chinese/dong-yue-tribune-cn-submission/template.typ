@@ -2,6 +2,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  set footnote(numbering: page-footnotes("①"))
   show: oni-figures.with(layout: p => {
     let caps = block(width: 100%, sticky: p.above, above: if p.above {0pt} else {4pt}, below: if p.above {6pt} else {0pt}, {
       set text(font: zh-serif, size: 9pt, weight: "regular", top-edge: 9pt, bottom-edge: 0pt)
@@ -39,18 +40,7 @@
       align(where, c)
     })
   }
-  let mark(n) = context {
-    let notes = query(footnote)
-    let this = notes.at(n - 1, default: none)
-    if this == none {numbering("①", n)}
-    else {
-      let page = this.location().page()
-      let metadata-locs = query(<dyt-journal-metadata-note>).map(g => g.location())
-      let count = notes.slice(0,n).filter(g => g.location().page() == page and g.location() not in metadata-locs).len()
-      if count > 0 {numbering("①",count)} else {[]}
-    }
-  }
-  set footnote(numbering: mark)
+  
   set footnote.entry(separator: line(length: 30%, stroke: .4pt), gap: 3pt, clearance: 8pt, indent: 0pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt, top-edge: 1em, bottom-edge: 0pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: true)
