@@ -1,0 +1,60 @@
+{
+  "id": "tri-agency-data-management-plan",
+  "name": {
+    "zh": "加拿大三大科研基金数据管理计划",
+    "en": "Canada Tri-Agency Data Management Plan"
+  },
+  "description": {
+    "zh": "适用于加拿大三大科研基金数据管理计划及所列独立文件。",
+    "en": "Canada Tri-Agency Data Management Plan — research narrative and specified attachments."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Government of Canada Tri-Agency Data Management Plan Guidance (2026); Alliance Simplified Template (Funding Application Stage)",
+    "url": "https://ised-isde.canada.ca/site/science/en/interagency-research-funding/policies-and-guidelines/research-data-management/data-management-plan-guidance"
+  },
+  "slotOrder": [
+    "abstract",
+    "responsibility",
+    "ethics",
+    "indigenous",
+    "collection",
+    "documentation",
+    "storage",
+    "preservation",
+    "deposit",
+    "sharing",
+    "body",
+    "bibliography"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "description": "Use CIHR/NSERC/SSHRC 2026 guidance; check specific call requirements. Update the plan during research.",
+      "default": "dmp",
+      "options": [
+        "dmp",
+        "working"
+      ],
+      "optionLabels": {
+        "dmp": {
+          "zh": "数据管理计划",
+          "en": "Data management plan"
+        },
+        "working": {
+          "zh": "完整工作稿",
+          "en": "Combined working draft"
+        }
+      },
+      "setup": true
+    }
+  }
+}

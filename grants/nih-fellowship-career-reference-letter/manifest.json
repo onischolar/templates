@@ -1,0 +1,95 @@
+{
+  "id": "nih-fellowship-career-reference-letter",
+  "name": {
+    "zh": "美国 NIH 奖学金与职业发展项目推荐信",
+    "en": "NIH Fellowship and Career Development Reference Letter"
+  },
+  "description": {
+    "zh": "适用于美国 NIH 奖学金与职业发展项目推荐信及所列独立文件。",
+    "en": "NIH Fellowship and Career Development Reference Letter — research narrative and specified attachments."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NIH Reference Letters page March 4 2026; F/K revised Nov 2024 instructions reproduced by UCLA RAF Dec 2024",
+    "url": "https://www.grants.nih.gov/grants-process/write-application/advice-on-application-sections/reference-letters"
+  },
+  "slotOrder": [
+    "body",
+    "bibliography"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "description": "PDF up to 2 pages. Add the candidate name and referee name/title; the referee submits privately through eRA Commons.",
+      "default": "letter",
+      "options": [
+        "letter",
+        "working"
+      ],
+      "optionLabels": {
+        "letter": {
+          "zh": "推荐信",
+          "en": "Reference letter"
+        },
+        "working": {
+          "zh": "完整工作稿",
+          "en": "Combined working draft"
+        }
+      },
+      "setup": true
+    },
+    "candidate": {
+      "type": "string",
+      "label": {
+        "zh": "申请人",
+        "en": "Applicant"
+      },
+      "description": "Applicant name exactly as in eRA Commons.",
+      "default": ""
+    },
+    "referee": {
+      "type": "string",
+      "label": {
+        "zh": "推荐人",
+        "en": "Referee"
+      },
+      "description": "Referee full name.",
+      "default": ""
+    },
+    "position": {
+      "type": "string",
+      "label": {
+        "zh": "职务",
+        "en": "Position"
+      },
+      "description": "Referee title.",
+      "default": ""
+    },
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "机构",
+        "en": "Institution"
+      },
+      "description": "Referee organization / letterhead.",
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Date of the reference letter.",
+      "default": ""
+    }
+  }
+}

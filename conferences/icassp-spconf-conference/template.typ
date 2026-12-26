@@ -2,6 +2,9 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let mode=meta.at("paper_mode",default:"icassp")
+  let alt=mode!="icassp"
+  let single=mode=="igarss-abstract"
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let a4=meta.at("a4",default:false)
@@ -12,8 +15,8 @@
   let width=178mm
   let height=229mm
   let setup=(width:sw,height:sh,margin:(left:lm,right:sw - lm - width,top:1in,bottom:sh - 1in - height),header:none,footer:none,numbering:none)
-  set document(title:meta.title,author:authors.map(a=>a.name))
-  set page(..setup,columns:2)
+  set document(title:if meta.title in ("",none){ "Conference manuscript" }else{meta.title},author:authors.map(a=>a.name))
+  set page(..setup,columns:if single{1}else{2})
   set columns(gutter:6mm)
   set text(font:latin-serif,lang:"en",size:10pt,top-edge:1em,bottom-edge:0pt,hyphenate:true)
   set par(justify:true,leading:2pt,spacing:2pt,first-line-indent:(amount:15pt,all:false))
@@ -68,14 +71,23 @@
   }))
   let front={
     set par(justify:false,first-line-indent:0pt,leading:3pt)
-    v(23pt)
-    align(center,block(width:100%,below:14pt,text(size:14pt,weight:"bold",upper(meta.title))))
-    for row in units.chunks(2){
-      if row.len()==1{by-unit(row.at(0))}else{grid(columns:(1fr,1fr),column-gutter:1in,..row.map(by-unit))}
+    v(if mode.starts-with("igarss"){29pt}else{23pt})
+    align(center,block(width:100%,below:14pt,text(size:if alt{12pt}else{14pt},weight:"bold",upper(meta.title))))
+    if alt {
+      if authors.len()>0{
+        align(center,block(width:100%,below:12pt,text(size:12pt,style:"italic",authors.map(a=>a.name).join(", "))))
+        for u in units.filter(x=>x!=""){align(center,block(width:100%,below:3pt,text(size:12pt,u)))}
+        let emails=authors.map(a=>a.at("email",default:"")).filter(x=>x!="")
+        if emails.len()>0{align(center,block(width:100%,below:3pt,text(size:10pt,emails.join(", "))))}
+      }
+    }else{
+      for row in units.chunks(2){
+        if row.len()==1{by-unit(row.at(0))}else{grid(columns:(1fr,1fr),column-gutter:1in,..row.map(by-unit))}
+      }
     }
     if units.len()>0{v(25pt)}else{v(15pt)}
   }
-  context{
+  if single{front}else{context{
     let measured=measure(front,width:width).height
     if measured>height - 50pt{
       set page(..setup,columns:1)
@@ -83,9 +95,9 @@
     }else{
       place(top+left,scope:"parent",float:true,clearance:0pt,block(width:100%,front))
     }
-  }
+  }}
   if "abstract" in slots{
-    block(width:100%,sticky:true,below:6pt,align(center,strong[ABSTRACT]))
+    if mode!="isbi-abstract"{block(width:100%,sticky:true,below:6pt,align(center,strong[ABSTRACT]))}
     block(breakable:true,{set par(first-line-indent:(amount:15pt,all:true));slots.abstract})
   }
   if meta.keywords_list.len()>0{
@@ -96,10 +108,15 @@
   }
   slots.body
   if "appendix" in slots{heading[Appendix];slots.appendix}
-  if not blind and ("acknowledgements" in slots or "funding" in slots){
+  if mode.starts-with("isbi") and slots.at("ethical-compliance",default:[])!=[]{
+    heading[Compliance with Ethical Standards]
+    slots.ethical-compliance
+  }
+  if not blind and ("acknowledgements" in slots or "funding" in slots or (alt and "competing-interests" in slots)){
     heading[Acknowledgments]
     if "acknowledgements" in slots{slots.acknowledgements}
     if "funding" in slots{if "acknowledgements" in slots{parbreak()};slots.funding}
+    if alt and "competing-interests" in slots{parbreak();slots.competing-interests}
   }
   if slots.at("bibliography",default:none) not in (none,[]){
     heading[References]

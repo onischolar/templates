@@ -1,0 +1,89 @@
+{
+  "id": "vlsi-symposium-technical-paper",
+  "name": {
+    "zh": "IEEE/JSAP 超大规模集成电路技术与电路研讨会论文",
+    "en": "IEEE/JSAP VLSI Technology and Circuits Symposium Paper"
+  },
+  "description": {
+    "zh": "适用于 2027 年 VLSI 技术与电路研讨会三页论文；第 1 页正文，第 2、3 页六格图板。",
+    "en": "For the VLSI Technology and Circuits Symposium 2027 three-page paper, with separate six-panel figure pages."
+  },
+  "class": "article",
+  "category": "general",
+  "lang": "en-US",
+  "reference": {
+    "label": "VLSI 2027 official author guide and A4/Letter Word templates revised 7 September 2026",
+    "url": "https://www.vlsisymposium.org/authorsguide.html"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "params": {
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Choose the official A4 or US Letter variant.",
+      "options": [
+        "a4",
+        "letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "letter": {
+          "zh": "美式信纸",
+          "en": "US Letter"
+        }
+      },
+      "default": "a4",
+      "setup": true
+    },
+    "references_in_panel": {
+      "type": "boolean",
+      "label": {
+        "zh": "文献移至末格",
+        "en": "References in final pane"
+      },
+      "description": "If references do not fit on page 1, use the last pane on page 3; place other content in the first 11 panes.",
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "figure-pane-1",
+    "figure-pane-2",
+    "figure-pane-3",
+    "figure-pane-4",
+    "figure-pane-5",
+    "figure-pane-6",
+    "figure-pane-7",
+    "figure-pane-8",
+    "figure-pane-9",
+    "figure-pane-10",
+    "figure-pane-11",
+    "figure-pane-12"
+  ],
+  "review": {
+    "privateFields": [
+      "paper_number",
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-contact"
+    ]
+  }
+}

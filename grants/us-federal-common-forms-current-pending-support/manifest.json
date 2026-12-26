@@ -1,0 +1,97 @@
+{
+  "id": "us-federal-common-forms-current-pending-support",
+  "name": {
+    "zh": "美国联邦科研基金在研及待审资助共同表草稿",
+    "en": "Federal Common Form Current and Pending (Other) Support Draft"
+  },
+  "description": {
+    "zh": "适用于美国 NIH、NSF 等联邦科研基金的在研及待审资助信息整理，供录入 SciENcv 认证。",
+    "en": "Offline drafting of Current and Pending (Other) Support for NIH and NSF, before mandatory SciENcv certification."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Federal Common Form for Current and Pending (Other) Support, 2023; NIH CPOS required from 2026",
+    "url": "https://www.nsf.gov/policies/nspm-33/common-form-cps"
+  },
+  "slotOrder": [
+    "projects",
+    "in-kind",
+    "body",
+    "bibliography"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "description": "Draft only. Enter each project’s title, status, funder, dates, amount, effort, objectives and overlap; certify in SciENcv.",
+      "default": "support",
+      "options": [
+        "support",
+        "working"
+      ],
+      "optionLabels": {
+        "support": {
+          "zh": "在研及待审资助",
+          "en": "Current and pending support"
+        },
+        "working": {
+          "zh": "完整工作稿",
+          "en": "Combined working draft"
+        }
+      },
+      "setup": true
+    },
+    "person": {
+      "type": "string",
+      "label": {
+        "zh": "姓名",
+        "en": "Name"
+      },
+      "description": "Last, first and middle name; one investigator.",
+      "default": ""
+    },
+    "pid": {
+      "type": "string",
+      "label": {
+        "zh": "研究者标识",
+        "en": "Persistent identifier"
+      },
+      "description": "Persistent researcher identifier, such as ORCID.",
+      "default": ""
+    },
+    "position": {
+      "type": "string",
+      "label": {
+        "zh": "职务",
+        "en": "Position title"
+      },
+      "description": "Current position title.",
+      "default": ""
+    },
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "机构",
+        "en": "Primary organization"
+      },
+      "description": "Organization name.",
+      "default": ""
+    },
+    "location": {
+      "type": "string",
+      "label": {
+        "zh": "所在地",
+        "en": "Organization location"
+      },
+      "description": "City, state/province and country.",
+      "default": ""
+    }
+  }
+}

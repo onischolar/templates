@@ -1,0 +1,82 @@
+{
+  "id": "asabe-journals-submission",
+  "name": {
+    "zh": "美国农业与生物工程师学会期刊投稿稿",
+    "en": "ASABE Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于《美国农业与生物工程师学会会刊》及 Applied Engineering in Agriculture、Journal of Natural Resources and Agricultural Ecosystems、Journal of Agricultural Safety and Health 双盲审稿。",
+    "en": "For double-blind review manuscripts submitted to Journal of the ASABE, Applied Engineering in Agriculture, Journal of Natural Resources and Agricultural Ecosystems, and Journal of Agricultural Safety and Health."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "ASABE JournalTemplateBLANK (January 2023, current 2026 download) and Guide for Authors",
+    "url": "https://www.asabe.org/ManuscriptTemplates"
+  },
+  "citationStyle": "american-society-of-agricultural-and-biological-engineers",
+  "requires": "0.18.4",
+  "params": {
+    "author_mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件用途",
+        "en": "Manuscript mode"
+      },
+      "description": "Review excludes identifying details; named working copy is not the anonymous submission.",
+      "options": [
+        "anonymous",
+        "working"
+      ],
+      "optionLabels": {
+        "anonymous": {
+          "zh": "双盲审稿",
+          "en": "Anonymous review"
+        },
+        "working": {
+          "zh": "具名工作稿",
+          "en": "Named working draft"
+        }
+      },
+      "default": "anonymous",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "On for the official review manuscript; off for an accessible reading copy.",
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "highlights",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "bibliography",
+    "nomenclature",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "paper_number",
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-contact"
+    ]
+  }
+}

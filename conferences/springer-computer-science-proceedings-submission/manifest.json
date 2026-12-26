@@ -5,21 +5,22 @@
     "en": "Springer Computer Science Proceedings"
   },
   "description": {
-    "zh": "适用于 Springer LNCS、LNAI、LNBI、CCIS、IFIP AICT、LNICST 与 LNBIP 会议论文。",
-    "en": "For Springer LNCS, LNAI, LNBI, CCIS, IFIP AICT, LNICST and LNBIP conference proceedings."
+    "zh": "适用于 Springer LNCS、LNAI、LNBI、CCIS、IFIP AICT、LNICST 与 LNBIP 会议论文。 含 MICCAI 2027 匿名审稿版。",
+    "en": "For Springer LNCS, LNAI, LNBI, CCIS, IFIP AICT, LNICST and LNBIP conference proceedings. Includes the MICCAI 2027 anonymized review layout."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "springer-lecture-notes-in-computer-science",
   "reference": {
-    "label": "Springer Computer Science Proceedings author guidelines (23 February 2026), Word SPLNPROC2510, and LNCS v2.25 (3 September 2026)",
+    "label": "Springer Computer Science Proceedings author guidelines (23 February 2026), Word SPLNPROC2510, and LNCS v2.25 (3 September 2026); MICCAI 2027 official submission templates, 24 November 2026",
     "url": "https://www.springernature.com/gb/authors/publish-a-book/step-by-step-conference-proceedings"
   },
   "requires": "0.18.4",
   "slotOrder": [
     "abstract",
     "body",
+    "data-use-declaration",
     "acknowledgements",
     "disclosure",
     "appendix",
@@ -49,6 +50,38 @@
           "en": "Letter"
         }
       }
+    },
+    "submission_mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件用途",
+        "en": "Manuscript mode"
+      },
+      "description": "Use the MICCAI 2027 review layout to retain the mandatory anonymous byline and paper ID. Generic proceedings retain existing layout.",
+      "options": [
+        "springer",
+        "miccai-review"
+      ],
+      "optionLabels": {
+        "springer": {
+          "zh": "通用会议稿",
+          "en": "Springer proceedings"
+        },
+        "miccai-review": {
+          "zh": "MICCAI 2027 匿名稿",
+          "en": "MICCAI 2027 review"
+        }
+      },
+      "default": "springer",
+      "setup": true
+    },
+    "paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper ID"
+      },
+      "description": "Enter the assigned MICCAI paper ID; leave blank until assigned."
     }
   },
   "review": {

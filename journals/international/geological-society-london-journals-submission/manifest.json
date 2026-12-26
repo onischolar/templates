@@ -1,0 +1,110 @@
+{
+  "id": "geological-society-london-journals-submission",
+  "name": {
+    "zh": "伦敦地质学会系列期刊研究论文",
+    "en": "Geological Society of London Research Submission"
+  },
+  "description": {
+    "zh": "适用于伦敦地质学会 Journal of the Geological Society 等常规研究文稿。",
+    "en": "For Geological Society of London regular journal manuscripts including Journal of the Geological Society."
+  },
+  "class": "article",
+  "lang": "en-GB",
+  "category": "journal",
+  "citationStyle": "the-geological-society-of-london",
+  "reference": {
+    "label": "GSL Preparing text for GSL publications, Text Instructions December 2020 (still official)",
+    "url": "https://www.geolsoc.org.uk/~/media/Files/GSL/shared/pdfs/Publications/AuthorInfo_Text.pdf?la=en"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Enter the abbreviated title within the journal limit."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address of the corresponding author."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The complete copy retains all content. For individual exports, use the matching slots; separate supporting material includes appendices.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "body",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "competing-interests",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ai-disclosure"
+    ]
+  }
+}

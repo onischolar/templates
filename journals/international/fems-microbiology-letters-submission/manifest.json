@@ -1,0 +1,141 @@
+{
+  "id": "fems-microbiology-letters-submission",
+  "name": {
+    "zh": "《FEMS 微生物学通讯》双匿名研究稿",
+    "en": "FEMS Microbiology Letters Anonymous Research Submission"
+  },
+  "description": {
+    "zh": "适用于《FEMS Microbiology Letters》研究短报及论文的双匿名投稿。",
+    "en": "For FEMS Microbiology Letters double-anonymous research submissions."
+  },
+  "class": "article",
+  "lang": "en-GB",
+  "category": "journal",
+  "citationStyle": "oxford-journals-scimed-author-date",
+  "reference": {
+    "label": "FEMS Microbiology Letters Instructions for Authors, Manuscript Format and Structure (2026)",
+    "url": "https://academic.oup.com/femsle/pages/instructions_for_authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address of the corresponding author."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": "Enter the full telephone number including country code."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Correspondence fax"
+      },
+      "description": "Enter the fax number, if applicable."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Complete copy keeps all content. Use separate table, figure and legend slots. Main text marks displays for separate submission.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "anonymous-main",
+        "title-page",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "anonymous-main": {
+          "zh": "匿名正文（图表另交）",
+          "en": "Anonymous text (separate displays)"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Enable continuous line numbers for journal review.",
+      "setup": true,
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "abstract",
+    "one-sentence-summary",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "data-availability",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ai-disclosure"
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "asabe-annual-meeting-paper",
+  "name": {
+    "zh": "美国农业与生物工程师学会2027年会论文",
+    "en": "ASABE 2027 Annual International Meeting Paper"
+  },
+  "description": {
+    "zh": "适用于 ASABE 2027 年度国际会议论文，提供正式展示版及含检索信息页的提交版。",
+    "en": "For ASABE 2027 Annual International Meeting papers, including an optional author-indexing sheet."
+  },
+  "class": "article",
+  "category": "general",
+  "lang": "en-US",
+  "reference": {
+    "label": "ASABE 2027 Annual Meeting Template, revised 1 October 2026; Word blank released 13 November 2026",
+    "url": "https://www.asabe.org/ManuscriptTemplates"
+  },
+  "citationStyle": "american-society-of-agricultural-and-biological-engineers",
+  "requires": "0.18.4",
+  "params": {
+    "include_index": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者检索页",
+        "en": "Author indexing sheet"
+      },
+      "description": "Include author and index details for the meeting submission; off for the paper as published.",
+      "default": false,
+      "setup": true
+    },
+    "paper_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper number"
+      },
+      "description": "Enter assigned seven-digit paper number; leave blank if unassigned."
+    },
+    "paper_doi": {
+      "type": "string",
+      "label": {
+        "zh": "论文 DOI",
+        "en": "Paper DOI"
+      },
+      "description": "Enter the assigned DOI shown by ASABE; leave blank if unassigned."
+    }
+  },
+  "slotOrder": [
+    "prior-presentation",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "bibliography",
+    "nomenclature",
+    "appendix",
+    "presentation-notice"
+  ],
+  "review": {
+    "privateFields": [
+      "paper_number",
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-contact",
+      "presentation-notice",
+      "prior-presentation"
+    ]
+  }
+}

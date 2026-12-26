@@ -32,6 +32,7 @@
     sec("budget","Budget Justification")
     sec("facilities","Facilities, Equipment and Other Resources")
     sec("activities","Synergistic Activities")
+    sec("departmental-letter","CAREER Departmental Letter")
     if has(s("body")){s("body")}
     refs()
     sec("appendix",[Appendix])
@@ -59,5 +60,9 @@
     sec("activities","Synergistic Activities")
     if has(s("body")){s("body")}
   }
-  if not ("abstract","body","overview","intellectual-merit","broader-impacts","mentoring","budget","facilities","activities","bibliography","appendix",).any(k=>has(s(k))) and has(m("title")){m("title")}
+  else if mode=="career-letter"{
+    sec("departmental-letter","CAREER Departmental Letter")
+    if has(s("body")){s("body")}
+  }
+  if not ("abstract","body","overview","intellectual-merit","broader-impacts","mentoring","budget","facilities","activities","departmental-letter","bibliography","appendix",).any(k=>has(s(k))) and has(m("title")){m("title")}
 }

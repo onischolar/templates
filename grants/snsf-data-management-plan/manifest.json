@@ -1,0 +1,63 @@
+{
+  "id": "snsf-data-management-plan",
+  "name": {
+    "zh": "瑞士国家科学基金会数据管理计划草稿",
+    "en": "SNSF Data Management Plan Draft"
+  },
+  "description": {
+    "zh": "适用于瑞士国家科学基金会已获批项目的数据管理计划英文草稿，供录入 mySNF。",
+    "en": "SNSF Data Management Plan Draft — research narrative and specified attachments."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "SNSF Data Management Plan Guidelines; content of mySNF form, pp1–4, current website links",
+    "url": "https://www.snf.ch/media/en/4i9AE5YEIf7tqhGz/DMP_content_mySNF-form_en.pdf"
+  },
+  "slotOrder": [
+    "data-collection",
+    "data-methods",
+    "documentation",
+    "ethics",
+    "security",
+    "rights",
+    "storage",
+    "preservation",
+    "sharing",
+    "restrictions",
+    "fair-repositories",
+    "resources",
+    "no-data",
+    "body",
+    "bibliography"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "description": "Draft mySNF DMP answers. Transfer answers online, using the same language as the research plan. This is not the submitted mySNF form.",
+      "default": "dmp",
+      "options": [
+        "dmp",
+        "working"
+      ],
+      "optionLabels": {
+        "dmp": {
+          "zh": "数据管理计划",
+          "en": "Data management plan"
+        },
+        "working": {
+          "zh": "完整工作稿",
+          "en": "Combined working draft"
+        }
+      },
+      "setup": true
+    }
+  }
+}

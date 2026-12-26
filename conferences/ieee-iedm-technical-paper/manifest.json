@@ -1,0 +1,55 @@
+{
+  "id": "ieee-iedm-technical-paper",
+  "name": {
+    "zh": "IEEE 国际电子器件会议（IEDM）技术论文",
+    "en": "IEEE International Electron Devices Meeting Technical Paper"
+  },
+  "description": {
+    "zh": "适用于 IEDM 四页技术论文，正文及文后图表区按官方专用版式。",
+    "en": "For IEDM technical papers, with an optional separate final figure and table section."
+  },
+  "class": "article",
+  "category": "general",
+  "lang": "en-US",
+  "reference": {
+    "label": "IEDM 2026 preparation page and linked IEDM_template.pdf (2022, distributed May 2026)",
+    "url": "https://ieee-iedm.org/paper-preparation/"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "params": {
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Correspondence"
+      },
+      "description": "Enter the correspondence line if it is not provided in author metadata."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateFields": [
+      "paper_number",
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-contact"
+    ]
+  }
+}

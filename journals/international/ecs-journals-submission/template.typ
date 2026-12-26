@@ -65,12 +65,19 @@
   if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join(", ")])}
   slots.body
   if not meta.is_blind{
-    sec([Acknowledgments],s("acknowledgements"))
-    sec([Funding],s("funding"))
-    sec([Author Contributions],s("author-contributions"))
-    sec([Conflict of Interest],s("competing-interests"))
+    if ("acknowledgements","funding","author-contributions","competing-interests","ai-disclosure").any(k=>has(s(k))) {
+      heading(numbering:none)[Acknowledgments]
+      for (k, title) in (("acknowledgements", none), ("funding", [Funding]), ("author-contributions", [Author contributions]), ("competing-interests", [Conflicts of interest]), ("ai-disclosure", [AI disclosure])) {
+        if has(s(k)) {
+          if title != none {strong(title); [. ] }
+          s(k)
+          parbreak()
+        }
+      }
+    }
   }
   sec([Data Availability],s("data-availability"))
+  sec([Ethics Statement],s("ethics"))
   if has(s("appendix")){
     context {
     let saved-image=counter(figure.where(kind:image)).get()

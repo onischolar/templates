@@ -1,0 +1,88 @@
+{
+  "id": "nstc-taiwan-research-project-final-report",
+  "name": {
+    "zh": "國科會專題研究計畫成果報告（含大專學生）",
+    "en": "NSTC Research Project Results Report"
+  },
+  "description": {
+    "zh": "適用於國科會專題研究計畫進度、完整與精簡成果報告，以及大專學生研究計畫成果報告，依115年12月4日更新格式。正式封面由國科會系統製作。",
+    "en": "For NSTC progress, complete and abridged results reports and student research results reports. December 4, 2026 format."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國家科學及技術委員會 共用表格報告撰寫格式1151204（2026-12-07更新）第2、6條，附件一；大專學生成果報告官方FAQ。",
+    "url": "https://www.nstc.gov.tw/folksonomy/detail/c6d5b6ae-dd8c-4022-b4a9-8865ba2fef19"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "objectives",
+    "literature-review",
+    "methods",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "report_type": {
+      "type": "string",
+      "label": {
+        "zh": "報告類別",
+        "en": "Report type"
+      },
+      "description": "完整不得少於10頁；精簡3至10頁；進度4至10頁。",
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "abridged",
+        "progress",
+        "student"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整成果報告",
+          "en": "Complete results report"
+        },
+        "abridged": {
+          "zh": "精簡成果報告",
+          "en": "Abridged results report"
+        },
+        "progress": {
+          "zh": "進度報告",
+          "en": "Progress report"
+        },
+        "student": {
+          "zh": "大專學生成果報告",
+          "en": "Student results report"
+        }
+      }
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "以分號分隔中文關鍵詞。",
+      "default": "",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文關鍵詞",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords separated by semicolons.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

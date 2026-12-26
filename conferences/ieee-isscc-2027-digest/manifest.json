@@ -1,0 +1,87 @@
+{
+  "id": "ieee-isscc-2027-digest",
+  "name": {
+    "zh": "IEEE 国际固态电路会议（ISSCC）稿件",
+    "en": "IEEE International Solid-State Circuits Conference Draft Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ISSCC 2027 双盲稿，正文、摘要、分件图板可分别导出，合稿便于校对。",
+    "en": "For ISSCC 2027 double-blind manuscripts, with separate text, abstract and figure-plate exports and an all-in-one reading draft."
+  },
+  "class": "article",
+  "category": "general",
+  "lang": "en-US",
+  "reference": {
+    "label": "ISSCC 2027 Author Instructions, Sample Draft Manuscript June 2026, and FiguresTemplate.docx",
+    "url": "https://www.isscc.org/paper-submission-26"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Use Text PDF, Figure PDF, and Abstract separately for submission. Combined draft retains bibliography for proofreading.",
+      "options": [
+        "draft",
+        "text",
+        "figures",
+        "abstract"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "合稿校对",
+          "en": "Combined draft"
+        },
+        "text": {
+          "zh": "匿名正文",
+          "en": "Anonymous text PDF"
+        },
+        "figures": {
+          "zh": "独立图板",
+          "en": "Separate figure PDF"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        }
+      },
+      "default": "draft",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figure-pane-1",
+    "figure-pane-2",
+    "figure-pane-3",
+    "figure-pane-4",
+    "figure-pane-5",
+    "figure-pane-6",
+    "figure-pane-7",
+    "supplement-pane-1",
+    "supplement-pane-2",
+    "supplement-pane-3",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "paper_number",
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-contact",
+      "competing-interests"
+    ]
+  }
+}

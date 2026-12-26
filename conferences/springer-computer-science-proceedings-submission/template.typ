@@ -4,7 +4,9 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   show: oni-figures
-  let authors = if meta.is_blind { () } else { meta.authors }
+  let miccai = meta.at("submission_mode",default:"springer") == "miccai-review"
+  let anonymous = meta.is_blind or miccai
+  let authors = if anonymous { () } else { meta.authors }
   let aff(a) = a.affiliation_list.map(u => if u.at("name_en", default: "") != "" { u.name_en } else { u.name }).filter(x => x != "").dedup()
   let units = authors.map(aff).flatten().dedup()
   let emails = authors.filter(a => a.at("email", default: "") != "")
@@ -13,8 +15,8 @@
     let mark = if a.at("corresponding", default: false) { "*" } else { "" }
     [#a.name#if (ids.len() > 0 and units.len() > 1) or mark != "" { super(ids.join(",") + mark) }#if a.at("orcid", default: "") != "" { super("[" + a.orcid + "]") }]
   }
-  let letter = meta.at("paper", default: "a4") == "us-letter"
-  set document(title: meta.title, author: authors.map(a => a.name))
+  let letter = miccai or meta.at("paper", default: "a4") == "us-letter"
+  set document(title: if meta.title in ("",none) { "Conference manuscript" } else { meta.title }, author: authors.map(a => a.name))
   // Word SPLNPROC2510: A4 2494/2948 twips; current LaTeX sample: Letter, 346pt text width.
   set page(paper: if letter { "us-letter" } else { "a4" }, margin: if letter { (left: 134.8pt, right: 131.4pt, top: 114pt, bottom: 130pt) } else { (x: 124.7pt, y: 147.4pt) }, numbering: none)
   set text(font: ("Times New Roman",) + latin-serif, size: 10pt, lang: "en", top-edge: 0.8em, bottom-edge: 0.2em)
@@ -71,7 +73,17 @@
     set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
     align(center, meta.title)
   })
-  if authors.len() > 0 {
+  if miccai {
+    v(18pt)
+    let pid=meta.at("paper_id",default:"")
+    block(width: 100%, align(center, [Paper ID: #if pid==""{"XXXX"}else{pid}]))
+    v(10pt)
+    block(width: 100%, {
+      set text(size: 9pt)
+      set par(first-line-indent: 0pt, leading: 2pt, spacing: 2pt, justify: false)
+      align(center, [Anonymized Authors#linebreak()#text("email@anonymized.com")])
+    })
+  } else if authors.len() > 0 {
     v(24pt)
     block(width: 100%, {
       set par(first-line-indent: 0pt, leading: 2pt, spacing: 2pt, justify: false)
@@ -88,13 +100,13 @@
       }
     })
   }
-  if "abstract" in slots or meta.keywords.len() > 0 {
+  if miccai or "abstract" in slots or meta.keywords.len() > 0 {
     v(26pt)
     pad(x: 28.35pt, {
       set text(size: 9pt)
       set par(first-line-indent: 0pt, leading: 2pt, spacing: 2pt, justify: true)
-      if "abstract" in slots { [*Abstract.* #slots.abstract] }
-      if meta.keywords.len() > 0 {
+      if miccai or "abstract" in slots { [*Abstract.* #slots.at("abstract",default:[])] }
+      if miccai or meta.keywords.len() > 0 {
         v(11pt)
         [*Keywords:* #if letter { meta.keywords.replace(", ", " · ") } else { meta.keywords }]
       }
@@ -117,7 +129,11 @@
     oni-run-in-headings(separated, levels: (3, 4, 5, 6))
   }
   run-in(slots.body)
-  if "acknowledgements" in slots and not meta.is_blind {
+  if miccai and slots.at("data-use-declaration",default:[])!=[] {
+    heading(numbering:none)[Data Use Declaration]
+    slots.data-use-declaration
+  }
+  if "acknowledgements" in slots and not anonymous {
     v(9pt)
     block(width: 100%, {
       set text(size: 9pt)
@@ -125,7 +141,7 @@
       [*Acknowledgments.* #slots.acknowledgements]
     })
   }
-  if "disclosure" in slots and not meta.is_blind {
+  if "disclosure" in slots and not anonymous {
     v(9pt)
     block(width: 100%, {
       set text(size: 9pt)

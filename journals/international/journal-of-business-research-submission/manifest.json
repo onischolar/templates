@@ -1,0 +1,137 @@
+{
+  "id": "journal-of-business-research-submission",
+  "name": {
+    "zh": "商业研究杂志投稿稿",
+    "en": "Journal of Business Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《商业研究杂志》研究论文投稿。含匿名正文和独立具名题名页。",
+    "en": "For research manuscript submissions to Journal of Business Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Business Research current author guidelines (accessed 2026-12-27)",
+    "url": "https://www.sciencedirect.com/journal/journal-of-business-research/publish/guide-for-authors?via%3Dihub"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "highlights",
+        "graphical-abstract",
+        "vitae"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Named review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "vitae": {
+          "zh": "作者简介",
+          "en": "Author biographies"
+        }
+      },
+      "description": "Choose the main manuscript or one of the required separate files. Named review copy is for checking, not blinded submission.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the actual manuscript word count if required."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "highlights",
+    "graphical-abstract",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "biography",
+      "data-description",
+      "cover-letter",
+      "impact-statement",
+      "vitae",
+      "data-responsibility",
+      "data-origin",
+      "data-sharing-contact",
+      "proprietary-restrictions",
+      "cover-fit",
+      "cover-ai",
+      "apa-confirmation"
+    ]
+  },
+  "requires": "0.18.4"
+}
