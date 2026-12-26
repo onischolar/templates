@@ -13,13 +13,14 @@
     let mark=au-units(a).map(u=>mark(units.position(x=>x==u))).join(",")
     [#a.name#super(mark)]
   })
-  set document(title:meta.title,author:authors.map(a=>a.name))
+  set document(title:if meta.title=="" {"Untitled manuscript"}else{meta.title},author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,header:none,footer-descent:18pt,numbering:none,
     footer:context align(center,text(font:latin-serif,size:12pt,str(counter(page).get().first()))))
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:12pt,leading:6pt,spacing:6pt,justify:true)
   set par.line(numbering:n=>text(font:latin-sans,size:7pt,str(n)),number-margin:left,
-    number-clearance:9pt,number-align:right,numbering-scope:"document")
+    number-clearance:9pt,number-align:right,numbering-scope:"document") if get("line_numbers")!=false
+  show raw:set par.line(numbering:none)
   let front(b,size,gap,bold:false,italic:false)=block(width:100%,above:gap,{
     set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
     align(center,text(b,size:size,weight:if bold{"bold"}else{"regular"},style:if italic{"italic"}else{"normal"}))
@@ -66,16 +67,7 @@
   set figure.caption(separator:[. ])
   show figure.where(kind:image):set figure(supplement:[Fig.])
   show figure.where(kind:table):set figure(supplement:[Table])
-  show figure.where(kind:table):f=>block(width:100%,above:8pt,below:8pt,{
-    align(center,f.body)
-    if f.caption!=none{
-      v(6pt)
-      context{
-        let label=numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))
-        align(center,text(size:10.5pt,[Table #label. #f.caption.body]))
-      }
-    }
-  })
+  show figure.where(kind:table):set figure.caption(position:bottom)
   set figure(gap:6pt)
   show figure:set block(above:8pt,below:8pt)
   show figure:set par.line(numbering:none)
@@ -83,13 +75,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:2.5pt,spacing:2.5pt)
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   show table:set par.line(numbering:none)
-  set table(stroke:none,inset:3pt)
-  show table:t=>{
-    let head=t.children.at(0,default:none)
-    if head!=none and head.func()==table.header and not t.children.any(k=>k.func()==table.hline){
-      table(columns:t.columns,table.header(table.hline(stroke:.8pt),..head.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.8pt))
-    }else{t}
-  }
+  set table(align:left+top,inset:3pt)
   show footnote.entry:set par.line(numbering:none)
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   set math.equation(numbering:"(1)",number-align:right)

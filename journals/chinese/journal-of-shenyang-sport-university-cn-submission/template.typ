@@ -34,7 +34,7 @@
     })
   }
   row(meta.title,at:center,size:18pt,font:zh-strong,bold:true,gap:10pt,sticky:true)
-  if authors.len()>0{
+  if not meta.is_blind and (authors.len()>0 or (p("funding"),p("author_bio"),p("correspondence")).any(has)){
     row([#names()#if (p("funding"),p("author_bio"),p("correspondence")).any(has){
       footnote(numbering:_=>[],{
         if has(p("funding")){[基金项目：#p("funding")];parbreak()}

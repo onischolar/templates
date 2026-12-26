@@ -56,6 +56,7 @@
       }
       field([Postal address:],m("corresponding_address"))
     }
+    else if not blind { field([Postal address:],m("corresponding_address")) }
   }
   let rs=(("abstract-objective",[Objective]),("abstract-methods",[Methods]),("abstract-findings",[Findings]),("abstract-conclusion",[Conclusion]))
   let lf=(("abstract-problem",[Problem]),("abstract-approach",[Approach]),("abstract-setting",[Local setting]),("abstract-changes",[Relevant changes]),("abstract-lessons",[Lessons learnt]))

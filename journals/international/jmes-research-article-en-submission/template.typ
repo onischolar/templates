@@ -88,6 +88,13 @@
       block(width:100%,above:3pt,below:0.65pt,para([*Corresponding author:* #info #f("correspondence_address",[–]) #f("correspondence_phone",[Phone:]) #if filled(orcid) { [ORCID: #orcid] }],size:9pt))
     }
   }
+  else if not blind {
+    let f(k,t)=if filled(get(k)) { [#t #get(k)] } else {[]}
+    let orcid=get("correspondence_orcid")
+    if filled(get("correspondence_address")) or filled(get("correspondence_phone")) or filled(orcid) {
+      block(width:100%,above:3pt,below:0.65pt,para([*Corresponding author:* #f("correspondence_address",[]) #f("correspondence_phone",[Phone:]) #if filled(orcid) { [ORCID: #orcid] }],size:9pt))
+    }
+  }
   let kw=meta.at("keywords_list",default:())
   if "abstract" in slots or kw.len()>0 {
     block(width:100%,above:12pt,below:6pt,grid(columns:(347.05pt,13.55pt,1fr),align:top,

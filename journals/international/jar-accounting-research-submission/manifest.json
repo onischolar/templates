@@ -1,0 +1,135 @@
+{
+  "id": "jar-accounting-research-submission",
+  "name": {
+    "zh": "Journal of Accounting Research 投稿稿",
+    "en": "Journal of Accounting Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Accounting Research 的研究论文投稿（匿名正文与独立具名页）。",
+    "en": "For research submissions to Journal of Accounting Research; anonymous main manuscript and separate title page."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "journal-of-accounting-research",
+  "reference": {
+    "label": "JAR Author Guidelines and Journal Policies (effective 1 April 2024)",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1475679x/homepage/ForAuthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "data-sheet"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Named review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "data-sheet": {
+          "zh": "数据说明表",
+          "en": "Data description sheet"
+        }
+      },
+      "description": "Choose the main manuscript or one of the required separate files. Named review copy is for checking, not blinded submission.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the actual manuscript word count if required."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Enter the actual submission type."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "data-description",
+    "data-responsibility",
+    "data-origin",
+    "data-sharing-contact",
+    "proprietary-restrictions"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "biography",
+      "data-description",
+      "cover-letter",
+      "impact-statement",
+      "vitae",
+      "data-responsibility",
+      "data-origin",
+      "data-sharing-contact",
+      "proprietary-restrictions",
+      "cover-fit",
+      "cover-ai",
+      "apa-confirmation"
+    ]
+  },
+  "requires": "0.18.4"
+}

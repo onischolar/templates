@@ -73,6 +73,11 @@
     }
     slots.at("correspondence", default: [])
   }
+  else if not meta.is_blind {
+    let tel = m("correspondence_phone")
+    if tel not in (none, "") { block(above:10pt)[#strong[Correspondence to:] #tel] }
+    slots.at("correspondence", default: [])
+  }
   if "abstract" in slots or lines.any(((k, title)) => k in slots) or slots.body != [] { pagebreak(weak: true) }
   if "abstract" in slots or lines.any(((k, title)) => k in slots) {
     heading(outlined: false)[Summary]

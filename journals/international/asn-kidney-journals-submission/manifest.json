@@ -1,0 +1,122 @@
+{
+  "id": "asn-kidney-journals-submission",
+  "name": {
+    "en": "JASN, CJASN and Kidney360 Manuscript",
+    "zh": "JASN, CJASN and Kidney360 投稿稿"
+  },
+  "description": {
+    "en": "Common initial research submission manuscript for JASN, CJASN and Kidney360.",
+    "zh": "适用于 JASN, CJASN and Kidney360 的研究论文投稿稿件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "journal-of-the-american-society-of-nephrology",
+  "reference": {
+    "label": "JASN, CJASN and Kidney360 – official instructions and verified source edition (accessed 2026-12-27)",
+    "url": "https://journals.lww.com/asnjournals/PublishingImages/submit%20to%20ASN%20journals-7x10.pdf"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the manuscript text word count required by the journal."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题"
+      },
+      "description": "Enter the running title or short title if required."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": "Enter degrees in author-list order, separated by semicolons."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Use named sections or the full Body, not both for the same section. Put independent files in their named slots; choose the export.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "trial-registration",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "key-points",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "competing-interests",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-sharing-statement",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

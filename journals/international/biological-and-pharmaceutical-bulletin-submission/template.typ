@@ -53,6 +53,8 @@
       if orgs.len()>0{
         for (i,u) in orgs.enumerate(){block(width:100%,[#super(emph(numbering("a",i+1))) #u])}
       }
+    }
+    if not blind {
       let contact-lines=(
         if has(m("correspondence_address")){m("correspondence_address")}else if contact-units.len()>0{contact-units.join("; ")}else{none},
         if has(m("phone")){[Tel: #m("phone")]}else{none},

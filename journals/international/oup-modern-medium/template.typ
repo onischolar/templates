@@ -8,7 +8,9 @@
   let modern=mode=="modern"
   let traditional=mode=="traditional"
   let contemporary=not modern and not traditional; let small=scale-name=="small"
-  let medium=scale-name=="medium"; let two=not small
+  let medium=scale-name=="medium"
+  let rss=meta.at("layout",default:"standard")=="rss"
+  let two=not small and not rss
   let named=not meta.is_blind; let au=if named {meta.authors} else {()}
   let serif=latin-serif.slice(4); let sans=latin-sans
   let bodyfont=if modern {sans} else {serif}; let frontfont=if traditional {serif} else {sans}
@@ -25,7 +27,7 @@
   let history=if named {meta.at("public_status",default:"")} else {""}; let date-fields=("received_date","revised_date","accepted_date").filter(x=>named and x in meta)
   let copyright=if named {slots.at("copyright",default:[])} else {[]}
   let public=if journal=="" {[]} else {[#journal#if pub!="" {[, #pub]}#if vol!="" {[, Volume #vol]}#if iss!="" {[, Issue #iss]}]}
-  set document(title:meta.title,author:au.map(a=>a.name))
+  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:au.map(a=>a.name))
   set columns(gutter:dims.gutter)
   set page(width:dims.w,height:dims.h,columns:if two {2} else {1},
     margin:(inside:dims.inside,outside:dims.outside,top:dims.top,bottom:dims.bottom),
@@ -55,7 +57,7 @@
   let pitch=if contemporary {10.5pt} else if modern {if small {12pt} else if medium {11.5pt} else {11pt}} else if small {12.5pt} else if medium {10pt} else {11.5pt}; let lead=pitch - .8 * sz
   set par(leading:lead,spacing:lead,first-line-indent:(amount:12pt,all:false),justify:true)
   show regex("\\S{33,}"): t=>t.text.clusters().chunks(6).map(c=>c.join("")).join(sym.zws)
-  let secnums=meta.at("number_sections",default:false); set heading(numbering:if secnums {"1.1"} else {none})
+  let secnums=if rss {true}else{meta.at("number_sections",default:false)}; set heading(numbering:if secnums {"1.1"} else {none})
   show heading: set text(font:frontfont,size:if contemporary or (modern and small) {11pt} else if traditional and medium {9pt} else {10pt},weight:"bold"); show heading: set par(first-line-indent:0pt,justify:false)
   show heading: set block(above:16pt,below:if contemporary {5pt} else if traditional and not small {if medium {6.5pt} else {3pt}} else {4pt},sticky:true); show heading: set align(if traditional {center} else {left})
   show heading.where(level:2): set text(size:if modern {9pt} else if traditional and not small and not medium {11pt} else {10pt},weight:if modern {"regular"} else {"bold"}); show heading.where(level:3): set text(size:if contemporary {9pt} else if traditional and small {10pt} else {sz},style:if contemporary {"italic"} else {"normal"},weight:if contemporary or (traditional and medium) {"regular"} else {"bold"})
@@ -193,10 +195,33 @@
       } else {place(top+left,scope:"parent",float:true,clearance:0pt,block(width:100%,front))}
     }
   } else {front}
+  let rss-alt(c)={
+    if c.func()==image {
+      let a=c.at("alt",default:none)
+      if a!=none and a!="" {(a,)}else{()}
+    }else{
+      let xs=if c.has("children"){c.children}else if c.has("body"){(c.body,)}else if c.has("child"){(c.child,)}else{()}
+      xs.map(rss-alt).flatten()
+    }
+  }
+  let rss-images(it)=context {
+    let p=oni-parts(it)
+    if p==none {it} else {
+      p.body
+      p.captions
+      let alts=rss-alt(p.body)
+      if alts.len()>0 {block(above:4pt,align(left,text(size:8pt,[*Alt text:* #alts.join("; ")])))}
+      if p.note!=none {block(above:4pt,align(left,p.note))}
+      p.footnotes
+    }
+  }
   if "epigraph" in slots {block(inset:(left:12pt),text(style:"italic",slots.epigraph))}
   {
     set par.line(numbering:"1",number-align:right,number-margin:left,number-clearance:6pt) if meta.at("line_numbers",default:false)
-    slots.body
+    if rss {
+      show figure.where(kind:image): rss-images
+      slots.body
+    } else {slots.body}
   }
   let sec(h,k,private:false)={
     if k in slots and (not private or named) {heading(numbering:none,h);slots.at(k)}

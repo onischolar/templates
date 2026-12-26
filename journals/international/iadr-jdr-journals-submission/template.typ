@@ -64,9 +64,7 @@
   // and its author's alternative text unchanged in complete review copies.
   show figure.where(kind:image): set figure(alt: "Legend for a separately supplied figure; the original image is intentionally omitted.") if is-main
   show figure.where(kind:image): it => context {
-    // A bare Markdown figure is a native image figure, not an oni-parts wrapper.
-    // Read its own caption instead of looking up the preceding figure's parts.
-    let parts = if is-main and it.body.func() != image { oni-parts(it) } else { none }
+    let parts = if is-main { oni-parts(it) } else { none }
     if parts == none {
       if is-main and it.caption != none { it.caption } else { it }
     } else {
@@ -112,6 +110,8 @@
           if email not in ("",none) { [, #link("mailto:"+email,email)] }
           parbreak()
         }
+      }
+      if named {
         field("correspondence_address",[Correspondence address:])
         if has("correspondence") { slot("correspondence"); parbreak() }
         field("short_title",[Short title:])

@@ -1,0 +1,139 @@
+{
+  "id": "european-urology-submission",
+  "name": {
+    "en": "European Urology Manuscript",
+    "zh": "European Urology 投稿稿"
+  },
+  "description": {
+    "en": "Original research submission manuscript for European Urology.",
+    "zh": "适用于 European Urology 的研究论文投稿稿件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "elsevier-vancouver",
+  "reference": {
+    "label": "European Urology – official instructions and verified source edition (accessed 2026-12-27)",
+    "url": "https://www.sciencedirect.com/journal/european-urology/publish/guide-for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the manuscript text word count required by the journal."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题"
+      },
+      "description": "Enter the running title or short title if required."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": "Enter degrees in author-list order, separated by semicolons."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Keep continuous manuscript line numbers for submission; turn off only for a separate accessible reading copy.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Use named sections or the full Body, not both for the same section. Put independent files in their named slots; choose the export.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "message-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "message-file": {
+          "en": "Take home message",
+          "zh": "要点独立文件"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "author-contributions",
+    "competing-interests",
+    "funding-support-and-role-of-the-sponsor",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-design-setting-and-participants",
+    "abstract-outcome-measurements-and-statistical-analysis",
+    "abstract-results-and-limitations",
+    "abstract-conclusions",
+    "abstract-patient-summary",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "take-home-message"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

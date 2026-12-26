@@ -1,20 +1,20 @@
 {
   "id": "endocrine-society-journals-submission",
   "name": {
-    "zh": "The Journal of Clinical Endocrinology & Metabolism 投稿稿",
-    "en": "The Journal of Clinical Endocrinology & Metabolism Submission Manuscript"
+    "zh": "Endocrine Society 三刊研究论文投稿稿",
+    "en": "Endocrine Society Research Journals Manuscript"
   },
   "description": {
-    "zh": "适用于 The Journal of Clinical Endocrinology & Metabolism 的研究论文投稿稿。",
-    "en": "Research submission manuscript for The Journal of Clinical Endocrinology & Metabolism."
+    "zh": "适用于内分泌学会 The Journal of Clinical Endocrinology & Metabolism、Endocrinology 和 Journal of the Endocrine Society 的研究论文投稿稿。",
+    "en": "Original research submission manuscript for JCEM, Endocrinology and Journal of the Endocrine Society."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "the-journal-of-clinical-endocrinology-and-metabolism",
   "reference": {
-    "label": "The Journal of Clinical Endocrinology & Metabolism – official author instructions (accessed 2026-12-27)",
-    "url": "https://academic.oup.com/jcem/pages/Author_Guidelines"
+    "label": "JCEM, Endocrinology and JES current official author guidelines; common initial submission layout (2026-12-27)",
+    "url": "https://academic.oup.com/Endocrinesociety/pages/Author_Guidelines"
   },
   "params": {
     "short_title": {
@@ -66,10 +66,41 @@
       "description": "Number manuscript lines for editorial review.",
       "default": true,
       "setup": true
+    },
+    "journal_variant": {
+      "type": "string",
+      "label": {
+        "en": "Journal",
+        "zh": "期刊"
+      },
+      "description": "Choose the journal. Use named sections or the full Body, not both for the same section; an unstructured abstract goes in Abstract.",
+      "default": "JCEM",
+      "options": [
+        "JCEM",
+        "ENDO",
+        "JES"
+      ],
+      "optionLabels": {
+        "JCEM": {
+          "en": "JCEM",
+          "zh": "JCEM 临床内分泌代谢"
+        },
+        "ENDO": {
+          "en": "Endocrinology",
+          "zh": "Endocrinology 内分泌学"
+        },
+        "JES": {
+          "en": "Journal of the Endocrine Society",
+          "zh": "JES 内分泌学会期刊"
+        }
+      },
+      "setup": true
     }
   },
   "slotOrder": [
     "correspondence",
+    "reprint-address",
+    "disclosure-summary",
     "abstract",
     "abstract-context",
     "abstract-objective",

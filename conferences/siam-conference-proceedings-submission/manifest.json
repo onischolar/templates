@@ -1,0 +1,77 @@
+{
+  "id": "siam-conference-proceedings-submission",
+  "name": {
+    "zh": "SIAM 会议论文与 SODA 审稿稿",
+    "en": "SIAM Proceedings and SODA Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 SIAM 会议论文（ACDA、ALENEX、CT、PP、SDM、SODA 等），另有 SODA 2027 初审单栏格式。",
+    "en": "For SIAM proceedings papers (ACDA, ALENEX, CT, PP, SDM, SODA and related events); includes SODA 2027 review format."
+  },
+  "class": "article",
+  "category": "general",
+  "lang": "en-US",
+  "reference": {
+    "label": "SIAM Proceedings official macros 2.0 January 2025; SODA27 and ACDA27 submissions",
+    "url": "https://www.siam.org/publications/proceedings/"
+  },
+  "citationStyle": "association-for-computing-machinery",
+  "requires": "0.18.4",
+  "params": {
+    "format": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版式",
+        "en": "Manuscript format"
+      },
+      "description": "Select proceedings format or the SODA 2027 single-column anonymous review layout.",
+      "options": [
+        "proceedings",
+        "soda-review"
+      ],
+      "optionLabels": {
+        "proceedings": {
+          "zh": "SIAM 会议论文",
+          "en": "Proceedings"
+        },
+        "soda-review": {
+          "zh": "SODA 匿名审稿",
+          "en": "SODA review"
+        }
+      },
+      "default": "proceedings",
+      "setup": true
+    },
+    "copyright_line": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright line"
+      },
+      "description": "Enter the exact statement from the signed copyright form; leave blank if unassigned."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "author-contact",
+      "funding"
+    ]
+  }
+}

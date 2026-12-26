@@ -25,22 +25,24 @@
   }
   let units(a)=split(a.at("affiliation",default:""))
   let us=authors.map(units).flatten().dedup()
-  let bylines(en:false)=if authors.len()>0{
-    let nn=if en{"name_en"}else{"name"}
-    let all=authors.filter(a=>a.at(nn,default:"")!="").map(a=>{
-      let ix=if us.len()>1{units(a).dedup().map(u=>str(us.position(x=>x==u)+1))}else{()}
-      [#a.at(nn)#if ix.len()>0{super(ix.join(","))}]
-    })
-    if all.len()>0{plain(all.join(if en{", "}else{"，"}),font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
-    for (i,u) in us.enumerate(){
-      let provided=registry.find(x=>x.name==u and x.at("name_en",default:"")!="")
-      let txt=if not en{u}else if provided!=none{provided.name_en}else{
-        authors.map(a=>{
-          let ix=units(a).position(x=>x==u)
-          if ix==none{""}else{a.at("affiliation_en",default:"").split(regex("[;；] *")).at(ix,default:"")}
-        }).find(x=>x!="")
+  let bylines(en:false)={
+    if authors.len()>0{
+      let nn=if en{"name_en"}else{"name"}
+      let all=authors.filter(a=>a.at(nn,default:"")!="").map(a=>{
+        let ix=if us.len()>1{units(a).dedup().map(u=>str(us.position(x=>x==u)+1))}else{()}
+        [#a.at(nn)#if ix.len()>0{super(ix.join(","))}]
+      })
+      if all.len()>0{plain(all.join(if en{", "}else{"，"}),font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
+      for (i,u) in us.enumerate(){
+        let provided=registry.find(x=>x.name==u and x.at("name_en",default:"")!="")
+        let txt=if not en{u}else if provided!=none{provided.name_en}else{
+          authors.map(a=>{
+            let ix=units(a).position(x=>x==u)
+            if ix==none{""}else{a.at("affiliation_en",default:"").split(regex("[;；] *")).at(ix,default:"")}
+          }).find(x=>x!="")
+        }
+        if txt not in ("",none){plain([#if us.len()>1{[#(i+1). ]}#txt],font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
       }
-      if txt not in ("",none){plain([#if us.len()>1{[#(i+1). ]}#txt],font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
     }
     note(if en{[Corresponding author: ]}else{[通信作者：]},if en{"correspondence_en"}else{"correspondence"},en:en,private:true)
   }

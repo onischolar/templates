@@ -64,9 +64,11 @@
  if ind and ok(g("english_title")){row(emph(text(size:12pt,fill:muted,lang:"en",g("english_title"))),below:12pt,sticky:true)}
  if blind{
   block(width:100%,fill:rgb("#FFF7DA"),inset:(x:8pt,y:6pt),above:4pt,below:9pt,[#lbl[Author information removed for peer review]#linebreak()#small[Identifying author details are omitted from this version.]])
- }else if authors.len()>0{
+ }else{
+   if authors.len()>0{
   row(sans(strong(authors.map(a=>[#a.name#if nums(a)!="" or a.name==corresponding{super(nums(a)+if a.name==corresponding{"*"}else{""})}]).join([, ])),n:10.5pt),below:4pt,sticky:true)
   for (i,v) in units.enumerate(){row(small([#str(i+1) #v]),below:1pt)}
+  }
   if ok(g("correspondence_email")){let m=g("correspondence_email");row(small([#text("*") #if ind{[Penulis korespondensi:]}else{[Corresponding author:]} #link("mailto:"+m,m)]),above:3pt,below:1pt)}
   if ok(g("author_orcids")){row(small([ORCID: #g("author_orcids")]),above:2pt)}
  }

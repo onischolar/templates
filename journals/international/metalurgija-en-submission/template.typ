@@ -60,6 +60,13 @@
     })
    }
  }
+ else if named and ok(p("correspondence_note")) {
+   pad(left:127.6pt,{
+     set text(size:8pt,top-edge:8pt)
+     set par(leading:2pt,spacing:2pt,justify:false)
+     B(pad(left:9.9pt,p("correspondence_note")))
+   })
+ }
  let kw=meta.at("keywords_list",default:()).filter(k=>ok(k))
  if ok(s("abstract")) or kw.len()>0{
    B(pad(left:127.6pt,{

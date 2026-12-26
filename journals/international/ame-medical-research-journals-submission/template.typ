@@ -45,7 +45,7 @@
   set math.equation(numbering:"(1)")
   let field(label,value)=if has(value){block(width:100%,[#strong(label) #value])}
   let title-page=part in ("Complete manuscript","Title page") and not blind
-  if title-page and (has(m("title")) or authors.len()>0){
+  if title-page and (has(m("title")) or authors.len()>0 or (m("correspondence_degree"),m("correspondence_address"),m("correspondence_phone")).any(has)){
     block(sticky:true,strong([TITLE PAGE]))
     field("Title:",m("title"))
     if authors.len()>0{
@@ -64,7 +64,10 @@
       let bits=(a.at("name",default:""),m("correspondence_degree"),if has(addr){addr}else{units.at(i).join(", ")}).filter(has)
       field("Correspondence to:",[#bits.join(", ")#if has(m("correspondence_phone")){[. Tel: #m("correspondence_phone")]}#if has(a.at("email",default:"")){[. Email: #a.email]}])
     }
-    if contacts.len()==0{field("Correspondence to:",m("correspondence_address"))}
+    if contacts.len()==0{
+      let bits=(m("correspondence_degree"),m("correspondence_address"),if has(m("correspondence_phone")){[Tel: #m("correspondence_phone")]}else{none}).filter(has)
+      if bits.len()>0 {field("Correspondence to:",bits.join([; ]))}
+    }
     field("Running title:",m("running_title"))
     field("Disclaimers:",m("disclaimers"))
     field("Word Count:",m("total_word_count"))

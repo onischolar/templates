@@ -1,19 +1,19 @@
 {
   "id": "rcn-fripro-research-project-description",
   "name": {
-    "zh": "挪威研究委员会 FRIPRO 项目说明",
+    "zh": "挪威研究委员会 FRIPRO 科研项目说明",
     "en": "Research Council of Norway FRIPRO project description"
   },
   "description": {
-    "zh": "适用于挪威FRIPRO经验研究者及职业早期研究者共通项目说明。",
-    "en": "For the Research Council of Norway FRIPRO Experienced Scientists and Early Career Scientists common project description."
+    "zh": "适用于挪威FRIPRO经验研究者、职业早期研究者及国际流动项目的项目说明。",
+    "en": "Project description for the RCN FRIPRO Experienced/Early Career and International Mobility Researcher Projects."
   },
   "category": "report",
   "lang": "en-GB",
   "requires": "0.18.4",
   "citationStyle": "apa",
   "reference": {
-    "label": "FRIPRO shared Word template June 2025; call updated 14 December 2026",
+    "label": "FRIPRO shared and International Mobility Word templates June 2025, current calls updated December 2026",
     "url": "https://www.forskningsradet.no/siteassets/utlysninger/vedlegg-utlysninger/fripro-2025/template-for-project-description-researcher-project-for-experienced-scientists-and-early-career-fripro-june-2025.docx"
   },
   "slotOrder": [
@@ -23,6 +23,7 @@
     "methodology",
     "ethics",
     "novelty",
+    "career-prospects",
     "academic-impact",
     "societal-impact",
     "communication",
@@ -31,7 +32,32 @@
     "bibliography",
     "appendix"
   ],
-  "params": {},
+  "params": {
+    "scheme": {
+      "type": "string",
+      "label": {
+        "zh": "科研项目类别",
+        "en": "Project type"
+      },
+      "description": "Experienced/Early Career or International Mobility (adds career prospects). Max 11 A4 pages including references.",
+      "default": "researcher",
+      "options": [
+        "researcher",
+        "mobility"
+      ],
+      "optionLabels": {
+        "researcher": {
+          "zh": "经验及早期研究者",
+          "en": "Experienced / early career"
+        },
+        "mobility": {
+          "zh": "国际流动研究者",
+          "en": "International mobility"
+        }
+      },
+      "setup": true
+    }
+  },
   "review": {
     "privateFields": [
       "authors"

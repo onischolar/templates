@@ -65,6 +65,12 @@
       })
     }
   }
+  else if not meta.is_blind {
+    let addr = meta.at("correspondence_address", default: "")
+    if addr not in (none, "") {
+      block(above: 15.9pt, below: 15.9pt, [Corresponding Author: #addr])
+    }
+  }
   if authors.len() > 0 or "abstract" in slots { pagebreak() }
   if "abstract" in slots {
     heading(numbering: none)[Abstract]

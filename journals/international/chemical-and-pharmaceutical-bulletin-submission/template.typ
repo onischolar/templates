@@ -53,16 +53,18 @@
       if orgs.len()>0{
         for (i,u) in orgs.enumerate(){block(width:100%,[#super(emph(numbering("a",i+1))) #u])}
       }
+    }
+    if not blind{
       let contact-lines=(
         if has(m("correspondence_address")){m("correspondence_address")}else if contact-units.len()>0{contact-units.join("; ")}else{none},
         if has(m("phone")){[Tel: #m("phone")]}else{none},
         if has(m("fax")){[Fax: #m("fax")]}else{none},
         ..contacts.filter(a=>has(a.at("email",default:""))).map(a=>[E-mail (#a.at("name",default:"")): #a.email]),
       ).filter(has)
-      if contact-lines.len()>0 or has(m("present_address")){
+      if contact-lines.len()>0 or (authors.len()>0 and has(m("present_address"))){
         footnote(numbering:_=>"",{
           if contact-lines.len()>0{[#text("*") *Corresponding author:* #contact-lines.join([; ])]}
-          if has(m("present_address")){parbreak();[† Present address #if has(m("present_address_author")){[(#m("present_address_author"))]}: #m("present_address")]}
+          if authors.len()>0 and has(m("present_address")){parbreak();[† Present address #if has(m("present_address_author")){[(#m("present_address_author"))]}: #m("present_address")]}
         })
         counter(footnote).update(0)
       }

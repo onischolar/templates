@@ -1,0 +1,123 @@
+{
+  "id": "journal-of-dairy-science-submission",
+  "name": {
+    "zh": "Journal of Dairy Science 投稿稿",
+    "en": "Journal of Dairy Science Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Dairy Science research manuscripts 的学术研究投稿。",
+    "en": "Research submission manuscript for Journal of Dairy Science research manuscripts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "journal-of-dairy-science",
+  "reference": {
+    "label": "JDS current OUP author guidelines and JDS 2026 Style and Form",
+    "url": "https://academic.oup.com/jdairy/pages/author-guidelines"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Enter a short title for the running head."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author’s full mailing address."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence phone"
+      },
+      "description": "Enter the corresponding author’s phone number."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Include line numbering for editorial review.",
+      "setup": true,
+      "default": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Review copy includes all sections. Select manuscript or separate files for individual exports.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supporting material"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "interpretive-summary",
+    "highlights",
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "supplement-list",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "ethics",
+    "competing-interests",
+    "ai-disclosure",
+    "data-availability",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "correspondence"
+    ]
+  }
+}

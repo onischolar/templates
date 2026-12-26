@@ -35,7 +35,7 @@
     })
   }
   row(meta.title,at:center,size:18pt,font:zh-strong,bold:true,gap:10pt,sticky:true)
-  if authors.len()>0{
+  if not meta.is_blind and (authors.len()>0 or (p("funding"),p("author_bio"),p("correspondence"),p("phone"),p("email")).any(has)){
     let contact=authors.map(a=>a.at("email",default:"")).filter(has).dedup().join("；")
     row([#authors.map(a=>a.name).join("　")#if (p("funding"),p("author_bio"),p("correspondence"),p("phone"),p("email"),addresses(),contact).any(has){
       [#footnote(numbering:_=>[],{

@@ -61,6 +61,8 @@
       [#a.name#if aff.len()>1 and ns.len()>0{super(ns.join(","))}#if a.name==g("corresponding_author"){super([\*])}]
     }).join([, ]),n:11pt,w:"bold",a:center,below:5pt,sticky:true)
     for (i,u) in aff.enumerate(){row([#if aff.len()>1{super(str(i+1))} #u],n:10pt,a:center,below:1.8pt,sticky:true)}
+  }
+  if named {
     if ok(g("correspondence_email")){row([Corresponding author: #g("correspondence_email")],n:10pt,a:center,below:5pt,sticky:true)}
   }
   {

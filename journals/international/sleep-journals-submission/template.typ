@@ -34,7 +34,7 @@
   let abs-parts = (("abstract-study-objectives", "Study Objectives"), ("abstract-methods", "Methods"), ("abstract-results", "Results"), ("abstract-conclusions", "Conclusions"),)
   let has-abstract = has("abstract") or abs-parts.any(x=>has(x.first()))
   let has-body = has("body") or ("introduction","methods","results","discussion","bibliography","tables","figures","appendix").any(has)
-  set document(title:meta.title,author:authors.map(a=>a.name))
+  set document(title:if meta.title == "" { "Untitled manuscript" } else { meta.title },author:authors.map(a=>a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: bottom+right)
   set text(font: latin-serif,size:12pt,lang:"en",region: "US",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent: 0pt, justify:false,leading:15.6pt,spacing:18pt)
@@ -59,6 +59,10 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:18pt,gap:5pt)
+  if mode == "supplement" {
+    if meta.title != "" { block(below:12pt, text(size:14pt,weight:"bold",meta.title)) }
+    part("appendix","Supplementary material")
+  } else {
   if not is-main or not false {
     {
       set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
@@ -83,6 +87,8 @@
           if email not in ("",none) { [, #link("mailto:"+email,email)] }
           parbreak()
         }
+      }
+      if named {
         field("correspondence_address",[Correspondence address:])
         if has("correspondence") { slot("correspondence"); parbreak() }
         field("short_title",[Short title:])
@@ -129,5 +135,6 @@
   if has("figure-legends") { pagebreak(weak:true); part("figure-legends","Figure legends") }
   if has("figures") { pagebreak(weak:true); part("figures","Figures") }
   if has("appendix") { pagebreak(weak:true); part("appendix","Supplementary material") }
+  }
   }
 }

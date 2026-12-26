@@ -20,7 +20,7 @@
   let registry=authors.map(a=>a.at("affiliation_list",default:())).flatten()
   let units(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(v=>v not in ("",none)).dedup()
   let us=authors.map(units).flatten().dedup()
-  let bylines(en:false)=if authors.len()>0{
+  let bylines(en:false)={
     let nn=if en{"name_en"}else{"name"}
     let all=authors.filter(a=>a.at(nn,default:"")!="").map(a=>{
       let ix=if us.len()>1{units(a).dedup().map(u=>str(us.position(x=>x==u)+1))}else{()}
@@ -57,7 +57,7 @@
   set par(leading:12.9pt,spacing:12.9pt,first-line-indent:(amount:21pt,all:true),justify:true)
   let only=m("authors_only")=="yes" and not blind
   let author-page={
-  if not blind and authors.len()>0{
+  if not blind and (authors.len()>0 or m("correspondence")!="" or m("correspondence_en")!=""){
     plain(meta.title,fs:16pt,pitch:31.2pt,weight:"bold")
     bylines()
     if m("title_en")!=""{v(6pt);plain(m("title_en"),fs:16pt,pitch:31.2pt,font:latin-serif,weight:"bold")}

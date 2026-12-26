@@ -86,6 +86,9 @@
       dial(people.filter(a=>ok(a.at("orcid", default:""))).map(a=>[#a.name: #a.orcid]).join([; ]), size:9pt, below:4pt, sticky:true)
     }
   }
+  if named and people.len()==0 and ok(g("correspondence_email")) {
+    dial([Correspondence email: #g("correspondence_email")], size: 9pt, below: 4pt, sticky: true)
+  }
   if ok(s("abstract")) or meta.keywords_list.len()>0 {
     let abs = block(width:100%, inset: 3.5mm, radius: 3mm, fill: rgb("#EBF7FF"), stroke: 1pt+rgb("#4BACC6"), {
       set text(size: 11pt)

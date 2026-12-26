@@ -1,0 +1,142 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+
+#let oni-template(meta: (:), slots: (:)) = {
+  show: oni-academic-defaults
+  let get(k, default: "") = meta.at(k, default: default)
+  let slot(k) = slots.at(k, default: none)
+  let has(k) = slot(k) not in (none, [], [ ])
+  let mode = get("document_mode", default:"review-copy")
+  let is-title = mode == "title-page"
+  let is-main = mode == "manuscript"
+  let named = not meta.is_blind
+  let authors = if named { meta.authors } else { () }
+  let affname(u) = if u.at("name_en",default:"") != "" { u.name_en } else { u.at("name",default:"") }
+  let units(a) = a.at("affiliation_list",default:()).map(affname).filter(x=>x!="").dedup()
+  let all-units = authors.map(units).flatten().dedup()
+  let part(k,title) = {
+    if has(k) {
+      let content=slot(k)
+      let cs=content.fields().at("children",default:(content,))
+      if not cs.any(el=>el.func()==heading and el.fields().at("depth",default:0)==1) { heading(numbering:if k in ("introduction","methods","results","discussion","conclusion") {"1.1"}else{none},title) }
+      content
+      parbreak()
+    }
+  }
+  let field(k,title) = {
+    let v=get(k)
+    if v not in ("",none,[]) { [#strong(title) #v]; parbreak() }
+  }
+  set document(title:if meta.title=="" {"Untitled manuscript"} else {meta.title}, author:authors.map(a=>a.name))
+  set page(paper:"a4", margin:1in, numbering:"1", number-align: bottom+right)
+  set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
+  set par(first-line-indent:0pt,leading:15.6pt,spacing:18.6pt,justify:false)
+  set heading(numbering:"1.1")
+  show heading: set text(size:12pt,weight:"bold")
+  show heading: set block(above:24.6pt,below:15.6pt,sticky:true)
+  show heading.where(level:2): set text(weight:"bold")
+  show heading.where(level:3): set text(style:"italic")
+  show heading.where(level:4): set text(weight:"regular",style:"italic")
+  show heading.where(level:5): set text(weight:"regular")
+  show heading.where(level:6): set text(weight:"regular",style:"italic")
+  set figure(numbering:"1",gap:6pt)
+  set figure.caption(separator:[. ])
+  show figure.where(kind:table): set figure.caption(position:top)
+  show figure.where(kind:image): set figure.caption(position:bottom)
+  show figure.caption: it => block(width:100%,sticky:it.position==top,align(left,it))
+  show figure: set block(above:18.6pt,below:18.6pt)
+  set table(align:left+top,inset:(x:4pt,y:5pt))
+  show table.cell: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
+  set math.equation(numbering:"(1)")
+  show math.equation.where(block:true): set block(above:12pt,below:12pt)
+  show footnote.entry: set text(size:10pt)
+  show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
+  set footnote.entry(clearance:14pt,gap:5pt)
+  if mode == "supplement" {
+    if meta.title!="" {block(below:12pt,text(size:14pt,weight:"bold",meta.title))}
+    part("supporting-information","Supporting information")
+    part("appendix","Appendix")
+  } else if mode == "figures-file" {
+    part("figures","Figures")
+  } else if mode == "tables-file" {
+    part("tables","Tables")
+  } else {
+  if meta.title!="" {
+    block(width:100%,below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold",meta.title))
+  }
+  if authors.len()>0 {
+    {
+      set par(first-line-indent:0pt,justify:false)
+      block(width:100%,below:8pt,{
+        for (i,a) in authors.enumerate() {
+          if i>0 { if i==authors.len()-1 { [ and ] } else { [, ] } }
+          a.name
+          let marks=units(a).map(u=>str(all-units.position(q=>q==u)+1))
+          if marks.len()>0 {super(marks.join(","))}
+        }
+      })
+      for (i,u) in all-units.enumerate() {
+        [#super(str(i+1)) #u];parbreak()
+      }
+      let contacts=authors.filter(a=>a.at("corresponding",default:false))
+      if contacts.len()==0 {
+        let eligible=authors.filter(a=>a.at("email",default:"") not in ("",none))
+        contacts=if eligible.len()>0 {(eligible.first(),)} else {()}
+      }
+      for a in contacts {
+        [*Corresponding author:* #a.name]
+        let email=a.at("email",default:"")
+        if email not in ("",none) {[, #link("mailto:"+email,email)]}
+        parbreak()
+      }
+      field("journal_name","Journal:")
+      field("article_type","Article type:")
+      field("short_title","Running title:")
+      if has("correspondence") {slot("correspondence");parbreak()}
+    }
+  }
+  if not is-title {
+  part("synopsis", "Synopsis")
+  if has("abstract") {
+    heading(numbering:none)[Abstract]
+    if has("abstract") {slot("abstract");parbreak()}
+  }
+  if meta.keywords_list.len()>0 {[#strong("Keywords:") #meta.keywords_list.join(", ")];parbreak()}
+
+  part("introduction","Introduction")
+  part("methods","Materials and Methods")
+  part("results","Results")
+  if has("body") {
+    slot("body")
+    parbreak()
+  }
+  part("discussion","Discussion")
+  part("conclusion","Conclusions")
+  if has("appendix") {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 {[Appendix #numbering("A",ns.first())]}else{numbering("A.1",..ns)}
+    })
+    let content=slot("appendix")
+    let cs=content.fields().at("children",default:(content,))
+    if not cs.any(el=>el.func()==heading and el.fields().at("depth",default:0)==1) {heading(numbering:none)[Appendix]}
+    content
+    parbreak()
+  }
+  if named {part("acknowledgements", "Acknowledgements")}
+  if named {part("funding", "Funding")}
+  if named {part("competing-interests", "Conflicts of interest")}
+  part("data-availability", "Data availability statement")
+  if has("bibliography") {
+    heading(numbering:none)[References]
+    render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16.6pt)
+  }
+
+  part("tables", "Tables")
+  part("figures", "Figures")
+  part("figure-legends", "Figure legends")
+  if not is-main {part("supporting-information","Supporting information")}
+  }
+  }
+}

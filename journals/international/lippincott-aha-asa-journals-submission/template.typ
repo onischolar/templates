@@ -88,6 +88,10 @@
       }
     }
   }
+  else if not meta.is_blind {
+    let adr = meta.at("correspondence_address", default: "")
+    if adr not in (none, "") { [*Corresponding Author:* #adr]; parbreak() }
+  }
   let wc = meta.at("word_count", default: none)
   if wc != none and wc > 0 { [*Total Word Count:* #str(int(wc))]; parbreak() }
   if "abstract" in slots {

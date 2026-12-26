@@ -42,7 +42,7 @@
     })
   }
   row(meta.title,at:center,size:18pt,font:zh-strong,bold:true,gap:10pt,sticky:true)
-  if authors.len()>0{
+  if not meta.is_blind and (authors.len()>0 or has(p("correspondence")) or has(p("phone")) or has(p("email")) or has(p("address"))){
     row([#names()#if (p("received"),p("funding"),p("author_bio"),p("correspondence"),p("phone"),p("email"),p("address")).any(has){
       footnote(numbering:_=>[],{
         if has(p("received")){[收稿日期：#p("received")];parbreak()}

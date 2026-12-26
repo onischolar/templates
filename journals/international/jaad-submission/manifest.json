@@ -1,0 +1,162 @@
+{
+  "id": "jaad-submission",
+  "name": {
+    "en": "Journal of the American Academy of Dermatology (JAAD) Manuscript",
+    "zh": "Journal of the American Academy of Dermatology (JAAD) 投稿稿"
+  },
+  "description": {
+    "en": "Original research submission manuscript for Journal of the American Academy of Dermatology (JAAD).",
+    "zh": "适用于 Journal of the American Academy of Dermatology (JAAD) 的研究论文投稿稿件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Journal of the American Academy of Dermatology (JAAD) – official instructions and verified source edition (accessed 2026-12-27)",
+    "url": "https://www.sciencedirect.com/journal/journal-of-the-american-academy-of-dermatology/publish/guide-for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the manuscript text word count required by the journal."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题"
+      },
+      "description": "Enter the running title or short title if required."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": "Enter degrees in author-list order, separated by semicolons."
+    },
+    "capsule_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Capsule summary word count",
+        "zh": "胶囊摘要词数"
+      },
+      "description": "Enter the relevant count."
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数"
+      },
+      "description": "Enter the relevant count."
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表数"
+      },
+      "description": "Enter the relevant count."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Keep continuous manuscript line numbers for submission; turn off only for a separate accessible reading copy.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Use named sections or the full Body, not both for the same section. Put independent files in their named slots; choose the export.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "funding",
+    "competing-interests",
+    "patient-consent",
+    "irb-approval",
+    "trial-registration",
+    "ai-disclosure",
+    "article-type-checklist",
+    "previous-dissemination",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-limitations",
+    "abstract-conclusion",
+    "capsule-summary",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "acknowledgements",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

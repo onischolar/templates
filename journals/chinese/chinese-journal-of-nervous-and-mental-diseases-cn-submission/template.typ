@@ -22,7 +22,7 @@
     set par(first-line-indent:0pt,leading:8pt,justify:false)
     align(center,meta.title)
   })
-  if not meta.is_blind and (authors.len()>0 or has(g("funding")) or has(g("correspondence"))) {
+  if not meta.is_blind and (authors.len()>0 or has(g("funding")) or has(g("correspondence")) or has(g("correspondence_en"))) {
     title-row()
     block(width:100%,{
       set text(size:16pt,weight:"bold")

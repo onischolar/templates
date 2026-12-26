@@ -90,6 +90,8 @@
           if email not in ("",none) { [, #link("mailto:"+email,email)] }
           parbreak()
         }
+      }
+      if named {
         field("correspondence_address",[Correspondence address:])
         if has("correspondence") { slot("correspondence"); parbreak() }
         field("short_title",[Short title:])

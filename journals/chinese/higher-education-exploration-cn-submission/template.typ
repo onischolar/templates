@@ -162,7 +162,7 @@
   }
   english-byline
   english-abstract
-  if named and (authors.len()>0 or has(g("funding")) or has(g("author_bio")) or has(g("contact_address")) or has(g("telephone")) or has(g("correspondence"))) {
+  if named and (authors.len()>0 or has(g("funding")) or has(g("author_bio")) or has(g("contact_address")) or has(g("telephone")) or has(g("correspondence")) or has(g("correspondence_en"))) {
     pagebreak(weak: true)
     line-row([作者信息], fs: 14pt, font: zh-strong, weight: "bold", edge: center, gap: 10pt)
     line-row(meta.title, fs: 14pt, font: zh-serif, edge: center)

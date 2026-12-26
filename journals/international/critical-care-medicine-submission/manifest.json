@@ -1,0 +1,129 @@
+{
+  "id": "critical-care-medicine-submission",
+  "name": {
+    "en": "Critical Care Medicine Manuscript",
+    "zh": "Critical Care Medicine 投稿稿"
+  },
+  "description": {
+    "en": "Original research submission manuscript for Critical Care Medicine.",
+    "zh": "适用于 Critical Care Medicine 的研究论文投稿稿件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "critical-care-medicine",
+  "reference": {
+    "label": "Critical Care Medicine official Information for Authors PDF; indexed 2025 version",
+    "url": "https://journals.lww.com/ccmjournal/Documents/CCM_Info_for_Auths.pdf"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the manuscript text word count required by the journal."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题"
+      },
+      "description": "Enter the running title or short title if required."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": "Enter degrees in author-list order, separated by semicolons."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Use named sections or the full Body, not both for the same section. Put independent files in their named slots; choose the export.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "figures-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "figures-file": {
+          "en": "Figures proof (source uploads separately)",
+          "zh": "图件核对稿（原图另传）"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "institution-where-work-performed",
+    "conflicts-of-interest-and-source-of-funding",
+    "trial-registration",
+    "abstract",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-patients-or-subjects",
+    "abstract-interventions",
+    "abstract-measurements-and-main-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "acknowledgements",
+    "data-availability",
+    "supplemental-digital-content-legends",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

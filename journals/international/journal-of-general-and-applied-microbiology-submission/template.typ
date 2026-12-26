@@ -66,6 +66,10 @@
         counter(footnote).update(0)
       }
     }
+    else if not blind and has(m("correspondence_address")) {
+      footnote(numbering: _ => "", [*Corresponding author:* #m("correspondence_address")])
+      counter(footnote).update(0)
+    }
     if short { print-keywords() }
   }
   if has(m("running_head")) or has(s("abstract")) or (not short and kws.len() > 0) {

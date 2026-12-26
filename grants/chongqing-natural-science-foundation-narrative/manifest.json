@@ -1,0 +1,89 @@
+{
+  "id": "chongqing-natural-science-foundation-narrative",
+  "name": {
+    "zh": "重庆市自然科学基金项目申报书正文（2026）",
+    "en": "Chongqing Natural Science Foundation Research Narrative"
+  },
+  "description": {
+    "zh": "适用于2026重庆市自然科学基金面上、博士直通车和杰出青年项目科研正文。按原件保留提纲及括号说明；其他系统填写表和签章材料独立完成。",
+    "en": "Chongqing Natural Science Foundation Research Narrative — research narrative draft."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "重庆市科技局2026通知附件2，重庆机电职业技术大学公开转发三份官方PDF第4–5页：A4、正文两侧约72pt、上约105pt，楷体14pt标题及22pt行高",
+    "url": "https://www.cqvtu.edu.cn/info/1271/23491.htm"
+  },
+  "slotOrder": [
+    "rationale",
+    "body",
+    "outcomes",
+    "foundation",
+    "conditions",
+    "ongoing-projects",
+    "completed-projects",
+    "applicant",
+    "other",
+    "achievements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "scheme": {
+      "type": "string",
+      "label": {
+        "zh": "项目类别",
+        "en": "Proposal type"
+      },
+      "default": "general",
+      "setup": true,
+      "options": [
+        "general",
+        "phd",
+        "distinguished"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "面上",
+          "en": "General"
+        },
+        "phd": {
+          "zh": "博士直通车",
+          "en": "PhD track"
+        },
+        "distinguished": {
+          "zh": "杰出青年",
+          "en": "Distinguished young"
+        }
+      },
+      "description": "选择官规对应的项目类别。"
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "narrative",
+      "setup": true,
+      "options": [
+        "narrative",
+        "support"
+      ],
+      "optionLabels": {
+        "narrative": {
+          "zh": "科研正文",
+          "en": "Narrative"
+        },
+        "support": {
+          "zh": "附录备稿",
+          "en": "Supporting draft"
+        }
+      },
+      "description": "仅导出指定科研部分；行政和签章材料按申报系统单独完成。"
+    }
+  }
+}

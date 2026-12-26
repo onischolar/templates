@@ -1,0 +1,123 @@
+{
+  "id": "singapore-nmrc-open-fund-research-proposal",
+  "name": {
+    "zh": "新加坡 NMRC OF-IRG／OF-YIRG 研究提案（2027年1月）",
+    "en": "Singapore NMRC Open Fund IRG / YIRG Proposal"
+  },
+  "description": {
+    "zh": "适用于 NMRC 2027年1月 Open Fund Individual Research Grant、Young Individual Research Grant 的科研提案与重投、续项附录；IRG 12页、YIRG 6页正文，转化实施2页及参考文献不计入。",
+    "en": "Singapore NMRC Open Fund IRG / YIRG Proposal — research narrative draft."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-SG",
+  "citationStyle": "vancouver",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "NMRC January 2027 official IRG/NIG Proposal Word and README, Arial 10, A4/1in; Annex A/B for resubmission/renewal only",
+    "url": "https://for.sg/cirg-ofirg-27jan-appln-pkg"
+  },
+  "slotOrder": [
+    "changes",
+    "objectives",
+    "background",
+    "foundation",
+    "body",
+    "team",
+    "mission",
+    "translation-focus",
+    "translation-audience",
+    "impact",
+    "schedule",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "scheme": {
+      "type": "string",
+      "label": {
+        "zh": "项目类别",
+        "en": "Proposal type"
+      },
+      "default": "irg",
+      "setup": true,
+      "options": [
+        "irg",
+        "yirg"
+      ],
+      "optionLabels": {
+        "irg": {
+          "zh": "普通基金",
+          "en": "OF-IRG"
+        },
+        "yirg": {
+          "zh": "青年基金",
+          "en": "OF-YIRG"
+        }
+      },
+      "description": "IRG 12 pages; YIRG 6 pages; translation section 2 pages and references excluded."
+    },
+    "application_type": {
+      "type": "string",
+      "label": {
+        "zh": "申请类型",
+        "en": "Application type"
+      },
+      "options": [
+        "new",
+        "resubmission",
+        "renewal"
+      ],
+      "default": "new",
+      "setup": true,
+      "optionLabels": {
+        "new": {
+          "zh": "新申请",
+          "en": "New submission"
+        },
+        "resubmission": {
+          "zh": "重投",
+          "en": "Resubmission"
+        },
+        "renewal": {
+          "zh": "续项",
+          "en": "Renewal"
+        }
+      },
+      "description": "Select the genuine application type; annexes apply only to resubmission/renewal."
+    },
+    "past_reference_id": {
+      "type": "string",
+      "label": {
+        "zh": "原申请编号",
+        "en": "Past reference ID"
+      },
+      "default": "",
+      "description": "Enter the actual past application or project identifier where applicable."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "narrative",
+      "options": [
+        "narrative",
+        "support"
+      ],
+      "optionLabels": {
+        "narrative": {
+          "zh": "研究提案",
+          "en": "Research proposal"
+        },
+        "support": {
+          "zh": "重投或续项附录",
+          "en": "Annex A or B"
+        }
+      },
+      "setup": true,
+      "description": "Choose Annex only for resubmission/renewal; new submissions cannot include supplemental material."
+    }
+  }
+}

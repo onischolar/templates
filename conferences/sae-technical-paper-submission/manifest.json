@@ -1,0 +1,88 @@
+{
+  "id": "sae-technical-paper-submission",
+  "name": {
+    "zh": "SAE International 技术论文",
+    "en": "SAE International Technical Paper"
+  },
+  "description": {
+    "zh": "适用于 SAE Technical Papers 双栏投稿及具名工作稿，含纸号、摘要、正文、结论与术语。",
+    "en": "For SAE International Technical Papers with two-column submission and named working-draft options, and required paper sections."
+  },
+  "class": "article",
+  "category": "general",
+  "lang": "en-US",
+  "reference": {
+    "label": "SAE Technical Paper Style Guide v3.8, official 2026 CSM SAE Word author template",
+    "url": "https://www.universitacusano.com/csm/call-for-papers/"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "params": {
+    "author_mode": {
+      "type": "string",
+      "label": {
+        "zh": "作者显示",
+        "en": "Author display"
+      },
+      "description": "Use submission mode to omit author fields imported by MyTechZone; named draft for local review.",
+      "options": [
+        "named",
+        "final"
+      ],
+      "optionLabels": {
+        "named": {
+          "zh": "具名工作稿",
+          "en": "Named working draft"
+        },
+        "final": {
+          "zh": "正式投稿稿",
+          "en": "Submission without author block"
+        }
+      },
+      "default": "named",
+      "setup": true
+    },
+    "paper_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper number"
+      },
+      "description": "Enter assigned SAE number, e.g. 2026-01-0123; leave blank if unassigned."
+    },
+    "copyright_line": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright line"
+      },
+      "description": "Enter actual assigned copyright statement."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "contact-information",
+    "definitions",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "author-contact",
+      "funding"
+    ]
+  }
+}

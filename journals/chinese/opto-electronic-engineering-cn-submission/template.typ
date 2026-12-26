@@ -103,12 +103,12 @@
   }
   if notices.len()>0{context{if measure(footer-notes,width:170mm).height >= 76pt {for n in notices{row(n,size:9pt)}}}}
 
-  if people.len()>0 and (has(m("author_bio")) or has(m("corresponding_bio"))) {
+  if not meta.is_blind and (has(m("author_bio")) or has(m("corresponding_bio"))) {
     row([作者简介],face:zh-strong,weight:"bold",sticky:true)
     if has(m("author_bio")){row(m("author_bio"),size:8pt)}
     if has(m("corresponding_bio")){row([【通信作者】#m("corresponding_bio")],size:8pt)}
   }
-  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or (not meta.is_blind and has(m("correspondence_en"))) {
     set page(columns:1)
     row(m("title_en"),face:latin-serif,size:20pt,weight:"bold",pos:center,space:8pt,sticky:true)
     if has(authors(en:true)){row(authors(en:true),face:latin-serif,size:12pt,pos:center)}
@@ -119,6 +119,6 @@
     }
     if meta.keywords_en_list.len()>0{row([#text(font:latin-sans,weight:"bold")[Keywords:] #meta.keywords_en_list.join("; ")],face:latin-serif,size:9pt)}
     if people.len()>0 and has(m("funding_en")){row([Foundation item: #m("funding_en")],face:latin-sans,size:7.5pt)}
-    if people.len()>0 and has(m("correspondence_en")){row([Correspondence: #m("correspondence_en")],face:latin-sans,size:7.5pt)}
+    if not meta.is_blind and has(m("correspondence_en")){row([Correspondence: #m("correspondence_en")],face:latin-sans,size:7.5pt)}
   }
 }

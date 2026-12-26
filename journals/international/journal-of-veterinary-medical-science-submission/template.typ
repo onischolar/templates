@@ -65,6 +65,9 @@
       }
       if has(m("correspondence_address")) { block(width: 100%, m("correspondence_address")) }
     }
+    else if not blind and has(m("correspondence_address")) {
+      block(width: 100%, [*Corresponding author:* #m("correspondence_address")])
+    }
     if has(m("running_head")) { block(width: 100%, [Running head: #upper(m("running_head"))]) }
   }
   if has(s("abstract")) or m("keywords_list", default: ()).len() > 0 {

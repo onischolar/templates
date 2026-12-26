@@ -1,0 +1,146 @@
+{
+  "id": "csc-graduate-research-plan",
+  "name": {
+    "zh": "国家留学基金委公派博士学习与研修计划（2026）",
+    "en": "CSC Overseas Doctoral Study and Research Plan"
+  },
+  "description": {
+    "zh": "适用于国家建设高水平大学公派研究生项目攻读博士及联合培养博士申请的外文学习计划和网申中文研修计划备稿。",
+    "en": "Foreign study plan and Chinese online research-plan draft for the 2026 CSC overseas doctoral and joint doctoral programme."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "CSC 2026-01-04 2026年国家建设高水平大学公派研究生项目应提交的申请材料及说明（国内申请人用）第6项及FAQ（申请人用）",
+    "url": "https://ice.ecust.edu.cn/upload/file/20260105/20260105130820_2457.pdf"
+  },
+  "slotOrder": [
+    "research-field",
+    "research-problem",
+    "host-choice",
+    "foundation",
+    "body",
+    "schedule",
+    "return-plan",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "文档用途",
+        "en": "Document part"
+      },
+      "default": "foreign",
+      "options": [
+        "foreign",
+        "online"
+      ],
+      "optionLabels": {
+        "foreign": {
+          "zh": "外文学习计划",
+          "en": "Foreign study plan"
+        },
+        "online": {
+          "zh": "网上中文研修计划备稿",
+          "en": "Chinese online narrative"
+        }
+      },
+      "setup": true,
+      "description": "Foreign study plan and Chinese online research narrative are separate materials."
+    },
+    "scheme": {
+      "type": "string",
+      "label": {
+        "zh": "申报类别",
+        "en": "Proposal type"
+      },
+      "default": "joint",
+      "setup": true,
+      "options": [
+        "joint",
+        "doctorate",
+        "no_host"
+      ],
+      "optionLabels": {
+        "joint": {
+          "zh": "联合培养博士",
+          "en": "Joint PhD"
+        },
+        "doctorate": {
+          "zh": "攻读博士",
+          "en": "PhD degree"
+        },
+        "no_host": {
+          "zh": "硕博连读导师待定",
+          "en": "Integrated degree, adviser pending"
+        }
+      },
+      "description": "Joint PhD: both supervisors sign. Degree: host supervisor signs. If adviser pending, home nominating institution signs."
+    },
+    "applicant": {
+      "type": "string",
+      "label": {
+        "zh": "申请人",
+        "en": "Applicant"
+      },
+      "default": "",
+      "setup": true,
+      "description": "Enter the actual applicant."
+    },
+    "home_institution": {
+      "type": "string",
+      "label": {
+        "zh": "国内单位",
+        "en": "Home institution"
+      },
+      "default": "",
+      "setup": true,
+      "description": "Enter the actual home institution."
+    },
+    "host_institution": {
+      "type": "string",
+      "label": {
+        "zh": "国外单位",
+        "en": "Host institution"
+      },
+      "default": "",
+      "setup": true,
+      "description": "Enter the actual host institution."
+    },
+    "host_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "国外导师",
+        "en": "Host supervisor"
+      },
+      "default": "",
+      "setup": true,
+      "description": "Enter the actual host supervisor."
+    },
+    "home_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "国内导师",
+        "en": "Home supervisor"
+      },
+      "default": "",
+      "setup": true,
+      "description": "Enter the actual home supervisor."
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "default": "",
+      "setup": false,
+      "description": "Enter the actual date."
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "bjs-original-article-submission",
+  "name": {
+    "en": "BJS (British Journal of Surgery) Manuscript",
+    "zh": "BJS (British Journal of Surgery) 投稿稿"
+  },
+  "description": {
+    "en": "Original research submission manuscript for BJS (British Journal of Surgery). Includes separate title page and main manuscript.",
+    "zh": "适用于 BJS (British Journal of Surgery) 的研究论文投稿稿件。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "vancouver",
+  "reference": {
+    "label": "BJS (British Journal of Surgery) – official instructions and verified source edition (accessed 2026-12-27)",
+    "url": "https://academic.oup.com/BJS/pages/author-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the manuscript text word count required by the journal."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题"
+      },
+      "description": "Enter the running title or short title if required."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": "Enter degrees in author-list order, separated by semicolons."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Use named sections or the full Body, not both for the same section. Put independent files in their named slots; choose the export.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "article-type",
+    "competing-interests",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "author-contributions",
+    "ethical-approval",
+    "patient-consent",
+    "clinical-trial-registration",
+    "prior-presentations",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary-methods",
+    "supplementary-results",
+    "supplementary-figures-tables",
+    "supplementary-references"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

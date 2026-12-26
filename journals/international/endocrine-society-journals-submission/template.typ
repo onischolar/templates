@@ -30,11 +30,13 @@
     let val=get(k,default:"")
     if val not in ("",none,[]) { [#strong(title) #val]; parbreak() }
   }
-  let sections = ()
+  let variant = get("journal_variant", default: "JCEM")
+  let other-journal = variant != "JCEM"
+  let sections = (("reprint-address", "Reprint requests"), ("disclosure-summary", "Disclosure summary"))
   let abs-parts = (("abstract-context", "Context"), ("abstract-objective", "Objective"), ("abstract-design", "Design"), ("abstract-setting", "Setting"), ("abstract-participants", "Participants"), ("abstract-intervention", "Intervention"), ("abstract-outcomes", "Main Outcome Measures"), ("abstract-results", "Results"), ("abstract-conclusions", "Conclusions"),)
   let has-abstract = has("abstract") or abs-parts.any(x=>has(x.first()))
   let has-body = has("body") or ("introduction","methods","results","discussion","bibliography","tables","figures","appendix").any(has)
-  set document(title:meta.title,author:authors.map(a=>a.name))
+  set document(title:if meta.title == "" { "Untitled manuscript" } else { meta.title },author:authors.map(a=>a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: bottom+right)
   set text(font: latin-serif,size:12pt,lang:"en",region: "US",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent: 0pt, justify:false,leading:15.6pt,spacing:18pt)
@@ -87,13 +89,21 @@
           if email not in ("",none) { [, #link("mailto:"+email,email)] }
           parbreak()
         }
+      }
+      if named {
         field("correspondence_address",[Correspondence address:])
         if has("correspondence") { slot("correspondence"); parbreak() }
         field("short_title",[Short title:])
         field("word_count",[Text word count:])
         field("abstract_word_count",[Abstract word count:])
       }
-      if named { for (k,title) in sections { part(k,title) } }
+      if named {
+        for (k,title) in sections { part(k,title) }
+        if other-journal {
+          part("funding","Grant or fellowship support")
+          part("competing-interests","Disclosure statement")
+        }
+      }
     }
   } else {
     if meta.title!="" { block(below:12pt, text(size:14pt,weight:"bold",meta.title)) }
@@ -111,13 +121,13 @@
   }
   if meta.keywords_list.len()>0 { [*Keywords:* #meta.keywords_list.join(", ")]; parbreak() }
   part("introduction","Introduction")
-  part("methods","Methods")
+  part("methods", if other-journal { "Materials and Methods" } else { "Methods" })
   part("results","Results")
   if has("body") { slot("body"); parbreak() }
   part("discussion","Discussion")
   part("author-contributions","Author contributions",allow:named)
-  part("funding","Funding",allow:named)
-  part("competing-interests","Competing interests",allow:named)
+  part("funding","Funding",allow:named and not other-journal)
+  part("competing-interests","Competing interests",allow:named and not other-journal)
   part("data-availability","Availability of data and materials")
   part("ethics","Ethics approval and consent to participate")
   part("acknowledgements","Acknowledgments",allow:named)

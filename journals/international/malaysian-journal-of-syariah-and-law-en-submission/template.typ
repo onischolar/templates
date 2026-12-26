@@ -35,7 +35,7 @@
   row(strong(upper(meta.title)),a:center,below:10pt,sticky:true)
  }
  let entries=(("funding",[Funding:]),("conflicts",[Competing interest:]),("ethics",[Ethics approval:]))
- let signed-page=signed and (not main or people.len()>0 or entries.any(it=>ok(g(it.first()))) or ok(s("acknowledgements")))
+ let signed-page=signed and (not main or people.len()>0 or ok(g("correspondence_email")) or ok(ca) or entries.any(it=>ok(g(it.first()))) or ok(s("acknowledgements")))
  let side(caps,details)={
   row(strong(caps),n:7pt,above:4pt,below:1pt,sticky:true)
   row(details,n:7pt,below:2pt)
@@ -53,6 +53,10 @@
    for (n,x) in units.enumerate(){afil(n,x)}
    for a in people{let x=ids(a);if ok(x){row([#a.name #x],n:9pt,a:center,below:2pt)}}
    if ok(g("correspondence_email")){let em=g("correspondence_email");row([#text("*") (Corresponding author) e-mail: #link("mailto:"+em,em)],n:9pt,a:center,above:3pt)}
+  }
+   else {
+    if ok(ca){row([*Corresponding author:* #ca],n:9pt,a:center,above:3pt)}
+    if ok(g("correspondence_email")){let em=g("correspondence_email");row([#text("*") (Corresponding author) e-mail: #link("mailto:"+em,em)],n:9pt,a:center,above:3pt)}
   }
   for (k,l) in entries{if ok(g(k)){row(strong(l),above:8pt,below:3pt,sticky:true);row(g(k),j:true)}}
   if ok(s("acknowledgements")){row(strong[Acknowledgement],above:8pt,below:3pt,sticky:true);s("acknowledgements")}

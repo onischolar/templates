@@ -66,6 +66,16 @@
       if mail not in (none,"") { [E-mail: #mail]; parbreak() }
     }
   }
+  else if not meta.is_blind {
+    let adr = meta.at("correspondence_address", default: "")
+    let tel = meta.at("correspondence_phone", default: "")
+    if adr not in (none, "") or tel not in (none, "") {
+      [*Corresponding Author:*]
+      parbreak()
+      if adr not in (none, "") { adr; parbreak() }
+      if tel not in (none, "") { [Telephone: #tel]; parbreak() }
+    }
+  }
   if "abstract" in slots {
     heading[Abstract]
     slots.abstract

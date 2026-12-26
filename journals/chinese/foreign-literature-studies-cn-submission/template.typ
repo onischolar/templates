@@ -34,7 +34,7 @@
     set par(first-line-indent:0pt,leading:pitch - size,spacing:pitch - size,justify:where==left)
     align(where,c)
   })
-  if named and authors.len()>0{
+  if named and (authors.len()>0 or ("author_bio","correspondence","author_bio_en","address_en").any(k=>has(g(k)))){
     row(meta.title,size:18pt,pitch:25pt,font:zh-strong,weight:"bold",where:center)
     row(authors.map(a=>author(a)).join("，"),size:12pt,pitch:18pt,where:center)
     if names.len()>0{row(units(),where:center,size:11pt,pitch:16pt)}

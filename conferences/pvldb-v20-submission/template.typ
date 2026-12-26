@@ -22,7 +22,7 @@
   }
   let setup = (paper: "us-letter", margin: (x: 54pt, top: 82pt, bottom: 85pt),
     header: none, footer: folio, footer-descent: 7.5pt, numbering: none)
-  set document(title: title, author: names)
+  set document(title: if title==""{"Untitled manuscript"}else{title}, author: names)
   set page(..setup, columns: 2)
   set columns(gutter: 24pt)
   set text(font: latin-serif, size: 9pt, lang: "en", hyphenate: true, top-edge: .8em, bottom-edge: -.2em)
@@ -53,8 +53,7 @@
   show figure.caption: set text(size: 9pt, weight: "bold")
   show figure.caption: set par(first-line-indent: 0pt, justify: false)
   show table: set par(first-line-indent: 0pt)
-  set table(stroke: none, inset: (x: 3pt, y: 3pt))
-  show table: t => { show table.cell.where(y: 0): set table.cell(stroke: (top: .6pt, bottom: .4pt)); if t.children.last().func() == table.hline { t } else { let f = t.fields(); let cs = f.remove("children"); table(..f, ..cs, table.hline(stroke: .6pt)) } }
+  set table(inset: (x: 3pt, y: 3pt))
   show footnote.entry: set text(size: 7pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 1pt)
   show link: it => { show regex("\\S{45,}"): x => x.text.clusters().chunks(10).map(c => c.join()).join(sym.zws); it }

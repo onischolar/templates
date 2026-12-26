@@ -57,6 +57,7 @@
     slots.at("correspondence", default: [])
     if "equal-contributions" in slots { footnote(slots.at("equal-contributions")) }
   }
+  if not meta.is_blind and authors.len()==0 { slots.at("correspondence", default: []) }
   if "abstract" in slots or parts.any(((k, name)) => k in slots) or slots.body != [] { pagebreak(weak: true) }
   if "abstract" in slots or parts.any(((k, name)) => k in slots) {
     heading(outlined: false)[Abstract]

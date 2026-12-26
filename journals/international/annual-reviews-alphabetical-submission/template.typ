@@ -73,7 +73,11 @@
       [*Corresponding author:* #author-name(chosen)#if chosen.at("email",default:"") not in ("",none){[, #chosen.email]}]
       parbreak()
       if get("correspondence_address") not in ("",none){get("correspondence_address");parbreak()}
+    } else if get("correspondence_address") not in ("",none) {
+      [*Correspondence address:* #get("correspondence_address")];parbreak()
     }
+  } else if not meta.is_blind and get("correspondence_address") not in ("",none) {
+    [*Correspondence address:* #get("correspondence_address")];parbreak()
   }
   if has("abstract") or has("body") or has("bibliography") or slots.at("bib_entries",default:()).len()>0 or get("keywords") not in ("",none) {pagebreak(weak:true)}
 

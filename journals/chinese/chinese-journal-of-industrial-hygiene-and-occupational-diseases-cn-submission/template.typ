@@ -20,7 +20,7 @@
   let units(a)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"") not in ("",none))
   let all-units=authors.map(units).flatten()
   let us=all-units.map(u=>u.name).dedup()
-  let bylines(en:false)=if authors.len()>0{
+  let bylines(en:false)={
     let nn=if en{"name_en"}else{"name"}
     let all=authors.filter(a=>a.at(nn,default:"")!="").map(a=>{
       let ix=units(a).map(u=>str(us.position(x=>x==u.name)+1)).dedup()

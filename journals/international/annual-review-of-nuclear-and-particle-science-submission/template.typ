@@ -65,15 +65,15 @@
     }
   }
   if get("short_title") not in ("",none){[*Running title:* #get("short_title")];parbreak()}
-  if authors.len()>0 {
+  if not meta.is_blind {
     let i=get("corresponding_index",default:none)
     let mails=authors.enumerate().filter(((n,a))=>a.at("email",default:none) not in (none,""))
     let chosen=if i!=none and i>=1 and i<=authors.len(){authors.at(int(i)-1)}else if mails.len()==1{mails.first().last()}else{none}
     if chosen!=none {
       [*Corresponding author:* #author-name(chosen)#if chosen.at("email",default:"") not in ("",none){[, #chosen.email]}]
       parbreak()
-      if get("correspondence_address") not in ("",none){get("correspondence_address");parbreak()}
     }
+    if get("correspondence_address") not in ("",none){get("correspondence_address");parbreak()}
   }
   if has("abstract") or has("body") or has("bibliography") or slots.at("bib_entries",default:()).len()>0 or get("keywords") not in ("",none) {pagebreak(weak:true)}
 

@@ -1,20 +1,20 @@
 {
   "id": "fse-acmsmall-research",
   "name": {
-    "zh": "FSE 研究论文单栏投稿稿",
-    "en": "FSE Research Paper Single-Column Submission"
+    "zh": "ACM Small / FSE 单栏论文稿",
+    "en": "ACM Small Journal and FSE Manuscript"
   },
   "description": {
-    "zh": "适用于 ACM FSE 研究论文主轨投稿稿。",
-    "en": "For research-track submissions to the ACM International Conference on the Foundations of Software Engineering (FSE)."
+    "zh": "适用于 FSE 主轨及 ACM 使用 acmsmall 小开本的期刊，如 CSUR、JACM、PACMHCI、TOSEM、TODS、TACO 等。",
+    "en": "For FSE research submissions and ACM journals using acmsmall, including CSUR, JACM, PACMHCI, TOSEM, TODS and TACO."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "association-for-computing-machinery",
   "reference": {
-    "label": "ACM FSE 2027 Research Track and official acmsmall submission format",
-    "url": "https://conf.researchr.org/track/fse-2027/fse-2027-papers"
+    "label": "ACM FSE 2027 Research Track and acmart v2.20 small-format samples (2026-11-25)",
+    "url": "https://ctan.org/pkg/acmart"
   },
   "params": {
     "ccs_concepts": {
@@ -29,22 +29,23 @@
       "type": "string",
       "label": {
         "zh": "页眉短题名",
-        "en": "Short running title (optional; defaults to the full title)"
+        "en": "Short running title"
       },
       "description": "Short running title (optional; defaults to the full title)"
     },
     "publication_id": {
       "type": "string",
       "label": {
-        "zh": "仅填官方分配的文章号；无则留空",
-        "en": "Officially assigned article number only; leave blank if unassigned"
-      }
+        "zh": "论文编号",
+        "en": "Article number"
+      },
+      "description": "Enter the officially assigned article number; leave blank if unassigned."
     },
     "publication_footer": {
       "type": "string",
       "label": {
         "zh": "正式出版页脚",
-        "en": "Verbatim publication footer supplied by the publisher, if assigned"
+        "en": "Publication footer"
       },
       "description": "Verbatim publication footer supplied by the publisher, if assigned"
     },
@@ -55,6 +56,57 @@
         "en": "Reference format"
       },
       "description": "Named copy only: publisher-supplied ACM Reference Format text"
+    },
+    "format": {
+      "type": "string",
+      "options": [
+        "fse",
+        "acmsmall"
+      ],
+      "default": "fse",
+      "setup": true,
+      "label": {
+        "en": "Manuscript format",
+        "zh": "稿件版式"
+      },
+      "optionLabels": {
+        "fse": {
+          "en": "FSE research submission",
+          "zh": "FSE 研究稿"
+        },
+        "acmsmall": {
+          "en": "ACM Small journal proof",
+          "zh": "ACM 小开本"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Default uses official review settings; off permits an accessible reading copy.",
+      "default": "default",
+      "options": [
+        "default",
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "default": {
+          "en": "Official default",
+          "zh": "官规默认"
+        },
+        "on": {
+          "en": "On",
+          "zh": "开启"
+        },
+        "off": {
+          "en": "Accessible reading copy",
+          "zh": "无行号阅读稿"
+        }
+      }
     }
   },
   "slotOrder": [

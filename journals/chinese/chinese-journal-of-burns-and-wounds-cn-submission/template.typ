@@ -40,7 +40,7 @@
   let field(tag, value, en: false) = if has(value) {
     line-row([#strong(tag)#value], font: if en { latin-serif } else { zh-serif }, en: en)
   }
-  let contact(en:false)=if named and authors.len()>0{
+  let contact(en:false)=if named{
     if authors.len()==1{
       if has(g("single_email")){line-row(g("single_email"),font:latin-serif,en:en)}
     }else{

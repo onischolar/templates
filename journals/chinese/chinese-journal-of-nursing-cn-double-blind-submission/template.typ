@@ -25,7 +25,7 @@
   }
   let units(a)=split(a.at("affiliation",default:""))
   let us=authors.map(units).flatten().dedup()
-  let bylines(en:false)=if authors.len()>0{
+  let bylines(en:false)={
     let nn=if en{"name_en"}else{"name"}
     let all=authors.filter(a=>a.at(nn,default:"")!="").map(a=>{
       let ix=units(a).dedup().map(u=>str(us.position(x=>x==u)+1))
@@ -81,7 +81,7 @@
     if s("acknowledgements")!=[]{plain([#strong[志谢　]#s("acknowledgements")])}
   }
   if only{return private-sheet}
-  if authors.len()>0{private-sheet;pagebreak()}
+  if not blind and (authors.len()>0 or m("correspondence")!="" or m("correspondence_en")!=""){private-sheet;pagebreak()}
   plain(meta.title,fs:16pt,pitch:27pt,weight:"bold")
   abstract()
   if meta.keywords_list.len()>0{plain([#strong[关键词：]#meta.keywords_list.join("；")])}

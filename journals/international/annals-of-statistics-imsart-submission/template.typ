@@ -13,9 +13,11 @@
     let ch = if mail == "" { "" } else { numbering("a", i+1) }
     [#smallcaps(a.name)#if ns.len()>0 or ch!=""{super((ns + (if ch!=""{(ch,)}else{()})).join(","))}]
   })
+  let journal = meta.at("journal",default:"aos")
+  let journal-title=(aos:"the Annals of Statistics",aop:"the Annals of Probability",aap:"the Annals of Applied Probability").at(journal,default:"the Annals of Statistics")
   let position = context {
     let p = counter(page).get().first()
-    if p == 1 { align(left, text(size: 6pt, style: "italic")[Submitted to the Annals of Statistics]) }
+    if p == 1 { align(left, text(size: 6pt, style: "italic")[Submitted to #journal-title]) }
     else {
       grid(columns: (1fr, 2fr, 1fr), align: (left, center, right),
         if calc.even(p) { text(size: 10pt, str(p)) } else { [] },
@@ -23,11 +25,11 @@
         if calc.odd(p) { text(size: 10pt, str(p)) } else { [] })
     }
   }
-  set document(title: meta.title, author: authors.map(a => a.name))
-  set page(paper: "us-letter", margin: (x: 103pt, top: 68pt, bottom: 78pt),
+  set document(title: if meta.title=="" {"Untitled manuscript"}else{meta.title}, author: authors.map(a => a.name))
+  set page(paper: "us-letter", margin: if journal=="aop" {(x:(8.5in - 126.53mm)/2,top:68pt,bottom:11in - 68pt - 193.31mm)}else{(x:103pt,top:68pt,bottom:78pt)},
     header: position, header-ascent: 36%,
     footer: context { if counter(page).get().first() == 1 { align(center, text(size: 9pt)[1]) } })
-  set text(font: latin-serif, size: 11pt, lang: "en", region: "US", top-edge: 1em, bottom-edge: 0pt)
+  set text(font: if journal=="aop" {("New Computer Modern",)+latin-serif}else{latin-serif}, size: 11pt, lang: "en", region: "US", top-edge: 1em, bottom-edge: 0pt)
   set par(justify: true, leading: 1.7pt, spacing: 1.7pt, first-line-indent: (amount: 12pt, all: false))
   set heading(numbering: "1.1.1.")
   show heading: set text(size: 11pt, weight: "bold")

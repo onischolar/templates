@@ -1,0 +1,113 @@
+{
+  "id": "ift-food-science-journals-submission",
+  "name": {
+    "zh": "Journal of Food Science 投稿稿",
+    "en": "Journal of Food Science Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Food Science original research and concise reviews 的学术研究投稿。",
+    "en": "Research submission manuscript for Journal of Food Science original research and concise reviews."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "IFT current Journal of Food Science Author Guidelines (2026)",
+    "url": "https://www.ift.org/trends-and-learning/research-and-publications/scientific-journals/journal-of-food-science/jfs-author-guidelines/"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author’s full mailing address."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "当前地址",
+        "en": "Present address"
+      },
+      "description": "Enter any current address different from the research affiliation."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Include line numbering for editorial review.",
+      "setup": true,
+      "default": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Review copy includes all sections. Select manuscript or separate files for individual exports.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supporting material"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "practical-application",
+    "notations",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "ethics",
+    "competing-interests",
+    "author-contributions",
+    "data-availability",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supporting-information"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "present_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "correspondence"
+    ]
+  }
+}

@@ -56,6 +56,9 @@
     for (i, unit) in units.enumerate() { align(center, [#super(str(i + 1))#unit]) }
     if val("correspondence") != "" { align(center, [Corresponding author: #val("correspondence")]) }
   }
+  else if not blind and val("correspondence") != "" {
+    align(center, [Corresponding author: #val("correspondence")])
+  }
   pagebreak(weak: true)
   if has("abstract") { heading(level: 1)[Abstract]; slot("abstract") }
   if meta.keywords_list.len() > 0 { parbreak(); [*Keywords:* #meta.keywords_list.join("; ")]; parbreak() }

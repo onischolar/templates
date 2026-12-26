@@ -1,0 +1,103 @@
+{
+  "id": "transportation-research-record-submission",
+  "name": {
+    "zh": "Transportation Research Record / TRB 年会论文",
+    "en": "Transportation Research Record / TRB Annual Meeting Manuscript"
+  },
+  "description": {
+    "zh": "适用于 TRR 期刊（2026-12-14结构摘要新规）和 TRB 2027 年会完整、独立节目摘要稿。",
+    "en": "For TRR journal manuscripts (structured abstract from 14 December 2026) and TRB annual meeting full and separate programme abstract PDFs."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "TRR For Authors, 14 December 2026, and TRB 2027 Instructions for Authors",
+    "url": "https://trb.secure-platform.com/a/page/trrjournal/forauthors"
+  },
+  "citationStyle": "chicago-author-date",
+  "requires": "0.18.4",
+  "params": {
+    "paper_mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "TRR accepts an appendix; TRB does not. TRB programme format includes only title and abstract.",
+      "options": [
+        "trr",
+        "trb",
+        "trb_short",
+        "trb_working"
+      ],
+      "optionLabels": {
+        "trr": {
+          "zh": "TRR 期刊稿",
+          "en": "TRR journal"
+        },
+        "trb": {
+          "zh": "TRB 年会稿",
+          "en": "TRB meeting"
+        },
+        "trb_short": {
+          "zh": "TRB 会议摘要",
+          "en": "TRB programme abstract"
+        },
+        "trb_working": {
+          "zh": "TRB 草稿含附录",
+          "en": "TRB working draft with appendix"
+        }
+      },
+      "default": "trr",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "逐页行号",
+        "en": "Line numbers"
+      },
+      "description": "Required for TRR/TRB official manuscripts; turn off for an accessible reading copy.",
+      "default": true
+    },
+    "job_titles": {
+      "type": "string",
+      "label": {
+        "zh": "作者职务",
+        "en": "Author job titles"
+      },
+      "description": "One line per author, in author order; leave blank if not supplied."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-findings",
+    "abstract-novelty",
+    "abstract-practice",
+    "body",
+    "author-contributions",
+    "competing-interests",
+    "funding",
+    "acknowledgements",
+    "data-availability",
+    "bibliography",
+    "appendix",
+    "supplementary-material"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "author-contact",
+      "funding"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "annals-of-mathematics-submission",
+  "name": {
+    "zh": "Annals of Mathematics 作者终稿",
+    "en": "Annals of Mathematics Author Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Annals of Mathematics 作者稿，含 aomart 可选终稿版式。",
+    "en": "For Annals of Mathematics author manuscripts in the optional aomart layout; no fabricated publication identifiers."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Annals of Mathematics Submission Guidelines (22 August 2026), official aomart sample (2026-10-29)",
+    "url": "https://annals.math.princeton.edu/submission-guidelines"
+  },
+  "citationStyle": "association-for-computing-machinery",
+  "requires": "0.18.4",
+  "params": {
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC分类号",
+        "en": "MSC classifications"
+      },
+      "description": "Mathematics Subject Classification, e.g. 05C15."
+    },
+    "show_contents": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "目录",
+        "en": "Contents"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Optional author-review line numbering."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "author-contact",
+      "funding"
+    ]
+  }
+}

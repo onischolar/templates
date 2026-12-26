@@ -22,7 +22,7 @@
     text(font: face, size: fs, top-edge: fs, bottom-edge: 0pt, value)
   })
   let title() = align(center, fixed-line(strong(meta.title), face: hei, fs: 18pt))
-  if authors.len() > 0 {
+  if not meta.is_blind and (authors.len() > 0 or ("author_bio", "correspondence", "authors_en", "funding").any(k => field(k) != "") or slots.at("acknowledgements", default: none) not in (none, [], [ ])) {
     title()
     v(pitch)
     set par(first-line-indent: 0pt, justify: false, leading: 4pt, spacing: 4pt)
@@ -34,7 +34,7 @@
         [#a.name#if ids.len()>0{super(ids.join(","))}]
       })
       print-field([作者：], names.join([，]))
-    } else { print-field([作者：], authors.map(a => a.name).join("，")) }
+    } else if authors.len() > 0 { print-field([作者：], authors.map(a => a.name).join("，")) }
     for (i, a) in affiliations.enumerate() {
       if affiliations.len() > 1 { [#(i+1). #a] } else { a }
       parbreak()

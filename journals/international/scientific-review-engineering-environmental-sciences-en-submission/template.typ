@@ -50,6 +50,9 @@
   for v in units{row([#super(member(v)) #v],n:9pt,above:4pt,sticky:true)}
   if ok(g("correspondence_email")){row(g("correspondence_email"),n:9pt,above:8pt,below:10pt,sticky:true)}
  }
+ else if not meta.is_blind and ok(g("correspondence_email")) {
+   row(g("correspondence_email"),n:9pt,above:8pt,below:10pt,sticky:true)
+ }
  row(strong(meta.title),n:14pt,above:10pt,below:13pt,sticky:true)
  if meta.keywords_list.len()>0{row([#strong[Key words:] #meta.keywords_list.join(", ")],below:8pt,sticky:true)}
  if ok(s("body")){s("body")}

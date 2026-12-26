@@ -20,19 +20,21 @@
   let units(a)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"") not in ("",none))
   let all-units=authors.map(units).flatten()
   let us=all-units.map(u=>u.name).dedup()
-  let bylines(en:false)=if authors.len()>0{
-    let nn=if en{"name_en"}else{"name"}
-    let all=authors.filter(a=>a.at(nn,default:"")!="").map(a=>{
-      let ix=units(a).map(u=>str(us.position(x=>x==u.name)+1)).dedup()
-      [#a.at(nn)#if us.len()>1 and ix.len()>0{super(ix.join(","))}]
-    })
-    if all.len()>0{plain(all.join(if en{", "}else{[　]}),font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
-    for (i,u) in us.enumerate(){
-      let txt=if not en{u}else{
-        let provided=all-units.find(x=>x.name==u and x.at("name_en",default:"") not in ("",none))
-        if provided==none{""}else{provided.name_en}
+  let bylines(en:false)={
+    if authors.len()>0{
+      let nn=if en{"name_en"}else{"name"}
+      let all=authors.filter(a=>a.at(nn,default:"")!="").map(a=>{
+        let ix=units(a).map(u=>str(us.position(x=>x==u.name)+1)).dedup()
+        [#a.at(nn)#if us.len()>1 and ix.len()>0{super(ix.join(","))}]
+      })
+      if all.len()>0{plain(all.join(if en{", "}else{[　]}),font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
+      for (i,u) in us.enumerate(){
+        let txt=if not en{u}else{
+          let provided=all-units.find(x=>x.name==u and x.at("name_en",default:"") not in ("",none))
+          if provided==none{""}else{provided.name_en}
+        }
+        if txt not in ("",none){plain([#if us.len()>1{[#(i+1). ]}#txt],font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
       }
-      if txt not in ("",none){plain([#if us.len()>1{[#(i+1). ]}#txt],font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
     }
     note(if en{[Corresponding author: ]}else{[通信作者：]},if en{"correspondence_en"}else{"correspondence"},en:en,private:true)
   }

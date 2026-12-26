@@ -36,9 +36,16 @@
   sec("novelty","1.4 Novelty and ambition")
   if has(s("body")){s("body")}
   heading(level:1,"2. Impact")
-  sec("academic-impact","2.1 Potential for academic impact of the research project")
-  sec("societal-impact","2.2 Potential for societal impact of the research project (optional)")
-  sec("communication","2.3 Measures for communication and exploitation")
+  if m("scheme",d:"researcher")=="mobility" {
+    sec("career-prospects","2.1 Potential for enhancement of the career prospects of the researcher")
+    sec("academic-impact","2.2 Potential for academic impact of the research project")
+    sec("societal-impact","2.3 Potential for societal impact of the research project (optional)")
+    sec("communication","2.4 Measures for communication and exploitation")
+  } else {
+    sec("academic-impact","2.1 Potential for academic impact of the research project")
+    sec("societal-impact","2.2 Potential for societal impact of the research project (optional)")
+    sec("communication","2.3 Measures for communication and exploitation")
+  }
   heading(level:1,"3. Implementation")
   sec("team","3.1 Project manager and project group")
   sec("management","3.2 Project organisation and management")

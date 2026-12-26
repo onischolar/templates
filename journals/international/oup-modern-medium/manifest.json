@@ -5,17 +5,42 @@
     "en": "OUP Modern Medium"
   },
   "description": {
-    "zh": "适用于采用现代中开本的牛津大学出版社期刊投稿，例如 British Medical Bulletin、European Sociological Review 和 The World Bank Economic Review。",
-    "en": "For submissions to Oxford University Press journals that use Modern Medium, such as British Medical Bulletin, European Sociological Review, and The World Bank Economic Review."
+    "zh": "适用于采用现代中开本的牛津大学出版社期刊投稿，例如 British Medical Bulletin、European Sociological Review 和 The World Bank Economic Review。 含 JRSS Series A/C 的官规单栏、编号标题选项。",
+    "en": "For submissions to Oxford University Press journals that use Modern Medium, such as British Medical Bulletin, European Sociological Review, and The World Bank Economic Review. Includes the official numbered single-column option for JRSS Series A/C."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-GB",
   "citationStyle": "oxford-journals-scimed-author-date",
   "reference": {
-    "label": "Oxford University Press publisher guidelines and supported-journal matrix; source v1.5",
+    "label": "Oxford University Press publisher guidelines and supported-journal matrix; source v1.5; 2026 JRSS Series A/C official General Instructions",
     "url": "https://academic.oup.com/journals/pages/authors/preparing_your_manuscript"
   },
-  "params": {},
+  "params": {
+    "layout": {
+      "type": "string",
+      "options": [
+        "standard",
+        "rss"
+      ],
+      "default": "standard",
+      "setup": true,
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "description": "Choose JRSS A/C for single column and numbered sections.",
+      "optionLabels": {
+        "standard": {
+          "zh": "OUP 标准双栏",
+          "en": "OUP standard two columns"
+        },
+        "rss": {
+          "zh": "JRSS A/C 单栏",
+          "en": "JRSS A/C single column"
+        }
+      }
+    }
+  },
   "requires": "0.18.4"
 }

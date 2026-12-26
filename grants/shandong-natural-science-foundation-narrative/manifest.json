@@ -1,0 +1,88 @@
+{
+  "id": "shandong-natural-science-foundation-narrative",
+  "name": {
+    "zh": "山东省自然科学基金项目申报书科研正文（2026）",
+    "en": "Shandong Natural Science Foundation Research Narrative"
+  },
+  "description": {
+    "zh": "适用于2026山东省自然科学基金面上、青年C类及青年A/B类申报书科研正文，系统表格与行政附件另行填报。",
+    "en": "Shandong Natural Science Foundation Research Narrative — research narrative draft."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "2026年山东省科技厅申报通知附件4（中国石油大学公开转发的附件8）三份同文档原件，A4，90/72pt边距，28pt固定行距、16pt仿宋小标题",
+    "url": "https://kjc.upc.edu.cn/_upload/article/files/aa/1f/4676aa3b47d789916bbee419a45f/e232dd33-f969-46ac-94ee-a8608c0c470c.docx"
+  },
+  "slotOrder": [
+    "rationale",
+    "body",
+    "methods",
+    "innovation",
+    "schedule",
+    "foundation",
+    "other",
+    "achievements",
+    "team",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "scheme": {
+      "type": "string",
+      "label": {
+        "zh": "项目类别",
+        "en": "Proposal type"
+      },
+      "default": "general",
+      "setup": true,
+      "options": [
+        "general",
+        "young-c",
+        "young-ab"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "面上",
+          "en": "General"
+        },
+        "young-c": {
+          "zh": "青年C类",
+          "en": "Young C"
+        },
+        "young-ab": {
+          "zh": "青年A/B类",
+          "en": "Young A/B"
+        }
+      },
+      "description": "选择官规对应的项目类别。"
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "narrative",
+      "setup": true,
+      "options": [
+        "narrative",
+        "support"
+      ],
+      "optionLabels": {
+        "narrative": {
+          "zh": "科研正文",
+          "en": "Narrative"
+        },
+        "support": {
+          "zh": "附录备稿",
+          "en": "Supporting draft"
+        }
+      },
+      "description": "仅导出指定科研部分；行政和签章材料按申报系统单独完成。"
+    }
+  }
+}

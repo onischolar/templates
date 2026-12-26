@@ -1,0 +1,70 @@
+{
+  "id": "ieee-icra-iros-submission",
+  "name": {
+    "zh": "IEEE RAS ICRA / IROS / RA-L 会议初稿",
+    "en": "IEEE RAS ICRA / IROS / RA-L Initial Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 RAS PaperCept ieeeconf 的 ICRA、IROS、RA-L 初投稿，不含 RA-L 录用后的正式期刊版。",
+    "en": "For ICRA and IROS conference papers and initial RA-L submissions using the RAS PaperCept ieeeconf format, not RA-L accepted journal proofs."
+  },
+  "class": "article",
+  "category": "general",
+  "lang": "en-US",
+  "reference": {
+    "label": "IEEE ICRA 2027 official call and RAS PaperCept ieeeconf.zip official root.pdf sample (2013/2016)",
+    "url": "https://ras.papercept.net/conferences/support/tex.php"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "params": {
+    "paper_mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件模式",
+        "en": "Paper mode"
+      },
+      "description": "RA-L initial and RAS conference use the RAS PaperCept format; choose a named author version or anonymous review in the manuscript settings.",
+      "options": [
+        "ras",
+        "ral"
+      ],
+      "optionLabels": {
+        "ras": {
+          "zh": "ICRA / IROS",
+          "en": "ICRA / IROS"
+        },
+        "ral": {
+          "zh": "RA-L 初稿",
+          "en": "RA-L initial"
+        }
+      },
+      "default": "ras",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "author-contact",
+      "funding"
+    ]
+  }
+}

@@ -130,6 +130,11 @@
       }
     }
   }
+  else if not blind and filled(get("correspondence_address")) {
+    set par(first-line-indent:0pt,justify:false)
+    set text(size:small,top-edge:small,bottom-edge:0pt)
+    block(width:100%,above:4pt,below:4pt)[#emph[Correspondence:] #get("correspondence_address")]
+  }
   let kw=meta.at("keywords_list",default:())
   if "abstract" in slots or kw.len()>0 {
     block(width:100%,inset:(left:17.93pt),above:if names.len()>0 {62.5pt - ts} else {24pt},below:if math-review {47.59pt} else {42.34pt},breakable:true,{

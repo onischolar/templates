@@ -1,0 +1,84 @@
+{
+  "id": "guangdong-natural-science-foundation-narrative",
+  "name": {
+    "zh": "广东省自然科学基金项目报告正文（2027）",
+    "en": "Guangdong Natural Science Foundation Research Narrative"
+  },
+  "description": {
+    "zh": "适用于2027年度广东省自然科学基金面上、优秀青年、杰出青年项目报告正文；面上原则30页，申报系统行政和附件单独完成。",
+    "en": "Guangdong Natural Science Foundation Research Narrative — research narrative draft."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "暨南大学科研院发布2026省基金申请书RAR，1.2027年度三份正式Word报告正文（A4/15mm/宋体14pt，标题18pt）",
+    "url": "https://kjc.jnu.edu.cn/_upload/article/files/50/26/b00cfae2461e8f8182ebac5b457a/0bfb7222-13fa-43ed-85cf-a92d4d09818f.rar"
+  },
+  "slotOrder": [
+    "rationale",
+    "body",
+    "foundation",
+    "conditions",
+    "achievements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "scheme": {
+      "type": "string",
+      "label": {
+        "zh": "项目类别",
+        "en": "Proposal type"
+      },
+      "default": "general",
+      "setup": true,
+      "options": [
+        "general",
+        "excellent",
+        "distinguished"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "面上项目",
+          "en": "General"
+        },
+        "excellent": {
+          "zh": "优秀青年",
+          "en": "Excellent young researcher"
+        },
+        "distinguished": {
+          "zh": "杰出青年",
+          "en": "Distinguished young researcher"
+        }
+      },
+      "description": "选择官规对应的项目类别。"
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "narrative",
+      "setup": true,
+      "options": [
+        "narrative",
+        "support"
+      ],
+      "optionLabels": {
+        "narrative": {
+          "zh": "科研正文",
+          "en": "Narrative"
+        },
+        "support": {
+          "zh": "附录备稿",
+          "en": "Supporting draft"
+        }
+      },
+      "description": "仅导出指定科研部分；行政和签章材料按申报系统单独完成。"
+    }
+  }
+}

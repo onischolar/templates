@@ -54,6 +54,8 @@
   if authors.len()>0{
     row(names(en:true),font:latin-serif,sticky:true)
     row(addresses(en:true),font:latin-serif,size:9pt,sticky:true)
+  }
+  if not meta.is_blind{
     if has(p("correspondence_en")){row([#strong[Correspondence to  ]#p("correspondence_en")],font:latin-serif,size:9pt)}
     if has(p("funding_en")){row([#strong[Supported by  ]#p("funding_en")],font:latin-serif,size:9pt)}
   }

@@ -5,28 +5,108 @@
     "zh": "IEEE 汇刊"
   },
   "description": {
-    "en": "Two-column journal layout with spanning figures and author biographies.",
-    "zh": "双栏期刊排版，支持通栏图表和作者简介。"
+    "en": "Two-column journal layout with spanning figures and author biographies. Includes the official IEEE PES Transactions/OAJPE author-paper mode.",
+    "zh": "双栏期刊排版，支持通栏图表和作者简介。 含 IEEE PES Transactions/OAJPE 官方作者稿版本。"
   },
   "class": "article",
-  "version": "2.0.0",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "ieee",
   "status": "verified",
   "featured": true,
   "reference": {
-    "label": "IEEE Author Center",
+    "label": "IEEE Author Center; IEEE PES Author Kit sample, 2023 and current guidance",
     "url": "https://journals.ieeeauthorcenter.ieee.org/"
   },
-  "slotOrder": ["abstract", "body", "appendix", "acknowledgements", "bibliography", "biography"],
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "biography",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability"
+  ],
   "review": {
-    "privateFields": ["author", "authors", "affiliation", "affiliations", "email"],
-    "privateSlots": ["acknowledgements", "biography"]
+    "privateFields": [
+      "author",
+      "authors",
+      "affiliation",
+      "affiliations",
+      "email"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography"
+    ]
   },
   "params": {
-    "author": { "type": "string", "label": { "en": "Author", "zh": "作者" }, "setup": true },
-    "abstract": { "type": "string", "label": { "en": "Abstract", "zh": "摘要" }, "setup": true },
-    "keywords": { "type": "string", "label": { "en": "Keywords", "zh": "关键词" }, "setup": true }
-  }
+    "author": {
+      "type": "string",
+      "label": {
+        "en": "Author",
+        "zh": "作者"
+      },
+      "setup": true
+    },
+    "abstract": {
+      "type": "string",
+      "label": {
+        "en": "Abstract",
+        "zh": "摘要"
+      },
+      "setup": true
+    },
+    "keywords": {
+      "type": "string",
+      "label": {
+        "en": "Keywords",
+        "zh": "关键词"
+      },
+      "setup": true
+    },
+    "journal_mode": {
+      "type": "string",
+      "default": "generic",
+      "options": [
+        "generic",
+        "pes"
+      ],
+      "setup": true,
+      "label": {
+        "zh": "版式",
+        "en": "Journal format"
+      },
+      "optionLabels": {
+        "generic": {
+          "zh": "通用 IEEE 汇刊",
+          "en": "Generic IEEE Transactions"
+        },
+        "pes": {
+          "zh": "IEEE PES 汇刊",
+          "en": "IEEE Power & Energy Society"
+        }
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grade"
+      },
+      "description": "Optional grade as actually assigned, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Actual editor-assigned history, support or author notice; no invented dates."
+    }
+  },
+  "requires": "0.18.4"
 }

@@ -1,0 +1,102 @@
+{
+  "id": "jhep-manuscript",
+  "name": {
+    "zh": "JHEP / JCAP / JINST 物理期刊投稿稿",
+    "en": "JHEP / JCAP / JINST Preprint Manuscript"
+  },
+  "description": {
+    "zh": "适用于 SISSA Medialab 的 JHEP、JCAP、JINST 预印本投稿，按期刊下拉选择版式。",
+    "en": "For SISSA Medialab JHEP, JCAP and JINST preprint manuscripts; select the official journal layout."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "SISSA Medialab JHEP and JCAP author manuals, style v1.1227 (2018-12-04), JINST author manual",
+    "url": "https://jhep.sissa.it/jhep/help/JHEP_TeXclass.jsp"
+  },
+  "citationStyle": "journal-of-instrumentation",
+  "requires": "0.18.4",
+  "params": {
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "适用期刊",
+        "en": "Journal"
+      },
+      "description": "Select the official publisher preprint layout; JINST puts table captions above the table.",
+      "options": [
+        "jhep",
+        "jcap",
+        "jinst"
+      ],
+      "optionLabels": {
+        "jhep": {
+          "zh": "JHEP",
+          "en": "JHEP"
+        },
+        "jcap": {
+          "zh": "JCAP",
+          "en": "JCAP"
+        },
+        "jinst": {
+          "zh": "JINST",
+          "en": "JINST"
+        }
+      },
+      "default": "jhep",
+      "setup": true
+    },
+    "arxiv_id": {
+      "type": "string",
+      "label": {
+        "zh": "arXiv 号",
+        "en": "arXiv ID"
+      },
+      "description": "Enter the assigned arXiv ID."
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作组",
+        "en": "Collaboration"
+      },
+      "description": "Actual collaboration name."
+    },
+    "show_contents": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "目录",
+        "en": "Contents"
+      },
+      "description": "Include the publisher-style contents page."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "appendix",
+    "bibliography",
+    "supplementary-material"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "author-contact",
+      "funding"
+    ]
+  }
+}

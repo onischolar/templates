@@ -22,6 +22,9 @@
 
   show: oni-academic-defaults
   let blind = meta.is_blind
+  let small-journal = meta.at("format",default:"fse")=="acmsmall"
+  let line-pref=meta.at("line_numbers",default:"default")
+  let line-numbers=if line-pref=="on" {true}else if line-pref=="off"{false}else if small-journal{false}else{blind}
   let authors = if blind { () } else { meta.authors }
   let field(k, fallback: "") = {
     let v = meta.at(k, default: "")
@@ -44,7 +47,7 @@
       if calc.even(p) { [#folio #h(1fr) #people] } else { [#title-header #h(1fr) #folio] }
     }
   }
-  set document(title: meta.title, author: names)
+  set document(title: if meta.title=="" {"Untitled manuscript"}else{meta.title}, author: names)
   set page(width: 486pt, height: 720pt, margin: (x: 46pt, top: 84pt, bottom: 50pt),
     header: running, header-ascent: 14.65pt, numbering: none,
     footer: if footer != "" {
@@ -52,7 +55,7 @@
     })
   set text(font: latin-serif, lang: "en", size: 10pt, top-edge: .8em, bottom-edge: -.2em, hyphenate: true)
   set par(justify: true, leading: 2pt, spacing: 2pt, first-line-indent: 10pt)
-  set par.line(numbering: if blind { n => text(font: latin-serif, size: 7pt, fill: rgb("#ff0000"), str(n)) } else { none },
+  set par.line(numbering: if line-numbers { n => text(font: latin-serif, size: 7pt, fill: rgb("#ff0000"), str(n)) } else { none },
     number-align: left, number-clearance: 19pt)
   set heading(numbering: "1.1", supplement: [Section])
   show heading: set text(font: latin-sans, size: 10pt, weight: "bold")
@@ -76,12 +79,7 @@
   show figure.caption: set par(justify: false, first-line-indent: 0pt)
   show figure.caption: set align(center)
   show table: set par(first-line-indent: 0pt, leading: 2pt)
-  set table(inset: (x: 3pt, y: 3pt), stroke: none)
-  show table: t => {
-    show table.cell.where(y: 0): set table.cell(stroke: (top: .65pt, bottom: .45pt))
-    if t.children.last().func() == table.hline { t }
-    else { let fs = t.fields(); let cells = fs.remove("children"); table(..fs, ..cells, table.hline(stroke: .65pt)) }
-  }
+  set table(inset: (x: 3pt, y: 3pt))
   show footnote.entry: set text(size: 8pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 1pt)
   show link: it => { show regex("\\S{45,}"): x => x.text.clusters().chunks(10).map(c => c.join()).join(sym.zws); it }

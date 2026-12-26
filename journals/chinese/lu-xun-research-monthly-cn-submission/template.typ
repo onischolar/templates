@@ -41,7 +41,7 @@
  show figure.caption:set text(size:12pt,top-edge:12pt,bottom-edge:0pt)
  show figure.caption:set par(first-line-indent:0pt,justify:false)
  show figure.caption:set align(center)
- if named and authors.len()>0 {
+ if named and (authors.len()>0 or ("correspondence_address", "postal_code", "contact_phone", "contact_email").any(k => has(val(k)))) {
    {
      set par(first-line-indent:0pt)
      line(txt(18pt,meta.title,w:"bold"),below:18pt,centered:true)

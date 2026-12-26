@@ -34,7 +34,6 @@
       }
       if txt not in ("",none){plain([#if us.len()>1{[#(i+1). ]}#txt],font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
     }
-    note(if en{[Corresponding author: ]}else{[通信作者：]},if en{"correspondence_en"}else{"correspondence"},en:en,private:true)
   }
   let abstract(en:false)={
     let en-labels=("Objective","Methods","Results","Conclusions")
@@ -58,7 +57,13 @@
   set text(font:cn,size:10.5pt,top-edge:1em,bottom-edge:0pt,lang:"zh")
   set par(leading:12.9pt,spacing:12.9pt,first-line-indent:(amount:21pt,all:true),justify:true)
   let notes = if not blind {
-    (if m("funding") != "" { [基金项目：#m("funding")] }, if m("author_bio") != "" { [作者简介：#m("author_bio")] }, if m("correspondence") != "" { [通信作者：#m("correspondence")] } else if m("corresponding_name") != "" or m("correspondence_en") != "" { [通信作者：#m("corresponding_name") #m("correspondence_en")] }).filter(x => x != none)
+    (
+      if m("funding") != "" { [基金项目：#m("funding")] },
+      if m("author_bio") != "" { [作者简介：#m("author_bio")] },
+      if m("correspondence") != "" { [通信作者：#m("correspondence")] }
+      else if m("corresponding_name") != "" { [通信作者：#m("corresponding_name")] },
+      if m("correspondence_en") != "" and m("correspondence_en") != m("correspondence") { [Corresponding author: #m("correspondence_en")] },
+    ).filter(x => x != none)
   } else { () }
   set footnote.entry(separator: line(length: 33%, stroke: 0.4pt), clearance: 7pt, gap: 4pt)
   plain([#meta.title#if notes.len() > 0 { footnote(numbering: _ => [], notes.join(linebreak())) }], fs:16pt,pitch:24pt,weight:"bold")

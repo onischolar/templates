@@ -76,10 +76,12 @@
       let addr = selected.at("address", default: "")
       block(above: 13pt)[#strong[Correspondence:] #selected.name#if addr != "" [; #addr]#if mail != "" [; #link("mailto:" + mail, mail)]]
     }
+  }
+  if not meta.is_blind {
     slots.at("correspondence", default: [])
     if m("word_count") != "" { block(above: 12pt)[Word count: #m("word_count")] }
   }
-  if authors.len() > 0 and ("abstract" in slots or parts.any(((k, name)) => k in slots) or slots.body != []) { pagebreak(weak: true) }
+  if not meta.is_blind and (authors.len()>0 or slots.at("correspondence",default:[]) not in (none,[],[ ])) and ("abstract" in slots or parts.any(((k, name)) => k in slots) or slots.body != []) { pagebreak(weak: true) }
   if "abstract" in slots or parts.any(((k, name)) => k in slots) {
     heading(outlined: false)[Abstract]
     if parts.any(((k, name)) => k in slots) {
