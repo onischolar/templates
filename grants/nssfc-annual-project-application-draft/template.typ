@@ -19,7 +19,13 @@
   let framed(x,min:0pt,w:466.3pt)=block(width:100%,breakable:true,stroke:1pt,inset:(x:6pt,y:6pt),context {let h=measure(block(width:w,x)).height;x;if h < min {v(min - h)}})
   let section(t)=block(sticky:true,above:11pt,below:10pt,fonted(16pt,t))
   let caps(t)=block(sticky:true,above:body-gap,below:body-gap,[#strong(t)])
-  let flow(t)=block(width:100%,breakable:true,above:0pt,below:0pt,t)
+  let flow(t)=block(width:100%,breakable:true,above:0pt,below:0pt,{
+    set par(first-line-indent:(amount:24pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    t
+  })
   let item(n,t,x)={
     caps([#n. [#t]])
     if has(x) {flow(x)}

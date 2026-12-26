@@ -176,6 +176,8 @@
   show table.cell: set par(leading: 4pt, spacing: 4pt, first-line-indent: 0pt)
   {
     show heading.where(level: 1): h => { next(); h }
+    set par(spacing: lead + 6pt)
+    show heading: set block(above: lead + 8pt, below: lead, sticky: true)
     s("body")
   }
   if cumulative {
@@ -196,6 +198,8 @@
     part([Literaturverzeichnis], render-bib(s("bibliography"), size: 11pt, leading: lead, hanging-indent: 1.5em))
   }
   if has("appendix") {
+    set par(spacing: lead + 6pt)
+    show heading: set block(above: lead + 8pt, below: lead, sticky: true)
     next()
     counter(heading).update(0)
     set heading(numbering: (..nums) => [Anhang #numbering("A.1", ..nums.pos())], supplement: [Anhang])

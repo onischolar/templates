@@ -217,6 +217,8 @@
     parts
   }
   if has(s("body")) {
+    set par(spacing:lead+6pt)
+    show heading.where(level:2).or(heading.where(level:3)).or(heading.where(level:4)).or(heading.where(level:5)):set block(above:lead+7pt,below:lead,sticky:true)
     for (i, (h, markers, data)) in segments(s("body")).enumerate() {
       if h != none {
         if i > 0 { next() }

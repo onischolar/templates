@@ -254,7 +254,10 @@
   if present("introduction") { let slot-nodes=if slot("introduction").has("children"){slot("introduction").children}else{(slot("introduction"),)}
     let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
     if not slot-has-title{heading(level: 1,[Introducción])};slot("introduction") }
-  slot("body")
+  {
+    set par(spacing: if not b and not d { lead + pitch / 2 } else { lead }, first-line-indent: (amount: if b { 14pt } else if d { 35pt } else { 0pt }, all: true))
+    slot("body")
+  }
   if d and present("publications") {
     heading(level: 1,[Publicaciones])
     slot("publications")

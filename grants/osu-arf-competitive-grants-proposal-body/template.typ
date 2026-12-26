@@ -45,7 +45,11 @@
     block(width:100%,above:0pt,below:0pt,sticky:has,label)
     if has {
       v(2.4pt)
-      if key=="bibliography"{render-bib(get(key),size:11pt,leading:2.4pt)}else{get(key)}
+      if key=="bibliography"{render-bib(get(key),size:11pt,leading:2.4pt)}else{
+        set par(first-line-indent:(amount:22pt,all:false))
+        show heading:set block(above:9.1pt)
+        get(key)
+      }
     }
     if i + 1 < rows.len(){v(15.9pt)}
   }

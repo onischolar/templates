@@ -17,7 +17,7 @@
   set document(title: meta.title, author: if named { meta.authors.map(a => a.name) } else { () })
   set page(paper: "a4", margin: 25mm, numbering: none)
   set text(font: latin-serif, lang: "de", size: size, top-edge: 1em, bottom-edge: 0pt)
-  set par(justify: true, leading: lead, spacing: 6pt, first-line-indent: 0pt)
+  set par(justify: true, leading: lead, spacing: lead + 6pt, first-line-indent: 0pt)
   let cl(c, size: 12pt, weight: "regular") = align(center, text(size: size, weight: weight, c))
   if doctoral {
     {
@@ -78,7 +78,7 @@
   show heading.where(level: 2): set text(size: 12pt)
   show heading.where(level: 3): set text(size: 12pt)
   show heading.where(level: 4): set text(size: 12pt)
-  show heading: set block(above: lead, below: lead, sticky: true)
+  show heading: set block(above: lead + 8pt, below: lead, sticky: true)
   let part(title, content, outlined: true) = {
     next()
     heading(level: 1, numbering: none, outlined: outlined, title)

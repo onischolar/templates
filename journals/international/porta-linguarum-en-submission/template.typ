@@ -86,7 +86,7 @@
       let d=e.level
       let n=if e.numbering!=none{counter(heading).display(e.numbering)}
       let v=[#if has(n){n;h(.45em)}#e.body]
-      block(width:100%,sticky:true,above:if d==1{10pt}else{4pt},below:2pt,
+      block(width:100%,sticky:true,above:if d==1{10pt}else{5pt},below:2pt,
         fn(if d==1{smallcaps(v)}else{v},10pt,w:if d<=2{"bold"}else{"regular"},i:if d>=3{"italic"}else{"normal"}))
     }
     show quote.where(block:true):it=>block(width:100%,above:5pt,below:5pt,inset:(left:10mm,right:10mm),{
@@ -123,12 +123,20 @@
           table.hline(y:1,stroke:.45pt),..cells,table.hline(stroke:.45pt))
       }else{it}
     }
-    slots.body
+    let prose(c) = {
+      set par(first-line-indent: (amount:20pt, all:true))
+      show figure: set par(first-line-indent:0pt)
+      show footnote.entry: set par(first-line-indent:0pt)
+      show heading: set par(first-line-indent:0pt)
+      show quote.where(block:true): set par(first-line-indent:0pt)
+      c
+    }
+    prose(slots.body)
     let rr=slots.at("bib_entries",default:())
     if rr.len()>0 or has(slots.at("bibliography",default:none)){
       heading(level:1)[References]
       slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:rr,hanging-indent:10mm,leading:line-gap,entry-spacing:line-gap)
     }
-    if has(slots.at("appendix",default:none)){slots.appendix}
+    if has(slots.at("appendix",default:none)){prose(slots.appendix)}
   }
 }

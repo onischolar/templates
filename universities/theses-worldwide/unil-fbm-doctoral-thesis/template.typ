@@ -149,10 +149,11 @@
       it
     }
   }
+  set par(spacing:14.7pt)
   if "introduction" in slots{part(l([Introduction générale],[General Introduction]),s("introduction"),owned-heading:true)}
   slots.body
   if "conclusion" in slots{part(l([Conclusion générale],[General Conclusion]),s("conclusion"))}
-  if slots.bibliography not in (none,[],[ ]){part(l([Références],[References]),render-bib(slots.bibliography,hanging-indent:1em))}
+  if slots.bibliography not in (none,[],[ ]){part(l([Références],[References]),{set par(spacing:8.7pt);render-bib(slots.bibliography,hanging-indent:1em)})}
   if "appendix" in slots{part(l([Annexes],[Appendices]),{
     set heading(numbering:"A.1.")
     counter(heading).update(0)

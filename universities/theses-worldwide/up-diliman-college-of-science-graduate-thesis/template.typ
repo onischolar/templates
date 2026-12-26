@@ -54,7 +54,11 @@
   set page(paper:"a4",binding:left,margin:if facing{(inside:1.5in,outside:1in,top:1in,bottom:1in)}else{(left:1.5in,right:1in,top:1in,bottom:1in)},numbering:none,header:none,footer:none)
   let folio(fmt)=context{
     let even=facing and calc.rem(here().page(),2)==0
-    if topnum{align(if even{left}else{right},counter(page).display(fmt))}
+    if topnum{
+      let first=if fmt=="1"{query(<upd-main-start>).first(default:none)}else{none}
+      let number=if first==none{counter(page).display(fmt)}else{numbering(fmt,here().page()-first.location().page()+1)}
+      align(if even{left}else{right},number)
+    }
     else{align(center,move(dx:if even{18pt}else{-18pt},dy:-12pt,counter(page).display(fmt)))}
   }
   let reset-figs()={
@@ -250,6 +254,7 @@
       header:if topnum{folio("1")}else{none},header-ascent:0pt,
       footer:if topnum{none}else{folio("1")},footer-descent:0pt)
     counter(page).update(1)
+    [#metadata(none)<upd-main-start>]
     counter(heading).update(0)
     reset-figs()
     {

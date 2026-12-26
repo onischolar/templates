@@ -78,9 +78,9 @@
    show table.cell:set align(left+top)
    show table.cell:set par(first-line-indent:0pt,justify:false,leading:1.1pt)
    show table:set table(inset:3pt,stroke:(x,y)=>if y==0{(top:.5pt,bottom:.5pt)}else{none})
-   if ok(s("body")){s("body");place.flush()}
+   if ok(s("body")){{set par(first-line-indent:(amount:14.2pt,all:true));s("body")};place.flush()}
    if not meta.is_blind and ok(s("acknowledgements")){heading(level:1,numbering:none)[Acknowledgments];s("acknowledgements")}
-   if ok(s("appendix")){s("appendix");place.flush()}
+   if ok(s("appendix")){{set par(first-line-indent:(amount:14.2pt,all:true));s("appendix")};place.flush()}
    if ok(s("bibliography")){
      heading(level:1,numbering:none)[References]
      show link: it=>it.body

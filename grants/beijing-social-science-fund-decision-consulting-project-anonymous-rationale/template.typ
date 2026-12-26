@@ -21,8 +21,15 @@
     foreground:place(top+left,dx:91pt,dy:781pt,block(width:448pt,context align(center,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1"))))))
   set text(font:song,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt,fill:black)
   set par(leading:6pt,spacing:6pt,justify:false,first-line-indent:0pt)
+  let prose(c)={
+    set par(first-line-indent: (amount: 2em, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  }
   set table(align:left+top)
-  show heading:set block(above:6pt,below:6pt,sticky:true)
+  show heading:set block(above:10.0pt,below:6pt,sticky:true)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
   show figure.where(kind:table):it=>context {
@@ -58,7 +65,7 @@
           if k=="bibliography"{
             if has("sources"){get("sources")}
             if refs or has(k){render-bib(get(k),size:12pt,leading:6pt,entry-spacing:6pt)}
-          }else{get(k)}
+          }else{prose(get(k))}
         }
       }
     }

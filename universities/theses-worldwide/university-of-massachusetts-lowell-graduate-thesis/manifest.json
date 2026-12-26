@@ -1,0 +1,149 @@
+{
+  "id": "university-of-massachusetts-lowell-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "马萨诸塞大学洛厄尔分校学位论文",
+    "en": "University of Massachusetts Lowell Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于马萨诸塞大学洛厄尔分校传统格式硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Massachusetts Lowell traditional-format master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "springer-basic-brackets-no-et-al",
+  "reference": {
+    "label": "UMass Lowell Graduate Academic Catalog, current Dissertation & Thesis Guide and current Library ETD Samples of Thesis and Dissertation Pages",
+    "url": "https://www.uml.edu/catalog/graduate/policies/dissertation-thesis/"
+  },
+  "slotOrder": [
+    "signature_page",
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "additional-references",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the document; recommended abstract limits are master’s 350 words and doctorate 500 words.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Official degree title, e.g. Master of Science in Engineering.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official college name, e.g. College of Engineering.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养专业",
+        "en": "Program"
+      },
+      "description": "Exact degree program or department name.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Conferral date"
+      },
+      "description": "Month and year of degree conferral: May, August, or February (no comma).",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Prior degrees"
+      },
+      "description": "One prior degree per line, with institution and year; e.g. B.S. University Name (2020).",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor’s full name, printed on signature and abstract title pages.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "导师职务",
+        "en": "Supervisor affiliation"
+      },
+      "description": "Full title and affiliation, e.g. Associate Professor, College of Engineering.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "One printed committee member name per line. Signatures must be obtained from the actual signers.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Publication year; defaults to conferral year. Replace the unsigned specimen using the signature page slot.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

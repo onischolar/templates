@@ -78,6 +78,11 @@
   let keys=if meta.keywords_en_list.len()>0{meta.keywords_en_list}else{meta.keywords_list}
   if keys.len()>0{bar([Keywords],keys.join("; "))}
   contacts()
+  {
+  set par(first-line-indent:(amount:18pt,all:true))
+  show heading:set par(first-line-indent:0pt)
+  show figure.caption:set par(first-line-indent:0pt)
+  show table:set par(first-line-indent:0pt)
   for (key,label) in (("introduction","Introduction"),("methods","Experimental"),("results","Results"),("discussion","Discussion")){
     if has(key){let intro-content=slots.at(key)
     let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
@@ -94,6 +99,7 @@
         if it.func()==heading and it.depth==1 { {set heading(numbering:none);it} } else {it}
       }
     } else { heading(numbering:none,label);section-content }}else{heading(numbering:none,label);slots.at(key)}}
+  }
   }
   if (slots.at("bibliography",default:none) not in (none,[],[ ])){heading(numbering:none)[References];render-bib(slots.bibliography)}
   if has("graphical-abstract"){

@@ -49,6 +49,7 @@
   }
   if meta.is_blind or not meta.at("cover_only",default:false){
     if not meta.is_blind{pagebreak()}
+    set par(leading:15.6pt,spacing:15.6pt)
     title()
     if "abstract" in slots{
       block(width:100%,sticky:true,[*Abstract*])
@@ -57,11 +58,11 @@
       if ks.len()>0{block(width:100%,[*Keywords:* #ks.slice(0,calc.min(5,ks.len())).join(", ")])}
     }
     set heading(numbering:"1.1")
-    show heading:set block(above:19pt,below:10pt,sticky:true)
+    show heading:set block(above:43.2pt,below:15.6pt,sticky:true)
     show heading:set text(size:12pt,weight:"bold",fill:blue)
     show heading.where(level:2):set text(weight:"regular",style:"italic")
     show heading.where(level:3):set text(weight:"regular",style:"italic")
-    show heading.where(level:4):it=>block(width:100%,sticky:true,text(it.body,size:12pt,weight:"bold",style:"italic",fill:blue))
+    show heading.where(level:4):set text(size:12pt,weight:"bold",style:"italic",fill:blue)
     set figure(gap:6pt)
     set figure.caption(separator:[. ])
     show figure.where(kind:image):set figure(supplement:[Figure])
@@ -81,10 +82,13 @@
     }
     show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
     set math.equation(numbering:"(1)",number-align:right)
-    slots.body
+    {
+      set par(first-line-indent:(amount:36pt,all:false))
+      slots.body
+    }
     if slots.bibliography!=none and slots.bibliography!=[]{
       heading(numbering:none)[References]
-      render-bib(slots.bibliography,size:12pt,leading:12pt,entry-spacing:12pt,hanging-indent:.5in)
+      render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:15.6pt,hanging-indent:.5in)
     }
     if "appendix" in slots{
       heading(numbering:none)[Appendix]

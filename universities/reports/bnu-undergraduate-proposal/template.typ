@@ -38,17 +38,22 @@
     d
     if natural < min - 12pt {v(min - 12pt - natural)}
   }}
-  let area(label,data,min) = table(
+  let area(label,data,min,prose:false) = table(
     columns:(79pt,1fr),stroke:.42pt,inset:(x:6pt,y:0pt),
     table.cell(align:left+horizon,block(above:0pt,below:0pt,inset:(y:3pt),{set par(first-line-indent:0pt,leading:4pt,spacing:4pt);label})),
     table.cell(align:left+top,breakable:true,block(inset:(y:6pt),above:0pt,below:0pt,
-      within(data,min))))
-  area([选题依据及研究内容（国内、外研究现状，初步设想及突破点；研究目标、预期成果，及可行性论述等）],if s("research")==none {s("body")} else {s("research")},247pt)
-  area([理论和实践意义],s("significance"),132pt)
-  area([论文撰写过程中拟采取的方法和手段],s("methods"),149pt)
+      {
+        if prose {
+          set par(first-line-indent:(amount:2em,all:true),leading:5pt,spacing:5pt,justify:true)
+          within(data,min)
+        } else {within(data,min)}
+      })))
+  area([选题依据及研究内容（国内、外研究现状，初步设想及突破点；研究目标、预期成果，及可行性论述等）],if s("research")==none {s("body")} else {s("research")},247pt,prose:true)
+  area([理论和实践意义],s("significance"),132pt,prose:true)
+  area([论文撰写过程中拟采取的方法和手段],s("methods"),149pt,prose:true)
   if s("research")!=none and s("body")!=none { slots.body }
-  area([论文撰写提纲],s("planned-outline"),80pt)
-  area([计划进度及其内容],s("timing"),80pt)
+  area([论文撰写提纲],s("planned-outline"),80pt,prose:true)
+  area([计划进度及其内容],s("timing"),80pt,prose:true)
   let bib=if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt)
   } else {none}

@@ -144,7 +144,11 @@
   if named and has(s("acknowledgements")) { section([Ringraziamenti],s("acknowledgements")) }
   context if query(heading.where(outlined:true)).len() > 0 { section([Indice], outline(title:none)) }
   pagebreak(weak:true)
-  s("body")
+  let prose(c) = {
+    set par(first-line-indent: (amount: 10mm, all: true))
+    c
+  }
+  prose(s("body"))
   if has(s("appendix")) {
     pagebreak(weak:true)
     appendix.update(true)
@@ -155,7 +159,7 @@
     if not children.any(x => x.func() == heading and x.fields().at("depth",default:x.fields().at("level",default:1)) == 1) {
       heading(level:1)[Appendice]
     }
-    a
+    prose(a)
   }
   if has(s("bibliography")) {
     section([Bibliografia], render-bib(s("bibliography"), size: size, leading: lead), listed:true)

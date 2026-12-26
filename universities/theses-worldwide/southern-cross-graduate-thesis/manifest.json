@@ -1,0 +1,294 @@
+{
+  "id": "southern-cross-graduate-thesis",
+  "name": {
+    "zh": "澳大利亚南十字星大学研究型学位论文",
+    "en": "Southern Cross University Graduate Research Thesis"
+  },
+  "description": {
+    "zh": "适用于南十字星大学研究型硕士、哲学博士及论文成果汇编。OniScholar 社区模板。",
+    "en": "Research master’s, PhD and thesis-incorporating-publications formats at Southern Cross University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate School, Guidelines for a Thesis Incorporating Publications, March 2026, §D; Guidelines for conventional Masters by Thesis and PhD, 2020; HDR Examination Guidelines, March 2026",
+    "url": "https://www.scu.edu.au/graduate-school/forms-and-documents/"
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "acknowledgement-of-country",
+    "publications",
+    "contribution",
+    "other-publications",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "co-authorship",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "options": [
+        "phd",
+        "masters",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "masters": {
+          "zh": "研究型硕士",
+          "en": "Masters by Thesis"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research award"
+        }
+      },
+      "description": "Choose your enrolled award; give its exact name for Masters by Thesis or Other.",
+      "setup": true
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Award title"
+      },
+      "default": "",
+      "description": "Enter the actual award for Masters or Other, e.g. Master of Business (Research).",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "default": "",
+      "description": "Enter the official academic faculty name.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 spacing"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double spacing"
+        }
+      },
+      "description": "Choose 1.5 or double spacing.",
+      "setup": true
+    },
+    "paragraph_style": {
+      "type": "string",
+      "label": {
+        "zh": "段落",
+        "en": "Paragraphs"
+      },
+      "default": "indented",
+      "options": [
+        "spaced",
+        "indented"
+      ],
+      "optionLabels": {
+        "spaced": {
+          "zh": "段间空隙",
+          "en": "Space between paragraphs"
+        },
+        "indented": {
+          "zh": "首行缩进",
+          "en": "First-line indent"
+        }
+      },
+      "description": "Choose a clear paragraph distinction.",
+      "setup": false
+    },
+    "academic_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Academic degrees"
+      },
+      "description": "List your actual prior qualifications, such as BA (Hons), MA.",
+      "default": "",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission for examination, e.g. August 2026.",
+      "default": "",
+      "setup": true
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "description": "Times New Roman from the recent theses, or a faculty-approved sans serif font.",
+      "setup": false
+    },
+    "declaration_text": {
+      "type": "string",
+      "label": {
+        "zh": "原创声明",
+        "en": "Authorship statement"
+      },
+      "description": "Provide your exact true thesis declaration from the Graduate School and sign it; no statement is inferred.",
+      "default": "",
+      "setup": false
+    },
+    "publication_mode": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Thesis format"
+      },
+      "default": "traditional",
+      "options": [
+        "traditional",
+        "publication",
+        "creative"
+      ],
+      "optionLabels": {
+        "traditional": {
+          "zh": "传统研究论文",
+          "en": "Conventional thesis"
+        },
+        "publication": {
+          "zh": "成果汇编",
+          "en": "Thesis incorporating publications"
+        },
+        "creative": {
+          "zh": "创作项目分析",
+          "en": "Creative practice exegesis"
+        }
+      },
+      "description": "Publication includes the declarations and list of publications when supplied.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisory team"
+      },
+      "default": "",
+      "description": "Enter each actual supervisor on a separate line.",
+      "setup": true
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸型",
+        "en": "Paper size"
+      },
+      "default": "a4",
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "us-letter": {
+          "zh": "Letter",
+          "en": "US Letter"
+        }
+      },
+      "description": "Use the paper size approved by your supervisors. A4 and Letter are both seen in deposited theses.",
+      "setup": true
+    },
+    "number_position": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page numbers"
+      },
+      "default": "header",
+      "options": [
+        "header",
+        "footer"
+      ],
+      "optionLabels": {
+        "header": {
+          "zh": "右上",
+          "en": "Upper right"
+        },
+        "footer": {
+          "zh": "右下",
+          "en": "Lower right"
+        }
+      },
+      "description": "Select the approved placement; recent doctoral and masters submissions differ.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "department",
+      "academic_degrees",
+      "supervisors",
+      "declaration_text"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "dedication",
+      "acknowledgement-of-country",
+      "publications",
+      "contribution",
+      "other-publications",
+      "co-authorship"
+    ]
+  }
+}

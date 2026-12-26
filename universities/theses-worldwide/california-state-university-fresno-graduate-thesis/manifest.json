@@ -1,0 +1,183 @@
+{
+  "id": "california-state-university-fresno-graduate-thesis",
+  "name": {
+    "zh": "加州州立大学弗雷斯诺分校硕士论文与教育博士学位论文",
+    "en": "Fresno State Master’s Thesis and Ed.D. Dissertation"
+  },
+  "description": {
+    "zh": "适用于弗雷斯诺州立大学硕士论文（APA章式、普通章式及节式）和教育领导学博士学位论文。OniScholar 社区模板。",
+    "en": "Fresno State master’s theses in APA chapter, chapter or section format, and Educational Leadership Ed.D. dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Fresno State Division of Graduate Studies, 2026 thesis templates (December 2026 APA), 2024 Guidelines for Thesis Preparation",
+    "url": "https://academics.fresnostate.edu/dgs/gssc/thesis/templates.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "endnotes"
+  ],
+  "params": {
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "论文版式",
+        "en": "Layout"
+      },
+      "description": "Select your program’s designated university format.",
+      "default": "APA master’s chapters",
+      "setup": true,
+      "options": [
+        "APA master’s chapters",
+        "Master’s chapters",
+        "Master’s sections",
+        "Ed.D. dissertation"
+      ],
+      "optionLabels": {
+        "APA master’s chapters": {
+          "zh": "APA 硕士章式",
+          "en": "APA master’s chapters"
+        },
+        "Master’s chapters": {
+          "zh": "普通硕士章式",
+          "en": "Master’s chapters"
+        },
+        "Master’s sections": {
+          "zh": "硕士节式",
+          "en": "Master’s sections"
+        },
+        "Ed.D. dissertation": {
+          "zh": "教育博士",
+          "en": "Ed.D. dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the exact master’s degree, e.g. Master of Science. Ed.D. is automatic.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学系",
+        "en": "Department"
+      },
+      "description": "Enter the department name without Department of or Department.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the chair’s name without academic titles. For Ed.D., use Name | Department.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Separate names by semicolons. Each may be Name | Department or affiliation.",
+      "default": "",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "description": "Enter the current dean’s name without academic titles.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Degree date"
+      },
+      "description": "Enter the term’s last month and year, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "原学位",
+        "en": "Prior degrees"
+      },
+      "description": "Ed.D. only. Enter previous degrees and institutions, separated by semicolons.",
+      "default": "",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Ed.D. only. Enter the actual defense date, e.g. May 10, 2027.",
+      "default": "",
+      "setup": false
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Enable only if you elect to register copyright.",
+      "default": false,
+      "setup": false
+    },
+    "authorization": {
+      "type": "string",
+      "label": {
+        "zh": "授权选择",
+        "en": "Reproduction permission"
+      },
+      "description": "Choose your own authorization; no option is marked unless you select one.",
+      "default": "Not selected",
+      "setup": false,
+      "options": [
+        "Not selected",
+        "Grant permission",
+        "Permission required"
+      ],
+      "optionLabels": {
+        "Not selected": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "Grant permission": {
+          "zh": "允许复制",
+          "en": "Grant permission"
+        },
+        "Permission required": {
+          "zh": "须另行授权",
+          "en": "Permission required"
+        }
+      }
+    }
+  }
+}

@@ -131,6 +131,8 @@
  show footnote.entry:set par(first-line-indent:0pt,leading:1.6pt,spacing:1.6pt)
  set math.equation(numbering:"(1)")
  {
+   set par(spacing:linegap+8pt)
+   show heading:set block(above:linegap+8pt,below:linegap+8pt,sticky:true)
    set heading(offset:1,numbering:(..a)=>{
     let n=a.pos().slice(1)
     if n.len()==1{[Chapter #n.first():]}else{numbering("1.1",..n)}

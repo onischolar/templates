@@ -1,0 +1,187 @@
+{
+  "id": "university-of-nebraska-at-omaha-graduate-thesis",
+  "name": {
+    "zh": "内布拉斯加大学奥马哈分校硕士、教育专员与博士学位论文",
+    "en": "University of Nebraska Omaha Thesis, EdS Field Project and Dissertation"
+  },
+  "description": {
+    "zh": "适用于内布拉斯加大学奥马哈分校研究生院硕士论文、教育专员研究项目与博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Nebraska Omaha Graduate Studies theses, EdS field projects and dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UNO Office of Graduate Studies, current Document Formatting Instructions and official title/abstract sample PDFs",
+    "url": "https://www.unomaha.edu/office-of-graduate-studies/current-students/thesis-dissertation-support.php"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose graduate thesis, EdS field project, or doctoral dissertation.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "field-project",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士",
+          "en": "Thesis"
+        },
+        "field-project": {
+          "zh": "教育专员",
+          "en": "EdS field project"
+        },
+        "dissertation": {
+          "zh": "博士",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree name, e.g. Doctor of Education.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Full official department or school name, e.g. Department of Sociology & Anthropology.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Doctoral major as listed in the graduate program.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full supervisor name and honorific, e.g. Dr. Jane Tan.",
+      "default": "",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Date"
+      },
+      "description": "Month and year of defense or graduation, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Enter one supervisory committee member per line.",
+      "default": "",
+      "setup": false
+    },
+    "degree_abbrev": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Degree abbreviation for the abstract, e.g. MA or PhD.",
+      "default": "",
+      "setup": false
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Graduation year for the abstract, e.g. 2027.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional copyright page year; leave blank to omit the page.",
+      "default": "",
+      "setup": false
+    },
+    "chapter_scheme": {
+      "type": "string",
+      "label": {
+        "zh": "章标题编号",
+        "en": "Chapter numbering"
+      },
+      "description": "Choose chapter numbers if your department requires them.",
+      "default": "none",
+      "setup": false,
+      "options": [
+        "none",
+        "numbered"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "numbered": {
+          "zh": "数字编号",
+          "en": "Numbered"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "funding",
+    "abbreviations",
+    "multimedia",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

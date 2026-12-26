@@ -147,7 +147,13 @@
   show figure.caption.where(position: top): set block(sticky: true)
   show figure: set block(above: leading, below: leading)
   set math.equation(numbering: "(1)", supplement: [Ecuación])
-  slot("body")
+  {
+    set par(first-line-indent: (amount: 1cm, all: true))
+    show table.cell: set par(first-line-indent: 0pt, spacing: leading)
+    show footnote.entry: set par(first-line-indent: 0pt)
+    show heading: set block(above: leading + pitch / 2, below: leading, sticky: true)
+    slot("body")
+  }
   if filled("bibliography") or slots.at("bib_entries", default: ()).len() > 0 {
     next()
     unnum([Referencias], outlined: true)

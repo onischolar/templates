@@ -1,0 +1,263 @@
+{
+  "id": "northumbria-graduate-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "name": {
+    "zh": "诺森比亚大学学位论文",
+    "en": "Northumbria University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于诺森比亚大学哲学硕士、哲学博士及专业博士学位论文。OniScholar 社区模板。",
+    "en": "For Northumbria University MPhil, PhD and professional doctorate theses and portfolios. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Submitting for Examination: Guidance for Research Degree Students and Supervisors, updated September 2021, Annexes A and B (current public guide)",
+    "url": "https://www.northumbria.ac.uk/-/media/services/academic-registry/graduate-school/submission-guidance-for-students-and-supervisors.pdf?modified=20211008175837"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "abstract",
+    "accompanying-material",
+    "preface",
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "body",
+    "appendix",
+    "glossary",
+    "bibliography",
+    "further-reading",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the award.",
+      "setup": true,
+      "default": "PhD",
+      "options": [
+        "PhD",
+        "MPhil",
+        "Professional Doctorate"
+      ],
+      "optionLabels": {
+        "PhD": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "MPhil": {
+          "zh": "哲学硕士",
+          "en": "MPhil"
+        },
+        "Professional Doctorate": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate"
+        }
+      }
+    },
+    "professional_award": {
+      "type": "string",
+      "label": {
+        "zh": "专业博士学位",
+        "en": "Professional doctorate award"
+      },
+      "description": "Enter your full professional doctorate award, e.g. Doctor of Business Administration.",
+      "setup": false
+    },
+    "professional_short": {
+      "type": "string",
+      "label": {
+        "zh": "专业博士简称",
+        "en": "Professional doctorate abbreviation"
+      },
+      "description": "Enter the degree abbreviation for the cover, e.g. DBA.",
+      "setup": false
+    },
+    "work_type": {
+      "type": "string",
+      "label": {
+        "zh": "专业博士稿件类型",
+        "en": "Professional doctorate format"
+      },
+      "description": "Choose thesis or portfolio for a professional doctorate only.",
+      "setup": false,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "portfolio"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "thesis"
+        },
+        "portfolio": {
+          "zh": "作品集",
+          "en": "portfolio"
+        }
+      }
+    },
+    "cover_name": {
+      "type": "string",
+      "label": {
+        "zh": "封面姓名",
+        "en": "Cover name"
+      },
+      "description": "Enter initials and surname as approved, e.g. J P Brown. Defaults to the full name.",
+      "setup": false
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "资格称号",
+        "en": "Qualifications"
+      },
+      "description": "Optional qualifications or distinctions following the name.",
+      "setup": false
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "School or faculty"
+      },
+      "description": "Enter the full school or faculty where the research was carried out.",
+      "setup": true
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作单位",
+        "en": "Collaborating institution"
+      },
+      "description": "Name any collaborating organisation, if applicable.",
+      "setup": false
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "提交月份",
+        "en": "Submission month"
+      },
+      "description": "Enter the submission month, e.g. September.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Enter the submission year, e.g. 2026.",
+      "setup": true
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Select one of the specified fonts.",
+      "setup": true,
+      "default": "arial",
+      "options": [
+        "arial",
+        "serif"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "arial"
+        },
+        "serif": {
+          "zh": "Times New Roman",
+          "en": "serif"
+        }
+      }
+    },
+    "size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Select 11 or 12 point.",
+      "setup": true,
+      "default": "12",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 pt",
+          "en": "11"
+        },
+        "12": {
+          "zh": "12 pt",
+          "en": "12"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Select one-and-a-half or double.",
+      "setup": true,
+      "default": "double",
+      "options": [
+        "1.5",
+        "double"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "double"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter the actual thesis word count excluding references, footnotes and appendices.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the actual date of your declaration; supply declaration text and any signature yourself.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "cover_name",
+      "qualifications",
+      "declaration_date",
+      "word_count"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  },
+  "class": "thesis"
+}

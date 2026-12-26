@@ -1,0 +1,264 @@
+{
+  "id": "washington-state-university-graduate-thesis",
+  "name": {
+    "zh": "华盛顿州立大学学位论文",
+    "en": "Washington State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于华盛顿州立大学硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at Washington State University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "WSU Graduate School ETD Formatting Guidelines, 15 January 2026, v1.3",
+    "url": "https://gradschool.wsu.edu/documents/2014/12/dissertation-and-thesis-submission-guidelines.pdf/"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "acronyms",
+    "symbols",
+    "dedication",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the official registered degree.",
+      "default": "Doctor of Philosophy",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Doctor of Education",
+        "Master of Science",
+        "Master of Arts",
+        "Master of Fine Arts",
+        "Master of Education",
+        "Other master's degree",
+        "Other doctoral degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other master's degree": {
+          "zh": "其他硕士学位",
+          "en": "Other master's degree"
+        },
+        "Other doctoral degree": {
+          "zh": "其他博士学位",
+          "en": "Other doctoral degree"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter the full registered degree when choosing Other.",
+      "default": "",
+      "setup": false
+    },
+    "degree_abbreviation": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Enter the official abbreviation only when different from the degree selection, e.g., M.B.A.",
+      "default": "",
+      "setup": false
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学科",
+        "en": "Master’s discipline"
+      },
+      "description": "For master’s theses only, enter the registered field following IN, e.g., Chemistry.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Degree-granting unit"
+      },
+      "description": "Enter the full department or school name.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month and year"
+      },
+      "description": "Enter the month and year of graduation, e.g., May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter full faculty name | highest degree, e.g., Alex Morgan | Ph.D.",
+      "default": "",
+      "setup": true
+    },
+    "committee_cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席",
+        "en": "Committee co-chair"
+      },
+      "description": "Enter full name | highest degree if there is a co-chair.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Other committee members"
+      },
+      "description": "Enter each full name | highest degree; separate members with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "include_copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright statement"
+      },
+      "description": "Show the optional copyright statement on the title page.",
+      "default": false,
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the year if copyright is included, e.g., 2027.",
+      "default": "",
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "description": "Choose a consistent professional size permitted by the guidelines.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Use one professional family throughout.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body line spacing"
+      },
+      "description": "Choose 1.5 or double throughout abstract, acknowledgements, dedication and body.",
+      "default": "2.0",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2.0"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2.0": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  }
+}

@@ -26,7 +26,7 @@
   let lead = pitch - size
   let next() = pagebreak(weak: true)
   set document(title: meta.title, author: names)
-  set page(paper: if doctoral { "us-letter" } else { "a4" }, margin: (x: if bachelor or doctoral { 30mm } else { 25mm }, y: 25mm), numbering: none, header: none)
+  set page(paper: "a4", margin: (x: if bachelor or doctoral { 30mm } else { 25mm }, y: 25mm), numbering: none, header: none)
   set text(font: font, size: size, lang: "es", region: "ES", fill: black, top-edge: 1em, bottom-edge: 0pt)
   set par(leading: lead, spacing: lead, justify: true)
   show link: set text(fill: black)

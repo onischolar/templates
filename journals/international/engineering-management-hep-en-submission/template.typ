@@ -43,7 +43,7 @@
   if has(abs){band("Abstract");abs;parbreak()}
   if get("keywords_list",d:()).len()>0{[#strong[Keywords:] #get("keywords_list",d:()).join("; ")];parbreak()}
   set heading(numbering:"1.1")
-  show heading:k=>block(width:100%,above:10pt,below:4pt,sticky:true,strong([#if k.numbering!=none{counter(heading).display(k.numbering);h(.5em)}#k.body]))
+  show heading:k=>block(width:100%,above:if k.level<=2{15pt}else{lead},below:lead,sticky:true,strong([#if k.numbering!=none{counter(heading).display(k.numbering);h(.5em)}#k.body]))
   show ref:r=>context{let e=r.element;if e!=none and e.func()==heading and e.numbering==none{link(e.location(),e.body)}else{r}}
   set math.equation(numbering:"(1)",number-align:right)
   set figure(placement:none,gap:5pt)
@@ -68,7 +68,10 @@
       parts.footnotes
     })
   }
-  slots.body
+  {
+    set par(first-line-indent:(amount:14.2pt,all:true))
+    slots.body
+  }
   let ack=slots.at("acknowledgements",default:none)
   if not blind and has(ack){band("Acknowledgements");ack;parbreak()}
   let ds=if blind{()}else{(

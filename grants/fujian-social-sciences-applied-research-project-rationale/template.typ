@@ -21,9 +21,16 @@
   set page(paper:"a4",margin:(left:45.7pt,right:45.6pt,top:56.7pt,bottom:56.7pt),header:none,footer:none)
   set text(font:song,size:12pt,lang:"zh",fill:black,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:8pt,spacing:8pt,justify:false)
+  let prose(c)={
+    set par(first-line-indent: (amount: 2em, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  }
   set table(align:left+top)
   show heading:set text(font:hei,size:12pt)
-  show heading:set block(sticky:true,above:8pt,below:8pt)
+  show heading:set block(sticky:true,above:12.0pt,below:8pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
   show figure.where(kind:table):it=>{show figure.caption:cap=>block(sticky:true,breakable:false,cap);it}
@@ -54,7 +61,7 @@
       for (n,t,b,k) in rows {
         if has(k){
           heading([#n\[#t\]],level:1,numbering:none,outlined:false)
-          if k=="bibliography"{render-bib(get(k),size:12pt,leading:8pt)}else{get(k);parbreak()}
+          if k=="bibliography"{render-bib(get(k),size:12pt,leading:8pt)}else{prose(get(k));parbreak()}
         } else {
           pad(left:21.6pt,[#strong([#n\[#t\]])  #b]);parbreak()
         }

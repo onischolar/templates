@@ -92,7 +92,7 @@
       context{
         let rows=query(heading).filter(h=>h.outlined and h.level <= 2)
         let split=int(calc.ceil(rows.len()/2))
-        let column(list)=list.map(hd=>block(above:0pt,below:0pt,
+        let column(list)=list.map(hd=>block(above:if hd.level==1{4pt}else{6pt},below:0pt,
           link(hd.location(),pad(left:(hd.level - 1)*12pt,no-indent({
             set text(size:if hd.level==1{14pt}else{12pt})
             box(label(hd));h(3pt);box(width:1fr,repeat[.]);h(3pt);text(str(folio(hd.location())),size:12pt)

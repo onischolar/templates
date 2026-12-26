@@ -12,7 +12,7 @@
   set par(first-line-indent: 0pt, justify: false, leading: 3pt, spacing: 3pt)
   set heading(numbering: none)
   show heading: set text(size: 11pt, weight: "bold")
-  show heading: set block(above: 3pt, below: 3pt, sticky: true)
+  show heading: set block(above: 9pt, below: 3pt, sticky: true)
   set table(align: left + top, stroke: (_, y) => (top: if y == 0 { .9pt }, bottom: if y == 0 { .5pt }))
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: table): set block(breakable: true)
@@ -22,7 +22,14 @@
     if it.placement == none { set block(above: gap, below: gap);it }
     else { set place(clearance: calc.max(gap.to-absolute(), place.clearance.to-absolute())); it }
   }
-  let section(label, body, depth: 1) = if present(body) { heading(level: depth, label); body }
+  let prose(c) = {
+    set par(spacing: 9pt)
+    show table.cell: set par(spacing: 3pt)
+    show figure.caption: set par(spacing: 3pt)
+    show footnote.entry: set par(spacing: 3pt)
+    c
+  }
+  let section(label, body, depth: 1) = if present(body) { heading(level: depth, label); prose(body) }
   if title != "" { block(above: 0pt, below: 6pt, sticky: true, text(size: 15pt, weight: "bold", title)) }
   section([1. Abstract], value("abstract"))
   if keywords.len() > 0 { parbreak(); [#strong[Keywords:] #keywords.join("; ")] }
@@ -30,7 +37,7 @@
   section([3. State of the Art and Research Gap], value("research-gap"))
   if present(value("body")) or present(value("timeline")) {
     heading[4. Research Plan, Methods, and Timeframe]
-    value("body")
+    prose(value("body"))
     section([Milestones and Timeframe], value("timeline"), depth: 2)
   }
   section([5. Expected Results and Follow-up], value("follow-up"))

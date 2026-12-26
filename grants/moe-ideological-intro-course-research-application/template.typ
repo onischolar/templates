@@ -16,9 +16,16 @@
   let label(k,v)=pad(left:72pt,right:64pt,grid(columns:(106pt,1fr),align:left+horizon,
     t(k,n:16pt,f:zh-fangsong),block(width:100%,stroke:(bottom:.55pt),inset:(bottom:1.5pt),
       t(if v==""{[ ]}else{v},n:16pt,f:zh-fangsong))))
+  let prose(c)=if has(c) {
+    set par(first-line-indent: (amount: 21pt, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  } else { c }
   let frame(k,x,min:0pt)=block(width:100%,stroke:.55pt,breakable:true,inset:(x:6pt,y:7pt),above:11pt,below:0pt,{
     block(sticky:true,below:8pt,t(k))
-    if min > 0pt{context{let hd=measure(block(width:444pt,x)).height;x;if hd < min{v(min - hd)}}}else{x}
+    if min > 0pt{context{let hd=measure(block(width:444pt,prose(x))).height;prose(x);if hd < min{v(min - hd)}}}else{prose(x)}
   })
   let information=pv("applicant_info").split("｜")
   let assigned=rows("member_data",hidden:true)
@@ -30,7 +37,7 @@
   set text(font:zh-serif,lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   set par(leading:9pt,spacing:9pt,justify:true)
   set heading(numbering:"1.1")
-  show heading:set block(sticky:true,above:9pt,below:9pt)
+  show heading:set block(sticky:true,above:13pt,below:9pt)
   show figure:set block(above:19.5pt,below:19.5pt)
   show figure.where(kind:table):set figure.caption(position:top)
   set figure(gap:6pt)

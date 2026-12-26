@@ -1,0 +1,216 @@
+{
+  "id": "university-of-wyoming-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "怀俄明大学学位论文",
+    "en": "University of Wyoming Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于怀俄明大学Plan A硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Plan A master’s theses and doctoral dissertations at the University of Wyoming. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Revised Spring 2020 Thesis and Dissertation Guide with Fall 2026 accessibility update, official preliminary pages",
+    "url": "https://www.uwyo.edu/registrar/_files/docs/thesis-dissertation-guide.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Master’s Plan A thesis or doctoral dissertation.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Full degree title in title case (e.g. Master of Science).",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department, division, or graduate program name.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Full major in title case.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月份",
+        "en": "Graduation month"
+      },
+      "description": "Intended graduation month, not defense date.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Four-digit graduation year.",
+      "default": "",
+      "setup": true
+    },
+    "abstract_author": {
+      "type": "string",
+      "label": {
+        "zh": "摘要姓名",
+        "en": "Abstract author"
+      },
+      "description": "Surname first (e.g. Example, Jane A.); keep punctuation and spelling exact.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Actual defense date (e.g. December 15, 2026); do not enter a future unapproved date.",
+      "default": "",
+      "setup": false
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Full name only.",
+      "default": "",
+      "setup": false
+    },
+    "outside_member": {
+      "type": "string",
+      "label": {
+        "zh": "校外委员",
+        "en": "Outside member"
+      },
+      "description": "Full name only.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会其他成员",
+        "en": "Other committee members"
+      },
+      "description": "Names separated by semicolons.",
+      "default": "",
+      "setup": false
+    },
+    "unit_head": {
+      "type": "string",
+      "label": {
+        "zh": "院系负责人",
+        "en": "Department or program head"
+      },
+      "description": "Name and official title, followed by department, division, or program.",
+      "default": "",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "College dean or provost"
+      },
+      "description": "Name and official title (e.g. Jane Example, Dean, College of Education).",
+      "default": "",
+      "setup": false
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Optional separate copyright page.",
+      "default": "no",
+      "setup": true,
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "包含",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "不包含",
+          "en": "Omit"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateParams": [
+      "abstract_author",
+      "defense_date",
+      "committee_chair",
+      "outside_member",
+      "committee",
+      "unit_head",
+      "dean"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "approval"
+    ]
+  },
+  "slotOrder": [
+    "approval",
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

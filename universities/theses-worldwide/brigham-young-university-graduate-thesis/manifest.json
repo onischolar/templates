@@ -1,0 +1,184 @@
+{
+  "id": "brigham-young-university-graduate-thesis",
+  "name": {
+    "zh": "杨百翰大学硕博学位论文",
+    "en": "Brigham Young University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于杨百翰大学研究生硕士论文和博士学位论文的通用校级封面与前置页及标准正文版式。OniScholar 社区模板。",
+    "en": "BYU master’s theses and doctoral dissertations, with the university-wide front matter and default body layout. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "BYU Graduate Studies ETD Instructions, 2026 title and preliminary page templates",
+    "url": "https://gradstudies.byu.edu/academics/etd-instructions"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "ai-disclosure",
+    "structure",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "endnotes"
+  ],
+  "params": {
+    "genre": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose the university-approved document type.",
+      "default": "Thesis",
+      "setup": true,
+      "options": [
+        "Thesis",
+        "Dissertation"
+      ],
+      "optionLabels": {
+        "Thesis": {
+          "zh": "硕士学位论文",
+          "en": "Thesis"
+        },
+        "Dissertation": {
+          "zh": "博士学位论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the official degree, e.g. Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the official department name without a repeated Department of prefix.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the chair’s name without Dr. or degree suffixes.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter the remaining committee members separated by semicolons; omit titles.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the four-digit graduation year, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "body_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body spacing"
+      },
+      "description": "Select the spacing required by your college or department.",
+      "default": "Double",
+      "setup": true,
+      "options": [
+        "Double",
+        "1.5 lines",
+        "Single"
+      ],
+      "optionLabels": {
+        "Double": {
+          "zh": "双倍行距",
+          "en": "Double spacing"
+        },
+        "1.5 lines": {
+          "zh": "1.5倍行距",
+          "en": "1.5 line spacing"
+        },
+        "Single": {
+          "zh": "单倍行距",
+          "en": "Single spacing"
+        }
+      }
+    },
+    "paragraph_style": {
+      "type": "string",
+      "label": {
+        "zh": "段落样式",
+        "en": "Paragraph style"
+      },
+      "description": "Select your college’s paragraph style.",
+      "default": "Indent",
+      "setup": false,
+      "options": [
+        "Indent",
+        "Paragraph spacing"
+      ],
+      "optionLabels": {
+        "Indent": {
+          "zh": "段首缩进",
+          "en": "First-line indent"
+        },
+        "Paragraph spacing": {
+          "zh": "段间距",
+          "en": "Paragraph spacing"
+        }
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Use the style required by your college. Default follows the university example.",
+      "default": "Numbered",
+      "setup": false,
+      "options": [
+        "Numbered",
+        "Unnumbered"
+      ],
+      "optionLabels": {
+        "Numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "Unnumbered": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      }
+    }
+  }
+}

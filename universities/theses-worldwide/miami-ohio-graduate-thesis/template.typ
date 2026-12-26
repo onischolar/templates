@@ -126,6 +126,8 @@
  set math.equation(numbering:"(1)")
  let first=counter("miami-ohio-chapter")
  {
+  set par(first-line-indent:36pt)
+  show heading:set block(above:lead+6pt,below:lead,sticky:true)
   show heading.where(level:1): e=>{
     first.step()
     context {if first.get().first()>1 {next()};e}
@@ -138,6 +140,8 @@
    render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead,hanging-indent:36pt)
  }
  if has("appendix"){
+   set par(first-line-indent:36pt)
+   show heading:set block(above:lead+6pt,below:lead,sticky:true)
    next()
    let c=s("appendix")
    let nodes=if c.has("children"){c.children}else{(c,)}

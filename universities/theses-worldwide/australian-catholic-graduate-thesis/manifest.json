@@ -1,0 +1,308 @@
+{
+  "id": "australian-catholic-graduate-thesis",
+  "name": {
+    "zh": "澳大利亚天主教大学研究型学位论文",
+    "en": "Australian Catholic University HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于澳大利亚天主教大学研究型硕士、哲学博士及专业博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s, PhD and professional doctoral theses at Australian Catholic University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "HDR Thesis Presentation Guideline, effective 19 Dec 2023 through 31 Dec 2026, §5 and §12; approved Thesis Presentation Guidelines effective 1 Jan 2027, Part I; official HDR sample title page",
+    "url": "https://policy.acu.edu.au/document/view.php?id=298"
+  },
+  "slotOrder": [
+    "declaration",
+    "gen-ai-statement",
+    "contribution",
+    "acknowledgements",
+    "dedication",
+    "publications",
+    "abbreviations",
+    "abstract",
+    "body",
+    "bibliography",
+    "research-portfolio",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "options": [
+        "phd",
+        "mphil",
+        "edd",
+        "dmin",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "MPhil"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "EdD"
+        },
+        "dmin": {
+          "zh": "神学实践博士",
+          "en": "DMin"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research award"
+        }
+      },
+      "description": "Select your enrolled research award, including professional degrees.",
+      "setup": true
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Award title"
+      },
+      "default": "",
+      "description": "Give the exact professional master’s or other research award when selecting Other.",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "default": "",
+      "description": "Official department or research unit name.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "default": "",
+      "description": "Faculty name, if applicable.",
+      "setup": false
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 spacing"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double spacing"
+        }
+      },
+      "description": "Choose 1.5 or double spacing.",
+      "setup": true
+    },
+    "paragraph_style": {
+      "type": "string",
+      "label": {
+        "zh": "段落",
+        "en": "Paragraphs"
+      },
+      "default": "spaced",
+      "options": [
+        "spaced",
+        "indented"
+      ],
+      "optionLabels": {
+        "spaced": {
+          "zh": "段间空隙",
+          "en": "Space between paragraphs"
+        },
+        "indented": {
+          "zh": "首行缩进",
+          "en": "First-line indent"
+        }
+      },
+      "description": "Choose a clear paragraph distinction.",
+      "setup": true
+    },
+    "bib_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Bibliography heading"
+      },
+      "default": "references",
+      "options": [
+        "references",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "References",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "Bibliography",
+          "en": "Bibliography"
+        }
+      },
+      "description": "Select the bibliography heading for your discipline.",
+      "setup": false
+    },
+    "academic_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Academic degrees"
+      },
+      "description": "List your actual prior qualifications, such as BA (Hons), MA.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "The submission date shown on the title page, e.g. March 2027.",
+      "default": "",
+      "setup": true
+    },
+    "fulfilment": {
+      "type": "string",
+      "label": {
+        "zh": "提交类型",
+        "en": "Fulfilment"
+      },
+      "default": "total",
+      "options": [
+        "total",
+        "partial"
+      ],
+      "optionLabels": {
+        "total": {
+          "zh": "全部",
+          "en": "Total"
+        },
+        "partial": {
+          "zh": "部分",
+          "en": "Partial"
+        }
+      },
+      "description": "Choose total or partial fulfilment of the degree requirements.",
+      "setup": true
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "description": "Choose the 12-point family appropriate to your discipline.",
+      "setup": true
+    },
+    "rtp_statement": {
+      "type": "string",
+      "label": {
+        "zh": "RTP资助声明",
+        "en": "RTP acknowledgement"
+      },
+      "description": "If supported by RTP, provide your accurate funding acknowledgement and DOI 10.82133/C42F-K220.",
+      "default": "",
+      "setup": false
+    },
+    "declaration_text": {
+      "type": "string",
+      "label": {
+        "zh": "原创声明",
+        "en": "Authorship statement"
+      },
+      "description": "Paste and sign the actual official wording, clause 56 (2026) or clause 39 (2027, includes GenAI).",
+      "default": "",
+      "setup": false
+    },
+    "publication_mode": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Thesis format"
+      },
+      "default": "traditional",
+      "options": [
+        "traditional",
+        "publication"
+      ],
+      "optionLabels": {
+        "traditional": {
+          "zh": "传统研究论文",
+          "en": "Traditional"
+        },
+        "publication": {
+          "zh": "成果汇编",
+          "en": "PhD with Publication"
+        }
+      },
+      "description": "Use Publication for the mandatory list and research portfolio appendix.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "department",
+      "faculty",
+      "academic_degrees",
+      "rtp_statement",
+      "declaration_text"
+    ],
+    "privateSlots": [
+      "declaration",
+      "gen-ai-statement",
+      "contribution",
+      "dedication",
+      "acknowledgements",
+      "publications",
+      "research-portfolio"
+    ]
+  }
+}

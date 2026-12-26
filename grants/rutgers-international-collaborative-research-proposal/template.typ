@@ -26,18 +26,28 @@
     if it.placement == none { block(above: gap, below: gap, it) }
     else { set place(clearance: calc.max(gap.to-absolute(), place.clearance.to-absolute())); it }
   }
+  let narrative(k) = {
+    set par(first-line-indent: (amount: 22pt, all: false))
+    show heading: set block(above: 10pt)
+    s(k)
+  }
   let section(t, c) = { heading(level: 1, t); c }
-  let subsection(t, c) = { if c != [] { heading(level: 2, t); c } }
+  let subsection(t, c) = { if c != [] {
+    heading(level: 2, t)
+    set par(first-line-indent: (amount: 22pt, all: false))
+    show heading: set block(above: 10pt)
+    c
+  } }
   block(above: 0pt, below: 10pt, sticky: true, text(size: 14pt, weight: "bold", title))
-  section([Statement of Need], s("background"))
-  section([Specific Project Objectives], s("specific-aims"))
+  section([Statement of Need], narrative("background"))
+  section([Specific Project Objectives], narrative("specific-aims"))
   section([Project Design], {
-    s("body")
+    narrative("body")
     subsection([Timeline and Activities], s("timeline"))
     subsection([Evaluation and Success Measures], s("evaluation"))
   })
   section([Potential for Beneficial Partnership], {
-    s("partnership")
+    narrative("partnership")
     for a in team {
       let units = affiliations(a)
       let role = a.at("role", default: "")
@@ -47,9 +57,9 @@
         if filled(role) { [: #role] }
       })
     }
-    if not blind { s("partner-roles") }
+    if not blind { narrative("partner-roles") }
   })
-  section([Sustainability Plans], s("sustainability"))
+  section([Sustainability Plans], narrative("sustainability"))
   if (slots.at("bibliography", default: none) not in (none, [], [ ])) {
     section([References], render-bib(s("bibliography"), size: 11pt, leading: 3pt, entry-spacing: 3pt, hanging-indent: 0.5in))
   }

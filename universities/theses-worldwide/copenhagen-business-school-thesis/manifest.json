@@ -1,0 +1,210 @@
+{
+  "id": "copenhagen-business-school-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "哥本哈根商学院本科与硕士论文",
+    "en": "Copenhagen Business School Bachelor and Master Thesis"
+  },
+  "description": {
+    "zh": "适用于哥本哈根商学院本科、硕士和专业硕士的丹麦语及英语学位论文。OniScholar 社区模板。",
+    "en": "Bachelor's, master's and professional master's theses at Copenhagen Business School in Danish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "CBS 2026/2027 Programme Regulations: BSc HA(it.), MSc Business Administration and Data Science, MSc Finance and Investments and Master in Business Development; official 2025 thesis samples",
+    "url": "https://studieordninger.cbs.dk/2026/kan/1369"
+  },
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the thesis or final project type.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "executive"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor project"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master thesis"
+        },
+        "executive": {
+          "zh": "专业硕士",
+          "en": "Executive master project"
+        }
+      },
+      "default": "master"
+    },
+    "thesis_language": {
+      "type": "string",
+      "label": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "description": "Select the manuscript language.",
+      "setup": true,
+      "options": [
+        "en",
+        "da"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "da": {
+          "zh": "丹麦语",
+          "en": "Danish"
+        }
+      },
+      "default": "en"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Official study programme name.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor name and title.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Actual date of submission, e.g. 15 May 2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false
+    },
+    "student_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student IDs"
+      },
+      "description": "Student IDs in author order; use Programme rules for official identification.",
+      "setup": false
+    },
+    "characters": {
+      "type": "string",
+      "label": {
+        "zh": "字符数",
+        "en": "Characters"
+      },
+      "description": "Manually enter assessed text characters including spaces. Follow the 2,275 characters per page average rule.",
+      "setup": false
+    },
+    "standard_pages": {
+      "type": "string",
+      "label": {
+        "zh": "标准页数",
+        "en": "Standard pages"
+      },
+      "description": "Manually enter the standard-page total for your programme; front page, references and appendices are excluded.",
+      "setup": false
+    },
+    "physical_pages": {
+      "type": "string",
+      "label": {
+        "zh": "实际页数",
+        "en": "Physical pages"
+      },
+      "description": "Manually enter the page total for your programme.",
+      "setup": false
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Heading numbers"
+      },
+      "description": "Choose numbered or unnumbered academic sections.",
+      "setup": false,
+      "options": [
+        "numbered",
+        "plain"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "plain": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "numbered"
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Lists"
+      },
+      "description": "Optional lists of figures and tables.",
+      "setup": false,
+      "options": [
+        "none",
+        "both"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "both": {
+          "zh": "图表目录",
+          "en": "Figures and tables"
+        }
+      },
+      "default": "none"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-da",
+    "acknowledgements",
+    "ai-statement",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ai-statement"
+    ]
+  }
+}

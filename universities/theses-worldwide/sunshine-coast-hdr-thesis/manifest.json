@@ -1,0 +1,344 @@
+{
+  "id": "sunshine-coast-hdr-thesis",
+  "name": {
+    "zh": "澳大利亚阳光海岸大学研究型学位论文",
+    "en": "University of the Sunshine Coast HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于阳光海岸大学研究型硕士、博士及成果汇编学位论文。OniScholar 社区模板。",
+    "en": "Research master’s, PhD, and thesis-with-manuscripts formats at the University of the Sunshine Coast. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Higher Degree by Research Thesis Format Guidelines, amended 14 Nov 2025 (Active), §§4.1–4.3; official UniSC thesis Word template",
+    "url": "https://www.unisc.edu.au/about/policies-and-procedures/higher-degree-by-research-thesis-format-guidelines"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "declaration",
+    "gen-ai-statement",
+    "publications",
+    "submitted-manuscripts",
+    "other-publications",
+    "contribution",
+    "previous-degree",
+    "ethics",
+    "acknowledgements",
+    "dedication",
+    "financial-support",
+    "anzsrc",
+    "for-classification",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "options": [
+        "phd",
+        "mphil",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "MPhil"
+        },
+        "other": {
+          "zh": "其他学位",
+          "en": "Other award"
+        }
+      },
+      "description": "Select your enrolled research degree.",
+      "setup": true
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Award title"
+      },
+      "default": "",
+      "description": "Give the exact professional master’s or other research award when selecting Other.",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Enrolling school"
+      },
+      "default": "",
+      "description": "Enter the exact enrolling school. Other research centres go in the separate field.",
+      "setup": true
+    },
+    "paragraph_style": {
+      "type": "string",
+      "label": {
+        "zh": "段落",
+        "en": "Paragraphs"
+      },
+      "default": "spaced",
+      "options": [
+        "spaced",
+        "indented"
+      ],
+      "optionLabels": {
+        "spaced": {
+          "zh": "段间空隙",
+          "en": "Space between paragraphs"
+        },
+        "indented": {
+          "zh": "首行缩进",
+          "en": "First-line indent"
+        }
+      },
+      "description": "Choose a clear paragraph distinction.",
+      "setup": true
+    },
+    "academic_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Academic degrees"
+      },
+      "description": "List your actual prior qualifications, such as BA (Hons), MA.",
+      "default": "",
+      "setup": true
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "default": "sans",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "description": "Arial, as used in the official Word sample, or a legible serif font per discipline.",
+      "setup": true
+    },
+    "declaration_text": {
+      "type": "string",
+      "label": {
+        "zh": "原创声明",
+        "en": "Authorship statement"
+      },
+      "description": "Paste the exact official Declaration of originality by author; do not amend the wording. Only supply a truthful declaration.",
+      "default": "",
+      "setup": false
+    },
+    "publication_mode": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Thesis format"
+      },
+      "default": "traditional",
+      "options": [
+        "traditional",
+        "publication",
+        "creative"
+      ],
+      "optionLabels": {
+        "traditional": {
+          "zh": "传统研究论文",
+          "en": "Traditional"
+        },
+        "publication": {
+          "zh": "成果汇编",
+          "en": "Thesis with manuscripts"
+        },
+        "creative": {
+          "zh": "创作项目分析",
+          "en": "Creative project exegesis"
+        }
+      },
+      "description": "Choose the approved thesis structure. Creative uses the written exegesis.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Year"
+      },
+      "default": "",
+      "description": "Submission year; do not include a month or day.",
+      "setup": true
+    },
+    "research_centre": {
+      "type": "string",
+      "label": {
+        "zh": "研究中心",
+        "en": "Research centre"
+      },
+      "default": "",
+      "description": "Optional research centre, printed below the enrolling school.",
+      "setup": false
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "封面校徽",
+        "en": "Cover mark"
+      },
+      "default": "none",
+      "options": [
+        "none",
+        "provided"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "provided": {
+          "zh": "自供授权图",
+          "en": "My authorised image"
+        }
+      },
+      "description": "For final submission supply the authorised UniSC logo in the Cover logo slot, proportionately sized; no other logo.",
+      "setup": true
+    },
+    "gen_ai_note": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI声明",
+        "en": "Generative AI statement"
+      },
+      "default": "",
+      "description": "State actual use; if none, enter the official no-use wording. Otherwise fill the GenAI slot with chapter-by-chapter details.",
+      "setup": false
+    },
+    "published_note": {
+      "type": "string",
+      "label": {
+        "zh": "已发表成果",
+        "en": "Published works"
+      },
+      "default": "",
+      "description": "Enter the truthful citations, or the required No publications included. statement.",
+      "setup": false
+    },
+    "submitted_note": {
+      "type": "string",
+      "label": {
+        "zh": "投稿中成果",
+        "en": "Submitted manuscripts"
+      },
+      "default": "",
+      "description": "Enter actual submitted manuscripts or the required no-submissions wording.",
+      "setup": false
+    },
+    "other_publications_note": {
+      "type": "string",
+      "label": {
+        "zh": "其他成果",
+        "en": "Other publications"
+      },
+      "default": "",
+      "description": "Enter all relevant outputs or the required no-other-publications wording.",
+      "setup": false
+    },
+    "contribution_note": {
+      "type": "string",
+      "label": {
+        "zh": "他人贡献",
+        "en": "Other contributions"
+      },
+      "default": "",
+      "description": "Describe actual contributions or state No contributions by others.",
+      "setup": false
+    },
+    "previous_degree_note": {
+      "type": "string",
+      "label": {
+        "zh": "前学位成果",
+        "en": "Previous degree work"
+      },
+      "default": "",
+      "description": "Identify approved previous-award material, or supply the official no-work statement.",
+      "setup": false
+    },
+    "ethics_note": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics"
+      },
+      "default": "",
+      "description": "Give actual committee/approval number or the required no human or animal subjects statement.",
+      "setup": false
+    },
+    "financial_note": {
+      "type": "string",
+      "label": {
+        "zh": "经费资助",
+        "en": "Financial support"
+      },
+      "default": "",
+      "description": "State actual funders and, if applicable, RTP DOI 10.82133/C42F-K220. If none, enter the official no-support statement.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "department",
+      "academic_degrees",
+      "research_centre",
+      "declaration_text",
+      "gen_ai_note",
+      "published_note",
+      "submitted_note",
+      "other_publications_note",
+      "contribution_note",
+      "previous_degree_note",
+      "ethics_note",
+      "financial_note"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "declaration",
+      "gen-ai-statement",
+      "publications",
+      "submitted-manuscripts",
+      "other-publications",
+      "contribution",
+      "previous-degree",
+      "ethics",
+      "acknowledgements",
+      "dedication",
+      "financial-support"
+    ]
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "id": "texas-womans-university-graduate-thesis",
+  "name": {
+    "zh": "得克萨斯女子大学非文章型硕士与博士学位论文",
+    "en": "Texas Woman's University Non-Article Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于得克萨斯女子大学研究生院非文章型硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For Texas Woman’s University Graduate School non-article theses and dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Texas Woman’s University Graduate School, Basic Technical Manual (Spring 2026 onward)",
+    "url": "https://twu.edu/media/documents/graduate-school/Basic-Technical-Manual_updated.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or dissertation.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree name, e.g. Doctor of Education.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name without the words Department of.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official college name without the words College of.",
+      "default": "",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation"
+      },
+      "description": "Degree conferral month and year (May, August or December), e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Prior degrees"
+      },
+      "description": "Optional earned degrees after your name, e.g. B.A., M.A.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional copyright notice year, e.g. 2027.",
+      "default": "",
+      "setup": false
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "Use one approved size consistently throughout the document.",
+      "default": "12",
+      "setup": false,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "description": "Choose a standard serif or sans-serif typeface.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "学科版式",
+        "en": "Discipline style"
+      },
+      "description": "Select the department-approved visual heading style. Select the matching citation style in manuscript settings.",
+      "default": "apa",
+      "setup": false,
+      "options": [
+        "apa",
+        "ama",
+        "mla",
+        "chicago",
+        "asa"
+      ],
+      "optionLabels": {
+        "apa": {
+          "zh": "APA",
+          "en": "APA 7"
+        },
+        "ama": {
+          "zh": "AMA",
+          "en": "AMA 11"
+        },
+        "mla": {
+          "zh": "MLA",
+          "en": "MLA 9"
+        },
+        "chicago": {
+          "zh": "Chicago",
+          "en": "Chicago 18"
+        },
+        "asa": {
+          "zh": "ASA",
+          "en": "ASA"
+        }
+      }
+    },
+    "toc_depth": {
+      "type": "string",
+      "label": {
+        "zh": "目录层级",
+        "en": "Contents depth"
+      },
+      "description": "Chapter titles and the first two levels are required; deeper levels are optional.",
+      "default": "3",
+      "setup": false,
+      "options": [
+        "3",
+        "6"
+      ],
+      "optionLabels": {
+        "3": {
+          "zh": "章及两级",
+          "en": "Chapters plus 2 levels"
+        },
+        "6": {
+          "zh": "章及五级",
+          "en": "Chapters plus 5 levels"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "prior_degrees"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

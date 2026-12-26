@@ -1,0 +1,142 @@
+{
+  "id": "brandeis-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "布兰迪斯大学学位论文",
+    "en": "Brandeis University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于布兰迪斯大学硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For Brandeis University graduate theses and dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Brandeis Office of Graduate Affairs, Thesis and Dissertation Guide (2026–27) and accessible dissertation formatting example (February 2027)",
+    "url": "https://www.brandeis.edu/graduate-affairs/academic/program-completion/thesis-dissertation-guide.html"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "original-composition"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose a doctoral dissertation or master’s thesis.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full degree name, e.g. Doctor of Philosophy or Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Use the official wording in the graduate guide, e.g. Department of English.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Full name of your advisor as approved by your department.",
+      "default": "",
+      "setup": true
+    },
+    "conferral": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Conferral date"
+      },
+      "description": "Approved degree conferral month and year: February, May, or August.",
+      "default": "",
+      "setup": true
+    },
+    "provost": {
+      "type": "string",
+      "label": {
+        "zh": "研究生事务副教务长",
+        "en": "Vice provost"
+      },
+      "description": "Name of the current Vice Provost for Graduate Affairs on your approved dissertation page.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "For dissertations only, one name, department and outside institution per line.",
+      "default": "",
+      "setup": false
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "description": "Choose a recommended consistent sans-serif family.",
+      "default": "arial",
+      "setup": false,
+      "options": [
+        "arial",
+        "calibri"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "essex-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "name": {
+    "zh": "埃塞克斯大学学位论文",
+    "en": "University of Essex Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于埃塞克斯大学研究型硕士及博士论文。OniScholar 社区模板。",
+    "en": "For University of Essex research master’s and doctoral theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "University of Essex, Policy on Thesis Submission, Deposit and Retention, August 2026, Appendix A",
+    "url": "https://www.essex.ac.uk/-/media/documents/about/governance/thesis-submission-deposit.pdf?la=en"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "declaration",
+    "ai-disclosure",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the research degree. For a professional doctorate enter the exact title below.",
+      "setup": true,
+      "default": "Doctor of Philosophy",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Master of Arts by Dissertation",
+        "Master of Science by Dissertation",
+        "Doctor of Medicine",
+        "Professional Doctorate"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Master of Arts by Dissertation": {
+          "zh": "研究型文学硕士",
+          "en": "Master of Arts by Dissertation"
+        },
+        "Master of Science by Dissertation": {
+          "zh": "研究型理学硕士",
+          "en": "Master of Science by Dissertation"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Professional Doctorate": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate"
+        }
+      }
+    },
+    "professional_degree": {
+      "type": "string",
+      "label": {
+        "zh": "专业博士名称",
+        "en": "Professional degree"
+      },
+      "description": "Exact degree name for a professional doctorate, e.g. Doctorate in Clinical Psychology.",
+      "setup": false
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department or School"
+      },
+      "description": "Full Department or School name.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission for examination.",
+      "setup": true
+    },
+    "resubmission_date": {
+      "type": "string",
+      "label": {
+        "zh": "重新提交日期",
+        "en": "Resubmission date"
+      },
+      "description": "Month and year of resubmission, if applicable.",
+      "setup": false
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Body font"
+      },
+      "description": "Choose an official permitted body font.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "sans": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Body font size"
+      },
+      "description": "Choose an official permitted size in points.",
+      "setup": true,
+      "default": "12",
+      "options": [
+        "12",
+        "13",
+        "14"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        },
+        "13": {
+          "zh": "13 pt",
+          "en": "13 pt"
+        },
+        "14": {
+          "zh": "14 pt",
+          "en": "14 pt"
+        }
+      }
+    }
+  }
+}

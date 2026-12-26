@@ -1,0 +1,162 @@
+{
+  "id": "qatar-qrdi-academic-research-grant-proposal",
+  "name": {
+    "zh": "卡塔尔 QRDI 学术研究基金申请正文",
+    "en": "Qatar QRDI Academic Research Grant Proposal"
+  },
+  "description": {
+    "zh": "适用于卡塔尔研究、发展与创新委员会学术研究基金（ARG）的英、阿语研究计划书。",
+    "en": "For the Qatar Research, Development and Innovation Council Academic Research Grant (ARG) research plan in English or Arabic."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "en-QA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "QRDI Academic Research Grant, 2nd Cycle Research Plan Form (Rev. Mar 2024), official English and Arabic forms",
+    "url": "https://innolight.qrdi.org.qa/en/opportunities/p/19"
+  },
+  "params": {
+    "application": {
+      "type": "string",
+      "label": {
+        "zh": "申请类别",
+        "en": "Application type"
+      },
+      "description": "Select New or Resubmission. For resubmission, supply the rebuttal (maximum 1.5 pages).",
+      "default": "new",
+      "setup": true,
+      "options": [
+        "new",
+        "resubmit"
+      ],
+      "optionLabels": {
+        "new": {
+          "zh": "新申请",
+          "en": "New"
+        },
+        "resubmit": {
+          "zh": "重新申请",
+          "en": "Resubmission"
+        }
+      }
+    },
+    "arg_id": {
+      "type": "string",
+      "label": {
+        "zh": "项目编号",
+        "en": "ARG ID"
+      },
+      "description": "Enter the ARG ID used in the online application.",
+      "default": "",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English project title"
+      },
+      "description": "Supply the English title when the manuscript is in Arabic.",
+      "default": "",
+      "setup": true
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿文题名",
+        "en": "Arabic project title"
+      },
+      "description": "Supply the optional Arabic title when the manuscript is in English.",
+      "default": "",
+      "setup": false
+    },
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "提交机构",
+        "en": "Submitting institution"
+      },
+      "description": "Official submitting institution name as recorded in the application.",
+      "default": "",
+      "setup": true
+    },
+    "lead_pi": {
+      "type": "string",
+      "label": {
+        "zh": "首席研究者",
+        "en": "Lead PI"
+      },
+      "description": "Enter the lead PI title, name, and position. If blank, the first author name is used.",
+      "default": "",
+      "setup": true
+    },
+    "participants": {
+      "type": "string",
+      "label": {
+        "zh": "参与者",
+        "en": "Participants"
+      },
+      "description": "Optional extra rows, one per line: name | institution | residency. Do not repeat authors already entered.",
+      "default": "",
+      "setup": false
+    },
+    "residency": {
+      "type": "string",
+      "label": {
+        "zh": "参与者居住地",
+        "en": "Author residency"
+      },
+      "description": "For authors entered in the manuscript, one residency per line in author order; leave unknowns empty.",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "申请金额",
+        "en": "Requested funding"
+      },
+      "description": "Total requested funding in USD, e.g. 100000. Match the online application.",
+      "default": "",
+      "setup": true
+    },
+    "duration": {
+      "type": "string",
+      "label": {
+        "zh": "项目月数",
+        "en": "Duration (months)"
+      },
+      "description": "Duration in months, e.g. 24. Match the online application.",
+      "default": "",
+      "setup": true
+    },
+    "timeline_plan": {
+      "type": "string",
+      "label": {
+        "zh": "工作计划",
+        "en": "Timeline rows"
+      },
+      "description": "One task per line: WP1 | 1-6, 9, 13-18 (project months). Leave blank to use the timeline slot.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "rebuttal",
+    "body",
+    "background",
+    "objectives",
+    "impact",
+    "methods",
+    "work-packages",
+    "timeline",
+    "management",
+    "team",
+    "ethics",
+    "dissemination",
+    "bibliography"
+  ]
+}

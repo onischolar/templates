@@ -90,11 +90,21 @@
   set par.line(numbering:n=>text(font:latin-sans,size:5pt,str(n)),number-clearance:10pt) if blind
   if s("abstract") not in (none,[]){
     heading(numbering:none,[Abstract])
-    slots.abstract
+    {
+      set par(leading:3.66pt,spacing:3.66pt)
+      slots.abstract
+    }
     if meta.keywords_list.len()>0{parbreak();[*Index Terms:* #meta.keywords_list.join(", ")]}
   }
-  slots.body
-  if s("appendix") not in (none,[]){slots.appendix}
+  {
+    set par(leading:3.66pt,spacing:3.66pt,first-line-indent:(amount:15pt,all:false))
+    show heading:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt,leading:2.4pt,spacing:2.4pt)
+    show table:set par(first-line-indent:0pt,leading:2.4pt,spacing:2.4pt)
+    show footnote.entry:set par(first-line-indent:0pt,leading:2.4pt,spacing:2.4pt)
+    slots.body
+    if s("appendix") not in (none,[]){slots.appendix}
+  }
   if not blind and s("acknowledgements") not in (none,[]){
     heading([Acknowledgments]);slots.acknowledgements
   }

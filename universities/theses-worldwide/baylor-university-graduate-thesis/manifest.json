@@ -1,0 +1,182 @@
+{
+  "id": "baylor-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "贝勒大学学位论文",
+    "en": "Baylor University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于贝勒大学研究生院硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For Baylor University Graduate School master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Baylor University Graduate School, Dissertation & Thesis Formatting, Fall 2026 accessibility update; official abstract and copyright examples",
+    "url": "https://graduate.baylor.edu/formatting"
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "preface",
+    "acknowledgements",
+    "dedication",
+    "attributions",
+    "epigraph",
+    "introduction",
+    "body",
+    "conclusion",
+    "epilogue",
+    "notes",
+    "appendix",
+    "bibliography",
+    "index"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select dissertation or thesis. The abstract is limited to 350 or 150 words respectively.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree_abbr": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Degree sought, e.g. Ph.D. or M.S.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Mentor"
+      },
+      "description": "Mentor name and degree, e.g. Avery Example, Ph.D.",
+      "default": "",
+      "setup": true
+    },
+    "co_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同指导教师",
+        "en": "Co-mentor"
+      },
+      "description": "Second mentor name and degree, if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Four-digit copyright year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "margin": {
+      "type": "string",
+      "label": {
+        "zh": "装订边距",
+        "en": "Binding margin"
+      },
+      "description": "Use 1 inch for electronic submission or 1.25 inches for optional binding.",
+      "default": "electronic",
+      "setup": false,
+      "options": [
+        "electronic",
+        "bound"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子稿",
+          "en": "Electronic submission"
+        },
+        "bound": {
+          "zh": "装订稿",
+          "en": "Binding margin"
+        }
+      }
+    },
+    "social_work": {
+      "type": "string",
+      "label": {
+        "zh": "标题粗体",
+        "en": "Heading weight"
+      },
+      "description": "Choose bold headings only if your Social Work program requires them.",
+      "default": "regular",
+      "setup": false,
+      "options": [
+        "regular",
+        "bold"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "常规",
+          "en": "Regular"
+        },
+        "bold": {
+          "zh": "粗体",
+          "en": "Social Work bold"
+        }
+      }
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Bibliography title"
+      },
+      "description": "Choose the title required by your department.",
+      "default": "bibliography",
+      "setup": false,
+      "options": [
+        "bibliography",
+        "references",
+        "works"
+      ],
+      "optionLabels": {
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "works": {
+          "zh": "引文书目",
+          "en": "Works Cited"
+        }
+      }
+    }
+  }
+}

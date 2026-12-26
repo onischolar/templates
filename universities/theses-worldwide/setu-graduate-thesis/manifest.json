@@ -1,0 +1,219 @@
+{
+  "id": "setu-graduate-thesis",
+  "name": {
+    "zh": "东南理工大学硕博学位论文",
+    "en": "South East Technological University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于爱尔兰东南理工大学研究型硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s by research and structured or traditional PhD theses at South East Technological University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IE",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate Studies Operational Procedures AY2024–25, Appendix D.2 pp.113–115, currently linked by Graduate Studies; regulations v1.0 effective 1 Sep 2024",
+    "url": "https://www.setu.ie/Craft/assets/research/Graduate-Studies-Operational-Procedures.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "declaration",
+    "signature",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "publications",
+    "abbreviations",
+    "glossary",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "Ph.D.",
+      "description": "Select your registered research award; other research master’s awards can be entered below.",
+      "options": [
+        "Ph.D.",
+        "M.Phil.",
+        "M.A.",
+        "M.Sc.",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Ph.D.": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "M.Phil.": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "M.A.": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "M.Sc.": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "default": "",
+      "description": "Exact registered research award when Other is selected.",
+      "setup": false
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Qualifications"
+      },
+      "default": "",
+      "description": "Optional prior degree or professional qualifications.",
+      "setup": false
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "default": "",
+      "description": "Names of all DCU supervisors.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Month and year"
+      },
+      "default": "",
+      "description": "Month and year of submission for examination or final approval.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "1.5",
+      "description": "1.5 or double; contents and abstract single-spaced.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 spacing"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "default": "",
+      "description": "Date of actual signed statement; fill the declaration slot with your own original-work statement.",
+      "setup": false
+    },
+    "volume_number": {
+      "type": "string",
+      "label": {
+        "zh": "本卷号",
+        "en": "Volume number"
+      },
+      "default": "",
+      "description": "If multiple volumes, enter this volume’s Arabic number.",
+      "setup": false
+    },
+    "volume_total": {
+      "type": "string",
+      "label": {
+        "zh": "总卷数",
+        "en": "Total volumes"
+      },
+      "default": "",
+      "description": "Total number of volumes, if more than one.",
+      "setup": false
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "封面标识",
+        "en": "Cover mark"
+      },
+      "default": "no",
+      "description": "Optional authorised current SETU graphic supplied in cover-logo; none is bundled.",
+      "setup": false,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "自供图片",
+          "en": "Show supplied mark"
+        }
+      }
+    },
+    "signature_text": {
+      "type": "string",
+      "label": {
+        "zh": "签名",
+        "en": "Signature"
+      },
+      "default": "",
+      "description": "Candidate’s real signature or use your actual signature image in the signature slot.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "qualifications",
+      "supervisors",
+      "signature_text",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "signature",
+      "dedication",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

@@ -169,7 +169,10 @@
    if h!=none or body.any(useful){all.push((h,body))}
    all
  }
- for (i,(h,c)) in parts(s("body")).enumerate(){
+ {
+   set par(spacing:gap+13.8pt)
+   show heading.where(level:2).or(heading.where(level:3)).or(heading.where(level:4)).or(heading.where(level:5)):set block(above:gap+13.8pt,below:gap,sticky:true)
+   for (i,(h,c)) in parts(s("body")).enumerate(){
    if i>0{flip()}
    let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
    if h!=none{
@@ -177,6 +180,7 @@
      keep-label(h,head([CHAPTER #numbering("I",i+1)#linebreak()#upper(h.body)]))
    }
    (if anchor {c.slice(1)}else{c}).join()
+   }
  }
  if slots.at("bib_entries",default:()).len()>0 or has("bibliography"){
    flip();head(upper(m("references-title",d:"References")))

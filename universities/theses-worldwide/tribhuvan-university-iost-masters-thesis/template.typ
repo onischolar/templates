@@ -244,6 +244,7 @@
   counter(heading).update(0)
   {
     show heading.where(level:1,numbering:hn):h=>{pagebreak(weak:true);h}
+    set par(spacing:12pt)
     s("body")
   }
   if has(s("bibliography")) or has(s("bib_manual")){

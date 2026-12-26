@@ -1,0 +1,151 @@
+{
+  "id": "iowa-state-university-graduate-thesis",
+  "name": {
+    "zh": "爱荷华州立大学硕博学位论文（传统式）",
+    "en": "Iowa State University Traditional Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于爱荷华州立大学传统研究型硕士学位论文及博士学位论文。OniScholar 社区模板。",
+    "en": "Traditional research-based master’s theses and doctoral dissertations at Iowa State University. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate College Thesis/Dissertation Format Requirements, 2024 revision, current 2026 accessibility requirements and annotated examples",
+    "url": "https://cce.grad-college.iastate.edu/thesisdissertation-format-requirements"
+  },
+  "slotOrder": [
+    "dedication",
+    "preface",
+    "nomenclature",
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered degree title; determines thesis or dissertation.",
+      "default": "Doctor of Philosophy",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Doctor of Education",
+        "Master of Science",
+        "Master of Arts",
+        "Master of Fine Arts",
+        "Other master's degree",
+        "Other doctoral degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Other master's degree": {
+          "zh": "其他硕士学位",
+          "en": "Other master's degree"
+        },
+        "Other doctoral degree": {
+          "zh": "其他博士学位",
+          "en": "Other doctoral degree"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter the registered degree title if an Other degree is selected.",
+      "default": "",
+      "setup": false
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter your major; add a specialization in parentheses. Separate co-majors with a semicolon.",
+      "default": "",
+      "setup": true
+    },
+    "co_majors": {
+      "type": "boolean",
+      "label": {
+        "zh": "双专业",
+        "en": "Co-majors"
+      },
+      "default": false,
+      "setup": false,
+      "description": "Enable if the degree has more than one registered major."
+    },
+    "major_professors": {
+      "type": "string",
+      "label": {
+        "zh": "主导师",
+        "en": "Major professors"
+      },
+      "description": "Enter name(s) without titles, separated by semicolons for co-major professors.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter other committee members’ names only, separated by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the year e.g., 2027.",
+      "default": "",
+      "setup": true
+    },
+    "record_name": {
+      "type": "string",
+      "label": {
+        "zh": "注册姓名",
+        "en": "Registered name"
+      },
+      "description": "Fill only if the student name differs from the university record.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "class": "thesis",
+  "category": "thesis"
+}

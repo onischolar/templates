@@ -1,0 +1,126 @@
+{
+  "id": "wilfrid-laurier-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-CA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "威尔弗里德劳里埃大学学位论文",
+    "en": "Wilfrid Laurier University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于威尔弗里德劳里埃大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at Wilfrid Laurier University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate Academic Calendar 2026–2027, Thesis Style and Format Guidelines",
+    "url": "https://academic-calendar.wlu.ca/section.php?cal=3&s=1188&sp=3972&ss=4743&y=94"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Select thesis or dissertation.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Full degree, e.g. Master of Science in Biology.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department or faculty"
+      },
+      "description": "Official department or faculty name.",
+      "default": "",
+      "setup": true
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Previous degrees"
+      },
+      "description": "Earlier degree(s), institution(s), and year(s).",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of the copyright notice, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Text size"
+      },
+      "description": "Choose a standard size not smaller than 11pt.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateParams": [
+      "previous_degrees"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "endnotes",
+    "appendix",
+    "bibliography"
+  ]
+}

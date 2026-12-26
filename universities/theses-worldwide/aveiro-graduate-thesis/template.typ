@@ -153,7 +153,7 @@
   set par(leading:lead,spacing:lead,justify:true,first-line-indent:0pt)
   show heading:set text(font:family,size:sz,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
-  show heading:set block(above:lead,below:lead,sticky:true)
+  show heading:set block(above:lead+6pt,below:lead,sticky:true)
   show heading.where(level:1):set text(size:16pt)
   show heading.where(level:2):set text(size:13pt)
   let list-page(title,body)={
@@ -207,7 +207,11 @@
   set math.equation(numbering:n=>[(#numbering("1.1",counter(heading).get().first(),n))],supplement:tr([Equação],[Equation]))
   show footnote.entry:set text(size:note)
   show footnote.entry:set par(first-line-indent:0pt,leading:0pt)
-  s("body")
+  let prose(c) = {
+    set par(first-line-indent: (amount: 1em, all: true))
+    c
+  }
+  prose(s("body"))
   if has("bibliography") or has("bib_manual") {
     next()
     heading(level:1,numbering:none,tr([Referências bibliográficas],[Bibliographical references]))
@@ -224,7 +228,7 @@
     show figure.where(kind:table):set figure(numbering:n=>numbering("A.1",counter(heading).get().first(),n))
     show figure.where(kind:"quadro"):set figure(numbering:n=>numbering("A.1",counter(heading).get().first(),n))
     set math.equation(numbering:n=>[(#numbering("A.1",counter(heading).get().first(),n))])
-    s(k)
+    prose(s(k))
   }
   appendix("appendix",tr([Apêndice],[Appendix]))
   appendix("annex",tr([Anexo],[Annex]))

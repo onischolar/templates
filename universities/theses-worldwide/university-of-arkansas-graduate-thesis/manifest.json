@@ -1,0 +1,307 @@
+{
+  "id": "university-of-arkansas-graduate-thesis",
+  "name": {
+    "zh": "阿肯色大学硕博学位论文",
+    "en": "University of Arkansas Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于阿肯色大学研究生院统一格式的硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations following the University of Arkansas Graduate School common format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Arkansas Graduate School Guide to Preparing Master’s Theses and Doctoral Dissertations, June 2015 (official university-hosted edition)",
+    "url": "https://nursing.uark.edu/_resources/pdfs/gt-and-dd-guide.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "list-of-published-papers",
+    "body",
+    "bibliography",
+    "appendix",
+    "index",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the full degree awarded by the Graduate School.",
+      "default": "Doctor of Philosophy",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Doctor of Education",
+        "Master of Science",
+        "Master of Arts",
+        "Other doctoral degree",
+        "Other master's degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Other doctoral degree": {
+          "zh": "其他博士学位",
+          "en": "Other doctoral degree"
+        },
+        "Other master's degree": {
+          "zh": "其他硕士学位",
+          "en": "Other master's degree"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter your exact registered title of degree, excluding the discipline.",
+      "default": "",
+      "setup": false
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Discipline"
+      },
+      "description": "Enter the full registered field, e.g. Education.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Enter the official award month and year, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Previous degrees"
+      },
+      "description": "Use Institution | Degree, Year; in date order, repeating each institution.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Director"
+      },
+      "description": "Enter the title and full name or name with degree, e.g. Dr. Alex Smith.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Separate complete names by semicolons; include Dr./Professor or the member’s highest degree.",
+      "default": "",
+      "setup": true
+    },
+    "ex_officio": {
+      "type": "string",
+      "label": {
+        "zh": "当然委员",
+        "en": "Ex-officio members"
+      },
+      "description": "Separate complete names by semicolons.",
+      "default": "",
+      "setup": false
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Choose university-permitted equivalent sizing: 12pt serif or 10pt sans-serif throughout.",
+      "default": "serif 12pt",
+      "setup": true,
+      "options": [
+        "serif 12pt",
+        "sans-serif 10pt"
+      ],
+      "optionLabels": {
+        "serif 12pt": {
+          "zh": "衬线 12 磅",
+          "en": "serif 12pt"
+        },
+        "sans-serif 10pt": {
+          "zh": "无衬线 10 磅",
+          "en": "sans-serif 10pt"
+        }
+      }
+    },
+    "page_number_position": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Keep the chosen position consistent from the first body page to the end.",
+      "default": "Bottom center",
+      "setup": true,
+      "options": [
+        "Bottom center",
+        "Bottom right",
+        "Top right"
+      ],
+      "optionLabels": {
+        "Bottom center": {
+          "zh": "底部居中",
+          "en": "Bottom center"
+        },
+        "Bottom right": {
+          "zh": "底部靠右",
+          "en": "Bottom right"
+        },
+        "Top right": {
+          "zh": "顶部靠右",
+          "en": "Top right"
+        }
+      }
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Add a separate copyright page if copyrighting the thesis or dissertation.",
+      "default": false,
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the year, e.g. 2027.",
+      "default": "",
+      "setup": false
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Choose the numbering used in your discipline’s accepted style guide.",
+      "default": "I / A / 1 / a",
+      "setup": true,
+      "options": [
+        "I / A / 1 / a",
+        "Decimal",
+        "Unnumbered"
+      ],
+      "optionLabels": {
+        "I / A / 1 / a": {
+          "zh": "罗马数字／字母",
+          "en": "I / A / 1 / a"
+        },
+        "Decimal": {
+          "zh": "十进制编号",
+          "en": "Decimal"
+        },
+        "Unnumbered": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      }
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "References heading"
+      },
+      "description": "Use the title required by your discipline’s accepted style guide.",
+      "default": "References",
+      "setup": false,
+      "options": [
+        "References",
+        "Bibliography",
+        "Works Cited"
+      ],
+      "optionLabels": {
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "Works Cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      }
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Lists of figures and tables"
+      },
+      "description": "Include lists automatically for more than three figures or tables, or include all available.",
+      "default": "Automatic",
+      "setup": false,
+      "options": [
+        "Automatic",
+        "All available",
+        "None"
+      ],
+      "optionLabels": {
+        "Automatic": {
+          "zh": "自动",
+          "en": "Automatic"
+        },
+        "All available": {
+          "zh": "全部已有目录",
+          "en": "All available"
+        },
+        "None": {
+          "zh": "不显示",
+          "en": "None"
+        }
+      }
+    }
+  }
+}

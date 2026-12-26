@@ -1,0 +1,226 @@
+{
+  "id": "charles-sturt-hdr-thesis",
+  "name": {
+    "zh": "查尔斯特大学研究型学位论文",
+    "en": "Charles Sturt University HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于查尔斯特大学研究型硕士、哲学博士和专业博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at Charles Sturt University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Higher Degree by Research Procedure v13, current effective 2 April 2026, clauses 89–96; 2026 institutional thesis sample",
+    "url": "https://policy.csu.edu.au/download.php?id=524&version=13"
+  },
+  "slotOrder": [
+    "declaration",
+    "signature",
+    "acknowledgements",
+    "editorial-assistance",
+    "intellectual-property",
+    "ethics",
+    "ai-disclosure",
+    "confidential",
+    "publications",
+    "authorship",
+    "abstract",
+    "abbreviations",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose your research award. If Other, enter its full official name.",
+      "setup": true,
+      "default": "phd",
+      "options": [
+        "phd",
+        "masters",
+        "professional",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "masters": {
+          "zh": "研究型硕士",
+          "en": "Master by Research"
+        },
+        "professional": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Award title"
+      },
+      "description": "Exact full award name for Master by Research, professional doctorate or Other.",
+      "setup": false,
+      "default": ""
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Previous degrees"
+      },
+      "description": "Previous academic qualifications, e.g. BA, MSc.",
+      "setup": true,
+      "default": ""
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Your School, e.g. School of Education.",
+      "setup": true,
+      "default": ""
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学部",
+        "en": "Faculty"
+      },
+      "description": "Your Faculty, e.g. Faculty of Arts and Education.",
+      "setup": true,
+      "default": ""
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission, e.g. December 2026.",
+      "setup": true,
+      "default": ""
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订",
+        "en": "Binding"
+      },
+      "description": "Digital/single-sided or double-sided with mirrored gutter margins.",
+      "setup": true,
+      "default": "single",
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "电子或单面",
+          "en": "Digital or single-sided"
+        },
+        "double": {
+          "zh": "双面印刷",
+          "en": "Double-sided printing"
+        }
+      }
+    },
+    "numbering": {
+      "type": "string",
+      "label": {
+        "zh": "页码",
+        "en": "Pagination"
+      },
+      "description": "Roman front matter and Arabic body (as in institutional sample), or continuous Arabic pagination.",
+      "setup": true,
+      "default": "roman",
+      "options": [
+        "roman",
+        "continuous"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "前置罗马数字",
+          "en": "Roman preliminaries"
+        },
+        "continuous": {
+          "zh": "全文阿拉伯数字",
+          "en": "Continuous Arabic"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Select a readable 12-point serif or sans-serif face for your discipline.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Actual date of signed certificate. Insert current text, ethics status and actual signature in the separate slots.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "qualifications",
+      "school",
+      "faculty",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "signature",
+      "acknowledgements",
+      "editorial-assistance",
+      "intellectual-property",
+      "ethics",
+      "ai-disclosure",
+      "publications",
+      "authorship"
+    ]
+  }
+}

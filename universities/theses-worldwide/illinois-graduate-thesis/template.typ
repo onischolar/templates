@@ -114,6 +114,12 @@
   if "approved-table-list" in slots { media-list("List of Tables", table) }
   next()
   {
+    set par(first-line-indent:(amount:36pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show footnote.entry:set par(first-line-indent:0pt)
+    show quote.where(block:true):set par(first-line-indent:0pt)
     set heading(numbering: "1.1")
     show heading.where(level: 1): h => { next(); h }
     if "chapter-references" in slots {

@@ -1,0 +1,229 @@
+{
+  "id": "csuf-graduate-thesis",
+  "name": {
+    "zh": "加州州立大学富勒顿分校硕博论文",
+    "en": "California State University, Fullerton Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于加州州立大学富勒顿分校硕士论文及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at California State University, Fullerton. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "CSUF Office of Graduate Studies Thesis/Dissertation Template, Fall 2026; Spring 2024 Manual and Fall 2026 Quick Start",
+    "url": "https://www.fullerton.edu/graduate/_resources/pdfs/thesis/Thesis-Dissertation-Template-2026.docx"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select degree; enter the official Award name to include discipline or concentration.",
+      "default": "ms",
+      "options": [
+        "ms",
+        "ma",
+        "edd",
+        "dnp",
+        "phd",
+        "other"
+      ],
+      "optionLabels": {
+        "ms": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "dnp": {
+          "zh": "护理博士",
+          "en": "Doctor of Nursing Practice"
+        },
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      },
+      "setup": true
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Full degree title shown on cover, e.g. Master of Science in Statistics.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Full department name as printed, e.g. Department of Mathematics.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Semester and year"
+      },
+      "description": "Semester, year, e.g. Fall, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of thesis publication, e.g. 2026.",
+      "default": "",
+      "setup": false
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID iD"
+      },
+      "description": "Your actual ORCID, e.g. 0000-0002-1825-0097.",
+      "default": "",
+      "setup": false
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Approval committee"
+      },
+      "description": "Each name, department, and role on a separate line, chair first.",
+      "default": "",
+      "setup": true
+    },
+    "title_lines": {
+      "type": "string",
+      "label": {
+        "zh": "封面题名分行",
+        "en": "Title line breaks"
+      },
+      "description": "Optional full title with decreasing line lengths, for the official inverted pyramid layout. Leave empty to wrap manuscript title.",
+      "default": "",
+      "setup": false
+    },
+    "abstract_size": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字号",
+        "en": "Abstract size"
+      },
+      "description": "Official title-page abstract may use 10 pt when needed. It must fit on the title page.",
+      "default": "12",
+      "options": [
+        "12",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        }
+      },
+      "setup": false
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure/table numbering"
+      },
+      "description": "Both sequential and chapter numbering are allowed by the official template.",
+      "default": "continuous",
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "全文连续",
+          "en": "Sequential"
+        },
+        "chapter": {
+          "zh": "分章编号",
+          "en": "By chapter"
+        }
+      },
+      "setup": false
+    },
+    "caption_size": {
+      "type": "string",
+      "label": {
+        "zh": "图表题字号",
+        "en": "Caption size"
+      },
+      "description": "10 pt is allowed for lengthy figure captions; use one size consistently.",
+      "default": "12",
+      "options": [
+        "12",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        }
+      },
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "orcid",
+      "committee_members",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "copyright",
+      "dedication",
+      "acknowledgements",
+      "funding",
+      "preface"
+    ]
+  }
+}

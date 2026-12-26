@@ -1,0 +1,198 @@
+{
+  "id": "chinese-culture-university-graduate-thesis",
+  "name": {
+    "zh": "中國文化大學碩博士學位論文",
+    "en": "Chinese Culture University Graduate Thesis"
+  },
+  "description": {
+    "zh": "適用於中國文化大學碩士與博士學位論文的校級通用格式。OniScholar 社群範本",
+    "en": "For Chinese Culture University master’s and doctoral theses in the general university format. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "中國文化大學教務處2026-10-02碩博士論文封面及114學年度研究生學位論文撰寫格式附錄一",
+    "url": "https://reg.pccu.edu.tw/p/426-1040-18.php?Lang=zh-tw"
+  },
+  "slotOrder": [
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita",
+    "watermark"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位類型",
+        "en": "Degree"
+      },
+      "description": "選擇碩士或博士。",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        }
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "學院",
+        "en": "College"
+      },
+      "description": "正式中文學院名稱。",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "正式中文系所名稱。",
+      "setup": true,
+      "default": ""
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文學院",
+        "en": "College in English"
+      },
+      "description": "學院正式英文名稱。",
+      "setup": true,
+      "default": ""
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系所",
+        "en": "Department in English"
+      },
+      "description": "系所正式英文名稱。",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "中文姓名及職稱。",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文指導教授",
+        "en": "Advisor in English"
+      },
+      "description": "英文姓名及職稱。",
+      "setup": true,
+      "default": ""
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "Name in English"
+      },
+      "description": "依核定英文姓名。",
+      "setup": true,
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題目",
+        "en": "English title"
+      },
+      "description": "核定英文論文題目。",
+      "setup": true,
+      "default": ""
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題目",
+        "en": "Chinese title"
+      },
+      "description": "英文稿件填中文題目。",
+      "setup": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "Graduation date"
+      },
+      "description": "如中華民國116年1月。",
+      "setup": true,
+      "default": ""
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文年月",
+        "en": "Month and year"
+      },
+      "description": "如 January 2027。",
+      "setup": false,
+      "default": ""
+    },
+    "date_abstract": {
+      "type": "string",
+      "label": {
+        "zh": "完成年月",
+        "en": "Completion date"
+      },
+      "description": "如2027年1月。",
+      "setup": false,
+      "default": ""
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Defence date"
+      },
+      "description": "如中華民國115年12月15日。",
+      "setup": false,
+      "default": ""
+    },
+    "approval_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "空白簽名扉頁",
+        "en": "Unsigned approval form"
+      },
+      "description": "需列印空白簽名表時開啟，正式簽署頁另填。",
+      "default": false,
+      "setup": false
+    }
+  }
+}

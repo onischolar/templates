@@ -217,6 +217,8 @@
  let first=true
  let i=0
  let sub=(0,0,0,0,0)
+ {
+ set par(spacing:gap + dp/2)
  for x in parts(s("body")){
   let k=lev(x)
   if k==1{
@@ -234,6 +236,7 @@
    let number=((i,)+sub.slice(0,level - 1)).map(str).join(".")
    keep-label(x,head([#number #x.body],level:level))
   }else{if has(x){first=false};x}
+ }
  }
  if has(s("bibliography")) or slots.at("bib_entries",default:()).len()>0{
   flip();chapter.update(0);head([References])

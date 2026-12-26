@@ -94,7 +94,7 @@
     set table(stroke:.4pt,inset:(x:4pt,y:2pt))
     set math.equation(numbering:"(1)",number-align:right)
     set footnote(numbering:"1")
-    slots.body
+    {set par(first-line-indent:(amount:19.8pt,all:true),spacing:lead+6pt);slots.body}
     let ack=slots.at("acknowledgements",default:none)
     if not blind and has(ack){
       block(width:100%,above:11pt,below:lead,sticky:true,strong("Acknowledgements"))
@@ -106,6 +106,6 @@
       slots.at("bib_manual", default: none)
       if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:22pt,leading:lead,entry-spacing:lead)}
     }
-    if has(slots.at("appendix",default:none)){slots.appendix}
+    if has(slots.at("appendix",default:none)){{set par(first-line-indent:(amount:19.8pt,all:true),spacing:lead+6pt);slots.appendix}}
   }
 }

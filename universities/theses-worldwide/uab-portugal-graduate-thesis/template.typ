@@ -196,6 +196,10 @@
     if header!=none or content.len()>0{out.push((header,markers,content))}
     out
   }
+  let prose(c) = {
+    set par(spacing: lead + 8pt)
+    c
+  }
   for (i,(h,markers,body)) in groups(s("body")).enumerate(){
     if h!=none{
       if i>0{next()}
@@ -207,7 +211,7 @@
       markers.join()
       h
     }else{used}
-    body.join()
+    prose(body.join())
   }
 
   if has(s("bibliography")) or has(s("bib_manual")){
@@ -235,8 +239,8 @@
         h
         if printing{odd()}else{next()}
         used
-        body.join()
-      }else{used;body.join()}
+        prose(body.join())
+      }else{used;prose(body.join())}
     }
   }
   appendix("annex",tr([Anexo],[Annex]))

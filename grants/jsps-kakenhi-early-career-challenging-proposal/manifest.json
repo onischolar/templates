@@ -1,0 +1,102 @@
+{
+  "id": "jsps-kakenhi-early-career-challenging-proposal",
+  "class": "article",
+  "category": "report",
+  "lang": "ja",
+  "name": {
+    "zh": "日本科研费 KAKENHI 若手与挑战性研究申请书",
+    "en": "JSPS KAKENHI Early-Career and Challenging Research Proposals"
+  },
+  "description": {
+    "zh": "适用于日本学术振兴会科研费若手研究（S-21）、挑战性研究开拓（S-41-1/2）与萌芽（S-42-1/2）日文和英文申请书。",
+    "en": "For JSPS KAKENHI Early-Career Scientists (S-21), Challenging Research Pioneering (S-41-1/2) and Exploratory (S-42-1/2), Japanese and English."
+  },
+  "reference": {
+    "label": "JSPS FY2027 Research Proposal Documents and Procedures (2026 call)",
+    "url": "https://www.jsps.go.jp/english/e-grants/grants09_kiban.html"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "research-ability",
+    "challenge-significance",
+    "ethics",
+    "appendix",
+    "bibliography",
+    "prior-project-results",
+    "early-application-reason"
+  ],
+  "params": {
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "申请书类型",
+        "en": "Form"
+      },
+      "description": "Choose the actual independent attachment. Do not delete unused prescribed pages. Use Japanese or English manuscript language.",
+      "default": "early",
+      "setup": true,
+      "options": [
+        "early",
+        "pioneering-outline",
+        "pioneering",
+        "exploratory-outline",
+        "exploratory"
+      ],
+      "optionLabels": {
+        "early": {
+          "zh": "若手研究",
+          "en": "Early-Career Scientists (S-21)"
+        },
+        "pioneering-outline": {
+          "zh": "开拓概要",
+          "en": "Pioneering Outline (S-41-1)"
+        },
+        "pioneering": {
+          "zh": "开拓研究",
+          "en": "Pioneering (S-41-2)"
+        },
+        "exploratory-outline": {
+          "zh": "萌芽概要",
+          "en": "Exploratory Outline (S-42-1)"
+        },
+        "exploratory": {
+          "zh": "萌芽研究",
+          "en": "Exploratory (S-42-2)"
+        }
+      }
+    },
+    "prior_project_number": {
+      "type": "string",
+      "label": {
+        "zh": "课题编号",
+        "en": "Prior project number"
+      },
+      "description": "Only complete the prior Exploratory project if applying in the preceding fiscal year; otherwise leave empty.",
+      "default": "",
+      "setup": false
+    },
+    "prior_project_name": {
+      "type": "string",
+      "label": {
+        "zh": "课题名",
+        "en": "Prior project title"
+      },
+      "description": "Only complete the prior Exploratory project if applying in the preceding fiscal year; otherwise leave empty.",
+      "default": "",
+      "setup": false
+    },
+    "prior_project_start": {
+      "type": "string",
+      "label": {
+        "zh": "起始年度",
+        "en": "Prior project start FY"
+      },
+      "description": "Only complete the prior Exploratory project if applying in the preceding fiscal year; otherwise leave empty.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

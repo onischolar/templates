@@ -1,0 +1,112 @@
+{
+  "id": "horizon-europe-ria-ia-part-b",
+  "class": "article",
+  "category": "report",
+  "lang": "en",
+  "name": {
+    "zh": "欧盟 Horizon Europe RIA/IA Part B 技术申请书",
+    "en": "Horizon Europe RIA/IA Technical Proposal Part B"
+  },
+  "description": {
+    "zh": "适用于“地平线欧洲”研究与创新行动（RIA）和创新行动（IA）标准技术申请书 Part B。",
+    "en": "For standard Horizon Europe Research and Innovation Action (RIA) and Innovation Action (IA) Part B technical proposals."
+  },
+  "reference": {
+    "label": "EU Grants HE RIA/IA Part B V5.1 (22 January 2026), stage-1 V5.0 (5 November 2025)",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/temp-form/af/af_he-ria-ia_en.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "participants",
+    "abstract",
+    "objectives-ambition",
+    "methodology",
+    "body",
+    "impact-pathways",
+    "dissemination",
+    "impact-summary-1",
+    "impact-summary-2",
+    "work-plan",
+    "consortium-capacity",
+    "work-packages",
+    "work-package-description",
+    "deliverables",
+    "milestones",
+    "critical-risks",
+    "staff-effort",
+    "subcontracting",
+    "purchase-costs",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "proposal_stage": {
+      "type": "string",
+      "label": {
+        "zh": "申请阶段",
+        "en": "Proposal stage"
+      },
+      "description": "Choose full, lump-sum full, or first stage. Follow the specific call’s actual page limit and instructions.",
+      "setup": true,
+      "default": "full",
+      "options": [
+        "full",
+        "lump-sum",
+        "stage-one"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整申请",
+          "en": "Full proposal (40 pages)"
+        },
+        "lump-sum": {
+          "zh": "总额资助完整申请",
+          "en": "Lump-sum full proposal (45 pages)"
+        },
+        "stage-one": {
+          "zh": "第一阶段",
+          "en": "First stage (10 pages)"
+        }
+      }
+    },
+    "call_id": {
+      "type": "string",
+      "label": {
+        "zh": "征集编号",
+        "en": "Call identifier"
+      },
+      "description": "Enter the actual Funding & Tenders call identifier.",
+      "setup": true,
+      "default": ""
+    },
+    "call_name": {
+      "type": "string",
+      "label": {
+        "zh": "征集名称",
+        "en": "Call name"
+      },
+      "description": "Enter the official call title.",
+      "setup": false,
+      "default": ""
+    },
+    "page_limit": {
+      "type": "string",
+      "label": {
+        "zh": "页数上限",
+        "en": "Page limit"
+      },
+      "description": "Enter only if the call-specific Part B instructions override the default page limit.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": [
+      "participants"
+    ]
+  }
+}

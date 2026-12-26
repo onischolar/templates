@@ -1,0 +1,216 @@
+{
+  "id": "taibah-university-graduate-thesis",
+  "name": {
+    "zh": "泰拜大学硕士与博士学位论文",
+    "en": "Taibah University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于泰拜大学阿拉伯语或英语的硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For Arabic and English master’s and doctoral theses at Taibah University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ar-SA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Taibah University Graduate Studies Administration, University Thesis Writing Guide 1446 AH / 2024, official repost August 2025",
+    "url": "https://www.taibahu.edu.sa/sites/default/files/2025-08/dlyl%20ktabt%20alrsayl%20aljam%60yt.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Master’s or doctorate.",
+      "default": "masters",
+      "setup": true,
+      "options": [
+        "masters",
+        "phd"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "College name.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Department name.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialization"
+      },
+      "description": "General and minor specialization, if applicable.",
+      "default": "",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "University identification number.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full title and name, e.g. Professor Jane Smith.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_bio": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Advisor affiliation"
+      },
+      "description": "Academic title and college.",
+      "default": "",
+      "setup": false
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-advisor"
+      },
+      "description": "Academic title and full name.",
+      "default": "",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Hijri and Gregorian year, e.g. 1448 AH / 2027.",
+      "default": "",
+      "setup": true
+    },
+    "approved": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Hijri and Gregorian date.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "One row: name | rank | field. English: internal, external, co-advisor, advisor; Arabic: advisor, co-advisor, external, internal.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Title in English for Arabic manuscript.",
+      "default": "",
+      "setup": false
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语题名",
+        "en": "Arabic title"
+      },
+      "description": "Title in Arabic for English manuscript.",
+      "default": "",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English name"
+      },
+      "description": "Full candidate name in English.",
+      "default": "",
+      "setup": false
+    },
+    "author_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语姓名",
+        "en": "Arabic name"
+      },
+      "description": "Full candidate name in Arabic.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract_ar",
+    "abstract_en",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "emblem"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "student_id",
+      "advisor",
+      "advisor_bio",
+      "co_supervisor",
+      "committee",
+      "approved",
+      "author_ar",
+      "author_en"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "emblem"
+    ]
+  }
+}

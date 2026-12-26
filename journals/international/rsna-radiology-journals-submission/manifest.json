@@ -1,0 +1,200 @@
+{
+  "id": "rsna-radiology-journals-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "RSNA 放射学四刊投稿稿",
+    "en": "RSNA Radiology Journals Submission"
+  },
+  "description": {
+    "zh": "适用于 Radiology、Radiology: Artificial Intelligence、Radiology: Cardiothoracic Imaging 和 Radiology: Imaging Cancer 英文投稿稿。",
+    "en": "For manuscript submissions to Radiology, Radiology: Artificial Intelligence, Radiology: Cardiothoracic Imaging and Radiology: Imaging Cancer."
+  },
+  "reference": {
+    "label": "RSNA December 2026 Editorial Manager current Publication Instructions for Authors, four journals",
+    "url": "https://pubs.rsna.org/page/radiology/author-instructions"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "radiology",
+  "slotOrder": [
+    "summary",
+    "key-results",
+    "abstract",
+    "abstract-background",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "anonymized-acknowledgments",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "conflict-of-interest",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix"
+  ],
+  "params": {
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "description": "Choose the receiving RSNA journal; Radiology uses Key Results and five abstract sections.",
+      "setup": true,
+      "default": "radiology",
+      "options": [
+        "radiology",
+        "ai",
+        "cardio",
+        "cancer"
+      ],
+      "optionLabels": {
+        "radiology": {
+          "zh": "Radiology",
+          "en": "Radiology"
+        },
+        "ai": {
+          "zh": "人工智能",
+          "en": "Radiology: Artificial Intelligence"
+        },
+        "cardio": {
+          "zh": "心胸影像",
+          "en": "Radiology: Cardiothoracic Imaging"
+        },
+        "cancer": {
+          "zh": "肿瘤影像",
+          "en": "Radiology: Imaging Cancer"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Output"
+      },
+      "description": "Export anonymous manuscript, full title page and image file separately. Complete preview is a private draft, not the submission file.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "preview"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "完整标题页",
+          "en": "Full title page"
+        },
+        "figures": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "preview": {
+          "zh": "完整预览",
+          "en": "Complete private preview"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "For original research and technical developments use a structured abstract. Follow the selected journal limits.",
+      "setup": true,
+      "default": "Original research",
+      "options": [
+        "Original research",
+        "Technical development",
+        "Review",
+        "Research letter",
+        "Other"
+      ],
+      "optionLabels": {
+        "Original research": {
+          "zh": "研究论文",
+          "en": "Original research"
+        },
+        "Technical development": {
+          "zh": "技术报告",
+          "en": "Technical development"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Research letter": {
+          "zh": "研究短文",
+          "en": "Research letter"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter complete postal address of corresponding author.",
+      "setup": false,
+      "default": ""
+    },
+    "origin_address": {
+      "type": "string",
+      "label": {
+        "zh": "研究机构地址",
+        "en": "Institution address"
+      },
+      "description": "Enter the institution and street address where the work originated.",
+      "setup": false,
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Academic degrees"
+      },
+      "description": "Enter author academic degrees in author order, separated with semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "description": "Enter main text word count.",
+      "setup": false,
+      "default": ""
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "缩略词",
+        "en": "Abbreviations"
+      },
+      "description": "Enter abbreviations and expanded terms, at most ten.",
+      "setup": false,
+      "default": ""
+    }
+  }
+}

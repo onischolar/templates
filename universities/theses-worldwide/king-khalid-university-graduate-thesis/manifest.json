@@ -1,0 +1,214 @@
+{
+  "id": "king-khalid-university-graduate-thesis",
+  "name": {
+    "zh": "哈立德国王大学硕士与博士学位论文",
+    "en": "King Khalid University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于哈立德国王大学硕士、博士学位论文，支持阿拉伯语与英语。OniScholar 社区模板。",
+    "en": "For master's theses and doctoral dissertations at King Khalid University in Arabic and English. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ar-SA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "King Khalid University Deanship of Research and Graduate Studies: Thesis Writing and Production Guide, second edition (1443 AH / 2021), current 2026 official publication",
+    "url": "https://cb.kku.edu.sa/sites/cb.kku.edu.sa/files/2026-05/%D8%AF%D9%84%D9%8A%D9%84%20%D9%83%D8%AA%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B1%D8%B3%D8%A7%D8%A6%D9%84%20%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A%D8%A9%20%D9%88%D8%A5%D8%AE%D8%B1%D8%A7%D8%AC%D9%87%D8%A7.pdf#page=1"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the official degree; master's uses Master of Science by default.",
+      "default": "masters",
+      "setup": true,
+      "options": [
+        "masters",
+        "phd"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Official degree field or program, e.g. Educational Leadership.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official Department or Program Name.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official College name, e.g. College of Arts, Humanities and Social Sciences.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Main supervisor"
+      },
+      "description": "Full name of the main supervisor, including title.",
+      "default": "",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name of the co-supervisor, if appointed.",
+      "default": "",
+      "setup": false
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year when the thesis is submitted.",
+      "default": "",
+      "setup": true
+    },
+    "approved": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Date of examination committee approval, used for copyright.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_1": {
+      "type": "string",
+      "label": {
+        "zh": "委员1",
+        "en": "Chair"
+      },
+      "description": "Full name of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_2": {
+      "type": "string",
+      "label": {
+        "zh": "委员2",
+        "en": "Examiner 2"
+      },
+      "description": "Full name of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_3": {
+      "type": "string",
+      "label": {
+        "zh": "委员3",
+        "en": "Examiner 3"
+      },
+      "description": "Full name of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_4": {
+      "type": "string",
+      "label": {
+        "zh": "委员4",
+        "en": "Examiner 4"
+      },
+      "description": "Full name of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "University emblem"
+      },
+      "description": "Supply the authorized university emblem with alt text via the emblem slot (official model 4 cm square).",
+      "default": "",
+      "setup": false
+    },
+    "hijri_year": {
+      "type": "string",
+      "label": {
+        "zh": "回历年份",
+        "en": "Hijri year"
+      },
+      "description": "Hijri academic year e.g. 1447 AH.",
+      "default": "",
+      "setup": false
+    },
+    "major_degree": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学位名称",
+        "en": "Master degree name"
+      },
+      "description": "Official degree if different from Master of Science, e.g. Master of Arts.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract_ar",
+    "abstract_en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "emblem"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "supervisor",
+      "co_supervisor",
+      "examiner_1",
+      "examiner_2",
+      "examiner_3",
+      "examiner_4"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "emblem"
+    ]
+  }
+}

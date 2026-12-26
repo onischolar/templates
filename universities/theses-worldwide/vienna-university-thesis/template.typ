@@ -20,7 +20,7 @@
   set document(title: meta.title, author: if named {meta.authors.map(a=>a.name)} else {()})
   set page(paper:"a4",margin:(inside:30mm,outside:25mm,top:25mm,bottom:25mm),binding:if cover {left} else {right}, numbering:none)
   set text(font:latin-serif,lang:"de",region:"AT",size:size,top-edge:1em,bottom-edge:0pt)
-  set par(justify:true,leading:leading,spacing:leading)
+  set par(justify:true,leading:leading,spacing:leading + 6pt)
   if cover {
     set text(font:latin-sans,size:14pt)
     set par(justify:false,leading:4pt,spacing:4pt,first-line-indent:0pt)

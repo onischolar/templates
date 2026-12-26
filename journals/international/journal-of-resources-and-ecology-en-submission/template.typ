@@ -16,7 +16,7 @@
   set text(font:latin-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"en")
   set par(justify:false,leading:lead,spacing:lead,first-line-indent:0pt)
   set heading(numbering:none)
-  show heading:k=>block(width:100%,above:10pt,below:5pt,sticky:true,if k.depth==1{strong(k.body)}else{emph(k.body)})
+  show heading:k=>block(width:100%,above:15pt,below:lead,sticky:true,if k.depth==1{strong(k.body)}else{emph(k.body)})
   show ref:r=>context{let e=r.element;if e!=none and e.func()==heading and e.numbering==none{link(e.location(),e.body)}else{r}}
   block(width:100%,below:8pt,sticky:true,text(size:15pt,weight:"bold",meta.title))
   for (i,a) in authors.enumerate(){
@@ -48,7 +48,13 @@
   ])
   set table(stroke:(x:none,y:.5pt),inset:(x:5pt,y:3pt))
   set math.equation(numbering:"(1)",number-align:right)
-  slots.body
+  {
+    set par(first-line-indent:(amount:.5in,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    slots.body
+  }
   if has(get("synthesis")){heading(level:2)[Synthesis];get("synthesis");parbreak()}
   let ack=slots.at("acknowledgements",default:none)
   if not blind and has(ack){band("Acknowledgments");ack;parbreak()}

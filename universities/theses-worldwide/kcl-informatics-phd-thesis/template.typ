@@ -133,6 +133,9 @@
   {
     set heading(numbering: "1.1", supplement: [Chapter])
     show heading.where(level: 1): h => chapter(h, use-parts: true)
+    set par(first-line-indent:17.5pt)
+    show heading:set par(first-line-indent:0pt)
+    show footnote.entry:set par(first-line-indent:0pt)
     slots.body
   }
   set page(header: none)
@@ -146,6 +149,9 @@
     set heading(numbering: "A.1", supplement: [Appendix])
     set figure(numbering: n => numbering("A.1", calc.max(1, counter(heading).get().first()), n))
     show heading.where(level: 1): chapter
+    set par(first-line-indent:17.5pt)
+    show heading:set par(first-line-indent:0pt)
+    show footnote.entry:set par(first-line-indent:0pt)
     let app=use("appendix")
     let xs=if app.func()==[].func(){app.children}else{(app,)}
     let first=xs.position(x=>x.func()==heading and x.depth==1)

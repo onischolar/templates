@@ -1,0 +1,347 @@
+{
+  "id": "qassim-university-graduate-thesis",
+  "name": {
+    "zh": "盖西姆大学硕士与博士学位论文",
+    "en": "Qassim University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于盖西姆大学硕士与博士学位论文，支持阿拉伯语和英语。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Qassim University in Arabic and English. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ar-SA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Qassim University Deanship of Graduate Studies, Guide to Preparing and Writing Academic Theses, first edition 1432/2011, official repost May 2026",
+    "url": "https://www.qu.edu.sa/wp-content/uploads/2026/05/%D8%AF%D9%84%D9%8A%D9%84-%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF-%D9%88%D9%83%D8%AA%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%B1%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A%D8%A9-1.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select thesis degree.",
+      "default": "masters",
+      "setup": true,
+      "options": [
+        "masters",
+        "phd"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "PhD"
+        }
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Faculty.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Department.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialization"
+      },
+      "description": "General and exact specialization.",
+      "default": "",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Official university registration number.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full academic title and name.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_bio": {
+      "type": "string",
+      "label": {
+        "zh": "导师简介",
+        "en": "Supervisor affiliation"
+      },
+      "description": "Academic position, faculty and university.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Academic year"
+      },
+      "description": "Hijri and Gregorian years, e.g. 1448 AH / 2026 AD.",
+      "default": "",
+      "setup": true
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语题名",
+        "en": "Arabic title"
+      },
+      "description": "Arabic title.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title.",
+      "default": "",
+      "setup": false
+    },
+    "author_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语姓名",
+        "en": "Arabic name"
+      },
+      "description": "Arabic name.",
+      "default": "",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English name"
+      },
+      "description": "English name.",
+      "default": "",
+      "setup": false
+    },
+    "college_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语学院",
+        "en": "Arabic faculty"
+      },
+      "description": "Arabic faculty.",
+      "default": "",
+      "setup": false
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学院",
+        "en": "English faculty"
+      },
+      "description": "English faculty.",
+      "default": "",
+      "setup": false
+    },
+    "department_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语院系",
+        "en": "Arabic department"
+      },
+      "description": "Arabic department.",
+      "default": "",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文院系",
+        "en": "English department"
+      },
+      "description": "English department.",
+      "default": "",
+      "setup": false
+    },
+    "program_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语专业",
+        "en": "Arabic specialization"
+      },
+      "description": "Arabic specialization.",
+      "default": "",
+      "setup": false
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English specialization"
+      },
+      "description": "English specialization.",
+      "default": "",
+      "setup": false
+    },
+    "advisor_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语导师",
+        "en": "Arabic supervisor"
+      },
+      "description": "Arabic supervisor.",
+      "default": "",
+      "setup": false
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English supervisor"
+      },
+      "description": "English supervisor.",
+      "default": "",
+      "setup": false
+    },
+    "advisor_bio_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语导师简介",
+        "en": "Arabic supervisor affiliation"
+      },
+      "description": "Arabic supervisor affiliation.",
+      "default": "",
+      "setup": false
+    },
+    "advisor_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师简介",
+        "en": "English supervisor affiliation"
+      },
+      "description": "English supervisor affiliation.",
+      "default": "",
+      "setup": false
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Co-supervisor.",
+      "default": "",
+      "setup": false
+    },
+    "co_supervisor_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语联合导师",
+        "en": "Arabic co-supervisor"
+      },
+      "description": "Arabic co-supervisor.",
+      "default": "",
+      "setup": false
+    },
+    "co_supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文联合导师",
+        "en": "English co-supervisor"
+      },
+      "description": "English co-supervisor.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee"
+      },
+      "description": "One member per line: name | rank | specialization. Order: supervisor, co-supervisor, external, internal, internal.",
+      "default": "",
+      "setup": false
+    },
+    "approved": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Hijri and Gregorian dates of defense.",
+      "default": "",
+      "setup": false
+    },
+    "electronic_references": {
+      "type": "string",
+      "label": {
+        "zh": "电子资源文献",
+        "en": "Electronic sources"
+      },
+      "description": "Optional separate list of documented electronic sources or software; do not duplicate auto citations.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "emblem"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "student_id",
+      "advisor",
+      "advisor_bio",
+      "committee",
+      "approved",
+      "author_ar",
+      "author_en",
+      "advisor_ar",
+      "advisor_en",
+      "advisor_bio_ar",
+      "advisor_bio_en",
+      "co_supervisor",
+      "co_supervisor_ar",
+      "co_supervisor_en"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "emblem"
+    ]
+  }
+}

@@ -110,7 +110,7 @@
  if not blind and has(s("acknowledgements")){head([ACKNOWLEDGMENTS],outline:false);s("acknowledgements");flip()}
  phase.update(1)
  let leader=box(width:1fr,pdf.artifact(repeat([.],gap:.66pt)))
- let list-row(t,p,pad-l:0pt,sep:gap)=block(width:100%,above:0pt,below:sep,breakable:false,pad(left:pad-l,run([#t#leader#h(3pt)#p])))
+ let list-row(t,p,pad-l:0pt,sep:gap,before:0pt)=block(width:100%,above:before,below:sep,breakable:false,pad(left:pad-l,run([#t#leader#h(3pt)#p])))
  let page-head()=block(width:100%,above:0pt,below:gap,row([Page],a:right,b:true))
  head([TABLE OF CONTENTS],outline:false)
  page-head()
@@ -126,7 +126,7 @@
    let plain-title=if e.level==1{upper(e.body)}else{e.body}
    let val=if tag!=[] and tag!=none and tag!=auto{[#tag. #plain-title]}else{plain-title}
    let page=numbering(if p==1{"i"}else{"1"},counter(page).at(loc).first())
-   list-row(link(loc,val),page,pad-l:if chap{25pt}else{if e.level>1{36pt+(e.level - 2)*18pt}else{0pt}},sep:if e.level>1{0pt}else{gap})
+   list-row(link(loc,val),page,pad-l:if chap{25pt}else{if e.level>1{36pt+(e.level - 2)*18pt}else{0pt}},sep:if e.level>1{sp - 11.2pt}else{gap},before:if e.level==1{gap}else{0pt})
   }
  }
  flip()

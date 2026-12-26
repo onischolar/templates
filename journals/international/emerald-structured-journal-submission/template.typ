@@ -58,8 +58,12 @@
   set footnote(numbering:"[1]")
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   set math.equation(numbering:"(1)",number-align:right)
-  slots.body
-  if "appendix" in slots{heading[Appendix];slots.appendix}
+  let prose(c) = {
+    set par(spacing:12pt)
+    c
+  }
+  prose(slots.body)
+  if "appendix" in slots{heading[Appendix];prose(slots.appendix)}
   if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){
     heading[Acknowledgements]
     if "acknowledgements" in slots{slots.acknowledgements}

@@ -23,7 +23,7 @@
   set par(leading:lead,spacing:lead,justify:false,first-line-indent:0pt)
   set par.line(numbering:"1",number-clearance:8pt)
   set heading(numbering:"1.1")
-  show heading:h=>block(width:100%,above:lead,below:lead,sticky:true,[
+  show heading:h=>block(width:100%,above:lead+13.8pt,below:lead,sticky:true,[
     #if h.numbering!=none{counter(heading).display(h.numbering);[. ]}
     #if h.depth==1{strong(h.body)}else{emph(h.body)}
   ])
@@ -56,7 +56,13 @@
   let kw=get("keywords_list",d:())
   band([Abstract],ab)
   if kw.len()>0{[#strong[Keywords:] #kw.join("; ")];parbreak()}
-  slots.body
+  {
+    set par(first-line-indent:(amount:.5in,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    slots.body
+  }
   let app=slots.at("appendix",default:none)
   if has(app){
     let parts=if app.func()==[].func(){app.children}else{(app,)}

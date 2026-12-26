@@ -1,0 +1,328 @@
+{
+  "id": "west-virginia-university-graduate-thesis",
+  "name": {
+    "zh": "西弗吉尼亚大学硕博学位论文",
+    "en": "West Virginia University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于西弗吉尼亚大学硕士及博士学位论文与同格式研究报告。OniScholar 社区模板。",
+    "en": "Master’s theses, doctoral dissertations and equivalent graduate reports at West Virginia University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "WVU Libraries Prepare Your ETD (2026 accessibility notice), current Title and Abstract page templates; WVU suggested style guide",
+    "url": "https://etd.lib.wvu.edu/prepare"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "symbols",
+    "multimedia",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered degree title.",
+      "default": "Doctor of Philosophy",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Doctor of Education",
+        "Doctor of Musical Arts",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Doctor of Musical Arts": {
+          "zh": "音乐艺术博士",
+          "en": "Doctor of Musical Arts"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter the exact title if Other degree is selected.",
+      "default": "",
+      "setup": false
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "文档类型",
+        "en": "Document type"
+      },
+      "description": "Auto selects thesis or dissertation from the degree; choose another graduate report if applicable.",
+      "default": "auto",
+      "setup": true,
+      "options": [
+        "auto",
+        "Dissertation",
+        "Thesis",
+        "Project",
+        "Problem Report"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Automatic"
+        },
+        "Dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "Thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "Project": {
+          "zh": "项目报告",
+          "en": "Project"
+        },
+        "Problem Report": {
+          "zh": "问题研究报告",
+          "en": "Problem Report"
+        }
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Enter the full name, e.g., Eberly College of Arts and Sciences.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the unit name, without Department of.",
+      "default": "",
+      "setup": true
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Concentration"
+      },
+      "description": "Enter the degree specialization if different from the department.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter name and credentials, e.g., Robin Example, Ph.D., Chair.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "其他委员",
+        "en": "Committee members"
+      },
+      "description": "Enter only names and degree designations, separated by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the year, e.g., 2027.",
+      "default": "",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select a consistent discipline-approved line spacing.",
+      "default": "1.5",
+      "setup": true,
+      "options": [
+        "1",
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Choose serif or sans-serif.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "Choose a consistent readable body size.",
+      "default": "12",
+      "setup": false,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订边",
+        "en": "Binding margin"
+      },
+      "description": "Select 1.5 inches at the left for printed binding, otherwise 1 inch.",
+      "default": "1",
+      "setup": false,
+      "options": [
+        "1",
+        "1.5"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "1 英寸",
+          "en": "1 in"
+        },
+        "1.5": {
+          "zh": "1.5 英寸",
+          "en": "1.5 in"
+        }
+      }
+    },
+    "footer_position": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Use the position required by your discipline.",
+      "default": "bottom-center",
+      "setup": false,
+      "options": [
+        "bottom-center",
+        "top-center",
+        "top-right"
+      ],
+      "optionLabels": {
+        "bottom-center": {
+          "zh": "底部居中",
+          "en": "Bottom center"
+        },
+        "top-center": {
+          "zh": "顶部居中",
+          "en": "Top center"
+        },
+        "top-right": {
+          "zh": "顶部靠右",
+          "en": "Top right"
+        }
+      }
+    }
+  },
+  "class": "thesis"
+}

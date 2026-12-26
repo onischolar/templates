@@ -124,6 +124,11 @@
   set page(numbering: "1")
   counter(page).update(1)
   {
+    set par(first-line-indent: (amount: 36pt, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show footnote.entry: set par(first-line-indent: 0pt)
     let unit = if "recitals" in slots { "Recital" } else { "Chapter" }
     set heading(numbering: (..ns) => {
       let n = ns.pos()
@@ -141,6 +146,11 @@
     } else { slots.body }
   }
   if "appendix" in slots {
+    set par(first-line-indent: (amount: 36pt, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show footnote.entry: set par(first-line-indent: 0pt)
     next()
     counter(heading).update(0)
     set heading(supplement: [Appendix], numbering: (..ns) => {

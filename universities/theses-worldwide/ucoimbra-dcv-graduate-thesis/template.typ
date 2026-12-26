@@ -173,17 +173,21 @@
   show figure.where(kind:"quadro"):set figure.caption(position:top)
   set figure.caption(separator:[ – ])
   show figure.caption:set text(size:11pt)
-  show figure.caption:set par(first-line-indent:0pt,leading:4pt)
+  show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:6pt)
   show figure.caption:it=>block(width:100%,sticky:it.position==top,align(center,it))
   show figure:set block(above:12pt,below:12pt)
   set table(align:left+top)
   show table.cell:set align(left+top)
   show table:set text(size:11pt)
-  show table:set par(first-line-indent:0pt,justify:false,leading:4pt)
+  show table:set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:6pt)
   set math.equation(numbering:"(1)",supplement:tr([Equação],[Equation],[Ecuación]))
   show footnote.entry:set text(size:10pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:2pt)
-  s("body")
+  show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:6pt)
+  let prose(c) = {
+    set par(spacing: 16pt)
+    c
+  }
+  prose(s("body"))
   if has("bibliography") or has("bib_manual") {
     next()
     heading(level:1,numbering:none,tr([Referências Bibliográficas],[References],[Referencias bibliográficas]))
@@ -197,7 +201,7 @@
       let ns=n.pos()
       if ns.len()==1 { [#tag #numbering("A",ns.first())] } else{numbering("A.1",..ns)}
     },supplement:tag)
-    s(k)
+    prose(s(k))
   }
   appendix("appendix",tr([Apêndice],[Appendix],[Apéndice]))
   appendix("annex",tr([Anexo],[Annex],[Anexo]))

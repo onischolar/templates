@@ -204,6 +204,8 @@
     counter(heading).update(0)
     {
       show heading.where(level:1):h=>upper(h)
+      show heading:set block(above:lead+9pt,below:lead,sticky:true)
+      set par(first-line-indent:(amount:18pt,all:true))
       s("body")
     }
     let section(title,body)={

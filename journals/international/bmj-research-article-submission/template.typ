@@ -90,6 +90,7 @@
     if m("trial_registration") != "" and "abstract-registration" not in slots { block[Trial registration: #m("trial_registration")] }
   }
   show-summary()
+  set par(spacing:18pt)
   show-part("introduction", [INTRODUCTION])
   show-part("methods", [Methods])
   show-part("results", [Results])
@@ -104,6 +105,7 @@
     show-part("competing-interests", [Disclosure])
   }
   if slots.at("bibliography",default:none) not in (none,[]){
+    set par(spacing:12pt)
     heading(outlined: false)[References]
     render-bib(slots.bibliography, size: 12pt, leading: 12pt, entry-spacing: 7pt)
   }

@@ -89,14 +89,14 @@
    flip()
    frontpart([Acknowledgments],s("acknowledgements"))
  }
- let list-content(target:heading.where(outlined:true),indent:0pt)={
+ let list-content(target:heading.where(outlined:true),indent:0pt,toc:false)={
    set par(first-line-indent:0pt,justify:false,leading:1.8pt,spacing:15.6pt)
-   show outline.entry: e=>block(above:0pt,below:if e.level==1 {20.6pt}else{6.9pt},breakable:false,e)
+   show outline.entry: e=>block(above:0pt,below:if toc {15.6pt} else if e.level==1 {20.6pt}else{6.9pt},breakable:false,e)
    outline(title:none,target:target,indent:indent)
  }
  flip()
  front([Table of Contents],listed:false)
- list-content(indent:12pt)
+ list-content(indent:12pt,toc:true)
  context{
    for (k,h) in ((table,[List of Tables]),(image,[List of Figures])){
      let target=figure.where(kind:k)

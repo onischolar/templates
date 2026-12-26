@@ -1,0 +1,130 @@
+{
+  "id": "leicester-graduate-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "name": {
+    "zh": "莱斯特大学学位论文",
+    "en": "University of Leicester Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于莱斯特大学研究型硕士、博士及出版物博士论文。OniScholar 社区模板。",
+    "en": "For University of Leicester research master’s, doctoral and doctorate-by-publication theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Senate Regulation 9, Part 6, §§9.166–9.180 and Appendix 1 §(1)9.52–54, current online regulations",
+    "url": "https://le.ac.uk/policies/regulations/senate-regulations/senate-regulation-9/sr9-part-6-thesis"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "published-works",
+    "abbreviations",
+    "impact",
+    "ai-disclosure",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "award": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the approved degree. Published work awards require a table of submitted works and critical appraisal.",
+      "setup": true,
+      "default": "PhD",
+      "options": [
+        "PhD",
+        "MPhil",
+        "MD",
+        "DClinPsy",
+        "EdD",
+        "EngD",
+        "DProf",
+        "DSocSci",
+        "PsyD",
+        "PhD by published work",
+        "MD by published work"
+      ],
+      "optionLabels": {
+        "PhD": {
+          "zh": "博士",
+          "en": "PhD"
+        },
+        "MPhil": {
+          "zh": "研究型硕士",
+          "en": "MPhil"
+        },
+        "MD": {
+          "zh": "医学博士",
+          "en": "MD"
+        },
+        "DClinPsy": {
+          "zh": "临床心理学博士",
+          "en": "DClinPsy"
+        },
+        "EdD": {
+          "zh": "教育博士",
+          "en": "EdD"
+        },
+        "EngD": {
+          "zh": "工程博士",
+          "en": "EngD"
+        },
+        "DProf": {
+          "zh": "管理专业博士",
+          "en": "DProf"
+        },
+        "DSocSci": {
+          "zh": "社会科学博士",
+          "en": "DSocSci"
+        },
+        "PsyD": {
+          "zh": "心理学博士",
+          "en": "PsyD"
+        },
+        "PhD by published work": {
+          "zh": "出版物博士",
+          "en": "PhD by published work"
+        },
+        "MD by published work": {
+          "zh": "出版物医学博士",
+          "en": "MD by published work"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department or school"
+      },
+      "description": "Enter your full department or school name.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter submission month and year, e.g. December 2026.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "impact",
+      "ai-disclosure"
+    ]
+  },
+  "class": "thesis"
+}

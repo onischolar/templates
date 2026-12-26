@@ -1,0 +1,98 @@
+{
+  "id": "medical-journal-of-australia-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "澳大利亚医学杂志 MJA 投稿稿",
+    "en": "Medical Journal of Australia Submission"
+  },
+  "description": {
+    "zh": "适用于 Medical Journal of Australia（MJA）研究论文、系统综述、指南、评论与其他英文投稿稿。",
+    "en": "For research, systematic reviews, guidelines, commentaries, and other manuscript submissions to the Medical Journal of Australia."
+  },
+  "reference": {
+    "label": "MJA Instructions for Authors, detailed guidelines, December 2026 Research Exchange transition",
+    "url": "https://www.mja.com.au/journal/instructions-authors-reviewers"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "elsevier-vancouver-no-et-al",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-intervention",
+    "abstract-outcomes",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-registration",
+    "abstract-sources",
+    "abstract-synthesis",
+    "abstract-recommendations",
+    "abstract-changes",
+    "plain-language-summary",
+    "summary-known",
+    "summary-new",
+    "summary-implications",
+    "body",
+    "ethical-statement",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "ai-disclosure",
+    "conflict-of-interest",
+    "data-availability",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix"
+  ],
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the journal category. Research and reviews require a structured abstract; other types may use a single abstract.",
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "systematic",
+        "guideline",
+        "other"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "guideline": {
+          "zh": "指南与共识",
+          "en": "Guideline / consensus"
+        },
+        "other": {
+          "zh": "其他稿型",
+          "en": "Other article types"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "description": "Enter manuscript main-text word count if required.",
+      "setup": false,
+      "default": ""
+    }
+  }
+}

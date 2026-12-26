@@ -57,7 +57,7 @@
  if ok(s("abstract")){B([#strong[Abstract:] #s("abstract")],above:16pt,below:lead)}
  if kw.len()>0{B([#strong[Keywords:] #kw.join(", ")],below:lead)}
  set heading(numbering:none)
- show heading:it=>if it.level==1{H(it.body)}else{B(T(it.body,w:"bold",sty:if it.level>2{"italic"}else{"normal"}),above:12pt,below:lead,sticky:true)}
+ show heading:it=>if it.level==1{H(it.body)}else{B(T(it.body,w:"bold",sty:if it.level>2{"italic"}else{"normal"}),above:25.6pt,below:lead,sticky:true)}
  let tails=state("og-end-figures",false)
  let caption(it,at:none)={
    let k=if it.numbering==none{[]}else{[#it.supplement #numbering(it.numbering,..it.counter.at(if at==none{it.location()}else{at})): ]}
@@ -77,8 +77,8 @@
  set table(inset:4pt,stroke:.5pt,align:center)
  show table.header:set text(weight:"bold")
  set math.equation(numbering:"(1)",number-align:right)
- if ok(s("body")){s("body")}
- if ok(s("appendix")){H([Appendix]);s("appendix")}
+ if ok(s("body")){set par(spacing:lead+6pt);s("body")}
+ if ok(s("appendix")){H([Appendix]);{set par(spacing:lead+6pt);s("appendix")}}
  let fields=(
    ("author_contribution",[Author Contributions]),("conflict",[Conflicts of Interest]),("funding",[Funding Statement]),
  )

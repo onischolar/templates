@@ -19,10 +19,10 @@
   set text(font: latin-serif, size: 11pt, fill: black, lang: local("en", "fr"), region: "CA", top-edge: 1em, bottom-edge: 0pt)
   set page(paper: "us-letter", margin: 1in, header: none,
     footer: context align(center, text(size: 10pt, counter(page).display("1"))))
-  set par(first-line-indent: 0pt, justify: false, leading: 3pt, spacing: 3pt)
+  set par(first-line-indent: 0pt, justify: false, leading: 3pt, spacing: 8.5pt)
   set heading(numbering: none)
   show heading: set text(size: 11pt, weight: "bold")
-  show heading: set block(above: 3pt, below: 3pt, sticky: true)
+  show heading: set block(above: 8.5pt, below: 3pt, sticky: true)
   set table(align: left + top)
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: table): set block(breakable: true)

@@ -206,7 +206,12 @@
   show figure.caption.where(position:top): set block(sticky:true)
   set table(align:left+top)
   set math.equation(numbering:"(1)", supplement:[Ecuación])
-  src("body")
+  {
+    set par(spacing: if maap { 9pt } else if phd { leading + (leading + 12pt) / 2 } else { leading }, first-line-indent: (amount: if not phd and not maap { 1cm } else { 0pt }, all: true))
+    show table.cell: set par(first-line-indent: 0pt)
+    show footnote.entry: set par(first-line-indent: 0pt)
+    src("body")
+  }
   if has-bib {
     next()
     heading(numbering:none,[Bibliografía])

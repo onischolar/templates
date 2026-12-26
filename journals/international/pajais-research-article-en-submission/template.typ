@@ -63,7 +63,12 @@
     show figure.caption:c=>block(sticky:c.kind == table,width:100%,[#if c.numbering!=none{[#c.supplement #c.counter.display(c.numbering). ]}#c.body])
     set table(stroke:.35pt,inset:(x:5pt,y:3pt))
     set math.equation(numbering:"(1)",number-align:right)
-    slots.body
+    {
+      set par(spacing:lead+11.5pt,justify:true)
+      show figure.caption:set par(justify:false)
+      show table.cell:set par(spacing:lead,justify:false)
+      slots.body
+    }
     let bib=slots.at("bib_entries",default:())
     if bib.len()>0 or has(slots.at("bibliography",default:none)){
       band("References")
@@ -79,6 +84,9 @@
         ac.step()
         context band(if heads.len()>1{[Appendix #numbering("A",ac.get().first()). #k.body]}else{[Appendix. #k.body]})
       }
+      set par(spacing:lead+11.5pt,justify:true)
+      show figure.caption:set par(justify:false)
+      show table.cell:set par(spacing:lead,justify:false)
       app
     }
   }

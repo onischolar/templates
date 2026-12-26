@@ -1,0 +1,252 @@
+{
+  "id": "oxford-brookes-graduate-thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "name": {
+    "zh": "牛津布鲁克斯大学学位论文",
+    "en": "Oxford Brookes University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于牛津布鲁克斯大学研究型硕士、博士、专业博士及出版物博士论文。OniScholar 社区模板。",
+    "en": "For Oxford Brookes University research master’s, doctoral, professional doctorate and published-work theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Research Degree Policy and Procedures Handbook, current §19; Masters by Research Handbook 25 March 2026 §19",
+    "url": "https://www.brookes.ac.uk/about/structure-and-governance/policies/studying/research-degree-regulations/handbook/format-of-the-thesis"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "slotOrder": [
+    "abstract",
+    "summary-en",
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "contributions",
+    "published-works",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the approved research degree. Published work degrees require a critical appraisal and actual publications.",
+      "setup": true,
+      "default": "PhD",
+      "options": [
+        "PhD",
+        "MPhil",
+        "MA by Research",
+        "MSc by Research",
+        "LLM by Research",
+        "MRes",
+        "PhD by Published Work",
+        "EdD",
+        "DCM",
+        "DNurs",
+        "DMid",
+        "EngD"
+      ],
+      "optionLabels": {
+        "PhD": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "MPhil": {
+          "zh": "研究型硕士",
+          "en": "MPhil"
+        },
+        "MA by Research": {
+          "zh": "文学研究硕士",
+          "en": "MA by Research"
+        },
+        "MSc by Research": {
+          "zh": "理学研究硕士",
+          "en": "MSc by Research"
+        },
+        "LLM by Research": {
+          "zh": "法学研究硕士",
+          "en": "LLM by Research"
+        },
+        "MRes": {
+          "zh": "研究硕士",
+          "en": "MRes"
+        },
+        "PhD by Published Work": {
+          "zh": "出版物博士",
+          "en": "PhD by Published Work"
+        },
+        "EdD": {
+          "zh": "教育博士",
+          "en": "EdD"
+        },
+        "DCM": {
+          "zh": "教练与指导博士",
+          "en": "DCM"
+        },
+        "DNurs": {
+          "zh": "护理博士",
+          "en": "DNurs"
+        },
+        "DMid": {
+          "zh": "助产博士",
+          "en": "DMid"
+        },
+        "EngD": {
+          "zh": "工程博士",
+          "en": "EngD"
+        }
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Discipline"
+      },
+      "description": "Enter the approved named subject, e.g. Nursing.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter your student number if your programme asks for it."
+    },
+    "collaborator": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Collaborating establishment"
+      },
+      "description": "Enter the collaborating establishment where applicable."
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "首次提交日期",
+        "en": "First submission date"
+      },
+      "description": "Enter the month and year when first submitted for examination.",
+      "setup": true
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "页边距",
+        "en": "Submission format"
+      },
+      "description": "Choose electronic submission or approved bound hard copy.",
+      "setup": true,
+      "default": "Electronic",
+      "options": [
+        "Electronic",
+        "Bound hard copy"
+      ],
+      "optionLabels": {
+        "Electronic": {
+          "zh": "电子稿",
+          "en": "Electronic"
+        },
+        "Bound hard copy": {
+          "zh": "装订稿",
+          "en": "Bound hard copy"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose one-and-a-half or double spacing as specified by your programme.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "Double"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "Double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "face": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font group"
+      },
+      "description": "Select a legible serif or sans-serif font group.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose a legible 11 or 12 point body fontsize.",
+      "setup": true,
+      "default": "12",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "collaborator"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "contributions",
+      "published-works",
+      "publications"
+    ]
+  },
+  "class": "thesis"
+}

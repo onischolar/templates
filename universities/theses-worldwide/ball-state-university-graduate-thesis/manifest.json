@@ -1,0 +1,270 @@
+{
+  "id": "ball-state-university-graduate-thesis",
+  "name": {
+    "zh": "波尔州立大学研究生学位与项目论文",
+    "en": "Ball State University Graduate Thesis, Dissertation and Final Project"
+  },
+  "description": {
+    "zh": "适用于波尔州立大学研究生院硕士论文、博士论文、研究论文及创意项目。OniScholar 社区模板。",
+    "en": "For Ball State University graduate theses, dissertations, research papers and creative projects. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Ball State Graduate School: Graduate Thesis, Creative Project and Research Paper Guide 12.23.2020; Dissertation Guide 06.23.2021; current 2026 Cardinal Scholar examples",
+    "url": "https://www.bsu.edu/-/media/www/departmentalcontent/gradschool/files/finalproductguides/dissertationguide06232021.pdf?hash=857A05771FB5FC980EC0D4A018EA892B500E9A57&la=en"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select your graduate final product.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation",
+        "creative",
+        "research"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "creative": {
+          "zh": "创意项目",
+          "en": "Creative project"
+        },
+        "research": {
+          "zh": "研究论文",
+          "en": "Research paper"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Official submission requires two separate PDFs: Body and Abstract. Complete is a review copy only.",
+      "default": "body",
+      "setup": true,
+      "options": [
+        "body",
+        "abstract",
+        "preview"
+      ],
+      "optionLabels": {
+        "body": {
+          "zh": "正文提交",
+          "en": "Body submission"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Abstract submission"
+        },
+        "preview": {
+          "zh": "全稿预览",
+          "en": "Complete review copy"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree name, e.g. Master of Science or Doctor of Education.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Full name and relevant title, e.g. Dr. Jane Tan.",
+      "default": "",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month/year"
+      },
+      "description": "Month and year of graduation, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official college for the separate abstract, e.g. Teachers College.",
+      "default": "",
+      "setup": true
+    },
+    "paper_pages": {
+      "type": "string",
+      "label": {
+        "zh": "论文页数",
+        "en": "Manuscript pages"
+      },
+      "description": "For separate abstract, enter the final main manuscript page count.",
+      "default": "",
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Official body text size, from 10 to 12 points.",
+      "default": "12",
+      "setup": false,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "page_number_position": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Choose your department style. All folios are at least ¾ inch from paper edge.",
+      "default": "top-right",
+      "setup": false,
+      "options": [
+        "top-right",
+        "bottom-center",
+        "bottom-right"
+      ],
+      "optionLabels": {
+        "top-right": {
+          "zh": "右上",
+          "en": "Upper-right"
+        },
+        "bottom-center": {
+          "zh": "下中",
+          "en": "Bottom center"
+        },
+        "bottom-right": {
+          "zh": "右下",
+          "en": "Lower-right"
+        }
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "封面计页",
+        "en": "Count title page"
+      },
+      "description": "Automatic follows 2026 sample degree type; select your department’s convention.",
+      "default": "auto",
+      "setup": false,
+      "options": [
+        "auto",
+        "include",
+        "exclude"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "按学位默认",
+          "en": "Degree default"
+        },
+        "include": {
+          "zh": "计封面",
+          "en": "Count cover"
+        },
+        "exclude": {
+          "zh": "不计封面",
+          "en": "Exclude cover"
+        }
+      }
+    },
+    "headings": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Headings"
+      },
+      "description": "Departmental heading convention. Choose chapter, decimal or unnumbered.",
+      "default": "chapters",
+      "setup": false,
+      "options": [
+        "chapters",
+        "decimal",
+        "plain"
+      ],
+      "optionLabels": {
+        "chapters": {
+          "zh": "章编号",
+          "en": "Chapter"
+        },
+        "decimal": {
+          "zh": "小数编号",
+          "en": "Decimal"
+        },
+        "plain": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "advisor"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

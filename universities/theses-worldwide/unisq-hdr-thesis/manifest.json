@@ -1,0 +1,274 @@
+{
+  "id": "unisq-hdr-thesis",
+  "name": {
+    "zh": "南昆士兰大学研究型学位论文",
+    "en": "University of Southern Queensland HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于南昆士兰大学研究型硕士与博士学位论文，包括普通、发表型及创作研究的书面论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at University of Southern Queensland (UniSQ), including standard theses, publication and written creative-research theses. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "HDR Thesis Presentation Schedule 15/1774PL, effective 23 Oct 2025; three HDR Presentation Guidelines 16 Oct 2025",
+    "url": "https://policy.unisq.edu.au/documents/151774PL/pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "declaration",
+    "contribution",
+    "acknowledgements",
+    "ai-disclosure",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered HDR award. Enter the full award title for professional or other degrees.",
+      "setup": true,
+      "default": "phd",
+      "options": [
+        "phd",
+        "masters",
+        "professional",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "masters": {
+          "zh": "研究型硕士",
+          "en": "Master by Research"
+        },
+        "professional": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Award title"
+      },
+      "description": "Exact registered award title if not Doctor of Philosophy.",
+      "setup": false,
+      "default": ""
+    },
+    "thesis_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Standard thesis, thesis by publication, or written thesis with creative works.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "publication",
+        "creative"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "普通论文",
+          "en": "Standard thesis"
+        },
+        "publication": {
+          "zh": "发表型论文",
+          "en": "Thesis by publication"
+        },
+        "creative": {
+          "zh": "创作实践",
+          "en": "Thesis with creative works"
+        }
+      }
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Previous degrees"
+      },
+      "description": "Abbreviated previous degrees, e.g. BBus, MRes.",
+      "setup": true,
+      "default": ""
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Year of submission, e.g. 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the discipline’s spacing; creative works use mandatory 1.5 spacing.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1",
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Arial is preferred; choose serif only where required by discipline.",
+      "setup": true,
+      "default": "arial",
+      "options": [
+        "arial",
+        "serif"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        }
+      }
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "封面校徽",
+        "en": "Cover logo"
+      },
+      "description": "Supply an authorized UniSQ logo in cover-logo for final submission. No logo is bundled.",
+      "setup": false,
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "文字预览",
+          "en": "Text preview"
+        },
+        "yes": {
+          "zh": "自供校徽",
+          "en": "Provided logo"
+        }
+      }
+    },
+    "rtp": {
+      "type": "string",
+      "label": {
+        "zh": "政府奖学金",
+        "en": "RTP scholarship"
+      },
+      "description": "Select Yes only if supported by the Australian Government RTP Scholarship.",
+      "setup": false,
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Certification date"
+      },
+      "description": "Actual certification date. Supply the verified statement, including italic thesis title and word count.",
+      "setup": false,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Principal supervisor"
+      },
+      "description": "Principal supervisor name and title in endorsement block, if verified.",
+      "setup": false,
+      "default": ""
+    },
+    "associate_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Associate supervisor"
+      },
+      "description": "Associate supervisor name and title in endorsement block, if verified.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "qualifications",
+      "rtp",
+      "declaration_date",
+      "supervisor",
+      "associate_supervisor"
+    ],
+    "privateSlots": [
+      "declaration",
+      "contribution",
+      "acknowledgements",
+      "ai-disclosure"
+    ]
+  }
+}

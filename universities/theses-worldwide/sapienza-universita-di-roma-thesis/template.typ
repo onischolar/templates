@@ -107,14 +107,18 @@
     if query(heading.where(outlined:true)).len() > 0 { section("Indice", outline(title:none)) }
   }
   pagebreak(weak:true)
-  sl("body")
+  let prose(c) = {
+    set par(first-line-indent: (amount: 5mm, all: true))
+    c
+  }
+  prose(sl("body"))
   if has(sl("appendix")) {
     pagebreak(weak:true)
     appendix-mode.update(true)
     counter(heading).update(0)
     heading(numbering:none)[Appendice]
     set heading(numbering: "A.1")
-    sl("appendix")
+    prose(sl("appendix"))
   }
   if has(sl("bibliography")) { section("Bibliografia", render-bib(sl("bibliography"), size:10pt, leading:4pt), listed:true) }
 }

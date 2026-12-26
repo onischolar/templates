@@ -38,7 +38,14 @@
     else { set place(clearance: calc.max(gap.to-absolute(), place.clearance.to-absolute())); f }
   }
   show figure.caption: c => block(width: 100%, above: 1.8pt, below: 1.8pt, sticky: c.kind == table, align(left, c))
-  let sub(h,k) = if has(k) { heading(level:2,h); s(k) }
+  let narrative(x) = {
+    set par(spacing: 5.8pt)
+    show heading: set block(above: 5.8pt, below: 1.8pt)
+    show table.cell: set par(spacing: 1.8pt)
+    show figure.caption: set par(spacing: 1.8pt)
+    x
+  }
+  let sub(h,k) = if has(k) { heading(level:2,h); narrative(s(k)) }
   let main(h) = heading(level:1,underline(text(size:14pt,h)))
   v(37.4pt)
   context {
@@ -57,7 +64,7 @@
       v(calc.max(16pt, 240pt - h))
       pad(left: 36.9pt, block(width: 392.6pt, stroke: 0.75pt + black, inset: 7.7pt, breakable: true, {
         heading(level:1)[Abstract]
-        s("abstract")
+        narrative(s("abstract"))
       }))
     }
   }
@@ -76,7 +83,7 @@
     sub([1b.i. Approach and methodology], "approach")
     sub([1b.ii. Activities on the pathway to innovation], "pathway")
     if has("body") or has("timeline") or has("resources") or people.len()>0 or (not blind and has("team")) { heading(level:2)[1b.iii. Plan of the proof of concept - Description of the Action:] }
-    if has("body") { s("body") }
+    if has("body") { narrative(s("body")) }
     sub([Description of the Action and timescale:], "timeline")
     sub([Description of the resources], "resources")
     if not blind and (has("team") or people.len()>0) {
@@ -86,7 +93,7 @@
         [#a.name#if i == 0 { [ (PI)] }#if u.len()>0 { [ (#u.join("; "))] }]
         parbreak()
       }
-      if has("team") { s("team") }
+      if has("team") { narrative(s("team")) }
     }
   }
   if management {

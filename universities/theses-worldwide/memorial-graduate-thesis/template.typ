@@ -67,7 +67,7 @@
  let head(t,level:1,outline:true)=heading(level:level,outlined:outline,supplement:[],numbering:none,t)
  show heading:e=>{
   let k=e.level
-  block(width:100%,above:if k==1{0pt}else{gap},below:gap,sticky:true,row(e.body,a:if k==1{center}else{left},p:dp,b:true))
+  block(width:100%,above:if k==1{0pt}else{gap+13.8pt},below:gap,sticky:true,row(e.body,a:if k==1{center}else{left},p:dp,b:true))
  }
  let pin(t,y,p:20.7pt)=place(top+left,dy:y - topm - 11.8pt,row(t,a:center,p:p))
  let date=(m("month"),yr).filter(z).join(" ")
@@ -213,6 +213,7 @@
  }
  show footnote.entry:set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
  show quote.where(block:true):set par(leading:sp - 11.8pt,spacing:gap,first-line-indent:0pt)
+ set par(spacing:gap+6pt)
  let first=true
  let i=0
  let sub=(0,0,0,0,0)

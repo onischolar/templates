@@ -105,7 +105,12 @@
     if entries.len()>0{footnote(numbering:"*",entries.map(t=>[#t.first()：#t.last()]).join(linebreak()))}
   }
   if "graphical-abstract" in slots{slots.at("graphical-abstract")}
-  slots.at("body",default:[])
+  {
+    set par(first-line-indent:(amount:2em,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show footnote.entry:set par(first-line-indent:0pt)
+    slots.at("body",default:[])
+  }
   if not meta.is_blind and "acknowledgements" in slots{
     heading(numbering:none,outlined:false)[致谢]
     slots.acknowledgements

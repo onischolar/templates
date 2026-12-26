@@ -1,0 +1,213 @@
+{
+  "id": "sheffield-hallam-graduate-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "name": {
+    "zh": "谢菲尔德哈勒姆大学学位论文",
+    "en": "Sheffield Hallam University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于谢菲尔德哈勒姆大学研究型硕士、博士及专业博士论文。OniScholar 社区模板。",
+    "en": "For Sheffield Hallam University research master’s and doctoral theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Research Degree Thesis Guidelines 2026–27, §§3–4, pp.7–11",
+    "url": "https://www.shu.ac.uk/-/media/home/myhallam/university-life/rules-and-regs/research-regulations/research-degrees-thesis-guidelines-2026-27.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "partner-title",
+    "declaration",
+    "ethics",
+    "partner-declaration",
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "award": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your approved research award. Joint PhD requires a partner title page and declaration in their slots.",
+      "setup": true,
+      "default": "PhD",
+      "options": [
+        "PhD",
+        "MPhil",
+        "DBA",
+        "EdD",
+        "DProf",
+        "Joint PhD (La Trobe)"
+      ],
+      "optionLabels": {
+        "PhD": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "MPhil": {
+          "zh": "哲学硕士",
+          "en": "MPhil"
+        },
+        "DBA": {
+          "zh": "工商管理博士",
+          "en": "DBA"
+        },
+        "EdD": {
+          "zh": "教育博士",
+          "en": "EdD"
+        },
+        "DProf": {
+          "zh": "专业研究博士",
+          "en": "DProf"
+        },
+        "Joint PhD (La Trobe)": {
+          "zh": "联合哲学博士",
+          "en": "Joint PhD (La Trobe)"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Output"
+      },
+      "description": "Choose the complete thesis or the separately submitted abstract file.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "abstract"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "完整论文",
+          "en": "thesis"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "abstract"
+        }
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter month and year, e.g. September 2026.",
+      "setup": true
+    },
+    "collaborator": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Collaborating organisation"
+      },
+      "description": "Enter a collaborating organisation only if applicable.",
+      "setup": false
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Choose one of the three fonts recommended by the university.",
+      "setup": true,
+      "default": "Arial",
+      "options": [
+        "Arial",
+        "Aptos",
+        "Calibri"
+      ],
+      "optionLabels": {
+        "Arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "Aptos": {
+          "zh": "Aptos",
+          "en": "Aptos"
+        },
+        "Calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Select one-and-a-half or double spacing.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "double"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "double"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Supply the actual main-body word count, excluding bibliography and appendices. In Declaration enter points 1–4 and AI use.",
+      "setup": false
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Enter the full college name for the candidate declaration.",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Director of Studies"
+      },
+      "description": "Enter the name of your Director of Studies for the candidate declaration.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "director",
+      "college"
+    ],
+    "privateSlots": [
+      "partner-title",
+      "declaration",
+      "ethics",
+      "partner-declaration",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

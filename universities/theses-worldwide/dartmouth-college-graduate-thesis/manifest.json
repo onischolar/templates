@@ -1,0 +1,262 @@
+{
+  "id": "dartmouth-college-graduate-thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "达特茅斯学院学位论文",
+    "en": "Dartmouth College Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于达特茅斯学院Guarini研究生院硕博士学位论文，包括工程科学与文科硕士。OniScholar 社区模板。",
+    "en": "For Dartmouth College Guarini graduate theses and dissertations, including Engineering Sciences and MALS. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Dartmouth Guarini School Thesis Guidelines, updated November 19, 2026",
+    "url": "https://graduate.dartmouth.edu/sites/graduate_studies.prod/files/graduate_studies/wysiwyg/thesis_guidelines_updated_fall_2026.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "preface",
+    "acknowledgements",
+    "contribution",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "题页类型",
+        "en": "Title page"
+      },
+      "description": "Choose the official standard, Engineering Sciences, or MALS title page.",
+      "default": "standard",
+      "setup": true,
+      "options": [
+        "standard",
+        "engineering",
+        "mals"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "通用",
+          "en": "Standard"
+        },
+        "engineering": {
+          "zh": "工程科学",
+          "en": "Engineering Sciences"
+        },
+        "mals": {
+          "zh": "文科硕士",
+          "en": "MALS"
+        }
+      }
+    },
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose doctoral or master’s; MALS always uses its official master’s degree.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Full approved degree, e.g. Master of Fine Arts or Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Approved major as listed in the Guarini official guide.",
+      "default": "",
+      "setup": true
+    },
+    "defense": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Month and year of defense, e.g. November 2026.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Chair or first advisor"
+      },
+      "description": "Approved chair or MALS advisor name. The final thesis PDF is unsigned.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Other approved committee members or MALS advisors, one name per line.",
+      "default": "",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "description": "Current approved dean name and credential. Leave the printed signature line unsigned.",
+      "default": "",
+      "setup": false
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "The second leaf is required and is not counted; select blank or copyright notice.",
+      "default": "blank",
+      "setup": false,
+      "options": [
+        "blank",
+        "notice"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "空白页",
+          "en": "Blank leaf"
+        },
+        "notice": {
+          "zh": "版权声明",
+          "en": "Copyright notice"
+        }
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Copyright year if adding a notice.",
+      "default": "",
+      "setup": false
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "许可协议",
+        "en": "License"
+      },
+      "description": "Optional Creative Commons license or other copyright wording.",
+      "default": "",
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose a font size of at least 11 points.",
+      "default": "12",
+      "setup": false,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose at least 18-point lines or double spacing.",
+      "default": "onehalf",
+      "setup": false,
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "folio_margin": {
+      "type": "string",
+      "label": {
+        "zh": "右侧页边距",
+        "en": "Right margin"
+      },
+      "description": "Choose 1 inch or the permitted 0.75 inch. Left margin remains 1.5 inches.",
+      "default": "standard",
+      "setup": false,
+      "options": [
+        "standard",
+        "narrow"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "1 英寸",
+          "en": "1 inch"
+        },
+        "narrow": {
+          "zh": "0.75 英寸",
+          "en": "0.75 inch"
+        }
+      }
+    }
+  },
+  "class": "thesis"
+}

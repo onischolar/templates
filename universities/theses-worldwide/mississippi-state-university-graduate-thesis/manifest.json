@@ -1,0 +1,330 @@
+{
+  "id": "mississippi-state-university-graduate-thesis",
+  "name": {
+    "zh": "密西西比州立大学硕博学位论文",
+    "en": "Mississippi State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于密西西比州立大学通用硕士及博士学位论文，含常规格式和指定 APA 排版。OniScholar 社区模板。",
+    "en": "Mississippi State University master’s theses and doctoral dissertations, with regular and designated APA layouts. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Mississippi State University Standards for Preparing Theses and Dissertations, 8th ed. (2019; current 2026)",
+    "url": "https://scholarsjunction.msstate.edu/td-standards/3/"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "genre": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select the type of degree document.",
+      "default": "Dissertation",
+      "setup": true,
+      "options": [
+        "Thesis",
+        "Dissertation"
+      ],
+      "optionLabels": {
+        "Thesis": {
+          "zh": "硕士学位论文",
+          "en": "Thesis"
+        },
+        "Dissertation": {
+          "zh": "博士学位论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the exact awarded degree, e.g. Master of Science or Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major field"
+      },
+      "description": "Enter the programme or concentration as recorded for the degree.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department or college"
+      },
+      "description": "Enter the awarding academic unit, including its official prefix, e.g. Department of History.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Graduation date"
+      },
+      "description": "Enter the full calendar date of graduation, e.g. May 8, 2027.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Graduation month and year"
+      },
+      "description": "Enter the month and year (not defence date), e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "major_professor": {
+      "type": "string",
+      "label": {
+        "zh": "主导师",
+        "en": "Major professor"
+      },
+      "description": "Enter the name with no honorific; separate co-major professors with commas.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee and officials"
+      },
+      "description": "Semicolon-separated names; enter required roles, e.g. Casey Lee (Graduate Coordinator); Robin Park (Dean, College of Education).",
+      "default": "",
+      "setup": true
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "论文主任",
+        "en": "Dissertation director"
+      },
+      "description": "If different from the major professor, enter the name without honorific.",
+      "default": "",
+      "setup": false
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include the optional copyright page.",
+      "default": false,
+      "setup": false
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "标题格式",
+        "en": "Heading layout"
+      },
+      "description": "Choose the regular numbered or unnumbered format, or the designated APA format if required by your department.",
+      "default": "Numbered sections",
+      "setup": true,
+      "options": [
+        "Numbered sections",
+        "Unnumbered sections",
+        "APA"
+      ],
+      "optionLabels": {
+        "Numbered sections": {
+          "zh": "章节编号",
+          "en": "Numbered sections"
+        },
+        "Unnumbered sections": {
+          "zh": "小节不编号",
+          "en": "Unnumbered sections"
+        },
+        "APA": {
+          "zh": "APA标题格式",
+          "en": "APA heading style"
+        }
+      }
+    },
+    "illustration_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Illustration numbering"
+      },
+      "description": "Regular unnumbered layouts permit both options. APA uses chapter tables and sequential figures, with appendix lettering.",
+      "default": "By chapter",
+      "setup": false,
+      "options": [
+        "By chapter",
+        "Continuous"
+      ],
+      "optionLabels": {
+        "By chapter": {
+          "zh": "分章编号",
+          "en": "By chapter"
+        },
+        "Continuous": {
+          "zh": "连续编号",
+          "en": "Continuous numbering"
+        }
+      }
+    },
+    "indent": {
+      "type": "string",
+      "label": {
+        "zh": "段首缩进",
+        "en": "Paragraph indent"
+      },
+      "description": "Choose the allowed first-line indent.",
+      "default": "0.5 inches",
+      "setup": false,
+      "options": [
+        "0.25 inches",
+        "0.5 inches"
+      ],
+      "optionLabels": {
+        "0.25 inches": {
+          "zh": "0.25英寸",
+          "en": "0.25 inch"
+        },
+        "0.5 inches": {
+          "zh": "0.5英寸",
+          "en": "0.5 inch"
+        }
+      }
+    },
+    "alignment": {
+      "type": "string",
+      "label": {
+        "zh": "正文对齐",
+        "en": "Paragraph alignment"
+      },
+      "description": "Choose a consistent body paragraph alignment.",
+      "default": "Left",
+      "setup": false,
+      "options": [
+        "Left",
+        "Justified"
+      ],
+      "optionLabels": {
+        "Left": {
+          "zh": "左对齐",
+          "en": "Left aligned"
+        },
+        "Justified": {
+          "zh": "两端对齐",
+          "en": "Justified"
+        }
+      }
+    },
+    "chapter_numerals": {
+      "type": "string",
+      "label": {
+        "zh": "章序号",
+        "en": "Chapter numbers"
+      },
+      "description": "Choose the standard Roman numeral or permitted Arabic numeral format.",
+      "default": "I, II, III",
+      "setup": false,
+      "options": [
+        "I, II, III",
+        "1, 2, 3"
+      ],
+      "optionLabels": {
+        "I, II, III": {
+          "zh": "罗马数字",
+          "en": "I, II, III"
+        },
+        "1, 2, 3": {
+          "zh": "阿拉伯数字",
+          "en": "1, 2, 3"
+        }
+      }
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体类别",
+        "en": "Typeface"
+      },
+      "description": "Choose a consistent 12-point serif or sans-serif typeface.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线字体",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线字体",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "caption_style": {
+      "type": "string",
+      "label": {
+        "zh": "图表题格式",
+        "en": "Caption layout"
+      },
+      "description": "Regular documents may use the centered or block caption style. APA uses block captions.",
+      "default": "Block",
+      "setup": false,
+      "options": [
+        "Block",
+        "Centered"
+      ],
+      "optionLabels": {
+        "Block": {
+          "zh": "段落式",
+          "en": "Block"
+        },
+        "Centered": {
+          "zh": "居中",
+          "en": "Centered"
+        }
+      }
+    },
+    "contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录",
+        "en": "Table of contents"
+      },
+      "description": "Generate the required table of contents.",
+      "default": true,
+      "setup": false
+    }
+  }
+}

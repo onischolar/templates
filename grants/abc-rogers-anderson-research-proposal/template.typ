@@ -19,7 +19,7 @@
   set par(leading: 3pt, spacing: 3pt, first-line-indent: 0pt, justify: false)
   set heading(numbering: none)
   show heading: set text(size: 11pt, weight: "bold")
-  show heading: set block(sticky: true, above: 3pt, below: 3pt)
+  show heading: set block(sticky: true, above: 8pt, below: 3pt)
   set table(align: left + top)
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: table): set block(breakable: true)
@@ -29,9 +29,16 @@
     if it.placement == none { block(above: gap, below: gap, it) }
     else { set place(clearance: calc.max(gap.to-absolute(), place.clearance.to-absolute())); it }
   }
+  let prose(c) = {
+    set par(spacing: 8pt)
+    show figure.caption: set par(spacing: 3pt)
+    show table.cell: set par(spacing: 3pt)
+    show footnote.entry: set par(spacing: 3pt)
+    c
+  }
   let section(label, payload, depth: 1) = if present(payload) {
     heading(level: depth, label)
-    payload
+    prose(payload)
   }
   if present(title) {
     block(sticky: true, width: 100%, above: 0pt, below: 6pt, text(size: 15pt, weight: "bold", title))

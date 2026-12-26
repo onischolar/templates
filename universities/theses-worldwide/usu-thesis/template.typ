@@ -164,7 +164,8 @@
       show outline.entry:e=>{
         let x=e.element
         let prefix=if x.numbering==none{[]}else if e.level==1 and x.supplement==[Bab]{[BAB #numbering("I",counter(heading).at(x.location()).first()) ]}else{[#e.prefix() ]}
-        block(width:100%,above:0pt,below:if e.level==1{if ug{6pt}else{spacing}}else{single},link(x.location(),grid(columns:(1fr,auto),align:(left+top,right+bottom),column-gutter:3pt,[#h((e.level - 1)*4mm)#prefix#if e.level==1 and x.supplement==[Bab]{upper(e.body())}else{e.body()} #box(width:1fr,repeat[.])],e.page())))
+        let chapter=e.level==1 and x.supplement==[Bab]
+        block(width:100%,above:if chapter{if ug{single+6pt}else{15.6pt}}else{0pt},below:if chapter or e.level>1{single}else if ug{6pt}else{spacing},link(x.location(),grid(columns:(1fr,auto),align:(left+top,right+bottom),column-gutter:3pt,[#h((e.level - 1)*4mm)#prefix#if e.level==1 and x.supplement==[Bab]{upper(e.body())}else{e.body()} #box(width:1fr,repeat[.])],e.page())))
       }
       align(right,[Halaman])
       outline(title:none,depth:3)

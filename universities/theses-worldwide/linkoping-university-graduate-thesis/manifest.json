@@ -1,0 +1,263 @@
+{
+  "id": "linkoping-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "林雪平大学本科及硕士学位论文",
+    "en": "Linköping University Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于林雪平大学通用本科、硕士论文（英文、瑞典语），支持有编号及无编号标题布局。OniScholar 社区模板。",
+    "en": "Common-format bachelor’s and master’s theses at Linköping University in English and Swedish, with numbered or unnumbered headings. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "LiU Electronic Press, current student-thesis numbered and unnumbered Word templates, 2026 guidance",
+    "url": "https://ep-webb.ad.liu.se/en/publish-student-thesis.aspx"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select Bachelor’s or Master’s thesis.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "default": "master"
+    },
+    "headings": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbers"
+      },
+      "description": "Select the numbered or unnumbered university Word layout.",
+      "setup": true,
+      "options": [
+        "numbered",
+        "plain"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "有编号",
+          "en": "Numbered"
+        },
+        "plain": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "numbered"
+    },
+    "pagination": {
+      "type": "string",
+      "label": {
+        "zh": "页码方式",
+        "en": "Pagination"
+      },
+      "description": "Use the official Word continuous count, or a programme-approved reset to 1.",
+      "setup": false,
+      "options": [
+        "template",
+        "reset-roman",
+        "reset-hidden"
+      ],
+      "optionLabels": {
+        "template": {
+          "zh": "官方连续",
+          "en": "Word template continuous"
+        },
+        "reset-roman": {
+          "zh": "正文重编，前置罗马",
+          "en": "Reset main / Roman preliminaries"
+        },
+        "reset-hidden": {
+          "zh": "正文重编，前置不印",
+          "en": "Reset main / hidden preliminaries"
+        }
+      },
+      "default": "template"
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "单双面",
+        "en": "Print mode"
+      },
+      "description": "Two-sided inserts blank pages before odd-page sections, following the Word sections.",
+      "setup": false,
+      "options": [
+        "digital",
+        "duplex"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子稿",
+          "en": "Digital"
+        },
+        "duplex": {
+          "zh": "双面印刷",
+          "en": "Two-sided"
+        }
+      },
+      "default": "digital"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Department name. Add an authorised LiU logo to cover-logo with meaningful alt text, if available.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Official programme name.",
+      "setup": true
+    },
+    "credits": {
+      "type": "string",
+      "label": {
+        "zh": "学分",
+        "en": "Credits"
+      },
+      "description": "Number of ECTS credits, e.g. 30.",
+      "setup": true
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "学期",
+        "en": "Term"
+      },
+      "description": "Enter Spring term 2026 or Vårterminen 2026.",
+      "setup": true
+    },
+    "isrn": {
+      "type": "string",
+      "label": {
+        "zh": "报告号",
+        "en": "ISRN"
+      },
+      "description": "Official identifier if assigned. Leave empty if none.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Subtitle of the thesis, if applicable.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Tutor"
+      },
+      "description": "Tutor/supervisor full name.",
+      "setup": true
+    },
+    "examiner": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Examiner"
+      },
+      "description": "Examiner’s name, if required.",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter publication year if a copyright page is needed.",
+      "setup": false
+    },
+    "licence": {
+      "type": "string",
+      "label": {
+        "zh": "许可",
+        "en": "Licence"
+      },
+      "description": "Enter your selected copyright licence; no default licence is assumed.",
+      "setup": false
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure/table lists"
+      },
+      "description": "Choose figure and/or table lists to add to the contents page.",
+      "setup": false,
+      "options": [
+        "none",
+        "figures",
+        "tables",
+        "both"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "figures": {
+          "zh": "图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表",
+          "en": "Tables"
+        },
+        "both": {
+          "zh": "图和表",
+          "en": "Both"
+        }
+      },
+      "default": "none"
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "abstract-sv",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "cover-logo",
+      "acknowledgements"
+    ]
+  }
+}

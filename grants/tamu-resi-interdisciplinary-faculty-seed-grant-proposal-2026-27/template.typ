@@ -93,7 +93,14 @@ if name not in ("",none) {block(above:0pt,below:4pt,breakable:false,[#strong(nam
 }
 if active {pagebreak(weak:true)}
 section([Proposal Narrative])
-for (k,h) in parts {subsection(h);if has(k){get(k);parbreak()}}
+for (k,h) in parts {
+  subsection(h)
+  if has(k){
+    set par(first-line-indent:(amount:24pt,all:false))
+    get(k)
+    parbreak()
+  }
+}
 if refs {pagebreak(weak:true);section([References]);render-bib(get("bibliography"),size:12pt,leading:1.8pt,entry-spacing:6pt)}
 if has("budget") or not active {if active{pagebreak(weak:true)};section([Project Budget and Justification]);if has("budget"){get("budget");parbreak()}}
 }

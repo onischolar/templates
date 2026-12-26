@@ -1,0 +1,185 @@
+{
+  "id": "university-of-new-brunswick-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "新不伦瑞克大学传统学位论文",
+    "en": "University of New Brunswick Traditional Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于新不伦瑞克大学传统格式的硕士论文、博士论文与硕士研究报告。OniScholar 社区模板。",
+    "en": "For traditional-format master's theses, doctoral dissertations and master's reports at the University of New Brunswick. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "School of Graduate Studies, Thesis Formatting Guide, revised March 2026; UNB Libraries Word template updated April 2026",
+    "url": "https://www.unb.ca/gradstudies/_assets/documents/thesisformattingguide.pdf"
+  },
+  "slotOrder": [
+    "frontispiece",
+    "abstract",
+    "abstract-other",
+    "dedication",
+    "preface",
+    "acknowledgements",
+    "illustrations",
+    "list-appendices",
+    "symbols",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "biography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select the degree document type.",
+      "default": "masters",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctoral",
+        "report"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        },
+        "report": {
+          "zh": "硕士报告",
+          "en": "Master’s report"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Official degree title, e.g. Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Previous degrees"
+      },
+      "description": "Degree, university and year; separate entries with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "gau": {
+      "type": "string",
+      "label": {
+        "zh": "学术单位",
+        "en": "Graduate Academic Unit"
+      },
+      "description": "Full Graduate Academic Unit name, e.g. Education.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Name, degree and department/field. Separate supervisors with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "board": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员会",
+        "en": "Examining board"
+      },
+      "description": "Each member’s name, degree and field; use semicolons between members. Include Chair designation.",
+      "default": "",
+      "setup": true
+    },
+    "external_examiner": {
+      "type": "string",
+      "label": {
+        "zh": "外部评审",
+        "en": "External examiner"
+      },
+      "description": "Doctoral only: Name, degree, field and institution.",
+      "default": "",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission to SGS, e.g. September 2026.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Graduation year for the copyright line, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "other_abstract_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文摘要标题",
+        "en": "Other abstract heading"
+      },
+      "description": "For an approved non-English thesis, enter the local-language heading, e.g. Résumé.",
+      "default": "Abstract",
+      "setup": false
+    },
+    "folio_position": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "The guide permits centered or right-aligned bottom folios.",
+      "default": "center",
+      "setup": false,
+      "options": [
+        "center",
+        "right"
+      ],
+      "optionLabels": {
+        "center": {
+          "zh": "底端居中",
+          "en": "Bottom center"
+        },
+        "right": {
+          "zh": "右下角",
+          "en": "Bottom right"
+        }
+      }
+    }
+  }
+}

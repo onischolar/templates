@@ -1,0 +1,126 @@
+{
+  "id": "gyeongsang-national-university-undergraduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "ko-KR",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "庆尚国立大学本科毕业论文",
+    "en": "Gyeongsang National University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于庆尚国立大学本科毕业论文。OniScholar 社区模板。",
+    "en": "Undergraduate graduation thesis at Gyeongsang National University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduation Thesis Management Guidelines No.179 (2023-08-29), Article 6; 2026 undergraduate thesis cover and model",
+    "url": "https://www.gnu.ac.kr/ls/na/ntt/selectNttInfo.do?bbsId=4048&mi=13180&nttSn=5518361"
+  },
+  "params": {
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年度",
+        "en": "Academic year"
+      },
+      "description": "Academic year, e.g. 2025.",
+      "default": "",
+      "setup": true
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "学期",
+        "en": "Semester"
+      },
+      "description": "Choose the graduation semester.",
+      "default": "후기",
+      "setup": true,
+      "options": [
+        "전기",
+        "후기"
+      ],
+      "optionLabels": {
+        "전기": {
+          "zh": "前期",
+          "en": "First semester"
+        },
+        "후기": {
+          "zh": "后期",
+          "en": "Second semester"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Department name, e.g. 생명과학부.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor's full name.",
+      "default": "",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Degree on the declaration, e.g. 이학사.",
+      "default": "",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Date of signing, e.g. 2026. 8. 21.",
+      "default": "",
+      "setup": false
+    },
+    "department_head": {
+      "type": "string",
+      "label": {
+        "zh": "提交对象",
+        "en": "Addressee"
+      },
+      "description": "Department head title, if required.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateParams": [
+      "department",
+      "advisor",
+      "degree_name",
+      "declaration_date",
+      "department_head"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "declaration"
+  ]
+}

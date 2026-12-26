@@ -166,7 +166,7 @@
   set heading(numbering:"1.1.")
   show heading: set text(weight:"bold",size:12pt)
   show heading: set par(first-line-indent:0pt,justify:false,leading:lead)
-  show heading: set block(above:10pt,below:10pt,sticky:true)
+  show heading: set block(above:18.7pt,below:18.7pt,sticky:true)
   show heading.where(level:1): h=> {
     next()
     let n=counter(heading).at(h.location()).first()
@@ -177,7 +177,7 @@
   }
   show heading.where(level:2).or(heading.where(level:3)).or(heading.where(level:4)).or(heading.where(level:5)): h=>{
     let ns=counter(heading).at(h.location())
-    block(width:100%,sticky:true,above:10pt,below:10pt,[
+    block(width:100%,sticky:true,above:18.7pt,below:18.7pt,[
       #if ns.first()>0{numbering("1.1.",..ns)} #h.body
     ])
   }
@@ -212,7 +212,7 @@
     next()
     {show heading.where(level:1):h=>h.body;major([EK])}
     set heading(numbering:"1",outlined:false)
-    show heading.where(level:1):h=>{let n=counter(heading).at(h.location()).first();if n>1{next()};block(width:100%,above:10pt,below:10pt,sticky:true,[Ek #n: #h.body])}
+    show heading.where(level:1):h=>{let n=counter(heading).at(h.location()).first();if n>1{next()};block(width:100%,above:18.7pt,below:18.7pt,sticky:true,[Ek #n: #h.body])}
     counter(heading).update(0)
     slot("appendix")
   }

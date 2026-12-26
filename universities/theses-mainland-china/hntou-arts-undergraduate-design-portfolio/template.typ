@@ -140,7 +140,7 @@
   [#metadata(none) #main-start]
   for (k,l,kw) in (("abstract",[摘　要],"keywords_list"),("abstract-en",[Abstract],"keywords_en_list")){
     if has(s(k)){
-      block(sticky:true,mid(tx(l,z:16pt,f:if k=="abstract"{black}else{latin-serif},b:true)))
+      block(width:100%,sticky:true,mid(tx(l,z:16pt,f:if k=="abstract"{black}else{latin-serif},b:true)))
       s(k)
       let keys=meta.at(kw,default:())
       if keys.len()>0{plain([#tx(if k=="abstract"{[关键词：]}else{[Keywords: ]},b:true)#keys.join(if k=="abstract"{"；"}else{"; "})])}

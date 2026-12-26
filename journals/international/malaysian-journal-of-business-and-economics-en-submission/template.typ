@@ -56,7 +56,13 @@
   if has(get("keywords_list")) {
     block(width: 100%, above: 6pt, [#strong[Keywords:] #get("keywords_list").join(", ")])
   }
-  slots.body
+  {
+    set par(first-line-indent:(amount:18pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table:set par(first-line-indent:0pt)
+    slots.body
+  }
   if a.len()>0 and "acknowledgements" in slots {band([Acknowledgements]); slots.acknowledgements}
   if slots.at("bibliography",default:none) not in (none,[]) {
     band([References])

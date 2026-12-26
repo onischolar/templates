@@ -1,0 +1,264 @@
+{
+  "id": "universite-paris-nanterre-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "巴黎南泰尔大学硕博士学位论文",
+    "en": "Université Paris Nanterre Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于巴黎南泰尔大学校级通用硕士论文、博士学位论文及联合培养博士论文。OniScholar 社区模板。",
+    "en": "General master’s dissertations, doctoral theses and cotutelle doctoral theses at Université Paris Nanterre. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Université Paris Nanterre library current central title-page requirements; 20 June 2019 guide currently linked; 2025 master and doctorate cover Word",
+    "url": "https://bu.parisnanterre.fr/boite-a-outils-du-doctorant/rediger-sa-these"
+  },
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Choose the degree and title-page type.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral",
+        "cotutelle"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master thesis"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral thesis"
+        },
+        "cotutelle": {
+          "zh": "联合博士",
+          "en": "Cotutelle doctorate"
+        }
+      },
+      "default": "master"
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "description": "Manuscript language; the official cover stays in French.",
+      "setup": true,
+      "options": [
+        "fr",
+        "en"
+      ],
+      "optionLabels": {
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "fr"
+    },
+    "diploma": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree programme"
+      },
+      "description": "Exact diploma and discipline, e.g. Master d’Arts, Lettres et Langues / doctorat de sociologie.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Programme"
+      },
+      "description": "Master mention and pathway or doctoral discipline.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty or doctoral school"
+      },
+      "description": "Exact UFR or doctoral school, e.g. École doctorale 141 : Droit et science politique.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Full name and institution of the supervisor.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Date of defence, at least the year.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle of the thesis.",
+      "setup": false
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Research unit"
+      },
+      "description": "Doctoral programme research unit, and address if required.",
+      "setup": false
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "合作学校",
+        "en": "Partner university"
+      },
+      "description": "Cotutelle partner institution.",
+      "setup": false
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name and institution of joint supervisor.",
+      "setup": false
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会",
+        "en": "Jury"
+      },
+      "description": "One row per member: role | full name | title and institution.",
+      "setup": false
+    },
+    "running_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Library recommends sans-serif for electronic copies, serif for print where required.",
+      "setup": false,
+      "options": [
+        "sans",
+        "serif"
+      ],
+      "optionLabels": {
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif"
+        },
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        }
+      },
+      "default": "sans"
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语题名",
+        "en": "French title"
+      },
+      "description": "French translation of the title when the thesis is not written in French.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语题名",
+        "en": "English title"
+      },
+      "description": "English translation of the thesis title.",
+      "setup": false
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语关键词",
+        "en": "French keywords"
+      },
+      "description": "Semicolon-separated keywords in French.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语关键词",
+        "en": "English keywords"
+      },
+      "description": "Semicolon-separated keywords in English.",
+      "setup": false
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "University logo"
+      },
+      "description": "Provide authorized university/UFR artwork in slot cover-logo, with meaningful alt text.",
+      "setup": false
+    },
+    "partner_logo": {
+      "type": "string",
+      "label": {
+        "zh": "合作校徽",
+        "en": "Partner logo"
+      },
+      "description": "For cotutelle, provide authorized partner artwork in slot partner-logo with alt text.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "partner-logo",
+    "abstract",
+    "abstract-fr",
+    "abstract-en",
+    "summary-fr",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "cover-logo",
+      "partner-logo",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

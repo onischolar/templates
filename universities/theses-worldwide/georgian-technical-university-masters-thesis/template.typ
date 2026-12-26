@@ -201,6 +201,9 @@
   if has(s("body")){
     pagebreak(weak:true)
     counter(heading).update(0)
+    set par(first-line-indent:if ka{12pt}else{18pt})
+    show heading.where(level:2).or(heading.where(level:3)).or(heading.where(level:4)).or(heading.where(level:5)):set block(above:17.5pt,below:9pt,sticky:true)
+    show table.cell:set par(first-line-indent:0pt)
     s("body")
   }
   if has(s("conclusion")){section(tr([დასკვნა],[Conclusion]),s("conclusion"))}

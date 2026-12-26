@@ -63,12 +63,18 @@
   })
   [#metadata(none)<jpss-body-start>]
   set heading(numbering:none)
-  show heading:it=>p(text(size:12pt,top-edge:12pt,bottom-edge:0pt,weight:"bold",it.body),sticky:true)
+  show heading:it=>block(above:29.4pt,below:15.6pt,sticky:true,text(size:12pt,top-edge:12pt,bottom-edge:0pt,weight:"bold",it.body))
   show figure:set figure.caption(position:top)
   show figure.caption:it=>p(block(sticky:it.kind == table,width:100%,[
    #strong([#it.supplement #if it.numbering!=none{it.counter.display(it.numbering)}]): #it.body
   ]),sticky:true)
-  slots.body
+  {
+   set par(first-line-indent:(amount:.5in,all:true))
+   show heading:set par(first-line-indent:0pt)
+   show figure.caption:set par(first-line-indent:0pt)
+   show table:set par(first-line-indent:0pt)
+   slots.body
+  }
   if (slots.at("bibliography",default:none) not in (none,[],[ ])){
    centered(strong[References],sticky:true)
    manual-and-structured-bib(slots,mode:"hanging",hanging-indent:12.7mm,entries:slots.bib_entries)

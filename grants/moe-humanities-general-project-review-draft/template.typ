@@ -15,7 +15,13 @@
   let field(k,v,shaded:true)=block(above:0pt,below:0pt,fill:if shaded{rgb("#dedede")}else{none},inset:(y:2pt),grid(columns:(113pt,239pt),align:left+horizon,tx(16pt,k),rule(v)))
   let frame(t,x)=block(width:100%,breakable:true,stroke:.6pt,above:13pt,below:0pt,{
     block(width:100%,sticky:true,stroke:(bottom:.45pt),inset:(x:6pt,y:5pt),tx(10.5pt,t))
-    pad(x:6pt,top:5pt,bottom:8pt,x)
+    pad(x:6pt,top:5pt,bottom:8pt,{
+      set par(first-line-indent:(amount:21pt,all:true))
+      show heading:set par(first-line-indent:0pt)
+      show table.cell:set par(first-line-indent:0pt)
+      show figure.caption:set par(first-line-indent:0pt)
+      x
+    })
   })
   set document(title:meta.title,author:authors.map(nm))
   set text(font:zh-sans,lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)

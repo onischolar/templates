@@ -108,7 +108,7 @@
         if first.location()==group.location() {
           block(width:100%,above:0pt,below:15.6pt,sticky:true,pdf.artifact(one(group.value.group)))
         }
-        block(width:100%,above:0pt,below:15.6pt,breakable:false,one(link(linkto,i.indented([], [
+        block(width:100%,above:15.6pt,below:15.6pt,breakable:false,one(link(linkto,i.indented([], [
           #group.value.short #h(16pt)#upper(group.value.title) #box(width:1fr,repeat[.]) #i.page()
         ]))))
       } else if i.element.func()==figure {
@@ -124,7 +124,7 @@
           #tag. #body #box(width:1fr,repeat[.]) #i.page()
         ]))))
       } else {
-        block(width:100%,above:0pt,below:if i.level==1{15.6pt}else{1.8pt},breakable:false,one(i))
+        block(width:100%,above:if main and i.level==1{15.6pt}else{0pt},below:if i.level==1{15.6pt}else{1.8pt},breakable:false,one(i))
       }
     }
     outline(title:none,target:target,depth:level,indent:18pt)

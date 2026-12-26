@@ -17,7 +17,7 @@
   set document(title: meta.title, author: if named { meta.authors.map(a => a.name) } else { () })
   set page(paper: "a4", margin: (left: 30mm, right: 25mm, top: 25mm, bottom: 25mm), numbering: none)
   set text(font: latin-serif, lang: "de", size: 12pt, top-edge: 1em, bottom-edge: 0pt)
-  set par(justify: true, leading: lead, spacing: lead)
+  set par(justify: true, leading: lead, spacing: lead + 6pt)
   if doctoral {
     set text(font: latin-sans, size: 12pt)
     set par(leading: 4pt, spacing: 4pt, justify: false)
@@ -97,7 +97,7 @@
   }
   set heading(numbering: "1.1", supplement: [Kapitel])
   show heading: set text(weight: "bold", size: 12pt)
-  show heading: set block(sticky: true, above: lead, below: lead)
+  show heading: set block(sticky: true, above: lead + 8pt, below: lead)
   show heading.where(level: 1): set text(size: 16pt)
   show heading.where(level: 2): set text(size: 14pt)
   let plain(t, listed: true) = heading(level: 1, numbering: none, outlined: listed, t)

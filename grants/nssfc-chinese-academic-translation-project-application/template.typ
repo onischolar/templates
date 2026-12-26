@@ -15,17 +15,24 @@
   let sub(x)=block(sticky:true,above:4pt,below:4pt,t(10pt,x,w:"bold"))
   let bdc(x)=table.cell(fill:rgb("#ededed"),x)
   let has-note(x)=if x==none{false}else if x.func()==footnote{true}else if x.has("children"){x.children.any(has-note)}else if x.has("body") and x.func() not in (text,raw){has-note(x.body)}else{false}
+  let narrative(x)={
+    set par(first-line-indent:(amount:20pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    x
+  }
   let panel(prompt,x,min:0pt)=context {
     let shown = {
       block(width:100%,fill:rgb("#ededed"),inset:(x:5.5pt,y:5pt),t(10pt,prompt))
-      x
+      narrative(x)
     }
     let used = measure(block(width:477pt,shown)).height
     let flow=used+12pt >= min or has-note(x)
     block(width:100%,height:if flow {auto}else{min},breakable:flow,
       stroke:.5pt,inset:(x:0pt,y:0pt),{
         block(width:100%,fill:rgb("#ededed"),inset:(x:5.5pt,y:5pt),t(10pt,prompt))
-        pad(x:5.5pt,x)
+        pad(x:5.5pt,narrative(x))
       })
   }
   let yesno(k)=if val(k)=="yes" {[是☑　否□]}else if val(k)=="no" {[是□　否☑]}else{[是□　否□]}

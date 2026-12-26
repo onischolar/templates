@@ -1,0 +1,203 @@
+{
+  "id": "loyola-university-chicago-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "洛约拉大学芝加哥学位论文",
+    "en": "Loyola University Chicago Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于洛约拉大学芝加哥研究生院硕士论文与博士学位论文。OniScholar 社区模板。",
+    "en": "For Loyola University Chicago Graduate School master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Loyola University Chicago Graduate School, Formatting Manual for Theses and Dissertations, revised 2026",
+    "url": "https://www.luc.edu/media/lucedu/gradschool/pdfs/Formatting%20Manual%202026.pdf"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "dedication",
+    "epigraph",
+    "preface",
+    "abbreviations",
+    "glossary",
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography",
+    "vita"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the document type.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Official degree, e.g. Doctor of Philosophy or Master of Arts.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养专业",
+        "en": "Program"
+      },
+      "description": "Official Graduate School program name.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Degree conferral date"
+      },
+      "description": "Month and year of conferral: May, August, or December, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Degree conferral year; defaults to year in date.",
+      "default": "",
+      "setup": false
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Choose one institution-approved, embeddable typeface.",
+      "default": "times",
+      "setup": false,
+      "options": [
+        "times",
+        "georgia",
+        "baskerville",
+        "garamond",
+        "palatino",
+        "verdana"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "georgia": {
+          "zh": "Georgia",
+          "en": "Georgia"
+        },
+        "baskerville": {
+          "zh": "Baskerville",
+          "en": "Baskerville"
+        },
+        "garamond": {
+          "zh": "Garamond",
+          "en": "Garamond"
+        },
+        "palatino": {
+          "zh": "Palatino",
+          "en": "Palatino"
+        },
+        "verdana": {
+          "zh": "Verdana",
+          "en": "Verdana"
+        }
+      }
+    },
+    "chapter_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "章编号",
+        "en": "Chapter numbering"
+      },
+      "description": "Choose a numbering form used consistently in chapters and contents.",
+      "default": "arabic",
+      "setup": false,
+      "options": [
+        "arabic",
+        "roman"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic numerals"
+        },
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman numerals"
+        }
+      }
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Choose the style appropriate for your discipline.",
+      "default": "references",
+      "setup": false,
+      "options": [
+        "references",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "REFERENCE LIST"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "BIBLIOGRAPHY"
+        }
+      }
+    },
+    "short_thesis": {
+      "type": "boolean",
+      "label": {
+        "zh": "短篇硕士论文",
+        "en": "Short master’s thesis"
+      },
+      "description": "For a master’s thesis under 75 pages without chapters, omit the contents page.",
+      "default": false,
+      "setup": false
+    }
+  }
+}

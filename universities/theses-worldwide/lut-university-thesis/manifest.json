@@ -1,0 +1,313 @@
+{
+  "id": "lut-university-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "name": {
+    "zh": "LUT大学本科及硕士学位论文",
+    "en": "LUT University Bachelor's and Master's Thesis"
+  },
+  "description": {
+    "zh": "适用于芬兰拉彭兰塔-拉赫蒂理工大学（LUT）本科及硕士学位论文，英语和芬兰语版。OniScholar 社区模板。",
+    "en": "Bachelor's and master's thesis format at Lappeenranta–Lahti University of Technology LUT in Finnish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "LUT University common bachelor/master thesis Word templates updated September 2026, released October 2026",
+    "url": "https://elut.lut.fi/en/completing-studies/theses/masters-thesis"
+  },
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the technical thesis type.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "master-progradu"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor's"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master's"
+        },
+        "master-progradu": {
+          "zh": "社科或商科硕士",
+          "en": "Master (pro gradu)"
+        }
+      },
+      "default": "master"
+    },
+    "thesis_language": {
+      "type": "string",
+      "label": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "description": "Select the primary language.",
+      "setup": true,
+      "options": [
+        "en",
+        "fi"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fi": {
+          "zh": "芬兰语",
+          "en": "Finnish"
+        }
+      },
+      "default": "en"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Official faculty name.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree programme"
+      },
+      "description": "Official degree programme.",
+      "setup": true
+    },
+    "examiner": {
+      "type": "string",
+      "label": {
+        "zh": "评审教师",
+        "en": "Examiner"
+      },
+      "description": "Name of the examiner.",
+      "setup": true
+    },
+    "examiner2": {
+      "type": "string",
+      "label": {
+        "zh": "第二评审教师",
+        "en": "Second examiner"
+      },
+      "description": "Name of the second examiner, if required.",
+      "setup": false
+    },
+    "other_title": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": "Title in the other abstract language.",
+      "setup": false
+    },
+    "turnitin": {
+      "type": "string",
+      "label": {
+        "zh": "查重声明",
+        "en": "Originality check"
+      },
+      "description": "Confirm only after the originality check has been completed.",
+      "setup": false,
+      "options": [
+        "unset",
+        "confirmed"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "confirmed": {
+          "zh": "已确认",
+          "en": "Confirmed"
+        }
+      },
+      "default": "unset"
+    },
+    "ai_used": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "Use of AI"
+      },
+      "description": "Select actual AI use; add the purpose, tool and explanation to ai-disclosure.",
+      "setup": false,
+      "options": [
+        "unset",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      },
+      "default": "unset"
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Lists"
+      },
+      "description": "Optional lists of figures and tables.",
+      "setup": false,
+      "options": [
+        "none",
+        "figures",
+        "both"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "figures": {
+          "zh": "图目录",
+          "en": "Figures"
+        },
+        "both": {
+          "zh": "图表目录",
+          "en": "Both"
+        }
+      },
+      "default": "none"
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "University mark"
+      },
+      "description": "If authorised, insert the university mark in the cover-logo slot.",
+      "setup": false
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose the two fonts allowed by the university.",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman 12",
+          "en": "Times New Roman 12"
+        },
+        "sans": {
+          "zh": "Arial 11",
+          "en": "Arial 11"
+        }
+      },
+      "default": "serif"
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of completion, e.g. 2026.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "合作大学",
+        "en": "Partner university"
+      },
+      "description": "Only for an applicable joint programme.",
+      "setup": false
+    },
+    "title_subprogram": {
+      "type": "string",
+      "label": {
+        "zh": "培养方向",
+        "en": "Study specialisation"
+      },
+      "description": "Optional name of your study programme specialisation.",
+      "setup": false
+    },
+    "responsibility": {
+      "type": "string",
+      "label": {
+        "zh": "责任声明",
+        "en": "Responsibility"
+      },
+      "description": "Confirm the declaration only when you accept responsibility for the final thesis.",
+      "setup": false,
+      "options": [
+        "unset",
+        "confirmed"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "confirmed": {
+          "zh": "已确认",
+          "en": "Confirmed"
+        }
+      },
+      "default": "unset"
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "abstract-fi",
+    "acknowledgements",
+    "abbreviations",
+    "ai-disclosure",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "cover-logo",
+      "acknowledgements"
+    ]
+  }
+}

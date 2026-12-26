@@ -14,10 +14,17 @@
   let yn(k)=[是#check(k,"yes") #h(13pt)否#check(k,"no")]
   let group(k,title,height,tip:[],bib:false)=(
     table.cell(align:center+horizon,stroke:(right:.96pt,left:.48pt,top:.48pt,bottom:.48pt),breakable:true,title),
-    table.cell(colspan:3,align:left+top,breakable:true,[
+    table.cell(colspan:3,align:left+top,breakable:true,
+      inset:(x:5.4pt,y:if has(content(k)){6pt}else{3pt}),[
       #{
        if blank {block(height:height - 6pt,tip)}
-       else if has(content(k)){content(k)}
+       else if has(content(k)){
+        set par(first-line-indent: (amount: 24pt, all: true))
+        show heading: set par(first-line-indent: 0pt)
+        show table.cell: set par(first-line-indent: 0pt)
+        show figure.caption: set par(first-line-indent: 0pt)
+        content(k)
+       }
        else {tip}
       }
       #if bib and (slots.at("bibliography", default: none) not in (none, [], [ ])) {render-bib(slots.bibliography)}

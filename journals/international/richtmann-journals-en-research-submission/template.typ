@@ -61,7 +61,15 @@
   show table:set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
   set footnote(numbering:"1")
   show footnote.entry:set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
-  slots.body
+  let prose(c) = {
+    set par(first-line-indent: (amount:21.2pt, all:false))
+    show heading: set par(first-line-indent:0pt)
+    show figure: set par(first-line-indent:0pt)
+    show table.cell: set par(first-line-indent:0pt)
+    show footnote.entry: set par(first-line-indent:0pt)
+    c
+  }
+  prose(slots.body)
   let ack=slots.at("acknowledgements",default:none)
   if not blind and has(ack){end("Acknowledgements");ack;parbreak()}
   let ai=get(if blind{"anonymous_ai_disclosure"}else{"ai_disclosure"})
@@ -71,5 +79,5 @@
     end("References")
     slots.at("bib_manual", default: none);if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:.5in,leading:lead,entry-spacing:lead)}
   }
-  if has(slots.at("appendix",default:none)){slots.appendix}
+  if has(slots.at("appendix",default:none)){prose(slots.appendix)}
 }

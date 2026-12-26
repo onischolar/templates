@@ -39,7 +39,7 @@
   let keys=get("keywords_list",d:())
   if keys.len()>0{block(width:100%,above:lead,below:lead,[#strong[Keywords:] #keys.join("; ")])}
   set heading(numbering:"1.1")
-  show heading:k=>align(left,block(width:100%,above:12pt,below:4pt,sticky:true,strong([
+  show heading:k=>align(left,block(width:100%,above:15pt,below:lead,sticky:true,strong([
     #if k.numbering!=none and k.depth<=3{counter(heading).display(k.numbering);h(.5em)}#k.body
   ])))
   show ref:r=>context{let e=r.element;if e!=none and e.func()==heading and e.numbering==none{link(e.location(),e.body)}else{r}}
@@ -54,7 +54,13 @@
   }
   set table(stroke:(x:none,y:.5pt),inset:(x:5pt,y:3pt))
   set math.equation(numbering:"(1)",number-align:right)
-  slots.body
+  {
+    set par(first-line-indent:(amount:.5in,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    slots.body
+  }
   let ack=slots.at("acknowledgements",default:none)
   let funds=get("funding_statement")
   if not blind and (has(ack) or has(funds)){

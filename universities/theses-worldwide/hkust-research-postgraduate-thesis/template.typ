@@ -92,6 +92,7 @@
         #it.body
       ]))
     }
+    set par(spacing:15pt)
     s("body")
   }
   if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){

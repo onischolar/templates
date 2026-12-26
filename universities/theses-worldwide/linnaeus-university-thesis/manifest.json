@@ -1,0 +1,180 @@
+{
+  "id": "linnaeus-university-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "林奈大学本科及硕士学位论文",
+    "en": "Linnaeus University Bachelor's and Master's Thesis"
+  },
+  "description": {
+    "zh": "适用于林奈大学英语及瑞典语通用本科、硕士学位论文。OniScholar 社区模板。",
+    "en": "Common bachelor's and master's thesis format at Linnaeus University in English and Swedish. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Linnaeus University Library, essay template v260219 and instructions v251013",
+    "url": "https://www.lnu.se/en/library/self-study-guides/thesis-template/"
+  },
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree level.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "one-year",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor's"
+        },
+        "one-year": {
+          "zh": "一年制硕士",
+          "en": "One-year master"
+        },
+        "master": {
+          "zh": "两年制硕士",
+          "en": "Two-year master"
+        }
+      },
+      "default": "master"
+    },
+    "thesis_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "description": "Choose language for cover and fixed headings.",
+      "setup": true,
+      "options": [
+        "en",
+        "sv"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "sv": {
+          "zh": "瑞典语",
+          "en": "Swedish"
+        }
+      },
+      "default": "en"
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "单双面",
+        "en": "Print mode"
+      },
+      "description": "Two-sided inserts a blank cover verso, as in the Word original.",
+      "setup": false,
+      "options": [
+        "digital",
+        "duplex"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子稿",
+          "en": "Digital"
+        },
+        "duplex": {
+          "zh": "双面印刷",
+          "en": "Two-sided"
+        }
+      },
+      "default": "duplex"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the optional subtitle as shown on the title page.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title for a Swedish-language degree project.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Name of the supervisor.",
+      "setup": true
+    },
+    "examiner": {
+      "type": "string",
+      "label": {
+        "zh": "考核教师",
+        "en": "Examiner"
+      },
+      "description": "Name of the examiner.",
+      "setup": true
+    },
+    "term": {
+      "type": "string",
+      "label": {
+        "zh": "学期",
+        "en": "Term"
+      },
+      "description": "Enter the semester, e.g. HT2026 / Autumn 2026.",
+      "setup": true
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Subject"
+      },
+      "description": "Official subject or degree-project field. Add authorised images in cover-logo and cover-artwork if available.",
+      "setup": true
+    },
+    "course_code": {
+      "type": "string",
+      "label": {
+        "zh": "课程代码",
+        "en": "Course code"
+      },
+      "description": "Course code if your programme requires it.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "cover-artwork",
+    "abstract",
+    "abstract-en",
+    "abstract-sv",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "cover-logo",
+      "cover-artwork",
+      "acknowledgements"
+    ]
+  }
+}

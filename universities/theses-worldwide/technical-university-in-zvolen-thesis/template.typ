@@ -223,6 +223,7 @@
   }
   counter(heading).update(0)
   if has(s("body")){
+    set par(first-line-indent:18pt)
     for (h,pre,b) in groups(s("body")){
       if h!=none{
         pagebreak(weak:true)

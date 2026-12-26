@@ -95,10 +95,10 @@
    if m("ai-disclosure")!=""{parbreak();m("ai-disclosure")}
  }
  if m("nomenclature")!=""{flip();head([NOMENCLATURE],listed:false);m("nomenclature")}
- let row(c,l,depth:0)=context{
+ let row(c,l,depth:0,toc:false)=context{
    let fr=phase.at(l)
    let p=numbering(if fr{"i"}else{"1"},counter(page).at(l).first())
-   block(width:100%,above:0pt,below:if depth==0{15.6pt}else{1.8pt},breakable:false,flush(
+   block(width:100%,above:if toc and depth==0{15.6pt}else{0pt},below:if not toc and depth==0{15.6pt}else{1.8pt},breakable:false,flush(
       grid(columns:(1fr,28pt),column-gutter:2pt,align:(left+top,right+bottom),
         block(inset:(left:18pt*depth),above:0pt,below:0pt,link(l,[#c#if p!=[]{h(.3em);box(width:1fr,pdf.artifact(repeat(gap:1.5pt,[.]))) }])),
         link(l,p))))
@@ -125,7 +125,7 @@
          [#num #children.slice(cut+1).join()]
        }else{raw}
      }else{children.map(q=>if q.func()==linebreak{[ – ]}else{q}).join()}
-     row(upper(b),h.location(),depth:h.level - 1)
+     row(upper(b),h.location(),depth:h.level - 1,toc:true)
    }
  }
  context{

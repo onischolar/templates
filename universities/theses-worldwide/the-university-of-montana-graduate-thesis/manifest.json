@@ -1,0 +1,231 @@
+{
+  "id": "the-university-of-montana-graduate-thesis",
+  "name": {
+    "zh": "蒙大拿大学研究生学位论文",
+    "en": "University of Montana Graduate Thesis, Dissertation and Professional Paper"
+  },
+  "description": {
+    "zh": "适用于蒙大拿大学研究生院硕士论文、博士论文和专业论文（ETDP）。OniScholar 社区模板。",
+    "en": "For University of Montana graduate theses, dissertations and professional papers (ETDP). A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Montana Graduate School, current Formatting Final Paper, ETDP Master Template (accessed December 2026)",
+    "url": "https://www.umt.edu/grad/docs/etdp-master-template.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select the official ETDP type.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation",
+        "professional"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "professional": {
+          "zh": "专业论文",
+          "en": "Professional Paper"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full official degree, e.g. Master of Arts.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major and option"
+      },
+      "description": "Official major and optional specialization.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Official month and year, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Previous degrees"
+      },
+      "description": "One degree per line: degree, institution, city, state or country, year.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      },
+      "description": "Full name only; department belongs in the next field.",
+      "default": "",
+      "setup": true
+    },
+    "chair_department": {
+      "type": "string",
+      "label": {
+        "zh": "主席单位",
+        "en": "Chair department"
+      },
+      "description": "Department of the committee chair.",
+      "default": "",
+      "setup": true
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One per line: Name | Department. Include all members except chair and co-chair.",
+      "default": "",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate School dean"
+      },
+      "description": "Enter the current authorized Graduate School dean.",
+      "default": "",
+      "setup": false
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席",
+        "en": "Co-chair"
+      },
+      "description": "Full name of co-chair, when applicable.",
+      "default": "",
+      "setup": false
+    },
+    "cochair_department": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席单位",
+        "en": "Co-chair department"
+      },
+      "description": "Department of the co-chair.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Doctoral only; enter year to include the optional copyright notice.",
+      "default": "",
+      "setup": false
+    },
+    "abstract_name": {
+      "type": "string",
+      "label": {
+        "zh": "摘要姓名",
+        "en": "Abstract name"
+      },
+      "description": "Surname, given name, e.g. Sharma, Priya A.",
+      "default": "",
+      "setup": false
+    },
+    "degree_short": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "For the abstract header, e.g. M.S. or Ph.D.",
+      "default": "",
+      "setup": false
+    },
+    "headings": {
+      "type": "string",
+      "label": {
+        "zh": "正文标题",
+        "en": "Body headings"
+      },
+      "description": "Choose the discipline’s required heading numbering.",
+      "default": "plain",
+      "setup": false,
+      "options": [
+        "plain",
+        "numbered"
+      ],
+      "optionLabels": {
+        "plain": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "numbered": {
+          "zh": "数字编号",
+          "en": "Numbered"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "previous_degrees",
+      "chair",
+      "chair_department",
+      "cochair",
+      "cochair_department",
+      "committee_members",
+      "abstract_name"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

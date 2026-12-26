@@ -98,13 +98,13 @@
   }
   }))
   {
-    slots.body
+    {set par(first-line-indent:10pt);slots.body}
     if not blind and ("acknowledgements" in slots or has(g("funding_statement"))) {
       heads([ACKNOWLEDGEMENTS])
       if "acknowledgements" in slots {slots.acknowledgements}
       if has(g("funding_statement")) {par(g("funding_statement"))}
     }
-    if "appendix" in slots {slots.appendix}
+    if "appendix" in slots {set par(first-line-indent:10pt);slots.appendix}
     if slots.bib_entries.len()>0 {
       heads([REFERENCES])
       {

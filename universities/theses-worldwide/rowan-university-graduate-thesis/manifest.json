@@ -1,0 +1,255 @@
+{
+  "id": "rowan-university-graduate-thesis",
+  "name": {
+    "zh": "罗文大学硕士与博士学位论文",
+    "en": "Rowan University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于罗文大学研究生院硕士和博士学位论文，含人文及理工图表版式。OniScholar 社区模板。",
+    "en": "For Rowan University master’s and doctoral theses and dissertations, including humanities and scientific figure formats. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Rowan University Office of Graduate Academic Services, Thesis and Dissertation Manual, revised Summer 2025; official APA 7 format examples",
+    "url": "https://sites.rowan.edu/sgs/graduate-academic-services/thesis-dissertation-manual.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or dissertation.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full approved degree, e.g. Master of Arts in Higher Education.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Department name.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "College name.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Month, day, and year of defense, e.g. May 6, 2027.",
+      "default": "",
+      "setup": true
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Academic year used on abstract, e.g. 2026–2027.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Full name, degree, title and department.",
+      "default": "",
+      "setup": true
+    },
+    "chair_short": {
+      "type": "string",
+      "label": {
+        "zh": "主席姓名",
+        "en": "Chair name"
+      },
+      "description": "Name and degree as required on abstract, e.g. Jane Doe, Ph.D.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One full name, degree, title and department per line.",
+      "default": "",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional publication year; leave empty for required blank page.",
+      "default": "",
+      "setup": false
+    },
+    "heading_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "小节编号",
+        "en": "Section numbering"
+      },
+      "description": "Scientific documents may number levels 2–5.",
+      "default": "plain",
+      "setup": false,
+      "options": [
+        "plain",
+        "numbered"
+      ],
+      "optionLabels": {
+        "plain": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "numbered": {
+          "zh": "数字编号",
+          "en": "Numbered"
+        }
+      }
+    },
+    "chapter_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "章号",
+        "en": "Chapter numerals"
+      },
+      "description": "Use Arabic or uppercase Roman numerals consistently.",
+      "default": "arabic",
+      "setup": false,
+      "options": [
+        "arabic",
+        "roman"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic"
+        },
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman"
+        }
+      }
+    },
+    "figure_format": {
+      "type": "string",
+      "label": {
+        "zh": "图表版式",
+        "en": "Figure format"
+      },
+      "description": "Option A: APA/MLA/Chicago. Option B: IEEE. Engineering: select IEEE citation style in manuscript settings.",
+      "default": "apa",
+      "setup": true,
+      "options": [
+        "apa",
+        "ieee"
+      ],
+      "optionLabels": {
+        "apa": {
+          "zh": "A 图题在上",
+          "en": "Option A – APA"
+        },
+        "ieee": {
+          "zh": "B 图题在下",
+          "en": "Option B – IEEE"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure numbering"
+      },
+      "description": "Number figures and tables continuously or independently by chapter.",
+      "default": "continuous",
+      "setup": false,
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "全文连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "分章",
+          "en": "By chapter"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "abbreviations"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "chair",
+      "chair_short",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "copyright"
+    ]
+  }
+}

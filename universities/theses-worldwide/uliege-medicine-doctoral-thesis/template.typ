@@ -131,9 +131,9 @@
       context block(width:100%,above:12pt,below:8.7pt,sticky:true,align(center,[Chapitre #counter(heading).display("1") — #it.body]))
     }
   }
-  if "introduction" in slots{part([Introduction générale],s("introduction"),owned-heading:true)}
-  slots.body
-  if "conclusion" in slots{part([Conclusion générale],s("conclusion"))}
+  if "introduction" in slots{part([Introduction générale],{set par(spacing:8.7pt+6pt);s("introduction")},owned-heading:true)}
+  {set par(spacing:8.7pt+6pt);slots.body}
+  if "conclusion" in slots{part([Conclusion générale],{set par(spacing:8.7pt+6pt);s("conclusion")} )}
   if slots.bibliography not in (none,[],[ ]){part([Bibliographie],render-bib(slots.bibliography,hanging-indent:1em))}
   if "appendix" in slots{
     part([Annexes],{
@@ -150,6 +150,7 @@
       show figure.where(kind:image):set figure(numbering:n=>numbering("A.1",counter(heading).get().first(),n))
       show figure.where(kind:table):set figure(numbering:n=>numbering("A.1",counter(heading).get().first(),n))
       set math.equation(numbering:n=>[(#numbering("A.1",counter(heading).get().first(),n))])
+      set par(spacing:8.7pt+6pt)
       s("appendix")
     })
   }

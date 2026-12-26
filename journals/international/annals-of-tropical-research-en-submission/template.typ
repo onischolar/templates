@@ -14,22 +14,25 @@
  let units=authors.map(a=>a.affiliation_list.map(unit)).flatten().filter(ok).dedup()
  let ids(a)=a.affiliation_list.map(unit).filter(x=>x in units).dedup().map(x=>str(units.position(y=>y==x)+1)).join(",")
  let row(c,bold:false,above:0pt,below:0pt,j:false,sticky:false)=block(width:100%,above:above,below:below,sticky:sticky,{
-  set par(first-line-indent:0pt,leading:12pt,spacing:12pt,justify:j)
+  set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:j)
   align(left,if bold{strong(c)}else{c})
  })
- let header(t)=row(t,bold:true,above:12pt,below:0pt,sticky:true)
+ let header(t)=row(t,bold:true,above:15.6pt,below:15.6pt,sticky:true)
  let fn(k)=if k==image{[Figure]}else{[Table]}
  set document(title:meta.title,author:authors.map(a=>a.name))
  set text(font:("Arial",) + latin-sans,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
  set page(paper:"a4",margin:1in,footer-descent:20pt,footer:context{
   align(center,text(size:10pt,counter(page).display("1")))
  })
- set par(first-line-indent:0pt,leading:12pt,spacing:12pt,justify:false)
+ set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:false)
  set par.line(numbering:n=>text(size:9pt,str(n)),numbering-scope:"document",number-clearance:10pt)
  set heading(numbering:none)
- show heading.where(level:1):it=>header(upper(it.body))
- show heading.where(level:2):it=>row(strong(emph(it.body)),above:12pt,sticky:true)
- show heading.where(level:3):it=>row(emph(it.body),above:8pt,sticky:true)
+ show heading.where(level:1):it=>row(upper(it.body),bold:true,above:38.4pt,below:15.6pt,sticky:true)
+ show heading.where(level:2):it=>row(strong(emph(it.body)),above:13.2pt,below:15.6pt,sticky:true)
+ show heading.where(level:3):it=>row(emph(it.body),above:15.6pt,below:15.6pt,sticky:true)
+ show heading.where(level:6):it=>row(emph(it.body),above:15.6pt,below:15.6pt,sticky:true)
+ show heading.where(level:5):it=>row(emph(it.body),above:15.6pt,below:15.6pt,sticky:true)
+ show heading.where(level:4):it=>row(emph(it.body),above:15.6pt,below:15.6pt,sticky:true)
  if cover {
   if ok(g("article_type")){row(upper(g("article_type")),bold:true,below:16pt)}
   row(meta.title,bold:true,below:16pt)
@@ -86,7 +89,7 @@
   }
   if ok(s("bibliography")){
    row([References],bold:true,above:12pt,sticky:true)
-   render-bib(s("bibliography"),size:12pt,leading:12pt,hanging-indent:.5in)
+   render-bib(s("bibliography"),size:12pt,leading:15.6pt,hanging-indent:.5in)
   }
   if ok(s("appendix")){capture(s("appendix"))}
   context{

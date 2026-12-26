@@ -125,6 +125,7 @@
   set math.equation(numbering:"(1)",supplement:[Ecuación])
   show footnote.entry:set text(size:size - 2pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
+  set par(first-line-indent:(amount:18pt,all:true))
   if present("introduction") {
     let intro-content=part("introduction")
     let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}

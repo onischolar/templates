@@ -1,0 +1,193 @@
+{
+  "id": "johannes-kepler-university-linz-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "林茨约翰内斯开普勒大学硕士与Diplom论文",
+    "en": "Johannes Kepler University Linz Master and Diploma Thesis"
+  },
+  "description": {
+    "zh": "适用于林茨约翰内斯开普勒大学硕士和Diplom学位论文的德语、英语版。OniScholar 社区模板。",
+    "en": "Master's and diploma theses at Johannes Kepler University Linz in German and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "JKU Examination and Recognition Services current four official Master/Diploma title-and-body DOCX (DE/EN; November 2024 examples), and 2026 repository sample",
+    "url": "https://www.jku.at/studium/studierende/abschlussarbeiten/"
+  },
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Select the degree programme type.",
+      "setup": true,
+      "options": [
+        "master",
+        "diploma"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master thesis"
+        },
+        "diploma": {
+          "zh": "Diplom",
+          "en": "Diploma thesis"
+        }
+      },
+      "default": "master"
+    },
+    "thesis_language": {
+      "type": "string",
+      "label": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "description": "Select the manuscript language.",
+      "setup": true,
+      "options": [
+        "de",
+        "en"
+      ],
+      "optionLabels": {
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "de"
+    },
+    "academic_degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Academic degree"
+      },
+      "description": "Exact awarded degree, e.g. Master of Science or Magistra der Rechtswissenschaften.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Exact official programme name.",
+      "setup": true
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "研究所",
+        "en": "Institute"
+      },
+      "description": "Official institute or department name.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Full name including academic titles.",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Optional assistant supervisor, including academic titles.",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Month and year"
+      },
+      "description": "Actual month and year of submission to Examination and Recognition Services, e.g. July 2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Lists"
+      },
+      "description": "Optional lists of figures and tables.",
+      "setup": false,
+      "options": [
+        "none",
+        "both"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "both": {
+          "zh": "图表目录",
+          "en": "Figures and tables"
+        }
+      },
+      "default": "none"
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Cover logo"
+      },
+      "description": "Optional university-authorized logo in the cover-logo slot. Use the official identity only when entitled to do so.",
+      "setup": false
+    },
+    "cover_mark": {
+      "type": "string",
+      "label": {
+        "zh": "封面标志",
+        "en": "Cover mark"
+      },
+      "description": "Optional authorized large JKU mark in the cover-mark slot; supply the artwork according to the official cover.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "cover-mark",
+    "abstract",
+    "abstract-en",
+    "abstract-de",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "cover-logo",
+      "cover-mark"
+    ]
+  }
+}

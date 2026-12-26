@@ -1,0 +1,212 @@
+{
+  "id": "university-of-winnipeg-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "温尼伯大学学位论文",
+    "en": "University of Winnipeg Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于温尼伯大学独立硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Winnipeg master's and doctoral theses, excluding joint Manitoba degrees. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Faculty of Graduate Studies, Graduate Thesis Handbook, revised January 20, 2026, pp. 8–9 and Appendix B p. 16",
+    "url": "https://www.uwinnipeg.ca/graduate-studies/docs/current-student/thesis-documents-and-forms/uw-graduate-thesis-handbook.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "declaration",
+    "preface",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose the degree category.",
+      "default": "masters",
+      "options": [
+        "masters",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Official degree title, e.g. Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Full department name, e.g. Department of Biology.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Program"
+      },
+      "description": "Full name of the graduate program.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year, e.g. September 2026.",
+      "default": "",
+      "setup": true
+    },
+    "pagination": {
+      "type": "string",
+      "label": {
+        "zh": "页码格式",
+        "en": "Pagination"
+      },
+      "description": "The handbook permits either Roman front matter or continuous Arabic numbering.",
+      "default": "roman",
+      "options": [
+        "roman",
+        "continuous"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "前置罗马数字",
+          "en": "Roman preliminary pages"
+        },
+        "continuous": {
+          "zh": "连续阿拉伯数字",
+          "en": "Continuous Arabic pages"
+        }
+      },
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose a line spacing consistent with your discipline’s standard style.",
+      "default": "2",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": false
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Optional brief notice on a separate page, not on the title page.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "省略",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "保留",
+          "en": "Include"
+        }
+      },
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of copyright, normally the submission year.",
+      "default": "",
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "description": "The handbook requires at least 12 pt Times New Roman and 10–12 characters/inch. Choose a larger size if needed.",
+      "default": "12",
+      "options": [
+        "12",
+        "14",
+        "15"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "14": {
+          "zh": "14 磅",
+          "en": "14 pt"
+        },
+        "15": {
+          "zh": "15 磅",
+          "en": "15 pt"
+        }
+      },
+      "setup": false
+    }
+  }
+}

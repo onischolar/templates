@@ -85,6 +85,12 @@
   counter(page).update(1)
   if named { optional("Preface", "preface") }
   {
+    set par(first-line-indent:(amount:36pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show footnote.entry:set par(first-line-indent:0pt)
+    show quote.where(block:true):set par(first-line-indent:0pt)
     set heading(numbering: (..n) => if n.pos().len() == 1 {
       [Chapter #n.pos().first():]
     } else { numbering("1.1", ..n) })

@@ -132,6 +132,11 @@
       })
     heading(numbering: none, supplement: [Composition])[#meta.title]
     {
+      set par(first-line-indent: (amount: 36pt, all: true))
+      show heading: set par(first-line-indent: 0pt)
+      show figure.caption: set par(first-line-indent: 0pt)
+      show table.cell: set par(first-line-indent: 0pt)
+      show footnote.entry: set par(first-line-indent: 0pt)
       set heading(numbering: "1.1")
       slots.body
     }
@@ -144,6 +149,11 @@
     next()
   }
   if "appendix" in slots {
+    set par(first-line-indent: (amount: 36pt, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show footnote.entry: set par(first-line-indent: 0pt)
     let body = s("appendix")
     let xs = body.fields().at("children", default: (body,))
     let root(x) = x.func() == heading and x.fields().at("depth", default: 1) == 1

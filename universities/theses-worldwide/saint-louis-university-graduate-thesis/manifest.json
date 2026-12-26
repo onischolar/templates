@@ -1,0 +1,225 @@
+{
+  "id": "saint-louis-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "圣路易斯大学学位论文",
+    "en": "Saint Louis University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于圣路易斯大学研究生院传统格式硕博士论文及同版研究项目。OniScholar 社区模板。",
+    "en": "For Saint Louis University Graduate Education traditional-format theses, projects and dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Saint Louis University Graduate Education, Policies and Procedures for Thesis, Project, and Dissertation Formatting, 2023+ (Rev. 8/23)",
+    "url": "https://www.slu.edu/academics/graduate/current-students/-pdf/formatting-guide-revision-august-2023.pdf"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "notes",
+    "bibliography",
+    "vita"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Document type"
+      },
+      "description": "Choose the graduate document.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters",
+        "project"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Thesis"
+        },
+        "project": {
+          "zh": "研究项目",
+          "en": "Project"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出内容",
+        "en": "Output"
+      },
+      "description": "The abstract is submitted separately to ProQuest; it is not part of the official manuscript.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "论文正文",
+          "en": "Thesis or dissertation"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Official degree, e.g. Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Year"
+      },
+      "description": "Four-digit year of degree conferral.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Prior degree abbreviations"
+      },
+      "description": "Academic degree abbreviations, e.g. B.A., M.A.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Chairperson"
+      },
+      "description": "Academic rank and full name of chairperson and adviser.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Academic rank and name, one per line; arrange remaining members alphabetically by surname.",
+      "default": "",
+      "setup": false
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "description": "Choose a clear base typeface used consistently throughout.",
+      "default": "times",
+      "setup": false,
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References heading"
+      },
+      "description": "Select one heading consistent with your field.",
+      "default": "References",
+      "setup": false,
+      "options": [
+        "References",
+        "List of References",
+        "References Cited",
+        "Bibliography",
+        "Works Cited"
+      ],
+      "optionLabels": {
+        "References": {
+          "zh": "References",
+          "en": "References"
+        },
+        "List of References": {
+          "zh": "List of References",
+          "en": "List of References"
+        },
+        "References Cited": {
+          "zh": "References Cited",
+          "en": "References Cited"
+        },
+        "Bibliography": {
+          "zh": "Bibliography",
+          "en": "Bibliography"
+        },
+        "Works Cited": {
+          "zh": "Works Cited",
+          "en": "Works Cited"
+        }
+      }
+    },
+    "reference_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "文献行距",
+        "en": "Reference spacing"
+      },
+      "description": "Select the spacing prescribed by your discipline.",
+      "default": "single",
+      "setup": false,
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  }
+}

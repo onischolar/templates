@@ -1,0 +1,198 @@
+{
+  "id": "case-western-reserve-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "凯斯西储大学学位论文",
+    "en": "Case Western Reserve University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于凯斯西储大学研究生院硕士学位论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For Case Western Reserve University School of Graduate Studies master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Case Western Reserve University School of Graduate Studies, current Electronic Thesis and Dissertation Guidelines; samples and digital accessibility requirements",
+    "url": "https://case.edu/gradstudies/current-students/electronic-theses-and-dissertation-guidelines"
+  },
+  "slotOrder": [
+    "dedication",
+    "preface",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select thesis or dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Full degree title, e.g. Master of Science or Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系／专业",
+        "en": "Department or program"
+      },
+      "description": "Official department and/or program name.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Official graduation month and year, e.g. May, 2027.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Typed name of the committee chair; do not provide a signature.",
+      "default": "",
+      "setup": true
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Typed names, one per line or separated with semicolons; no signatures.",
+      "default": "",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Actual date of defense, e.g. April 20, 2027.",
+      "default": "",
+      "setup": false
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include only when asserting copyright.",
+      "default": "no",
+      "setup": false,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不印",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "印制",
+          "en": "Include"
+        }
+      }
+    },
+    "folio_position": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Select one position and retain it for all numbered pages.",
+      "default": "bottom-center",
+      "setup": false,
+      "options": [
+        "bottom-center",
+        "bottom-right",
+        "top-right"
+      ],
+      "optionLabels": {
+        "bottom-center": {
+          "zh": "底部居中",
+          "en": "Bottom center"
+        },
+        "bottom-right": {
+          "zh": "底部右侧",
+          "en": "Bottom right"
+        },
+        "top-right": {
+          "zh": "顶部右侧",
+          "en": "Top right"
+        }
+      }
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Select a standard readable 12 pt typeface.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    }
+  }
+}

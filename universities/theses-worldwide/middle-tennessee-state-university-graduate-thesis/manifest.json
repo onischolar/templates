@@ -1,0 +1,228 @@
+{
+  "id": "middle-tennessee-state-university-graduate-thesis",
+  "name": {
+    "zh": "中田纳西州立大学硕士与博士学位论文",
+    "en": "Middle Tennessee State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于中田纳西州立大学研究生院硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Middle Tennessee State University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Middle Tennessee State University College of Graduate Studies, University Style Guide for the Formatting of Theses and Dissertations, revised April 2024",
+    "url": "https://www.mtsu.edu/graduate/wp-content/uploads/sites/45/2024/08/MTSUStyleGuide_April2024_final4.4.24.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or dissertation.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree, e.g. Master of Science or Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Discipline"
+      },
+      "description": "Official discipline, e.g. Biology.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month/year"
+      },
+      "description": "Month and year, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Full name of committee chair.",
+      "default": "",
+      "setup": true
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One full name per line, excluding chair.",
+      "default": "",
+      "setup": true
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "description": "Use your department’s approved typeface.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "calibri",
+        "helvetica"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "新罗马",
+          "en": "Times New Roman"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        },
+        "helvetica": {
+          "zh": "Helvetica",
+          "en": "Helvetica"
+        }
+      }
+    },
+    "page_number_position": {
+      "type": "string",
+      "label": {
+        "zh": "正文页码",
+        "en": "Body page numbers"
+      },
+      "description": "Use upper right unless your discipline requires another position.",
+      "default": "upper-right",
+      "setup": false,
+      "options": [
+        "upper-right",
+        "bottom-center",
+        "bottom-right"
+      ],
+      "optionLabels": {
+        "upper-right": {
+          "zh": "右上",
+          "en": "Upper right"
+        },
+        "bottom-center": {
+          "zh": "下中",
+          "en": "Bottom center"
+        },
+        "bottom-right": {
+          "zh": "右下",
+          "en": "Bottom right"
+        }
+      }
+    },
+    "headings": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Choose the numbering preference of your discipline.",
+      "default": "plain",
+      "setup": false,
+      "options": [
+        "plain",
+        "numbered"
+      ],
+      "optionLabels": {
+        "plain": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "numbered": {
+          "zh": "数字编号",
+          "en": "Numbered"
+        }
+      }
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Choose the title prescribed by your chosen citation style.",
+      "default": "REFERENCES",
+      "setup": false,
+      "options": [
+        "REFERENCES",
+        "WORKS CITED",
+        "BIBLIOGRAPHY"
+      ],
+      "optionLabels": {
+        "REFERENCES": {
+          "zh": "参考文献",
+          "en": "REFERENCES"
+        },
+        "WORKS CITED": {
+          "zh": "引用文献",
+          "en": "WORKS CITED"
+        },
+        "BIBLIOGRAPHY": {
+          "zh": "书目",
+          "en": "BIBLIOGRAPHY"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "preface",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "committee_chair",
+      "committee_members"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

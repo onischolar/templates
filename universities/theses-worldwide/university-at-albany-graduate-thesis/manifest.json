@@ -1,0 +1,240 @@
+{
+  "id": "university-at-albany-graduate-thesis",
+  "name": {
+    "zh": "纽约州立大学奥尔巴尼分校硕博学位论文",
+    "en": "University at Albany Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于纽约州立大学奥尔巴尼分校研究生院统一硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations following the University at Albany Graduate School common format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University at Albany Graduate School Dissertation & Thesis Information, accessibility requirements effective March 1, 2026",
+    "url": "https://www.albany.edu/graduate/resources-current-students/dissertation-thesis-information"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Submission type"
+      },
+      "description": "Select the form for your degree.",
+      "default": "Dissertation",
+      "setup": true,
+      "options": [
+        "Dissertation",
+        "Thesis"
+      ],
+      "optionLabels": {
+        "Dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "Thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the registered full degree, e.g. Doctor of Philosophy.",
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School or college"
+      },
+      "description": "Enter the school or college named on your student record.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Optional department name, e.g. Department of Mathematics and Statistics.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Graduation term and year"
+      },
+      "description": "Enter the official term or calendar year, e.g. Spring 2027.",
+      "default": "",
+      "setup": true
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Heading numbering"
+      },
+      "description": "Choose the style required by your discipline.",
+      "default": "Numbered",
+      "setup": true,
+      "options": [
+        "Numbered",
+        "Unnumbered"
+      ],
+      "optionLabels": {
+        "Numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "Unnumbered": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Select continuous numbering or chapter numbering.",
+      "default": "Continuous",
+      "setup": false,
+      "options": [
+        "Continuous",
+        "By chapter"
+      ],
+      "optionLabels": {
+        "Continuous": {
+          "zh": "连续编号",
+          "en": "Continuous"
+        },
+        "By chapter": {
+          "zh": "按章编号",
+          "en": "By chapter"
+        }
+      }
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体类别",
+        "en": "Typeface"
+      },
+      "description": "Use one typeface consistently.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录",
+        "en": "Table of contents"
+      },
+      "description": "Include the table of contents if required by your discipline.",
+      "default": true,
+      "setup": false
+    },
+    "lists": {
+      "type": "boolean",
+      "label": {
+        "zh": "图表目录",
+        "en": "Lists of figures and tables"
+      },
+      "description": "Include separate lists of available figures and tables if desired.",
+      "default": true,
+      "setup": false
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References heading"
+      },
+      "description": "Choose the term accepted within your discipline.",
+      "default": "References",
+      "setup": false,
+      "options": [
+        "References",
+        "Bibliography",
+        "Works Cited"
+      ],
+      "optionLabels": {
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "Works Cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      }
+    },
+    "paragraph_style": {
+      "type": "string",
+      "label": {
+        "zh": "段落区分",
+        "en": "Paragraph distinction"
+      },
+      "description": "Use a first-line indent or extra paragraph spacing consistently.",
+      "default": "Indent",
+      "setup": false,
+      "options": [
+        "Indent",
+        "Space"
+      ],
+      "optionLabels": {
+        "Indent": {
+          "zh": "段首缩进",
+          "en": "Indent"
+        },
+        "Space": {
+          "zh": "段间距",
+          "en": "Space"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "id": "princess-nourah-university-graduate-thesis",
+  "name": {
+    "zh": "诺拉公主大学硕士与博士学位论文",
+    "en": "Princess Nourah bint Abdulrahman University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于诺拉公主大学硕士、博士学位论文，支持英语与阿拉伯语。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Princess Nourah bint Abdulrahman University in Arabic and English. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ar-SA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "PNU Comprehensive Guide to Research Plan and Thesis, 1446–1447 AH, §§3, 6–8, 10",
+    "url": "https://pnu.edu.sa/ar/Deanship/postgraduate/Lists/Guidelines/Attachments/8/%D8%AF%D9%84%D9%8A%D9%84%20%D8%AE%D8%B7%D8%A9%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%20%D9%88%D8%A7%D9%84%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A%D8%A9%20%20%D9%A1%D9%A4%D9%A4%D9%A6-%D9%A1%D9%A4%D9%A4%D9%A7%D9%87%D9%80.pdf#page=1"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the current graduate degree.",
+      "default": "masters",
+      "setup": true,
+      "options": [
+        "masters",
+        "phd"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Official degree field or program, e.g. Educational Leadership.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official Department or Program Name.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official College name, e.g. College of Arts, Humanities and Social Sciences.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Main supervisor"
+      },
+      "description": "Full name of the main supervisor, including title.",
+      "default": "",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name of the co-supervisor, if appointed.",
+      "default": "",
+      "setup": false
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year when the thesis is submitted.",
+      "default": "",
+      "setup": true
+    },
+    "approved": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Date of examination committee approval, used for copyright.",
+      "default": "",
+      "setup": false
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿拉伯文题名",
+        "en": "Arabic title"
+      },
+      "description": "Arabic title if the thesis is written in English.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title if the thesis is written in Arabic.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_1": {
+      "type": "string",
+      "label": {
+        "zh": "委员1",
+        "en": "Chair"
+      },
+      "description": "Full name of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_2": {
+      "type": "string",
+      "label": {
+        "zh": "委员2",
+        "en": "Examiner 2"
+      },
+      "description": "Full name of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_3": {
+      "type": "string",
+      "label": {
+        "zh": "委员3",
+        "en": "Examiner 3"
+      },
+      "description": "Full name of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_4": {
+      "type": "string",
+      "label": {
+        "zh": "委员4",
+        "en": "Examiner 4"
+      },
+      "description": "Full name of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "University emblem"
+      },
+      "description": "Supply the authorized university emblem with meaningful alt text in the emblem slot.",
+      "default": "",
+      "setup": false
+    },
+    "author_other": {
+      "type": "string",
+      "label": {
+        "zh": "译名",
+        "en": "Candidate other-language name"
+      },
+      "description": "Candidate name in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor_other": {
+      "type": "string",
+      "label": {
+        "zh": "导师译名",
+        "en": "Supervisor other-language name"
+      },
+      "description": "Supervisor name in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "hijri_year": {
+      "type": "string",
+      "label": {
+        "zh": "回历年份",
+        "en": "Hijri year"
+      },
+      "description": "Hijri academic year e.g. 1447 AH.",
+      "default": "",
+      "setup": false
+    },
+    "program_other": {
+      "type": "string",
+      "label": {
+        "zh": "专业译名",
+        "en": "Program other-language name"
+      },
+      "description": "Program in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "college_other": {
+      "type": "string",
+      "label": {
+        "zh": "学院译名",
+        "en": "College other-language name"
+      },
+      "description": "College in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "department_other": {
+      "type": "string",
+      "label": {
+        "zh": "院系译名",
+        "en": "Department other-language name"
+      },
+      "description": "Department in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_1_rank": {
+      "type": "string",
+      "label": {
+        "zh": "委员1职称",
+        "en": "Examiner 1 rank"
+      },
+      "description": "Official academic rank of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_2_rank": {
+      "type": "string",
+      "label": {
+        "zh": "委员2职称",
+        "en": "Examiner 2 rank"
+      },
+      "description": "Official academic rank of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_3_rank": {
+      "type": "string",
+      "label": {
+        "zh": "委员3职称",
+        "en": "Examiner 3 rank"
+      },
+      "description": "Official academic rank of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_4_rank": {
+      "type": "string",
+      "label": {
+        "zh": "委员4职称",
+        "en": "Examiner 4 rank"
+      },
+      "description": "Official academic rank of the examination committee member.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "verse",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract_en",
+    "abstract_ar",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "emblem"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "author_other",
+      "supervisor",
+      "supervisor_other",
+      "co_supervisor",
+      "examiner_1",
+      "examiner_2",
+      "examiner_3",
+      "examiner_4"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "emblem"
+    ]
+  }
+}

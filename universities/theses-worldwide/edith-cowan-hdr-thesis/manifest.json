@@ -1,0 +1,265 @@
+{
+  "id": "edith-cowan-hdr-thesis",
+  "name": {
+    "zh": "伊迪斯科文大学研究型硕博学位论文",
+    "en": "Edith Cowan University HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于伊迪斯科文大学研究型硕士和博士学位论文、含发表成果的论文及创作研究阐释论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses, theses with publications, and written research exegeses at Edith Cowan University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Guideline: HDR Thesis Preparation, 5 August 2026, V2 §§4.1–4.29 and pp2–7",
+    "url": "https://intranet.ecu.edu.au/research/higher-degree-by-research/shared-content/guidelines/Guideline_07_HDR_Thesis_Preparation_FINAL_V2_05082026.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "declaration",
+    "signature",
+    "country-acknowledgement",
+    "abstract",
+    "acknowledgements",
+    "publications",
+    "contributions",
+    "funding",
+    "copyright",
+    "confidentiality",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "description": "Choose your exact research award or enter the registered title.",
+      "setup": true,
+      "options": [
+        "phd",
+        "ma",
+        "msc",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "Master of Arts by Research"
+        },
+        "msc": {
+          "zh": "理学硕士",
+          "en": "Master of Science by Research"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "default": "",
+      "description": "Exact registered title when Other is selected.",
+      "setup": false
+    },
+    "thesis_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "default": "standard",
+      "description": "Select thesis or written exegesis; put publication citations and signed attribution in their user slots.",
+      "setup": true,
+      "options": [
+        "standard",
+        "publication",
+        "exegesis"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "普通论文",
+          "en": "Standard thesis"
+        },
+        "publication": {
+          "zh": "含发表成果",
+          "en": "Thesis with publication"
+        },
+        "exegesis": {
+          "zh": "创作研究阐释",
+          "en": "Written exegesis"
+        }
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "default": "",
+      "description": "Name of the School in which the candidate is enrolled.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "default": "",
+      "description": "Submission for examination; day/month/year or month/year.",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "default": "12",
+      "description": "Choose a clear legible typeface of at least 11 pt.",
+      "setup": true,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11pt",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12pt",
+          "en": "12 pt"
+        }
+      }
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订",
+        "en": "Binding"
+      },
+      "default": "digital",
+      "description": "Hard copy uses mirrored inside 40mm/outside 20mm.",
+      "setup": true,
+      "options": [
+        "digital",
+        "duplex"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子稿",
+          "en": "Digital"
+        },
+        "duplex": {
+          "zh": "双面印刷",
+          "en": "Double-sided hard copy"
+        }
+      }
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "封面标识",
+        "en": "Cover mark"
+      },
+      "default": "no",
+      "description": "If approved by ECU Brand, supply the square official logo in cover-logo. No logo is bundled.",
+      "setup": false,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "自供图片",
+          "en": "Show provided mark"
+        }
+      }
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Declaration date"
+      },
+      "default": "",
+      "description": "Date of the signed declaration; use the 2026 §4.4(b) wording including actual ethics approval or exemption numbers.",
+      "setup": false
+    },
+    "signature_text": {
+      "type": "string",
+      "label": {
+        "zh": "签名",
+        "en": "Signature"
+      },
+      "default": "",
+      "description": "Use your real approved signature or provide your own signature image in signature.",
+      "setup": false
+    },
+    "ethics_approval": {
+      "type": "string",
+      "label": {
+        "zh": "伦理编号",
+        "en": "Ethics approval"
+      },
+      "default": "",
+      "description": "Actual ethics approval or REMS/REGIS exemption number, as applicable; leave empty if not relevant.",
+      "setup": false
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID iD"
+      },
+      "default": "",
+      "description": "Registered candidate ORCID iD (or provide in author details).",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "orcid",
+      "school",
+      "signature_text",
+      "declaration_date",
+      "ethics_approval"
+    ],
+    "privateSlots": [
+      "declaration",
+      "signature",
+      "country-acknowledgement",
+      "acknowledgements",
+      "publications",
+      "contributions",
+      "funding",
+      "copyright",
+      "confidentiality"
+    ]
+  }
+}

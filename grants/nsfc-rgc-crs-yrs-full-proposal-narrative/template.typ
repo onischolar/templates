@@ -23,7 +23,14 @@
     #place(top+left,[#no])
     #pad(left:35.4pt,c)
   ],above:above)
-  let blockslot(k)=if k in slots {pad(left:35.4pt,slots.at(k))}
+  let prose(c)={
+    set par(first-line-indent:(amount:18pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table:set par(first-line-indent:0pt)
+    c
+  }
+  let blockslot(k)=if k in slots {pad(left:35.4pt,if k in ("impact","background","research-plan"){prose(slots.at(k))}else{slots.at(k)})}
   line(text(weight:"bold")[PART II#h(13pt)DETAILS OF THE RESEARCH PROPOSAL])
   line(pad(left:56.6pt)[[To be completed by the applicant(s)]])
   row(text(weight:"bold","1."),text(weight:"bold","Objectives and Impact"),above:29.4pt)
@@ -45,7 +52,7 @@
   row("(a)","Background of research")
   blockslot("background")
   row("(b)","Research plan and methodology")
-  if "body" in slots {pad(left:35.4pt,slots.body)}
+  if "body" in slots {pad(left:35.4pt,prose(slots.body))}
   blockslot("research-plan")
   row("(c)","A one-page Gantt chart showing the research activities")
   blockslot("gantt")

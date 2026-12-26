@@ -13,7 +13,7 @@
   set par(leading: lead, spacing: lead, first-line-indent: 0pt, justify: false)
   set heading(numbering: none)
   show heading: set text(weight: "bold", size: 11pt)
-  show heading: set block(above: lead, below: lead, sticky: true)
+  show heading: set block(above: lead + 5pt, below: lead, sticky: true)
   show heading.where(level: 3): set text(style: "italic")
   set table(align: left + top)
   show figure.where(kind: table): set figure.caption(position: top)
@@ -24,7 +24,15 @@
     if it.placement == none { block(above: gap, below: gap, it) }
     else { set place(clearance: calc.max(gap.to-absolute(), place.clearance.to-absolute())); it }
   }
-  let section(label, key) = if present(key) { heading(level: 2, label); part(key) }
+  let prose(c) = {
+    set par(first-line-indent: (amount: 11pt, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show footnote.entry: set par(first-line-indent: 0pt)
+    c
+  }
+  let section(label, key) = if present(key) { heading(level: 2, label); prose(part(key)) }
   heading(level: 1, title)
   section([Abstract], "abstract")
   section([Project Purpose], "purpose")

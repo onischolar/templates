@@ -1,0 +1,332 @@
+{
+  "id": "dcu-graduate-thesis",
+  "name": {
+    "zh": "都柏林城市大学硕博学位论文",
+    "en": "Dublin City University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于都柏林城市大学研究型硕士、博士及职业博士学位论文，支持英语和爱尔兰语。OniScholar 社区模板。",
+    "en": "Research master’s, PhD and professional doctoral theses at Dublin City University, in English or Irish. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IE",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "DCU Academic Regulations 2026/27 approved 2 June 2026, §9.4.1–4 pp.28–31; Sept 2026 Gen AI reporting appendix",
+    "url": "https://www.dcu.ie/sites/default/files/registry_access/2026-09/academic-regulations-for-postgraduate-degrees-by-research-and-thesis-2026-27.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "signature",
+    "whole-work-contents",
+    "abbreviations",
+    "publications",
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "body",
+    "bibliography",
+    "appendix",
+    "ai-tools",
+    "ai-outputs",
+    "ai-prompts",
+    "ai-iterations",
+    "ai-reflection"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "Ph.D.",
+      "description": "Choose registered award, or enter exact degree title.",
+      "options": [
+        "Ph.D.",
+        "M.Phil.",
+        "M.A.",
+        "M.Sc.",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Ph.D.": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "M.Phil.": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "M.A.": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "M.Sc.": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "default": "",
+      "description": "Exact title for Other degree, e.g. Doctor of Education.",
+      "setup": false
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Qualifications"
+      },
+      "default": "",
+      "description": "Optional prior degree or professional qualifications.",
+      "setup": false
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "School"
+      },
+      "default": "",
+      "description": "Registered School or department.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "default": "",
+      "description": "Names of all DCU supervisors.",
+      "setup": true
+    },
+    "external_supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "外部导师",
+        "en": "External supervisors"
+      },
+      "default": "",
+      "description": "External supervisor names and institutional affiliations, if any.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Month and year"
+      },
+      "default": "",
+      "description": "Month and year of submission for examination or final approval.",
+      "setup": true
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Thesis language"
+      },
+      "default": "en",
+      "description": "Irish and English are permitted; other languages require approval.",
+      "options": [
+        "en",
+        "ga"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "ga": {
+          "zh": "爱尔兰语",
+          "en": "Gaeilge"
+        }
+      },
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Type size"
+      },
+      "default": "12",
+      "description": "Minimum 11 pt.",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11pt",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12pt",
+          "en": "12 pt"
+        }
+      },
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "1.5",
+      "description": "1.5 or double; contents and abstract single-spaced.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 spacing"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "提交阶段",
+        "en": "Submission stage"
+      },
+      "default": "examination",
+      "description": "For examination use your own signature image in signature; final approved thesis requires a typed signature.",
+      "options": [
+        "examination",
+        "final"
+      ],
+      "optionLabels": {
+        "examination": {
+          "zh": "送审",
+          "en": "Examination"
+        },
+        "final": {
+          "zh": "最终稿",
+          "en": "Final approved thesis"
+        }
+      },
+      "setup": false
+    },
+    "typed_signature": {
+      "type": "string",
+      "label": {
+        "zh": "签名",
+        "en": "Typed signature"
+      },
+      "default": "",
+      "description": "Type your own signature for final approved submission only.",
+      "setup": false
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "default": "",
+      "description": "Candidate ID for the declaration.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "default": "",
+      "description": "Date of the candidate’s actual declaration and signature.",
+      "setup": false
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI声明",
+        "en": "Generative AI declaration"
+      },
+      "default": "unset",
+      "description": "Choose truthfully. If used, fill Tools, Outputs, Prompts, Iterations slots; Critical Reflection if appropriate.",
+      "options": [
+        "unset",
+        "used",
+        "none"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未选择",
+          "en": "Not yet selected"
+        },
+        "used": {
+          "zh": "使用过",
+          "en": "Used"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "Not used"
+        }
+      },
+      "setup": false
+    },
+    "volume_number": {
+      "type": "string",
+      "label": {
+        "zh": "本卷号",
+        "en": "Volume number"
+      },
+      "default": "",
+      "description": "If multiple volumes, enter this volume’s Arabic number.",
+      "setup": false
+    },
+    "volume_total": {
+      "type": "string",
+      "label": {
+        "zh": "总卷数",
+        "en": "Total volumes"
+      },
+      "default": "",
+      "description": "If multiple volumes, enter total. Supply whole-work-contents shared across volumes.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "qualifications",
+      "supervisors",
+      "external_supervisors",
+      "typed_signature",
+      "student_id",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "signature",
+      "publications",
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

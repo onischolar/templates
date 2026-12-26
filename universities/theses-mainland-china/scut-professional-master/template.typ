@@ -262,7 +262,7 @@
       run.join()
     }
     let run=();let i=0
-    if not items.any(lvl1) and app { tick([附录 1]);heading(numbering:none,[附录 1]) }
+    if not items.any(lvl1) and app { tick([附录 1]);heading(numbering:none,[附录 1]);counter(heading).update((1,0));counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0) }
     let first=if app{items.position(lvl1)}else{none}
     for (idx,x) in items.enumerate() {
       if first!=none and idx < first{continue}
@@ -278,6 +278,7 @@
           if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           rehead(x,title);put(prefix,i)
         }else{body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[],source:x)}
+        if not concluding {counter(heading).update((i,0))}
       } else {run.push(x)}
     }
     put(run,calc.max(1,i))

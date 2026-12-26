@@ -32,11 +32,14 @@
       if k=="arabic-summary" {
         block(width:100%,above:0pt,below:5.1pt,{
           set text(lang:"ar",dir:rtl,top-edge:"ascender",bottom-edge:"descender")
-          set par(leading:3.3pt,spacing:5.1pt,justify:false)
+          set par(leading:3.3pt,spacing:8.3pt,justify:false)
           align(right,v0)
         })
       } else {
-        block(width:100%,above:0pt,below:5.1pt,if k=="bibliography" {render-bib(v0)} else {v0})
+        block(width:100%,above:0pt,below:5.1pt,if k=="bibliography" {render-bib(v0)} else {
+          set par(spacing:7.65pt)
+          v0
+        })
       }
     }
   }

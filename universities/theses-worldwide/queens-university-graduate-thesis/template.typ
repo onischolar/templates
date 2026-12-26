@@ -56,7 +56,7 @@
  show heading:e=>{
   set text(size:12pt)
   let h=if e.level>=3{emph(e.body)}else{e.body}
-  block(width:100%,above:if e.level==1{0pt}else{10pt},below:head-gap,sticky:true,row(h,b:true))
+  block(width:100%,above:if e.level==1{0pt}else{26.2pt},below:head-gap,sticky:true,row(h,b:true))
  }
  {
   advance(upper(title),76pt)
@@ -192,6 +192,7 @@
  }
  show footnote.entry:set par(leading:sp - 11.8pt,spacing:sp - 11.8pt,first-line-indent:0pt)
  show quote.where(block:true):set par(leading:sp - 11.8pt,spacing:gap,first-line-indent:0pt)
+ set par(spacing:gap+8pt)
  let n=0
  let first=true
  for x in parts(body){

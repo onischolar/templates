@@ -148,6 +148,10 @@
   set page(numbering:"1",footer:context align(center,text(size:11pt,counter(page).display("1"))))
   counter(page).update(1)
   {
+    set par(first-line-indent:fs)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    show footnote.entry:set par(first-line-indent:0pt)
     show heading.where(level:1):it=>{next();align(center,it)}
     slots.body
   }

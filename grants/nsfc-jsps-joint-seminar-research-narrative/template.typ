@@ -26,12 +26,19 @@
           above:0pt,below:0pt,breakable:not compact,stroke:(left:.5pt),inset:inset,content))
       ])
   }
+  let prose(c)={
+    set par(first-line-indent:(amount:18pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table:set par(first-line-indent:0pt)
+    c
+  }
   let purpose={
-    if "body" in slots {slots.body}
-    if "purpose" in slots {slots.purpose}
+    if "body" in slots {prose(slots.body)}
+    if "purpose" in slots {prose(slots.purpose)}
     if "bibliography" in slots {render-bib(slots.bibliography)}
   }
   v(163.2pt)
   row(213pt,[Subject#linebreak()and Purpose],purpose,top-stroke:.5pt)
-  row(206.2pt,[Expected#linebreak()Results],slots.at("expected-results",default:[]),top-stroke:.5pt)
+  row(206.2pt,[Expected#linebreak()Results],prose(slots.at("expected-results",default:[])),top-stroke:.5pt)
 }

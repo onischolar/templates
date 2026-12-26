@@ -1,0 +1,215 @@
+{
+  "id": "city-st-georges-graduate-thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "name": {
+    "zh": "伦敦城市圣乔治大学学位论文",
+    "en": "City St George’s, University of London Research Thesis"
+  },
+  "description": {
+    "zh": "适用于伦敦城市圣乔治大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For research master’s and doctoral theses at City St George’s, University of London. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Senate Regulation 25, approved 9 July 2025, updated 16 December 2026; Thesis Submission Guidelines v.1",
+    "url": "https://www.citystgeorges.ac.uk/__data/assets/pdf_file/0004/719815/Senate_Regulation_25_Submission-Format-and-Retention-of-Theses_261216.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "iso690-author-date-en",
+  "slotOrder": [
+    "cover-logo",
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "contributions",
+    "copyright",
+    "ai-disclosure",
+    "body",
+    "appendix",
+    "bibliography",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your approved research degree. Check any special programme requirements with your department.",
+      "setup": true,
+      "default": "PhD",
+      "options": [
+        "PhD",
+        "MPhil",
+        "MFA",
+        "MRes",
+        "MD(Res)",
+        "DMus",
+        "DPP",
+        "DMA",
+        "DPsych",
+        "DHealth",
+        "DPSD",
+        "DJourn"
+      ],
+      "optionLabels": {
+        "PhD": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "MPhil": {
+          "zh": "研究型硕士",
+          "en": "MPhil"
+        },
+        "MFA": {
+          "zh": "艺术硕士",
+          "en": "MFA"
+        },
+        "MRes": {
+          "zh": "研究硕士",
+          "en": "MRes"
+        },
+        "MD(Res)": {
+          "zh": "医学研究博士",
+          "en": "MD(Res)"
+        },
+        "DMus": {
+          "zh": "音乐博士",
+          "en": "DMus"
+        },
+        "DPP": {
+          "zh": "公共政策博士",
+          "en": "DPP"
+        },
+        "DMA": {
+          "zh": "音乐艺术博士",
+          "en": "DMA"
+        },
+        "DPsych": {
+          "zh": "心理学博士",
+          "en": "DPsych"
+        },
+        "DHealth": {
+          "zh": "健康博士",
+          "en": "DHealth"
+        },
+        "DPSD": {
+          "zh": "专业实践博士",
+          "en": "DPSD"
+        },
+        "DJourn": {
+          "zh": "新闻学博士",
+          "en": "DJourn"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Named award"
+      },
+      "description": "Optional approved named award title, overriding the degree selected above."
+    },
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "授予机构",
+        "en": "Awarding institution"
+      },
+      "description": "Enter another approved institution only for a legacy or validated award. Add authorized university logos with alt text in Cover logo."
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter your school or department name if required.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisors"
+      },
+      "description": "Enter the supervisor names if you wish to include them."
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose Arial or Helvetica as recommended in Senate Regulation 25.",
+      "setup": true,
+      "default": "Arial",
+      "options": [
+        "Arial",
+        "Helvetica"
+      ],
+      "optionLabels": {
+        "Arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "Helvetica": {
+          "zh": "Helvetica",
+          "en": "Helvetica"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the spacing approved for your discipline.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "double"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department",
+      "supervisors",
+      "institution"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "declaration",
+      "acknowledgements",
+      "contributions",
+      "copyright",
+      "ai-disclosure"
+    ]
+  },
+  "class": "thesis"
+}

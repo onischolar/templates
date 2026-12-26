@@ -57,7 +57,14 @@
     let shown=has(key)
     if not optional or shown {
       B(text(weight:"bold",label),above:0pt,below:if shown{7.95pt}else{13.95pt},sticky:shown)
-      if shown {v0(key);v(13.95pt)}
+      if shown {
+        {
+          set par(spacing:13.95pt)
+          show heading:set block(above:13.95pt)
+          v0(key)
+        }
+        v(13.95pt)
+      }
     }
   }
   let bib=(slots.at("bibliography", default: none) not in (none, [], [ ]))

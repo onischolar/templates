@@ -1,0 +1,181 @@
+{
+  "id": "ulster-graduate-thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "name": {
+    "zh": "阿尔斯特大学学位论文",
+    "en": "Ulster University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于阿尔斯特大学MPhil、PhD、MD及出版物博士论文。OniScholar 社区模板。",
+    "en": "For Ulster University MPhil, PhD, MD and published-work PhD theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Doctoral College — Notes of Guidance for the Presentation of Theses for Research Degrees, current Format of Thesis; Ulster University Regulations pp54–57",
+    "url": "https://www.ulster.ac.uk/doctoralcollege/current/submitting-your-thesis/notesofguidance"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "slotOrder": [
+    "abstract",
+    "summary-en",
+    "dedication",
+    "acknowledgements",
+    "contributions",
+    "abbreviations",
+    "access-note",
+    "body",
+    "appendix",
+    "bibliography",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your approved research degree. The published-work route uses a 10,000–20,000-word thesis plus actual works.",
+      "setup": true,
+      "default": "PhD",
+      "options": [
+        "PhD",
+        "MPhil",
+        "MD",
+        "PhD by Published Work"
+      ],
+      "optionLabels": {
+        "PhD": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "MPhil": {
+          "zh": "研究型硕士",
+          "en": "MPhil"
+        },
+        "MD": {
+          "zh": "医学研究博士",
+          "en": "MD"
+        },
+        "PhD by Published Work": {
+          "zh": "出版物博士",
+          "en": "PhD by Published Work"
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "首次提交日期",
+        "en": "First submission date"
+      },
+      "description": "Enter the month and year when first submitted for examination.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose one-and-a-half or double spacing as specified by your programme.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "Double"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "Double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "face": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font group"
+      },
+      "description": "Arial-based sans serif is recommended; select a serif group if agreed with your faculty.",
+      "setup": true,
+      "default": "sans",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "faculty": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter your Faculty as officially named, e.g. Faculty of Life and Health Sciences."
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "既有学位",
+        "en": "Qualifications"
+      },
+      "description": "Enter earned degree details if required by your Faculty, e.g. BSc (Hons), MSc."
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "If there is more than one volume, enter e.g. Volume 1 of 2."
+    },
+    "word_count_statement": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "字数声明",
+        "en": "Word count statement"
+      },
+      "description": "Enter your verified eligible word count statement. PhD/MD: 100,000 max; MPhil: 60,000 max; PhD by Published Work: 10,000–20,000."
+    },
+    "collaborator": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Collaborating institution"
+      },
+      "description": "Enter the collaborating institution if applicable."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "qualifications",
+      "collaborator"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "contributions",
+      "access-note",
+      "publications"
+    ]
+  },
+  "class": "thesis"
+}

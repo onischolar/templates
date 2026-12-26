@@ -1,0 +1,148 @@
+{
+  "id": "university-of-salzburg-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "萨尔茨堡大学毕业论文",
+    "en": "University of Salzburg Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于萨尔茨堡大学通用本科、硕士、Diplom及博士学位论文。OniScholar 社区模板。",
+    "en": "General University of Salzburg bachelor, master, diploma and doctoral theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "University of Salzburg, general thesis guide 16 December 2025 (February 2026 PDF), and general German/English title-page DOCX 1 October 2026",
+    "url": "https://www.plus.ac.at/studium/infos-fuer-alle-studierenden/leitfaeden-fuer-studierende/"
+  },
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Choose the thesis type according to your programme.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "diploma",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master thesis"
+        },
+        "diploma": {
+          "zh": "Diplom",
+          "en": "Diploma thesis"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Dissertation"
+        }
+      },
+      "default": "master"
+    },
+    "thesis_language": {
+      "type": "string",
+      "label": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "description": "Select the language used for the cover and manuscript.",
+      "setup": true,
+      "options": [
+        "de",
+        "en"
+      ],
+      "optionLabels": {
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "de"
+    },
+    "academic_degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Academic degree"
+      },
+      "description": "Exact degree from the curriculum or doctoral approval letter, e.g. Master of Science (MSc).",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official faculty name or School of Education; use the faculty-specific cover where required.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Complete department or teaching subject name, e.g. Fachbereich Mathematik.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Full name with academic titles.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission, e.g. Mai 2026.",
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "description": "Optional shorter title for the running header if the full title is long.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-de",
+    "abstract-en",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -29,13 +29,13 @@
   let blue=rgb("#B8CCE4")
   let grey=rgb("#D9D9D9")
   let title()=block(width:100%,below:18.4pt,sticky:true,align(left,text(size:16pt,top-edge:16pt,weight:"bold",meta.title)))
-  let label1(body)=block(width:100%,sticky:true,above:11.5pt,below:7pt,
+  let label1(body,before:11.5pt,after:7pt)=block(width:100%,sticky:true,above:before,below:after,
     fill:blue,align(center,text(size:14pt,top-edge:14pt,weight:"bold",body)))
   set heading(numbering:none)
   show heading:h=>{
-    if h.level==1 {label1(h.body)}
+    if h.level==1 {label1(h.body,before:29.4pt,after:15.6pt)}
     else {
-      block(width:100%,sticky:true,above:9pt,below:5pt,align(left,text(size:12pt,top-edge:12pt,weight:"bold",style:if h.level==2 {"normal"}else{"italic"},h.body)))
+      block(width:100%,sticky:true,above:15.6pt,below:15.6pt,align(left,text(size:12pt,top-edge:12pt,weight:"bold",style:if h.level==2 {"normal"}else{"italic"},h.body)))
     }
   }
   show figure.where(kind:table): set figure.caption(position:top)
@@ -95,7 +95,12 @@
       block(width:100%,above:base,pad(left:1in,right:1in,align(center,[*Keywords:* #emph(kw.join(", "))])))
     }
     if "abstract" in slots or kw.len()>0 {pagebreak(weak:true)}
-    slots.body
+    {
+      set par(spacing:15.6pt)
+      show table:set par(spacing:1.8pt)
+      show figure.caption:set par(spacing:1.8pt)
+      slots.body
+    }
     if "appendix" in slots {slots.appendix}
     if not hid and mode=="final" and "acknowledgements" in slots {
       label1([Acknowledgements])

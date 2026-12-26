@@ -84,15 +84,27 @@
         after=inline
       }
     }
-    run(slots.body)
+    {
+      set par(first-line-indent:21.3pt)
+      show heading:set par(first-line-indent:0pt)
+      show figure.caption:set par(first-line-indent:0pt)
+      show table:set par(first-line-indent:0pt)
+      run(slots.body)
+    }
     showval("Acknowledgements",get("anonymous_acknowledgements"))
     showval("Funding",get("anonymous_funding"))
     showval("Disclosure statement",get("anonymous_conflict"))
     let refs=slots.at("bib_entries",default:())
-    if refs.len()>0 or "bibliography" in slots{
+    if refs.len()>0 or has(slots.at("bib_manual",default:none)){
       mark("References")
       (slots.at("bib_manual", default: none));if refs.len()>0{oni-bib-default(mode:"hanging",entries:refs,hanging-indent:.5in,leading:lead,entry-spacing:lead)}
     }
-    if has(slots.at("appendix",default:none)){run(slots.appendix)}
+    if has(slots.at("appendix",default:none)){
+      set par(first-line-indent:21.3pt)
+      show heading:set par(first-line-indent:0pt)
+      show figure.caption:set par(first-line-indent:0pt)
+      show table:set par(first-line-indent:0pt)
+      run(slots.appendix)
+    }
   }
 }

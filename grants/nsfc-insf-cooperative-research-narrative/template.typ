@@ -30,7 +30,17 @@
     block(width:100%,above:0pt,below:head-gap,sticky:true,text(c,weight:"bold",fill:if key in ("period","outcomes","bibliography") {rgb("#254061")} else {rgb("#376092")}))
     block(width:width,breakable:active,height:if active {auto} else {box-height},
       above:0pt,below:gap,stroke:.5pt,inset:(x:5pt,y:4pt),
-      if active {if key=="bibliography" {render-bib(u)} else {u}})
+      if active {
+        if key == "bibliography" { render-bib(u) }
+        else if key == "period" { u }
+        else {
+          set par(spacing: 8pt)
+          show table.cell: set par(spacing: 4pt)
+          show figure.caption: set par(spacing: 4pt)
+          show footnote.entry: set par(spacing: 4pt)
+          u
+        }
+      })
   }
   v(92.1pt)
   title([3. Project Description:],after:18.8pt)

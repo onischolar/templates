@@ -5,8 +5,8 @@
  let g(k)=meta.at(k,default:"")
  let s(k)=slots.at(k,default:none)
  let ok(v)=v not in (none,"",[])
- let named=not meta.is_blind
- let titlefile=named and g("output")=="title-page"
+ let titlefile=not meta.is_blind and g("output")=="title-page"
+ let named=not meta.is_blind and (titlefile or g("output")=="preview")
  let authors=if named{meta.authors}else{()}
  let unit-name(x)=if ok(x.at("name_en",default:"")){x.name_en}else{x.name}
  let units(a)=a.affiliation_list.map(unit-name).filter(ok).dedup()

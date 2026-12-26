@@ -14,11 +14,11 @@
   set document(title: title, author: team.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, header: none, numbering: "1", number-align: center + bottom)
   set text(font: latin-serif, size: 11pt, fill: black, lang: "en", top-edge: 1em, bottom-edge: 0pt)
-  set par(leading: 3pt, spacing: 3pt, first-line-indent: 0pt, justify: false)
+  set par(leading: 3pt, spacing: 8.5pt, first-line-indent: 0pt, justify: false)
   set table(align: left + top)
   set heading(numbering: none)
   show heading: set text(size: 11pt, weight: "bold")
-  show heading: set block(above: 3pt, below: 3pt, sticky: true)
+  show heading: set block(above: 8.5pt, below: 3pt, sticky: true)
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: table): set block(breakable: true)
   show figure.where(kind: image): it => context {

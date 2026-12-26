@@ -53,7 +53,11 @@
   section("Narrative",has-narrative)
   for (k,label) in fields{
     section(label,has(k))
-    if has(k){get(k)}
+    if has(k){
+      set par(first-line-indent:(amount:22pt,all:false))
+      show heading:set block(above:16.5pt)
+      get(k)
+    }
   }
   if active{pagebreak(weak:true)}
   section("Literature Cited",refs)

@@ -54,11 +54,17 @@
     pad(left:-5.4pt,right:-5.4pt,block(width:100%,height:if natural>h {auto} else {h},breakable:natural>h,
       above:0pt,below:0pt,inset:(x:5.4pt,top:4pt,bottom:7pt),stroke:.48pt,content))
   }
+  let narrative(x) = {
+    set par(spacing: 5.72pt)
+    show table.cell: set par(spacing: 1.72pt)
+    show figure.caption: set par(spacing: 1.72pt)
+    x
+  }
   let module(title,k,height,after:10pt,gap:10pt,refs:false) = {
     let content=s(k)
     let bib=s("bibliography")
     block(width:100%,sticky:true,above:0pt,below:gap,text(weight:"bold",title))
-    frame({ if has(content) {content}; if refs and has(bib) {render-bib(bib)}},height,has(content) or (refs and has(bib)))
+    frame({ if has(content) {narrative(content)}; if refs and has(bib) {render-bib(bib)}},height,has(content) or (refs and has(bib)))
     v(after)
   }
   module([Module 1 – Contributions to the generation of new ideas, tools, methodologies or knowledge],"idea-contributions",66pt,gap:14.2pt,after:8.4pt)
@@ -71,5 +77,5 @@
   block(sticky:true,above:0pt,below:13.3pt,text(size:10pt,style:"italic",[
     Provide any further details relevant to your application. This heading is separate from the four R4RI modules and has its own word limit within the overall Capability to Deliver section word limit. It must not be used to describe additional skills, experiences or outputs.
   ]))
-  frame(s("additions"),40.6pt,has(s("additions")))
+  frame(narrative(s("additions")),40.6pt,has(s("additions")))
 }

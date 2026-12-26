@@ -31,6 +31,13 @@
     block(width: 100%, above: 0pt, below: after, sticky: true,
       align(center, text(font: zh-sans, size: 16pt, top-edge: 16pt, t)))
   }
+  let prose(c)=if has(c) {
+    set par(first-line-indent: (amount: 21pt, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  } else { c }
   let prompt(n, items) = {
     text(size: 12pt, weight: "bold")[填写参考提示（#n 字以内）：]
     parbreak()
@@ -50,7 +57,7 @@
     )
   }
   title([二、首席专家情况], before: 26.55pt)
-  panel(get("chief-profile"), prompt(2000, (
+  panel(prose(get("chief-profile")), prompt(2000, (
     [1.本人学术简历，在相关领域所获重要科研奖励或学术荣誉。],
     [2.主要研究领域、与申请课题相关的学术积累、代表性成果及基本观点等。],
     [3.作为学术带头人组织相关领域的学术团队开展课题研究、推动学科建设和人才培养等方面的情况。],
@@ -58,7 +65,7 @@
 
   pagebreak(weak: true)
   title([三、学术团队情况], before: 7.55pt)
-  panel(get("team-profile"), prompt(3000, (
+  panel(prose(get("team-profile")), prompt(3000, (
     [1.学术团队的重点研究领域和主要学术优势。],
     [2.核心团队成员的基本情况及主要代表性成果。],
     [3.学术团队成员的合作基础及长期研究方向。],
@@ -66,7 +73,7 @@
 
   pagebreak(weak: true)
   title([四、学术团队建设规划], before: 43.35pt)
-  panel(get("team-plan"), prompt(5000, (
+  panel(prose(get("team-plan")), prompt(5000, (
     [1.资助期间对相关研究领域学科建设的基本设想和工作计划。],
     [2.对相关研究领域人才梯队建设特别是青年人才培养的工作计划。],
     [3.拟重点聚焦的研究领域和研究方向。],
@@ -78,7 +85,7 @@
   let bib = get("bibliography")
   let has-bib = (slots.at("bibliography", default: none) not in (none, [], [ ]))
   let design = if has(body) or has-bib {
-    body
+    prose(body)
     if has-bib {
       block(above: 8.8pt, below: 0pt, render-bib(bib))
     }

@@ -1,0 +1,185 @@
+{
+  "id": "university-of-maryland-baltimore-county-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "马里兰大学巴尔的摩县分校学位论文",
+    "en": "University of Maryland Baltimore County Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于马里兰大学巴尔的摩县分校硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at the University of Maryland Baltimore County. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UMBC ETD Style Guide, August 2025; current official master’s and doctoral Word templates",
+    "url": "https://gradschool.umbc.edu/wp-content/uploads/sites/155/2025/08/UMBC-ETD-Style-Guide-08.2025.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Select thesis or dissertation.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Complete degree title in university records (e.g. Master of Science).",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "description": "Four-digit graduation year (e.g. 2026), not month or day.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_name": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名",
+        "en": "Advisor name"
+      },
+      "description": "Supervising professor’s full name.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Advisor rank"
+      },
+      "description": "Academic title (e.g. Associate Professor).",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department or graduate program name.",
+      "default": "",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Date on the actual signed approval sheet; leave blank until approved.",
+      "default": "",
+      "setup": false
+    },
+    "chapter_format": {
+      "type": "string",
+      "label": {
+        "zh": "章节版式",
+        "en": "Chapter style"
+      },
+      "description": "Chapters start on fresh pages except where your approved APA format differs.",
+      "default": "chapter",
+      "setup": true,
+      "options": [
+        "chapter",
+        "apa"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "章分页",
+          "en": "Numbered chapters"
+        },
+        "apa": {
+          "zh": "APA连续",
+          "en": "APA continuous headings"
+        }
+      }
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "The Graduate School highly recommends this separate copyright page.",
+      "default": "yes",
+      "setup": true,
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "包含",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "不包含",
+          "en": "Omit"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateParams": [
+      "advisor_name",
+      "advisor_rank",
+      "department",
+      "approval_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "vita",
+      "preface",
+      "foreword",
+      "dedication",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "approval",
+    "vita",
+    "abstract",
+    "preface",
+    "foreword",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "appendix",
+    "glossary",
+    "bibliography",
+    "index"
+  ]
+}

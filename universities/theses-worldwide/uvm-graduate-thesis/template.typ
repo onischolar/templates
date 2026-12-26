@@ -80,7 +80,7 @@
    show outline.entry: it=>{
     let e=it.element
     let entry=if e.func()==heading and it.level==1 and e.numbering!=none {upper(it)}else{it}
-    block(above:0pt,below:if it.level==1{15.6pt}else{1.8pt},solo(entry))
+    block(above:if e.func()==heading and it.level==1{15.6pt}else{0pt},below:if it.level==1{15.6pt}else{1.8pt},solo(entry))
    }
    outline(title:none,target:target,depth:depth,indent:18pt)
   })

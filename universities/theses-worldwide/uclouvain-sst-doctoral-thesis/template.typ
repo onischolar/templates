@@ -166,9 +166,9 @@
       x
     }
   }
-  if "introduction" in slots{mainpart([Introduction],s("introduction"),owned-heading:true)}
-  slots.body
-  if "conclusion" in slots{mainpart([Conclusion],s("conclusion"))}
+  if "introduction" in slots{mainpart([Introduction],{set par(spacing:4.4pt+5.5pt);s("introduction")},owned-heading:true)}
+  {set par(spacing:4.4pt+5.5pt);slots.body}
+  if "conclusion" in slots{mainpart([Conclusion],{set par(spacing:4.4pt+5.5pt);s("conclusion")} )}
   if slots.bibliography not in (none,[],[ ]){mainpart([Bibliographie],render-bib(slots.bibliography,hanging-indent:1em))}
   if "appendix" in slots{
     mainpart([Annexes],{
@@ -179,6 +179,7 @@
           context block(width:100%,above:12pt,below:4.4pt,sticky:true,[Annexe #counter(heading).display("A") — #it.body])
         }
       }
+      set par(spacing:4.4pt+5.5pt)
       s("appendix")
     })
   }

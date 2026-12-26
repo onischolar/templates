@@ -23,7 +23,11 @@
  let flip()=pagebreak(weak:true)
  let single(c,indent:0pt,space:1.8pt)={set par(first-line-indent:indent,leading:1.8pt,spacing:space,justify:false);c}
  let centered(c)=block(width:100%,above:0pt,below:0pt,align(center,single(c)))
- let folio(fmt)=context align(center,numbering(fmt,if fmt=="i"{here().page() - 1}else{counter(page).get().first()}))
+ let folio(fmt)=context {
+  let first=if fmt=="1"{query(<montana-main-start>).first(default:none)}else{none}
+  let n=if fmt=="i"{here().page()-1}else if first==none{counter(page).get().first()}else{here().page()-first.location().page()+1}
+  align(center,numbering(fmt,n))
+ }
  let heading-line(t,listed:true,original:none)=align(center,{let h=heading(t,level:1,numbering:none,outlined:listed,bookmarked:true);if original==none{h}else{labelled-heading(original,h)}})
  let part(t,c,listed:false)={
   show heading:set block(above:0pt,below:25.8pt,sticky:true)
@@ -48,9 +52,10 @@
   }
  }
  let make-list(t,sel,tag:"",depth:none)={
-  set page(margin:list-trim,header:list-head(),header-ascent:80.4pt)
+  let toc=tag==""
+  set page(margin:if toc{(top:136.6pt,bottom:72pt,left:72pt,right:72pt)}else{list-trim},header:list-head(),header-ascent:if toc{53.4pt}else{80.4pt})
   [#metadata((t,tag)) <msu-list-start>]
-  place(top+left,dy:-64.8pt,block(width:100%,above:0pt,below:0pt,heading-line(t,listed:false)))
+  place(top+left,dy:if toc{-37.8pt}else{-64.8pt},block(width:100%,above:0pt,below:0pt,heading-line(t,listed:false)))
   {
    show outline.entry:it=>context {
     let e=it.element
@@ -59,7 +64,8 @@
     let body=if e.func()==heading and e.numbering!=none and it.level==1 {upper(it.body())}else{it.body()}
     show linebreak: [ ]
     let row=link(loc,it.indented(pref,[#body #box(width:1fr,repeat[.]) #it.page()]))
-    block(width:100%,above:0pt,below:if it.level==1{15.6pt}else{1.8pt},breakable:false,single(row))
+    let major=e.func()==heading and it.level==1
+    block(width:100%,above:if major{13.8pt}else{0pt},below:if major{13.8pt}else if e.func()==heading{1.8pt}else if it.level==1{15.6pt}else{1.8pt},breakable:false,single(row))
    }
    outline(title:none,target:sel,depth:depth,indent:18pt)
   }
@@ -149,6 +155,7 @@
  part([ABSTRACT],single(s("abstract"),indent:indent))
  set page(margin:trim,numbering:"1",header:folio("1"),header-ascent:15.6pt)
  counter(page).update(1)
+ [#metadata(none)<montana-main-start>]
  set table(align:left+top)
  show table.cell:set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
  show figure.caption:set align(left)

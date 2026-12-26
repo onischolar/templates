@@ -70,7 +70,10 @@ if v!=none{v.name_en}else{key}}).filter(v=>v not in ("",none)).dedup()}
   show footnote.entry: set text(size: 7pt)
   show table: set text(size: 8pt)
   let statement(label, v) = if v != "" { heading(label); v }
-  slots.body
+  {
+    set par(spacing:9.9pt)
+    slots.body
+  }
   if not meta.is_blind { statement([Author contributions], value("contributions")) }
   statement([Conflicts of interest], value(if meta.is_blind {"anonymous_conflicts"} else {"conflicts"}))
   statement([Data availability], value(if meta.is_blind {"anonymous_data"} else {"data"}))

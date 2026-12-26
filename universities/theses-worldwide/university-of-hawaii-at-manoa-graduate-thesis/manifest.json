@@ -1,0 +1,347 @@
+{
+  "id": "university-of-hawaii-at-manoa-graduate-thesis",
+  "name": {
+    "zh": "夏威夷大学马诺阿分校硕博学位论文",
+    "en": "University of Hawaiʻi at Mānoa Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于夏威夷大学马诺阿分校硕士学位论文、博士学位论文及博士项目文稿。OniScholar 社区模板。",
+    "en": "Graduate Division master’s theses, doctoral papers and dissertations at the University of Hawaiʻi at Mānoa. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Hawaiʻi at Mānoa eTD Style & Policy Guide, October 2018 (current Graduate Division policy)",
+    "url": "https://manoa.hawaii.edu/graduate/wp-content/uploads/tdstylepolicy_e.pdf"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "preface",
+    "body",
+    "appendix",
+    "endnotes",
+    "glossary",
+    "bibliography",
+    "index"
+  ],
+  "params": {
+    "genre": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select the Graduate Division thesis, doctoral paper or dissertation format.",
+      "default": "Dissertation",
+      "setup": true,
+      "options": [
+        "Thesis",
+        "Dissertation",
+        "Doctoral paper"
+      ],
+      "optionLabels": {
+        "Thesis": {
+          "zh": "硕士学位论文",
+          "en": "Thesis"
+        },
+        "Dissertation": {
+          "zh": "博士学位论文",
+          "en": "Dissertation"
+        },
+        "Doctoral paper": {
+          "zh": "博士学术文稿",
+          "en": "Doctoral paper"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the exact degree from the UH Mānoa catalog, e.g. Master of Arts.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Graduate programme"
+      },
+      "description": "Enter the official programme name. Use an approved specialization in parentheses only if applicable.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月份",
+        "en": "Graduation month"
+      },
+      "description": "Select the month of conferral, not the date of manuscript submission.",
+      "default": "May",
+      "setup": true,
+      "options": [
+        "May",
+        "August",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "五月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "八月",
+          "en": "August"
+        },
+        "December": {
+          "zh": "十二月",
+          "en": "December"
+        }
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the four-digit conferral year, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the chairperson’s name without titles such as Dr. or PhD.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Separate names with semicolons; put the university representative last, without honorifics.",
+      "default": "",
+      "setup": true
+    },
+    "body_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "description": "A Hawaiian-language manuscript must also include an English abstract.",
+      "default": "English",
+      "setup": true,
+      "options": [
+        "English",
+        "Hawaiian"
+      ],
+      "optionLabels": {
+        "English": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "Hawaiian": {
+          "zh": "夏威夷语",
+          "en": "Hawaiian"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body spacing"
+      },
+      "description": "1.5 is recommended; use double spacing if required by your programme. Abstracts remain double-spaced.",
+      "default": "1.5",
+      "setup": false,
+      "options": [
+        "1.5",
+        "Double"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍行距",
+          "en": "1.5 line spacing"
+        },
+        "Double": {
+          "zh": "双倍行距",
+          "en": "Double spacing"
+        }
+      }
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "description": "Choose a consistent legible font family. The cover follows the official sans-serif samples.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线字体",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线字体",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "indent": {
+      "type": "string",
+      "label": {
+        "zh": "段首缩进",
+        "en": "Paragraph indent"
+      },
+      "description": "Choose an ordinary first-line indent or separated flush-left paragraphs per committee style.",
+      "default": "0.5 inches",
+      "setup": false,
+      "options": [
+        "0.5 inches",
+        "No indent"
+      ],
+      "optionLabels": {
+        "0.5 inches": {
+          "zh": "0.5英寸",
+          "en": "0.5 inch"
+        },
+        "No indent": {
+          "zh": "不缩进",
+          "en": "No indent"
+        }
+      }
+    },
+    "chapter_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "章序号",
+        "en": "Chapter numbers"
+      },
+      "description": "Select an allowed chapter numeral format.",
+      "default": "1, 2, 3",
+      "setup": false,
+      "options": [
+        "1, 2, 3",
+        "I, II, III"
+      ],
+      "optionLabels": {
+        "1, 2, 3": {
+          "zh": "阿拉伯数字",
+          "en": "1, 2, 3"
+        },
+        "I, II, III": {
+          "zh": "罗马数字",
+          "en": "I, II, III"
+        }
+      }
+    },
+    "chapter_form": {
+      "type": "string",
+      "label": {
+        "zh": "章标题形式",
+        "en": "Chapter title form"
+      },
+      "description": "Choose the official two-line or single-line format.",
+      "default": "Two lines",
+      "setup": false,
+      "options": [
+        "Two lines",
+        "One line"
+      ],
+      "optionLabels": {
+        "Two lines": {
+          "zh": "双行章标题",
+          "en": "Two lines"
+        },
+        "One line": {
+          "zh": "单行章标题",
+          "en": "One line"
+        }
+      }
+    },
+    "caption_alignment": {
+      "type": "string",
+      "label": {
+        "zh": "图表题对齐",
+        "en": "Caption alignment"
+      },
+      "description": "Use either centered or flush-left captions consistently.",
+      "default": "Left",
+      "setup": false,
+      "options": [
+        "Left",
+        "Centered"
+      ],
+      "optionLabels": {
+        "Left": {
+          "zh": "左对齐",
+          "en": "Left aligned"
+        },
+        "Centered": {
+          "zh": "居中",
+          "en": "Centered"
+        }
+      }
+    },
+    "figure_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Illustration numbering"
+      },
+      "description": "The guide permits either continuous numbering or decimal chapter numbering.",
+      "default": "By chapter",
+      "setup": false,
+      "options": [
+        "By chapter",
+        "Continuous"
+      ],
+      "optionLabels": {
+        "By chapter": {
+          "zh": "分章编号",
+          "en": "By chapter"
+        },
+        "Continuous": {
+          "zh": "连续编号",
+          "en": "Continuous numbering"
+        }
+      }
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include an optional copyright page with the candidate and conferral year.",
+      "default": false,
+      "setup": false
+    }
+  }
+}

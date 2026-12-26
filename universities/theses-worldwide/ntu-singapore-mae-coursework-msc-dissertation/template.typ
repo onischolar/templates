@@ -130,6 +130,11 @@
   show table:set text(size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   let reset()={counter(pics).update(0);counter(tabs).update(0);counter(math.equation).update(0)}
+  {
+    set par(first-line-indent:18pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    show footnote.entry:set par(first-line-indent:0pt)
   let ch=0
   for x in body{
     if root(x){if ch>0{next()};ch+=1;reset();x}
@@ -140,8 +145,13 @@
       x
     }
   }
+  }
   if slots.bibliography!=none and slots.bibliography!=[]{front([References]);render-bib(slots.bibliography,size:12pt,leading:lift,entry-spacing:lift)}
   if q("appendix"){
+    set par(first-line-indent:18pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    show footnote.entry:set par(first-line-indent:0pt)
     let a=0
     let items=nodes(slots.appendix)
     let k=items.position(root)

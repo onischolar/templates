@@ -110,12 +110,18 @@
   set footnote.entry(gap: 4pt, clearance: 12pt, separator: line(length: 33%, stroke: .4pt))
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 2pt, spacing: 3pt, first-line-indent: 0pt)
-  s("body")
+  {
+    set par(spacing: lead + 9pt)
+    show heading: set block(above: lead + 19pt, below: lead + 6pt, sticky: true)
+    s("body")
+  }
   next()
   set page(numbering: "I", number-align: center + bottom)
   context counter(page).update(locate(<muenster-body-start>).page())
   if has("bibliography") { part([Literaturverzeichnis], render-bib(s("bibliography"), size: 12pt, leading: lead, hanging-indent: 1.5em)) }
   if has("appendix") {
+    set par(spacing: lead + 9pt)
+    show heading: set block(above: lead + 19pt, below: lead + 6pt, sticky: true)
     next()
     counter(heading).update(0)
     set heading(numbering: (..ns) => [Anhang #ns.pos().map(str).join(".")], supplement: [Anhang])

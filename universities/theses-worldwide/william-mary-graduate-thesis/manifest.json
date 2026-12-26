@@ -1,0 +1,267 @@
+{
+  "id": "william-mary-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "威廉玛丽学院学位论文",
+    "en": "William & Mary Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于威廉玛丽学院文理学院及计算、数据科学与物理学院硕博士学位论文。OniScholar 社区模板。",
+    "en": "For Arts & Sciences and the School of Computing, Data Sciences and Physics graduate theses and dissertations at William & Mary. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "William & Mary current Physical Standards for Theses & Dissertations, Arts & Sciences; parallel CDSP formatting standards and 2025–2026 official Word forms",
+    "url": "https://www.wm.edu/as/graduate/studentresources/thesis-dissertations/physicalstandards/"
+  },
+  "slotOrder": [
+    "approval-signed",
+    "compliance-signed",
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "notes",
+    "bibliography",
+    "vita"
+  ],
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Choose the relevant school’s official approval-page affiliation wording.",
+      "default": "arts-sciences",
+      "setup": true,
+      "options": [
+        "arts-sciences",
+        "cdsp"
+      ],
+      "optionLabels": {
+        "arts-sciences": {
+          "zh": "文理学院",
+          "en": "Arts & Sciences"
+        },
+        "cdsp": {
+          "zh": "计算与数据科学物理学院",
+          "en": "Computing, Data Sciences & Physics"
+        }
+      }
+    },
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "description": "Select thesis or dissertation. Use the official degree designation below.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Official degree, e.g. Master of Science or Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "hometown": {
+      "type": "string",
+      "label": {
+        "zh": "籍贯",
+        "en": "Hometown"
+      },
+      "description": "Town and full state/province; international students also include country.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Prior degrees"
+      },
+      "description": "Degree, university, year; most recent first, one per line.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Department or program"
+      },
+      "description": "Official department or program name.",
+      "default": "",
+      "setup": true
+    },
+    "conferral": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "description": "Month and year of award, e.g. May 2026.",
+      "default": "",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准年月",
+        "en": "Approval date"
+      },
+      "description": "Committee approval month and year.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Name, rank, department | affiliation. Use approval-signed for your actual signed page after defense.",
+      "default": "",
+      "setup": true
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席",
+        "en": "Co-chair"
+      },
+      "description": "Name, rank, department | affiliation; leave blank if none.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "One member per line: name, rank, department | affiliation. Outside member last.",
+      "default": "",
+      "setup": false
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "版权许可",
+        "en": "Copyright license"
+      },
+      "description": "Optional license statement, e.g. Creative Commons Attribution 4.0.",
+      "default": "",
+      "setup": false
+    },
+    "compliance_committee": {
+      "type": "string",
+      "label": {
+        "zh": "合规委员会",
+        "en": "Compliance committee"
+      },
+      "description": "If applicable, committee names on separate lines; leave blank otherwise.",
+      "default": "",
+      "setup": false
+    },
+    "compliance_protocol": {
+      "type": "string",
+      "label": {
+        "zh": "批准编号",
+        "en": "Protocol number"
+      },
+      "description": "Research compliance protocol number(s), only if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "compliance_date": {
+      "type": "string",
+      "label": {
+        "zh": "合规批准日期",
+        "en": "Compliance approval date"
+      },
+      "description": "Research compliance approval date(s), only if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose 10, 11 or 12 pt for the main manuscript. Required front pages remain fixed.",
+      "default": "12",
+      "setup": false,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "folio": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page numbers"
+      },
+      "description": "Main manuscript folios at upper right or bottom centre, 1 inch from edge.",
+      "default": "bottom",
+      "setup": true,
+      "options": [
+        "bottom",
+        "top"
+      ],
+      "optionLabels": {
+        "bottom": {
+          "zh": "底部居中",
+          "en": "Bottom centre"
+        },
+        "top": {
+          "zh": "右上",
+          "en": "Top right"
+        }
+      }
+    }
+  }
+}

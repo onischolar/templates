@@ -1,0 +1,165 @@
+{
+  "id": "saudi-rdia-basic-science-grant-proposal",
+  "name": {
+    "zh": "沙特 RDIA 基础科学基金研究计划",
+    "en": "Saudi RDIA Basic Science Initiative Research Proposal"
+  },
+  "description": {
+    "zh": "适用于沙特 RDIA 基础科学基金、青年学者基金及联合研究基金研究计划书。",
+    "en": "For Saudi RDIA Basic Science, Young Scholars and Research Consortium Grant research proposals."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-SA",
+  "requires": "0.18.4",
+  "citationStyle": "vancouver",
+  "reference": {
+    "label": "RDIA Saudi Basic Science Initiative official BSG/YSG/RCG 2023 proposal templates, and Research Grants Regulation (2026)",
+    "url": "https://ri.kfupm.edu.sa/dr/announcements/announcements-detail/rdia-grants-call-for-pre-proposals"
+  },
+  "params": {
+    "grant_type": {
+      "type": "string",
+      "label": {
+        "zh": "基金类别",
+        "en": "Grant type"
+      },
+      "description": "BSG: 30 narrative pages/4 years; YSG: 20/5 years; RCG: 50/5 years.",
+      "default": "bsg",
+      "setup": true,
+      "options": [
+        "bsg",
+        "ysg",
+        "rcg"
+      ],
+      "optionLabels": {
+        "bsg": {
+          "zh": "基础科学",
+          "en": "Basic Science Grant"
+        },
+        "ysg": {
+          "zh": "青年学者",
+          "en": "Young Scholars Grant"
+        },
+        "rcg": {
+          "zh": "联合研究",
+          "en": "Research Consortium Grant"
+        }
+      }
+    },
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "依托机构",
+        "en": "PI institution"
+      },
+      "description": "Enter lead investigator's host institution and country for RCG.",
+      "default": "",
+      "setup": true
+    },
+    "budget": {
+      "type": "string",
+      "label": {
+        "zh": "申请金额",
+        "en": "Budget (SAR)"
+      },
+      "description": "Requested project funding in Saudi riyals.",
+      "default": "",
+      "setup": true
+    },
+    "duration": {
+      "type": "string",
+      "label": {
+        "zh": "项目周期",
+        "en": "Duration (months)"
+      },
+      "description": "Project months, within the selected grant duration.",
+      "default": "",
+      "setup": true
+    },
+    "focus": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Focus area"
+      },
+      "description": "Select a national RDI priority; for consortium grants enter the precise topic under Focus Areas.",
+      "default": "not-selected",
+      "setup": true,
+      "options": [
+        "not-selected",
+        "health",
+        "sustainability",
+        "energy",
+        "economy"
+      ],
+      "optionLabels": {
+        "health": {
+          "zh": "健康",
+          "en": "Health & Wellness"
+        },
+        "sustainability": {
+          "zh": "可持续发展",
+          "en": "Sustainability and Essential Needs"
+        },
+        "energy": {
+          "zh": "能源工业",
+          "en": "Energy and Industrials"
+        },
+        "economy": {
+          "zh": "未来经济",
+          "en": "Economies of the Future"
+        },
+        "not-selected": {
+          "zh": "未选择",
+          "en": "Not selected"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页脚短题名",
+        "en": "Running title"
+      },
+      "description": "Optional short title for the footer; the full proposal title remains in Section 1.",
+      "default": "",
+      "setup": false
+    },
+    "pi_name": {
+      "type": "string",
+      "label": {
+        "zh": "负责人",
+        "en": "PI name"
+      },
+      "description": "If the lead PI is not the first author, enter the correct name here.",
+      "default": "",
+      "setup": false
+    },
+    "secondary_pis": {
+      "type": "string",
+      "label": {
+        "zh": "第二负责人",
+        "en": "Secondary investigators"
+      },
+      "description": "RCG only: supply each secondary PI's name, institution and country on one line; blank uses the other authors.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "team",
+    "focus",
+    "body",
+    "background",
+    "literature-review",
+    "aims",
+    "methodology",
+    "management",
+    "resources",
+    "impact",
+    "gantt-chart",
+    "bibliography"
+  ]
+}

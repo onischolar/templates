@@ -1,0 +1,288 @@
+{
+  "id": "imamu-graduate-thesis",
+  "name": {
+    "zh": "伊玛目穆罕默德·本·沙特伊斯兰大学硕士与博士学位论文",
+    "en": "Imam Mohammad Ibn Saud Islamic University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于伊玛目穆罕默德·本·沙特伊斯兰大学阿拉伯语或英语硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For Arabic and English master’s and doctoral theses at Imam Mohammad Ibn Saud Islamic University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ar-SA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "IMSIU Deanship of Graduate Studies, Guide to Preparing and Writing Scientific Theses (Master’s / Doctorate), second edition 2022 (currently cited in 2025/26 official course specification)",
+    "url": "https://units.imamu.edu.sa/colleges/TeachingArabicLanguageInstitute/SiteAssets/Pages/Evidence/%D8%AF%D9%84%D9%8A%D9%84%20%D9%83%D8%AA%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B1%D8%B3%D8%A7%D9%8A%D9%94%D9%84%20%D9%88%D8%A7%D9%84%D8%A7%D9%94%D8%A8%D8%AD%D8%A7%D8%AB.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select degree.",
+      "default": "masters",
+      "setup": true,
+      "options": [
+        "masters",
+        "phd"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "cover_style": {
+      "type": "string",
+      "label": {
+        "zh": "封面",
+        "en": "Cover"
+      },
+      "description": "Gold text on the required binding color, or plain proof on white paper.",
+      "default": "binding",
+      "setup": true,
+      "options": [
+        "binding",
+        "proof"
+      ],
+      "optionLabels": {
+        "binding": {
+          "zh": "装订封面",
+          "en": "Binding cover"
+        },
+        "proof": {
+          "zh": "白纸校样",
+          "en": "White proof"
+        }
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "College name.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Department name.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialization"
+      },
+      "description": "Specialization.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full title and name.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_bio": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor appointment"
+      },
+      "description": "Rank and specialization.",
+      "default": "",
+      "setup": false
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full title and name.",
+      "default": "",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Academic year"
+      },
+      "description": "Hijri and Gregorian date.",
+      "default": "",
+      "setup": true
+    },
+    "approved": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Hijri and Gregorian defense date.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Examiners"
+      },
+      "description": "One examiner per line: name | academic rank | field. Signatures are supplied by the committee.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title for an Arabic manuscript.",
+      "default": "",
+      "setup": false
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语题名",
+        "en": "Arabic title"
+      },
+      "description": "Arabic title for an English manuscript.",
+      "default": "",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English name"
+      },
+      "description": "Full candidate name in English.",
+      "default": "",
+      "setup": false
+    },
+    "author_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语姓名",
+        "en": "Arabic name"
+      },
+      "description": "Full candidate name in Arabic.",
+      "default": "",
+      "setup": false
+    },
+    "chapter_divider": {
+      "type": "string",
+      "label": {
+        "zh": "章节隔页",
+        "en": "Chapter dividers"
+      },
+      "default": "normal",
+      "setup": true,
+      "options": [
+        "normal",
+        "divider"
+      ],
+      "optionLabels": {
+        "normal": {
+          "zh": "正常章首页",
+          "en": "Normal chapter opening"
+        },
+        "divider": {
+          "zh": "独立隔页",
+          "en": "Separate chapter divider"
+        }
+      },
+      "description": "Optional separate chapter title pages, counted without printed page numbers."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "default": "",
+      "setup": false,
+      "description": "Approved subtitle, if any."
+    },
+    "keywords_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语关键词",
+        "en": "Arabic keywords"
+      },
+      "default": "",
+      "setup": false,
+      "description": "Up to five Arabic keywords for the Arabic abstract."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "default": "",
+      "setup": false,
+      "description": "Five English keywords for the English abstract."
+    }
+  },
+  "slotOrder": [
+    "basmala",
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract_ar",
+    "abstract_en",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "electronic_references",
+    "appendix",
+    "vita",
+    "emblem"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "advisor",
+      "advisor_bio",
+      "co_supervisor",
+      "committee",
+      "approved",
+      "author_ar",
+      "author_en"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "vita",
+      "emblem"
+    ]
+  }
+}

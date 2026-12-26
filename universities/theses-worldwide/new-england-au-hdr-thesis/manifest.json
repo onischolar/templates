@@ -1,0 +1,251 @@
+{
+  "id": "new-england-au-hdr-thesis",
+  "name": {
+    "zh": "澳大利亚新英格兰大学研究型学位论文",
+    "en": "University of New England HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于澳大利亚新英格兰大学研究型硕士与博士学位论文，包括传统、发表型、创作实践及创新型学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of New England, Australia. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "December 2025 Higher Degree by Research Thesis Format Guidelines, sections A–C; current Guide to Preparing your Thesis",
+    "url": "https://www.une.edu.au/research/graduate-research-school/hdr-forms-and-policies/hdr-supervision-and-examination/Higher-Degree-Research-Thesis-Format-Guidelines.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "declaration",
+    "signature",
+    "acknowledgement-of-country",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "ethics"
+  ],
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the research award. For Other or a named research master’s, enter the full title.",
+      "setup": true,
+      "default": "phd",
+      "options": [
+        "phd",
+        "mphil",
+        "masters",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "masters": {
+          "zh": "研究型硕士",
+          "en": "Master by Research"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Award title"
+      },
+      "description": "Full registered award name if it differs from the selection.",
+      "setup": false,
+      "default": ""
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Previous degrees"
+      },
+      "description": "All previous academic qualifications, including institutions where appropriate.",
+      "setup": true,
+      "default": ""
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Year of primary submission, e.g. 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or 2 lines as agreed with your principal supervisor.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订",
+        "en": "Binding"
+      },
+      "description": "Electronic 25 mm margins or mirrored 30 mm inside/20 mm outside for printing.",
+      "setup": true,
+      "default": "digital",
+      "options": [
+        "digital",
+        "print"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子版",
+          "en": "Digital"
+        },
+        "print": {
+          "zh": "印刷版",
+          "en": "Print"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Select a clear typeface appropriate to your discipline.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "rtp": {
+      "type": "string",
+      "label": {
+        "zh": "政府奖学金",
+        "en": "RTP scholarship"
+      },
+      "description": "Choose Yes only if an Australian Government RTP scholarship was received.",
+      "setup": false,
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Typed candidate name and actual date follow the verified declaration in its slot.",
+      "setup": false,
+      "default": ""
+    },
+    "thesis_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis format"
+      },
+      "description": "For publication format, include the current signed author contribution form after each relevant chapter.",
+      "setup": false,
+      "default": "traditional",
+      "options": [
+        "traditional",
+        "publication",
+        "creative",
+        "innovation"
+      ],
+      "optionLabels": {
+        "traditional": {
+          "zh": "传统论文",
+          "en": "Traditional"
+        },
+        "publication": {
+          "zh": "发表型论文",
+          "en": "By publication"
+        },
+        "creative": {
+          "zh": "创作实践",
+          "en": "Creative practice"
+        },
+        "innovation": {
+          "zh": "创新型",
+          "en": "Innovation"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "qualifications",
+      "declaration_date",
+      "rtp"
+    ],
+    "privateSlots": [
+      "declaration",
+      "signature",
+      "acknowledgements",
+      "ethics"
+    ]
+  }
+}

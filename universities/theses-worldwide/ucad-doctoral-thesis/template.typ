@@ -98,6 +98,10 @@
   if "abbreviations" in slots{part([Sigles et abréviations],single(s("abbreviations")))}
   context if query(figure.where(kind:table)).len()>0{part([Liste des tableaux],single(outline(title:none,target:figure.where(kind:table))))}
   context if query(figure.where(kind:image)).len()>0{part([Liste des figures],single(outline(title:none,target:figure.where(kind:image))))}
+  set par(spacing:pitch - 6pt)
+  show heading.where(level:2):set block(above:pitch - 6pt)
+  show heading.where(level:3):set block(above:pitch - 6pt)
+  show heading.where(level:4):set block(above:pitch - 6pt)
   show heading.where(level:1):it=>if it.numbering==none{it}else{
     next()
     context block(width:100%,sticky:true,below:pitch - 12pt,align(center,[CHAPITRE #counter(heading).display("1") : #upper(it.body)]))

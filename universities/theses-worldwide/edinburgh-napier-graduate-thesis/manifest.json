@@ -1,0 +1,118 @@
+{
+  "id": "edinburgh-napier-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "name": {
+    "zh": "爱丁堡龙比亚大学学位论文",
+    "en": "Edinburgh Napier University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于爱丁堡龙比亚大学研究型硕士、博士及出版物博士论文。OniScholar 社区模板。",
+    "en": "For Edinburgh Napier University research master’s, doctoral and published-work PhD theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "University Research Degrees Framework 2026/27, §§6.1–6.3, 6.8 and 9.4",
+    "url": "https://my.napier.ac.uk/-/media/myNapier/Section-Images/Your-Studies/Documents/Postgraduate-Studies-and-Research-Degrees/RDF202627final.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "materials",
+    "body",
+    "publications",
+    "appraisal-after",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the approved research degree. Published Works also supports a second critical appraisal after the collected works.",
+      "setup": true,
+      "default": "PhD",
+      "options": [
+        "PhD",
+        "ProfDoc",
+        "DBA",
+        "LLMRes",
+        "MRes",
+        "Published Works"
+      ],
+      "optionLabels": {
+        "PhD": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "ProfDoc": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate"
+        },
+        "DBA": {
+          "zh": "工商管理博士",
+          "en": "DBA"
+        },
+        "LLMRes": {
+          "zh": "研究型法学硕士",
+          "en": "LLM by Research"
+        },
+        "MRes": {
+          "zh": "研究型硕士",
+          "en": "Master by Research"
+        },
+        "Published Works": {
+          "zh": "出版物博士",
+          "en": "PhD by Published Works"
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the month and year of submission, e.g. December 2026.",
+      "setup": true
+    },
+    "face": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Select a font group appropriate to your discipline.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

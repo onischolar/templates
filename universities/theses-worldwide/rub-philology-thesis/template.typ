@@ -17,7 +17,7 @@
   set document(title: meta.title, author: if named { meta.authors.map(a => a.name) } else { () })
   set page(paper: "a4", margin: (left: 25mm, right: 25mm, top: 25mm, bottom: 20mm), numbering: none)
   set text(font: latin-serif, lang: "de", size: 12pt, top-edge: 1em, bottom-edge: 0pt)
-  set par(justify: true, leading: lead, spacing: lead)
+  set par(justify: true, leading: lead, spacing: lead + 6pt)
   if doctoral {
     set par(justify: false, leading: 4pt, spacing: 5pt)
     v(10mm)

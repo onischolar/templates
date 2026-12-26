@@ -105,9 +105,13 @@
     show outline.entry: it => {
       let c=if it.level==1 {hei}else{zh-serif}
       let z=if it.level==1 {14pt}else{12pt}
-      link(it.element.location(),it.indented(it.prefix(),[
-        #text(font:c,size:z,it.body())#h(.35em)#box(width:1fr,it.fill)#h(.35em)#it.page()
-      ]))
+      block(above:z*.9,below:z*.9,{
+        set text(font:c,size:z)
+        set par(first-line-indent:0pt,justify:false,leading:z*.725,spacing:z*.725)
+        link(it.element.location(),it.indented(it.prefix(),[
+          #it.body()#h(.35em)#box(width:1fr,it.fill)#h(.35em)#text(font:zh-serif,size:12pt,it.page())
+        ]))
+      })
     }
     section([目　　录],outline(depth:3,title:none,indent:1em))
   }
@@ -224,7 +228,7 @@
       }
     }
     let run=();let i=0
-    if not items.any(lvl1) and app { i=1;counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);tick([附录 1]);heading(numbering:none,[附录 1]) }
+    if not items.any(lvl1) and app { i=1;counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);tick([附录 1]);heading(numbering:none,[附录 1]);counter(heading).update((1,0)) }
     for x in items {
       if lvl1(x) {
         put(run,calc.max(1,i));run=()
@@ -232,6 +236,7 @@
         if not concluding {i+=1}
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
         body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[],source:x)
+        if not concluding {counter(heading).update((i,0))}
       } else {run.push(x)}
     }
     put(run,calc.max(1,i))

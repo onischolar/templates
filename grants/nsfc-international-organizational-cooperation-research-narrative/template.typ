@@ -8,7 +8,14 @@
  set par(leading:7pt,spacing:7pt,first-line-indent:0pt)
  let get(k)=slots.at(k,default:[])
  let has(x)=x!=none and x!=[] and x!=[ ] and x!=""
- let title(line)=block(width:100%,align(center,text(font:zh-serif,size:16pt,top-edge:16pt,weight:"bold",line)))
+ let prose(c)=if has(c) {
+    set par(first-line-indent: (amount: 2em, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  } else { c }
+  let title(line)=block(width:100%,align(center,text(font:zh-serif,size:16pt,top-edge:16pt,weight:"bold",line)))
  let section(line)=text(font:zh-sans,weight:"bold",line)
  let pos(y,body)=place(top+left,dy:y - 72pt,body)
  let note=[注：在线申请书由基本信息表、报告正文、项目资金预算表和相关附件材料等部分构成。]
@@ -45,7 +52,7 @@
   v(22pt)
   let prompt(i,k:none)={
    block(width:100%,sticky:true,above:12pt,below:14pt,if i in (0,5,9,12){section(labels.at(i))}else{labels.at(i)})
-   if k!=none and has(get(k)){get(k)}
+   if k!=none and has(get(k)){prose(get(k))}
    if i==4 and (slots.at("bibliography", default: none) not in (none, [], [ ])) {render-bib(slots.bibliography)}
   }
   for (i,k) in ((0,none),(1,"body"),(2,"background"),(3,"complementarity"),(4,none),(5,none),(6,"objectives"),(7,"methods"),(8,"cooperation"),(9,none),(10,"research-foundation"),(11,"facilities"),(12,"partner-contribution")) {prompt(i,k:k)}

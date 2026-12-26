@@ -1,0 +1,276 @@
+{
+  "id": "lamar-graduate-thesis",
+  "name": {
+    "zh": "拉马尔大学硕博学位论文",
+    "en": "Lamar University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于拉马尔大学硕士论文和博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at Lamar University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Lamar University Thesis and Dissertation Submission Guide 2025–26, pp. 5–11 and samples A–F",
+    "url": "https://www.lamar.edu/graduate-studies/_files/documents/thesis-dissertation/thesis-diss-guide-25-26-update.pdf"
+  },
+  "slotOrder": [
+    "copyright",
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree; for a different degree use Degree name.",
+      "default": "phd",
+      "options": [
+        "phd",
+        "edd",
+        "de",
+        "ms",
+        "ma",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "de": {
+          "zh": "工程博士",
+          "en": "Doctor of Engineering"
+        },
+        "ms": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      },
+      "setup": true
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Actual degree designation if you choose Other; e.g. Master of Engineering Science.",
+      "default": "",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Department name for the signature page, e.g. History.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Month and year of graduation, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "surname": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓氏",
+        "en": "Author surname"
+      },
+      "description": "Family name as it should print in page headers. If blank, the last word of the first author’s name is used.",
+      "default": "",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervising professor"
+      },
+      "description": "Name without academic titles or degrees.",
+      "default": "",
+      "setup": true
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names without degrees or titles, one per line.",
+      "default": "",
+      "setup": true
+    },
+    "department_chair": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Actual name, without degrees or titles.",
+      "default": "",
+      "setup": false
+    },
+    "academic_dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "Academic dean"
+      },
+      "description": "Actual name, without degrees or titles.",
+      "default": "",
+      "setup": false
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院名称",
+        "en": "College name"
+      },
+      "description": "College name for the signature page.",
+      "default": "",
+      "setup": false
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "description": "Current Dean of the College of Graduate Studies; use actual name.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_text": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright statement"
+      },
+      "description": "Enter your actual approved copyright wording or fill the copyright slot.",
+      "default": "",
+      "setup": false
+    },
+    "chapter_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Heading numbering"
+      },
+      "description": "The guide requires chapter numbers but permits unnumbered subheadings.",
+      "default": "numeric",
+      "options": [
+        "numeric",
+        "chapters"
+      ],
+      "optionLabels": {
+        "numeric": {
+          "zh": "数字层级",
+          "en": "Numeric levels"
+        },
+        "chapters": {
+          "zh": "仅章编号",
+          "en": "Chapters only"
+        }
+      },
+      "setup": true
+    },
+    "figure_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Use chapter numbering when more than one figure or table occurs in each chapter.",
+      "default": "continuous",
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "全文连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "分章编号",
+          "en": "By chapter"
+        }
+      },
+      "setup": false
+    },
+    "final_blanks": {
+      "type": "string",
+      "label": {
+        "zh": "首尾空白页",
+        "en": "Blank first and last pages"
+      },
+      "description": "The final ProQuest PDF requires unnumbered blank opening and closing pages. Omit during draft review if instructed.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "保留",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "不保留",
+          "en": "Omit"
+        }
+      },
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "surname",
+      "director",
+      "committee_members",
+      "department_chair",
+      "academic_dean",
+      "graduate_dean",
+      "copyright_text"
+    ],
+    "privateSlots": [
+      "copyright",
+      "dedication",
+      "acknowledgements",
+      "funding",
+      "preface"
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "bulletin-world-health-organization-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "世界卫生组织公报投稿稿",
+    "en": "Bulletin of the World Health Organization Submission"
+  },
+  "description": {
+    "zh": "适用于 Bulletin of the World Health Organization（世界卫生组织公报）的研究、系统综述、政策与实践、现场经验和观点英文来稿。",
+    "en": "For Research, Systematic reviews, Policy & practice, Lessons from the field, and Perspectives manuscripts submitted to the Bulletin of the World Health Organization."
+  },
+  "reference": {
+    "label": "WHO Bulletin Guidelines for contributors, current official web; 2025 published guidance 103:78–80, ICMJE 2026",
+    "url": "https://www.who.int/publications/journals/bulletin/contributors/guidelines-for-contributors"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "vancouver",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-findings",
+    "abstract-conclusion",
+    "abstract-problem",
+    "abstract-approach",
+    "abstract-setting",
+    "abstract-changes",
+    "abstract-lessons",
+    "what-known",
+    "what-new",
+    "body",
+    "lessons-learnt",
+    "ethical-statement",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix"
+  ],
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Choose the Bulletin section. Research/review and field lessons use different structured abstracts; Perspectives do not require an abstract.",
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "systematic",
+        "policy",
+        "lessons",
+        "perspective"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "policy": {
+          "zh": "政策与实践",
+          "en": "Policy & practice"
+        },
+        "lessons": {
+          "zh": "现场经验",
+          "en": "Lessons from the field"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspectives"
+        }
+      }
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address of the corresponding author.",
+      "setup": false,
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": "For intervention trials, enter the public registry and actual registration number.",
+      "setup": false,
+      "default": ""
+    }
+  }
+}

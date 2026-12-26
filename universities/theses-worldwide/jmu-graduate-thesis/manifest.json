@@ -1,0 +1,330 @@
+{
+  "id": "jmu-graduate-thesis",
+  "name": {
+    "zh": "詹姆斯麦迪逊大学硕博学位论文",
+    "en": "James Madison University Scholarly Document"
+  },
+  "description": {
+    "zh": "适用于詹姆斯麦迪逊大学硕士论文、博士论文及研究项目学术文稿，含独立审批签署页。OniScholar 社区模板。",
+    "en": "Master’s theses, doctoral dissertations, and scholarly research-project documents at James Madison University, with a separate approval page. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JMU Graduate School Scholarly Document Manual, February 2026, pp.8–12 and Appendices A–C, current linked title/signature forms",
+    "url": "https://www.jmu.edu/grad/current-students/scholarly-documents/scholarly_document_manual.pdf"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abstract",
+    "body",
+    "endnotes",
+    "appendix",
+    "glossary",
+    "bibliography",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select official award; override Degree name if your program uses another title.",
+      "default": "phd",
+      "options": [
+        "ms",
+        "ma",
+        "mfa",
+        "eds",
+        "phd",
+        "psyd",
+        "dma",
+        "dnp",
+        "edd",
+        "other"
+      ],
+      "optionLabels": {
+        "ms": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "mfa": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "eds": {
+          "zh": "教育专家",
+          "en": "Educational Specialist"
+        },
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "psyd": {
+          "zh": "心理学博士",
+          "en": "Doctor of Psychology"
+        },
+        "dma": {
+          "zh": "音乐艺术博士",
+          "en": "Doctor of Musical Arts"
+        },
+        "dnp": {
+          "zh": "护理实践博士",
+          "en": "Doctor of Nursing Practice"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      },
+      "setup": true
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Full degree title when different from the selected award.",
+      "default": "",
+      "setup": false
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose the scholarly document approved by your graduate program.",
+      "default": "auto",
+      "options": [
+        "auto",
+        "thesis",
+        "dissertation",
+        "research",
+        "dma",
+        "clinical"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "按学位",
+          "en": "By degree"
+        },
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "research": {
+          "zh": "研究项目",
+          "en": "Research project"
+        },
+        "dma": {
+          "zh": "音乐艺术文稿",
+          "en": "Doctor of Musical Arts Document"
+        },
+        "clinical": {
+          "zh": "临床研究项目",
+          "en": "Clinical research project"
+        }
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Academic unit"
+      },
+      "description": "Actual academic unit, e.g. Department of Graduate Psychology.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation month"
+      },
+      "description": "Graduation month and year: May, August, or December, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the actual name of the committee chair.",
+      "default": "",
+      "setup": true
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter each committee member or reader on a separate line.",
+      "default": "",
+      "setup": true
+    },
+    "unit_head": {
+      "type": "string",
+      "label": {
+        "zh": "院系负责人",
+        "en": "Unit head"
+      },
+      "description": "Optional actual academic unit head or designee for signature sheet.",
+      "default": "",
+      "setup": false
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "输出文档",
+        "en": "Document output"
+      },
+      "description": "Signature page requires actual signatures and submission to The Graduate School separately.",
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "signature"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文正文",
+          "en": "Scholarly document"
+        },
+        "signature": {
+          "zh": "独立签署页",
+          "en": "Separate signature page"
+        }
+      },
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Body font size"
+      },
+      "description": "JMU permits 10–12 pt according to academic-unit style.",
+      "default": "12",
+      "options": [
+        "12",
+        "11",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        }
+      },
+      "setup": true
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Use the academic-unit approved typeface. Garamond is explicitly mentioned in the manual.",
+      "default": "serif",
+      "options": [
+        "serif",
+        "garamond"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "标准衬线",
+          "en": "Standard serif"
+        },
+        "garamond": {
+          "zh": "Garamond",
+          "en": "Garamond"
+        }
+      },
+      "setup": false
+    },
+    "heading_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Chapter numbering"
+      },
+      "description": "Official TOC examples vary by discipline. Select your academic-unit convention.",
+      "default": "roman",
+      "options": [
+        "roman",
+        "arabic",
+        "none"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman numerals"
+        },
+        "arabic": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic numerals"
+        },
+        "none": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      },
+      "setup": false
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题名",
+        "en": "Running head"
+      },
+      "description": "Optional abbreviated running title used only in the main text, per academic-unit style.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "director",
+      "committee_members",
+      "unit_head"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "preface"
+    ]
+  }
+}

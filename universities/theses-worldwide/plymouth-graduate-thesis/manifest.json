@@ -1,0 +1,302 @@
+{
+  "id": "plymouth-graduate-thesis",
+  "name": {
+    "zh": "普利茅斯大学研究型学位论文",
+    "en": "University of Plymouth Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于普利茅斯大学研究型硕士、哲学博士与专业博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s, PhD and professional doctoral theses at the University of Plymouth. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Academic Regulations 2026-27 v1; publicly archived Research Degrees Handbook 2020 pp103–109; 2025 PhD and 2024 ResM repository samples",
+    "url": "https://www.plymouth.ac.uk/student-life/your-studies/essential-information/regulations"
+  },
+  "slotOrder": [
+    "copyright",
+    "cover-logo",
+    "acknowledgements",
+    "declaration",
+    "contribution",
+    "signature",
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "publications",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "default": "phd",
+      "options": [
+        "phd",
+        "resm",
+        "mphil",
+        "md",
+        "professional"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "resm": {
+          "zh": "研究型硕士",
+          "en": "Research Masters"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "md": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "professional": {
+          "zh": "专业博士",
+          "en": "Professional doctorate"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Award title"
+      },
+      "description": "Exact official professional doctorate title.",
+      "setup": false,
+      "default": ""
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Official school name, e.g. School of Society and Culture.",
+      "setup": true,
+      "default": ""
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作单位",
+        "en": "Collaborative institution"
+      },
+      "description": "Name of the institution, if applicable.",
+      "setup": false,
+      "default": ""
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission.",
+      "setup": true,
+      "default": ""
+    },
+    "pagination": {
+      "type": "string",
+      "label": {
+        "zh": "页码",
+        "en": "Page numbering"
+      },
+      "description": "Choose continuous Arabic or approved Roman preliminaries with Arabic main text, according to your programme.",
+      "setup": true,
+      "default": "continuous",
+      "options": [
+        "continuous",
+        "roman"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续阿拉伯",
+          "en": "Continuous Arabic"
+        },
+        "roman": {
+          "zh": "前置罗马",
+          "en": "Roman preliminaries"
+        }
+      }
+    },
+    "margins": {
+      "type": "string",
+      "label": {
+        "zh": "边距",
+        "en": "Margins"
+      },
+      "description": "Choose the approved binding layout or the 1-inch digital layout used by recent accepted theses.",
+      "setup": true,
+      "default": "mirrored",
+      "options": [
+        "mirrored",
+        "single",
+        "digital"
+      ],
+      "optionLabels": {
+        "mirrored": {
+          "zh": "镜像40/20毫米",
+          "en": "Mirrored 40/20 mm"
+        },
+        "single": {
+          "zh": "左40右20毫米",
+          "en": "Left 40/right 20 mm"
+        },
+        "digital": {
+          "zh": "四边1英寸",
+          "en": "Digital 1-inch"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure/table numbering"
+      },
+      "description": "Sequential numbering or approved numbering by chapter.",
+      "setup": true,
+      "default": "sequential",
+      "options": [
+        "sequential",
+        "chapter"
+      ],
+      "optionLabels": {
+        "sequential": {
+          "zh": "全文连续",
+          "en": "Sequential"
+        },
+        "chapter": {
+          "zh": "按章编号",
+          "en": "By chapter"
+        }
+      }
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "校名图",
+        "en": "University mark"
+      },
+      "description": "Choose Yes only if you supply an authorised university mark in the cover-logo slot.",
+      "setup": false,
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "纯文字",
+          "en": "Text only"
+        },
+        "yes": {
+          "zh": "自供校名图",
+          "en": "Author-supplied mark"
+        }
+      }
+    },
+    "copyright_statement": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright statement"
+      },
+      "description": "Paste the current approved copyright statement from the Doctoral College; leave empty until supplied.",
+      "setup": false,
+      "default": ""
+    },
+    "declaration": {
+      "type": "string",
+      "label": {
+        "zh": "作者声明",
+        "en": "Author’s declaration"
+      },
+      "description": "Paste your actual declaration using the current Doctoral College instructions.",
+      "setup": false,
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Actual main body word count, excluding ancillary material.",
+      "setup": false,
+      "default": ""
+    },
+    "signature_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Date on which you actually sign the declaration.",
+      "setup": false,
+      "default": ""
+    },
+    "bib_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Choose the heading appropriate to your approved reference system.",
+      "setup": false,
+      "default": "bibliography",
+      "options": [
+        "bibliography",
+        "references",
+        "sources"
+      ],
+      "optionLabels": {
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "sources": {
+          "zh": "来源列表",
+          "en": "List of Sources"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "declaration",
+      "word_count",
+      "signature_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "signature",
+      "acknowledgements",
+      "publications",
+      "contribution"
+    ]
+  }
+}

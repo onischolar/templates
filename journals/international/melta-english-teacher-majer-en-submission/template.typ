@@ -57,9 +57,9 @@
  show figure.where(kind:image):it=>context {let gap=text.size+par.leading; if it.placement==none {block(above:gap,below:gap,it)} else {set place(clearance:calc.max(gap.to-absolute(),place.clearance.to-absolute()));it}}
  show table:set par(first-line-indent:0pt,leading:2pt,justify:false)
  show table.cell:set align(left+top)
- if ok(s("body")){s("body")}
+ if ok(s("body")){set par(spacing:10pt);s("body")}
  if named and ok(s("acknowledgements")){hdr([ACKNOWLEDGEMENTS]);s("acknowledgements")}
  if ok(s("bibliography")){hdr([REFERENCES]);render-bib(s("bibliography"),size:12pt,leading:2pt,hanging-indent:.5in,entry-spacing:2pt)}
  if named and ok(g("bio")){hdr([AUTHOR BIODATA]);row(g("bio"))}
- if ok(s("appendix")){s("appendix")}
+ if ok(s("appendix")){set par(spacing:10pt);s("appendix")}
 }

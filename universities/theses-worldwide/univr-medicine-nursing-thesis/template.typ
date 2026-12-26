@@ -146,9 +146,13 @@
   if not med{counter(page).update(1)}
   set page(numbering:"1",footer:context align(if med{right}else{center},text(size:10pt,counter(page).display("1"))))
   if not med{abstracts()}
-  if has(s("introduction")){part(tr([Introduzione],[Introduction]),s("introduction"),listed:true,owned-heading:true)}
-  s("body")
-  if has(s("conclusion")){part(tr([Conclusioni],[Conclusion]),s("conclusion"),listed:true)}
+  let prose(c) = {
+    set par(first-line-indent: (amount: 1em, all: true))
+    c
+  }
+  if has(s("introduction")){part(tr([Introduzione],[Introduction]),prose(s("introduction")),listed:true,owned-heading:true)}
+  prose(s("body"))
+  if has(s("conclusion")){part(tr([Conclusioni],[Conclusion]),prose(s("conclusion")),listed:true)}
   let appendix()={
     if has(s("appendix")){
       pagebreak(weak:true)
@@ -160,7 +164,7 @@
       let a=s("appendix")
       let ns=if a.has("children"){a.children}else{(a,)}
       if not ns.any(x=>x.func()==heading and x.fields().at("depth",default:x.fields().at("level",default:1))==1){heading(level:1,tr([Materiali supplementari],[Supplementary materials]))}
-      a
+      prose(a)
     }
   }
   let references()={

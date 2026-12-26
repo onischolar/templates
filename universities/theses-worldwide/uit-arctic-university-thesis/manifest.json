@@ -1,0 +1,215 @@
+{
+  "id": "uit-arctic-university-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "挪威北极大学本科、硕士及博士论文",
+    "en": "UiT The Arctic University of Norway Thesis"
+  },
+  "description": {
+    "zh": "适用于挪威北极大学本科、硕士及博士A4评审论文，英语和挪威语（书面语）版。OniScholar 社区模板。",
+    "en": "Bachelor's, master's and A4 doctoral assessment theses at UiT The Arctic University of Norway in English and Norwegian Bokmål. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UiT central Assignment templates, English and Bokmål official DOTX (2023 files currently linked), and current PhD committee submission instructions",
+    "url": "https://en.uit.no/studenter/oppgaveskriving"
+  },
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the technical thesis type.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor's"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master's"
+        },
+        "doctoral": {
+          "zh": "博士评审稿",
+          "en": "Doctoral assessment"
+        }
+      },
+      "default": "master"
+    },
+    "thesis_language": {
+      "type": "string",
+      "label": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "description": "Select the primary language.",
+      "setup": true,
+      "options": [
+        "en",
+        "nb"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "nb": {
+          "zh": "挪威语",
+          "en": "Norwegian Bokmål"
+        }
+      },
+      "default": "en"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty or department"
+      },
+      "description": "Official faculty name; doctoral assessment uses the faculty only.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Name of study programme for a master’s thesis, or doctoral degree name.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year, e.g. May 2026.",
+      "setup": true
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Lists"
+      },
+      "description": "Optional lists of figures and tables.",
+      "setup": false,
+      "options": [
+        "none",
+        "figures",
+        "both"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "figures": {
+          "zh": "图目录",
+          "en": "Figures"
+        },
+        "both": {
+          "zh": "图表目录",
+          "en": "Both"
+        }
+      },
+      "default": "none"
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "University mark"
+      },
+      "description": "Add an authorized university mark in the cover-logo slot if available.",
+      "setup": false
+    },
+    "course_code": {
+      "type": "string",
+      "label": {
+        "zh": "课程代码",
+        "en": "Course code"
+      },
+      "description": "Course code for bachelor or master; omit for PhD.",
+      "setup": true
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "学期",
+        "en": "Semester"
+      },
+      "description": "Semester for bachelor or assignment only.",
+      "setup": false
+    },
+    "candidate_no": {
+      "type": "string",
+      "label": {
+        "zh": "考生编号",
+        "en": "Candidate number"
+      },
+      "description": "For assignments that require a candidate number instead of author name.",
+      "setup": false
+    },
+    "cover_image": {
+      "type": "string",
+      "label": {
+        "zh": "封面插图",
+        "en": "Cover image"
+      },
+      "description": "Optional authorized artwork in cover-artwork; the university permits an image-free cover.",
+      "setup": false
+    },
+    "back_artwork": {
+      "type": "string",
+      "label": {
+        "zh": "封底插图",
+        "en": "Back cover"
+      },
+      "description": "Optional university-authorized back-cover artwork in the back-artwork slot; final PhD cover is handled by print service.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "cover-artwork",
+    "abstract",
+    "abstract-en",
+    "abstract-nb",
+    "acknowledgements",
+    "body",
+    "papers",
+    "bibliography",
+    "appendix",
+    "back-artwork"
+  ],
+  "review": {
+    "privateSlots": [
+      "cover-logo",
+      "cover-artwork",
+      "back-artwork",
+      "acknowledgements"
+    ]
+  }
+}

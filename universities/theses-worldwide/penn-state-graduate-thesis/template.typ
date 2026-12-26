@@ -20,7 +20,11 @@
  let flat(c)={set par(first-line-indent:0pt);c}
  let row(c)=block(width:100%,above:0pt,below:0pt,align(center,single(c)))
  let front(t,c,listed:true)={align(center,heading(level:1,numbering:none,outlined:listed,t));c;flip()}
- let folio(fmt)=context align(right,box(counter(page).display(fmt)))
+ let folio(fmt)=context {
+  let start=if fmt=="1"{query(<psu-body-start>).first(default:none)}else{none}
+  let n=if start!=none{here().page()-start.location().page()+1}else{counter(page).get().first()}
+  align(right,box(numbering(fmt,n)))
+ }
  set document(title:title,author:names)
  set page(paper:"us-letter",margin:1in,header:none,footer:none)
  set text(font:latin-serif,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt,fill:black)
@@ -109,6 +113,7 @@
   }
  }
  set heading(numbering:none)
+ [#metadata(none)<psu-body-start>]
  group(s("body"))
  if (slots.at("bibliography", default: none) not in (none, [], [ ])){
   flip();section([REFERENCES]);render-bib(s("bibliography"),size:12pt,leading:1.8pt,entry-spacing:lead,hanging-indent:36pt)

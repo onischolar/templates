@@ -23,43 +23,29 @@
     set par(first-line-indent:0pt,leading:pitch - fs,spacing:pitch - fs,justify:where==left)
     align(where,c)
   })
-  if named and authors.len()>0{
-    row([作者信息],fs:18pt,pitch:25pt,font:zh-strong,weight:"bold",where:center)
-    v(12pt)
-    row(meta.title,fs:14pt,pitch:20pt,where:center)
-    for a in authors{
-      row([姓名：#a.name])
-      let au=a.affiliation_list.map(u=>u.name).filter(has).dedup()
-      if au.len()>0{row([单位：#au.join("；")])}
-      if has(a.at("email",default:none)){row([电子信箱：#a.email])}
-    }
-    if has(g("author_bio")){row([作者简介：#g("author_bio")])}
-    if has(g("contact")){row([联系信息：#g("contact")])}
-    if has(g("funding")){row([基金项目：#g("funding")])}
-    pagebreak()
+  if named and (authors.len()>0 or has(g("funding")) or has(g("author_bio")) or has(g("contact")) or has(s("acknowledgements"))) {
+    page(numbering:none,footer:none, {
+      row([作者信息],fs:18pt,pitch:25pt,font:zh-strong,weight:"bold",where:center)
+      v(12pt)
+      row(meta.title,fs:14pt,pitch:20pt,where:center)
+      for a in authors{
+        row([姓名：#a.name])
+        let au=a.affiliation_list.map(u=>u.name).filter(has).dedup()
+        if au.len()>0{row([单位：#au.join("；")])}
+        if has(a.at("email",default:none)){row([电子信箱：#a.email])}
+      }
+      if has(g("author_bio")){row([作者简介：#g("author_bio")])}
+      if has(g("contact")){row([联系信息：#g("contact")])}
+      if has(g("funding")){row([基金项目：#g("funding")])}
+      if has(s("acknowledgements")){row([致谢：#s("acknowledgements")])}
+    })
+    counter(page).update(1)
   }
-  row([#meta.title#if named and has(g("funding")){super[\*]}],
-    fs:22pt,pitch:30pt,font:zh-serif,where:center)
+  row(meta.title,fs:22pt,pitch:30pt,font:zh-serif,where:center)
   if has(g("subtitle")){row([——#g("subtitle")],fs:16pt,pitch:22pt,where:center)}
-  if authors.len()>0{
-    v(8pt)
-    row(authors.map(a=>a.name).join("　"),font:zh-kai,fs:14pt,pitch:20pt,where:center)
-  }
   v(8pt)
   if has(s("abstract")){row([#text(font:zh-strong)[内容提要：]#s("abstract")],fs:11pt)}
   if meta.keywords_list.len()>0{row([#text(font:zh-strong)[关键词：]#meta.keywords_list.join("　")],fs:11pt)}
-  if named and (has(g("funding")) or authors.len()>0){
-    place(bottom,float:true,clearance:12pt,block(width:100%,{
-      line(length:35%,stroke:.5pt)
-      if authors.len()>0{
-        let bios=authors.map(a=>[
-          #a.name#if a.affiliation_list.len()>0{[，#a.affiliation_list.map(u=>u.name).filter(has).dedup().join("；")]}
-        ]).join("。")
-        row([［作者简介］ #if has(g("author_bio")){g("author_bio")}else{bios}],fs:9pt,pitch:14pt)
-      }
-      if has(g("funding")){row([\* #g("funding")],fs:9pt,pitch:14pt)}
-    }))
-  }
   v(12pt)
   let hnum(..ns)={
     let a=ns.pos()
@@ -169,7 +155,6 @@
   }
   flow(notes(s("body")))
   if has(s("appendix")){heading(numbering:none)[附录];flow(notes(s("appendix")))}
-  if named and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
   // Sources are native footnotes. Do not duplicate the generated bibliography.
   if has(s("bib_manual")){
     heading(numbering:none)[补充文献]

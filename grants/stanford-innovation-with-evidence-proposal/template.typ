@@ -31,7 +31,12 @@
     if it.placement == none { block(above: gap, below: gap, it) }
     else { set place(clearance: calc.max(gap.to-absolute(), place.clearance.to-absolute())); it }
   }
-  let section(label, key) = if present(key) { heading(level: 2, label); part(key) }
+  let narrative(key) = {
+    set par(first-line-indent: (amount: 22pt, all: false))
+    show heading: set block(above: gap + 6.3pt)
+    part(key)
+  }
+  let section(label, key) = if present(key) { heading(level: 2, label); narrative(key) }
   heading(level: 1, title)
   if team.len() > 0 or (not blind and present("project-team")) {
     heading(level: 2)[Key Project Personnel]
@@ -39,7 +44,7 @@
       let units = affiliations(a)
       block(above: gap, below: gap, [#a.name#if units.len() > 0 { [ · #units.join("; ")] }])
     }
-    if present("project-team") { part("project-team") }
+    if present("project-team") { narrative("project-team") }
   }
   section([Project Abstract], "abstract")
   section([Background and Problem Statement], "background")

@@ -34,11 +34,18 @@
     set par(leading:8.8pt,spacing:8.8pt)
     x
   }
+  let narrative(x)={
+    set par(first-line-indent:(amount:24pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    x
+  }
   let panel(prompt, data, blank-height, wide: false) = block(
     width: if wide {478pt} else {100%}, above:0pt, below:0pt,
     breakable:has(data), height: if has(data) {auto} else {blank-height},
     stroke:if wide {.8pt}else{.5pt}, inset:(x:5.4pt, top:5.15pt, bottom:6pt),
-    if has(data) {data} else {small(prompt)},
+    if has(data) {narrative(data)} else {small(prompt)},
   )
   block(width:100%, above:0pt, below:0pt, height:44.1pt, sticky:true,
     align(center+top,pad(top:7.2pt,left:6pt,text(font:zh-sans,size:16pt,top-edge:16pt)[三、项目设计论证])))

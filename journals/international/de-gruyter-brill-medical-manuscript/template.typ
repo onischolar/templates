@@ -41,6 +41,7 @@
   field([Number of Supplementary Materials:],get("supplement_count"))
   if not meta.is_blind{field([Author contributions:],get("contributions"))}
   set heading(numbering:none)
+  show heading:set par(first-line-indent:0pt)
   show heading:set text(size:16pt,weight:"bold")
   show heading:set block(above:10pt,below:7pt,sticky:true)
   show heading.where(level:2):set text(size:14pt)
@@ -68,8 +69,12 @@
   set table(stroke:.35pt,inset:3pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   set math.equation(numbering:"(1)",number-align:right)
-  slots.body
-  if "appendix" in slots{heading[Appendix];slots.appendix}
+  let prose(c) = {
+    set par(first-line-indent:(amount:1em,all:true))
+    c
+  }
+  prose(slots.body)
+  if "appendix" in slots{heading[Appendix];prose(slots.appendix)}
   if not meta.is_blind and "acknowledgements" in slots{heading[Acknowledgments];slots.acknowledgements}
   if slots.bibliography!=none and slots.bibliography!=[]{
     heading[References]

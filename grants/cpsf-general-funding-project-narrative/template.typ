@@ -42,7 +42,13 @@
     let inside = {
       set par(first-line-indent: 0pt)
       block(sticky: true, above: 0pt, below: 4pt, text(font: zh-sans, label) + hint)
-      content
+      {
+        set par(first-line-indent: (amount: 24pt, all: true))
+        show heading: set par(first-line-indent: 0pt)
+        show table.cell: set par(first-line-indent: 0pt)
+        show figure.caption: set par(first-line-indent: 0pt)
+        content
+      }
     }
     let ht = measure(block(width: 460.1pt, above: 0pt, below: 0pt, inside)).height
     block(width: 100%, above: 0pt, below: 0pt, inset: (x: 5.5pt, y: 9.5pt), stroke: border, breakable: true, {

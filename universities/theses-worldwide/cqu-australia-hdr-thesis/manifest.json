@@ -1,0 +1,198 @@
+{
+  "id": "cqu-australia-hdr-thesis",
+  "name": {
+    "zh": "中央昆士兰大学研究型学位论文",
+    "en": "CQUniversity Australia HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于中央昆士兰大学研究型硕士、博士及成果组合型博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s, doctoral and portfolio doctoral theses at CQUniversity Australia. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Research Higher Degree Theses Policy and Procedure No. 3087, amendment 14 Oct 2021, §§4.10–4.27",
+    "url": "https://delivery-cqucontenthub.stylelabs.cloud/api/public/content/research-higher-degree-theses-policy-and-procedure.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "declaration",
+    "captioned-content",
+    "publications",
+    "additional-publications",
+    "previous-publications",
+    "contribution",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "default": "phd",
+      "options": [
+        "phd",
+        "masters",
+        "professional",
+        "portfolio"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "masters": {
+          "zh": "研究型硕士",
+          "en": "Research master's"
+        },
+        "professional": {
+          "zh": "专业博士",
+          "en": "Professional doctorate"
+        },
+        "portfolio": {
+          "zh": "成果组合型博士",
+          "en": "PhD by Portfolio"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Award title"
+      },
+      "description": "Exact registered master’s or professional doctoral award title, e.g. Master of Research.",
+      "setup": false,
+      "default": ""
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Conferral date"
+      },
+      "description": "Month and year advised by the School of Graduate Research.",
+      "setup": true,
+      "default": ""
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Optional school in which the research was undertaken.",
+      "setup": false,
+      "default": ""
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisory panel"
+      },
+      "description": "Optional full names of the supervisory panel.",
+      "setup": false,
+      "default": ""
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose double for APA or 1.5 for Harvard; select the citation style separately in manuscript settings.",
+      "setup": true,
+      "default": "apa",
+      "options": [
+        "apa",
+        "harvard"
+      ],
+      "optionLabels": {
+        "apa": {
+          "zh": "双倍",
+          "en": "Double (APA)"
+        },
+        "harvard": {
+          "zh": "1.5倍",
+          "en": "1.5 (Harvard)"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose an official preferred typescript; similar installed fonts are used if the named font is absent.",
+      "setup": true,
+      "default": "times",
+      "options": [
+        "times",
+        "arial",
+        "calibri"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "新罗马体12磅",
+          "en": "Times New Roman 12 pt"
+        },
+        "arial": {
+          "zh": "Arial 11磅",
+          "en": "Arial 11 pt"
+        },
+        "calibri": {
+          "zh": "Calibri 12磅",
+          "en": "Calibri 12 pt"
+        }
+      }
+    },
+    "declaration": {
+      "type": "string",
+      "label": {
+        "zh": "论文声明",
+        "en": "Thesis declaration"
+      },
+      "description": "Paste the exact applicable statements supplied in Research Moodle; do not revise their wording.",
+      "setup": false,
+      "default": ""
+    },
+    "contribution": {
+      "type": "string",
+      "label": {
+        "zh": "共同作者声明",
+        "en": "Joint authorship"
+      },
+      "description": "Supply a separate approved declaration for every jointly authored publication.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "supervisors",
+      "declaration",
+      "contribution"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications",
+      "additional-publications",
+      "previous-publications",
+      "contribution"
+    ]
+  }
+}

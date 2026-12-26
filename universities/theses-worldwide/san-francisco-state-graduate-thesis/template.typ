@@ -90,9 +90,9 @@
  counter(page).update(5)
  if not blind and m("preface")!=""{front([Preface],top:40.8pt,gap:if phd{22.7pt}else{29.6pt},listed:false);{set par(first-line-indent:0pt,justify:true);m("preface")};flip()}
  if not blind and has("acknowledgements"){front([Acknowledgements],listed:false,gap:if phd{22.7pt}else{29.6pt});{set par(first-line-indent:0pt,justify:true);s("acknowledgements")};flip()}
- let row(t,loc,indent:0pt,main:true)=context{
+ let row(t,loc,indent:0pt,main:true,toc:false)=context{
    let p=numbering(if phase.at(loc)=="i" {"i"}else{"1"},counter(page).at(loc).first())
-   block(width:100%,above:0pt,below:if main {12pt}else{1.8pt},breakable:false,{
+   block(width:100%,above:if toc and main{12pt}else{0pt},below:if toc{1.8pt}else if main{12pt}else{1.8pt},breakable:false,{
      set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
      set text(weight:if main{"bold"}else{"regular"})
      grid(columns:(1fr,25pt),column-gutter:2pt,align:(left+top,right+bottom),
@@ -104,7 +104,7 @@
  context {for e in query(heading.where(outlined:true)){
    let loc=e.location()
    if phase.at(loc)!="appendix-detail" {
-     row(e.body,loc,indent:if e.level==1 {0pt}else{12pt+(e.level - 2)*12pt},main:e.level==1)
+     row(e.body,loc,indent:if e.level==1 {0pt}else{12pt+(e.level - 2)*12pt},main:e.level==1,toc:true)
    }
  }}
  context {

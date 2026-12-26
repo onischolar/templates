@@ -261,6 +261,7 @@
   show footnote.entry:set text(size:11pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:single,spacing:single)
   {
+    set par(spacing:lead+(lead+body-size)/2)
     show heading.where(level:1):h=>{
       fresh()
       if intro(h.body){counter(heading).update(0)}
@@ -270,17 +271,17 @@
       block(width:100%,above:0pt,below:lead,sticky:true,
         centerline(if intro(h.body) or ending(h.body){upper(as-text(h.body))}else{[CHƯƠNG #counter(heading).at(h.location()).first() #upper(as-text(h.body))]},size:14pt,lines:lead))
     }
-    show heading.where(level:2):h=>block(width:100%,above:lead,below:lead,sticky:true,{
+    show heading.where(level:2):h=>block(width:100%,above:lead+(lead+body-size)/2,below:lead,sticky:true,{
       set text(size:body-size,weight:"bold")
       set par(first-line-indent:0pt,justify:false,leading:lead)
       [#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]
     })
-    show heading.where(level:3):h=>block(width:100%,above:lead,below:lead,sticky:true,{
+    show heading.where(level:3):h=>block(width:100%,above:lead+(lead+body-size)/2,below:lead,sticky:true,{
       set text(size:body-size,weight:"bold",style:"italic")
       set par(first-line-indent:0pt,justify:false,leading:lead)
       [#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]
     })
-    show heading.where(level:4):h=>block(width:100%,above:lead,below:lead,sticky:true,{
+    show heading.where(level:4):h=>block(width:100%,above:lead+(lead+body-size)/2,below:lead,sticky:true,{
       set text(size:body-size,weight:"regular",style:"italic")
       set par(first-line-indent:0pt,justify:false,leading:lead)
       [#(if doctor{numbering(h.numbering,..counter(heading).at(h.location()))}else{[]}) #h.body]

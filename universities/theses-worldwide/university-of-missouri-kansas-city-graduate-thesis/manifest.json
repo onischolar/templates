@@ -1,0 +1,203 @@
+{
+  "id": "university-of-missouri-kansas-city-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "密苏里大学堪萨斯城分校学位论文",
+    "en": "University of Missouri–Kansas City Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于密苏里大学堪萨斯城分校研究生院硕博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Missouri–Kansas City School of Graduate Studies theses and dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "UMKC Guide to Formatting Theses and Dissertations, revised February 2026, official Web Version",
+    "url": "https://sgs.umkc.edu/current-students/theses-and-dissertations.php"
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "glossary",
+    "acknowledgements",
+    "preface",
+    "dedication",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "notes",
+    "bibliography",
+    "vita"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "description": "Select the degree manuscript type.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Degree program"
+      },
+      "description": "Official program name in Appendix B; IPh.D. students list the disciplines.",
+      "default": "",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Official degree title, e.g. Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "所属学院",
+        "en": "School or college"
+      },
+      "description": "Official name of the candidate’s school or college.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Year"
+      },
+      "description": "Year of manuscript submission.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Prior degrees"
+      },
+      "description": "Degree, institution and year on each separate line, oldest first.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee"
+      },
+      "description": "Chair first, then each member with academic rank and department; use separate lines.",
+      "default": "",
+      "setup": false
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Show copyright notice or retain the required blank second page.",
+      "default": "copyright",
+      "setup": false,
+      "options": [
+        "copyright",
+        "blank"
+      ],
+      "optionLabels": {
+        "copyright": {
+          "zh": "版权声明",
+          "en": "Copyright notice"
+        },
+        "blank": {
+          "zh": "空白页",
+          "en": "Blank page"
+        }
+      }
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Select a ProQuest-recommended uniform font and size.",
+      "default": "times",
+      "setup": false,
+      "options": [
+        "times",
+        "arial",
+        "garamond",
+        "georgia"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman 12pt",
+          "en": "Times New Roman 12 pt"
+        },
+        "arial": {
+          "zh": "Arial 10pt",
+          "en": "Arial 10 pt"
+        },
+        "garamond": {
+          "zh": "Garamond 12pt",
+          "en": "Garamond 12 pt"
+        },
+        "georgia": {
+          "zh": "Georgia 11pt",
+          "en": "Georgia 11 pt"
+        }
+      }
+    },
+    "reference_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References heading"
+      },
+      "description": "Select the heading appropriate to the approved citation style.",
+      "default": "REFERENCES",
+      "setup": false,
+      "options": [
+        "REFERENCES",
+        "BIBLIOGRAPHY"
+      ],
+      "optionLabels": {
+        "REFERENCES": {
+          "zh": "REFERENCES",
+          "en": "REFERENCES"
+        },
+        "BIBLIOGRAPHY": {
+          "zh": "BIBLIOGRAPHY",
+          "en": "BIBLIOGRAPHY"
+        }
+      }
+    }
+  }
+}

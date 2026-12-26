@@ -1,0 +1,189 @@
+{
+  "id": "bowling-green-state-university-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "鲍灵格林州立大学学位论文",
+    "en": "Bowling Green State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于鲍灵格林州立大学硕士学位论文及博士学位论文。OniScholar 社区模板。",
+    "en": "For Bowling Green State University master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate College Thesis/Dissertation Handbook, updated October 8, 2026; official Word templates 2026",
+    "url": "https://www.bgsu.edu/graduate/thesis-and-dissertations/thesis-dissertation-handbook.html"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "abstract",
+    "frontispiece",
+    "dedication",
+    "acknowledgements",
+    "disclosure",
+    "preface",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select master’s thesis or doctoral dissertation.",
+      "default": "PhD",
+      "setup": true,
+      "options": [
+        "Master",
+        "PhD"
+      ],
+      "optionLabels": {
+        "Master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "PhD": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree name, for example Doctor of Philosophy or Master of Arts.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Award date"
+      },
+      "description": "Enter the graduation month and year, for example May 2026.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the chair’s full name without honorifics or degree suffix.",
+      "default": "",
+      "setup": true
+    },
+    "representative": {
+      "type": "string",
+      "label": {
+        "zh": "研究生代表",
+        "en": "Graduate representative"
+      },
+      "description": "For a dissertation, enter the Graduate Faculty Representative’s full name without titles.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter the remaining committee members, one full name per line, without degrees.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter copyright year only if registered; otherwise leave empty.",
+      "default": "",
+      "setup": false
+    },
+    "heading_mode": {
+      "type": "string",
+      "label": {
+        "zh": "章标题版式",
+        "en": "Chapter headings"
+      },
+      "description": "Use named APA sections or Roman-numbered chapters with unnumbered Introduction and Conclusion.",
+      "default": "sections",
+      "setup": true,
+      "options": [
+        "sections",
+        "chapters"
+      ],
+      "optionLabels": {
+        "sections": {
+          "zh": "无编号大节",
+          "en": "Named sections"
+        },
+        "chapters": {
+          "zh": "罗马数字章节",
+          "en": "Roman chapters"
+        }
+      }
+    },
+    "bibliography_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference title"
+      },
+      "description": "Choose the heading required by your selected citation style.",
+      "default": "REFERENCES",
+      "setup": true,
+      "options": [
+        "REFERENCES",
+        "WORKS CITED",
+        "BIBLIOGRAPHY"
+      ],
+      "optionLabels": {
+        "REFERENCES": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "WORKS CITED": {
+          "zh": "引用著作",
+          "en": "Works cited"
+        },
+        "BIBLIOGRAPHY": {
+          "zh": "书目",
+          "en": "Bibliography"
+        }
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短页眉",
+        "en": "Running head"
+      },
+      "description": "Optional running head, on Arabic-numbered body pages only.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "university-of-rochester-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "罗切斯特大学学位论文",
+    "en": "University of Rochester Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于罗切斯特大学研究型硕士论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Rochester thesis-based master’s degrees and PhD dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Rochester, Manual for PhD Students: Formatting the Dissertation and Preparing for Final Defense (June 2026); official thesis-based master’s rules",
+    "url": "https://www.rochester.edu/graduate-education/wp-content/uploads/2026/08/Manual-for-PhD-Students_7.26.V2.pdf"
+  },
+  "slotOrder": [
+    "dedication",
+    "vita",
+    "acknowledgements",
+    "abstract",
+    "contributors",
+    "funding",
+    "disclaimer",
+    "illustrations",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the research degree.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "PhD"
+        },
+        "masters": {
+          "zh": "研究硕士",
+          "en": "Thesis-based master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Full degree name, e.g. Master of Science or Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系／专业",
+        "en": "Department or program"
+      },
+      "description": "Official department or interdisciplinary program name.",
+      "default": "",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Official school name, e.g. Warner School of Education.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full name only, without academic degree or honorific. Professor is added automatically.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-advisor"
+      },
+      "description": "Full co-advisor name without credentials or honorific.",
+      "default": "",
+      "setup": false
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Award year"
+      },
+      "description": "Expected award year only, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Times New Roman 12 pt or Arial 11 pt; university minimum is Arial 10 pt.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "sans": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Consecutive across document or chapter-based as in the official list example.",
+      "default": "continuous",
+      "setup": false,
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续编号",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "按章编号",
+          "en": "Chapter-based"
+        }
+      }
+    }
+  }
+}

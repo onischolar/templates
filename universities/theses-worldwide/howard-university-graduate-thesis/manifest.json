@@ -1,0 +1,267 @@
+{
+  "id": "howard-university-graduate-thesis",
+  "name": {
+    "zh": "霍华德大学硕士与博士学位论文",
+    "en": "Howard University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于霍华德大学研究生院硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For Howard University Graduate School master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Howard University Graduate School, Thesis and Dissertation Manual, August 2024",
+    "url": "https://gs.howard.edu/sites/gs.howard.edu/files/2024-10/Thesis_Dissertation_Manual_10242024.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis (abstract up to 150 words) or dissertation (up to 350 words).",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree, e.g. Master of Science or Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name without the words Department of.",
+      "default": "",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month/year"
+      },
+      "description": "Month and year, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Defense chair"
+      },
+      "description": "Full name and credential. The advisor may not chair the defense.",
+      "default": "",
+      "setup": true
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One full name and credential per line, surname alphabetic order; include the advisor.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Full name and credential.",
+      "default": "",
+      "setup": true
+    },
+    "external_examiner": {
+      "type": "string",
+      "label": {
+        "zh": "外审专家",
+        "en": "External examiner"
+      },
+      "description": "Full name and credential.",
+      "default": "",
+      "setup": false
+    },
+    "external_institution": {
+      "type": "string",
+      "label": {
+        "zh": "外审头衔单位",
+        "en": "External title/institution"
+      },
+      "description": "Title and employing institution, one per line.",
+      "default": "",
+      "setup": false
+    },
+    "defense": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Official defense date, e.g. May 5, 2027.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional copyright year; leave blank to omit.",
+      "default": "",
+      "setup": false
+    },
+    "heading_scheme": {
+      "type": "string",
+      "label": {
+        "zh": "标题体系",
+        "en": "Heading scheme"
+      },
+      "description": "Choose the decimal or unnumbered multilevel subheading system, per manual Examples 3 and 4.",
+      "default": "decimal",
+      "setup": true,
+      "options": [
+        "decimal",
+        "multilevel"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "小数编号",
+          "en": "Decimal"
+        },
+        "multilevel": {
+          "zh": "多级不编号",
+          "en": "Multilevel"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure numbering"
+      },
+      "description": "Consecutive or chapter-based decimal numbers.",
+      "default": "continuous",
+      "setup": false,
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "全文连续",
+          "en": "Consecutive"
+        },
+        "chapter": {
+          "zh": "分章",
+          "en": "By chapter"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Official 12-point Times New Roman or Helvetica.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "helvetica"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "新罗马",
+          "en": "Times New Roman"
+        },
+        "helvetica": {
+          "zh": "无衬线",
+          "en": "Helvetica"
+        }
+      }
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Use References or Bibliography as appropriate to your discipline.",
+      "default": "REFERENCES",
+      "setup": false,
+      "options": [
+        "REFERENCES",
+        "BIBLIOGRAPHY"
+      ],
+      "optionLabels": {
+        "REFERENCES": {
+          "zh": "参考文献",
+          "en": "REFERENCES"
+        },
+        "BIBLIOGRAPHY": {
+          "zh": "书目",
+          "en": "BIBLIOGRAPHY"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "committee_chair",
+      "committee_members",
+      "advisor",
+      "external_examiner",
+      "external_institution",
+      "defense"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

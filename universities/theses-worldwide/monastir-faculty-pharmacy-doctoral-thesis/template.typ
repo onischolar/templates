@@ -160,6 +160,7 @@
     if h!=none or tail.len()>0{out.push((h,pre,tail))}
     out
   }
+  set par(first-line-indent:(amount:14pt,all:true))
   if has(s("introduction")){front([INTRODUCTION],s("introduction"),listed:true,owned-heading:true)}
   if has(s("body")){
     for (h,pre,b) in groups(s("body")){
@@ -180,6 +181,7 @@
   set page(numbering:none,footer:none)
   if has(s("bibliography")) or has(s("bib_manual")){
     heading(level:1,outlined:false,numbering:none,[REFERENCES])
+    set par(first-line-indent:0pt)
     render-bib(s("bibliography"),size:14pt,leading:lead,entry-spacing:lead,hanging-indent:1.25cm)
   }
   if has(s("appendix")){

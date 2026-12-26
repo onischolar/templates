@@ -1,0 +1,74 @@
+{
+  "id": "hkmu-research-graduate-thesis",
+  "name": {
+    "zh": "香港都會大學研究型碩博士學位論文",
+    "en": "Hong Kong Metropolitan University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "適用於香港都會大學哲學碩士及哲學博士學位論文。OniScholar 社群範本",
+    "en": "For Hong Kong Metropolitan University MPhil and PhD theses. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "HKMU Student Handbook RPG, §4.1–4.3 (2023 sample); Guidebook Appendix 3 (2022)",
+    "url": "https://www.hkmu.edu.hk/ALTO/DL/Student_Handbook_RPG.pdf"
+  },
+  "slotOrder": [
+    "supervisor-certificate",
+    "student-certificate",
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位類型",
+        "en": "Degree"
+      },
+      "default": "mphil",
+      "setup": true,
+      "options": [
+        "mphil",
+        "phd"
+      ],
+      "optionLabels": {
+        "mphil": {
+          "zh": "哲學碩士",
+          "en": "Master of Philosophy"
+        },
+        "phd": {
+          "zh": "哲學博士",
+          "en": "Doctor of Philosophy"
+        }
+      }
+    },
+    "candidate_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文姓名",
+        "en": "Chinese name"
+      },
+      "description": "Enter the candidate’s Chinese name, if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Date"
+      },
+      "description": "Enter month and year, e.g. June 2027.",
+      "default": "",
+      "setup": true
+    }
+  }
+}

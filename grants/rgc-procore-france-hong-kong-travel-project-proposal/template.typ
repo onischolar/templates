@@ -44,7 +44,10 @@
     let contents={
       block(above:0pt,below:1.8pt,sticky:true,h)
       if k=="title" {title}
-      else {data}
+      else {
+        set par(spacing:7.8pt)
+        data
+      }
       if not filled and numbered {
         for n in ("1.","2.","3…") {block(above:0pt,below:1.8pt,n)}
       }

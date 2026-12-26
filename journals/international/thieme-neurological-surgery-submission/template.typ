@@ -71,6 +71,8 @@
     slots.abstract
   }
   if meta.at("keywords", default:"") != "" { parbreak(); [*Keywords:* #meta.keywords]; parbreak() }
+  set par(spacing: 20.4pt)
+  show heading: set block(above: 20.4pt, below: 14.4pt, sticky: true)
   slots.at("body", default: [])
   if ("funding" in slots or "acknowledgements" in slots) and not meta.is_blind {
     heading[Acknowledgments]

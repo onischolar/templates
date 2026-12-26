@@ -261,7 +261,7 @@
       run.join()
     }
     let run=();let i=0;
-    if not items.any(lvl1) and app { tick([附录 1]);heading(numbering:none,[附录 1]) }
+    if not items.any(lvl1) and app { tick([附录 1]);heading(numbering:none,[附录 1]);counter(heading).update((1,0));counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0) }
     for x in items {
       if lvl1(x) {
         put(run,calc.max(1,i));run=()
@@ -269,6 +269,7 @@
         if not concluding {i+=1}
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
         body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[],old:x)
+        if not concluding {counter(heading).update((i,0))}
       } else {run.push(x)}
     }
     put(run,calc.max(1,i))

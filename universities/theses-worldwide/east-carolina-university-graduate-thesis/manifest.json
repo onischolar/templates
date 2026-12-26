@@ -1,0 +1,272 @@
+{
+  "id": "east-carolina-university-graduate-thesis",
+  "name": {
+    "zh": "东卡罗来纳大学硕博学位论文",
+    "en": "East Carolina University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于东卡罗来纳大学研究生院硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations following the East Carolina University Graduate School format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ECU Graduate School Manual of Basic Formatting, updated September 28, 2026 (Spring 2026 pagination revision)",
+    "url": "https://libguides.ecu.edu/vireo/etd/formatting_manual"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Submission type"
+      },
+      "description": "Select the submission type for your degree.",
+      "default": "Dissertation",
+      "setup": true,
+      "options": [
+        "Dissertation",
+        "Thesis"
+      ],
+      "optionLabels": {
+        "Dissertation": {
+          "zh": "博士学位论文",
+          "en": "Dissertation"
+        },
+        "Thesis": {
+          "zh": "硕士学位论文",
+          "en": "Thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Use the complete award title, e.g. Master of Science in Biology.",
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Major department"
+      },
+      "description": "Enter the official department name without adding Department of twice.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_month": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月份",
+        "en": "Graduation month"
+      },
+      "description": "Select the official semester conferral month.",
+      "default": "May",
+      "setup": true,
+      "options": [
+        "May",
+        "July",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "五月",
+          "en": "May"
+        },
+        "July": {
+          "zh": "七月",
+          "en": "July"
+        },
+        "December": {
+          "zh": "十二月",
+          "en": "December"
+        }
+      }
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the official four-digit year, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Director"
+      },
+      "description": "Enter full name and highest academic qualification, e.g. Jane Doe, PhD.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Separate names and highest degrees by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体类别",
+        "en": "Typeface"
+      },
+      "description": "Use one typeface consistently, serif or sans.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线字体",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线字体",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Select chapter and decimal subsection numbering or unnumbered sections.",
+      "default": "Decimal sections",
+      "setup": true,
+      "options": [
+        "Decimal sections",
+        "Chapters only"
+      ],
+      "optionLabels": {
+        "Decimal sections": {
+          "zh": "小节数字编号",
+          "en": "Decimal sections"
+        },
+        "Chapters only": {
+          "zh": "仅章编号",
+          "en": "Chapters only"
+        }
+      }
+    },
+    "preliminary_toc": {
+      "type": "boolean",
+      "label": {
+        "zh": "前置目录",
+        "en": "Preliminary entries"
+      },
+      "description": "Include title, copyright, dedication and acknowledgement entries if desired.",
+      "default": false,
+      "setup": false
+    },
+    "appendix_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "附录行距",
+        "en": "Appendix spacing"
+      },
+      "description": "The manual permits single or double spacing for appendices.",
+      "default": "Double",
+      "setup": false,
+      "options": [
+        "Double",
+        "Single"
+      ],
+      "optionLabels": {
+        "Double": {
+          "zh": "双倍行距",
+          "en": "Double spacing"
+        },
+        "Single": {
+          "zh": "单倍行距",
+          "en": "Single spacing"
+        }
+      }
+    },
+    "reference_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "文献行距",
+        "en": "Reference spacing"
+      },
+      "description": "Single spaced entries, double space between; choose double throughout if required.",
+      "default": "Single within entries",
+      "setup": false,
+      "options": [
+        "Single within entries",
+        "Double throughout"
+      ],
+      "optionLabels": {
+        "Single within entries": {
+          "zh": "条目内单倍",
+          "en": "Single within entries"
+        },
+        "Double throughout": {
+          "zh": "全程双倍",
+          "en": "Double throughout"
+        }
+      }
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "References heading"
+      },
+      "description": "Choose the heading adopted by your discipline.",
+      "default": "REFERENCES",
+      "setup": false,
+      "options": [
+        "REFERENCES",
+        "BIBLIOGRAPHY",
+        "WORKS CITED"
+      ],
+      "optionLabels": {
+        "REFERENCES": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "BIBLIOGRAPHY": {
+          "zh": "文献目录",
+          "en": "Bibliography"
+        },
+        "WORKS CITED": {
+          "zh": "引用文献",
+          "en": "Works cited"
+        }
+      }
+    }
+  }
+}

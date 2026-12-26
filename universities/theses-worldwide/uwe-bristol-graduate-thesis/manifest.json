@@ -1,0 +1,182 @@
+{
+  "id": "uwe-bristol-graduate-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "name": {
+    "zh": "西英格兰大学布里斯托学位论文",
+    "en": "UWE Bristol Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于西英格兰大学布里斯托研究型硕士、博士、专业博士及出版物学位评审稿。OniScholar 社区模板。",
+    "en": "For UWE Bristol research master’s, doctoral and publication-based awards. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Requirements for formatting the final submission, January 2024, pp.4–20",
+    "url": "https://www.uwe.ac.uk/-/media/uwe/documents/research/requirements-for-formatting-the-final-submission.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "slotOrder": [
+    "abstract",
+    "abstract-other",
+    "acknowledgements",
+    "submitted-works",
+    "abbreviations",
+    "declaration",
+    "body",
+    "contribution",
+    "other-awards",
+    "training",
+    "bibliography",
+    "appendix",
+    "publications"
+  ],
+  "params": {
+    "award": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your approved award. Publication-based awards include critical commentary and submitted works.",
+      "setup": true,
+      "default": "PhD",
+      "options": [
+        "PhD",
+        "MPhil",
+        "Professional Doctorate",
+        "DPhil by publication",
+        "MPhil by publication"
+      ],
+      "optionLabels": {
+        "PhD": {
+          "zh": "博士",
+          "en": "PhD"
+        },
+        "MPhil": {
+          "zh": "研究型硕士",
+          "en": "MPhil"
+        },
+        "Professional Doctorate": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate"
+        },
+        "DPhil by publication": {
+          "zh": "出版物博士",
+          "en": "DPhil by publication"
+        },
+        "MPhil by publication": {
+          "zh": "出版物硕士",
+          "en": "MPhil by publication"
+        }
+      }
+    },
+    "professional_award": {
+      "type": "string",
+      "label": {
+        "zh": "专业博士名称",
+        "en": "Professional award"
+      },
+      "description": "Enter full award name, e.g. Professional Doctorate in Education.",
+      "setup": false
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Select 1.5 or double spacing.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "double"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "double"
+        }
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Stage"
+      },
+      "description": "Word count is required for examination but not final published version.",
+      "setup": true,
+      "default": "examination",
+      "options": [
+        "examination",
+        "final"
+      ],
+      "optionLabels": {
+        "examination": {
+          "zh": "评审稿",
+          "en": "examination"
+        },
+        "final": {
+          "zh": "归档稿",
+          "en": "final"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Actual word count excluding references and appendices.",
+      "setup": false
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院及机构",
+        "en": "College and institution"
+      },
+      "description": "Enter UWE college and any affiliated academic institution.",
+      "setup": false
+    },
+    "collaborator": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Collaborating organisation"
+      },
+      "description": "Enter collaborating organisation only if applicable.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter month and year, e.g. December 2026.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college",
+      "collaborator"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "contribution",
+      "other-awards",
+      "training"
+    ]
+  },
+  "class": "thesis"
+}

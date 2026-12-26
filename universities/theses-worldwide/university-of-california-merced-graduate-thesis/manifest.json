@@ -1,0 +1,162 @@
+{
+  "id": "university-of-california-merced-graduate-thesis",
+  "name": {
+    "zh": "加州大学默塞德分校硕博学位论文",
+    "en": "University of California, Merced Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于加州大学默塞德分校硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "UC Merced master’s theses and doctoral dissertations based on the university’s accessible thesis format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UC Merced Graduate Division Accessible Master’s and Dissertation Templates, September 15, 2025; April 2026 ETD accessibility",
+    "url": "https://graduatedivision.ucmerced.edu/current-students/dissertationthesis-submission"
+  },
+  "slotOrder": [
+    "copyright-notices",
+    "dedication",
+    "acknowledgements",
+    "vita",
+    "field-of-study",
+    "publications",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "endnotes"
+  ],
+  "params": {
+    "genre": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose Thesis for a master’s degree or Dissertation for a doctorate.",
+      "default": "Dissertation",
+      "setup": true,
+      "options": [
+        "Thesis",
+        "Dissertation"
+      ],
+      "optionLabels": {
+        "Thesis": {
+          "zh": "硕士学位论文",
+          "en": "Thesis"
+        },
+        "Dissertation": {
+          "zh": "博士学位论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the exact awarded degree, e.g. Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Enter the degree program, e.g. Environmental Systems.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the chair’s name and academic rank, e.g. Professor Alex Morgan.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter the names and ranks of other members separated by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the four-digit conferral year, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Select the size used consistently throughout your text.",
+      "default": "12 pt",
+      "setup": true,
+      "options": [
+        "10 pt",
+        "11 pt",
+        "12 pt"
+      ],
+      "optionLabels": {
+        "10 pt": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11 pt": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12 pt": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "figure_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure/table numbering"
+      },
+      "description": "Choose continuous numbers or chapter-prefixed numbers.",
+      "default": "By chapter",
+      "setup": false,
+      "options": [
+        "By chapter",
+        "Continuous"
+      ],
+      "optionLabels": {
+        "By chapter": {
+          "zh": "分章编号",
+          "en": "By chapter"
+        },
+        "Continuous": {
+          "zh": "连续编号",
+          "en": "Continuous numbering"
+        }
+      }
+    }
+  }
+}

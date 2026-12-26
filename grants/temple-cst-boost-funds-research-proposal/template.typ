@@ -50,7 +50,10 @@
   section("Project Narrative",proposal)
   for (k,label) in fields{
     section(label,has(k))
-    if has(k){get(k)}
+    if has(k){
+      set par(first-line-indent:(amount:22pt,all:false))
+      get(k)
+    }
   }
   if refs{
     pagebreak(weak:true)

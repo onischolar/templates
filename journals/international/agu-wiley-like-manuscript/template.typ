@@ -104,7 +104,10 @@
   show footnote:n=>[(#n.body)]
   show footnote.entry:it=>[]
   set math.equation(numbering:"(1)",number-align:right)
-  slots.body
+  {
+    set par(leading:3pt,spacing:9pt)
+    slots.body
+  }
   let open-data=if meta.is_blind{get("anonymous_data_availability")}else{get("data_availability")}
   let open-code=if meta.is_blind{get("anonymous_software_availability")}else{get("software_availability")}
   if open-data!="" or open-code!=""{heading(numbering:none)[Open Research Statement];open-data;if open-data!="" and open-code!=""{parbreak()};open-code}
@@ -124,6 +127,7 @@
   if "appendix" in slots{
     counter(heading).update(0)
     set heading(numbering:"A.1.")
+    set par(leading:3pt,spacing:9pt)
     slots.appendix
   }
 }

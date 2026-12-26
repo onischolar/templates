@@ -1,0 +1,143 @@
+{
+  "id": "eastern-michigan-university-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "name": {
+    "zh": "东密歇根大学学位论文",
+    "en": "Eastern Michigan University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于东密歇根大学传统硕士学位论文及博士学位论文。OniScholar 社区模板。",
+    "en": "For Eastern Michigan University traditional master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate School Thesis Manual (2025, Active) and Dissertation Manual (Fall 2024, Active)",
+    "url": "https://commons.emich.edu/asa_policy/56/"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "works-consulted",
+    "appendix",
+    "index",
+    "vita"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Master’s abstract maximum 150 words; doctoral maximum 350 words.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Official degree title, e.g. Doctor of Philosophy or Master of Arts.",
+      "default": "",
+      "setup": true
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "College or department"
+      },
+      "description": "Official academic unit, e.g. College of Education.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Full degree program name, e.g. Educational Studies.",
+      "default": "",
+      "setup": true
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Optional concentration name, as required by your program.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "List the chair and other members, with degrees and roles, one per line.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Full submission date, e.g. May 15, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订方式",
+        "en": "Binding"
+      },
+      "description": "Use 1.25-inch left margin only for bound copies.",
+      "default": "unbound",
+      "setup": false,
+      "options": [
+        "unbound",
+        "bound"
+      ],
+      "optionLabels": {
+        "unbound": {
+          "zh": "不装订",
+          "en": "Digital / unbound"
+        },
+        "bound": {
+          "zh": "装订",
+          "en": "Bound"
+        }
+      }
+    }
+  }
+}

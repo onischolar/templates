@@ -1,0 +1,192 @@
+{
+  "id": "western-michigan-university-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "西密歇根大学学位论文",
+    "en": "Western Michigan University Thesis, Specialist Project and Dissertation"
+  },
+  "description": {
+    "zh": "适用于西密歇根大学研究型硕士、教育专项及博士论文。OniScholar 社区模板。",
+    "en": "For Western Michigan University master’s theses, specialist projects and doctoral dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate College Guidelines for the Preparation of Theses, Specialist Projects, and Dissertations, 2026 Edition (September 2026)",
+    "url": "https://files.wmich.edu/s3fs-public/2026-09/wmu_guidelines_2026.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "acronyms",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the official degree to display its full and abbreviated names.",
+      "setup": true,
+      "default": "PhD",
+      "options": [
+        "MA",
+        "MFA",
+        "MM",
+        "MS",
+        "MSE",
+        "EdS",
+        "EdD",
+        "PhD"
+      ],
+      "optionLabels": {
+        "MA": {
+          "zh": "文学硕士",
+          "en": "M.A."
+        },
+        "MFA": {
+          "zh": "艺术硕士",
+          "en": "M.F.A."
+        },
+        "MM": {
+          "zh": "音乐硕士",
+          "en": "M.M."
+        },
+        "MS": {
+          "zh": "理学硕士",
+          "en": "M.S."
+        },
+        "MSE": {
+          "zh": "工程理学硕士",
+          "en": "M.S.E."
+        },
+        "EdS": {
+          "zh": "教育专家",
+          "en": "Ed.S."
+        },
+        "EdD": {
+          "zh": "教育博士",
+          "en": "Ed.D."
+        },
+        "PhD": {
+          "zh": "哲学博士",
+          "en": "Ph.D."
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学术单位",
+        "en": "Academic unit"
+      },
+      "description": "Enter the official academic unit, e.g. School of Music or Biological Sciences.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Enter the graduation month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter one name and terminal degree per line, with the chair first, e.g. Alex Example, Ph.D., Chair.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose consistent main-text spacing: double or one and a half. The abstract remains double-spaced.",
+      "setup": true,
+      "default": "double",
+      "options": [
+        "double",
+        "onehalf"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "One and a half"
+        }
+      }
+    },
+    "face": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font group"
+      },
+      "description": "Choose a consistent professional serif or sans-serif font throughout the document.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "folio_position": {
+      "type": "string",
+      "label": {
+        "zh": "正文页码位置",
+        "en": "Body page number"
+      },
+      "description": "Choose bottom-centre or upper-right position; front matter uses the specified bottom-centre numerals.",
+      "setup": true,
+      "default": "bottom",
+      "options": [
+        "bottom",
+        "top"
+      ],
+      "optionLabels": {
+        "bottom": {
+          "zh": "页底居中",
+          "en": "Bottom center"
+        },
+        "top": {
+          "zh": "右上",
+          "en": "Upper right"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

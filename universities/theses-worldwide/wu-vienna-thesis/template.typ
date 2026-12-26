@@ -19,7 +19,7 @@
   set document(title:meta.title,author:if named {meta.authors.map(a=>a.name)} else {()})
   set page(paper:"a4",margin:25mm,numbering:none)
   set text(font:latin-sans,lang:"de",region:"AT",size:sz,top-edge:1em,bottom-edge:0pt)
-  set par(justify:true,leading:lead,spacing:lead)
+  set par(justify:true,leading:lead,spacing:lead + 6pt)
   {
     set par(justify:false,spacing:4pt,leading:4pt,first-line-indent:0pt)
     align(right,text(size:10pt,[Wirtschaftsuniversität Wien#linebreak() Vienna University of Economics and Business]))

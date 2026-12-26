@@ -12,9 +12,16 @@
   counter(page).update(2)
   set text(font:zh-serif,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(leading:8pt,spacing:8pt,justify:true)
+  let prose(c)={
+    set par(first-line-indent: (amount: 2em, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  }
   set heading(numbering:"1.1")
   show heading: set text(font:zh-sans)
-  show heading: set block(above:8pt,below:8pt,sticky:true)
+  show heading: set block(above:12.0pt,below:8pt,sticky:true)
   show figure.where(kind:image): it => context {
     let line = text.size + par.leading
     if it.placement == none {block(above:line,below:line,it)}
@@ -49,7 +56,7 @@
         let data = sl(k)
         block(above:0pt,below:8pt,sticky:has(data),pad(left:16.7pt,numbered(i)))
         if has(data) {
-          if k == "bibliography" {render-bib(data)} else {data}
+          if k == "bibliography" {render-bib(data)} else {prose(data)}
         }
       }
     }

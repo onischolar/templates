@@ -16,10 +16,10 @@
   }
   set document(title: title, author: ())
   set page(paper: "us-letter", margin: 1in, header: none, footer-descent: 0pt, footer: footer(title))
-  set text(font: latin-sans, size: 12pt, top-edge: 12pt, bottom-edge: 0pt, lang: "en", region: "US")
-  set par(leading: 4.35pt, spacing: 4.35pt, first-line-indent: 0pt, justify: false)
+  set text(font: ("Aptos",)+latin-sans, size: 12pt, top-edge: 12pt, bottom-edge: 0pt, lang: "en", region: "US")
+  set par(leading: 4.35pt, spacing: 20.7pt, first-line-indent: 0pt, justify: false)
   set heading(numbering: none)
-  show heading: it => block(width: 100%, sticky: true, above: 4.35pt, below: 4.35pt, strong(it.body))
+  show heading: it => block(width: 100%, sticky: true, above: 20.7pt, below: if it.level==1 {10.35pt} else {4.35pt}, strong(it.body))
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: table): set block(breakable: true)
   show figure.where(kind: image): it => context {

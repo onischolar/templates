@@ -1,0 +1,288 @@
+{
+  "id": "limerick-graduate-thesis",
+  "name": {
+    "zh": "利默里克大学硕博学位论文",
+    "en": "University of Limerick Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于利默里克大学研究型硕博及文章制博士学位论文、独立摘要。OniScholar 社区模板。",
+    "en": "Research master’s, doctoral and article-based theses and separate abstracts at University of Limerick. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IE",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-limerick",
+  "reference": {
+    "label": "Handbook of Academic Regulations and Procedures 2026–27, chapter 5 Appendix 2 pp.54–60; current PGR Thesis Declaration",
+    "url": "https://www.ul.ie/media/handbook-of-academic-regulations-and-procedures-2026-27/download?inline="
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "declaration",
+    "signature",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "description": "Research master’s is monograph; doctoral work may be monograph or article-based. Enter exact registered award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "ma",
+        "msc",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "msc": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "default": "",
+      "description": "Exact registered award when Other is selected.",
+      "setup": false
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "文档用途",
+        "en": "Document part"
+      },
+      "default": "thesis",
+      "description": "Section 1.6 requires a separate abstract PDF, 300 words or one page, with title and author.",
+      "options": [
+        "thesis",
+        "abstract"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        }
+      },
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "1.5",
+      "description": "Body must use 1.5 or double spacing. Standalone abstract may use single spacing.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 spacing"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Thesis language"
+      },
+      "default": "en",
+      "description": "Research regulations allow English or Irish; other languages require approval.",
+      "options": [
+        "en",
+        "ga"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "ga": {
+          "zh": "爱尔兰语",
+          "en": "Gaeilge"
+        }
+      },
+      "setup": true
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "封面标识",
+        "en": "Cover mark"
+      },
+      "default": "no",
+      "description": "Supply the authorised current UL logo in cover-logo; the Doctoral College requires it on the internal title page. No logo is bundled.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "自供图片",
+          "en": "Show supplied mark"
+        }
+      },
+      "setup": false
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "资历",
+        "en": "Qualifications"
+      },
+      "default": "",
+      "description": "Optional degree titles or professional distinctions.",
+      "setup": false
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "default": "",
+      "description": "Full names of all research supervisors.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "default": "",
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "signatory": {
+      "type": "string",
+      "label": {
+        "zh": "签名",
+        "en": "Signature"
+      },
+      "default": "",
+      "description": "Use your real typed signature only if accepted; otherwise supply your own signed declaration image in signature.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Declaration date"
+      },
+      "default": "",
+      "description": "Date of actual signed declaration. Use the declaration slot for your agreed wording including AI, integrity and copyright.",
+      "setup": false
+    },
+    "volume_number": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume number"
+      },
+      "default": "",
+      "description": "For a multi-volume thesis enter this Arabic volume number.",
+      "setup": false
+    },
+    "volume_total": {
+      "type": "string",
+      "label": {
+        "zh": "总卷数",
+        "en": "Total volumes"
+      },
+      "default": "",
+      "description": "Total number of volumes, if more than one.",
+      "setup": false
+    },
+    "appendix_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "附录编号",
+        "en": "Appendix numbering"
+      },
+      "default": "letters",
+      "description": "Choose letters or Arabic numbers, both allowed.",
+      "setup": false,
+      "options": [
+        "letters",
+        "arabic"
+      ],
+      "optionLabels": {
+        "letters": {
+          "zh": "字母",
+          "en": "Letters A, B"
+        },
+        "arabic": {
+          "zh": "数字",
+          "en": "Arabic 1, 2"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "qualifications",
+      "supervisors",
+      "signatory",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "signature",
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

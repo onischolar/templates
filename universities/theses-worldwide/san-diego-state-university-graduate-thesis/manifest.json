@@ -1,0 +1,266 @@
+{
+  "id": "san-diego-state-university-graduate-thesis",
+  "name": {
+    "zh": "圣迭戈州立大学硕士论文及独立博士论文",
+    "en": "San Diego State University Master’s Thesis, EdD and DrPH Dissertation"
+  },
+  "description": {
+    "zh": "适用于圣迭戈州立大学传统硕士学位论文及独立教育博士、公共卫生博士学位论文。OniScholar 社区模板。",
+    "en": "Traditional master’s theses and independent EdD and DrPH dissertations at San Diego State University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "SDSU/Montezuma Publishing current 13 universal formatting rules; 2026 Senate report, current Master’s, EdD and DrPH Word templates",
+    "url": "https://www.montezumapublishing.com/sdsuthesisdissertation"
+  },
+  "slotOrder": [
+    "dedication",
+    "epigraph",
+    "abstract",
+    "abbreviations",
+    "acronyms",
+    "symbols",
+    "preface",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose your registered master’s degree, EdD or DrPH.",
+      "default": "Master of Science",
+      "setup": true,
+      "options": [
+        "Master of Science",
+        "Master of Arts",
+        "Master of Fine Arts",
+        "Master of Public Health",
+        "Master of Education",
+        "Other master's degree",
+        "Doctor of Education",
+        "Doctor of Public Health"
+      ],
+      "optionLabels": {
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Public Health": {
+          "zh": "公共卫生硕士",
+          "en": "Master of Public Health"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other master's degree": {
+          "zh": "其他硕士学位",
+          "en": "Other master's degree"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Doctor of Public Health": {
+          "zh": "公共卫生博士",
+          "en": "Doctor of Public Health"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "label": {
+        "zh": "其他硕士学位",
+        "en": "Other master’s degree"
+      },
+      "description": "Enter your registered master’s degree title.",
+      "default": "",
+      "setup": false
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Enter the registered degree field or specialization, e.g., Educational Leadership.",
+      "default": "",
+      "setup": true
+    },
+    "degree_preposition": {
+      "type": "string",
+      "label": {
+        "zh": "学位连接词",
+        "en": "Degree preposition"
+      },
+      "description": "Choose the preposition in the official master’s degree title.",
+      "default": "in",
+      "setup": false,
+      "options": [
+        "in",
+        "of",
+        "and"
+      ],
+      "optionLabels": {
+        "in": {
+          "zh": "in（专业）",
+          "en": "in"
+        },
+        "of": {
+          "zh": "of（学位）",
+          "en": "of"
+        },
+        "and": {
+          "zh": "and（并列）",
+          "en": "and"
+        }
+      }
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the faculty name without Dr. or Ph.D.",
+      "default": "",
+      "setup": true
+    },
+    "chair_department": {
+      "type": "string",
+      "label": {
+        "zh": "主席所在系",
+        "en": "Chair department"
+      },
+      "description": "Enter the department or school name.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "其他委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter each as Name | Department; separate members with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the approved defense date, if available.",
+      "default": "",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "博士答辩日期",
+        "en": "Dissertation defense date"
+      },
+      "description": "Enter the doctoral defense date, e.g., May 12, 2027.",
+      "default": "",
+      "setup": false
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the year, e.g., 2027.",
+      "default": "",
+      "setup": true
+    },
+    "term": {
+      "type": "string",
+      "label": {
+        "zh": "完成学期",
+        "en": "Completion term"
+      },
+      "description": "Enter Fall, Spring or Summer.",
+      "default": "",
+      "setup": false
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Use a professional serif or sans-serif font throughout.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body line spacing"
+      },
+      "description": "Master’s 1.5 or double. EdD and DrPH always use double.",
+      "default": "1.5",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2.0"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2.0": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "biology_acknowledgements": {
+      "type": "boolean",
+      "label": {
+        "zh": "生物系致谢位置",
+        "en": "Biology acknowledgements"
+      },
+      "default": false,
+      "setup": false,
+      "description": "Enable for master’s Biology: acknowledgements after the last chapter before references."
+    }
+  }
+}

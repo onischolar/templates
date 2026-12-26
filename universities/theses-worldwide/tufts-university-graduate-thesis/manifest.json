@@ -1,0 +1,188 @@
+{
+  "id": "tufts-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "塔夫茨大学学位论文",
+    "en": "Tufts University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于塔夫茨大学文理研究生院和工程学院硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For Tufts University Graduate School of Arts and Sciences and School of Engineering master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Tufts University Registrar AS&E 2026–27 Graduation Information, Thesis & Dissertation Preparation and Submission; current official sample title page",
+    "url": "https://students.tufts.edu/registrar/make-request/apply-graduation/graduation-information-graduate-students"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "notes",
+    "bibliography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose your degree document. Abstract limit: 150 words for master’s, 350 words for doctoral dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Official degree, e.g. Doctor of Philosophy or Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养专业",
+        "en": "Program"
+      },
+      "description": "Official program name in SIS; omit unofficial concentration or track names.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Graduation date"
+      },
+      "description": "Official degree conferral month and year (February, May, or August), not defense date.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Adviser"
+      },
+      "description": "Name of adviser or examining committee chair.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Optional other committee names, one per line, if required by your program.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional four-digit copyright year to display copyright on the title page. Leave blank to omit.",
+      "default": "",
+      "setup": false
+    },
+    "folio": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Select either officially allowed page number position.",
+      "default": "top",
+      "setup": false,
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "右上",
+          "en": "Upper right"
+        },
+        "bottom": {
+          "zh": "底部居中",
+          "en": "Bottom center"
+        }
+      }
+    },
+    "section_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Use a numbered structure if required by the discipline, or unnumbered headings.",
+      "default": "none",
+      "setup": false,
+      "options": [
+        "none",
+        "numbered"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        },
+        "numbered": {
+          "zh": "数字编号",
+          "en": "Numbered chapters"
+        }
+      }
+    },
+    "figure_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure numbering"
+      },
+      "description": "Choose continuous numbering, or chapter-based numbering together with numbered headings.",
+      "default": "continuous",
+      "setup": false,
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续编号",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "分章编号",
+          "en": "By chapter"
+        }
+      }
+    }
+  }
+}

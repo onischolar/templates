@@ -117,7 +117,7 @@
   {
     show heading.where(depth:1): h=>context {
       pb();let n=counter(heading).at(h.location())
-      block(below:12pt,sticky:true,title([第#numbering("一",n.first())章　#h.body]))
+      block(width:100%,below:12pt,sticky:true,title([第#numbering("一",n.first())章　#h.body]))
     }
     s("body")
   }

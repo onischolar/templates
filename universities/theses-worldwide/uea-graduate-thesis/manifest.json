@@ -1,0 +1,158 @@
+{
+  "id": "uea-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "name": {
+    "zh": "东英吉利大学学位论文",
+    "en": "University of East Anglia Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于东英吉利大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For University of East Anglia research master’s and doctoral theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UEA Postgraduate Research Award Regulations 2026/27, sections 10 and 11",
+    "url": "https://assets.uea.ac.uk/f/185167/x/a3a29441e5/postgraduate-research-award-regulations.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "abstract",
+    "accompanying-material",
+    "preface",
+    "acknowledgements",
+    "declaration",
+    "ai-disclosure",
+    "body",
+    "appendix",
+    "glossary",
+    "abbreviations",
+    "bibliography",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the official name of the research degree.",
+      "setup": true,
+      "default": "Doctor of Philosophy",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Master of Arts by Research",
+        "Master of Science by Research",
+        "Doctor of Medicine",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Master of Arts by Research": {
+          "zh": "研究型文学硕士",
+          "en": "Master of Arts by Research"
+        },
+        "Master of Science by Research": {
+          "zh": "研究型理学硕士",
+          "en": "Master of Science by Research"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter the exact title of a research degree when Other is selected.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter a subtitle, if appropriate.",
+      "setup": false
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "School or Institute"
+      },
+      "description": "Name of the School or Institute where research was conducted.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of the most recent examination submission.",
+      "setup": true
+    },
+    "registration_number": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Registration number"
+      },
+      "description": "University registration number, if requested.",
+      "setup": false
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Total words including abstract, bibliography and footnotes; exclude front matter, figures, tables, glossary and appendices.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 lines, or double spacing if needed for clarity.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  }
+}

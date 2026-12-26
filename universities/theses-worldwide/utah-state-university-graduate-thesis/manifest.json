@@ -1,0 +1,183 @@
+{
+  "id": "utah-state-university-graduate-thesis",
+  "name": {
+    "zh": "犹他州立大学硕博学位论文",
+    "en": "Utah State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于犹他州立大学硕士 Plan A 学位论文和博士学位论文。OniScholar 社区模板。",
+    "en": "USU master’s Plan A theses and doctoral dissertations in the university’s common graduate format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Utah State University Publication Guide for Graduate Students, updated 2025",
+    "url": "https://gradschool.usu.edu/files/publication-guide.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "public-abstract",
+    "dedication",
+    "frontispiece",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita",
+    "endnotes"
+  ],
+  "params": {
+    "genre": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose Thesis for Master’s Plan A or Dissertation for a doctoral degree.",
+      "default": "Thesis",
+      "setup": true,
+      "options": [
+        "Thesis",
+        "Dissertation"
+      ],
+      "optionLabels": {
+        "Thesis": {
+          "zh": "硕士学位论文",
+          "en": "Thesis"
+        },
+        "Dissertation": {
+          "zh": "博士学位论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the official degree, e.g. Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Enter the academic degree field, e.g. English.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the department name shown on the abstract.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Major professor"
+      },
+      "description": "Enter the major professor’s name and degree where your department requests it; omit Dr. on the title page.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter names separated by semicolons, including degree suffixes if required.",
+      "default": "",
+      "setup": true
+    },
+    "provost": {
+      "type": "string",
+      "label": {
+        "zh": "研究生副教务长",
+        "en": "Vice Provost"
+      },
+      "description": "Enter the current Vice Provost’s full name and degree suffix.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Submission year"
+      },
+      "description": "Enter the year the manuscript is submitted to the School of Graduate Studies.",
+      "default": "",
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "Choose a single permitted size for the main text.",
+      "default": "12 pt",
+      "setup": true,
+      "options": [
+        "10 pt",
+        "11 pt",
+        "12 pt"
+      ],
+      "optionLabels": {
+        "10 pt": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11 pt": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12 pt": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "program_label": {
+      "type": "string",
+      "label": {
+        "zh": "摘要系所标签",
+        "en": "Abstract unit label"
+      },
+      "description": "Use Program for an interdepartmental program.",
+      "default": "Department",
+      "setup": false,
+      "options": [
+        "Department",
+        "Program"
+      ],
+      "optionLabels": {
+        "Department": {
+          "zh": "院系",
+          "en": "Department"
+        },
+        "Program": {
+          "zh": "项目",
+          "en": "Program"
+        }
+      }
+    }
+  }
+}

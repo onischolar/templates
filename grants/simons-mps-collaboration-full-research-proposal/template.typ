@@ -28,11 +28,16 @@
     if it.placement == none { block(above: gap, below: gap, it) }
     else { set place(clearance: calc.max(gap.to-absolute(), place.clearance.to-absolute())); it }
   }
+  let narrative(k) = {
+    set par(first-line-indent: (amount: 22pt, all: false))
+    show heading: set block(above: 8.5pt)
+    s(k)
+  }
   let sec(t, c) = { heading(level: 1, t); c }
   block(above: 0pt, below: 9pt, sticky: true, text(size: 14pt, weight: "bold", title))
-  sec([Scientific Questions and Research Goals], { s("abstract"); s("specific-aims") })
+  sec([Scientific Questions and Research Goals], { narrative("abstract"); narrative("specific-aims") })
   sec([Relevant Prior Work], {
-    s("background")
+    narrative("background")
     if not blind {
       for a in authors {
         let orgs = units(a)
@@ -43,12 +48,12 @@
           if filled(role) { [: #role] }
         })
       }
-      s("team-contributions")
+      narrative("team-contributions")
     }
   })
-  sec([Planned Research], s("body"))
-  if s("preliminary-results") != [] { sec([Preliminary Results], s("preliminary-results")) }
-  sec([Coordination Across Investigators], s("coordination"))
+  sec([Planned Research], narrative("body"))
+  if s("preliminary-results") != [] { sec([Preliminary Results], narrative("preliminary-results")) }
+  sec([Coordination Across Investigators], narrative("coordination"))
   if (slots.at("bibliography", default: none) not in (none, [], [ ])) {
     sec([References], render-bib(s("bibliography"), size: 11pt, leading: 2pt, entry-spacing: 2pt, hanging-indent: .5in))
   }

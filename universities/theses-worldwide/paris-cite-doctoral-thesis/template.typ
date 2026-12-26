@@ -131,12 +131,14 @@
       next()
       block(width:100%,above:12pt,below:lead,sticky:true,align(center,it))
     }
+    set par(spacing:lead,first-line-indent:12pt)
     slots.body
   }
   if "appendix" in slots{
     part([Annexes],{
       set heading(numbering:"A.1")
       counter(heading).update(0)
+      set par(spacing:lead,first-line-indent:12pt)
       s("appendix")
     })
   }

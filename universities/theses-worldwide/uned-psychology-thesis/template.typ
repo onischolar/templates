@@ -229,7 +229,10 @@
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:2pt,spacing:2pt)
   set footnote.entry(clearance:pitch)
-  if doctor{s("body")}else{oni-run-in-headings(s("body"))}
+  if doctor {
+    set par(spacing: if compact { leading } else { leading + pitch / 2 })
+    s("body")
+  } else { oni-run-in-headings(s("body")) }
   if has("conclusions"){
     unnum([Conclusiones],outlined:true)
     s("conclusions")

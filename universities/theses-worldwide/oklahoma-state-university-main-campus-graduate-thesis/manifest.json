@@ -1,0 +1,221 @@
+{
+  "id": "oklahoma-state-university-main-campus-graduate-thesis",
+  "name": {
+    "zh": "俄克拉荷马州立大学硕博学位论文",
+    "en": "Oklahoma State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于俄克拉荷马州立大学研究生院硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations following the Oklahoma State University Graduate College format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Oklahoma State University Graduate College Document Format Guide and 2026 thesis/dissertation templates",
+    "url": "https://gradcollege.okstate.edu/site-files/website-documents/thesis-guides/Document-Format-Guide.pdf"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Submission type"
+      },
+      "description": "Select the appropriate degree format.",
+      "default": "Dissertation",
+      "setup": true,
+      "options": [
+        "Dissertation",
+        "Thesis"
+      ],
+      "optionLabels": {
+        "Dissertation": {
+          "zh": "博士学位论文",
+          "en": "Dissertation"
+        },
+        "Thesis": {
+          "zh": "硕士学位论文",
+          "en": "Thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the complete award name, e.g. Doctor of Philosophy.",
+      "default": "Doctor of Philosophy",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Degree date"
+      },
+      "description": "Enter the official conferral month and year, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major field"
+      },
+      "description": "Enter the official major field, e.g. Curriculum Studies.",
+      "default": "",
+      "setup": true
+    },
+    "bachelor_info": {
+      "type": "string",
+      "label": {
+        "zh": "本科学位",
+        "en": "Bachelor’s degree"
+      },
+      "description": "Separate degree, institution, city/state and year with |, e.g. Bachelor of Arts | Example University | City, State | 2020.",
+      "default": "",
+      "setup": true
+    },
+    "master_info": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学位",
+        "en": "Master’s degree"
+      },
+      "description": "For dissertations: Degree | Institution | City/state | Year. Leave blank if you have no prior master’s degree.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Adviser"
+      },
+      "description": "Enter the adviser name with any required title.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter remaining committee members in approved order, separated by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "小节编号",
+        "en": "Section numbering"
+      },
+      "description": "Choose numbered or unnumbered sections according to your discipline.",
+      "default": "Unnumbered sections",
+      "setup": false,
+      "options": [
+        "Unnumbered sections",
+        "Decimal sections"
+      ],
+      "optionLabels": {
+        "Unnumbered sections": {
+          "zh": "小节不编号",
+          "en": "Unnumbered sections"
+        },
+        "Decimal sections": {
+          "zh": "小节数字编号",
+          "en": "Decimal sections"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Choose consistent chapter-based or continuous numbering.",
+      "default": "By chapter",
+      "setup": false,
+      "options": [
+        "By chapter",
+        "Continuous"
+      ],
+      "optionLabels": {
+        "By chapter": {
+          "zh": "分章编号",
+          "en": "By chapter"
+        },
+        "Continuous": {
+          "zh": "连续编号",
+          "en": "Continuous numbering"
+        }
+      }
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References heading"
+      },
+      "description": "Choose your discipline’s approved heading.",
+      "default": "REFERENCES",
+      "setup": false,
+      "options": [
+        "REFERENCES",
+        "BIBLIOGRAPHY",
+        "WORKS CITED"
+      ],
+      "optionLabels": {
+        "REFERENCES": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "BIBLIOGRAPHY": {
+          "zh": "文献目录",
+          "en": "Bibliography"
+        },
+        "WORKS CITED": {
+          "zh": "引用文献",
+          "en": "Works cited"
+        }
+      }
+    },
+    "vita_experience": {
+      "type": "string",
+      "label": {
+        "zh": "经历",
+        "en": "Experience"
+      },
+      "description": "Enter professional roles and dates; use semicolons to separate entries.",
+      "default": "",
+      "setup": false
+    },
+    "vita_memberships": {
+      "type": "string",
+      "label": {
+        "zh": "专业会员",
+        "en": "Professional memberships"
+      },
+      "description": "Enter your professional memberships separated by semicolons.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

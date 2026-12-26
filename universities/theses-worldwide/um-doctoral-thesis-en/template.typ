@@ -127,6 +127,7 @@
       [Chapter #nums.pos().first()]
     } else { numbering("1.1", ..nums) })
     show heading.where(level: 1): h => { pagebreak(weak: true); h }
+    set par(spacing:24pt)
     slots.body
   }
   if slots.at("bibliography",default:none) not in (none, [], [ ]) { sect("References", {

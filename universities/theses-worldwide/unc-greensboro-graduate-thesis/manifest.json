@@ -1,0 +1,178 @@
+{
+  "id": "unc-greensboro-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "北卡罗来纳大学格林斯伯勒分校学位论文",
+    "en": "University of North Carolina at Greensboro Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于北卡罗来纳大学格林斯伯勒分校硕士学位论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For standard master’s theses and doctoral dissertations at the University of North Carolina at Greensboro. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate School ETD preparation and 2026 template index; 2025 institutional thesis/dissertation examples",
+    "url": "https://grs.uncg.edu/the-graduate-school-unc-greensboro/enrolled-students/thesis-and-dissertation/"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the official degree to display its full and abbreviated names.",
+      "setup": true,
+      "default": "PhD",
+      "options": [
+        "MA",
+        "MFA",
+        "MM",
+        "MS",
+        "PhD",
+        "EdD",
+        "DMA",
+        "OtherMaster",
+        "OtherDoctor"
+      ],
+      "optionLabels": {
+        "MA": {
+          "zh": "文学硕士",
+          "en": "M.A."
+        },
+        "MFA": {
+          "zh": "艺术硕士",
+          "en": "M.F.A."
+        },
+        "MM": {
+          "zh": "音乐硕士",
+          "en": "M.M."
+        },
+        "MS": {
+          "zh": "理学硕士",
+          "en": "M.S."
+        },
+        "EdD": {
+          "zh": "教育博士",
+          "en": "Ed.D."
+        },
+        "PhD": {
+          "zh": "哲学博士",
+          "en": "Ph.D."
+        },
+        "DMA": {
+          "zh": "音乐艺术博士",
+          "en": "D.M.A."
+        },
+        "OtherMaster": {
+          "zh": "其他硕士",
+          "en": "Other master"
+        },
+        "OtherDoctor": {
+          "zh": "其他博士",
+          "en": "Other doctorate"
+        }
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the graduation year, for example 2026.",
+      "default": "",
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Full degree"
+      },
+      "description": "Enter the official complete degree name if not covered by the degree choice.",
+      "default": "",
+      "setup": false
+    },
+    "abstract_author": {
+      "type": "string",
+      "label": {
+        "zh": "摘要署名",
+        "en": "Abstract author"
+      },
+      "description": "Enter family name first, for example SMITH, ALEXANDRA M.",
+      "default": "",
+      "setup": true
+    },
+    "chairs": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair(s)"
+      },
+      "description": "Enter the chair name(s), one per line. Two names are formatted as co-chairs.",
+      "default": "",
+      "setup": true
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter names of other committee members, one per line.",
+      "default": "",
+      "setup": false
+    },
+    "acceptance": {
+      "type": "string",
+      "label": {
+        "zh": "接受日期",
+        "en": "Acceptance date"
+      },
+      "description": "Enter the date on which the committee accepted the work.",
+      "default": "",
+      "setup": false
+    },
+    "defense": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the final oral examination date.",
+      "default": "",
+      "setup": false
+    },
+    "degree_abbr": {
+      "type": "string",
+      "label": {
+        "zh": "学位缩写",
+        "en": "Degree abbreviation"
+      },
+      "description": "Enter the official degree abbreviation for other degrees, for example M.P.H.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

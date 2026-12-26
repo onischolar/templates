@@ -107,7 +107,12 @@
   set math.equation(numbering:"(1)",supplement:tr([Gleichung],[Equation]))
   show footnote.entry: set text(size:9pt)
   show footnote.entry: set par(leading:3pt,first-line-indent:0pt)
-  s("body")
+  {
+    set par(spacing:lead+5.5pt)
+    show table.cell:set par(spacing:lead)
+    show figure.caption:set par(spacing:lead)
+    s("body")
+  }
   if has("bibliography") or has("bib_manual"){
     next()
     h0(tr([Literaturverzeichnis],[References]))

@@ -136,7 +136,7 @@
   set math.equation(numbering:"(1)",supplement:tr([Gleichung],[Equation],[Équation],[Equazione]))
   show footnote.entry: set text(size:9pt)
   show footnote.entry: set par(leading:3pt,first-line-indent:0pt)
-  s("body")
+  {set par(spacing:lead+sz*.5);s("body")}
   if has("bibliography") or has("bib_manual"){
     next()
     h0(tr([Literaturverzeichnis],[References],[Bibliographie],[Bibliografia]))
@@ -158,7 +158,7 @@
     next()
     h0(tr([Anhang],[Appendix],[Annexe],[Appendice]))
     counter(heading).update(0)
-    {set heading(numbering:"A.1",supplement:tr([Anhang],[Appendix],[Annexe],[Appendice]));s("appendix")}
+    {set par(spacing:lead+sz*.5);set heading(numbering:"A.1",supplement:tr([Anhang],[Appendix],[Annexe],[Appendice]));s("appendix")}
   }
   if named and not doctor {
     next()

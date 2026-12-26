@@ -1,0 +1,136 @@
+{
+  "id": "montclair-state-university-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "蒙特克莱尔州立大学学位论文（APA）",
+    "en": "Montclair State University Graduate Thesis and Dissertation (APA)"
+  },
+  "description": {
+    "zh": "适用于蒙特克莱尔州立大学APA型硕士、章节式博士及论文合集式博士论文。OniScholar 社区模板。",
+    "en": "For Montclair State University APA-style master’s theses, chapters-based and articles-based dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate Center 2026–2027 Master’s Thesis and Doctoral Procedure Manuals; Dissertation Final Review Checklist; APA Dissertation Guidelines 2021",
+    "url": "https://inside.montclair.edu/resources/graduate-center/resources-graduate-students/graduate-culminating-activity-guides"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "abstract",
+    "copyright",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "articles",
+    "appendix",
+    "supplementary"
+  ],
+  "params": {
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose the approved degree route; article compilations place the summarizing report before the individual articles.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctoral",
+        "articles"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "doctoral": {
+          "zh": "章节式博士论文",
+          "en": "Chapters-based dissertation"
+        },
+        "articles": {
+          "zh": "论文合集博士",
+          "en": "Articles-based dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Enter your official degree, e.g. Doctor of Education or Master of Arts.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "学位项目",
+        "en": "Graduate program"
+      },
+      "description": "Enter your graduate program, e.g. Educational Leadership.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      },
+      "description": "Enter the month and year of completion, e.g. May 2027.",
+      "setup": true
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running head"
+      },
+      "description": "Enter a short title of up to 50 characters for the APA running header.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "导师或主席",
+        "en": "Sponsor or chair"
+      },
+      "description": "Enter the actual thesis sponsor or dissertation chair, without signatures."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter actual committee members, one name per line. Obtain signatures on the approved page after defense."
+    },
+    "certifier": {
+      "type": "string",
+      "label": {
+        "zh": "认证人员",
+        "en": "Certifying official"
+      },
+      "description": "Enter the actual Graduate Center certifying official only if required on your approved signature page."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee",
+      "certifier",
+      "program"
+    ],
+    "privateSlots": [
+      "copyright",
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

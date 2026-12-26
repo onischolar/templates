@@ -29,7 +29,14 @@
       above:0pt,below:0pt,inset:(x:5.5pt,top:top,bottom:8pt),stroke:.5pt,c))
   }
   let section(label,note,sticky:false,after:11.75pt)=block(width:100%,above:0pt,below:after,sticky:sticky,[#heavy(label)#note])
-  let write(v)=if has(v) {v}
+  let prose(c)=if has(c) {
+    set par(first-line-indent: (amount: 2em, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  } else { c }
+  let write(v)=prose(v)
   let a=s("abstract")
   block(width:100%,height:45.3pt,above:0pt,below:0pt,stroke:.5pt,sticky:true,
     inset:(top:7.3pt),align(center,heavy[课题内容摘要（500 字内）]))
@@ -78,7 +85,7 @@
   frame({
     set par(leading:17.2pt,spacing:17.2pt)
     section([四、研究工作基础],[（1000 字以内）],sticky:has(base),after:17.2pt)
-    if has(base) {block(width:100%,above:0pt,below:22pt,base)} else if not has(o) {v(483pt)}
+    if has(base) {block(width:100%,above:0pt,below:22pt,write(base))} else if not has(o) {v(483pt)}
     section([五、预期研究成果及创新点],[（500 字以内）],sticky:has(o),after:17.2pt)
     write(o)
   },676.7pt,has(base) or has(o),width:426.1pt,top:13.3pt)

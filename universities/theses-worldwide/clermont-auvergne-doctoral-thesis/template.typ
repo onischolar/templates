@@ -55,14 +55,16 @@
   }
   next()
   let folio(style)=context{
-    let p=counter(page).get().first()
+    let start=if style=="1"{query(<uca-body-start>).first(default:none)}else{none}
+    let p=if start!=none{here().page()-start.location().page()+1}else{counter(page).get().first()}
+    let number=numbering(style,p)
     set text(size:10.9pt,weight:"bold")
-    let h=query(heading.where(level:1)).filter(x=>x.location().page() <= here().page())
+    let h=query(heading.where(level:1)).filter(x=>x.location().page() <= here().page() and (start==none or x.location().page()>=start.location().page()))
     let label=if h.len()>0 and h.last().location().page() < here().page(){
       let v=h.last()
       if v.numbering!=none and style=="1"{[Chapitre #(counter(heading).at(v.location()).first()). #v.body]}else{v.body}
     }else{[]}
-    grid(columns:(1fr,1fr),align:(left,right),if calc.odd(p){label}else{counter(page).display(style)},if calc.odd(p){counter(page).display(style)}else{label})
+    grid(columns:(1fr,1fr),align:(left,right),if calc.odd(p){label}else{number},if calc.odd(p){number}else{label})
     line(length:100%,stroke:.5pt)
   }
   set page(margin:(top:38mm,bottom:36mm,inside:38mm,outside:33mm),numbering:none,header:folio("i"),header-ascent:8mm)
@@ -145,6 +147,7 @@
       })
     }
   }
+  [#metadata(none)<uca-body-start>]
   if "introduction" in slots{part([Introduction],s("introduction"),owned-heading:true)}
   slots.body
   if "conclusion" in slots{part([Conclusion],s("conclusion"))}

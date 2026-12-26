@@ -26,13 +26,13 @@
       if n==1{cen(label)}else{plain(pad(left:2em,label))})
   }
   let circ(n)=if n<=20{str.from-unicode(9311+n)}else{[（#n）]}
-  let identity=authors.len()>0
+  let identity=not meta.is_blind and (authors.len()>0 or get("funding")!="" or slots.at("author-note",default:none)!=none or slots.at("acknowledgements",default:none)!=none)
   let restart(n)=context{
     let notes=query(footnote);let current=notes.at(n - 1,default:none)
     if current==none{circ(n)}else{
       let page=current.location().page()
       let count=notes.slice(0,n).filter(x=>x.location().page()==page).len()
-      circ(calc.max(1,count - (if identity and notes.first().location().page()==page{1}else{0})))
+      circ(calc.max(1,count))
     }
   }
   set footnote(numbering:restart)
@@ -55,9 +55,20 @@
     if "author-note" in slots{slots.at("author-note")}
     if "acknowledgements" in slots{slots.acknowledgements}
   }
-  cen([#fmt(meta.title,s:16pt)#if identity{footnote(numbering:_=>text("*"),author-note)}]);v(7pt)
+  // Editorial-office guidance: identifying information is on a separate page,
+  // not in the manuscript body, even for the complete named submission.
+  if identity {
+    page(footer:none,header:none,numbering:none, {
+      set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:12pt)
+      cen(fmt(meta.title,s:16pt))
+      if get("subtitle")!="" {v(4pt);cen(fmt(get("subtitle"),s:14pt))}
+      v(18pt)
+      author-note
+    })
+    counter(page).update(1)
+  }
+  cen(fmt(meta.title,s:16pt));v(7pt)
   if get("subtitle")!=""{v(4pt);cen(fmt(get("subtitle"),s:14pt))}
-  if identity{v(12pt);cen(fmt(authors.map(a=>a.name).join("　"),s:12pt))}
   if "abstract" in slots or meta.keywords_list.len()>0{
     v(20pt)
     if "abstract" in slots{

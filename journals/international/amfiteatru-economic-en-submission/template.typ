@@ -102,7 +102,7 @@
   }
   set table(inset:(x:4pt,y:2.5pt),stroke:.5pt)
   show table:set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
-  slots.body
+  {set par(spacing:lead + 6pt);slots.body}
   let ack=slots.at("acknowledgements",default:none)
   if not blind and has(ack){heading-lbl("Acknowledgements");ack;parbreak()}
   let ai=get(if blind{"anonymous_ai_statement"}else{"ai_statement"})
@@ -113,5 +113,5 @@
     slots.at("bib_manual", default: none)
     if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:21.6pt,leading:lead,entry-spacing:lead)}
   }
-  if has(slots.at("appendix",default:none)){slots.appendix}
+  if has(slots.at("appendix",default:none)){set par(spacing:lead + 6pt);slots.appendix}
 }

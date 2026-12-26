@@ -1,0 +1,166 @@
+{
+  "id": "greenwich-graduate-thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "name": {
+    "zh": "格林威治大学学位论文",
+    "en": "University of Greenwich Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于英国格林威治大学研究型硕士、博士、专业博士及出版物博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Greenwich research master’s, doctoral, professional doctorate and published-work theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Academic Regulations for Postgraduate Research Awards 2026–27; MRes regulations 2022–23; Thesis Submission Form August 2026",
+    "url": "https://portal.gre.ac.uk/__data/assets/pdf_file/0031/239746/2026-27-academic-regulations-for-postgraduate-research-awards.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "slotOrder": [
+    "declaration",
+    "acknowledgements",
+    "contributions",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the actual research award. Use the publications section only for the approved published-work route.",
+      "setup": true,
+      "default": "PhD",
+      "options": [
+        "PhD",
+        "MPhil",
+        "MRes",
+        "PhD by Published Work",
+        "EdD",
+        "DSocSci",
+        "MA by Research",
+        "MSc by Research"
+      ],
+      "optionLabels": {
+        "PhD": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "MPhil": {
+          "zh": "研究型硕士",
+          "en": "MPhil"
+        },
+        "MRes": {
+          "zh": "研究硕士",
+          "en": "MRes"
+        },
+        "PhD by Published Work": {
+          "zh": "出版物博士",
+          "en": "PhD by Published Work"
+        },
+        "EdD": {
+          "zh": "教育博士",
+          "en": "EdD"
+        },
+        "DSocSci": {
+          "zh": "社会科学专业博士",
+          "en": "DSocSci"
+        },
+        "MA by Research": {
+          "zh": "文学研究硕士",
+          "en": "MA by Research"
+        },
+        "MSc by Research": {
+          "zh": "理学研究硕士",
+          "en": "MSc by Research"
+        }
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Discipline"
+      },
+      "description": "Enter the approved named subject, e.g. Nursing.",
+      "setup": true
+    },
+    "collaborator": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Collaborating establishment"
+      },
+      "description": "Enter the approved collaborating institution, including dual-award partner where applicable."
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "首次提交日期",
+        "en": "First submission date"
+      },
+      "description": "Enter the month and year when first submitted for examination.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose one-and-a-half or double spacing as specified by your programme.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "Double"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "Double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "第一导师",
+        "en": "First supervisor"
+      },
+      "description": "Enter the first supervisor’s full name for the signed declaration."
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the declaration date when the candidate and first supervisor sign it."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "collaborator",
+      "supervisor",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "contributions",
+      "publications"
+    ]
+  },
+  "class": "thesis"
+}

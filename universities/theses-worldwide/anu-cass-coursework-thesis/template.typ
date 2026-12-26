@@ -72,10 +72,13 @@
   let abstract = slots.at("abstract", default: slots.at("abstract-en", default: none))
   if abstract != none { start("Abstract"); abstract }
   pagebreak(weak: true)
-  slots.body
+  {
+    set par(spacing:18pt)
+    slots.body
+  }
   if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     start("References")
     render-bib(slots.bibliography, leading: 12pt, entry-spacing: 12pt)
   }
-  if use("appendix") != none { start("Appendices"); use("appendix") }
+  if use("appendix") != none { start("Appendices"); set par(spacing:18pt); use("appendix") }
 }

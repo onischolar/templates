@@ -72,7 +72,7 @@
   ]),sticky:it.kind==table)
   set table(stroke:(x,y)=>(top:if y==0{.5pt}else{none},bottom:if y==0{.5pt}else{none}))
   show table:it=>block(stroke:(bottom:.5pt),it)
-  slots.body
+  {set par(spacing:7.8pt);slots.body}
   let ai=field(if named{"ai_disclosure"}else{"blind_ai_disclosure"})
   if yes(ai){h([Use of AI-Assisted Technology]);ai}
   if slots.at("bibliography",default:none) not in (none,[]){
@@ -85,7 +85,7 @@
   }
   if yes(get("appendix")){
    if get("appendix_labels_provided")!=true{h([Appendix])}
-   get("appendix")
+   {set par(spacing:7.8pt);get("appendix")}
   }
  }
 }

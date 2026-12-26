@@ -1,0 +1,187 @@
+{
+  "id": "charles-university-faculty-of-arts-thesis",
+  "category": "thesis",
+  "lang": "cs-CZ",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "查理大学文学院本科及硕士学位论文",
+    "en": "Charles University Faculty of Arts Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于查理大学文学院本科、硕士学位论文（捷克语及英语）。OniScholar 社区模板。",
+    "en": "Bachelor’s and master’s theses in the Faculty of Arts, Charles University, in Czech and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Faculty of Arts recommended format and 5 August 2024 official model; current 2026 degree requirements and Rector’s order 43/2026",
+    "url": "https://www.ff.cuni.cz/studium/bakalarske-a-magisterske-studium/zaverecne-prace/metodicke-pokyny-doporucena-formalni-uprava-zaverecne-kvalifikacni-prace/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Choose the bachelor’s or master’s thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Body language"
+      },
+      "description": "Choose the language of the main text. The title page remains bilingual.",
+      "setup": true,
+      "default": "cs",
+      "options": [
+        "cs",
+        "en"
+      ],
+      "optionLabels": {
+        "cs": {
+          "zh": "捷克语",
+          "en": "Czech"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the department or institute in its official Czech form.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "学位专业",
+        "en": "Study programme"
+      },
+      "description": "Enter the name of the degree programme as recorded in SIS.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s full name and academic titles.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission for defence, e.g. 2026.",
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Enter the English title for a Czech thesis, or the Czech title for an English thesis.",
+      "setup": true
+    },
+    "keywords_cs": {
+      "type": "string",
+      "label": {
+        "zh": "捷克语关键词",
+        "en": "Czech keywords"
+      },
+      "description": "Enter the Czech keywords separated by commas.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter the English keywords separated by commas.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the actual place and date of declaration, e.g. V Praze, dne 20. 5. 2026.",
+      "setup": false
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.2 or 1.5 times the nominal text size.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.2",
+        "1.5"
+      ],
+      "optionLabels": {
+        "1.2": {
+          "zh": "1.2 倍",
+          "en": "1.2 lines"
+        },
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Enter a shortened version of the title for the optional running heading, if desired.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "declaration",
+    "abstract",
+    "abstract-cs",
+    "abstract-en",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "data-availability",
+    "appendix"
+  ],
+  "class": "thesis"
+}

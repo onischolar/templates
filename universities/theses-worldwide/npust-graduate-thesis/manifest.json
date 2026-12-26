@@ -1,0 +1,203 @@
+{
+  "id": "npust-graduate-thesis",
+  "name": {
+    "zh": "國立屏東科技大學碩博士學位論文",
+    "en": "National Pingtung University of Science and Technology Graduate Thesis"
+  },
+  "description": {
+    "zh": "適用於國立屏東科技大學碩士與博士學位論文的校級通用格式。OniScholar 社群範本",
+    "en": "For National Pingtung University of Science and Technology master’s and doctoral theses in the university-wide general format. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "國立屏東科技大學學位論文撰寫注意事項（109.11.19校級修正）及校官英文格式指南",
+    "url": "https://aa.npust.edu.tw/6.htm"
+  },
+  "slotOrder": [
+    "authorization",
+    "approval",
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "symbols",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位類型",
+        "en": "Degree"
+      },
+      "description": "選擇碩士或博士。",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "填寫正式中文系所全銜。",
+      "setup": true,
+      "default": ""
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系所",
+        "en": "Department in English"
+      },
+      "description": "填寫正式英文系所全銜。",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "填寫姓名及職稱。",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文指導教授",
+        "en": "Advisor in English"
+      },
+      "description": "填寫正式英文姓名。",
+      "setup": false,
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題目",
+        "en": "English title"
+      },
+      "description": "中文稿填寫核定英文題目。",
+      "setup": true,
+      "default": ""
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題目",
+        "en": "Chinese title"
+      },
+      "description": "英文稿填寫核定中文題目。",
+      "setup": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "畢業年月日",
+        "en": "Graduation date"
+      },
+      "description": "如中華民國116年6月30日。",
+      "setup": true,
+      "default": ""
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文年月日",
+        "en": "Date in English"
+      },
+      "description": "如 June 30, 2027。",
+      "setup": false,
+      "default": ""
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "學號",
+        "en": "Student ID"
+      },
+      "description": "學號。",
+      "setup": true,
+      "default": ""
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "學年度",
+        "en": "Academic year"
+      },
+      "description": "如115。",
+      "setup": true,
+      "default": ""
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "學期",
+        "en": "Semester"
+      },
+      "description": "填1或2。",
+      "setup": true,
+      "default": ""
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "Name in English"
+      },
+      "description": "填寫核定英文姓名。",
+      "setup": false,
+      "default": ""
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "章節編號",
+        "en": "Section numbering"
+      },
+      "description": "數字式或中文層級，依各院規定選用。",
+      "setup": true,
+      "default": "western",
+      "options": [
+        "western",
+        "chinese"
+      ],
+      "optionLabels": {
+        "western": {
+          "zh": "數字式",
+          "en": "Numeric"
+        },
+        "chinese": {
+          "zh": "中文式",
+          "en": "Chinese"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "id": "tulane-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "杜兰大学学位论文（文理及理工学院）",
+    "en": "Tulane University Graduate Thesis and Dissertation (SLA & SSE)"
+  },
+  "description": {
+    "zh": "适用于杜兰大学文理学院及理工学院的硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For Tulane University School of Liberal Arts and School of Science and Engineering master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Tulane Libraries, SLA Guidelines revised October 2022 and SSE Guidelines updated May 2022, current graduation requirements",
+    "url": "https://libguides.tulane.edu/theses/Tulane"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "preface",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "endnotes",
+    "glossary",
+    "bibliography",
+    "biography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select dissertation or thesis.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Select the school administering your degree. Scientific dissertations use a numeric citation style.",
+      "default": "sla",
+      "setup": true,
+      "options": [
+        "sla",
+        "sse"
+      ],
+      "optionLabels": {
+        "sla": {
+          "zh": "文理学院",
+          "en": "School of Liberal Arts"
+        },
+        "sse": {
+          "zh": "理工学院",
+          "en": "School of Science and Engineering"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department, e.g. Sociology.",
+      "default": "",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Full degree name, e.g. Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Use the full date, e.g. May 16, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Director"
+      },
+      "description": "Full name and credentials, e.g. Avery Example, Ph.D.",
+      "default": "",
+      "setup": true
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会委员",
+        "en": "Committee members"
+      },
+      "description": "Full names and credentials, separated by semicolons.",
+      "default": "",
+      "setup": false
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Choose whether to print a copyright notice. The empty page otherwise remains.",
+      "default": "no",
+      "setup": false,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "空白页",
+          "en": "Blank page"
+        },
+        "yes": {
+          "zh": "版权声明",
+          "en": "Copyright notice"
+        }
+      }
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the four-digit year of copyright.",
+      "default": "",
+      "setup": false
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References heading"
+      },
+      "description": "Choose the heading used by your discipline.",
+      "default": "references",
+      "setup": false,
+      "options": [
+        "references",
+        "bibliography",
+        "list"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "list": {
+          "zh": "参考文献表",
+          "en": "List of References"
+        }
+      }
+    },
+    "abstract_required": {
+      "type": "string",
+      "label": {
+        "zh": "硕士摘要",
+        "en": "Master’s abstract"
+      },
+      "description": "A departmental requirement; for a thesis, enable if the department requires an abstract.",
+      "default": "no",
+      "setup": false,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
+    }
+  }
+}

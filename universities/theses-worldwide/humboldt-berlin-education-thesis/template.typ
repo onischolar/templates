@@ -110,9 +110,15 @@
   set footnote.entry(gap: 4pt, clearance: 12pt, separator: line(length: 33%, stroke: .4pt))
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 2pt, spacing: 3pt, first-line-indent: 0pt)
-  s("body")
+  {
+    set par(spacing: lead + 6pt)
+    show heading: set block(above: lead + 8pt, below: lead, sticky: true)
+    s("body")
+  }
   if has("bibliography") { part([Literaturverzeichnis], render-bib(s("bibliography"), size: 12pt, leading: lead, hanging-indent: 1.5em)) }
   if has("appendix") {
+    set par(spacing: lead + 6pt)
+    show heading: set block(above: lead + 8pt, below: lead, sticky: true)
     next()
     counter(heading).update(0)
     set heading(numbering: "A.1", supplement: [Anhang])

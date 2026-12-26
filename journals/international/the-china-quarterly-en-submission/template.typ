@@ -29,7 +29,7 @@
   if has(abs){band("Abstract");abs;parbreak()}
   if keys.len()>0{[#strong[Keywords:] #keys.join("; ")];parbreak()}
   set heading(numbering:none)
-  show heading:k=>block(width:100%,above:lead,below:lead,sticky:true,if k.level==1{strong(k.body)}else{emph(k.body)})
+  show heading:k=>block(width:100%,above:lead+12pt,below:lead,sticky:true,if k.level==1{strong(k.body)}else{emph(k.body)})
   show ref:r=>context{let e=r.element;if e!=none and e.func()==heading and e.numbering==none{link(e.location(),e.body)}else{r}}
   set figure(placement:none,gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
@@ -41,7 +41,10 @@
   set footnote(numbering:"1")
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:9pt,spacing:9pt)
-  slots.body
+  {
+    set par(first-line-indent:(amount:12pt,all:false))
+    slots.body
+  }
   if has(slots.at("appendix",default:none)){band("Appendix");slots.appendix;parbreak()}
   if not blind and has(slots.at("acknowledgements",default:none)){band("Acknowledgements");slots.acknowledgements;parbreak()}
   if not blind and has(get("funding_statement")){band("Funding statement");get("funding_statement");parbreak()}

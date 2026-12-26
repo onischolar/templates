@@ -1,0 +1,305 @@
+{
+  "id": "uc-santa-cruz-graduate-thesis",
+  "name": {
+    "zh": "加州大学圣克鲁兹分校硕博学位论文",
+    "en": "UC Santa Cruz Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于加州大学圣克鲁兹分校硕士论文与博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at the University of California, Santa Cruz. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UC Santa Cruz Dissertation and Thesis Preparation Guidelines, revised July 2026, §§B–G and manuscript requirements with exact title and copyright samples pp.10–12",
+    "url": "https://bpb-us-w2.wpmucdn.com/wordpress.ucsc.edu/dist/4/136/files/2026/07/Dissertation-guidelines-7.26.pdf"
+  },
+  "slotOrder": [
+    "copyright",
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "publication-contribution",
+    "abbreviations",
+    "body",
+    "facing-figure",
+    "endnotes",
+    "appendix",
+    "supplemental-files",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "options": [
+        "phd",
+        "dma",
+        "ms",
+        "ma",
+        "mfa",
+        "otherdoctoral",
+        "othermasters"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "dma": {
+          "zh": "音乐艺术博士",
+          "en": "DMA"
+        },
+        "ms": {
+          "zh": "理学硕士",
+          "en": "MS"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "MA"
+        },
+        "mfa": {
+          "zh": "艺术硕士",
+          "en": "MFA"
+        },
+        "otherdoctoral": {
+          "zh": "其他博士",
+          "en": "Other doctorate"
+        },
+        "othermasters": {
+          "zh": "其他硕士",
+          "en": "Other master’s"
+        }
+      },
+      "description": "Choose the exact enrolled award; other is for approved catalog rights.",
+      "setup": true
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Award title"
+      },
+      "default": "",
+      "description": "Exact approved degree name if selecting Other, for valid catalog rights.",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "default": "",
+      "description": "Enter the exact discipline listed in the degree program, e.g. Psychology.",
+      "setup": true
+    },
+    "paragraph_style": {
+      "type": "string",
+      "label": {
+        "zh": "段落",
+        "en": "Paragraphs"
+      },
+      "default": "spaced",
+      "options": [
+        "spaced",
+        "indented"
+      ],
+      "optionLabels": {
+        "spaced": {
+          "zh": "段间空隙",
+          "en": "Space between paragraphs"
+        },
+        "indented": {
+          "zh": "首行缩进",
+          "en": "First-line indent"
+        }
+      },
+      "description": "Choose a clear paragraph distinction.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Degree quarter: December, March, June or August and year, e.g. August 2026.",
+      "default": "",
+      "setup": true
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "description": "Choose the accepted 12pt Times New Roman or 10pt Arial, with standard fallbacks.",
+      "setup": true
+    },
+    "emphasis": {
+      "type": "string",
+      "label": {
+        "zh": "指定研究方向",
+        "en": "Designated emphasis"
+      },
+      "default": "",
+      "description": "Approved designated emphasis only, e.g. Feminist Studies.",
+      "setup": true
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "default": "",
+      "description": "Actual approved committee chair, including title.",
+      "setup": true
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "default": "",
+      "description": "Other actual approved committee members; one name per line.",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Dean of Graduate Studies"
+      },
+      "default": "Donald Smith",
+      "description": "Current official dean; update with Graduate Division if changed.",
+      "setup": false
+    },
+    "dean_role": {
+      "type": "string",
+      "label": {
+        "zh": "院长职务",
+        "en": "Dean title"
+      },
+      "default": "Interim Vice Provost and Dean of Graduate Studies",
+      "description": "Current official title.",
+      "setup": false
+    },
+    "copyright_text": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright statement"
+      },
+      "default": "",
+      "description": "Provide your own actual copyright text; if no copyright, the required unnumbered blank page is printed.",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "default": "",
+      "description": "If copyright is requested, enter the actual year.",
+      "setup": false
+    },
+    "copyright_mode": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": "blank",
+      "options": [
+        "blank",
+        "notice"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "空白页",
+          "en": "Required blank page"
+        },
+        "notice": {
+          "zh": "版权声明",
+          "en": "Copyright notice"
+        }
+      },
+      "description": "Choose a copyright statement or the required blank page; both count as page ii. Supply your own actual statement/year.",
+      "setup": true
+    },
+    "facing_figure_mode": {
+      "type": "string",
+      "label": {
+        "zh": "面对页图",
+        "en": "Facing-page figure"
+      },
+      "default": "none",
+      "options": [
+        "none",
+        "provided"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "普通",
+          "en": "Ordinary"
+        },
+        "provided": {
+          "zh": "单独面对页",
+          "en": "Facing caption"
+        }
+      },
+      "description": "For one full-page image, use the Facing figure slot with its caption and label; placed after the body, caption on the preceding page.",
+      "setup": false
+    },
+    "facing_figure_label": {
+      "type": "string",
+      "label": {
+        "zh": "面对页图标签",
+        "en": "Facing figure label"
+      },
+      "default": "",
+      "description": "Enter your image’s exact Markdown reference label, e.g. fig:full-page. The caption is taken from that original native figure.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "committee_chair",
+      "committee_members",
+      "copyright_text"
+    ],
+    "privateSlots": [
+      "copyright",
+      "dedication",
+      "acknowledgements",
+      "publication-contribution"
+    ]
+  }
+}

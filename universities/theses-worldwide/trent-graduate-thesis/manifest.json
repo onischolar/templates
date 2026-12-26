@@ -1,0 +1,144 @@
+{
+  "id": "trent-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "特伦特大学学位论文",
+    "en": "Trent University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于特伦特大学研究型硕士学位论文及博士学位论文。OniScholar 社区模板。",
+    "en": "For master's theses and doctoral dissertations at Trent University. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Trent University School of Graduate Studies, Graduate Thesis and Dissertations Formatting Guidelines, 2025 edition",
+    "url": "https://www.trentu.ca/graduatestudies/sites/trentu.ca.graduatestudies/files/documents/Thesis%20formatting%20guidelines_FINAL_2025.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "preface",
+    "acknowledgements",
+    "dedication",
+    "illustrations",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "accompanying-material",
+    "copyright-permissions",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose doctoral (350-word abstract) or master's (150-word abstract).",
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Enter the complete degree name in the manuscript language.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Faculty name, e.g. Faculty of Arts and Science.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Graduate program"
+      },
+      "description": "Full name of your graduate program.",
+      "default": "",
+      "setup": true
+    },
+    "convocation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Convocation date"
+      },
+      "description": "Convocation month and year, e.g. September 2026.",
+      "default": "",
+      "setup": true
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校区地点",
+        "en": "Campus location"
+      },
+      "description": "Optional location; defaults to Peterborough, Ontario, Canada.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of graduation; defaults to the convocation year.",
+      "default": "",
+      "setup": false
+    },
+    "cc_license": {
+      "type": "string",
+      "label": {
+        "zh": "CC许可",
+        "en": "CC licence"
+      },
+      "description": "Optional: exact Creative Commons 4.0 licence name and URL.",
+      "default": "",
+      "setup": false
+    },
+    "cc_terms": {
+      "type": "string",
+      "label": {
+        "zh": "CC许可说明",
+        "en": "CC licence terms"
+      },
+      "description": "Copy the applicable freedoms, conditions and understandings from your chosen licence.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

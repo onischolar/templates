@@ -51,7 +51,12 @@
     let present=has(k)
     if present or k!="declaration" {
       section(label,present)
-      if present and (not blind or k not in ("qualifications","funding","declaration")){get(k);parbreak()}
+      if present and (not blind or k not in ("qualifications","funding","declaration")){
+        set par(first-line-indent:(amount:22pt,all:false))
+        show heading:set block(above:13pt)
+        get(k)
+        parbreak()
+      }
     }
   }
   if refs{

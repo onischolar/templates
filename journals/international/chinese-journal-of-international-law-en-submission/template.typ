@@ -95,7 +95,12 @@
       slots.abstract
     }))
   }
-  slots.body
+  {
+    set par(spacing:pitch - body-size + 5pt)
+    show figure.caption:set par(spacing:pitch - body-size)
+    show table:set par(spacing:pitch - body-size)
+    slots.body
+  }
   if "appendix" in slots {slots.appendix}
   if other-style and slots.bib_entries.len() > 0 {
     parbreak()

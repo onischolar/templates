@@ -164,8 +164,8 @@
   {
     set heading(numbering: none)
     let chapter = 0
-    set par(leading: pitch - 12pt, spacing: pitch - 12pt, first-line-indent: 0pt)
-    show heading: set block(above: pitch - 12pt, below: pitch - 12pt, sticky: true)
+    set par(leading: pitch - 12pt, spacing: pitch - 12pt, first-line-indent: (amount:36pt,all:false))
+    show heading: set block(above: pitch - 12pt + pitch / 2, below: pitch - 12pt, sticky: true)
     for el in split(s("body")) {
       if top(el) { chapter += 1; two([CHAPTER #chapter], upper(el.body),source:el) }
       else { el }
@@ -177,8 +177,8 @@
     if k!=none and k>0{let pre=a.slice(0,k);let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()};a=anchor+(a.at(k),)+pre+a.slice(k+1)}
     let count = a.filter(top).len()
     set heading(numbering: none)
-    set par(leading: pitch - 12pt, spacing: pitch - 12pt, first-line-indent: 0pt)
-    show heading: set block(above: pitch - 12pt, below: pitch - 12pt, sticky: true)
+    set par(leading: pitch - 12pt, spacing: pitch - 12pt, first-line-indent: (amount:36pt,all:false))
+    show heading: set block(above: pitch - 12pt + pitch / 2, below: pitch - 12pt, sticky: true)
     if count == 0 { flip(); section([APPENDIX], bold: true); a.join() }
     else {
       let at = 0

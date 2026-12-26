@@ -35,7 +35,13 @@
     let empty = not has(body)
     block(width: w, above: 0pt, below: 0pt, breakable: not empty, height: if empty { h } else { auto },
       stroke: (left: .5pt, right: .5pt, bottom: .5pt), inset: (x: 5.45pt, y: 5.1pt),
-      if empty { guide } else { body })
+      if empty { guide } else {
+        set par(first-line-indent: (amount: 21pt, all: true))
+        show heading: set par(first-line-indent: 0pt)
+        show table.cell: set par(first-line-indent: 0pt)
+        show figure.caption: set par(first-line-indent: 0pt)
+        body
+      })
   }
   let panel(name, body, guide, w, cap-height, body-height) = {
     cap(name, w, cap-height)

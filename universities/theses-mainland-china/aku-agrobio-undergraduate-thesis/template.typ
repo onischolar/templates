@@ -152,8 +152,8 @@
     }
   }
   if q("conclusion"){headline([结论与展望]);slots.conclusion}
-  if slots.bibliography!=none and slots.bibliography!=[]{new();{show heading:it=>block(below:10pt,cen(it.body,n:12pt,f:zh-sans));heading([参考文献],numbering:none)};render-bib(slots.bibliography,size:10.5pt,leading:9.5pt,entry-spacing:9.5pt)}
-  if not blind and q("acknowledgements"){new();{show heading:it=>block(below:10pt,cen(it.body,n:14pt,w:"bold"));heading([致　谢],numbering:none)};set text(font:zh-kai+latin-serif);slots.acknowledgements}
+  if slots.bibliography!=none and slots.bibliography!=[]{new();{show heading:it=>block(width:100%,below:10pt,cen(it.body,n:12pt,f:zh-sans));heading([参考文献],numbering:none)};render-bib(slots.bibliography,size:10.5pt,leading:9.5pt,entry-spacing:9.5pt)}
+  if not blind and q("acknowledgements"){new();{show heading:it=>block(width:100%,below:10pt,cen(it.body,n:14pt,w:"bold"));heading([致　谢],numbering:none)};set text(font:zh-kai+latin-serif);slots.acknowledgements}
   
   if q("appendix"){
     let a=0

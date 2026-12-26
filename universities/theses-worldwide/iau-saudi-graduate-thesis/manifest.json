@@ -1,0 +1,347 @@
+{
+  "id": "iau-saudi-graduate-thesis",
+  "name": {
+    "zh": "伊玛目阿卜杜勒拉赫曼·本·费萨尔大学硕士与博士学位论文",
+    "en": "Imam Abdulrahman Bin Faisal University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于伊玛目阿卜杜勒拉赫曼·本·费萨尔大学硕士与博士学位论文，支持阿拉伯语和英语。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Imam Abdulrahman Bin Faisal University in Arabic and English. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ar-SA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "IAU Deanship of Graduate Studies, General Framework for Writing Dissertations (Form 19-A, 19-B, 17; undated official guide, publicly indexed 2024)",
+    "url": "https://www.iau.edu.sa/sites/default/files/resources/general_framework_for_writing_dissertations_0.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the official degree. Islamic Studies omit the word Philosophy.",
+      "default": "masters",
+      "setup": true,
+      "options": [
+        "masters",
+        "phd",
+        "islamic_phd"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        },
+        "islamic_phd": {
+          "zh": "伊斯兰研究博士",
+          "en": "Doctorate (Islamic Studies)"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "description": "Full thesis or a separate required cover-and-abstract PDF.",
+      "default": "full",
+      "setup": true,
+      "options": [
+        "full",
+        "abstract_ar",
+        "abstract_en"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全文",
+          "en": "Full thesis"
+        },
+        "abstract_ar": {
+          "zh": "阿语摘要独立文件",
+          "en": "Arabic abstract file"
+        },
+        "abstract_en": {
+          "zh": "英文摘要独立文件",
+          "en": "English abstract file"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official Department name.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Subject"
+      },
+      "description": "Official degree specialization.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official college name.",
+      "default": "",
+      "setup": true
+    },
+    "hijri_year": {
+      "type": "string",
+      "label": {
+        "zh": "回历年",
+        "en": "Hijri year"
+      },
+      "description": "Hijri year, e.g. 1447 AH.",
+      "default": "",
+      "setup": true
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "公历年",
+        "en": "Gregorian year"
+      },
+      "description": "Gregorian year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full supervisor name.",
+      "default": "",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Optional co-supervisor name.",
+      "default": "",
+      "setup": false
+    },
+    "approved": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Official defense/approval date, e.g. 22 December 2026.",
+      "default": "",
+      "setup": false
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语题名",
+        "en": "Arabic title"
+      },
+      "description": "Equivalent Arabic title for the separate Arabic abstract file.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Equivalent English title for the separate English abstract file.",
+      "default": "",
+      "setup": false
+    },
+    "author_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语姓名",
+        "en": "Arabic name"
+      },
+      "description": "Candidate’s Arabic full name for the separate abstract file.",
+      "default": "",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English name"
+      },
+      "description": "Candidate’s English full name for the separate abstract file.",
+      "default": "",
+      "setup": false
+    },
+    "department_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语院系",
+        "en": "Arabic department"
+      },
+      "description": "Arabic department name for alternate-language title page.",
+      "default": "",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文院系",
+        "en": "English department"
+      },
+      "description": "English department name for alternate-language title page.",
+      "default": "",
+      "setup": false
+    },
+    "program_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语专业",
+        "en": "Arabic subject"
+      },
+      "description": "Arabic subject for alternate-language title page.",
+      "default": "",
+      "setup": false
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English subject"
+      },
+      "description": "English subject for alternate-language title page.",
+      "default": "",
+      "setup": false
+    },
+    "college_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语学院",
+        "en": "Arabic college"
+      },
+      "description": "Arabic college for alternate-language title page.",
+      "default": "",
+      "setup": false
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学院",
+        "en": "English college"
+      },
+      "description": "English college for alternate-language title page.",
+      "default": "",
+      "setup": false
+    },
+    "keywords_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语关键词",
+        "en": "Arabic keywords"
+      },
+      "description": "Five comma-separated Arabic keywords.",
+      "default": "",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Five comma-separated English keywords.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_1": {
+      "type": "string",
+      "label": {
+        "zh": "委员1",
+        "en": "Member 1"
+      },
+      "description": "Full examination committee member name.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_2": {
+      "type": "string",
+      "label": {
+        "zh": "委员2",
+        "en": "Member 2"
+      },
+      "description": "Full examination committee member name.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_3": {
+      "type": "string",
+      "label": {
+        "zh": "委员3",
+        "en": "Member 3"
+      },
+      "description": "Full examination committee member name.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_4": {
+      "type": "string",
+      "label": {
+        "zh": "委员4",
+        "en": "Member 4"
+      },
+      "description": "Full examination committee member name.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract_ar",
+    "abstract_en",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "emblem"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "supervisor",
+      "co_supervisor",
+      "author_ar",
+      "author_en",
+      "examiner_1",
+      "examiner_2",
+      "examiner_3",
+      "examiner_4"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "emblem"
+    ]
+  }
+}

@@ -84,9 +84,11 @@
   show figure.where(kind:table):set figure(supplement:[Table],numbering:"1")
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:c=>context row([#strong[#c.supplement #c.counter.display(c.numbering)]#if c.body!=[]{[: #c.body]}],a:center,above:5pt,below:5pt,sticky:true)
-  show table:set par(leading:2pt,first-line-indent:0pt,justify:false)
+  show table:set par(leading:2pt,spacing:6pt,first-line-indent:0pt,justify:false)
   show table.cell:set align(left+top)
-  if ok(s("body")){let content-body=s("body")
+  if ok(s("body")){
+    set par(spacing:14pt)
+    let content-body=s("body")
     let unnumbered-parent=false
     for item in content-body.at("children",default:(content-body,)){
       if item.func()==heading{
@@ -99,6 +101,6 @@
    row([REFERENCES],above:7pt,below:5pt,sticky:true)
    render-bib(s("bibliography"),size:11pt,leading:1pt,hanging-indent:.5in,entry-spacing:1pt)
   }
-  if ok(s("appendix")){s("appendix")}
+  if ok(s("appendix")){set par(spacing:14pt);s("appendix")}
  }
 }

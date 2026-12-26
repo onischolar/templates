@@ -1,0 +1,112 @@
+{
+  "id": "msca-postdoctoral-fellowship-part-b",
+  "class": "article",
+  "category": "report",
+  "lang": "en",
+  "name": {
+    "zh": "玛丽·居里博士后基金 MSCA PF Part B",
+    "en": "MSCA Postdoctoral Fellowship Part B"
+  },
+  "description": {
+    "zh": "适用于欧盟玛丽·斯克沃多夫斯卡-居里行动（MSCA）欧洲和全球博士后基金 Part B-1 与 Part B-2。",
+    "en": "For MSCA European and Global Postdoctoral Fellowship proposals, Parts B-1 and B-2."
+  },
+  "reference": {
+    "label": "EU Grants HE MSCA PF Application form V5.0 (27 March 2026), Part B pp39–42",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/temp-form/af/af_he-msca-pf_en.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "abstract",
+    "objectives",
+    "methodology",
+    "supervision-training",
+    "experience-skills",
+    "career-perspectives",
+    "dissemination-exploitation",
+    "expected-impacts",
+    "work-plan",
+    "host-capacity",
+    "body",
+    "appendix",
+    "bibliography",
+    "researcher-cv",
+    "organisation-overview",
+    "organisation-capacity",
+    "additional-ethics",
+    "security-screening",
+    "green-charter",
+    "commitment-letter"
+  ],
+  "params": {
+    "part": {
+      "type": "string",
+      "label": {
+        "zh": "申请书部分",
+        "en": "Part"
+      },
+      "description": "Export B-1 and B-2 separately. B-1 is limited to 10 pages. B-2 covers only the prescribed support materials.",
+      "setup": true,
+      "default": "b1",
+      "options": [
+        "b1",
+        "b2"
+      ],
+      "optionLabels": {
+        "b1": {
+          "zh": "B1 研究计划",
+          "en": "Part B-1"
+        },
+        "b2": {
+          "zh": "B2 支持材料",
+          "en": "Part B-2"
+        }
+      }
+    },
+    "fellowship": {
+      "type": "string",
+      "label": {
+        "zh": "资助类型",
+        "en": "Fellowship"
+      },
+      "description": "Choose Global for the required associated-partner commitment letter. Do not fabricate a signature.",
+      "setup": true,
+      "default": "european",
+      "options": [
+        "european",
+        "global"
+      ],
+      "optionLabels": {
+        "european": {
+          "zh": "欧洲博士后",
+          "en": "European Fellowship"
+        },
+        "global": {
+          "zh": "全球博士后",
+          "en": "Global Fellowship"
+        }
+      }
+    },
+    "call_id": {
+      "type": "string",
+      "label": {
+        "zh": "征集编号",
+        "en": "Call identifier"
+      },
+      "description": "Enter the actual MSCA Funding & Tenders call identifier.",
+      "setup": false,
+      "default": ""
+    },
+    "call_name": {
+      "type": "string",
+      "label": {
+        "zh": "征集名称",
+        "en": "Call name"
+      },
+      "description": "Enter the actual name of the call.",
+      "setup": false,
+      "default": ""
+    }
+  }
+}

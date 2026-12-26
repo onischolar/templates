@@ -61,7 +61,7 @@
  }
  show heading:it=>context{
    let n=if it.numbering==none{[]}else{[#numbering(it.numbering,..counter(heading).at(it.location())) #h(.4em)]}
-   B(T(n+it.body,w:"bold"),above:15.6pt,below:15.6pt,sticky:true)
+   B(T(n+it.body,w:"bold"),above:25.6pt,below:15.6pt,sticky:true)
  }
  show figure.where(kind:image):set figure(supplement:[Fig.])
  show figure.where(kind:table):set figure(supplement:[Table])
@@ -81,13 +81,13 @@
    let e=it.element
    link(e.location(),number(e.location()))
  }else{it}
- if ok(s("body")){s("body")}
+ if ok(s("body")){set par(spacing:21.6pt);s("body")}
  if ok(s("appendix")){
    context ap.update(here())
    counter(heading).update(0)
    set heading(numbering:"A.1.")
    back([Appendix])
-   s("appendix")
+   {set par(spacing:21.6pt);s("appendix")}
  }
  if named and (ok(s("acknowledgements")) or ok(p("funding"))){
    back([Acknowledgements])

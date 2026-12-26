@@ -70,7 +70,7 @@
    link(it.target,[Eq. #numbering(e.numbering,..counter(math.equation).at(e.location()))])
   }else{it}
  }
- slots.body
+ {set par(first-line-indent:(amount:14.2pt,all:true));slots.body}
  if named and (yes(get("acknowledgements")) or yes(get("funding"))){
   head([Acknowledgement])
   if yes(get("acknowledgements")){emph(strong(get("acknowledgements")))}
@@ -82,6 +82,6 @@
  }
  if yes(get("appendix")){
   if get("appendix_labels_provided")!=true{head([Appendix])}
-  get("appendix")
+  {set par(first-line-indent:(amount:14.2pt,all:true));get("appendix")}
  }
 }

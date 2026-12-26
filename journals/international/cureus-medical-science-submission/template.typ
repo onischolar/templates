@@ -86,6 +86,7 @@
   if has("abstract"){heading[Abstract];slots.abstract;parbreak()}
   if get("categories")!=""{[*Categories:* #get("categories")];parbreak()}
   if get("keywords")!=""{[*Keywords:* #get("keywords")];parbreak()}
+  set par(spacing: 11.2pt)
   oni-run-in-headings(slots.at("body", default: []), levels: (4,))
   if has("appendix"){heading[Appendices];oni-run-in-headings(slots.appendix, levels: (4,))}
   if not meta.is_blind and has("author-contributions"){heading[Author contributions];slots.at("author-contributions")}

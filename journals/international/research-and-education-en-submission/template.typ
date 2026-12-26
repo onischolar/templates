@@ -68,7 +68,14 @@
  show table.cell:set align(left+top)
  show table.cell:set par(justify:false,first-line-indent:0pt,leading:4pt)
  show table:set table(inset:5pt,stroke:.45pt)
- if ok(s("body")){s("body")}
+ let prose(c) = {
+   set par(spacing:12pt)
+   show table.cell: set par(spacing:6pt)
+   show figure.caption: set par(spacing:6pt)
+   show footnote.entry: set par(spacing:6pt)
+   c
+ }
+ if ok(s("body")){prose(s("body"))}
  let declaration(label,x)=if ok(x){row(strong(label),above:6pt,below:3pt,sticky:true);x}
  let ack=if blind{none}else{s("acknowledgements")}
  let statements=(
@@ -85,5 +92,5 @@
    for (label,x) in statements{declaration(label,x)}
  }
  if slots.at("bib_entries",default:()).len()>0 or ok(s("bibliography")){heading(level:1)[References];render-bib(s("bibliography"),size:12pt,leading:6pt,hanging-indent:.5in,entry-spacing:6pt)}
- if ok(s("appendix")){s("appendix")}
+ if ok(s("appendix")){prose(s("appendix"))}
 }

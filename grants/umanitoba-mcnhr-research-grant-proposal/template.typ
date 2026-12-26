@@ -4,10 +4,10 @@
   show:oni-academic-defaults
   set page(paper:"us-letter",margin:2cm,header:none,numbering:none)
   set text(font:latin-serif,size:12pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
+  set par(first-line-indent:0pt,leading:2pt,spacing:8pt,justify:false)
   set table(align:left+top)
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set block(above:2pt,below:2pt,sticky:true)
+  show heading:set block(above:8pt,below:2pt,sticky:true)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
   show figure.where(kind:table):it=>context {
@@ -32,7 +32,7 @@
   }).filter(v=>v!="").dedup()
   set document(title:title,author:authors.map(a=>af(a,"name")).filter(v=>v!=""))
   let refs=slots.at("bib_entries",default:()).len()>0 or has("bibliography")
-  let head(h)=block(width:100%,above:8pt,below:4pt,sticky:true,strong(h))
+  let head(h)=block(width:100%,above:8pt,below:2pt,sticky:true,strong(h))
   let section(k,h)={
     head(h)
     if has(k){raw(k);parbreak()}

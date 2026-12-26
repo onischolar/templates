@@ -178,11 +178,14 @@
   show figure: set block(above: 10pt, below: 10pt)
   set table(align: left + top)
   show table.cell: set align(left + top)
-  show table.cell: set par(justify: false, first-line-indent: 0pt)
+  show table.cell: set par(justify: false, first-line-indent: 0pt, spacing: 6pt)
   set math.equation(numbering: "(1)", supplement: [Gleichung])
   show footnote.entry: set text(size: 10pt)
-  show footnote.entry: set par(leading: 3pt)
-  s("body")
+  show footnote.entry: set par(leading: 3pt, spacing: 6pt)
+  {
+    set par(spacing: 15pt)
+    s("body")
+  }
   if has("bibliography") or has("bib_manual") {
     next()
     h0([Literaturverzeichnis])
@@ -203,6 +206,7 @@
     counter(heading).update(0)
     {
       set heading(numbering: "A.1", supplement: [Anhang])
+      set par(spacing: 15pt)
       s("appendix")
     }
   }

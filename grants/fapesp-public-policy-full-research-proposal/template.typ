@@ -19,7 +19,7 @@
   set align(left)
   set heading(numbering: none)
   show heading: set text(size: 12pt, weight: "bold")
-  show heading: set block(sticky: true, above: 8.7pt, below: 8.7pt)
+  show heading: set block(sticky: true, above: 13.7pt, below: 8.7pt)
   set table(align: left + top)
   show table.cell: set par(first-line-indent: 0pt)
   show figure.where(kind: image): set figure(supplement: [Figura])
@@ -32,7 +32,15 @@
     else { set place(clearance: calc.max(line.to-absolute(), place.clearance.to-absolute())); f }
   }
   show figure.caption: c => block(width: 100%, above: 8.7pt, below: 8.7pt, sticky: c.kind == table, align(left, c))
-  let sec(h, k, level: 1) = if has(k) { heading(level: level, h); s(k) }
+  let prose(c) = {
+    set par(first-line-indent: (amount: 1em, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    show footnote.entry: set par(first-line-indent: 0pt)
+    c
+  }
+  let sec(h, k, level: 1) = if has(k) { heading(level: level, h); if k == "graphic-abstract" { s(k) } else { prose(s(k)) } }
   heading[1. Títulos]
   heading(level: 2)[1.1. Descritivo]
   title
@@ -68,7 +76,7 @@
         [#a.name#if u.len() > 0 { [ (#u.join("; "))] }]
         parbreak()
       }
-      if has("research-team") { s("research-team") }
+      if has("research-team") { prose(s("research-team")) }
     }
     sec([b. Responsável e equipe na Instituição Parceira], "partner-team", level: 2)
     sec([c. Participantes das Instituições Associadas e Colaboradores], "collaborators", level: 2)

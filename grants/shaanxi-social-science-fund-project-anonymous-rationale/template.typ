@@ -12,9 +12,16 @@
     foreground:place(top+left,dy:781.4pt,block(width:210mm,context align(center,move(dx:7.2pt,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,str(counter(page).get().first()+1)))))))
   set text(font:zh-serif,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(leading:10.05pt,spacing:10.05pt,justify:true)
+  let prose(c)={
+    set par(first-line-indent: (amount: 2em, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  }
   set heading(numbering:"1.1")
   show heading: set text(font:zh-sans)
-  show heading: set block(above:10.05pt,below:10.05pt,sticky:true)
+  show heading: set block(above:14.05pt,below:10.05pt,sticky:true)
   show figure.where(kind:image): it => context {
     let line=text.size+par.leading
     if it.placement==none {block(above:line,below:line,it)}
@@ -47,7 +54,7 @@
         let val=sl(k)
         let lim=if i==5 {[（限填 10 项）]} else if i==6 {[（限填 15 项）]} else {[]}
         block(above:0pt,below:10.05pt,sticky:has(val),pad(left:16.7pt,number(i)+lim))
-        if has(val) {if k=="bibliography" {render-bib(val)}else{val}}
+        if has(val) {if k=="bibliography" {render-bib(val)}else{prose(val)}}
       }
     }
   }

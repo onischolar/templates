@@ -1,0 +1,242 @@
+{
+  "id": "tampere-university-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "坦佩雷大学工科本科及硕士学位论文",
+    "en": "Tampere University Technical Fields Bachelor's and Master's Thesis"
+  },
+  "description": {
+    "zh": "适用于坦佩雷大学工科本科、硕士学位论文（芬兰语及英语）。OniScholar 社区模板。",
+    "en": "Bachelor's and master's theses in technical fields at Tampere University, in Finnish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Tampere University technical thesis guide v3.1 (2019, current link) and Finnish Word template April 2025; library AI guidance November 2026",
+    "url": "https://opiskelijanopas.tuni.fi/en/tampere-university/studying-0/thesis/masters-thesis-technologyarchitecture"
+  },
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the technical thesis type.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor's"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master's"
+        }
+      },
+      "default": "master"
+    },
+    "thesis_language": {
+      "type": "string",
+      "label": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "description": "Select the primary language.",
+      "setup": true,
+      "options": [
+        "en",
+        "fi"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fi": {
+          "zh": "芬兰语",
+          "en": "Finnish"
+        }
+      },
+      "default": "en"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official faculty name.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Official degree programme.",
+      "setup": true
+    },
+    "examiner": {
+      "type": "string",
+      "label": {
+        "zh": "评审教师",
+        "en": "Examiner"
+      },
+      "description": "Name of the examiner.",
+      "setup": true
+    },
+    "examiner2": {
+      "type": "string",
+      "label": {
+        "zh": "第二评审教师",
+        "en": "Second examiner"
+      },
+      "description": "Name of the second examiner, if required.",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "other_title": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": "Title in the other abstract language.",
+      "setup": false
+    },
+    "turnitin": {
+      "type": "string",
+      "label": {
+        "zh": "查重声明",
+        "en": "Originality check"
+      },
+      "description": "Confirm only after the originality check has been completed.",
+      "setup": false,
+      "options": [
+        "unset",
+        "confirmed"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "confirmed": {
+          "zh": "已确认",
+          "en": "Confirmed"
+        }
+      },
+      "default": "unset"
+    },
+    "ai_used": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "Use of AI"
+      },
+      "description": "Select actual use; describe names, versions, purpose and sections in the ai-disclosure slot.",
+      "setup": false,
+      "options": [
+        "unset",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      },
+      "default": "unset"
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Lists"
+      },
+      "description": "Optional lists of figures and tables.",
+      "setup": false,
+      "options": [
+        "none",
+        "figures",
+        "both"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "figures": {
+          "zh": "图目录",
+          "en": "Figures"
+        },
+        "both": {
+          "zh": "图表目录",
+          "en": "Both"
+        }
+      },
+      "default": "none"
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "University mark"
+      },
+      "description": "If authorised, insert the university mark in the cover-logo slot.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "abstract-fi",
+    "ai-disclosure",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "cover-logo",
+      "acknowledgements"
+    ]
+  }
+}

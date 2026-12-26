@@ -1,0 +1,161 @@
+{
+  "id": "stevens-institute-of-technology-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "史蒂文斯理工学院学位论文",
+    "en": "Stevens Institute of Technology Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于史蒂文斯理工学院硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at Stevens Institute of Technology. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Samuel C. Williams Library Formatting & Submission Guidelines, updated October 2, 2026 and official title-page Word templates",
+    "url": "https://library.stevens.edu/ld.php?content_id=86458128"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Official degree name, e.g. Master of Science or Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Full department name, e.g. Mathematics.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Chairperson"
+      },
+      "description": "Name of the advisory committee chairperson.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full name of thesis or dissertation advisor.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Additional names and roles if applicable, separated by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Four-digit degree year; match the copyright page.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "摘要日期",
+        "en": "Abstract date"
+      },
+      "description": "Full date for the abstract metadata, e.g. December 20, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "ref_title": {
+      "type": "string",
+      "label": {
+        "zh": "书目标题",
+        "en": "References title"
+      },
+      "description": "Choose the title specified by the chosen citation style.",
+      "default": "REFERENCES",
+      "setup": false,
+      "options": [
+        "REFERENCES",
+        "BIBLIOGRAPHY"
+      ],
+      "optionLabels": {
+        "REFERENCES": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "BIBLIOGRAPHY": {
+          "zh": "书目",
+          "en": "Bibliography"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateParams": [
+      "chair",
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "vita",
+      "dedication"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography",
+    "vita"
+  ]
+}

@@ -38,7 +38,6 @@
     set text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
     align(right,counter(page).display("1"))
   })
-  counter(page).update(0)
   set document(title:meta.title,author:aa.map(a=>a.name))
   let first-primary(node) = {
     if node.func() == heading and node.at("depth", default: 1) == 1 { node }

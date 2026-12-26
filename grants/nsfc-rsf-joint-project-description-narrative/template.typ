@@ -3,6 +3,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let size=if meta.at("body_size", default:"12")=="11" {11pt}else{12pt}
   let lead=size*.5
+  let body-leading=size*.15
   set document(title:meta.title,author:())
   set page(paper:"a4",margin:(x:90pt,y:72pt),
     foreground:[
@@ -34,8 +35,14 @@
   for (i,(key,name)) in heads.enumerate() {
     block(width:100%,above:if i==0 {0pt}else{size+2*lead},below:lead,sticky:true,
       text(weight:"bold",size:if i==0 {10.5pt}else{size},hyphenate:false,name))
-    if i==0 and body!=[] {body}
-    if key in slots {slots.at(key)}
+    if i==0 and body!=[] {
+      set par(leading:body-leading,spacing:body-leading+5pt)
+      body
+    }
+    if key in slots {
+      set par(leading:body-leading,spacing:body-leading+5pt)
+      slots.at(key)
+    }
     if key=="references" and "bibliography" in slots {render-bib(slots.bibliography)}
   }
 }

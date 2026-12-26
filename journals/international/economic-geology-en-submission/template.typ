@@ -17,7 +17,8 @@
     let el=it.element
     if it.form=="normal" and el!=none and el.func()==heading and (el.numbering==none){link(it.target,el.body)}else{it}
   }
-  show heading.where(level:1).or(heading.where(level:2)): set block(sticky: true, above: 15.6pt, below: 15.6pt)
+  show heading.where(level:1).or(heading.where(level:2)): set block(sticky: true, above: 21.6pt, below: 15.6pt)
+  show heading.where(level:1).or(heading.where(level:2)): set par(first-line-indent:0pt)
   show heading.where(level: 1): it => align(center, text(size: 12pt, weight: "bold", it))
   show heading.where(level: 2): it => align(left, text(size: 12pt, style: "italic", weight: "regular", it))
   show heading.where(level: 3): it => text(size: 12pt, style: "italic", weight: "regular", it.body) + if it.body.func() == text and it.body.text.ends-with(".") {[ ]} else {[. ]}
@@ -47,7 +48,12 @@
   pagebreak(weak: true)
   if has("abstract") { heading(level: 1)[Abstract]; slot("abstract") }
   if meta.keywords_list.len() > 0 { parbreak(); [*Keywords:* #meta.keywords_list.join("; ")]; parbreak() }
-  oni-run-in-headings(slot("body"),levels:(3,))
+  {
+    set par(spacing:21.6pt,first-line-indent:0pt)
+    show figure.where(kind:image):set par(first-line-indent:0pt,spacing:15.6pt)
+    show footnote.entry:set par(first-line-indent:0pt,spacing:15.6pt)
+    oni-run-in-headings(slot("body"),levels:(3,))
+  }
   if not blind and has("acknowledgements") { heading(level: 1)[Acknowledgments]; slot("acknowledgements") }
   if has("bibliography") { heading(level: 1)[References]; render-bib(slot("bibliography"), hanging-indent: 1em) }
   if has("figure_captions") { pagebreak(weak: true); heading(level: 1)[Figure Captions]; slot("figure_captions") }

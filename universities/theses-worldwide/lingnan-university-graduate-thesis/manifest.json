@@ -1,0 +1,120 @@
+{
+  "id": "lingnan-university-graduate-thesis",
+  "name": {
+    "zh": "嶺南大學碩博士學位論文",
+    "en": "Lingnan University Graduate Thesis"
+  },
+  "description": {
+    "zh": "適用於嶺南大學哲學碩士、哲學博士及授課型博士學位論文。OniScholar 社群範本",
+    "en": "For Lingnan University MPhil, PhD and taught doctoral theses. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Regulations Governing the Format of Theses, revised May 2018 (current SGS link, July 2026 PDF)",
+    "url": "https://www.ln.edu.hk/sgs/f/page/115114/Regulations%20Governing%20the%20Format%20of%20Theses.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "declaration",
+    "approval",
+    "copyright",
+    "plates",
+    "symbols",
+    "abbreviations",
+    "preface",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "glossary",
+    "endnotes",
+    "bibliography",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位類型",
+        "en": "Degree"
+      },
+      "default": "mphil",
+      "setup": true,
+      "options": [
+        "mphil",
+        "phd",
+        "taught-doctorate"
+      ],
+      "optionLabels": {
+        "mphil": {
+          "zh": "哲學碩士",
+          "en": "Master of Philosophy"
+        },
+        "phd": {
+          "zh": "哲學博士",
+          "en": "Doctor of Philosophy"
+        },
+        "taught-doctorate": {
+          "zh": "授課型博士",
+          "en": "Taught doctorate"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "博士學位名稱",
+        "en": "Doctoral degree name"
+      },
+      "description": "For taught doctorates, enter the full approved title, e.g. Doctor of Policy Studies.",
+      "setup": false,
+      "default": ""
+    },
+    "candidate_print": {
+      "type": "string",
+      "label": {
+        "zh": "扉頁姓名",
+        "en": "Title-page name"
+      },
+      "description": "Enter the full name with surname in capitals first, e.g. CHAN Tai Man.",
+      "setup": false,
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year, e.g. 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "default": "double",
+      "options": [
+        "1.5",
+        "double"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "雙倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    }
+  }
+}

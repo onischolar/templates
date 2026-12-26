@@ -44,9 +44,16 @@
   let main=s("body")
   let foundation=s("research-foundation")
   let impact=s("disciplinary-impact")
-  let main-content={block(above:0pt,below:5.1pt,sticky:has(main) or has(refs),limit([（限 5000 字）])); if has(main) {main}; if has(refs) {render-bib(refs)}}
-  let foundation-content={block(above:0pt,below:5.1pt,sticky:has(foundation),limit([（限 1000 字）])); if has(foundation) {foundation}}
-  let impact-content={block(above:0pt,below:5.1pt,sticky:has(impact),limit([（限 1000 字）])); if has(impact) {impact}}
+  let prose(c)={
+    set par(first-line-indent: (amount: 21pt, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  }
+  let main-content={block(above:0pt,below:5.1pt,sticky:has(main) or has(refs),limit([（限 5000 字）])); if has(main) {prose(main)}; if has(refs) {render-bib(refs)}}
+  let foundation-content={block(above:0pt,below:5.1pt,sticky:has(foundation),limit([（限 1000 字）])); if has(foundation) {prose(foundation)}}
+  let impact-content={block(above:0pt,below:5.1pt,sticky:has(impact),limit([（限 1000 字）])); if has(impact) {prose(impact)}}
   context {
     let mh=measure(block(width:387.9pt,main-content)).height+8.8pt
     let fh=measure(block(width:387.9pt,foundation-content)).height+8.8pt

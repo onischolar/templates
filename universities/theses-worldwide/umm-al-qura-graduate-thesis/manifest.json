@@ -1,0 +1,298 @@
+{
+  "id": "umm-al-qura-graduate-thesis",
+  "name": {
+    "zh": "乌姆古拉大学硕士与博士学位论文",
+    "en": "Umm Al-Qura University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于乌姆古拉大学硕士与博士学位论文，支持阿拉伯语和英语。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Umm Al-Qura University in Arabic and English. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ar-SA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UQU Deanship of Postgraduate Studies and Research: Standards of Thesis Printing and Layout (2018, reproduced in June 2026 faculty guide pp.16–17)",
+    "url": "https://uqu.edu.sa/gs/43052"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree for which the thesis is submitted.",
+      "default": "masters",
+      "setup": true,
+      "options": [
+        "masters",
+        "phd"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "description": "Choose 14 or 16 pt, both allowed by the school standard.",
+      "default": "16",
+      "setup": true,
+      "options": [
+        "14",
+        "16"
+      ],
+      "optionLabels": {
+        "14": {
+          "zh": "14 磅",
+          "en": "14 pt"
+        },
+        "16": {
+          "zh": "16 磅",
+          "en": "16 pt"
+        }
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official college name.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialization"
+      },
+      "description": "Official subject or specialization.",
+      "default": "",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "University student number.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor’s full name.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor rank"
+      },
+      "description": "Academic rank or title.",
+      "default": "",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Academic year, e.g. 1447 AH / 2026.",
+      "default": "",
+      "setup": true
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "分卷",
+        "en": "Volume"
+      },
+      "description": "Part or volume number, if the thesis is split.",
+      "default": "",
+      "setup": false
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语题名",
+        "en": "Arabic title"
+      },
+      "description": "Arabic equivalent of the thesis title.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English equivalent of the thesis title.",
+      "default": "",
+      "setup": false
+    },
+    "author_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语姓名",
+        "en": "Arabic name"
+      },
+      "description": "Candidate’s Arabic full name, if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English name"
+      },
+      "description": "Candidate’s English full name, if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "keywords_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语关键词",
+        "en": "Arabic keywords"
+      },
+      "description": "Keywords in Arabic.",
+      "default": "",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Keywords in English.",
+      "default": "",
+      "setup": false
+    },
+    "program_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语专业",
+        "en": "Arabic subject"
+      },
+      "description": "Arabic equivalent of the specialization for the abstract.",
+      "default": "",
+      "setup": false
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English subject"
+      },
+      "description": "English equivalent of the specialization for the abstract.",
+      "default": "",
+      "setup": false
+    },
+    "department_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语院系",
+        "en": "Arabic department"
+      },
+      "description": "Arabic department name.",
+      "default": "",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文院系",
+        "en": "English department"
+      },
+      "description": "English department name.",
+      "default": "",
+      "setup": false
+    },
+    "advisor_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语导师",
+        "en": "Arabic supervisor"
+      },
+      "description": "Supervisor’s Arabic name.",
+      "default": "",
+      "setup": false
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English supervisor"
+      },
+      "description": "Supervisor’s English name.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract_ar",
+    "abstract_en",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "emblem"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "advisor",
+      "advisor_rank",
+      "student_id",
+      "author_ar",
+      "author_en",
+      "advisor_ar",
+      "advisor_en"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "emblem"
+    ]
+  }
+}

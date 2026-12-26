@@ -1,6 +1,6 @@
 # International journals · 国际期刊
 
-379 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
+382 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
 
 | Template | 模板 | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -73,6 +73,7 @@
 | [Bulletin of the Institute of Chinese Literature and Philosophy Submission](bulletin-institute-chinese-literature-philosophy-submission) | 中國文哲研究集刊投稿 | Zotero 中文样式 | [中央研究院現行集刊徵稿須知第6–12條及撰稿格式](https://www.litphil.sinica.edu.tw/main/posts/2764) |
 | [Bulletin of the Institute of History and Philology Submission](bulletin-institute-history-philology-academia-sinica-submission) | 中央研究院歷史語言研究所集刊投稿 | Zotero 中文样式 | [中央研究院史語所現行第96本（2025年）起適用撰稿須知及2026第97本第3分正式刊文](https://www1.ihp.sinica.edu.tw/Publications/Bulletin1) |
 | [Bulletin of the Polish Academy of Sciences: Technical Sciences — Submission](bpa-technical-sciences-word-en-submission) | 《Bulletin of the Polish Academy of Sciences: Technical Sciences》投稿稿 | `ieee` | [BPASTS — Author Guidelines and Word Manuscript Template](https://wydawnictwo.pan.pl/index.php/bpasts/about/submissions) |
+| [Bulletin of the World Health Organization Submission](bulletin-world-health-organization-submission) | 世界卫生组织公报投稿稿 | `vancouver` | [WHO Bulletin Guidelines for contributors, current official web; 2025 published guidance 103:78–80, ICMJE 2026](https://www.who.int/publications/journals/bulletin/contributors/guidelines-for-contributors) |
 | [Cambridge Education Research e-Journal Submission Manuscript](cambridge-education-research-e-journal-en-submission) | Cambridge Education Research e-Journal 投稿论文 | `apa` | [CERJ volume 13 official submission template](https://cerj.educ.cam.ac.uk/submissions/) |
 | [Cancer Research and Treatment Submission](cancer-research-and-treatment-korea-submission) | Cancer Research and Treatment 投稿稿 | `elsevier-vancouver` | [Instructions for Authors, revised December 10, 2026; applicable beginning January 2027 issue](https://www.e-crt.org/file/CRT_instruction_for_authors.pdf) |
 | [Carpathian Journal of Mathematics — Article Submission](carpathian-journal-of-mathematics-en-submission) | Carpathian Journal of Mathematics 投稿稿 | `elsevier-with-titles-alphabetical` | [Carpathian Journal of Mathematics — Manuscript Submission](https://www.carpathian.cunbm.utcluj.ro/manuscript-submission/) |
@@ -273,6 +274,7 @@
 | [Materials Transactions Submission](materials-transactions-japan-submission) | Materials Transactions 投稿稿 | `elsevier-vancouver-no-et-al` | [Materials Transactions official Japanese and English Manuscript Instructions (2025-10-03), shared Word sample](https://jimm.jp/publication/materials-transactions/post.html) |
 | [Mathematics of Operations Research Submission](informs-mor-research-submission) | 《Mathematics of Operations Research》投稿稿 | `elsevier-with-titles-alphabetical` | [INFORMS Mathematics of Operations Research Submission Guidelines and MOR-template](https://pubsonline.informs.org/page/moor/submission-guidelines) |
 | [MDPI Journal Manuscript](mdpi-journal-manuscript) | MDPI 期刊投稿稿 | `multidisciplinary-digital-publishing-institute` | [MDPI official LaTeX manuscript template](https://www.mdpi.com/authors/latex) |
+| [Medical Journal of Australia Submission](medical-journal-of-australia-submission) | 澳大利亚医学杂志 MJA 投稿稿 | `elsevier-vancouver-no-et-al` | [MJA Instructions for Authors, detailed guidelines, December 2026 Research Exchange transition](https://www.mja.com.au/journal/instructions-authors-reviewers) |
 | [MELTA English Teacher / MaJER English Manuscript](melta-english-teacher-majer-en-submission) | MELTA《The English Teacher》《MaJER》英文投稿 | `apa` | [MELTA 现行共用投稿规范与官方模板](https://meltajournals.com/index.php/majer/about/submissions) |
 | [Metalurgija](metalurgija-en-submission) | Metalurgija | `ieee` | [Metalurgija official author instructions and manuscript template](https://metalurgija-journal.com/guides-for-authors/) |
 | [MICCAI 2026 Submission](miccai-2026-lncs) | MICCAI 2026 投稿稿 | `springer-lecture-notes-in-computer-science-alphabetical` | [MICCAI 2026 official author template and guidelines](https://www.miccai2026.org/en/PAPER-SUBMISSION-GUIDELINES.html) |
@@ -285,7 +287,7 @@
 | [Nature Communications Article Initial Submission](nature-communications-article-initial) | 《Nature Communications》研究论文初投稿 | `nature` | [Nature Communications formatting instructions and submission guide](https://www.nature.com/ncomms/submit/how-to-submit) |
 | [NBER Working Paper](nber-working-paper) | NBER 工作论文 | `apa` | [NBER Working Papers, disclosure policy and issued working paper 35027 (2026)](https://www.nber.org/papers) |
 | [NCCU Journal of Public Administration Submission](nccu-journal-of-public-administration-zh-submission) | 公共行政學報投稿 | Zotero 中文样式 | [政治大學《公共行政學報》2026投稿須知、2023年5月協同格式](https://pa.nccu.edu.tw/PageDoc/Detail?fid=2496&id=570) |
-| [NCCU Law Review Submission](nccu-law-review-submission) | 政大法學評論投稿論文 | `chicago-notes-bibliography` | [政大法學評論現行徵稿規則（元照官方授權刊物）及政大法學院註解範式](https://lawdata.com.tw/tw/editor.aspx?no=357&type=1) |
+| [NCCU Law Review Submission](nccu-law-review-submission) | 政大法學評論投稿論文 | Zotero 中文样式 | [政大法學評論現行徵稿規則（元照官方授權刊物）及政大法學院註解範式](https://lawdata.com.tw/tw/editor.aspx?no=357&type=1) |
 | [NEJM Original Article Initial Submission](nejm-original-article-initial) | 《新英格兰医学杂志》原创研究论文初投稿 | `the-new-england-journal-of-medicine` | [NEJM New Manuscripts and Article Types](https://www.nejm.org/author-center/new-manuscripts) |
 | [New Zealand Journal of Forestry Science Research Article](new-zealand-journal-of-forestry-science-en-research-submission) | New Zealand Journal of Forestry Science 研究论文投稿稿 | Zotero 中文样式 | [New Zealand Journal of Forestry Science author guidelines and manuscript template](https://nzjforestryscience.nz/index.php/nzjfs/about/submissions) |
 | [NTU Social Work Review Submission](ntu-social-work-review-tw-submission) | 臺大社會工作學刊投稿論文 | Zotero 中文样式 | [臺大社會工作學刊2026年3月17日修訂徵稿簡則及撰寫體例（3月18日起適用）](https://ntusw.ntu.edu.tw/zh_tw/publicatoions_0/publicatoions_01/publicatoions_2) |
@@ -331,6 +333,7 @@
 | [Richtmann Journals Research Submission](richtmann-journals-en-research-submission) | Richtmann 期刊英文投稿稿 | `apa` | [Richtmann Journal of Educational and Social Research Submission Guidelines](https://www.richtmann.org/journal/index.php/jesr/about/submissions) |
 | [Rockefeller University Press Journals Submission](rockefeller-university-press-journals-submission) | Rockefeller University Press 期刊投稿稿 | `the-rockefeller-university-press` | [RUP JCB/JEM/JGP Submission Guidelines and Reference Guidelines, current December 2026](https://rupress.org/jcb/pages/submission-guidelines) |
 | [Royal Society of Chemistry Article Manuscript](rsc-article-submission) | 英国皇家化学会期刊研究论文投稿稿 | `royal-society-of-chemistry` | [Royal Society of Chemistry Article templates](https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/article-templates) |
+| [RSNA Radiology Journals Submission](rsna-radiology-journals-submission) | RSNA 放射学四刊投稿稿 | `radiology` | [RSNA December 2026 Editorial Manager current Publication Instructions for Authors, four journals](https://pubs.rsna.org/page/radiology/author-instructions) |
 | [Sage A4 Two-column Submission (Harvard)](sage-a4-harvard-submission) | Sage A4 双栏投稿（Harvard） | `sage-harvard` | [Sage Author Gateway and official Sage class guide](https://www.sagepub.com/journals/information-for-authors/preparing-your-manuscript) |
 | [Science Advances Research Article Initial Submission](science-advances-research-article-initial) | 《Science Advances》研究论文初投稿 | `science` | [Science Advances initial manuscript and supplement instructions](https://www.science.org/content/page/science-advances-information-authors) |
 | [Science Research Article Submission](science-research-article-submission) | 《Science》研究论文投稿稿 | `science` | [AAAS Science-family LaTeX manuscript template](https://www.overleaf.com/latex/templates/latex-template-for-science-family-journals/kjytmmfyxthd) |

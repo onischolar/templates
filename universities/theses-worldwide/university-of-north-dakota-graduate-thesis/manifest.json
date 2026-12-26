@@ -1,0 +1,196 @@
+{
+  "id": "university-of-north-dakota-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "北达科他大学学位论文",
+    "en": "University of North Dakota Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于北达科他大学硕士和博士论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at the University of North Dakota. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UND Thesis and Dissertation Manual updated October 2026; WCAG accessibility provisions effective May 2027; official Word model",
+    "url": "https://und.edu/academics/graduate-school/_files/docs/thesis-dissertation-manual.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Select degree. From May 2027, supply all visual alt/long descriptions in the accessibility slot.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master's thesis"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Full degree name, e.g. Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Full name of the department.",
+      "default": "",
+      "setup": true
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Previous degrees"
+      },
+      "description": "Previous degree, university and year; separate each degree with a semicolon.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月份",
+        "en": "Graduation month"
+      },
+      "description": "Graduation month, not commencement date.",
+      "default": "December",
+      "setup": true,
+      "options": [
+        "May",
+        "August",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "5月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "8月",
+          "en": "August"
+        },
+        "December": {
+          "zh": "12月",
+          "en": "December"
+        }
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Graduation year, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include optional copyright notice.",
+      "default": "no",
+      "setup": false,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不包含",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "包含",
+          "en": "Yes"
+        }
+      }
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Name only, no academic title or degree.",
+      "default": "",
+      "setup": false
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names only, separated by semicolons. Add actual approved statement in the approval slot; no signatures.",
+      "default": "",
+      "setup": false
+    },
+    "permission_date": {
+      "type": "string",
+      "label": {
+        "zh": "授权日期",
+        "en": "Permission date"
+      },
+      "description": "Date of your permission statement; supply the required permission text in its slot.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateParams": [
+      "previous_degrees",
+      "committee_chair",
+      "committee_members",
+      "permission_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "permission",
+      "acknowledgements",
+      "dedication",
+      "ai-disclosure"
+    ]
+  },
+  "slotOrder": [
+    "approval",
+    "permission",
+    "acknowledgements",
+    "ai-disclosure",
+    "dedication",
+    "abstract",
+    "body",
+    "bibliography",
+    "accessibility",
+    "appendix"
+  ]
+}

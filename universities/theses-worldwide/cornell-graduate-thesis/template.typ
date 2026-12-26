@@ -146,6 +146,12 @@
   set page(numbering: "1")
   counter(page).update(1)
   {
+    set par(first-line-indent:(amount:36pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show footnote.entry:set par(first-line-indent:0pt)
+    show quote.where(block:true):set par(first-line-indent:0pt)
     set heading(numbering: (..ns) => {
       let n = ns.pos()
       if n.len() == 1 { [CHAPTER #n.first()] } else { numbering("1.1", ..n) }

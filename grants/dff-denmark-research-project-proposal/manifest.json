@@ -1,0 +1,51 @@
+{
+  "id": "dff-denmark-research-project-proposal",
+  "class": "article",
+  "category": "report",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "丹麦独立研究基金科研项目说明",
+    "en": "Independent Research Fund Denmark Project Description"
+  },
+  "description": {
+    "zh": "适用于丹麦独立研究基金 DFF 科研项目申请说明与单独参考文献附件。",
+    "en": "Project description and separate references appendix for Independent Research Fund Denmark (DFF) research applications."
+  },
+  "reference": {
+    "label": "DFF project description B10 template v2, current 2027 application guidance",
+    "url": "https://dff.dk/en/apply-for-funding/see-what-you-can-apply-for/templates-for-your-application/"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Export project description first, then choose References and export the separate PDF. Omit abstracts and external links.",
+      "options": [
+        "proposal",
+        "references"
+      ],
+      "optionLabels": {
+        "proposal": {
+          "zh": "科研正文",
+          "en": "Project description"
+        },
+        "references": {
+          "zh": "参考文献附件",
+          "en": "References appendix"
+        }
+      },
+      "default": "proposal",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "body",
+    "appendix",
+    "bibliography"
+  ]
+}

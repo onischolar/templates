@@ -51,7 +51,11 @@
           if nm not in ("",none){block(width:100%,above:0pt,below:0pt,[#nm#if org.len()>0{[ · #org.join("; ")]}])}
         }
       }
-      if present{get(k)}
+      if present{
+        set par(first-line-indent:(amount:24pt,all:false))
+        show heading:set block(above:24pt)
+        get(k)
+      }
     }
   }
   let has-budget=has("personnel-budget") or has("project-budget") or total not in (none,"")

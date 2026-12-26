@@ -18,6 +18,13 @@
   }
   let label(t)=block(width:100%,above:0pt,below:15.6pt,sticky:true,text(weight:"bold",t))
   let inset(c)=pad(left:18pt,c)
+  let prose(c)={
+    set par(first-line-indent:(amount:18pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table:set par(first-line-indent:0pt)
+    c
+  }
   let body=slots.at("body",default:[])
   label("4. Project Objective(s):")
   inset([
@@ -34,14 +41,14 @@
   label("5. Proposed Outline of Research Plan and Methodology:")
   inset([
     #block(width:100%,above:0pt,below:1.8pt,sticky:true)[Please summarise the nature of the research project and the approach to be undertaken.]
-    #if body!=[] {body}
-    #if "research-plan" in slots {slots.at("research-plan")}
+    #if body!=[] {prose(body)}
+    #if "research-plan" in slots {prose(slots.at("research-plan"))}
     #if "bibliography" in slots {render-bib(slots.bibliography)}
   ])
   v(70.8pt)
   label("6. Brief Plan for Collaboration:")
   inset([
     #block(width:100%,above:0pt,below:1.8pt,sticky:true)[Please indicate the role(s) and specific tasks the Hong Kong and the Chinese Mainland collaborators are each responsible for.]
-    #if "collaboration" in slots {slots.at("collaboration")}
+    #if "collaboration" in slots {prose(slots.at("collaboration"))}
   ])
 }

@@ -1,0 +1,196 @@
+{
+  "id": "rochester-institute-of-technology-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "罗切斯特理工学院学位论文",
+    "en": "Rochester Institute of Technology Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于罗切斯特理工学院标准硕士学位论文及博士学位论文。OniScholar 社区模板。",
+    "en": "For standard master’s theses and doctoral dissertations at Rochester Institute of Technology. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "RIT Graduate School ProQuest submission guidelines and official samples, central InfoGuide updated October 28, 2026",
+    "url": "https://infoguides.rit.edu/ld.php?content_id=34957454"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "chicago-author-date",
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "ai-disclosure",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select a master’s thesis or doctoral dissertation.",
+      "default": "PhD",
+      "setup": true,
+      "options": [
+        "Master",
+        "PhD"
+      ],
+      "optionLabels": {
+        "Master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "PhD": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Degree name"
+      },
+      "description": "Enter the degree and discipline, for example Master of Science in Bioinformatics.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Enter the full official college name.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the department or school name if applicable.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the approved month and year, for example May 2026.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Enter one member per line as Name, academic title or role. Put the chair or advisor first.",
+      "default": "",
+      "setup": false
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校区",
+        "en": "Campus"
+      },
+      "description": "Enter a global campus designation if applicable; leave blank for the main campus.",
+      "default": "",
+      "setup": false
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body line spacing"
+      },
+      "description": "Choose 1.5 or double spacing as allowed by the central FAQ.",
+      "default": "double",
+      "setup": true,
+      "options": [
+        "double",
+        "onehalf"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      }
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Arial follows the official cover/abstract samples; Times is also permitted for the body.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "sans": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export content"
+      },
+      "description": "Export the complete manuscript or the separate confidential committee signature sheet for manual signing.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "signature"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "完整论文",
+          "en": "Manuscript"
+        },
+        "signature": {
+          "zh": "独立签字页",
+          "en": "Supplemental signature sheet"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

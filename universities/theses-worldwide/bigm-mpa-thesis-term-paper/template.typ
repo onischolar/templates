@@ -71,14 +71,17 @@
     pagebreak(weak: true)
     block(width: 100%, sticky: true, above: 0pt, below: 10.14pt, strong(it))
   }
-  show heading.where(level: 2): set block(above: 10.14pt, below: 10.14pt, sticky: true)
-  show heading.where(level: 3): set block(above: 10.14pt, below: 10.14pt, sticky: true)
+  show heading.where(level: 2): set block(above: 19.14pt, below: 10.14pt, sticky: true)
+  show heading.where(level: 3): set block(above: 19.14pt, below: 10.14pt, sticky: true)
   set figure(gap: 6pt)
   show figure.caption: set text(size: 12pt)
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: image): set figure.caption(position: bottom)
   show table.cell: set par(justify: false, leading: 3pt, spacing: 3pt)
-  if present(s("body")) { s("body") }
+  if present(s("body")) {
+    set par(spacing: 19.14pt)
+    s("body")
+  }
   if present(s("bibliography")) {
     start-page()
     heading(outlined: true, numbering: none, [References])

@@ -70,7 +70,7 @@
   set heading(numbering:(..ns)=>numbering("1.",..ns))
   show heading:hd=>context{
    let label=if hd.level<=3 and hd.numbering!=none{[#counter(heading).display(hd.numbering) ]}else{[]}
-   row(label+hd.body,above:if hd.level==1{10pt}else{6pt},below:3pt,sticky:true)
+   row(label+hd.body,above:15.6pt,below:15.6pt,sticky:true)
   }
   show figure:set par.line(numbering:none)
   show table:set par.line(numbering:none)
@@ -89,8 +89,15 @@
   show table:set text(size:11pt)
   show table:set par(first-line-indent:0pt,leading:1.1pt,justify:false)
   show table.cell:set align(left+top)
-  if ok(s("body")){s("body")}
-  if ok(s("appendix")){heading(level:1,numbering:none,outlined:false,[Appendix]);s("appendix")}
+  let prose(c) = {
+   set par(leading:3pt,spacing:3pt,first-line-indent:(amount:17pt,all:true))
+   show footnote.entry:set par(first-line-indent:0pt)
+   show figure:set par(first-line-indent:0pt)
+   show table.cell:set par(first-line-indent:0pt)
+   c
+  }
+  if ok(s("body")){prose(s("body"))}
+  if ok(s("appendix")){heading(level:1,numbering:none,outlined:false,[Appendix]);prose(s("appendix"))}
   if ok(s("bibliography")){
    heading(level:1,numbering:none,outlined:false,[References])
    render-bib(s("bibliography"),size:12pt,leading:1pt,hanging-indent:.5in,entry-spacing:1pt)

@@ -1,0 +1,235 @@
+{
+  "id": "portsmouth-graduate-thesis",
+  "name": {
+    "zh": "朴茨茅斯大学研究型学位论文",
+    "en": "University of Portsmouth Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于朴茨茅斯大学研究型硕士和博士学位论文，包括传统及编制式论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Portsmouth, including traditional and compilation-style theses. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Research Degrees Operational Handbook Edition 11 (October 2026), §13.6(f), pp.54–56; Compilation Style Guidance v4.3 September 2025",
+    "url": "https://guidelines.docstore.port.ac.uk/ResearchDegreeOperationalHandbook.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "covid-impact",
+    "ai-disclosure",
+    "declaration",
+    "abbreviations",
+    "acknowledgements",
+    "dedication",
+    "publications",
+    "contribution",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose your registered research degree.",
+      "setup": true,
+      "default": "phd",
+      "options": [
+        "phd",
+        "mphil",
+        "md",
+        "professional"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "md": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "professional": {
+          "zh": "专业博士",
+          "en": "Professional doctorate"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Award title"
+      },
+      "description": "Exact registered professional doctorate title.",
+      "setup": false,
+      "default": ""
+    },
+    "thesis_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Choose traditional thesis or approved compilation-style thesis.",
+      "setup": true,
+      "default": "monograph",
+      "options": [
+        "monograph",
+        "compilation",
+        "publication"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "传统论文",
+          "en": "Traditional thesis"
+        },
+        "compilation": {
+          "zh": "编制式论文",
+          "en": "Compilation-style thesis"
+        },
+        "publication": {
+          "zh": "发表成果评论",
+          "en": "PhD by publication commentary"
+        }
+      }
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作单位",
+        "en": "Collaborative institution"
+      },
+      "description": "Name of collaborative establishment, where applicable.",
+      "setup": false,
+      "default": ""
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of thesis submission.",
+      "setup": true,
+      "default": ""
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double spacing; quotations and notes use single spacing.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 spacing"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double spacing"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose a recommended font; similar installed fonts are used if unavailable.",
+      "setup": true,
+      "default": "arial",
+      "options": [
+        "arial",
+        "calibri"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Actual thesis word count according to the current university exclusions.",
+      "setup": false,
+      "default": ""
+    },
+    "declaration": {
+      "type": "string",
+      "label": {
+        "zh": "声明",
+        "en": "Declaration"
+      },
+      "description": "Paste the exact approved declaration from the handbook, p. 56.",
+      "setup": false,
+      "default": ""
+    },
+    "bib_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Use the heading required by your chosen reference style.",
+      "setup": false,
+      "default": "references",
+      "options": [
+        "references",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "declaration",
+      "word_count"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "dedication",
+      "publications",
+      "contribution"
+    ]
+  }
+}

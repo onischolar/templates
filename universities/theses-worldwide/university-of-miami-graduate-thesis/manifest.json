@@ -1,0 +1,251 @@
+{
+  "id": "university-of-miami-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "迈阿密大学学位论文",
+    "en": "University of Miami Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于迈阿密大学研究生院硕士论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Miami Graduate School master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Miami Graduate School, Organization and Formatting of the Final ETD, revision September 9, 2026 and August 13, 2026 Word templates",
+    "url": "https://www.grad.miami.edu/_assets/pdf/etd-organization-formatting-9-9-26.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "illustrations",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the degree corresponding to the Graduate School title and signature page.",
+      "default": "phd",
+      "setup": true,
+      "options": [
+        "ma",
+        "ms",
+        "phd",
+        "edd"
+      ],
+      "optionLabels": {
+        "ma": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "ms": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Full degree title if different from the selected degree.",
+      "default": "",
+      "setup": false
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Program name for the abstract, e.g. History.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Award date"
+      },
+      "description": "Award month and year without a comma, e.g. December 2026.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Name and academic degree as it appears on the signature page.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor title"
+      },
+      "description": "Full academic title, e.g. Professor of Education.",
+      "default": "",
+      "setup": false
+    },
+    "abstract_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "摘要导师",
+        "en": "Abstract supervisor"
+      },
+      "description": "Name used in the abstract heading, e.g. Professor Morgan Lee.",
+      "default": "",
+      "setup": false
+    },
+    "committee_one": {
+      "type": "string",
+      "label": {
+        "zh": "委员一",
+        "en": "Committee member 1"
+      },
+      "description": "Name and degree; do not add role titles or honorifics.",
+      "default": "",
+      "setup": false
+    },
+    "committee_one_title": {
+      "type": "string",
+      "label": {
+        "zh": "委员一职称",
+        "en": "Member 1 title"
+      },
+      "description": "Full academic title.",
+      "default": "",
+      "setup": false
+    },
+    "committee_two": {
+      "type": "string",
+      "label": {
+        "zh": "委员二",
+        "en": "Committee member 2"
+      },
+      "description": "Name and degree, when required by your selected degree.",
+      "default": "",
+      "setup": false
+    },
+    "committee_two_title": {
+      "type": "string",
+      "label": {
+        "zh": "委员二职称",
+        "en": "Member 2 title"
+      },
+      "description": "Full academic title.",
+      "default": "",
+      "setup": false
+    },
+    "external_member": {
+      "type": "string",
+      "label": {
+        "zh": "校外委员",
+        "en": "Outside member"
+      },
+      "description": "Name and degree of the outside member.",
+      "default": "",
+      "setup": false
+    },
+    "external_title": {
+      "type": "string",
+      "label": {
+        "zh": "校外委员职称",
+        "en": "Outside member title"
+      },
+      "description": "Full academic title and institution, if outside University of Miami.",
+      "default": "",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate School dean"
+      },
+      "description": "Current dean’s name and academic degree, as required on the signature page.",
+      "default": "",
+      "setup": false
+    },
+    "dean_title": {
+      "type": "string",
+      "label": {
+        "zh": "院长职称",
+        "en": "Dean title"
+      },
+      "description": "Current academic title, e.g. Dean of the Graduate School.",
+      "default": "Dean of the Graduate School",
+      "setup": false
+    },
+    "abstract_name": {
+      "type": "string",
+      "label": {
+        "zh": "摘要姓名",
+        "en": "Abstract name"
+      },
+      "description": "Surname first, followed by given names; uppercase is applied automatically.",
+      "default": "",
+      "setup": false
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Approved Graduate School typeface; remains consistent throughout.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans",
+        "mono"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "sans": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "mono": {
+          "zh": "Courier New",
+          "en": "Courier New"
+        }
+      }
+    }
+  }
+}

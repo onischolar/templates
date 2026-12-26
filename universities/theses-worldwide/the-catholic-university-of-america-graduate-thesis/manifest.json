@@ -1,0 +1,288 @@
+{
+  "id": "the-catholic-university-of-america-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "美国天主教大学学位论文",
+    "en": "The Catholic University of America Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于美国天主教大学硕士、教会特许学位及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s, licentiate and doctoral theses and dissertations at The Catholic University of America. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Master’s and Licentiate Thesis Handbook and Doctoral Dissertation Handbook, 15th editions",
+    "url": "https://graduate-studies.catholic.edu/doctoral/doctoral-dissertation-handbook-15th-edition1.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Use the handbook designation for the degree.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "licentiate",
+        "dissertation",
+        "treatise",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "licentiate": {
+          "zh": "特许学位论文",
+          "en": "Licentiate thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "treatise": {
+          "zh": "博士专论",
+          "en": "Treatise"
+        },
+        "project": {
+          "zh": "循证项目",
+          "en": "Evidence-based project"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Official department name without “Department of”, e.g. History.",
+      "default": "",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Official school name without “School of”, e.g. Arts and Sciences.",
+      "default": "",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title, e.g. Master of Arts or Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "degree_abbr": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Degree abbreviation used after your recorded name, e.g. Ph.D.",
+      "default": "",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree field"
+      },
+      "description": "Field of study used in the approval statement.",
+      "default": "",
+      "setup": true
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Director"
+      },
+      "description": "Director’s full name and degree, e.g. Jane Example, Ph.D.",
+      "default": "",
+      "setup": true
+    },
+    "readers": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Readers"
+      },
+      "description": "Names with degrees, separated by semicolons. One for thesis, two or more for dissertation.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Degree year"
+      },
+      "description": "Year degree is conferred; fall graduates use the following January year.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权",
+        "en": "Copyright"
+      },
+      "description": "Print optional copyright statement on the title page.",
+      "default": "no",
+      "setup": true,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不印",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "印出",
+          "en": "Print"
+        }
+      }
+    },
+    "top_folio": {
+      "type": "string",
+      "label": {
+        "zh": "正文页码",
+        "en": "Text-page folio"
+      },
+      "description": "Choose the running page number location; chapter openings remain bottom-centered.",
+      "default": "right",
+      "setup": false,
+      "options": [
+        "right",
+        "center"
+      ],
+      "optionLabels": {
+        "right": {
+          "zh": "右上",
+          "en": "Top right"
+        },
+        "center": {
+          "zh": "上中",
+          "en": "Top center"
+        }
+      }
+    },
+    "footnotes": {
+      "type": "string",
+      "label": {
+        "zh": "脚注编号",
+        "en": "Footnote numbering"
+      },
+      "description": "Choose chapter numbering if the thesis has more than 100 footnotes.",
+      "default": "continuous",
+      "setup": false,
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        }
+      }
+    },
+    "chapter_number": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Chapter numbering"
+      },
+      "description": "Use according to your discipline’s heading style.",
+      "default": "numbered",
+      "setup": false,
+      "options": [
+        "numbered",
+        "none"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "none": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      }
+    },
+    "refs_title": {
+      "type": "string",
+      "label": {
+        "zh": "书目标题",
+        "en": "Bibliography title"
+      },
+      "description": "Choose the heading in the discipline style.",
+      "default": "Bibliography",
+      "setup": false,
+      "options": [
+        "Bibliography",
+        "References"
+      ],
+      "optionLabels": {
+        "Bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateParams": [
+      "director",
+      "readers"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "approval"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "approval",
+    "dedication",
+    "epigraph",
+    "acknowledgements",
+    "abbreviations",
+    "foreword",
+    "preface",
+    "body",
+    "appendix",
+    "glossary",
+    "bibliography",
+    "permissions",
+    "addenda"
+  ]
+}

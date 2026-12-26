@@ -68,7 +68,7 @@
       small([Chapter #counter(heading).display("1")],after:25pt)
       small(upper(x.body),after:33pt)
     }else{
-      block(width:100%,above:13pt,below:13pt,sticky:true,{
+      block(width:100%,above:if x.level>1 and x.numbering!=none{33pt}else{13pt},below:if x.level>1 and x.numbering!=none{33pt}else{13pt},sticky:true,{
         set par(first-line-indent:0pt,leading:13pt,spacing:13pt)
         align(if x.level==1{center}else{left},x)
       })
@@ -186,6 +186,7 @@
     set table(align:left+top)
     show table.cell:set par(first-line-indent:0pt,leading:1.5pt,spacing:1.5pt)
     if ok(s("body")){
+      set par(spacing:33pt)
       set heading(supplement:[Chapter],numbering:(..n)=>if n.pos().len()==1{numbering("1.",..n.pos())}else{numbering("1.1",..n.pos())})
       counter(heading).update(0)
       s("body")

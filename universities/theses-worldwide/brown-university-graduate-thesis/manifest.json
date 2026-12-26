@@ -1,0 +1,202 @@
+{
+  "id": "brown-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "布朗大学学位论文",
+    "en": "Brown University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于布朗大学研究生院硕士与博士学位论文及独立摘要。OniScholar 社区模板。",
+    "en": "For Brown University Graduate School theses and dissertations, including the separate abstract. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Brown University Graduate School, current Dissertation Guidelines and Master’s Thesis Guidelines with linked sample pages (accessed December 2026)",
+    "url": "https://graduateschool.brown.edu/academics/rules-regulations/dissertation-guidelines"
+  },
+  "slotOrder": [
+    "abstract",
+    "vita",
+    "preface",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "description": "Select master’s or doctoral degree manuscript.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出内容",
+        "en": "Output"
+      },
+      "description": "Abstract is submitted separately and not included in the manuscript or contents.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "学位论文",
+          "en": "Manuscript"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department or program name, e.g. English.",
+      "default": "",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Official degree title, e.g. Doctor of Philosophy or Master of Arts.",
+      "default": "",
+      "setup": true
+    },
+    "degree_abbr": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Official abbreviation, e.g. Ph.D., A.M., or Sc.M., for the separate abstract.",
+      "default": "",
+      "setup": false
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Month"
+      },
+      "description": "Official degree conferral month.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Year"
+      },
+      "description": "Four-digit degree conferral year.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Prior degrees"
+      },
+      "description": "Degree, institution and year; one per line.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Full legal name of dissertation director or thesis advisor.",
+      "default": "",
+      "setup": true
+    },
+    "readers": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Readers"
+      },
+      "description": "Names of dissertation readers on separate lines; not used for a master’s thesis.",
+      "default": "",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "description": "Full name of the dean of the Graduate School; signature line remains unsigned.",
+      "default": "",
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Official 10, 11, or 12 point font options.",
+      "default": "12",
+      "setup": false,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    }
+  }
+}

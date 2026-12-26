@@ -101,6 +101,8 @@
     if meta.at("keywords", default:"") != "" { parbreak(); [*Key Words:* #meta.keywords]; parbreak() }
     pagebreak()
   }
+  set par(spacing: 20.4pt)
+  show heading: set block(above: 20.4pt, below: 14.4pt, sticky: true)
   if "clinical-perspective" in slots { heading[Clinical Perspective]; slots.at("clinical-perspective") }
   if "abbreviations" in slots { heading[Non-standard Abbreviations and Acronyms]; slots.abbreviations }
   slots.at("body", default: [])

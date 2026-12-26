@@ -96,7 +96,10 @@
   pagebreak(weak: true)
   set page(numbering: "1")
   counter(page).update(1)
-  slots.body
+  {
+    set par(spacing:lead + (lead + 12pt) / 2)
+    slots.body
+  }
   if "appendix" in slots { sect(primary("附錄", "Appendices"), slots.appendix) }
   if slots.at("bibliography",default:none) not in (none,[]) and "bibliography" in slots { sect(primary("參考文獻", "Bibliography"), {
     set par(leading: 0pt)

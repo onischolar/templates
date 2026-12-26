@@ -26,20 +26,27 @@
     block(width: 100%, sticky: c.kind == table, align(left, c))
   } else { c }
   show link: it => it.body
+  let prose(c) = {
+    set par(spacing: 7.65pt)
+    show table.cell: set par(spacing: 2.65pt)
+    show figure.caption: set par(spacing: 2.65pt)
+    show footnote.entry: set par(spacing: 2.65pt)
+    c
+  }
   heading[A: Project title]
   title
   heading[B: In a nutshell]
-  s("abstract")
+  prose(s("abstract"))
   heading[C: Research idea and context]
-  s("background")
+  prose(s("background"))
   heading[D: Proposed method of solution or concept]
-  s("body")
+  prose(s("body"))
   heading[E: Major gains and obstacles]
-  s("gains-obstacles")
+  prose(s("gains-obstacles"))
   heading[F: Appropriateness]
-  s("appropriateness")
+  prose(s("appropriateness"))
   heading[G: Probable objections]
-  s("objections")
+  prose(s("objections"))
   heading[H: References]
   if (slots.at("bibliography", default: none) not in (none, [], [ ])) {
     render-bib(s("bibliography"), size: 12pt, leading: 2.65pt, entry-spacing: 2.65pt)

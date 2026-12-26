@@ -109,15 +109,15 @@
  set page(numbering:"i",footer:folio("i"),footer-descent:21.5pt)
  counter(page).update(if dedicate {4}else{3})
  if named and has("acknowledgements"){part([ACKNOWLEDGEMENTS],s("acknowledgements"))}
- let ol(target:heading.where(outlined:true),depth:4)={
+ let ol(target:heading.where(outlined:true),depth:4,toc:false)={
   show outline.entry:it=>{
    let e=it.element
    let row=if it.level==1 and e.func()==heading and e.numbering!=none{upper(it)}else{it}
-   block(above:0pt,below:if it.level==1{13.8pt}else{1.8pt},breakable:false,single(row))
+   block(above:if toc and it.level==1 {15.6pt}else{0pt},below:if toc {1.8pt}else if it.level==1{13.8pt}else{1.8pt},breakable:false,single(row))
   }
   outline(title:none,target:target,depth:depth,indent:18pt)
  }
- part([TABLE OF CONTENTS],ol(),listed:false,gap:15.6pt)
+ part([TABLE OF CONTENTS],ol(toc:true),listed:false,gap:15.6pt)
  context{
   let tabs=figure.where(kind:table)
   let imgs=figure.where(kind:image)

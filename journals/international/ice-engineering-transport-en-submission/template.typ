@@ -57,6 +57,7 @@
         [#metadata((is-table:(f.kind==table or f.body.func()==table), num:n, body:f.body, caption:c)) <ice-exhibit>]
       }
       show table:t=>[#metadata((is-table:true,num:[],body:t,caption:[])) <ice-exhibit>]
+      set par(spacing:lead+6pt)
       slots.body
       if has(appendix){band("Appendix");appendix;parbreak()}
     }

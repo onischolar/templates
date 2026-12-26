@@ -28,7 +28,10 @@
     block(sticky:has(val(k)),width:100%,below:12pt,text(hint))
     block(width:if k=="methods"{475.8pt}else{487.3pt},height:if has(val(k)){auto}else{41.9pt},
       stroke:.5pt,outset:(left:5.4pt,right:5.4pt),inset:(x:0pt,y:4pt),
-      breakable:true,above:0pt,below:0pt,if has(val(k)){val(k)}else{[]})
+      breakable:true,above:0pt,below:0pt,if has(val(k)){
+        set par(spacing:11.6pt)
+        val(k)
+      }else{[]})
  }
  if (slots.at("bibliography", default: none) not in (none, [], [ ])) {render-bib(slots.bibliography)}
 }

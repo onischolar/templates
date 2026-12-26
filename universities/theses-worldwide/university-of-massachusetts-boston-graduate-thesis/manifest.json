@@ -1,0 +1,249 @@
+{
+  "id": "university-of-massachusetts-boston-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "马萨诸塞大学波士顿分校学位论文",
+    "en": "University of Massachusetts Boston Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于马萨诸塞大学波士顿分校硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at the University of Massachusetts Boston. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Dissertation/Thesis Submission Standards, October 2026, including exact sample pages 22–28 and May 2027 accessibility requirement",
+    "url": "https://www.umb.edu/media/umassboston/content-assets/admissions/graduate-students/UMass-Boston-Dissertation-Thesis-Submission-Standards-%28October-2026%29.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the exact full degree.",
+      "default": "MASTER OF SCIENCE",
+      "setup": true,
+      "options": [
+        "DOCTOR OF PHILOSOPHY",
+        "DOCTOR OF EDUCATION",
+        "MASTER OF ARTS",
+        "MASTER OF BUSINESS ADMINISTRATION",
+        "MASTER OF EDUCATION",
+        "MASTER OF FINE ARTS",
+        "MASTER OF SCIENCE"
+      ],
+      "optionLabels": {
+        "DOCTOR OF PHILOSOPHY": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "DOCTOR OF EDUCATION": {
+          "zh": "教育学博士",
+          "en": "Doctor of Education"
+        },
+        "MASTER OF ARTS": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "MASTER OF BUSINESS ADMINISTRATION": {
+          "zh": "工商管理硕士",
+          "en": "Master of Business Administration"
+        },
+        "MASTER OF EDUCATION": {
+          "zh": "教育学硕士",
+          "en": "Master of Education"
+        },
+        "MASTER OF FINE ARTS": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "MASTER OF SCIENCE": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "项目名称",
+        "en": "Program"
+      },
+      "description": "Official full program name, not department or track.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月份",
+        "en": "Graduation month"
+      },
+      "description": "Month of graduation.",
+      "default": "December",
+      "setup": true,
+      "options": [
+        "May",
+        "August",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "5月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "8月",
+          "en": "August"
+        },
+        "December": {
+          "zh": "12月",
+          "en": "December"
+        }
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Graduation year, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Previous degrees"
+      },
+      "description": "Each degree and university, separated by semicolons, e.g. B.A., Example University.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_name": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Full name without academic rank.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Academic rank"
+      },
+      "description": "Official rank, e.g. Associate Professor.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Full name and rank/institution as needed; separate members by semicolons.",
+      "default": "",
+      "setup": false
+    },
+    "program_director": {
+      "type": "string",
+      "label": {
+        "zh": "项目主任",
+        "en": "Program director"
+      },
+      "description": "Name only, no academic rank.",
+      "default": "",
+      "setup": false
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Name only, no academic rank.",
+      "default": "",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Full department name for signature page.",
+      "default": "",
+      "setup": false
+    },
+    "chapter_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Chapter numbering"
+      },
+      "description": "Select Roman or Arabic numerals for chapters.",
+      "default": "arabic",
+      "setup": false,
+      "options": [
+        "arabic",
+        "roman"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic"
+        },
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman"
+        }
+      }
+    },
+    "current_degree_abbr": {
+      "type": "string",
+      "label": {
+        "zh": "学位缩写",
+        "en": "Degree abbreviation"
+      },
+      "description": "Degree on abstract, e.g. M.S. or Ph.D.; leave empty for standard abbreviation.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateParams": [
+      "previous_degrees",
+      "advisor_name",
+      "advisor_rank",
+      "committee",
+      "program_director",
+      "chair",
+      "department"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "appendix",
+    "endnotes",
+    "bibliography"
+  ]
+}

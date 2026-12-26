@@ -1,0 +1,307 @@
+{
+  "id": "victoria-university-melbourne-hdr-thesis",
+  "name": {
+    "zh": "澳大利亚维多利亚大学研究型学位论文",
+    "en": "Victoria University (Melbourne) HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于澳大利亚维多利亚大学研究型硕士、哲学博士及一体化博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s, PhD and integrated PhD theses at Victoria University, Melbourne. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Higher Degrees by Research Thesis Requirements Procedure, effective 27 April 2026, §§20–21, 40; official title page and September 2025 Student Declaration",
+    "url": "https://policy.vu.edu.au/document/view.php?id=242"
+  },
+  "slotOrder": [
+    "declaration",
+    "ethics",
+    "gen-ai-statement",
+    "acknowledgements",
+    "dedication",
+    "publications",
+    "abbreviations",
+    "abstract",
+    "body",
+    "bibliography",
+    "co-authorship",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "options": [
+        "phd",
+        "integrated",
+        "year1",
+        "mres",
+        "mar",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "integrated": {
+          "zh": "一体化博士",
+          "en": "PhD (Integrated)"
+        },
+        "year1": {
+          "zh": "一体化博士第一年",
+          "en": "PhD (Integrated), Year 1"
+        },
+        "mres": {
+          "zh": "研究硕士",
+          "en": "Master of Research"
+        },
+        "mar": {
+          "zh": "应用研究硕士",
+          "en": "Master of Applied Research"
+        },
+        "other": {
+          "zh": "其他已注册学位",
+          "en": "Other enrolled degree"
+        }
+      },
+      "description": "Select the enrolled award. Other is for approved legacy or specialised awards.",
+      "setup": true
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Award title"
+      },
+      "default": "",
+      "description": "Give the exact professional master’s or other research award when selecting Other.",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "研究所",
+        "en": "Research institute"
+      },
+      "default": "",
+      "description": "Enter the official Research Institute name. Do not list a college, campus or supervisor on the cover.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 spacing"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double spacing"
+        }
+      },
+      "description": "Choose 1.5 or double spacing.",
+      "setup": true
+    },
+    "paragraph_style": {
+      "type": "string",
+      "label": {
+        "zh": "段落",
+        "en": "Paragraphs"
+      },
+      "default": "spaced",
+      "options": [
+        "spaced",
+        "indented"
+      ],
+      "optionLabels": {
+        "spaced": {
+          "zh": "段间空隙",
+          "en": "Space between paragraphs"
+        },
+        "indented": {
+          "zh": "首行缩进",
+          "en": "First-line indent"
+        }
+      },
+      "description": "Choose a clear paragraph distinction.",
+      "setup": true
+    },
+    "academic_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Academic degrees"
+      },
+      "description": "List your actual prior qualifications, such as BA (Hons), MA.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission for examination, e.g. August 2026.",
+      "default": "",
+      "setup": true
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "description": "Select Times New Roman (serif) or Arial (sans serif), as recommended by VU.",
+      "setup": true
+    },
+    "rtp_statement": {
+      "type": "string",
+      "label": {
+        "zh": "RTP资助声明",
+        "en": "RTP acknowledgement"
+      },
+      "description": "If supported by RTP, provide your accurate funding acknowledgement and DOI 10.82133/C42F-K220.",
+      "default": "",
+      "setup": false
+    },
+    "declaration_text": {
+      "type": "string",
+      "label": {
+        "zh": "原创声明",
+        "en": "Authorship statement"
+      },
+      "description": "Paste your actual degree-specific official declaration and sign it. Include the required research integrity statement.",
+      "default": "",
+      "setup": false
+    },
+    "publication_mode": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Thesis format"
+      },
+      "default": "traditional",
+      "options": [
+        "traditional",
+        "publication",
+        "creative"
+      ],
+      "optionLabels": {
+        "traditional": {
+          "zh": "传统研究论文",
+          "en": "Traditional"
+        },
+        "publication": {
+          "zh": "成果汇编（博士）",
+          "en": "Thesis with Publications (PhD)"
+        },
+        "creative": {
+          "zh": "创作项目分析",
+          "en": "Creative project exegesis"
+        }
+      },
+      "description": "Publication is for doctoral candidates. Creative uses the written analytical component.",
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "en": "Font size",
+        "zh": "字号"
+      },
+      "default": "12",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "en": "11 pt",
+          "zh": "11 pt"
+        },
+        "12": {
+          "en": "12 pt",
+          "zh": "12 pt"
+        }
+      },
+      "setup": true,
+      "description": "Select the recommended 11- or 12-point body text."
+    },
+    "front_order": {
+      "type": "string",
+      "label": {
+        "en": "Preliminary order",
+        "zh": "前置页顺序"
+      },
+      "default": "policy",
+      "options": [
+        "policy",
+        "sample"
+      ],
+      "optionLabels": {
+        "policy": {
+          "en": "Policy: declaration then abstract",
+          "zh": "现行规：声明后摘要"
+        },
+        "sample": {
+          "en": "Sample: abstract then declaration",
+          "zh": "校样：摘要后声明"
+        }
+      },
+      "setup": false,
+      "description": "Current policy lists the declaration before the abstract; official layout sample shows the reverse."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "department",
+      "academic_degrees",
+      "rtp_statement",
+      "declaration_text"
+    ],
+    "privateSlots": [
+      "declaration",
+      "ethics",
+      "gen-ai-statement",
+      "acknowledgements",
+      "dedication",
+      "publications",
+      "co-authorship"
+    ]
+  }
+}

@@ -4,10 +4,10 @@
   show:oni-academic-defaults
   set page(paper:"us-letter",margin:1in,header:none)
   set text(font:latin-serif,size:12pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:0pt,leading:12pt,spacing:12pt,justify:false)
+  set par(first-line-indent:0pt,leading:12pt,spacing:18pt,justify:false)
   set table(align:left+top)
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set block(above:12pt,below:12pt,sticky:true)
+  show heading:set block(above:18pt,below:12pt,sticky:true)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
   show figure.where(kind:table):it=>context {
@@ -33,7 +33,7 @@
     if en in (none,""){val(u,"name")}else{en}
   }).filter(v=>v not in (none,"")).dedup()
   set document(title:if title in (none,""){"APPD Special Projects Proposal"}else{title},author:people.map(a-name).filter(x=>x not in (none,"")))
-  let section(h)=block(width:100%,above:12pt,below:12pt,sticky:true,strong(h))
+  let section(h)=block(width:100%,above:18pt,below:12pt,sticky:true,strong(h))
   let fill-section(k,h)={
     section(h)
     if has(k){raw(k);parbreak()}

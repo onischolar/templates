@@ -15,7 +15,7 @@
   set par(first-line-indent:0pt,justify:false,leading:18pt,spacing:18pt)
   set heading(numbering:if get("headings",default:"unnumbered")=="numbered"{"1.1"}else{none})
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set block(above:18pt,below:18pt,sticky:true)
+  show heading:set block(above:31.8pt,below:18pt,sticky:true)
   show heading.where(level:2):set text(style:"italic")
   show heading.where(level:3):set text(weight:"regular",style:"italic")
   show heading.where(level:4):set text(weight:"regular",style:"italic")
@@ -77,9 +77,10 @@
   }
   if has("abstract") or has("body") or has("bibliography") or slots.at("bib_entries",default:()).len()>0 or get("keywords") not in ("",none) {pagebreak(weak:true)}
 
-  if has("abstract"){major[Abstract];slots.abstract;parbreak()}
+  if has("abstract"){major[Abstract];{set par(spacing:31.8pt);slots.abstract};parbreak()}
   if get("keywords") not in ("",none){[*Keywords:* #get("keywords")];parbreak()}
   counter(heading).update(0)
+  set par(spacing:31.8pt)
   slots.at("body",default:[])
   if has("summary-points"){major[Summary Points];slots.at("summary-points")}
   if has("future-issues"){major[Future Issues];slots.at("future-issues")}

@@ -20,8 +20,15 @@
     foreground:place(top+left,dy:780.3pt,block(width:210mm,context align(center,text(font:latin-serif,size:9pt,top-edge:9pt,bottom-edge:0pt,counter(page).display("1"))))))
   set text(font:song,lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt,fill:black)
   set par(leading:4.5pt,spacing:4.5pt,justify:false,first-line-indent:0pt)
+  let prose(c)={
+    set par(first-line-indent: (amount: 2em, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  }
   set table(align:left+top)
-  show heading:set block(above:4.5pt,below:4.5pt,sticky:true)
+  show heading:set block(above:8.5pt,below:4.5pt,sticky:true)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
   show figure.where(kind:table):it=>context {
@@ -50,7 +57,7 @@
       for (i,(k,label,_)) in fields.enumerate(){
         let present=if k=="bibliography"{refs or has(k)}else{has(k)}
         block(width:100%,above:4.5pt,below:4.5pt,sticky:present,section(i+1,label))
-        if present{if k=="bibliography"{render-bib(get(k),size:10.5pt,leading:4.5pt,entry-spacing:4.5pt)}else{get(k)}}
+        if present{if k=="bibliography"{render-bib(get(k),size:10.5pt,leading:4.5pt,entry-spacing:4.5pt)}else{prose(get(k))}}
       }
     }
   }

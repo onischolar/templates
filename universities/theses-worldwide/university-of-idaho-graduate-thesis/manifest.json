@@ -1,0 +1,303 @@
+{
+  "id": "university-of-idaho-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "爱达荷大学学位论文",
+    "en": "University of Idaho Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于爱达荷大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s theses and doctoral dissertations at the University of Idaho. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "College of Graduate Studies thesis/dissertation handbook (December 2025 sample, including AI statement)",
+    "url": "https://content-hub.uidaho.edu/api/public/content/8a9b93a1082440f39867224887399ef4?v=e3dbd71d"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Research master’s thesis or doctoral dissertation.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact full degree in university records (e.g. Master of Science).",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Exact major, without minor or concentration.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月份",
+        "en": "Graduation month"
+      },
+      "description": "Official month of graduation.",
+      "default": "May",
+      "setup": true,
+      "options": [
+        "May",
+        "August",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "五月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "八月",
+          "en": "August"
+        },
+        "December": {
+          "zh": "十二月",
+          "en": "December"
+        }
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Four-digit intended graduation year.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Major professor"
+      },
+      "description": "Full name with highest terminal degree (e.g. Jane Example, Ph.D.).",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Full names with highest terminal degrees; separate with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "administrator": {
+      "type": "string",
+      "label": {
+        "zh": "院系负责人",
+        "en": "Department administrator"
+      },
+      "description": "Full name with highest terminal degree.",
+      "default": "",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Select 11 or 12 points; both are allowed by the handbook.",
+      "default": "11",
+      "setup": false,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "The handbook prefers 1.5; double is allowed.",
+      "default": "1.5",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "chapter_label": {
+      "type": "string",
+      "label": {
+        "zh": "章节名称",
+        "en": "Chapter label"
+      },
+      "description": "Choose chapters or sections with a descriptive title.",
+      "default": "chapter",
+      "setup": false,
+      "options": [
+        "chapter",
+        "section"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "章",
+          "en": "Chapter"
+        },
+        "section": {
+          "zh": "节",
+          "en": "Section"
+        }
+      }
+    },
+    "counter_style": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Use continuous numbers or chapter-based numbers.",
+      "default": "chapter",
+      "setup": false,
+      "options": [
+        "chapter",
+        "continuous"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        },
+        "continuous": {
+          "zh": "全文连续",
+          "en": "Continuous"
+        }
+      }
+    },
+    "refs_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References title"
+      },
+      "description": "Use the heading approved by your discipline.",
+      "default": "References",
+      "setup": false,
+      "options": [
+        "References",
+        "Works Cited",
+        "Literature Cited",
+        "Bibliography"
+      ],
+      "optionLabels": {
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Works Cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        },
+        "Literature Cited": {
+          "zh": "引用资料",
+          "en": "Literature Cited"
+        },
+        "Bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        }
+      }
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用声明",
+        "en": "AI statement"
+      },
+      "description": "Supply the truthful AI-use or non-use statement from handbook p. ix; identify tool, purpose and appendix where applicable.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateParams": [
+      "advisor",
+      "committee",
+      "administrator",
+      "ai_statement"
+    ],
+    "privateSlots": [
+      "vita",
+      "acknowledgements",
+      "dedication",
+      "ai-disclosure",
+      "contribution"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "vita",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "ai-disclosure",
+    "contribution",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

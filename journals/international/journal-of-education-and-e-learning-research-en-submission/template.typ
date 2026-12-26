@@ -67,7 +67,13 @@
   show table:set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
   set footnote(numbering:"1")
   show footnote.entry:set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
-  slots.body
+  {
+    set par(first-line-indent:(amount:18pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    slots.body
+  }
   let st(k,l,private:false)={
     let v=get(if blind and private{"anonymous_"+k}else{k})
     if has(v){head(l);v;parbreak()}
@@ -91,5 +97,11 @@
       if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:.5in,leading:1.65pt,entry-spacing:1.65pt)}
     })
   }
-  if has(slots.at("appendix",default:none)){slots.appendix}
+  if has(slots.at("appendix",default:none)){
+    set par(first-line-indent:(amount:18pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    slots.appendix
+  }
 }

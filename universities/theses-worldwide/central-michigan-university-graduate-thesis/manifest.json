@@ -1,0 +1,105 @@
+{
+  "id": "central-michigan-university-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "中央密歇根大学学位论文",
+    "en": "Central Michigan University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于中央密歇根大学硕士、博士论文与经批准的期刊论文合集或专著形式。OniScholar 社区模板。",
+    "en": "For Central Michigan University master’s and doctoral theses and approved article or book compilations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Central Michigan University Thesis/Dissertation/Book(s)/Journal Article(s) Guidelines, updated Fall 2026; Fall 2026 Workshop",
+    "url": "https://www.cmich.edu/docs/default-source/academic-affairs-division/research-and-graduate-studies/graduate-studies/guidelinesd53989b8-59ba-4034-8be0-09b43f79c952.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "ai-acknowledgement",
+    "permissions"
+  ],
+  "params": {
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Select your approved document type. Article and book compilation chapters may use a publisher’s own style.",
+      "setup": true,
+      "default": "dissertation",
+      "options": [
+        "thesis",
+        "dissertation",
+        "journal-articles",
+        "books"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "journal-articles": {
+          "zh": "期刊论文合集",
+          "en": "Journal Articles"
+        },
+        "books": {
+          "zh": "专著",
+          "en": "Book(s)"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "学位项目",
+        "en": "Degree program"
+      },
+      "description": "Enter the complete official degree program, e.g. Doctor of Educational Technology.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Oral defense date"
+      },
+      "description": "Enter the month and year of the oral defense, e.g. December 2026.",
+      "setup": true
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running head"
+      },
+      "description": "Enter a single-line short title, up to 50 characters, without the running-head label.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "program"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "copyright"
+    ]
+  }
+}

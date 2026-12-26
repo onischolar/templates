@@ -1,0 +1,262 @@
+{
+  "id": "murdoch-hdr-thesis",
+  "name": {
+    "zh": "默多克大学研究型学位论文",
+    "en": "Murdoch University HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于默多克大学研究型硕士和博士学位论文，包括无发表成果、独著及合著成果论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at Murdoch University, with no publications, sole-authored or co-authored publications. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate Research Degrees Regulations, effective 27 July 2026 §§67–71; official three Thesis Cover Pages Word templates",
+    "url": "https://www.murdoch.edu.au/mymurdoch/support-advice/student-admin/presentation-and-document-templates"
+  },
+  "slotOrder": [
+    "declaration",
+    "approvals",
+    "signature",
+    "abstract",
+    "acknowledgements",
+    "authorship",
+    "authorship-signature",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "description": "Select the exact research award. For Other, provide the full registered degree title.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "masters",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "masters": {
+          "zh": "研究型硕士",
+          "en": "Research master’s"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "default": "",
+      "description": "Exact registered title for Research master’s or Other.",
+      "setup": false
+    },
+    "publication_type": {
+      "type": "string",
+      "label": {
+        "zh": "发表成果",
+        "en": "Publications"
+      },
+      "default": "none",
+      "description": "Select No publications, Sole-authored, or Co-authored. For included works, fill authorship with details, location and actual signatures.",
+      "setup": true,
+      "options": [
+        "none",
+        "sole",
+        "co"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无发表成果",
+          "en": "No publications"
+        },
+        "sole": {
+          "zh": "独著",
+          "en": "Sole-authored only"
+        },
+        "co": {
+          "zh": "合著",
+          "en": "Co-authored or mixed"
+        }
+      }
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Previous degrees"
+      },
+      "default": "",
+      "description": "Your previously completed degrees, for example BA, MSc.",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "default": "",
+      "description": "Registered College(s), for example College of Arts, Business, Law and Social Sciences.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "default": "",
+      "description": "Discipline(s), if applicable.",
+      "setup": false
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "default": "",
+      "description": "Year of thesis submission, e.g. 2027.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "1.5",
+      "description": "Choose the line spacing required by your discipline.",
+      "setup": true,
+      "options": [
+        "1",
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "default": "serif",
+      "description": "Choose a readable family appropriate for the School.",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "default": "12",
+      "description": "Choose the School’s body size.",
+      "setup": true,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11pt",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12pt",
+          "en": "12 pt"
+        }
+      }
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "default": "",
+      "description": "Actual date of the signed declaration. Supply the full verified text and real signature in their slots.",
+      "setup": false
+    },
+    "authorship_date": {
+      "type": "string",
+      "label": {
+        "zh": "成果签署日期",
+        "en": "Authorship date"
+      },
+      "default": "",
+      "description": "Date of actual authorship declaration signed by the candidate.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "qualifications",
+      "college",
+      "discipline",
+      "declaration_date",
+      "authorship_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "approvals",
+      "signature",
+      "acknowledgements",
+      "authorship",
+      "authorship-signature"
+    ]
+  }
+}

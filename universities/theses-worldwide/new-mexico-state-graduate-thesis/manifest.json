@@ -1,0 +1,233 @@
+{
+  "id": "new-mexico-state-graduate-thesis",
+  "name": {
+    "zh": "新墨西哥州立大学硕博学位论文",
+    "en": "New Mexico State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于新墨西哥州立大学硕士论文与博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at New Mexico State University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "Graduate School, Graduating Thesis & Dissertation Students (current website); official department rendered NMSU sample, June 2023; 2025 submitted dissertation corroboration",
+    "url": "https://gradschool.nmsu.edu/current-students/graduating-thesis-and-dissertation-students.html"
+  },
+  "slotOrder": [
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "vita",
+    "professional-societies",
+    "publications",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "options": [
+        "phd",
+        "ms",
+        "ma",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "ms": {
+          "zh": "理学硕士",
+          "en": "MS"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "MA"
+        },
+        "other": {
+          "zh": "其他学位",
+          "en": "Other award"
+        }
+      },
+      "description": "Choose the approved degree. For another award, enter its exact title.",
+      "setup": true
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Award title"
+      },
+      "default": "",
+      "description": "Exact approved graduate award title when selecting Other.",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major subject"
+      },
+      "default": "",
+      "description": "Enter the approved major subject.",
+      "setup": true
+    },
+    "academic_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Academic degrees"
+      },
+      "description": "Previously awarded degree acronyms, such as BS, MA.",
+      "default": "",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of award, such as May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "description": "Use a legible academic serif face; alternate sans serif only with Graduate School approval.",
+      "setup": false
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "default": "",
+      "description": "Enter the approved concentration if applicable.",
+      "setup": true
+    },
+    "minor": {
+      "type": "string",
+      "label": {
+        "zh": "辅修",
+        "en": "Minor"
+      },
+      "default": "",
+      "description": "Enter the approved minor if applicable.",
+      "setup": true
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Chairperson"
+      },
+      "default": "",
+      "description": "Enter the actual approved committee chairperson.",
+      "setup": true
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "default": "",
+      "description": "One approved committee member per line, without chairperson.",
+      "setup": true
+    },
+    "major_field": {
+      "type": "string",
+      "label": {
+        "zh": "主要研究领域",
+        "en": "Major field"
+      },
+      "default": "",
+      "description": "Enter the major field for the Vita page.",
+      "setup": false
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "default": "",
+      "description": "Enter the adviser name and position for the abstract page.",
+      "setup": true
+    },
+    "copyright_text": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright notice"
+      },
+      "default": "",
+      "description": "If filing for copyright, provide your own actual copyright notice; otherwise leave blank.",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "default": "",
+      "description": "Year on the abstract page, e.g. 2027.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "department",
+      "academic_degrees",
+      "committee_chair",
+      "committee_members",
+      "advisor",
+      "copyright_text",
+      "major_field"
+    ],
+    "privateSlots": [
+      "copyright",
+      "dedication",
+      "acknowledgements",
+      "vita",
+      "professional-societies",
+      "publications"
+    ]
+  }
+}

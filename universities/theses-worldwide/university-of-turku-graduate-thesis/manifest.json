@@ -1,0 +1,207 @@
+{
+  "id": "university-of-turku-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "图尔库大学本科及硕士通用学位论文",
+    "en": "University of Turku Common Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于图尔库大学通用本科及硕士学位论文（芬兰语、英语）。OniScholar 社区模板。",
+    "en": "Common-format bachelor’s and master’s theses at the University of Turku in Finnish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "University of Turku official thesis Word templates, January 7, 2026 English and Finnish; §3.1–3.9",
+    "url": "https://utuguides.fi/ututhesis/accessibility"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Choose the degree type registered in Peppi.",
+      "setup": true,
+      "options": [
+        "master",
+        "bachelor",
+        "diploma",
+        "advanced",
+        "minor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "bachelor": {
+          "zh": "本科论文",
+          "en": "Bachelor’s thesis"
+        },
+        "diploma": {
+          "zh": "工学硕士",
+          "en": "Diploma thesis"
+        },
+        "advanced": {
+          "zh": "高级学习论文",
+          "en": "Advanced studies thesis"
+        },
+        "minor": {
+          "zh": "副修论文",
+          "en": "Minor subject thesis"
+        }
+      },
+      "default": "master"
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "专业及院系",
+        "en": "Subject / Department"
+      },
+      "description": "Use the Peppi subject or department name. Add an authorised university mark to cover-logo with meaningful alt text.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle, if applicable.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor(s)"
+      },
+      "description": "Enter title and full name; this appears on the abstract page only.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter the thesis submission date, e.g. 23.11.2026.",
+      "setup": true
+    },
+    "location": {
+      "type": "string",
+      "label": {
+        "zh": "地点",
+        "en": "Place"
+      },
+      "description": "Enter the place if different from Turku.",
+      "setup": false
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "页数",
+        "en": "Number of pages"
+      },
+      "description": "Enter the total file pages if the programme uses a distinct format, otherwise counted automatically.",
+      "setup": false
+    },
+    "turnitin": {
+      "type": "string",
+      "label": {
+        "zh": "查重完成",
+        "en": "Turnitin check"
+      },
+      "description": "Choose completed only after the originality check was actually performed.",
+      "setup": false,
+      "options": [
+        "pending",
+        "completed"
+      ],
+      "optionLabels": {
+        "pending": {
+          "zh": "未完成",
+          "en": "Not yet checked"
+        },
+        "completed": {
+          "zh": "已完成",
+          "en": "Check completed"
+        }
+      },
+      "default": "pending"
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure and table lists"
+      },
+      "description": "Choose additional figure/table lists if your degree programme requires them.",
+      "setup": false,
+      "options": [
+        "none",
+        "figures",
+        "tables",
+        "both"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "不显示",
+          "en": "None"
+        },
+        "figures": {
+          "zh": "图目录",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表目录",
+          "en": "Tables"
+        },
+        "both": {
+          "zh": "图表目录",
+          "en": "Both"
+        }
+      },
+      "default": "none"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title for an additional English abstract, if required.",
+      "setup": false
+    },
+    "title_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语题名",
+        "en": "Finnish title"
+      },
+      "description": "Enter the Finnish title for an additional Finnish abstract, if required.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "abstract-fi",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "cover-logo",
+      "acknowledgements"
+    ]
+  }
+}

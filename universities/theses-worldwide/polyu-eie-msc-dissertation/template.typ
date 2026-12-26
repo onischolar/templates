@@ -80,6 +80,10 @@
   set page(..paper,numbering:"1",number-align:center+bottom)
   counter(page).update(1)
   {
+    set par(first-line-indent:18pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    show footnote.entry:set par(first-line-indent:0pt)
     show heading.where(level:1): h=>context{
       pb()
       let ns=counter(heading).at(h.location())

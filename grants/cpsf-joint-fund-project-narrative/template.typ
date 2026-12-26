@@ -25,10 +25,17 @@
     if it.placement==none {block(above:gap,below:gap,it)}
     else {set place(clearance:calc.max(gap.to-absolute(),place.clearance.to-absolute()));it}
   }
+  let prose(c)={
+    set par(first-line-indent: (amount: 20.9pt, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  }
   let hinted(k,limit,bib:false)={
     block(above:0pt,below:0pt,sticky:true,pad(left:4.5pt,text(size:9pt,top-edge:9pt)[（限#limit 字）]))
     let b=slots.at(k,default:[])
-    if b!=[] {parbreak();b}
+    if b!=[] {parbreak();prose(b)}
     if bib and (slots.at("bibliography", default: none) not in (none, [], [ ])) {
       heading(numbering:none,[参考文献])
       render-bib(slots.bibliography,size:9pt,leading:5.1pt,entry-spacing:5.1pt)

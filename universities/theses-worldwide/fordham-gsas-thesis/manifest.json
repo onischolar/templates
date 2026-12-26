@@ -1,0 +1,187 @@
+{
+  "id": "fordham-gsas-thesis",
+  "name": {
+    "zh": "福坦莫大学文理研究生院硕博论文",
+    "en": "Fordham University GSAS Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于福坦莫大学文理研究生院硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations in Fordham University’s Graduate School of Arts and Sciences. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Fordham GSAS Academic Policies and Procedures Guidebook, Appendices E–G, updated 18 September 2026",
+    "url": "https://bulletin.fordham.edu/gsas/resources/handbook/appendix-f/"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "abstract",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree; specify Degree name for other awards.",
+      "default": "phd",
+      "options": [
+        "phd",
+        "ms",
+        "ma",
+        "mphil",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "ms": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      },
+      "setup": true
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Actual award title, e.g. Master of Science in Applied Statistics.",
+      "default": "",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name, e.g. Public Affairs.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Month and year of graduation, e.g. MAY, 2027.",
+      "default": "",
+      "setup": true
+    },
+    "academic_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "本科经历",
+        "en": "Bachelor’s degree"
+      },
+      "description": "Degree, institution and year for the title page, e.g. BA, University Name, 2022.",
+      "default": "",
+      "setup": true
+    },
+    "masters_degree": {
+      "type": "string",
+      "label": {
+        "zh": "硕士经历",
+        "en": "Master’s degree"
+      },
+      "description": "Prior master’s degree, institution and year, when applicable.",
+      "default": "",
+      "setup": false
+    },
+    "abstract_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "摘要学历",
+        "en": "Abstract degrees"
+      },
+      "description": "Previous degrees and universities without graduation years, one per line.",
+      "default": "",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Research director"
+      },
+      "description": "Actual director name and degree, e.g. Jordan Taylor, Ph.D.",
+      "default": "",
+      "setup": false
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "The GSAS guide prefers 12 and permits a minimum of 10.",
+      "default": "12",
+      "options": [
+        "12",
+        "11",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "academic_degrees",
+      "masters_degree",
+      "abstract_degrees",
+      "director"
+    ],
+    "privateSlots": [
+      "copyright",
+      "dedication",
+      "acknowledgements",
+      "funding",
+      "preface"
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "galway-graduate-thesis",
+  "name": {
+    "zh": "戈尔韦大学硕博学位论文",
+    "en": "University of Galway Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于戈尔韦大学研究型硕士、博士及MD学位论文，支持英语和爱尔兰语。OniScholar 社区模板。",
+    "en": "Research master’s, doctoral and MD theses at the University of Galway, in English or Irish. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IE",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "QA245 University Guidelines for Research Degree Programmes, June 2026, §§6.2.1–2,8.2.1–2; official Irish edition",
+    "url": "https://www.universityofgalway.ie/graduate-studies/currentstudents/guidelines-regulations-forms/"
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "description": "Select registered qualification. For Other degree enter exact degree title.",
+      "options": [
+        "phd",
+        "md",
+        "ma",
+        "msc",
+        "mlitt",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "md": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "msc": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "mlitt": {
+          "zh": "文学研究硕士",
+          "en": "Master of Letters"
+        },
+        "other": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "default": "",
+      "description": "Exact degree name for Other degree.",
+      "setup": false
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Qualifications"
+      },
+      "default": "",
+      "description": "Optional prior degree and professional qualifications after full registered name.",
+      "setup": false
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "School"
+      },
+      "default": "",
+      "description": "School or discipline in which research was conducted.",
+      "setup": true
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "院系负责人",
+        "en": "Head of school"
+      },
+      "default": "",
+      "description": "Required for research master’s title page under §8.2.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "default": "",
+      "description": "Names of all supervisors.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Month and year"
+      },
+      "default": "",
+      "description": "Month and year of submission, e.g. December 2026.",
+      "setup": true
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷次",
+        "en": "Volume"
+      },
+      "default": "",
+      "description": "Only for multiple volumes; e.g. Volume 1 of 2.",
+      "setup": false
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Thesis language"
+      },
+      "default": "en",
+      "description": "The university permits English or Irish; other languages require prior permission.",
+      "options": [
+        "en",
+        "ga"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "ga": {
+          "zh": "爱尔兰语",
+          "en": "Gaeilge"
+        }
+      },
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "1.5",
+      "description": "QA245 §6.2.2 and §8.2.1 allow at most 1.5 spacing.",
+      "options": [
+        "1",
+        "1.5"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 spacing"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "qualifications",
+      "head",
+      "supervisors"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

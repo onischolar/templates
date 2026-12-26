@@ -30,7 +30,7 @@
   show heading:it=>{
     if it.level==1 {head(it.body)}
     else {
-      block(width:100%,above:4.66pt,below:4.66pt,sticky:true,align(left,emph([
+      block(width:100%,above:12pt,below:4.66pt,sticky:true,align(left,emph([
         #if it.numbering!=none {counter(heading).display(it.numbering); h(.26em)}#it.body
       ])))
     }
@@ -97,7 +97,7 @@
     v(16.66pt)
     title14([Keywords:]);[ ];get("keywords_list").sorted(key:x=>lower(x)).join(", ")
   }
-  slots.body
+  {set par(spacing:16.36pt);slots.body}
   if not blind and "acknowledgements" in slots {
     block(width:100%,above:16.66pt,below:4.66pt,sticky:true,strong[Acknowledgement])
     slots.acknowledgements
@@ -107,5 +107,5 @@
     set par(justify:false)
     slots.at("bib_manual", default: none);oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:36pt,leading:4.66pt,entry-spacing:4.66pt)
   }
-  if "appendix" in slots {slots.appendix}
+  if "appendix" in slots {set par(spacing:16.36pt);slots.appendix}
 }

@@ -1,0 +1,130 @@
+{
+  "id": "brunel-graduate-thesis",
+  "category": "thesis",
+  "lang": "en",
+  "name": {
+    "zh": "伦敦布鲁内尔大学学位论文",
+    "en": "Brunel University of London Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于伦敦布鲁内尔大学哲学硕士（MPhil）及哲学博士（PhD）论文。OniScholar 社区模板。",
+    "en": "For Brunel University of London MPhil and PhD theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Code of Practice for Research Degrees 2026/27, V3.6 October 2026, §§12.18–12.25",
+    "url": "https://students.brunel.ac.uk/documents/Policies/Code-of-Practice-for-Research-Degrees.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "declaration",
+    "contributions",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your research degree.",
+      "setup": true,
+      "default": "Doctor of Philosophy",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter your department or school, e.g. Department of Computer Science.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter the date of submission, e.g. December 2026.",
+      "setup": true
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "description": "Choose Arial or the permitted similar serif typeface.",
+      "setup": true,
+      "default": "arial",
+      "options": [
+        "arial",
+        "serif"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "arial"
+        },
+        "serif": {
+          "zh": "Times New Roman",
+          "en": "serif"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose 11 or 12 point.",
+      "setup": true,
+      "default": "12",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 pt",
+          "en": "11"
+        },
+        "12": {
+          "zh": "12 pt",
+          "en": "12"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "contributions"
+    ]
+  },
+  "class": "thesis"
+}

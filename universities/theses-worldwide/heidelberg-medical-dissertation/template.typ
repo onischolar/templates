@@ -82,10 +82,10 @@
   show figure: set block(above: 9pt,below: 9pt)
   set table(align: left + top)
   show table.cell: set align(left + top)
-  show table.cell: set par(justify: false,first-line-indent: 0pt)
+  show table.cell: set par(justify: false,first-line-indent: 0pt,spacing: lead)
   set math.equation(numbering: "(1)", supplement: [Gleichung])
   show footnote.entry: set text(size: 10pt)
-  show footnote.entry: set par(leading: 5pt)
+  show footnote.entry: set par(leading: 5pt,spacing: lead)
   if g("figure_lists", default: "no") == "yes" {
     context if query(figure.where(kind: image, outlined: true)).len() > 0 {
       h0([Abbildungsverzeichnis])
@@ -98,7 +98,10 @@
       next()
     }
   }
-  s("body")
+  {
+    set par(spacing: lead + 6pt)
+    s("body")
+  }
   if has("abstract") {
     next()
     heading(level: 1, [Zusammenfassung])
@@ -120,7 +123,7 @@
     next()
     h0([Anhang])
     counter(heading).update(0)
-    {set heading(numbering: "A.1",supplement: [Anhang]);s("appendix")}
+    {set heading(numbering: "A.1",supplement: [Anhang]);set par(spacing: lead + 6pt);s("appendix")}
   }
   if named and has("biography") {next();h0([Lebenslauf]);s("biography")}
   if named and has("acknowledgements") {next();h0([Danksagung]);s("acknowledgements")}

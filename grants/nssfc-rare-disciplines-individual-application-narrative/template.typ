@@ -21,6 +21,13 @@
   }
   let get(k) = slots.at(k, default: [])
   let has(x) = x != [] and x != [ ] and x != none
+  let prose(c)=if has(c) {
+    set par(first-line-indent: (amount: 21pt, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  } else { c }
   let prompt(n, items) = {
     text(size: 12pt, weight: "bold")[填写参考提示（#n 字以内）：]
     parbreak()
@@ -40,7 +47,7 @@
       above: 0pt, below: 0pt, if empty { guide } else { x },
     )
   }
-  section([二、负责人情况], 25.7pt, 20.8pt, 483.1pt, 618.8pt, get("chief-profile"), prompt(1000, (
+  section([二、负责人情况], 25.7pt, 20.8pt, 483.1pt, 618.8pt, prose(get("chief-profile")), prompt(1000, (
     [1.本人学术简历，近年所获重要科研奖励或学术荣誉。],
     [2.主要研究领域、与申请课题相关的学术积累、代表性成果及基本观点等。],
   )))
@@ -48,7 +55,7 @@
   let body = get("body")
   let has-bib = (slots.at("bibliography", default: none) not in (none, [], [ ]))
   let design = if has(body) or has-bib {
-    body
+    prose(body)
     if has-bib { block(above: 8.8pt, below: 0pt, render-bib(get("bibliography"))) }
   } else { [] }
   section([三、课题设计论证], 7.55pt, 18.15pt, 472.65pt, 630.3pt, design, prompt(10000, (

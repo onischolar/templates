@@ -1,0 +1,311 @@
+{
+  "id": "kent-state-university-sciences-humanities-graduate-thesis",
+  "name": {
+    "zh": "肯特州立大学科学与人文学院硕博论文",
+    "en": "Kent State University Sciences and Humanities Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于肯特州立大学科学与人文学院硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations in Kent State University’s College of Sciences and Humanities. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "College of Sciences & Humanities Style Guide and Instructions for Preparing Dissertations and Theses, revised Summer 2026",
+    "url": "https://www-s3-live.kent.edu/s3fs-root/s3fs-public/file/Style%20Guide%20Revised%20Summer%202026.pdf?VersionId=WZ8BBZPDUmxk9yKDYnE32Vw.NYz0pgrV"
+  },
+  "slotOrder": [
+    "abstract",
+    "preface",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose your registered master’s or doctoral degree.",
+      "default": "Doctor of Philosophy",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Other master's degree",
+        "Other doctoral degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Other master's degree": {
+          "zh": "其他硕士学位",
+          "en": "Other master's degree"
+        },
+        "Other doctoral degree": {
+          "zh": "其他博士学位",
+          "en": "Other doctoral degree"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter the full degree title when selecting Other.",
+      "default": "",
+      "setup": false
+    },
+    "degree_abbreviation": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Enter a different official abbreviation if needed.",
+      "default": "",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Academic department"
+      },
+      "description": "Enter the official department or school name.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month and year"
+      },
+      "description": "Enter the degree conferral month and year, e.g., May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Enter the full thesis or dissertation advisor name.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "博士委员会成员",
+        "en": "Dissertation committee"
+      },
+      "description": "Enter full names separated by semicolons. The advisor is shown separately.",
+      "default": "",
+      "setup": false
+    },
+    "department_chair": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Enter the full name of the department chair.",
+      "default": "",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "Dean"
+      },
+      "description": "Enter the dean’s full name.",
+      "default": "",
+      "setup": false
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学历",
+        "en": "Prior qualifications"
+      },
+      "description": "Enter each qualification as Degree, University, Year; separate entries with semicolons.",
+      "default": "",
+      "setup": false
+    },
+    "abstract_author": {
+      "type": "string",
+      "label": {
+        "zh": "摘要姓名",
+        "en": "Abstract author name"
+      },
+      "description": "Optional surname-first format, e.g., MORGAN, ALEX.",
+      "default": "",
+      "setup": false
+    },
+    "abstract_page_count": {
+      "type": "string",
+      "label": {
+        "zh": "论文总页数",
+        "en": "Total pages"
+      },
+      "description": "Enter the final page count for the optional abstract header.",
+      "default": "",
+      "setup": false
+    },
+    "include_abstract_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "摘要页",
+        "en": "Include abstract page"
+      },
+      "description": "Include if your department requires it; maximum 3,000 characters. OhioLINK also accepts abstract metadata separately.",
+      "default": true,
+      "setup": false
+    },
+    "copyright_exclusion": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权例外",
+        "en": "Copyright exclusion"
+      },
+      "description": "Add the official exception for previously published materials when applicable.",
+      "default": false,
+      "setup": false
+    },
+    "approval_format": {
+      "type": "string",
+      "label": {
+        "zh": "审批页格式",
+        "en": "Approval page format"
+      },
+      "description": "ETD uses typed names above lines. Standalone signed approval copy uses blank lines with names below.",
+      "default": "ETD typed names",
+      "setup": false,
+      "options": [
+        "ETD typed names",
+        "Standalone signature copy"
+      ],
+      "optionLabels": {
+        "ETD typed names": {
+          "zh": "电子稿打印姓名",
+          "en": "ETD typed names"
+        },
+        "Standalone signature copy": {
+          "zh": "单独签署页",
+          "en": "Standalone signature copy"
+        }
+      }
+    },
+    "hardbound": {
+      "type": "boolean",
+      "label": {
+        "zh": "装订版",
+        "en": "Hardbound copy"
+      },
+      "description": "Use 1.5 inch left margin if a printed, bound copy is required.",
+      "default": false,
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Choose one standard scalable font throughout.",
+      "default": "sans",
+      "setup": true,
+      "options": [
+        "sans",
+        "serif"
+      ],
+      "optionLabels": {
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        },
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "description": "Choose an embedded, scalable 10–12 point body font.",
+      "default": "11",
+      "setup": true,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "manuscript_format": {
+      "type": "boolean",
+      "label": {
+        "zh": "稿件式",
+        "en": "Manuscript format"
+      },
+      "description": "Select for chapter-based manuscripts; include the overview, synthesis and contribution statement as needed.",
+      "default": false,
+      "setup": true
+    },
+    "appendix_single_space": {
+      "type": "boolean",
+      "label": {
+        "zh": "附录单倍",
+        "en": "Single-spaced appendices"
+      },
+      "description": "The official guide permits single spacing in appendices.",
+      "default": false,
+      "setup": false
+    }
+  }
+}

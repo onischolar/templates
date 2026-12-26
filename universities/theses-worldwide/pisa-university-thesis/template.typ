@@ -67,7 +67,7 @@
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:1):set text(size:18pt)
   show heading:set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
-  show heading:set block(sticky:true,above:lead,below:lead)
+  show heading:set block(sticky:true,above:lead+6pt,below:lead)
   show heading.where(level:1): h=>{
     if h.numbering!=none{
       pagebreak(weak:true)
@@ -112,9 +112,13 @@
     context if query(figure.where(kind:image,outlined:true)).len()>0{section([Indice delle figure],outline(title:none,target:figure.where(kind:image)),listed:true)}
     context if query(figure.where(kind:table,outlined:true)).len()>0{section([Indice delle tabelle],outline(title:none,target:figure.where(kind:table)),listed:true)}
   }
-  if has(s("introduction")){section([Introduzione],s("introduction"),listed:true,owned-heading:true)}
-  s("body")
-  if has(s("conclusion")){section([Conclusioni],s("conclusion"),listed:true)}
+  let prose(c) = {
+    set par(first-line-indent: (amount: 12pt, all: true))
+    c
+  }
+  if has(s("introduction")){section([Introduzione],prose(s("introduction")),listed:true,owned-heading:true)}
+  prose(s("body"))
+  if has(s("conclusion")){section([Conclusioni],prose(s("conclusion")),listed:true)}
   if has(s("bibliography")){section([Bibliografia],render-bib(s("bibliography"),size:12pt,leading:4pt),listed:true)}
   if has(s("appendix")){
     pagebreak(weak:true)
@@ -124,7 +128,7 @@
     let a=s("appendix")
     let ns=if a.has("children"){a.children}else{(a,)}
     if not ns.any(x=>x.func()==heading and x.fields().at("depth",default:x.fields().at("level",default:1))==1){heading(level:1)[Appendice]}
-    a
+    prose(a)
   }
   if has(s("analytic-index")){section([Indice analitico],s("analytic-index"),listed:true)}
   if named and has(s("acknowledgements")){section([Ringraziamenti],s("acknowledgements"),listed:true)}

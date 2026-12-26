@@ -1,0 +1,258 @@
+{
+  "id": "king-faisal-university-graduate-thesis",
+  "name": {
+    "zh": "费萨尔国王大学硕士与博士学位论文",
+    "en": "King Faisal University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于费萨尔国王大学阿拉伯语或英语硕士与博士学位论文，含教育学院扩展版。OniScholar 社区模板。",
+    "en": "For master’s and doctoral theses at King Faisal University, including the College of Education format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ar-SA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "King Faisal University Deanship of Graduate Studies, Form 9: Rules for Writing and Printing Master’s and Doctoral Theses (2015, currently linked); College of Education guide 1443 AH / 2021",
+    "url": "https://www.kfu.edu.sa/ar/Deans/HigherStudies/Documents/custompages/pgsforms/Form9_AR.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select degree.",
+      "default": "masters",
+      "setup": true,
+      "options": [
+        "masters",
+        "phd"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "profile": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Format"
+      },
+      "description": "University Form 9 or College of Education 2021 extended format.",
+      "default": "university",
+      "setup": true,
+      "options": [
+        "university",
+        "education"
+      ],
+      "optionLabels": {
+        "university": {
+          "zh": "校级",
+          "en": "University"
+        },
+        "education": {
+          "zh": "教育学院",
+          "en": "College of Education"
+        }
+      }
+    },
+    "cover_style": {
+      "type": "string",
+      "label": {
+        "zh": "封面",
+        "en": "Cover"
+      },
+      "description": "Gold text on the required binding color, or plain proof on white paper.",
+      "default": "binding",
+      "setup": true,
+      "options": [
+        "binding",
+        "proof"
+      ],
+      "optionLabels": {
+        "binding": {
+          "zh": "装订封面",
+          "en": "Binding cover"
+        },
+        "proof": {
+          "zh": "白纸校样",
+          "en": "White proof"
+        }
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "College name.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Department name.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialization"
+      },
+      "description": "Specialization.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full title and name.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_bio": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor appointment"
+      },
+      "description": "Rank and specialization.",
+      "default": "",
+      "setup": false
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full title and name.",
+      "default": "",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Academic year"
+      },
+      "description": "Hijri and Gregorian date.",
+      "default": "",
+      "setup": true
+    },
+    "approved": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Hijri and Gregorian defense date.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Examiners"
+      },
+      "description": "One examiner per line: full name | position. Signatures added by the committee.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title for an Arabic manuscript.",
+      "default": "",
+      "setup": false
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语题名",
+        "en": "Arabic title"
+      },
+      "description": "Arabic title for an English manuscript.",
+      "default": "",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English name"
+      },
+      "description": "Full candidate name in English.",
+      "default": "",
+      "setup": false
+    },
+    "author_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语姓名",
+        "en": "Arabic name"
+      },
+      "description": "Full candidate name in Arabic.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract_ar",
+    "abstract_en",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita",
+    "emblem"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "advisor",
+      "advisor_bio",
+      "co_supervisor",
+      "committee",
+      "approved",
+      "author_ar",
+      "author_en"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "declaration",
+      "vita",
+      "emblem"
+    ]
+  }
+}

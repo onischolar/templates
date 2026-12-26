@@ -1,0 +1,222 @@
+{
+  "id": "worcester-polytechnic-institute-graduate-thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "伍斯特理工学院学位论文",
+    "en": "Worcester Polytechnic Institute Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于伍斯特理工学院硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For Worcester Polytechnic Institute graduate theses and dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "WPI Gordon Library, ETD Student Instructions, updated April 7, 2026, with official title-page examples",
+    "url": "https://libguides.wpi.edu/ETDs/For-Students"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose doctoral dissertation or master’s thesis.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Full approved degree title, e.g. Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系或专业",
+        "en": "Department or program"
+      },
+      "description": "Approved department or program name as submitted to eProjects.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Date"
+      },
+      "description": "Official month and year, e.g. April 2026.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Full name and affiliation as desired. Submit the signed approval separately.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Name and affiliation if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "One approved member per line with department, institution and role if needed.",
+      "default": "",
+      "setup": false
+    },
+    "department_head": {
+      "type": "string",
+      "label": {
+        "zh": "院系负责人",
+        "en": "Department head"
+      },
+      "description": "Approved department or program head if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "approval": {
+      "type": "string",
+      "label": {
+        "zh": "签署栏样式",
+        "en": "Approval style"
+      },
+      "description": "Names only or unsigned signature lines; submit signed approval separately.",
+      "default": "names",
+      "setup": false,
+      "options": [
+        "names",
+        "lines"
+      ],
+      "optionLabels": {
+        "names": {
+          "zh": "姓名列表",
+          "en": "Names only"
+        },
+        "lines": {
+          "zh": "空白签名线",
+          "en": "Unsigned lines"
+        }
+      }
+    },
+    "pagination": {
+      "type": "string",
+      "label": {
+        "zh": "页码",
+        "en": "Pagination"
+      },
+      "description": "Roman preliminaries and Arabic body, or continuous Arabic pagination.",
+      "default": "roman",
+      "setup": false,
+      "options": [
+        "roman",
+        "continuous"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "前置罗马",
+          "en": "Roman preliminaries"
+        },
+        "continuous": {
+          "zh": "连续阿拉伯",
+          "en": "Continuous Arabic"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose the font size accepted by your department.",
+      "default": "12",
+      "setup": false,
+      "options": [
+        "12",
+        "14"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "14": {
+          "zh": "14 磅",
+          "en": "14 pt"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose your department’s preferred spacing.",
+      "default": "onehalf",
+      "setup": false,
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  },
+  "class": "thesis"
+}

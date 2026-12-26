@@ -30,7 +30,7 @@
  show heading:hd=>context {
    let d=hd.at("depth",default:1)
    set par(first-line-indent:0pt)
-   block(sticky:true,above:if d==1 {10pt}else{6pt},below:4pt,txt([#if hd.numbering!=none {counter(heading).display(hd.numbering);h(.55em)}#hd.body],s:12pt,f:zh-serif))
+   block(sticky:true,above:if d==1 {11.4pt}else{7.8pt},below:3.6pt,txt([#if hd.numbering!=none {counter(heading).display(hd.numbering);h(.55em)}#hd.body],s:12pt,f:zh-serif))
  }
  set table(stroke:none,inset:(x:4pt,y:2.5pt))
  show table:set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
@@ -63,7 +63,18 @@
  }
 
  v(9pt)
- slots.body
+ {
+   set par(first-line-indent:(amount:24pt,all:true))
+   show figure:set par(first-line-indent:0pt)
+   show table.cell:set par(first-line-indent:0pt)
+   let parts=if slots.body.has("children"){slots.body.children}else{(slots.body,)}
+   for it in parts{
+     if it.func()==heading and it.depth==1 and it.body==[引言]{
+       set heading(numbering:none)
+       it
+     }else{it}
+   }
+ }
 
  if slots.at("bibliography",default:none) not in (none,[]) {
    set par(first-line-indent:0pt,justify:false,leading:3.6pt,spacing:3.6pt)

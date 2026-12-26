@@ -31,7 +31,7 @@
     c
   }
   let full=(left:1in,right:1in,top:1in,bottom:1in)
-  let numbered=(left:1in,right:1in,top:1in,bottom:2in)
+  let numbered=full
   set document(title:meta.title,author:names,keywords:meta.at("keywords",default:()))
   set text(font:face,size:12pt,lang:"en",region:"US",fill:black,top-edge:1em,bottom-edge:0pt)
   set par(leading:gap,spacing:gap,first-line-indent:(amount:36pt,all:true),justify:false)
@@ -107,7 +107,7 @@
   let plates=figure.where(kind:image,outlined:true,supplement:[Plate])
   let tables=figure.where(kind:table,outlined:true)
   if substantial {
-    set page(margin:numbered,numbering:"i",footer:auto,number-align:bottom+center,footer-descent:44pt)
+    set page(margin:numbered,numbering:"i",footer:auto,number-align:bottom+center,footer-descent:5pt)
     counter(page).update(2+int(copyright)+int(blank)+int(front))
     prelim("dedication",[DEDICATION])
     prelim("acknowledgements",[ACKNOWLEDGMENTS])
@@ -135,7 +135,7 @@
     }
     items(heading.where(level:1,supplement:[Appendix]),[LIST OF APPENDICES],minimum:2)
     if exists("introduction") or exists("body") or exists("appendix") or exists("glossary") or has-bib or exists("plates"){
-      set page(numbering:"1",footer:auto,number-align:bottom+center,footer-descent:44pt)
+      set page(numbering:"1",footer:auto,number-align:bottom+center,footer-descent:5pt)
       counter(page).update(1)
       show quote.where(block:true):set par(leading:1.8pt,spacing:1.8pt,first-line-indent:0pt)
       let seq(c)=if c.has("children"){c.children}else{(c,)}

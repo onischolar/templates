@@ -17,7 +17,14 @@
     else {set place(clearance:calc.max(line.to-absolute(),place.clearance.to-absolute()));it}
   }
   let line(t,above:19.2pt)=block(width:100%,above:above,below:3.6pt,sticky:true,text(weight:"bold",t))
-  let input(k)=if k in slots {slots.at(k)}
+  let prose(c)={
+    set par(first-line-indent:(amount:18pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table:set par(first-line-indent:0pt)
+    c
+  }
+  let input(k)=if k in slots {prose(slots.at(k))}
   line("5. Descriptions of the Project",above:0pt)
   let sections=(
     ("background","(1) Research Background and Objectives"),
@@ -30,7 +37,7 @@
   )
   for (i,(key,t)) in sections.enumerate() {
     line(t,above:if i==0 {22.3pt}else{19.2pt})
-    if i==1 and "body" in slots {slots.body}
+    if i==1 and "body" in slots {prose(slots.body)}
     input(key)
   }
   if "bibliography" in slots {render-bib(slots.bibliography)}

@@ -1,0 +1,289 @@
+{
+  "id": "university-of-california-santa-barbara-graduate-thesis",
+  "name": {
+    "zh": "加州大学圣塔芭芭拉分校硕博学位论文",
+    "en": "University of California, Santa Barbara Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于加州大学圣塔芭芭拉分校硕士、博士、圣地亚哥州立大学联合博士及音乐艺术博士支持文稿。OniScholar 社区模板。",
+    "en": "UC Santa Barbara master’s theses, doctoral and SDSU joint dissertations, and DMA supporting documents. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UC Santa Barbara Graduate Division Guide to Formatting & Filing Theses & Dissertations (current 2026 online specifications and linked Word samples)",
+    "url": "https://www.graddiv.ucsb.edu/filing-your-thesis-dissertation-or-dma-supporting-document"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "vita",
+    "abstract",
+    "symbols",
+    "abbreviations",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "genre": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Submission type"
+      },
+      "description": "Select the Graduate Division document format.",
+      "default": "PhD dissertation",
+      "setup": true,
+      "options": [
+        "Master’s thesis",
+        "PhD dissertation",
+        "Joint PhD (SDSU)",
+        "DMA supporting document"
+      ],
+      "optionLabels": {
+        "Master’s thesis": {
+          "zh": "硕士学位论文",
+          "en": "Master’s thesis"
+        },
+        "PhD dissertation": {
+          "zh": "博士学位论文",
+          "en": "PhD dissertation"
+        },
+        "Joint PhD (SDSU)": {
+          "zh": "联合博士（SDSU）",
+          "en": "Joint PhD (SDSU)"
+        },
+        "DMA supporting document": {
+          "zh": "音乐艺术博士辅助文稿",
+          "en": "DMA supporting document"
+        }
+      }
+    },
+    "master_degree": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学位",
+        "en": "Master’s degree"
+      },
+      "description": "Enter the exact degree name, e.g. Master of Arts, for a master’s thesis.",
+      "default": "Master of Arts",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree major"
+      },
+      "description": "Use the degree major recorded in the UCSB General Catalog.",
+      "default": "",
+      "setup": true
+    },
+    "conferral_month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Conferral month"
+      },
+      "description": "Select the official quarter conferral month.",
+      "default": "June",
+      "setup": true,
+      "options": [
+        "December",
+        "March",
+        "June",
+        "September"
+      ],
+      "optionLabels": {
+        "December": {
+          "zh": "十二月",
+          "en": "December"
+        },
+        "March": {
+          "zh": "三月",
+          "en": "March"
+        },
+        "June": {
+          "zh": "六月",
+          "en": "June"
+        },
+        "September": {
+          "zh": "九月",
+          "en": "September"
+        }
+      }
+    },
+    "conferral_year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "description": "Enter the four-digit year, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter title and full name, e.g. Professor Robin Morgan.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter members in approved order, separated by semicolons; use affiliation where required.",
+      "default": "",
+      "setup": true
+    },
+    "signature_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署年月",
+        "en": "Signature month and year"
+      },
+      "description": "Enter the month and year when the committee signs, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright notice"
+      },
+      "description": "Include a separate copyright notice if desired.",
+      "default": false,
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter year of first publication; defaults to the conferral year.",
+      "default": "",
+      "setup": false
+    },
+    "contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录",
+        "en": "Table of contents"
+      },
+      "description": "Include the optional table of contents.",
+      "default": true,
+      "setup": false
+    },
+    "lists": {
+      "type": "boolean",
+      "label": {
+        "zh": "图表目录",
+        "en": "Lists of illustrations"
+      },
+      "description": "Include separate lists of available figures and tables, if needed.",
+      "default": true,
+      "setup": false
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Select a hierarchy suitable for your discipline.",
+      "default": "I / A / 1",
+      "setup": false,
+      "options": [
+        "I / A / 1",
+        "Decimal",
+        "Unnumbered"
+      ],
+      "optionLabels": {
+        "I / A / 1": {
+          "zh": "罗马、字母、数字",
+          "en": "I / A / 1"
+        },
+        "Decimal": {
+          "zh": "数字层级",
+          "en": "Decimal"
+        },
+        "Unnumbered": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Choose chapter numbering or continuous numbering.",
+      "default": "Continuous",
+      "setup": false,
+      "options": [
+        "Continuous",
+        "By chapter"
+      ],
+      "optionLabels": {
+        "Continuous": {
+          "zh": "连续编号",
+          "en": "Continuous numbering"
+        },
+        "By chapter": {
+          "zh": "分章编号",
+          "en": "By chapter"
+        }
+      }
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体类别",
+        "en": "Typeface"
+      },
+      "description": "Select a consistent readable font family.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线字体",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线字体",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "vita_date": {
+      "type": "string",
+      "label": {
+        "zh": "简历年月",
+        "en": "Vita date"
+      },
+      "description": "Enter the vita date, e.g. May 2027; defaults to the signature month and year.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

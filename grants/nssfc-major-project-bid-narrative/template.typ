@@ -9,10 +9,17 @@
   let title(t) = block(sticky: true, above: 28pt, below: 18pt, align(center,text(size: 16pt, top-edge: 16pt, t)))
   let hint(t) = block(above: 0pt, below: 6pt, text(size: 10.5pt, top-edge: 10.5pt, t))
   let frame(x, reserve: auto) = block(width: 100%, height: reserve, breakable: reserve == auto, stroke: .5pt, outset: (x: 2.5pt), inset: (x: 3pt, y: 4.8pt), x)
+  let flow(x) = {
+    set par(first-line-indent: (amount: 21pt, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    x
+  }
   let panel(c,h,b) = {
     cap(c)
     if empty(b) { frame(hint(h), reserve: 504pt) }
-    else { frame({ hint(h); b }) }
+    else { frame({ hint(h); flow(b) }) }
   }
   let cnt = (1,2,3,4,5)
   let present(i) = not empty(inp("topic_" + str(i) + "_title")) or not empty(slot("topic-" +str(i))) or (not blind and (not empty(inp("topic_" +str(i)+"_leader")) or not empty(inp("topic_" +str(i)+"_institution"))))
@@ -48,7 +55,7 @@
     let b = slot("topic-" + str(i))
     frame({
       hint([填写参考提示：1. 本子课题拟解决的主要问题、重点内容、思路方法及预期成果。2. 子课题负责人的学术概况和相关代表性成果（可略写）。])
-      b
+      flow(b)
     }, reserve: if empty(b) {470pt} else {auto})
   }
   hint([注：1. 除规模较大项目和切实研究需要外，子课题一般不超过 5 个。请自行复制本表之二、之三……

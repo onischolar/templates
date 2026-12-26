@@ -55,6 +55,13 @@
     [建议 4000 字符以内，含标点符号],449.95pt,248.85pt,en:true)
 
   set page(paper:"a4",margin:(left:90pt,right:67.4pt,top:52pt,bottom:58pt))
+  let narrative(x)={
+    set par(first-line-indent:(amount:24pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure:set par(first-line-indent:0pt)
+    show table.cell:set par(first-line-indent:0pt)
+    x
+  }
   let fixed(t,dx,below,sticky:false)=block(width:100%,above:0pt,below:below,sticky:sticky,pad(left:dx,t))
   fixed([#text(font:zh-sans,size:15.9pt,[报告正文])#text(font:latin-serif,size:15.9pt,weight:"bold",[Main Body of Proposal])],16.8pt,14.8pt,sticky:true)
   fixed(text([参照以下提纲撰写，要求内容翔实、清晰，层次分明，标题突出。],font:zh-kai,size:14.1pt),27.36pt,8pt,sticky:true)
@@ -68,7 +75,7 @@
   fixed(section-blue([着重阐述所取得研究成果的创新性、科学价值及本人贡献等。]),27.84pt,14.65pt,sticky:true)
   fixed(section-blue([In this part,you shall focus on the innovativeness and scientific value of the research],en:true,sz:12pt),23.04pt,3pt,sticky:true)
   fixed(section-blue([results,and your personal contribution.],en:true,sz:12pt),0pt,if has(s("body")) {12pt} else {52.2pt},sticky:has(s("body")))
-  if has(s("body")) {block(width:100%,above:0pt,below:14pt,s("body"))}
+  if has(s("body")) {block(width:100%,above:0pt,below:14pt,narrative(s("body")))}
   fixed(section-blue([（二）全职回国（来华）后拟开展的研究工作（建议不超过]),41.97pt,9.78pt,sticky:true)
   fixed(section-blue([4000字）]),0pt,14.66pt,sticky:true)
   fixed(section-blue([The research work to be carried out after returning/coming to China full-time(no],en:true,sz:12pt),23.04pt,3pt,sticky:true)
@@ -77,7 +84,7 @@
   fixed(section-blue([团队和科研条件的支撑情况。]),0pt,14.66pt,sticky:true)
   fixed(section-blue([In this part, you shall mainly expound the main research direction and ideas, expected],en:true,sz:12pt),23.04pt,3pt,sticky:true)
   fixed(section-blue([goals, team and research conditions after returning/coming to China full-time.],en:true,sz:12pt),0pt,12pt,sticky:has(s("future")))
-  if has(s("future")) {s("future")}
+  if has(s("future")) {narrative(s("future"))}
   let refs=s("bibliography")
   if has(refs) {render-bib(refs)}
 }

@@ -1,0 +1,292 @@
+{
+  "id": "indiana-university-indianapolis-graduate-thesis",
+  "name": {
+    "zh": "印第安纳大学印第安纳波利斯分校硕博学位论文",
+    "en": "IU Indianapolis Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于印第安纳大学印第安纳波利斯分校硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at Indiana University Indianapolis. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "IU Indianapolis Graduate School Spring 2026 formatting template and September 2025 Format Review Checklist",
+    "url": "https://graduate.indianapolis.iu.edu/theses-dissertations/formatting.html"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abstract",
+    "abbreviations",
+    "pictures",
+    "body",
+    "appendix",
+    "bibliography",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered degree.",
+      "default": "Doctor of Philosophy",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Science in Forensic Science",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Science in Forensic Science": {
+          "zh": "法庭科学理学硕士",
+          "en": "Master of Science in Forensic Science"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter the exact title if Other degree is selected.",
+      "default": "",
+      "setup": false
+    },
+    "degree_level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "description": "Specify whether the Other degree is doctoral.",
+      "default": "master",
+      "setup": false,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree program"
+      },
+      "description": "Enter the full wording, e.g., in the Department of History.",
+      "default": "",
+      "setup": true
+    },
+    "award_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Award date"
+      },
+      "description": "Enter month and year, e.g., May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Use one font family throughout.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "Use the same size throughout.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double throughout the document.",
+      "default": "2",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "justification": {
+      "type": "string",
+      "label": {
+        "zh": "文字对齐",
+        "en": "Justification"
+      },
+      "description": "Use the same alignment throughout.",
+      "default": "left",
+      "setup": false,
+      "options": [
+        "left",
+        "justify"
+      ],
+      "optionLabels": {
+        "left": {
+          "zh": "左对齐",
+          "en": "Left aligned"
+        },
+        "justify": {
+          "zh": "两端对齐",
+          "en": "Justified"
+        }
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Chair"
+      },
+      "description": "Enter name and degree(s), e.g., Robin Example, Ph.D., Chair.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter members in order, separated by semicolons; include degree(s).",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Doctoral only: enter the date, e.g., May 8, 2027.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the award year to include the optional copyright page.",
+      "default": "",
+      "setup": false
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "文档类型",
+        "en": "Document"
+      },
+      "description": "Export the complete thesis, signed acceptance, or PhD-only signed abstract.",
+      "default": "complete",
+      "setup": false,
+      "options": [
+        "complete",
+        "signed acceptance",
+        "signed abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整论文",
+          "en": "Complete thesis"
+        },
+        "signed acceptance": {
+          "zh": "签署审批页",
+          "en": "Signed acceptance page"
+        },
+        "signed abstract": {
+          "zh": "签署摘要页",
+          "en": "Signed abstract page"
+        }
+      }
+    }
+  }
+}

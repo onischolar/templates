@@ -1,0 +1,287 @@
+{
+  "id": "university-of-california-riverside-graduate-thesis",
+  "name": {
+    "zh": "加州大学河滨分校硕博学位论文",
+    "en": "University of California, Riverside Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于加州大学河滨分校研究生院统一硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations following the UC Riverside Graduate Division format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UC Riverside Graduate Division Dissertation and Thesis Format Guide 2025/2026, revised 18 November 2025",
+    "url": "https://graduate.ucr.edu/media/2629/download?attachment"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "dedication",
+    "abstract",
+    "preface",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the full degree registered with the Registrar.",
+      "default": "Doctor of Philosophy",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Business Administration",
+        "Master of Fine Arts"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Business Administration": {
+          "zh": "工商管理硕士",
+          "en": "Master of Business Administration"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Graduate program"
+      },
+      "description": "Enter the registered major, not its concentration, e.g. Psychology.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "description": "Use the official month and year, e.g. June 2027.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      },
+      "description": "Include the full name and title, e.g. Dr. Robin Morgan.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter remaining members in approved order, separated by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "The guide permits 10, 11 or 12 point consistently.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体类别",
+        "en": "Typeface"
+      },
+      "description": "Use one typeface consistently throughout.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include the recommended copyright statement. It may be omitted.",
+      "default": "true",
+      "setup": false,
+      "options": [
+        "true",
+        "false"
+      ],
+      "optionLabels": {
+        "true": {
+          "zh": "包含",
+          "en": "Include"
+        },
+        "false": {
+          "zh": "不包含",
+          "en": "Omit"
+        }
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Select numbered chapters or unnumbered headings according to your discipline.",
+      "default": "Numbered chapters",
+      "setup": true,
+      "options": [
+        "Numbered chapters",
+        "Unnumbered"
+      ],
+      "optionLabels": {
+        "Numbered chapters": {
+          "zh": "章编号",
+          "en": "Numbered chapters"
+        },
+        "Unnumbered": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Choose continuous numbering or consistent chapter numbering.",
+      "default": "Continuous",
+      "setup": true,
+      "options": [
+        "Continuous",
+        "By chapter"
+      ],
+      "optionLabels": {
+        "Continuous": {
+          "zh": "连续编号",
+          "en": "Continuous"
+        },
+        "By chapter": {
+          "zh": "按章编号",
+          "en": "By chapter"
+        }
+      }
+    },
+    "preliminary_toc": {
+      "type": "boolean",
+      "label": {
+        "zh": "前置目录",
+        "en": "Preliminary entries in contents"
+      },
+      "description": "Include optional preliminary page references in the contents.",
+      "default": false,
+      "setup": false
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Bibliography heading"
+      },
+      "description": "Choose the term accepted by your committee.",
+      "default": "References",
+      "setup": false,
+      "options": [
+        "References",
+        "Bibliography",
+        "Works Cited"
+      ],
+      "optionLabels": {
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "Works Cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      }
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Use year only, e.g. 2027; defaults to the conferral year.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

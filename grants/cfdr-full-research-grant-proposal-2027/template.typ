@@ -15,7 +15,7 @@
   let headtext=(pis.join("; "),title,"2027").filter(t=>t not in (none,"",[],[ ])).join(" | ")
   set document(title:title,author:people.map(a=>a.at("name")))
   set text(font:latin-serif,size:12pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt,justify:false)
+  set par(first-line-indent:0pt,leading:1.8pt,spacing:7.8pt,justify:false)
   let hh=measure(block(width:468pt,text(headtext))).height
   set page(paper:"us-letter",margin:(left:72pt,right:72pt,top:calc.max(72pt,hh+32pt),bottom:72pt),header:none,
     foreground:context {
@@ -24,7 +24,7 @@
     })
   set table(align:left+top)
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set block(above:6pt,below:6pt,sticky:true)
+  show heading:set block(above:7.8pt,below:1.8pt,sticky:true)
   show raw.where(block:true):set block(above:6pt,below:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)

@@ -72,8 +72,8 @@
   show table.cell:set text(size:12pt)
   show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
   set math.equation(numbering:"(1)")
-  if has(s("body")) {s("body")}
-  if has(s("appendix")) {heading[Supplementary information];s("appendix")}
+  if has(s("body")) {set par(spacing:12pt);s("body")}
+  if has(s("appendix")) {heading[Supplementary information];{set par(spacing:12pt);s("appendix")}}
   if not blind and (has(s("acknowledgements")) or has(m("funding"))) {
     heading[Acknowledgements]
     if has(s("acknowledgements")) {s("acknowledgements")}

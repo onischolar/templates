@@ -83,6 +83,8 @@
     if m("trial_registration") != "" and "abstract-registration" not in slots { block[Trial registration: #m("trial_registration")] }
   }
   if (slots.body != [] or "introduction" in slots) and ("abstract" in slots or parts.any(((k, name)) => k in slots)) { pagebreak(weak: true) }
+  set par(spacing: 18pt)
+  show heading: set block(sticky: true, above: 18pt, below: 12pt)
   show-part("introduction", [Introduction])
   show-part("methods", [Methods])
   show-part("results", [Results])

@@ -12,7 +12,7 @@
   set par(first-line-indent:0pt,leading:2.4pt,spacing:2.4pt,justify:false)
   set table(align:left+top)
   show heading:set text(weight:"bold")
-  show heading:set block(sticky:true,above:2.4pt,below:2.4pt)
+  show heading:set block(sticky:true,above:7.4pt,below:2.4pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
   show figure.where(kind:table):it=>context {
@@ -29,6 +29,14 @@
   if t not in (none,"") {
     block(width:100%,above:0pt,below:8pt,sticky:true,text(size:14pt,weight:"bold",title))
   }
+  let prose(c) = {
+    set par(first-line-indent: (amount: 1em, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    show footnote.entry: set par(first-line-indent: 0pt)
+    c
+  }
   let fields=(
     ("abstract","Abstract",true),
     ("rationale","Background and Rationale",false),
@@ -43,7 +51,7 @@
     let present=has(k)
     if not optional or present {
       block(width:100%,above:5.4pt,below:2.4pt,sticky:present,text(weight:"bold",label))
-      if present {get(k)}
+      if present {prose(get(k))}
     }
   }
   let refs=(slots.at("bibliography", default: none) not in (none, [], [ ]))

@@ -92,7 +92,10 @@
   show figure.caption:c=>block(width:100%,sticky:c.kind==table,mid(tx(c,z:11pt)))
   show table:set par(leading:5pt,spacing:5pt)
   set math.equation(numbering:"(1)",number-align:right)
-  s("body")
+  {
+    set par(spacing:base + 22.8pt)
+    s("body")
+  }
   if has(s("bibliography")){
     heading([References])
     render-bib(s("bibliography"),size:12pt,leading:8pt,entry-spacing:8pt)

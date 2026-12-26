@@ -74,9 +74,10 @@
     set heading(numbering: "1.1")
     show heading.where(level: 1): set align(center)
     show heading.where(level: 1): h => { pagebreak(weak: true); h }
+    set par(spacing:8mm - 12pt + 6pt)
     slots.body
   }
   optional("Endnotes", "endnotes")
   if slots.bibliography != none { front("References", render-bib(slots.bibliography, leading: 2pt, entry-spacing: 7pt)) }
-  if "appendix" in slots { front("Appendices", slots.appendix) }
+  if "appendix" in slots { front("Appendices", {set par(spacing:8mm - 12pt + 6pt); slots.appendix}) }
 }

@@ -113,8 +113,14 @@
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 3pt, spacing: 3pt, first-line-indent: 0pt)
   show quote.where(block: true): set par(leading: 3pt, spacing: 3pt)
-  s("body")
+  {
+    set par(spacing: lead + 6pt)
+    show heading: set block(above: lead + 8pt, below: lead, sticky: true)
+    s("body")
+  }
   if has("appendix") {
+    set par(spacing: lead + 6pt)
+    show heading: set block(above: lead + 8pt, below: lead, sticky: true)
     next()
     counter(heading).update(0)
     set heading(numbering: (..n) => [Anhang #numbering("A.1", ..n.pos())], supplement: [Anhang])

@@ -1,0 +1,250 @@
+{
+  "id": "nottingham-trent-graduate-thesis",
+  "name": {
+    "zh": "诺丁汉特伦特大学研究型学位论文",
+    "en": "Nottingham Trent University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于诺丁汉特伦特大学哲学博士、哲学硕士及专业博士学位论文。OniScholar 社区模板。",
+    "en": "PhD, MPhil and professional doctoral theses at Nottingham Trent University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Preparing to submit your research thesis, updated 9 October 2026; Quality Handbook Supplement QHS11A, September 2016, §2.5 and §4 specimen",
+    "url": "https://www.ntu.ac.uk/studenthub/doctoral-hub/managing-your-pgr-studies/preparing-to-submit-your-research-thesis"
+  },
+  "slotOrder": [
+    "copyright",
+    "abstract",
+    "declaration",
+    "acknowledgements",
+    "contribution",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "options": [
+        "phd",
+        "mphil",
+        "dba",
+        "eng",
+        "edd",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "MPhil"
+        },
+        "dba": {
+          "zh": "工商管理博士",
+          "en": "DBA"
+        },
+        "eng": {
+          "zh": "工程博士",
+          "en": "EngD"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "EdD"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research award"
+        }
+      },
+      "description": "Choose your registered degree.",
+      "setup": true
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Award title"
+      },
+      "default": "",
+      "description": "Enter the exact award title if you select Other research award.",
+      "setup": false
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Collaborating institution"
+      },
+      "default": "",
+      "description": "Name of a collaborating institution, if applicable.",
+      "setup": false
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 spacing"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double spacing"
+        }
+      },
+      "description": "Choose 1.5 or double spacing.",
+      "setup": true
+    },
+    "paragraph_style": {
+      "type": "string",
+      "label": {
+        "zh": "段落",
+        "en": "Paragraphs"
+      },
+      "default": "spaced",
+      "options": [
+        "spaced",
+        "indented"
+      ],
+      "optionLabels": {
+        "spaced": {
+          "zh": "段间空隙",
+          "en": "Space between paragraphs"
+        },
+        "indented": {
+          "zh": "首行缩进",
+          "en": "First-line indent"
+        }
+      },
+      "description": "Choose a clear paragraph distinction.",
+      "setup": true
+    },
+    "bib_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Bibliography heading"
+      },
+      "default": "references",
+      "options": [
+        "references",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "References",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "Bibliography",
+          "en": "Bibliography"
+        }
+      },
+      "description": "Select the bibliography heading for your discipline.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "default": "",
+      "description": "Month and year of submission, such as January 2026.",
+      "setup": true
+    },
+    "copyright_statement": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright statement"
+      },
+      "default": "",
+      "description": "Paste the official copyright wording and identify any additional rights holders.",
+      "setup": false
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "default": "sans",
+      "options": [
+        "sans",
+        "serif"
+      ],
+      "optionLabels": {
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        },
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        }
+      },
+      "description": "Choose a legible 12-point font family appropriate to your School.",
+      "setup": true
+    },
+    "pagination": {
+      "type": "string",
+      "label": {
+        "zh": "页码",
+        "en": "Pagination"
+      },
+      "options": [
+        "continuous",
+        "roman"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续阿拉伯数字",
+          "en": "Continuous Arabic"
+        },
+        "roman": {
+          "zh": "前置罗马数字",
+          "en": "Roman front matter"
+        }
+      },
+      "default": "continuous",
+      "description": "Use continuous pagination or Roman preliminary pages followed by Arabic main-text pages.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "collaboration",
+      "copyright_statement"
+    ],
+    "privateSlots": [
+      "declaration",
+      "copyright",
+      "acknowledgements",
+      "contribution"
+    ]
+  }
+}

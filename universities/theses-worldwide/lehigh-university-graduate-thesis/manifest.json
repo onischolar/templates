@@ -1,0 +1,195 @@
+{
+  "id": "lehigh-university-graduate-thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "理海大学学位论文",
+    "en": "Lehigh University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于理海大学硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For Lehigh University graduate theses and dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Lehigh ETD Formatting Guide, revised May 2024; Rossin Thesis and Dissertation Guidelines and official Word samples (February and August 2026)",
+    "url": "https://libraryguides.lehigh.edu/ld.php?content_id=76562284"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose doctoral dissertation or master’s thesis.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Official degree, e.g. Master of Science or Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Approved program or major name.",
+      "default": "",
+      "setup": true
+    },
+    "conferral": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Month and year degree is awarded, e.g. May 2026.",
+      "default": "",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Four-digit copyright year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Full name of the approved advisor. No actual signature is included.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Thesis co-advisor if applicable. Leave empty when not applicable.",
+      "default": "",
+      "setup": false
+    },
+    "department_chair": {
+      "type": "string",
+      "label": {
+        "zh": "院系主任",
+        "en": "Department chair"
+      },
+      "description": "For the master’s unsigned approval page.",
+      "default": "",
+      "setup": false
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "For the doctoral unsigned approval page.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "One name and title/position per line; omit actual signatures.",
+      "default": "",
+      "setup": false
+    },
+    "defense": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Approved doctoral defense date.",
+      "default": "",
+      "setup": false
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Approved date on the separate official signed page.",
+      "default": "",
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose 10–12 pt according to college requirements.",
+      "default": "12",
+      "setup": false,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    }
+  },
+  "class": "thesis"
+}

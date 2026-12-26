@@ -1,0 +1,321 @@
+{
+  "id": "wichita-state-university-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "威奇托州立大学学位论文",
+    "en": "Wichita State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于威奇托州立大学研究生院硕士学位论文与博士学位论文。OniScholar 社区模板。",
+    "en": "For Wichita State University Graduate School master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate School Guide to the Preparation of Theses and Dissertations, Fall 2023 (16th edition; current through Fall 2027 revision)",
+    "url": "https://www.wichita.edu/academics/graduate_school/_documents/ThesisDissertationManual.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "dedication",
+    "epigraph",
+    "acknowledgements",
+    "abstract",
+    "preface",
+    "abbreviations",
+    "symbols",
+    "plates",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select master’s thesis or doctoral dissertation.",
+      "default": "PhD",
+      "setup": true,
+      "options": [
+        "Master",
+        "PhD"
+      ],
+      "optionLabels": {
+        "Master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "PhD": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Degree name"
+      },
+      "description": "Enter the degree without the major, for example Master of Science or Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the department to which the work is submitted, as listed by WSU.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the official major for the committee identification page.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Enter the conferral month and year, e.g. December 2026, without a comma.",
+      "default": "",
+      "setup": true
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Previous degrees"
+      },
+      "description": "One degree per line: degree, institution, year. Do not include major.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the degree completion year; blank uses a year present in the conferral date.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "One person per line, chair first. Enter names only, without Dr., Prof. or academic credentials.",
+      "default": "",
+      "setup": false
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Doctoral only: enter the full college name.",
+      "default": "",
+      "setup": false
+    },
+    "college_dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "College dean"
+      },
+      "description": "Doctoral only: enter the dean’s name without degree or professional title.",
+      "default": "",
+      "setup": false
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "description": "Doctoral only: enter the graduate school dean’s name without degree or professional title.",
+      "default": "",
+      "setup": false
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font"
+      },
+      "description": "Choose one consistent font permitted by the graduate school.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans",
+        "mono"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "sans": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "mono": {
+          "zh": "Courier",
+          "en": "Courier"
+        }
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Font size"
+      },
+      "description": "Choose 12 or 10 points as permitted.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "12",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        },
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        }
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题样式",
+        "en": "Heading style"
+      },
+      "description": "Numbered bold scientific headings or unnumbered regular humanities subheadings.",
+      "default": "numbered",
+      "setup": true,
+      "options": [
+        "numbered",
+        "regular"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "编号粗体",
+          "en": "Numbered bold"
+        },
+        "regular": {
+          "zh": "不编号常规",
+          "en": "Unnumbered regular"
+        }
+      }
+    },
+    "alignment": {
+      "type": "string",
+      "label": {
+        "zh": "正文对齐",
+        "en": "Text alignment"
+      },
+      "description": "Choose one alignment throughout.",
+      "default": "left",
+      "setup": true,
+      "options": [
+        "left",
+        "justify"
+      ],
+      "optionLabels": {
+        "left": {
+          "zh": "靠左",
+          "en": "Left aligned"
+        },
+        "justify": {
+          "zh": "两端对齐",
+          "en": "Justified"
+        }
+      }
+    },
+    "chapter_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "章号",
+        "en": "Chapter numbers"
+      },
+      "description": "Choose consistent Arabic or uppercase Roman chapter numbers.",
+      "default": "arabic",
+      "setup": false,
+      "options": [
+        "arabic",
+        "roman"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic numerals"
+        },
+        "roman": {
+          "zh": "大写罗马数字",
+          "en": "Uppercase Roman numerals"
+        }
+      }
+    },
+    "bibliography_title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "Bibliography title"
+      },
+      "description": "Select the title suitable for your discipline.",
+      "default": "REFERENCES",
+      "setup": false,
+      "options": [
+        "REFERENCES",
+        "BIBLIOGRAPHY"
+      ],
+      "optionLabels": {
+        "REFERENCES": {
+          "zh": "参考文献",
+          "en": "REFERENCES"
+        },
+        "BIBLIOGRAPHY": {
+          "zh": "文献目录",
+          "en": "BIBLIOGRAPHY"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "previous_degrees",
+      "committee",
+      "college_dean",
+      "graduate_dean"
+    ],
+    "privateSlots": [
+      "dedication",
+      "epigraph",
+      "acknowledgements"
+    ]
+  }
+}

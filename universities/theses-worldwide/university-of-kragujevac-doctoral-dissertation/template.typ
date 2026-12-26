@@ -161,6 +161,9 @@
     sections
   }
   if has(s("body")) {
+    set par(first-line-indent:(amount:18pt,all:true))
+    show figure.caption:set par(first-line-indent:0pt)
+    show footnote.entry:set par(first-line-indent:0pt)
     for (i, part) in parts(s("body")).enumerate() {
       if i > 0 { next() }
       part

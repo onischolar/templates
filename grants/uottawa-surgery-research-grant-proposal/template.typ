@@ -22,7 +22,7 @@
   set par(justify: false, first-line-indent: 0pt, leading: 1.75pt, spacing: 1.75pt)
   set heading(numbering: none)
   show heading: set text(size: 11pt, weight: "bold")
-  show heading: set block(sticky: true, above: 1.75pt, below: 1.75pt)
+  show heading: set block(sticky: true, above: 6.75pt, below: 1.75pt)
   show heading.where(level: 2): set text(weight: "regular")
   set table(align: left + top)
   show table.cell: set par(first-line-indent: 0pt)
@@ -34,7 +34,14 @@
     else { set place(clearance: calc.max(line.to-absolute(), place.clearance.to-absolute())); it }
   }
   show figure.caption: c => block(width: 100%, sticky: c.kind == table, above: 1.75pt, below: 1.75pt, align(left, c))
-  let section(h, k) = if has(k) { heading(h); s(k) }
+  let prose(c) = {
+    set par(spacing: 6.75pt)
+    show figure.caption: set par(spacing: 1.75pt)
+    show table.cell: set par(spacing: 1.75pt)
+    show footnote.entry: set par(spacing: 1.75pt)
+    c
+  }
+  let section(h, k) = if has(k) { heading(h); prose(s(k)) }
   block(width: 100%, sticky: true, below: 12pt, text(size: 14pt, weight: "bold", [Department of Surgery: #program]))
   heading[Research Program Title:]
   title
@@ -51,7 +58,7 @@
       [#a.name#if f.len() > 0 { [ (#f.join("; "))] }]
       parbreak()
     }
-    if not blind and has("team") { s("team") }
+    if not blind and has("team") { prose(s("team")) }
   }
   section([Relevance and impact:], "impact")
   section([Dissemination:], "dissemination")

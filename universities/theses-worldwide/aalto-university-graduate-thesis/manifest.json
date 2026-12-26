@@ -1,0 +1,288 @@
+{
+  "id": "aalto-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "阿尔托大学本科及硕士学位论文",
+    "en": "Aalto University Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于阿尔托大学通用本科及硕士学位论文（英语、芬兰语、瑞典语）。OniScholar 社区模板。",
+    "en": "Common-format bachelor’s and master’s theses at Aalto University in English, Finnish and Swedish. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Aalto University current common thesis template and submission guidance, 2026 PDF/A and AI guidance; official linked programme guidance and 2026 repository specimens",
+    "url": "https://www.aalto.fi/en/services/creating-a-pdfa-compliant-file-of-your-thesis"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose common undergraduate, general master, or Master of Science (Technology) terminology.",
+      "setup": true,
+      "options": [
+        "master",
+        "master-tech",
+        "bachelor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "master-tech": {
+          "zh": "工学硕士",
+          "en": "Master’s thesis (Technology)"
+        }
+      },
+      "default": "master"
+    },
+    "lang_code": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select the language of the thesis; add translated abstracts if required by language of education.",
+      "setup": true,
+      "options": [
+        "en",
+        "fi",
+        "sv"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fi": {
+          "zh": "芬兰语",
+          "en": "Finnish"
+        },
+        "sv": {
+          "zh": "瑞典语",
+          "en": "Swedish"
+        }
+      },
+      "default": "en"
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Official school name. If required, insert an authorised Aalto mark in cover-logo with alt text.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Official degree programme name.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Full degree, e.g. Master of Science (Technology).",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of approval, e.g. 2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if applicable.",
+      "setup": false
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "主修方向",
+        "en": "Major"
+      },
+      "description": "Official major or field of study.",
+      "setup": false
+    },
+    "major_code": {
+      "type": "string",
+      "label": {
+        "zh": "方向代码",
+        "en": "Major code"
+      },
+      "description": "Official code e.g. SCI3042, if applicable.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Thesis supervisor or responsible teacher.",
+      "setup": false
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "顾问",
+        "en": "Advisor"
+      },
+      "description": "Advisor(s), if applicable.",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Date of submission or approval, e.g. 23 November 2026.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title for the translated abstract.",
+      "setup": false
+    },
+    "title_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语题名",
+        "en": "Finnish title"
+      },
+      "description": "Finnish title for the translated abstract.",
+      "setup": false
+    },
+    "title_sv": {
+      "type": "string",
+      "label": {
+        "zh": "瑞典语题名",
+        "en": "Swedish title"
+      },
+      "description": "Swedish title for the translated abstract.",
+      "setup": false
+    },
+    "keys_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Keywords for English translated abstract.",
+      "setup": false
+    },
+    "keys_fi": {
+      "type": "string",
+      "label": {
+        "zh": "芬兰语关键词",
+        "en": "Finnish keywords"
+      },
+      "description": "Keywords for Finnish translated abstract.",
+      "setup": false
+    },
+    "keys_sv": {
+      "type": "string",
+      "label": {
+        "zh": "瑞典语关键词",
+        "en": "Swedish keywords"
+      },
+      "description": "Keywords for Swedish translated abstract.",
+      "setup": false
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Select optional separate copyright page if your programme requires it.",
+      "setup": false,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不单列",
+          "en": "No separate page"
+        },
+        "yes": {
+          "zh": "单独版权页",
+          "en": "Separate page"
+        }
+      },
+      "default": "no"
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "合作单位",
+        "en": "Collaborative partner"
+      },
+      "description": "Name of collaborating organisation, if applicable.",
+      "setup": false
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "页数格式",
+        "en": "Page count"
+      },
+      "description": "Optional programme-specific notation, e.g. 68+6 for text and appendices. Blank uses the actual PDF page count.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "abstract-fi",
+    "abstract-sv",
+    "ai-disclosure",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateParams": [
+      "supervisor",
+      "advisor"
+    ]
+  }
+}

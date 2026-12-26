@@ -129,7 +129,7 @@
   set heading(numbering:hnum,supplement:tr([Secção],[Section]))
   show heading:set text(font:family,size:if master {11pt}else{12pt},weight:"bold")
   show heading:set par(first-line-indent:0pt)
-  show heading:set block(above:lead,below:lead,sticky:true)
+  show heading:set block(above:lead+6pt,below:lead,sticky:true)
   show heading.where(level:1):set text(size:if master {12pt}else{15pt})
   show heading.where(level:1):it=>upper(it)
   if master {
@@ -247,15 +247,20 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:"quadro"):set figure.caption(position:top)
   show figure.caption:set text(size:9pt)
+  show figure.caption:set par(spacing:lead)
   show figure.caption:caption=>block(width:100%,sticky:caption.position==top,align(center,caption))
   show figure:set block(above:lead,below:lead)
   set table(align:left+top)
   show table.cell:set align(left+top)
-  show table.cell:set par(first-line-indent:0pt,justify:false,leading:3pt)
+  show table.cell:set par(first-line-indent:0pt,justify:false,leading:3pt,spacing:lead)
   set math.equation(numbering:"(1)",supplement:tr([Equação],[Equation]))
   show footnote.entry:set text(size:9pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:2pt)
-  s("body")
+  show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:lead)
+  let prose(c) = {
+    set par(spacing: lead + 12pt)
+    c
+  }
+  prose(s("body"))
   if has("bibliography") or has("bib_manual") {
     next()
     heading(level:1,tr([Referências],[References]))
@@ -270,7 +275,7 @@
         if ns.len()==1 {[#label #numbering("I",ns.first())]}
         else {numbering("I.1",..ns)}
       },supplement:label)
-      s(k)
+      prose(s(k))
     }
   }
   endmatter("appendix",tr([APÊNDICE],[APPENDIX]))

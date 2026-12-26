@@ -1,0 +1,289 @@
+{
+  "id": "university-of-sharjah-graduate-thesis",
+  "name": {
+    "zh": "沙迦大学硕士与博士学位论文",
+    "en": "University of Sharjah Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于沙迦大学研究生院硕士、博士学位论文，支持英语和阿拉伯语。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at the University of Sharjah, in English and Arabic. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-AE",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Sharjah College of Graduate Studies Thesis Handbook 2022–2023 and current long Word thesis template",
+    "url": "https://www.sharjah.ac.ae/-/media/project/uos/sites/uos/graduate-studies/graduate-studies-documentation/thesis-handbook.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the current graduate degree.",
+      "default": "masters",
+      "setup": true,
+      "options": [
+        "masters",
+        "phd"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Official degree field or program, e.g. Educational Leadership.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official Department or Program Name.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official College name, e.g. College of Arts, Humanities and Social Sciences.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Main supervisor"
+      },
+      "description": "Full name of the main supervisor, including title.",
+      "default": "",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name of the co-supervisor, if appointed.",
+      "default": "",
+      "setup": false
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year when the thesis is submitted.",
+      "default": "",
+      "setup": true
+    },
+    "approved": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Date of examination committee approval, used for copyright.",
+      "default": "",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Date the candidate signs the declaration.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title if the thesis is written in Arabic.",
+      "default": "",
+      "setup": false
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿拉伯文题名",
+        "en": "Arabic title"
+      },
+      "description": "Arabic title if the thesis is written in English.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_1": {
+      "type": "string",
+      "label": {
+        "zh": "委员1",
+        "en": "Chair"
+      },
+      "description": "Full name of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_1_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "委员1单位",
+        "en": "Examiner 1 affiliation"
+      },
+      "description": "Title and institutional affiliation. Leave empty when not applicable.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_2": {
+      "type": "string",
+      "label": {
+        "zh": "委员2",
+        "en": "Examiner 2"
+      },
+      "description": "Full name of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_2_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "委员2单位",
+        "en": "Examiner 2 affiliation"
+      },
+      "description": "Title and institutional affiliation. Leave empty when not applicable.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_3": {
+      "type": "string",
+      "label": {
+        "zh": "委员3",
+        "en": "Examiner 3"
+      },
+      "description": "Full name of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_3_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "委员3单位",
+        "en": "Examiner 3 affiliation"
+      },
+      "description": "Title and institutional affiliation. Leave empty when not applicable.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_4": {
+      "type": "string",
+      "label": {
+        "zh": "委员4",
+        "en": "Examiner 4"
+      },
+      "description": "Full name of the examination committee member.",
+      "default": "",
+      "setup": false
+    },
+    "examiner_4_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "委员4单位",
+        "en": "Examiner 4 affiliation"
+      },
+      "description": "Title and institutional affiliation. Leave empty when not applicable.",
+      "default": "",
+      "setup": false
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "University emblem"
+      },
+      "description": "Supply the authorized university emblem with meaningful alt text in the emblem slot.",
+      "default": "",
+      "setup": false
+    },
+    "signature": {
+      "type": "string",
+      "label": {
+        "zh": "签名",
+        "en": "Candidate signature"
+      },
+      "description": "Insert your actual signature with alt text in the signature slot when signed.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract_en",
+    "abstract_ar",
+    "biography",
+    "declaration",
+    "signature",
+    "acknowledgements",
+    "funding",
+    "ethics_approval",
+    "publications",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "emblem"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "supervisor",
+      "co_supervisor",
+      "examiner_1",
+      "examiner_2",
+      "examiner_3",
+      "examiner_4",
+      "examiner_1_affiliation",
+      "examiner_2_affiliation",
+      "examiner_3_affiliation",
+      "examiner_4_affiliation"
+    ],
+    "privateSlots": [
+      "biography",
+      "declaration",
+      "signature",
+      "acknowledgements",
+      "funding",
+      "ethics_approval",
+      "publications",
+      "emblem"
+    ]
+  }
+}

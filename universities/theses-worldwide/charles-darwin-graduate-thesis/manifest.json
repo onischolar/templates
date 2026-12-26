@@ -1,0 +1,231 @@
+{
+  "id": "charles-darwin-graduate-thesis",
+  "name": {
+    "zh": "查尔斯达尔文大学研究型学位论文",
+    "en": "Charles Darwin University HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于查尔斯达尔文大学研究型硕士及哲学博士学位论文。OniScholar 社区模板。",
+    "en": "Master by Research and Doctor of Philosophy theses at Charles Darwin University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "HDR Preparation, Submission and Examinations Procedure, effective 23 June 2026, clauses 22–31; CDU HDR Thesis Template, January 2026, pp. 1–4",
+    "url": "https://www.cdu.edu.au/research-and-innovation/current-hdr-candidates/submission-examination"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "declaration",
+    "acknowledgements",
+    "gen-ai-statement",
+    "abstract",
+    "abbreviations",
+    "glossary",
+    "ethics-statement",
+    "data-availability",
+    "publications",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "options": [
+        "phd",
+        "master"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "master": {
+          "zh": "研究型硕士",
+          "en": "Master by Research"
+        }
+      },
+      "description": "Choose your registered degree.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "default": "",
+      "description": "Year of submission only, such as 2026. Do not include the month.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "double",
+        "single"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 spacing"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double spacing"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single spacing"
+        }
+      },
+      "description": "Choose 1.5 or double spacing.",
+      "setup": true
+    },
+    "paragraph_style": {
+      "type": "string",
+      "label": {
+        "zh": "段落",
+        "en": "Paragraphs"
+      },
+      "default": "spaced",
+      "options": [
+        "spaced",
+        "indented"
+      ],
+      "optionLabels": {
+        "spaced": {
+          "zh": "段间空隙",
+          "en": "Space between paragraphs"
+        },
+        "indented": {
+          "zh": "首行缩进",
+          "en": "First-line indent"
+        }
+      },
+      "description": "Choose a clear paragraph distinction.",
+      "setup": true
+    },
+    "bib_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Bibliography heading"
+      },
+      "default": "references",
+      "options": [
+        "references",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "References",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "Bibliography",
+          "en": "Bibliography"
+        }
+      },
+      "description": "Select the bibliography heading for your discipline.",
+      "setup": false
+    },
+    "academic_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Academic degrees"
+      },
+      "description": "List your actual academic degrees, such as BSc (Hons).",
+      "default": "",
+      "setup": true
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "description": "Choose the body typeface agreed with your supervisors.",
+      "setup": true
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "封面校徽",
+        "en": "Cover mark"
+      },
+      "default": "none",
+      "options": [
+        "none",
+        "provided"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "provided": {
+          "zh": "自供授权图",
+          "en": "My authorised image"
+        }
+      },
+      "description": "Optional: supply an authorised image in Cover logo. Do not use an image without permission.",
+      "setup": false
+    },
+    "rtp_statement": {
+      "type": "string",
+      "label": {
+        "zh": "RTP资助声明",
+        "en": "RTP acknowledgement"
+      },
+      "description": "If applicable, add your accurate RTP funding acknowledgement including its DOI 10.82133/C42F-K220.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "academic_degrees",
+      "rtp_statement"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "declaration",
+      "acknowledgements",
+      "gen-ai-statement",
+      "ethics-statement",
+      "publications"
+    ]
+  }
+}

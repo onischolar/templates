@@ -1,0 +1,187 @@
+{
+  "id": "missouri-university-of-science-and-technology-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "密苏里科技大学传统学位论文",
+    "en": "Missouri S&T Traditional Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于密苏里科技大学传统格式硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Traditional master’s theses and doctoral dissertations at Missouri University of Science and Technology. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate Education current Thesis/Dissertation Specifications and official traditional Word templates, 2019",
+    "url": "https://grad.mst.edu/currentstudents/studentservices/thesisdissertationguide/preparingyourdocument/"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Traditional master’s thesis or doctoral dissertation.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Full degree title (e.g. Master of Science or Doctor of Philosophy).",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree program"
+      },
+      "description": "Exact degree program (e.g. Mathematics).",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Degree year"
+      },
+      "description": "Four-digit year the degree will be awarded.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full name and advisor designation (e.g. Jane Example, Advisor).",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Full names, separated by semicolons, as in approved plan of study.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Choose the copyright statement or required blank second page.",
+      "default": "yes",
+      "setup": true,
+      "options": [
+        "yes",
+        "blank"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "版权声明",
+          "en": "Copyright"
+        },
+        "blank": {
+          "zh": "空白页",
+          "en": "Blank page"
+        }
+      }
+    },
+    "flyleaves": {
+      "type": "string",
+      "label": {
+        "zh": "装帧空叶",
+        "en": "Flyleaves"
+      },
+      "description": "Optional paired blank front and back leaves.",
+      "default": "no",
+      "setup": false,
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "包含",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "不包含",
+          "en": "Omit"
+        }
+      }
+    },
+    "refs_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References title"
+      },
+      "description": "Use the title specified by your chosen discipline style.",
+      "default": "BIBLIOGRAPHY",
+      "setup": false,
+      "options": [
+        "BIBLIOGRAPHY",
+        "REFERENCES"
+      ],
+      "optionLabels": {
+        "BIBLIOGRAPHY": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "REFERENCES": {
+          "zh": "参考文献",
+          "en": "References"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateParams": [
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "vita"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "appendix",
+    "bibliography",
+    "vita"
+  ]
+}

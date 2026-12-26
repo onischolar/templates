@@ -82,7 +82,7 @@
   show math.equation.where(block:true):set text(size:10pt)
   set footnote(numbering:"1")
   show footnote.entry:set text(size:12pt,top-edge:12pt,bottom-edge:0pt)
-  slots.body
+  {set par(spacing:lead+6pt);slots.body}
   let a=slots.at("acknowledgements",default:none)
   if not blind and has(a){block(width:100%,above:lead*2,below:lead,sticky:true,strong("Acknowledgements"));a}
   let rr=slots.at("bib_entries",default:())
@@ -90,5 +90,5 @@
     block(width:100%,above:lead*2,below:lead,sticky:true,strong("References"))
     slots.at("bib_manual", default: none);if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:24pt,leading:lead,entry-spacing:lead)}
   }
-  if has(slots.at("appendix",default:none)){slots.appendix}
+  if has(slots.at("appendix",default:none)){set par(spacing:lead+6pt);slots.appendix}
 }

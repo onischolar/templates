@@ -135,6 +135,7 @@
       [Chapter #ns.pos().first():]
     } else { numbering("1.1", ..ns) })
     show heading.where(level: 1): it => { pagebreak(weak: true); it }
+    set par(spacing:lead + (lead + 12pt) / 2)
     slots.body
   }
   if "conclusions" in slots { sect("Conclusions", slots.conclusions) }

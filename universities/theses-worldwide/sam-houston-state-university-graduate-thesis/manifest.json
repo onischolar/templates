@@ -1,0 +1,283 @@
+{
+  "id": "sam-houston-state-university-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "萨姆休斯顿州立大学学位论文",
+    "en": "Sam Houston State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于萨姆休斯顿州立大学硕士、博士的传统、期刊论文合集及 MFA 创意学位论文。OniScholar 社区模板。",
+    "en": "For SHSU master’s and doctoral theses and dissertations (traditional, journal-model and MFA creative formats). A community template by OniScholar."
+  },
+  "reference": {
+    "label": "SHSU ETD Manual 22 April 2025 and Draft Review Checklist 18 August 2026",
+    "url": "https://intranet.shsu.edu/dept/graduate-studies/forms/ETD%20MANUAL%204.22.25.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "dedication",
+    "abstract",
+    "acknowledgements",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose the degree category. Creative formats are reserved for MFA students.",
+      "default": "PhD",
+      "setup": true,
+      "options": [
+        "Master",
+        "PhD",
+        "MFA"
+      ],
+      "optionLabels": {
+        "Master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "PhD": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "MFA": {
+          "zh": "艺术硕士",
+          "en": "MFA thesis"
+        }
+      }
+    },
+    "format": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript format"
+      },
+      "description": "Journal model requires two master’s or three doctoral articles and approval. Creative options are MFA only.",
+      "default": "traditional",
+      "setup": true,
+      "options": [
+        "traditional",
+        "journal",
+        "creative-no-chapters",
+        "creative-chapters"
+      ],
+      "optionLabels": {
+        "traditional": {
+          "zh": "传统",
+          "en": "Traditional"
+        },
+        "journal": {
+          "zh": "期刊合集",
+          "en": "Journal-model"
+        },
+        "creative-no-chapters": {
+          "zh": "创意无章",
+          "en": "Creative without chapters"
+        },
+        "creative-chapters": {
+          "zh": "创意有章",
+          "en": "Creative with chapters"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree name, e.g. Doctor of Education.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the full department name, e.g. Educational Leadership.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the major for the abstract citation.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Enter the current graduation semester month and year, e.g. December, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Enter one member per line: name, credentials | role. Include the dean and college on the last line.",
+      "default": "",
+      "setup": false
+    },
+    "abstract_author": {
+      "type": "string",
+      "label": {
+        "zh": "作者著录名",
+        "en": "Abstract citation name"
+      },
+      "description": "Enter the official surname-first citation, e.g. Student, Isaac M. Blank uses the entered author name.",
+      "default": "",
+      "setup": false
+    },
+    "abstract_title": {
+      "type": "string",
+      "label": {
+        "zh": "摘要题名",
+        "en": "Abstract citation title"
+      },
+      "description": "Enter the same title in sentence case, preserving proper names. Blank uses the manuscript title.",
+      "default": "",
+      "setup": false
+    },
+    "article_journals": {
+      "type": "string",
+      "label": {
+        "zh": "文章期刊",
+        "en": "Article journals"
+      },
+      "description": "Journal model only: enter one journal name per article chapter, in order (excluding introduction and conclusion).",
+      "default": "",
+      "setup": false
+    },
+    "bibliography_title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "Bibliography title"
+      },
+      "description": "Choose the term required by the approved disciplinary style guide.",
+      "default": "REFERENCES",
+      "setup": false,
+      "options": [
+        "REFERENCES",
+        "BIBLIOGRAPHY",
+        "WORKS CITED"
+      ],
+      "optionLabels": {
+        "REFERENCES": {
+          "zh": "参考文献",
+          "en": "REFERENCES"
+        },
+        "BIBLIOGRAPHY": {
+          "zh": "文献目录",
+          "en": "BIBLIOGRAPHY"
+        },
+        "WORKS CITED": {
+          "zh": "引用作品",
+          "en": "WORKS CITED"
+        }
+      }
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font"
+      },
+      "description": "Choose one permitted font for the entire document.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "helv",
+        "geneva",
+        "cgtimes"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "helv": {
+          "zh": "Helvetica",
+          "en": "Helvetica"
+        },
+        "geneva": {
+          "zh": "Geneva",
+          "en": "Geneva"
+        },
+        "cgtimes": {
+          "zh": "CG Times",
+          "en": "CG Times"
+        }
+      }
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Lists of figures and tables"
+      },
+      "description": "Auto lists each type when five or more occur in the body; choose All to include shorter lists.",
+      "default": "auto",
+      "setup": false,
+      "options": [
+        "auto",
+        "all"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Automatic"
+        },
+        "all": {
+          "zh": "全部",
+          "en": "All applicable lists"
+        }
+      }
+    },
+    "style_statement": {
+      "type": "string",
+      "label": {
+        "zh": "体例声明",
+        "en": "Style statement"
+      },
+      "description": "Enter the actual approved style declaration for the optional separate page shown in official Word templates.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "committee",
+      "abstract_author"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

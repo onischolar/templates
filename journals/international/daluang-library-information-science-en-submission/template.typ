@@ -35,7 +35,7 @@
  set heading(numbering:"1.1.")
  show heading:hd=>context{
   let num=if hd.numbering==none{[]}else{[#counter(heading).display(hd.numbering) ]}
-  row(strong(num+hd.body),above:3.87pt,below:3.87pt,sticky:true)
+  row(strong(num+hd.body),above:14pt,below:if hd.level<=2{12pt}else{6pt},sticky:true)
  }
  show figure:f=>{show block.where(above:.35em):set block(width:100%);f}
  show figure.where(kind:table):set figure(supplement:[Table],numbering:"1")
@@ -97,7 +97,10 @@
   }else{row(s("abstract"),n:11pt,just:true,lead:1.65pt)}
  }
  if meta.keywords_list.len()>0{row([#strong[Keywords:] #meta.keywords_list.sorted().join("; ")],n:11pt,above:5pt,sticky:true)}
- if ok(s("body")){s("body")}
+ if ok(s("body")){
+  set par(first-line-indent:(amount:14.2pt,all:false))
+  s("body")
+ }
  let ack=s("acknowledgements")
  let ai=g("ai_disclosure")
  let contrib=g("contributions")
@@ -111,5 +114,8 @@
   heading(numbering:none,[References])
   render-bib(s("bibliography"),size:12pt,leading:1.8pt,hanging-indent:.5in,entry-spacing:1.8pt)
  }
- if ok(s("appendix")){s("appendix")}
+ if ok(s("appendix")){
+  set par(first-line-indent:(amount:14.2pt,all:false))
+  s("appendix")
+ }
 }

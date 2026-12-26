@@ -1,0 +1,192 @@
+{
+  "id": "tu-dublin-graduate-thesis",
+  "name": {
+    "zh": "都柏林理工大学研究型学位论文",
+    "en": "Technological University Dublin Research Thesis"
+  },
+  "description": {
+    "zh": "适用于都柏林理工大学研究生文凭、硕士及博士研究型学位论文，含文章制论文。OniScholar 社区模板。",
+    "en": "Postgraduate research diploma, master’s and doctoral theses at Technological University Dublin, including publications-based theses. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IE",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate Research Regulations, first edition November 2026 §§4.3–4.4 pp.35–41, §5.6",
+    "url": "https://www.tudublin.ie/media/website/research/postgraduate-research/documents/GRS-1st-edition-Nov-2026.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "declaration",
+    "signature",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "description": "Select your registered research award or use Other.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "pgdip",
+        "dmus",
+        "dba",
+        "dcp",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "pgdip": {
+          "zh": "研究生文凭",
+          "en": "Postgraduate Diploma by Research"
+        },
+        "dmus": {
+          "zh": "音乐博士",
+          "en": "Doctor of Music"
+        },
+        "dba": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration"
+        },
+        "dcp": {
+          "zh": "创意实践博士",
+          "en": "Doctor of Creative Practice"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "default": "",
+      "description": "Exact registered award when Other is selected.",
+      "setup": false
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "资历",
+        "en": "Qualifications"
+      },
+      "default": "",
+      "description": "Candidate’s existing academic qualifications.",
+      "setup": false
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "default": "",
+      "description": "Principal affiliated School.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "default": "",
+      "description": "Names of all research supervisors.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "default": "",
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Thesis language"
+      },
+      "default": "en",
+      "description": "The regulations permit English or Irish.",
+      "setup": true,
+      "options": [
+        "en",
+        "ga"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "ga": {
+          "zh": "爱尔兰语",
+          "en": "Gaeilge"
+        }
+      }
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Declaration date"
+      },
+      "default": "",
+      "description": "Use the official declaration in its slot, and sign yourself. Omit access permission wording only for an approved restriction.",
+      "setup": false
+    },
+    "signatory": {
+      "type": "string",
+      "label": {
+        "zh": "签名",
+        "en": "Signature"
+      },
+      "default": "",
+      "description": "Candidate’s real signature if accepted in typed form; otherwise provide an authorised signature image in signature.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "qualifications",
+      "school",
+      "supervisors",
+      "declaration_date",
+      "signatory"
+    ],
+    "privateSlots": [
+      "declaration",
+      "signature",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

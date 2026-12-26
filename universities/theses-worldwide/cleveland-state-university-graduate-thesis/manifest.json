@@ -1,0 +1,163 @@
+{
+  "id": "cleveland-state-university-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "克利夫兰州立大学学位论文",
+    "en": "Cleveland State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于克利夫兰州立大学硕士论文、艺术硕士创意写作论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For Cleveland State University master’s theses, Creative Writing MFA theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "College of Graduate Studies Thesis/Dissertation Format Guidelines, June 2019; current checklist and official graduate site",
+    "url": "https://graduate-studies.csuohio.edu/sites/default/files/2024-10/thesis-complete.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "PhD",
+      "description": "Choose the degree level or Creative Writing MFA.",
+      "setup": true,
+      "options": [
+        "Master",
+        "PhD",
+        "MFA"
+      ],
+      "optionLabels": {
+        "Master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "PhD": {
+          "zh": "博士",
+          "en": "Doctorate"
+        },
+        "MFA": {
+          "zh": "创意写作艺术硕士",
+          "en": "MFA Creative Writing"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Degree name"
+      },
+      "description": "Enter the complete official degree and field, for example Master of Education.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Award date"
+      },
+      "description": "Enter the month and year of the degree, for example May 2026.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the academic department for the approval page.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Previous degrees"
+      },
+      "description": "For each degree, enter degree, university and graduation date on separate lines; separate degrees by a blank line.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Enter one member per line: name | department and date. Put the chair first.",
+      "default": "",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual defense date.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the year only if the copyright notice is needed; leave empty otherwise.",
+      "default": "",
+      "setup": false
+    },
+    "table_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "表格编号",
+        "en": "Table numbering"
+      },
+      "default": "roman",
+      "description": "Use Roman table numbers unless the department requires Arabic numbers.",
+      "setup": true,
+      "options": [
+        "roman",
+        "arabic"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman"
+        },
+        "arabic": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

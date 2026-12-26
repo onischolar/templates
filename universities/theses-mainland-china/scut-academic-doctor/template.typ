@@ -260,7 +260,7 @@
       run.join()
     }
     let run=();let i=0
-    if not items.any(lvl1) and app { tick([附录 1]);heading(numbering:none,[附录 1]) }
+    if not items.any(lvl1) and app { tick([附录 1]);heading(numbering:none,[附录 1]);counter(heading).update((1,0));counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0) }
     for x in items {
       if lvl1(x) {
         let first-prefix=if app and i==0{run}else{()};let anchor=first-prefix.last(default:none);let anchored=anchor!=none and anchor.func()==(context {}).func()
@@ -268,6 +268,7 @@
         if not concluding {i+=1}
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
         body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[],original:x)
+        if not concluding {counter(heading).update((i,0))}
         if app and i==1{put(if anchored{first-prefix.slice(0,-1)}else{first-prefix},1)}
       } else {run.push(x)}
     }

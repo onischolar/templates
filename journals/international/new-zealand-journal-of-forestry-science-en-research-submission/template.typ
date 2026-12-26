@@ -31,7 +31,7 @@
   set par(justify:false,first-line-indent:0pt,leading:pitch - 10pt,spacing:pitch - 10pt)
   set par.line(numbering:n=>at(str(n),s:10pt),numbering-scope:"document",number-margin:left,number-clearance:14pt)
   set heading(numbering:none)
-  show heading: it=>block(width:100%,sticky:true,above:14pt,below:3pt,{
+  show heading: it=>block(width:100%,sticky:true,above:22pt,below:13.4pt,{
     if it.level<=2 {at(it.body,weight:"bold")} else {emph(it.body)}
   })
   show ref: it=>if it.form=="normal" and it.element!=none and it.element.func()==heading {
@@ -95,7 +95,13 @@
     let j=query(selector(note-kind).before(here(),inclusive:false)).len()+1
     [#metadata(n.body)#note-kind#super(link(note-tag(j),marker(j)))]
   }
-  slots.body
+  let prose(c) = {
+    set par(spacing: pitch - 10pt + 8pt)
+    show table: set par(spacing: pitch - 10pt)
+    show figure.caption: set par(spacing: pitch - 10pt)
+    c
+  }
+  prose(slots.body)
   let decls=(("List of abbreviations","abbreviations"),("Competing interests","competing_interests"),("Funding","funding_statement"),("Authors’ contributions","author_contributions"))
   let existing=decls.filter(p=>has(get(p.last())) and (not blind or p.last()=="abbreviations"))
   if existing.len()>0 or (not blind and "acknowledgements" in slots) {
@@ -109,5 +115,5 @@
     { {set par(first-line-indent:0pt,leading:pitch - 10pt,spacing:pitch - 10pt,hanging-indent:.3in);
 slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:.3in,leading:pitch - 10pt,entry-spacing:pitch - 10pt)}}
   }
-  if "appendix" in slots {slots.appendix}
+  if "appendix" in slots {prose(slots.appendix)}
 }

@@ -14,10 +14,11 @@
   "requires": "0.18.4",
   "citationStyle": "apa",
   "reference": {
-    "label": "UCF College of Graduate Studies Thesis and Dissertation Manual, Academic Year 2015–2016 (public official archived edition); 2026 accepted ETD samples and current instructions",
-    "url": "https://orce.honors.ucf.edu/wp-content/uploads/sites/5/2017/07/TD-Manual_082510-11.pdf"
+    "label": "UCF College of Graduate Studies – Official Fall 2026 Thesis or Dissertation Template (rendered PDF), current Graduate Thesis and Dissertation Webcourse and WCAG 2.1 AA requirements",
+    "url": "https://www.overleaf.com/latex/templates/ucf-thesis-or-dissertation-template-fall-2026/gcwsbdcgxmsg.pdf"
   },
   "slotOrder": [
+    "ai-declaration",
     "abstract",
     "dedication",
     "acknowledgements",
@@ -221,7 +222,7 @@
         "en": "Chapter numbers"
       },
       "description": "Choose Roman or Arabic chapter numbers; apply consistently.",
-      "default": "roman",
+      "default": "arabic",
       "options": [
         "roman",
         "arabic"
@@ -244,7 +245,7 @@
         "en": "Paragraph style"
       },
       "description": "Choose indentation or extra space between paragraphs.",
-      "default": "indent",
+      "default": "space",
       "options": [
         "indent",
         "space"
@@ -259,6 +260,40 @@
           "en": "Paragraph separation"
         }
       }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Chapter-based numbering matches the Fall 2026 sample; choose continuous numbering only if your approved style uses it.",
+      "default": "chapter",
+      "options": [
+        "chapter",
+        "continuous"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        },
+        "continuous": {
+          "zh": "连续",
+          "en": "Continuous"
+        }
+      },
+      "setup": false
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学部",
+        "en": "School"
+      },
+      "description": "Enter the full official school name if applicable, e.g. Kenneth G. Dixon School of Accounting.",
+      "default": "",
+      "setup": false
     }
   }
 }

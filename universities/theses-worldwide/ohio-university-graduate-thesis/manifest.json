@@ -1,0 +1,198 @@
+{
+  "id": "ohio-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "俄亥俄大学学位论文（通用 APA 7）",
+    "en": "Ohio University Graduate Thesis and Dissertation (General APA 7)"
+  },
+  "description": {
+    "zh": "适用于俄亥俄大学 TAD 通用 APA 7 格式的硕士学位论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For Ohio University master's theses and doctoral dissertations using the general TAD APA 7 format. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Ohio University TAD Services, General APA 7 Word template, revised 2026, and current TAD formatting guidance",
+    "url": "https://www.ohio.edu/sites/default/files/sites/graduate/tad-templates/general-apa7-revised-2026-exempt.docx"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "illustrations",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or dissertation.",
+      "default": "masters",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official college name, e.g. College of Arts and Sciences.",
+      "default": "",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Full degree name, e.g. Master of Arts.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Official department name, e.g. Department of History.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Official degree program name used on the abstract page.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Advisor’s full name.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Advisor title"
+      },
+      "description": "Professional title only, e.g. Professor.",
+      "default": "",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Dean’s full name.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Month and year of graduation, e.g. December 2026.",
+      "default": "",
+      "setup": true
+    },
+    "abstract_name": {
+      "type": "string",
+      "label": {
+        "zh": "摘要署名",
+        "en": "Abstract name"
+      },
+      "description": "Name in surname-first order for the abstract, e.g. DOE, JANE M. Required for complex names.",
+      "default": "",
+      "setup": false
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright line"
+      },
+      "description": "Use the university copyright line when you retain copyright.",
+      "default": "yes",
+      "setup": false,
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    },
+    "figure_position": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption position"
+      },
+      "description": "APA 7 is above the image; select below only if your discipline or advisor requires it.",
+      "default": "top",
+      "setup": false,
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "图上",
+          "en": "Above"
+        },
+        "bottom": {
+          "zh": "图下",
+          "en": "Below"
+        }
+      }
+    }
+  }
+}

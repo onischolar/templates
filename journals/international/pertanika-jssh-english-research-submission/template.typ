@@ -95,7 +95,13 @@
     v(9.72pt);[#strong[Keywords:] #get("keywords_list").sorted(key:x=>lower(x)).join(", ")]
   }
   pagebreak(weak:true)
-  slots.body
+  {
+    set par(first-line-indent:(amount:18pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table:set par(first-line-indent:0pt)
+    slots.body
+  }
   if not blind and "acknowledgements" in slots {head(strong[ACKNOWLEDGEMENTS]);slots.acknowledgements}
   if slots.bibliography not in (none,[],[ ]) {
     pagebreak(weak:true)

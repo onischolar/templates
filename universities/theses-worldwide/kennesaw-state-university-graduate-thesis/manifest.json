@@ -1,0 +1,121 @@
+{
+  "id": "kennesaw-state-university-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "肯尼索州立大学博士学位论文",
+    "en": "Kennesaw State University Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于肯尼索州立大学博士学位论文。OniScholar 社区模板。",
+    "en": "For doctoral dissertations at Kennesaw State University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate College dissertation official January 27, 2025 template; Graduate College current 2026 format requirement and Fall 2026 repository template listing",
+    "url": "https://www.kennesaw.edu/graduate/docs/dissertation-standardtemplate-master-1-27-25.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "body",
+    "appendix",
+    "bibliography",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Enter the complete degree name as awarded, e.g. Doctor of Philosophy in Business Administration.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业学期",
+        "en": "Semester and year"
+      },
+      "description": "Enter the semester and year, e.g. Spring 2027.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Dissertation committee"
+      },
+      "description": "Enter each member name, title, department and role on a separate line, with the dissertation chair first.",
+      "setup": true
+    },
+    "caption_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption position"
+      },
+      "description": "Select according to your approved discipline style. All captions are italic, 12 pt, single-spaced.",
+      "setup": true,
+      "default": "below",
+      "options": [
+        "below",
+        "above"
+      ],
+      "optionLabels": {
+        "below": {
+          "zh": "图下",
+          "en": "Below figure"
+        },
+        "above": {
+          "zh": "图上",
+          "en": "Above figure"
+        }
+      }
+    },
+    "chapter_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "章号",
+        "en": "Chapter numbering"
+      },
+      "description": "Choose chapter number notation according to your discipline style.",
+      "default": "arabic",
+      "options": [
+        "arabic",
+        "roman",
+        "words"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic"
+        },
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman"
+        },
+        "words": {
+          "zh": "英文词语",
+          "en": "Words"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

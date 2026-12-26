@@ -249,7 +249,9 @@
     if bachelor { upper(h) } else { h }
   }
   {
+    set par(spacing: if doctoral { lead + pitch / 2 } else { lead + pitch })
     show heading.where(level:1):chapter-start
+    show heading: set block(above: lead + pitch / 2, below: lead, sticky: true)
     s("body")
   }
   if master and has("sustainability") {

@@ -110,7 +110,13 @@
     mark(k);heading(k,numbering:none,outlined:outlined);v
   }
   let words(en,w)=if w.len()>0{
-    v(8pt);block({set par(first-line-indent:0pt);strong(if en{[Key Words: ]}else{[关键词：]});w.join(if en{", "}else{"，"})})
+    v(8pt)
+    block(width:100%,{
+      set par(first-line-indent:0pt,justify:false)
+      grid(columns:(auto,1fr),align:left+top,column-gutter:if en{3pt}else{0pt},
+        strong(if en{[Keywords:]}else{[关键词：]}),
+        w.join(if en{"; "}else{"；"}))
+    })
   }
   if s("abstract")!=[]{section([摘要],{s("abstract");words(false,meta.keywords_list)},outlined:false)}
   if s("abstract-en")!=[]{section([ABSTRACT],{set text(font:latin-serif);s("abstract-en");words(true,meta.keywords_en_list)},outlined:false)}

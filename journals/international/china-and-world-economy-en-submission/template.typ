@@ -67,7 +67,7 @@
     title()
     abstract-data()
     set heading(numbering:none)
-    show heading:k=>block(width:100%,above:12pt,below:lead,sticky:true,strong([#if k.numbering!=none{counter(heading).display(k.numbering);h(.5em)}#k.body]))
+    show heading:k=>block(width:100%,above:lead + 9pt,below:lead,sticky:true,strong([#if k.numbering!=none{counter(heading).display(k.numbering);h(.5em)}#k.body]))
     show ref:r=>context {let e=r.element;if e!=none and e.func()==heading and e.numbering==none{link(e.location(),e.body)}else{r}}
     set figure(placement:none,gap:6pt)
     show figure.where(kind:table):set figure.caption(position:top)
@@ -86,6 +86,10 @@
         [#metadata((index:i, body:n.body)) <cwe-comment>#link(label("cwe-note-"+str(i)),super(str(i)))]
       }
     }
+    set par(first-line-indent:(amount:18pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table:set par(first-line-indent:0pt)
     slots.body
     }
     if has(get("data_availability")){band("Data Availability Statement");get("data_availability");parbreak()}

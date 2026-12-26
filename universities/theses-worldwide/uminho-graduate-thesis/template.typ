@@ -80,7 +80,7 @@
   counter(page).update(2)
   show heading:set text(font:("NewsGotT",) + latin-sans,size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
-  show heading:set block(above:6pt,below:6pt,sticky:true)
+  show heading:set block(above:12pt,below:6pt,sticky:true)
   show heading.where(level:1):set text(size:14pt,weight:"bold")
   show heading.where(level:2):set text(size:12pt,weight:"bold")
   let front-h(t,listed:false)=heading(level:1,numbering:none,outlined:listed,cent(text(size:12pt,weight:"bold",t)))
@@ -232,7 +232,11 @@
   set math.equation(numbering:"(1)",supplement:tr([Equação],[Equation]))
   show footnote.entry:set text(size:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt)
-  s("body")
+  let prose(c) = {
+    set par(first-line-indent: (amount: 1em, all: true))
+    c
+  }
+  prose(s("body"))
   if has("bibliography") or has("bib_manual") {
     next()
     heading(level:1,numbering:none,tr([Referências Bibliográficas],[References]))
@@ -246,7 +250,7 @@
       let ns=n.pos()
       if ns.len()==1 { [#tag #numbering("A",ns.first())] } else {numbering("A.1",..ns)}
     },supplement:tag)
-    s(k)
+    prose(s(k))
   }
   appendix("appendix",tr([Apêndice],[Appendix]))
   appendix("annex",tr([Anexo],[Annex]))

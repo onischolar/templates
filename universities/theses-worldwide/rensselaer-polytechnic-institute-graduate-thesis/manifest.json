@@ -1,0 +1,139 @@
+{
+  "id": "rensselaer-polytechnic-institute-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "name": {
+    "zh": "伦斯勒理工学院学位论文",
+    "en": "Rensselaer Polytechnic Institute Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于伦斯勒理工学院硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For Rensselaer Polytechnic Institute graduate theses and dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "Office of Graduate Education, Thesis and Dissertation Preparation Manual, January 2026",
+    "url": "https://rpi.app.box.com/s/fjbuf5w7a12x9cl5org34h4peepa0hsn"
+  },
+  "slotOrder": [
+    "cover-seal",
+    "nomenclature",
+    "equations",
+    "foreword",
+    "preface",
+    "acknowledgements",
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose the degree; insert the current official RPI seal in cover-seal with meaningful alt text.",
+      "default": "phd",
+      "setup": true,
+      "options": [
+        "phd",
+        "deng",
+        "masters"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "deng": {
+          "zh": "工程博士",
+          "en": "DEng"
+        },
+        "masters": {
+          "zh": "理学硕士",
+          "en": "MS"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Full official department name, e.g. Department of Chemistry.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Month and year, e.g. May 2026. Use May, August or December.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Name and title of the committee chair.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "List names and titles, one per line, excluding the chair.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include only when registering copyright.",
+      "default": "no",
+      "setup": false,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不含",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "包含",
+          "en": "Include"
+        }
+      }
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of copyright, e.g. 2026.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

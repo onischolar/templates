@@ -1,0 +1,247 @@
+{
+  "id": "hertfordshire-graduate-thesis",
+  "name": {
+    "zh": "赫特福德大学研究型学位论文",
+    "en": "University of Hertfordshire Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于赫特福德大学研究型硕士、哲学博士与专业博士的学位论文。OniScholar 社区模板。",
+    "en": "Research master’s, PhD and professional doctoral theses at the University of Hertfordshire. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Doctoral College Handbook 2025–2026, pp. 15 and 40; Research Degrees Generic Institutional Regulations AS10 v13, effective September 2026",
+    "url": "https://ask.herts.ac.uk/doctoral-college-handbook"
+  },
+  "slotOrder": [
+    "abstract",
+    "declaration",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the award in your approved research degree schedule.",
+      "setup": true,
+      "default": "phd",
+      "options": [
+        "phd",
+        "mphil",
+        "msc",
+        "ma",
+        "edd",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "MPhil"
+        },
+        "msc": {
+          "zh": "研究型理学硕士",
+          "en": "MSc by Research"
+        },
+        "ma": {
+          "zh": "研究型文学硕士",
+          "en": "MA by Research"
+        },
+        "edd": {
+          "zh": "教育专业博士",
+          "en": "EdD"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research award"
+        }
+      }
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Award title"
+      },
+      "description": "Exact approved degree name when selecting Other research award.",
+      "setup": false,
+      "default": ""
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission.",
+      "setup": true,
+      "default": ""
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Official school name, if required by your programme.",
+      "setup": false,
+      "default": ""
+    },
+    "student_number": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Your actual university student number.",
+      "setup": false,
+      "default": ""
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Full names of supervisors, when your schedule requires them.",
+      "setup": false,
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Actual word count in accordance with your schedule.",
+      "setup": false,
+      "default": ""
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the line spacing appropriate to your subject and supervisor’s instructions.",
+      "setup": true,
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "double",
+        "single"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      }
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体风格",
+        "en": "Typeface"
+      },
+      "description": "Choose a standard serif or sans serif typeface for your subject.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线体",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线体",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "paragraphs": {
+      "type": "string",
+      "label": {
+        "zh": "段落",
+        "en": "Paragraph style"
+      },
+      "description": "Choose spaced paragraphs or half-inch first-line indentation.",
+      "setup": true,
+      "default": "spaced",
+      "options": [
+        "spaced",
+        "indented"
+      ],
+      "optionLabels": {
+        "spaced": {
+          "zh": "段间距",
+          "en": "Spaced"
+        },
+        "indented": {
+          "zh": "首行缩进",
+          "en": "First-line indent"
+        }
+      }
+    },
+    "bib_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Choose the heading appropriate to your approved referencing system.",
+      "setup": false,
+      "default": "bibliography",
+      "options": [
+        "bibliography",
+        "references"
+      ],
+      "optionLabels": {
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "student_number",
+      "supervisors"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

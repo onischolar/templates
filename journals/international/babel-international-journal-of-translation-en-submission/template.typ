@@ -56,19 +56,22 @@
       if has(kf){[#strong[Mots-clés :] #kf];parbreak()}
     }
     set heading(numbering:"1.1")
+    show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(first-line-indent:0pt)
     show heading:k=>context{
       let n=if k.numbering==none{[]}else{[#counter(heading).display(k.numbering) #h(.45em)]}
       let hd=if k.level==1{strong(k.body)}else{emph(k.body)}
       if k.level >= 4{[#n#hd #h(.5em)]}
-      else{block(width:100%,above:lead,below:lead,sticky:true,[#n#hd])}
+      else{block(width:100%,above:lead+6pt,below:lead,sticky:true,[#n#hd])}
     }
+    show quote.where(block:true):set par(first-line-indent:0pt)
     show quote.where(block:true):q=>block(width:100%,inset:(left:15pt),above:lead,below:lead,{q.body;if q.attribution!=none{parbreak();align(right,q.attribution)}})
     set math.equation(numbering:"(1)",number-align:right)
     set figure(placement:none,gap:lead)
     show figure.where(kind:table):set figure.caption(position:top)
     show figure.where(kind:table):set block(breakable:true)
+    show figure.caption:set par(first-line-indent:0pt)
     show figure.caption:c=>block(sticky:c.kind == table,width:100%,[#if c.numbering!=none{[#c.supplement #c.counter.display(c.numbering). ]}#c.body])
-    show table.cell:set par(leading:lead,spacing:lead)
+    show table.cell:set par(leading:lead,spacing:lead,first-line-indent:0pt)
     set table(stroke:(x:none,y:.45pt),inset:(x:6pt,y:4pt))
     let notes=counter("babel-endnote")
     show footnote:n=>context{
@@ -78,6 +81,8 @@
           [#metadata((index:i,body:n.body)) <babel-note>#link(label("babel-note-"+str(i)),super(str(i)))]
         }
       }
+    {
+    set par(first-line-indent:(amount:.5in,all:true))
     let body=slots.body
     let nodes=if body.has("children"){body.children}else{(body,)}
     let run=false
@@ -87,6 +92,7 @@
         node
         run=node.func()==heading and node.depth >= 4
       }
+    }
     }
     context{
       let nn=query(<babel-note>)
@@ -104,6 +110,6 @@
       slots.at("bib_manual", default: none)
       if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:24pt,leading:lead,entry-spacing:lead)}
     }
-    if has(slots.at("appendix",default:none)){band("Appendix");slots.appendix;parbreak()}
+    if has(slots.at("appendix",default:none)){band("Appendix");{set par(first-line-indent:(amount:.5in,all:true));slots.appendix};parbreak()}
   }
 }

@@ -60,6 +60,11 @@
   let raw=if b.has("children"){b.children}else{(b,)}
   let figs=()
   let tabs=()
+  {
+  set par(first-line-indent:(amount:18pt,all:true))
+  show heading:set par(first-line-indent:0pt)
+  show figure.caption:set par(first-line-indent:0pt)
+  show table:set par(first-line-indent:0pt)
   for x in raw{
     if x.func()==figure and x.kind in (image,table){
       if x.kind==table{
@@ -70,6 +75,7 @@
         })
       }else{figs.push(x)}
     }else{x}
+  }
   }
   let data=get("data_availability")
   if has(data){band("Data Availability");data;parbreak()}

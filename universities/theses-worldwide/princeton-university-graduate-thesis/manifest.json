@@ -1,0 +1,234 @@
+{
+  "id": "princeton-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "普林斯顿大学学位论文",
+    "en": "Princeton University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于普林斯顿大学硕士论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For Princeton University master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Princeton University Archives PhD Dissertation & Master’s Thesis Formatting Requirements v25.1 (updated August 21, 2025), official Title Page Format",
+    "url": "https://libguides.princeton.edu/dissertations_masters_theses_submission/formatting_requirements"
+  },
+  "slotOrder": [
+    "copyright",
+    "abstract",
+    "abstract_en",
+    "dedication",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "notes",
+    "bibliography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the degree document.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Official degree, e.g. Master of Science in Engineering.",
+      "default": "",
+      "setup": true
+    },
+    "unit_type": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位类型",
+        "en": "Unit type"
+      },
+      "description": "Choose the title-page affiliation wording.",
+      "default": "department",
+      "setup": true,
+      "options": [
+        "department",
+        "program"
+      ],
+      "optionLabels": {
+        "department": {
+          "zh": "院系",
+          "en": "Department"
+        },
+        "program": {
+          "zh": "项目",
+          "en": "Program"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "Department/program"
+      },
+      "description": "Official department or program name.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Adviser"
+      },
+      "description": "Full adviser name.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Degree conferral date"
+      },
+      "description": "Board of Trustees degree conferral month and year, e.g. January 2027; not the defense date.",
+      "default": "",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of copyright publication; defaults to degree conferral year. For CC licensing, fill the Copyright slot with title, icon, and URI.",
+      "default": "",
+      "setup": false
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "版本",
+        "en": "Edition"
+      },
+      "description": "Electronic PDF has 1-inch margins; authorized bound copy has 1.5-inch left margin.",
+      "default": "electronic",
+      "setup": false,
+      "options": [
+        "electronic",
+        "bound"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子版",
+          "en": "Electronic PDF"
+        },
+        "bound": {
+          "zh": "装订版",
+          "en": "Bound copy"
+        }
+      }
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "description": "Select the preferred official 12-point Times New Roman or 10-point Arial body.",
+      "default": "times",
+      "setup": false,
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    },
+    "folio": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Choose an allowed Arabic folio location.",
+      "default": "bottom-center",
+      "setup": false,
+      "options": [
+        "bottom-center",
+        "bottom-right",
+        "top-right"
+      ],
+      "optionLabels": {
+        "bottom-center": {
+          "zh": "底部居中",
+          "en": "Bottom center"
+        },
+        "bottom-right": {
+          "zh": "底部右侧",
+          "en": "Bottom right"
+        },
+        "top-right": {
+          "zh": "顶部右侧",
+          "en": "Top right"
+        }
+      }
+    },
+    "section_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Section numbering"
+      },
+      "description": "Use numbered chapters or unnumbered disciplinary headings.",
+      "default": "numbered",
+      "setup": false,
+      "options": [
+        "numbered",
+        "none"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "数字编号",
+          "en": "Numbered"
+        },
+        "none": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        }
+      }
+    }
+  }
+}

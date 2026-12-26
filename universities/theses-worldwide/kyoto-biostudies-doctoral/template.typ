@@ -54,6 +54,11 @@
       if "abbreviations" in slots { major(t("Abbreviations", "略語表"), s("abbreviations")) }
       next()
       {
+        set par(first-line-indent:if ja{12pt}else{18pt})
+        show figure.caption:set par(first-line-indent:0pt)
+        show table.cell:set par(first-line-indent:0pt)
+        show footnote.entry:set par(first-line-indent:0pt)
+        show heading:set par(first-line-indent:0pt)
         set heading(numbering: (..ns) => {
           let n = ns.pos()
           if n.len() == 1 { chapter(n.first()) } else { numbering("1-1", ..n) }

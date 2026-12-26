@@ -70,7 +70,10 @@
     heading(numbering: none)[Abstract]
     slots.abstract
   }
-  slots.at("body", default: [])
+  {
+    set par(spacing:14.25pt)
+    slots.at("body", default: [])
+  }
   if "acknowledgements" in slots and not meta.is_blind {
     heading(numbering: none)[Acknowledgments]
     slots.acknowledgements

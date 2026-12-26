@@ -24,7 +24,14 @@
     pad(left:.3pt,block(width:481.4pt,height:if compact {cap}else{auto},breakable:not compact,
       above:0pt,below:0pt,stroke:.5pt,inset:inset,c))
   }
-  let slot(k)=if k in slots {slots.at(k)}
+  let prose(c)={
+    set par(first-line-indent:(amount:18pt,all:true))
+    show heading:set par(first-line-indent:0pt)
+    show figure.caption:set par(first-line-indent:0pt)
+    show table:set par(first-line-indent:0pt)
+    c
+  }
+  let slot(k)=if k in slots {prose(slots.at(k))}
   block(width:100%,height:18pt,above:0pt,below:0pt,place(top+left,dy:-3.6pt,block(width:100%,align(center,text(size:18pt,top-edge:18pt,weight:"bold")[NSFC-NRF(China-Korea) Joint Research Program]))))
   v(27.45pt)
   line("1. Project Summary",12pt)

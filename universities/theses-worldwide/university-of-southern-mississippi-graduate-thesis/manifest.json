@@ -1,0 +1,295 @@
+{
+  "id": "university-of-southern-mississippi-graduate-thesis",
+  "name": {
+    "zh": "南密西西比大学硕博学位论文",
+    "en": "University of Southern Mississippi Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于南密西西比大学硕士、博士学位论文及博士项目文稿，含人文、创作、理工与音乐论文文字版式。OniScholar 社区模板。",
+    "en": "USM master’s theses, doctoral dissertations and projects, with humanities, creative-writing, STEM and music-study text layouts. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "The University of Southern Mississippi Graduate School Guidelines for Dissertations, Theses, and Doctoral Projects, 2026",
+    "url": "https://www.usm.edu/graduate-school/graduate-school-attachments/templates-and-document-guidelines/formatguidelines26.docx"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "schemes",
+    "musical-examples",
+    "abbreviations",
+    "introduction",
+    "body",
+    "appendix",
+    "endnotes",
+    "bibliography"
+  ],
+  "params": {
+    "genre": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose the document type approved by Graduate School.",
+      "default": "Dissertation",
+      "setup": true,
+      "options": [
+        "Thesis",
+        "Dissertation",
+        "Doctoral Project"
+      ],
+      "optionLabels": {
+        "Thesis": {
+          "zh": "硕士学位论文",
+          "en": "Thesis"
+        },
+        "Dissertation": {
+          "zh": "博士学位论文",
+          "en": "Dissertation"
+        },
+        "Doctoral Project": {
+          "zh": "博士研究项目",
+          "en": "Doctoral project"
+        }
+      }
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "论文版式",
+        "en": "Layout"
+      },
+      "description": "Choose the discipline layout. Creative writing places the introduction and Works Cited before the main work.",
+      "default": "Humanities",
+      "setup": true,
+      "options": [
+        "Humanities",
+        "Creative writing",
+        "STEM",
+        "Music-study text"
+      ],
+      "optionLabels": {
+        "Humanities": {
+          "zh": "人文社科",
+          "en": "Humanities"
+        },
+        "Creative writing": {
+          "zh": "创意写作",
+          "en": "Creative writing"
+        },
+        "STEM": {
+          "zh": "理工科",
+          "en": "STEM"
+        },
+        "Music-study text": {
+          "zh": "音乐研究文字稿",
+          "en": "Music-study text"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the official degree, e.g. Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Enter the full official College of designation, e.g. College of Arts and Sciences.",
+      "default": "",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "School"
+      },
+      "description": "Enter the full awarding unit, e.g. School of Humanities.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the chair’s name. Include Dr. if the person holds a doctorate; omit credentials after the name.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter committee members separated by semicolons. Include Dr. where applicable; omit suffix credentials.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Graduation month"
+      },
+      "description": "Choose the semester of graduation.",
+      "default": "May",
+      "setup": true,
+      "options": [
+        "May",
+        "August",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "五月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "八月",
+          "en": "August"
+        },
+        "December": {
+          "zh": "十二月",
+          "en": "December"
+        }
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the four-digit year of graduation, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "AI声明",
+        "en": "AI statement"
+      },
+      "description": "Paste the optional official statement from Graduate Research & Writing in full, unaltered; leave blank if not used.",
+      "default": "",
+      "setup": false
+    },
+    "signed_copy": {
+      "type": "boolean",
+      "label": {
+        "zh": "个人签署封面",
+        "en": "Signed-copy title page"
+      },
+      "description": "For optional personal or bound copies only, not the Aquila submission. Signature lines remain blank.",
+      "default": false,
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "系所主任",
+        "en": "School director"
+      },
+      "description": "Name for the optional bound-copy signature line, with Dr. if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate School dean"
+      },
+      "description": "Name for the optional bound-copy signature line, e.g. Dr. [name].",
+      "default": "",
+      "setup": false
+    },
+    "single_notes": {
+      "type": "boolean",
+      "label": {
+        "zh": "注释单倍行距",
+        "en": "Single-spaced notes"
+      },
+      "description": "Use single spacing for notes, quotations and references if the committee-approved style permits it.",
+      "default": false,
+      "setup": false
+    },
+    "paragraph_indent": {
+      "type": "string",
+      "label": {
+        "zh": "段首缩进",
+        "en": "Paragraph indent"
+      },
+      "description": "Choose a first-line indent up to 0.5 inches or flush-left with additional paragraph spacing.",
+      "default": "0.5 inches",
+      "setup": false,
+      "options": [
+        "0.5 inches",
+        "0.25 inches",
+        "No indent"
+      ],
+      "optionLabels": {
+        "0.5 inches": {
+          "zh": "0.5英寸",
+          "en": "0.5 inch"
+        },
+        "0.25 inches": {
+          "zh": "0.25英寸",
+          "en": "0.25 inch"
+        },
+        "No indent": {
+          "zh": "不缩进",
+          "en": "No indent"
+        }
+      }
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References title"
+      },
+      "description": "Use References, Bibliography, or Works Cited, as your committee requires. Creative writing uses Works Cited.",
+      "default": "References",
+      "setup": false,
+      "options": [
+        "References",
+        "Bibliography",
+        "Works Cited"
+      ],
+      "optionLabels": {
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Bibliography": {
+          "zh": "文献目录",
+          "en": "Bibliography"
+        },
+        "Works Cited": {
+          "zh": "引用文献",
+          "en": "Works cited"
+        }
+      }
+    }
+  }
+}

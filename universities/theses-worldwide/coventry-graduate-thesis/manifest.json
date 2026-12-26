@@ -1,0 +1,235 @@
+{
+  "id": "coventry-graduate-thesis",
+  "name": {
+    "zh": "考文垂大学研究型学位论文",
+    "en": "Coventry University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于考文垂大学研究型硕士、哲学博士及专业博士的学位论文。OniScholar 社区模板。",
+    "en": "Research master’s, PhD and professional doctoral thesis at Coventry University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Postgraduate Research Thesis & Submission: Information and Guidance v07, August 2026, §§2.1–2.3, Appendices 1–2",
+    "url": "https://www.coventry.ac.uk/globalassets/media/global/05-research-section-assets/regulations-and-procedures/2026-27/postgraduate-research-thesis-and-submission-guidance-2026-27.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "ethical-approval",
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "contribution",
+    "previous-submission",
+    "objectives",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "ethical-application"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the approved research award.",
+      "setup": true,
+      "default": "phd",
+      "options": [
+        "phd",
+        "mphil",
+        "mscr",
+        "mar",
+        "professional"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "MPhil"
+        },
+        "mscr": {
+          "zh": "研究型理学硕士",
+          "en": "MScR"
+        },
+        "mar": {
+          "zh": "研究型文学硕士",
+          "en": "MAR"
+        },
+        "professional": {
+          "zh": "专业博士",
+          "en": "Professional doctorate"
+        }
+      }
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Full award name"
+      },
+      "description": "Exact award name, when choosing Professional doctorate.",
+      "setup": false,
+      "default": ""
+    },
+    "award_abbreviation": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Award abbreviation"
+      },
+      "description": "Abbreviation of the approved professional award.",
+      "setup": false,
+      "default": ""
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "首次提交年月",
+        "en": "First submission date"
+      },
+      "description": "Month and year of first submission; keep this date at resubmission.",
+      "setup": true,
+      "default": ""
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "提交阶段",
+        "en": "Submission stage"
+      },
+      "description": "First submission includes the required outer cover; resubmission uses the inner title page only.",
+      "setup": true,
+      "default": "first",
+      "options": [
+        "first",
+        "resubmission"
+      ],
+      "optionLabels": {
+        "first": {
+          "zh": "首次",
+          "en": "First submission"
+        },
+        "resubmission": {
+          "zh": "再次提交",
+          "en": "Resubmission"
+        }
+      }
+    },
+    "collaborating_institution": {
+      "type": "string",
+      "label": {
+        "zh": "合作单位",
+        "en": "Collaborating institution"
+      },
+      "description": "Any official collaborating or awarding institution name.",
+      "setup": false,
+      "default": ""
+    },
+    "cover_mark": {
+      "type": "string",
+      "label": {
+        "zh": "校名图",
+        "en": "University mark"
+      },
+      "description": "Choose author-supplied only if you add an authorised image in the cover-logo slot.",
+      "setup": false,
+      "default": "text",
+      "options": [
+        "text",
+        "supplied"
+      ],
+      "optionLabels": {
+        "text": {
+          "zh": "纯文字",
+          "en": "Text only"
+        },
+        "supplied": {
+          "zh": "自供校名图",
+          "en": "Author-supplied"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "The University recommends 1.5 or double spacing.",
+      "setup": true,
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Readable Arial or Times-style serif; other fonts remain subject-specific.",
+      "setup": true,
+      "default": "arial",
+      "options": [
+        "arial",
+        "serif"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "serif": {
+          "zh": "衬线体",
+          "en": "Serif"
+        }
+      }
+    },
+    "external_ethics_pages": {
+      "type": "string",
+      "label": {
+        "zh": "外插伦理页数",
+        "en": "External ethics pages"
+      },
+      "description": "If inserting the approved ethics PDF after export, enter its actual page count. Otherwise supply the ethical-approval slot.",
+      "setup": false,
+      "default": "0"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": [
+      "ethical-approval",
+      "ethical-application",
+      "declaration",
+      "acknowledgements",
+      "contribution",
+      "previous-submission"
+    ]
+  }
+}

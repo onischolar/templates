@@ -1,0 +1,240 @@
+{
+  "id": "athabasca-university-graduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-CA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "阿萨巴斯卡大学学位论文",
+    "en": "Athabasca University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于阿萨巴斯卡大学硕士论文及博士论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at Athabasca University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Faculty of Graduate Studies APA 7 official Word template (2025 copyright example) and currently linked formatting guidelines (18 January 2019; 2020 file)",
+    "url": "https://www.athabascau.ca/graduate-studies/tools-and-resources.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Select thesis or dissertation. Insert the FGS-issued approval page after the title page in the approval slot.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master's thesis"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Full official degree name, e.g. Master of Education.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Full official faculty name.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Submission month, e.g. December.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Submission and copyright year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题名",
+        "en": "Running title"
+      },
+      "description": "Short title, fewer than 50 characters including spaces.",
+      "default": "",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select double or 1.5 spacing; the abstract is always double.",
+      "default": "double",
+      "setup": true,
+      "options": [
+        "double",
+        "onehalf"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      }
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订边距",
+        "en": "Binding margin"
+      },
+      "description": "Use 1.5-inch left margin for binding if required.",
+      "default": "electronic",
+      "setup": false,
+      "options": [
+        "electronic",
+        "binding"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子",
+          "en": "Electronic"
+        },
+        "binding": {
+          "zh": "装订",
+          "en": "Binding"
+        }
+      }
+    },
+    "alignment": {
+      "type": "string",
+      "label": {
+        "zh": "正文对齐",
+        "en": "Text alignment"
+      },
+      "description": "Select consistent left or full justification.",
+      "default": "left",
+      "setup": false,
+      "options": [
+        "left",
+        "justified"
+      ],
+      "optionLabels": {
+        "left": {
+          "zh": "左齐",
+          "en": "Left aligned"
+        },
+        "justified": {
+          "zh": "两端",
+          "en": "Justified"
+        }
+      }
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "版权许可",
+        "en": "Copyright licence"
+      },
+      "description": "Choose only the copyright licence you have selected with FGS.",
+      "default": "copyright",
+      "setup": false,
+      "options": [
+        "copyright",
+        "by",
+        "by-nc",
+        "by-nd",
+        "by-sa",
+        "by-nc-sa",
+        "by-nc-nd"
+      ],
+      "optionLabels": {
+        "copyright": {
+          "zh": "保留版权",
+          "en": "Copyright only"
+        },
+        "by": {
+          "zh": "CC BY",
+          "en": "CC BY 4.0"
+        },
+        "by-nc": {
+          "zh": "CC BY-NC",
+          "en": "CC BY-NC 4.0"
+        },
+        "by-nd": {
+          "zh": "CC BY-ND",
+          "en": "CC BY-ND 4.0"
+        },
+        "by-sa": {
+          "zh": "CC BY-SA",
+          "en": "CC BY-SA 4.0"
+        },
+        "by-nc-sa": {
+          "zh": "CC BY-NC-SA",
+          "en": "CC BY-NC-SA 4.0"
+        },
+        "by-nc-nd": {
+          "zh": "CC BY-NC-ND",
+          "en": "CC BY-NC-ND 4.0"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "approval",
+      "dedication",
+      "acknowledgements",
+      "preface"
+    ],
+    "privateParams": [
+      "faculty"
+    ]
+  },
+  "slotOrder": [
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "preface",
+    "abbreviations",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ]
+}

@@ -90,6 +90,7 @@
   counter(page).update(1)
   {
     show heading.where(level: 1): it => { pagebreak(weak: true); it }
+    set par(spacing:15pt)
     slots.body
   }
   if "glossary" in slots { sect("Glossary", slots.glossary) }

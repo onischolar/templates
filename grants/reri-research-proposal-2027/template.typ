@@ -19,7 +19,7 @@
   show heading: hd => context {
     let index = if hd.numbering == none { [] } else { counter(heading).at(hd.location()) }
     let mark = if hd.numbering == none { [] } else { [#numbering(hd.numbering, ..index)#h(.55em)] }
-    block(width: 100%, sticky: true, above: lead, below: lead, strong([#mark#hd.body]))
+    block(width: 100%, sticky: true, above: lead + 5pt, below: lead, strong([#mark#hd.body]))
   }
   set math.equation(numbering: "(1)")
   show raw.where(block: true): oni-raw-block
@@ -53,21 +53,29 @@
     s("abstract")
   }
   pagebreak(weak: true)
+  let prose(c) = {
+    set par(first-line-indent: (amount: 12pt, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show footnote.entry: set par(first-line-indent: 0pt)
+    c
+  }
   let section(title, k) = if ok(s(k)) {
     heading(numbering: none, title)
-    s(k)
+    prose(s(k))
   }
   if show-structure {
     section([1. Research Objective], "research_objective")
     section([2. Methodology], "methodology")
     if ok(s("data_sets")) or ok(s("third_party_data")) {
       heading(numbering: none)[3. Data Sets and Availability]
-      if ok(s("data_sets")) { s("data_sets") }
+      if ok(s("data_sets")) { prose(s("data_sets")) }
       section([Third-Party Data Acquisition], "third_party_data")
     }
     section([4. Research Project Timetable], "timetable")
   }
-  if show-structure { set heading(numbering:none); s("body") } else { s("body") }
+  if show-structure { set heading(numbering:none); prose(s("body")) } else { prose(s("body")) }
   if named.len() > 0 and ok(s("acknowledgements")) { section([Acknowledgements], "acknowledgements") }
   if slots.at("bib_entries", default: ()).len()>0 or (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(numbering: none)[References]
@@ -82,5 +90,5 @@
       })
     }
   }
-  if ok(s("appendix")) { s("appendix") }
+  if ok(s("appendix")) { prose(s("appendix")) }
 }

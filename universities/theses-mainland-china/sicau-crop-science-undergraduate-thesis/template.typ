@@ -134,7 +134,7 @@
     }
   }
   if q("conclusion"){headline([结论与展望]);slots.conclusion}
-  if slots.bibliography!=none and slots.bibliography!=[]{new();{show heading:it=>block(below:10pt,cen(it.body,n:14pt,f:zh-sans));heading([参考文献],numbering:none)};render-bib(slots.bibliography,size:10.5pt,leading:5.25pt,entry-spacing:5.25pt)}
+  if slots.bibliography!=none and slots.bibliography!=[]{new();{show heading:it=>block(width:100%,below:10pt,cen(it.body,n:14pt,f:zh-sans));heading([参考文献],numbering:none)};render-bib(slots.bibliography,size:10.5pt,leading:5.25pt,entry-spacing:5.25pt)}
   if not blind and q("acknowledgements"){headline([致谢]);slots.acknowledgements}
   
   if q("appendix"){

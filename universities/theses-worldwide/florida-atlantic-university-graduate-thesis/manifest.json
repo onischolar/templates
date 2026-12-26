@@ -1,0 +1,319 @@
+{
+  "id": "florida-atlantic-university-graduate-thesis",
+  "name": {
+    "zh": "佛罗里达大西洋大学硕博学位论文",
+    "en": "Florida Atlantic University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于佛罗里达大西洋大学硕士学位论文及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at Florida Atlantic University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate Thesis and Dissertation Guidelines, effective October 2023 (PDF revised August 2025), sections V and Appendix D; current signature page templates",
+    "url": "https://www.fau.edu/graduate/resources/thesis-dissertation/documents/thesis-dissertation-guidelines-effective-october-2023.pdf"
+  },
+  "slotOrder": [
+    "vita",
+    "acknowledgements",
+    "abstract",
+    "dedication",
+    "nomenclature",
+    "abbreviations",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered degree. Determines thesis or dissertation.",
+      "default": "Doctor of Philosophy",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Doctor of Education",
+        "Master of Science",
+        "Master of Arts",
+        "Master of Fine Arts",
+        "Other master's degree",
+        "Other doctoral degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Other master's degree": {
+          "zh": "其他硕士学位",
+          "en": "Other master's degree"
+        },
+        "Other doctoral degree": {
+          "zh": "其他博士学位",
+          "en": "Other doctoral degree"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter the registered title if Other degree selected.",
+      "default": "",
+      "setup": false
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Enter the college’s full official name.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the department name without Department of.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor’s name and degree abbreviation, e.g., Alex Morgan, Ph.D.",
+      "default": "",
+      "setup": true
+    },
+    "co_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Enter the co-advisor’s name and degree abbreviation, if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "co_department": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师所在系",
+        "en": "Co-advisor department"
+      },
+      "description": "Enter the co-advisor’s department if different from yours.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter names and degrees, separated by semicolons. Do not include advisor(s).",
+      "default": "",
+      "setup": false
+    },
+    "department_chair": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Enter name and degree abbreviation.",
+      "default": "",
+      "setup": false
+    },
+    "college_dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "College dean"
+      },
+      "description": "Enter name and degree abbreviation.",
+      "default": "",
+      "setup": false
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "description": "Enter current dean’s name and degree abbreviation; verify with the Graduate College.",
+      "default": "",
+      "setup": false
+    },
+    "graduation_month": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月份",
+        "en": "Graduation month"
+      },
+      "description": "Enter the official month, e.g., December.",
+      "default": "",
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the graduation year, e.g., 2027.",
+      "default": "",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Font size"
+      },
+      "description": "Choose 10 or 12 points throughout.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "10",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Choose a standard serif or sans-serif font throughout.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "title_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题体例",
+        "en": "Title style"
+      },
+      "description": "Use the same style for the title and all major headings.",
+      "default": "Uppercase",
+      "setup": true,
+      "options": [
+        "Uppercase",
+        "Uppercase bold",
+        "Title case",
+        "Title case bold"
+      ],
+      "optionLabels": {
+        "Uppercase": {
+          "zh": "全大写",
+          "en": "Uppercase"
+        },
+        "Uppercase bold": {
+          "zh": "全大写加粗",
+          "en": "Uppercase bold"
+        },
+        "Title case": {
+          "zh": "标题式大小写",
+          "en": "Title case"
+        },
+        "Title case bold": {
+          "zh": "标题式大小写加粗",
+          "en": "Title case bold"
+        }
+      }
+    },
+    "chapter_numbering": {
+      "type": "boolean",
+      "label": {
+        "zh": "章节编号",
+        "en": "Number headings"
+      },
+      "default": true,
+      "setup": false,
+      "description": "Disable if your disciplinary style requires unnumbered chapter titles."
+    },
+    "vita_position": {
+      "type": "string",
+      "label": {
+        "zh": "简历位置",
+        "en": "Vita position"
+      },
+      "description": "Choose the preliminary or final page for your optional one-page vita.",
+      "default": "front",
+      "setup": false,
+      "options": [
+        "front",
+        "end"
+      ],
+      "optionLabels": {
+        "front": {
+          "zh": "文前",
+          "en": "Front matter"
+        },
+        "end": {
+          "zh": "文末",
+          "en": "End matter"
+        }
+      }
+    }
+  }
+}

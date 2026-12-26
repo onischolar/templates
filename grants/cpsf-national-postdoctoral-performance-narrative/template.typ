@@ -20,8 +20,15 @@
     if it.placement==none {block(above:line,below:line,it)}
     else {set place(clearance:calc.max(line.to-absolute(),place.clearance.to-absolute()));it}
   }
+  let prose(c)={
+    set par(first-line-indent: (amount: 24pt, all: true))
+    show heading: set par(first-line-indent: 0pt)
+    show table.cell: set par(first-line-indent: 0pt)
+    show figure.caption: set par(first-line-indent: 0pt)
+    c
+  }
   let narrative={
-    if has(body) {body}
+    if has(body) {prose(body)}
     if has(bibs) {render-bib(bibs)}
   }
   let prompt-line(v,y)=block(width:100%,height:y,above:0pt,below:0pt,text(v))
@@ -49,7 +56,7 @@
         #pad(left:73.9pt,block(width:100%,height:if blank {590.6pt}else{auto},above:0pt,below:0pt,breakable:not blank,
           stroke:(left:.72pt),inset:(left:.25pt,right:8pt,top:.55pt,bottom:6pt),[
             #pad(left:6pt,prompt-line([（限 2000 字，如无调整无需填写）],21pt))
-            #narrative
+            #pad(left:4.75pt, narrative)
           ]))
       ])
   } else {

@@ -126,14 +126,17 @@
   set math.equation(numbering:"(1)",supplement:[Gleichung])
   set table(align:left+top)
   show table.cell:set align(left+top)
-  show table.cell:set par(justify:false,first-line-indent:0pt)
+  show table.cell:set par(justify:false,first-line-indent:0pt,spacing:6pt)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:1.5pt,spacing:1.5pt,first-line-indent:0pt)
   set footnote.entry(clearance:12pt)
   show quote.where(block:true):set text(size:11pt)
   show quote.where(block:true):set par(leading:1.5pt,spacing:1.5pt)
   show quote.where(block:true):set block(inset:(left:15mm))
-  slot("body")
+  {
+    set par(spacing: 12pt)
+    slot("body")
+  }
   if has("bibliography") or has("primary-sources") {
     part([Literaturverzeichnis],{
       if has("primary-sources") {
@@ -154,6 +157,7 @@
     counter(heading).update(0)
     {
       set heading(numbering:"A.1",supplement:[Anhang])
+      set par(spacing: 12pt)
       slot("appendix")
     }
   }

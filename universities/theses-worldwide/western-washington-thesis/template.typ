@@ -146,6 +146,9 @@
  show quote.where(block:true):set par(leading:3.65pt)
  set math.equation(numbering:"(1)")
  {
+   set par(spacing:27.6pt)
+   show heading.where(level:2).or(heading.where(level:3)).or(heading.where(level:4)).or(heading.where(level:5)):set block(above:27.6pt,below:27.6pt,sticky:true)
+   show quote.where(block:true):set par(spacing:3.65pt)
    let chapters=counter("wwu-main-headings")
    show heading.where(level:1): h=>{
      chapters.step()

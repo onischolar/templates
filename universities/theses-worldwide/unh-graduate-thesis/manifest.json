@@ -1,0 +1,313 @@
+{
+  "id": "unh-graduate-thesis",
+  "name": {
+    "zh": "新罕布什尔大学硕博学位论文",
+    "en": "University of New Hampshire Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于新罕布什尔大学硕士论文、博士学位论文及独立签署页。OniScholar 社区模板。",
+    "en": "Master’s theses, doctoral dissertations, and the separate thesis signature page at the University of New Hampshire. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UNH Graduate School Thesis and Dissertation Formatting Manual, revised September 2026, §§II and VI, exact samples pp.19–24",
+    "url": "https://gradschool.unh.edu/student-resources/thesis-dissertation-resources"
+  },
+  "slotOrder": [
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "funding",
+    "preface",
+    "abstract",
+    "introduction",
+    "abbreviations",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "options": [
+        "phd",
+        "ms",
+        "ma",
+        "med",
+        "mfa",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "ms": {
+          "zh": "理学硕士",
+          "en": "MS"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "MA"
+        },
+        "med": {
+          "zh": "教育硕士",
+          "en": "MEd"
+        },
+        "mfa": {
+          "zh": "艺术硕士",
+          "en": "MFA"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research award"
+        }
+      },
+      "description": "Choose the approved degree; use Other for the exact named award.",
+      "setup": true
+    },
+    "award_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Award title"
+      },
+      "default": "",
+      "description": "Give the exact professional master’s or other research award when selecting Other.",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "default": "",
+      "description": "Official graduate major.",
+      "setup": true
+    },
+    "paragraph_style": {
+      "type": "string",
+      "label": {
+        "zh": "段落",
+        "en": "Paragraphs"
+      },
+      "default": "spaced",
+      "options": [
+        "spaced",
+        "indented"
+      ],
+      "optionLabels": {
+        "spaced": {
+          "zh": "段间空隙",
+          "en": "Space between paragraphs"
+        },
+        "indented": {
+          "zh": "首行缩进",
+          "en": "First-line indent"
+        }
+      },
+      "description": "Choose a clear paragraph distinction.",
+      "setup": false
+    },
+    "academic_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "本科经历",
+        "en": "Bachelor’s degree"
+      },
+      "description": "Actual undergraduate degree(s), institution and year, e.g. BA, University Name, 2022.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of graduation: May, September or December, e.g. May 2027.",
+      "default": "",
+      "setup": true
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "description": "Times New Roman default, or Arial/Helvetica as permitted.",
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "en": "Font size",
+        "zh": "字号"
+      },
+      "default": "12",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 pt",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        }
+      },
+      "setup": true,
+      "description": "12 pt recommended; use 10 or 11 only if appropriate for the discipline."
+    },
+    "masters_degree": {
+      "type": "string",
+      "label": {
+        "zh": "硕士经历",
+        "en": "Prior master’s degree"
+      },
+      "default": "",
+      "description": "For doctoral candidates, actual master’s degree, institution and award year if any.",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "论文导师",
+        "en": "Thesis director"
+      },
+      "default": "",
+      "description": "Actual approved thesis/dissertation director with full name, title and discipline.",
+      "setup": true
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "default": "",
+      "description": "One approved member per line with full title, discipline, and affiliation for outside members.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "default": "",
+      "description": "Actual date on which the thesis was defended.",
+      "setup": false
+    },
+    "copyright_text": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright statement"
+      },
+      "default": "",
+      "description": "Enter the actual copyright statement only if choosing copyright.",
+      "setup": false
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "文件类型",
+        "en": "Document type"
+      },
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "signature"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis/dissertation"
+        },
+        "signature": {
+          "zh": "独立签名页",
+          "en": "Separate signature page"
+        }
+      },
+      "description": "The signed signature page is submitted separately; do not include it in the published thesis.",
+      "setup": true
+    },
+    "appendix_order": {
+      "type": "string",
+      "label": {
+        "zh": "附录位置",
+        "en": "Appendix placement"
+      },
+      "default": "after",
+      "options": [
+        "after",
+        "before"
+      ],
+      "optionLabels": {
+        "after": {
+          "zh": "文献之后",
+          "en": "After references"
+        },
+        "before": {
+          "zh": "文献之前",
+          "en": "Before references"
+        }
+      },
+      "description": "Both placements are permitted by the formatting manual.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "academic_degrees",
+      "masters_degree",
+      "director",
+      "committee_members",
+      "defense_date",
+      "copyright_text"
+    ],
+    "privateSlots": [
+      "copyright",
+      "dedication",
+      "acknowledgements",
+      "funding",
+      "preface"
+    ]
+  }
+}
