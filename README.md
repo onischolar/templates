@@ -41,7 +41,7 @@ To change a template first, put its folder in the `Templates` folder inside your
 
 ## Template categories
 
-5176 templates. Each category lists the citation style of every template and the guidelines it is based on.
+4826 templates. Each category lists the citation style of every template and the guidelines it is based on.
 
 | Category | Templates |
 |---|---:|
@@ -50,8 +50,8 @@ To change a template first, put its folder in the `Templates` folder inside your
 | [Conferences](conferences) | 68 |
 | [Theses, mainland China](universities/theses-mainland-china) | 558 |
 | [Theses, other regions](universities/theses-worldwide) | 1084 |
-| [Proposals, internship and course reports](universities/reports) | 348 |
-| [Grant applications and reports](grants) | 470 |
+| [Proposals, internship and course reports](universities/reports) | 85 |
+| [Grant applications and reports](grants) | 383 |
 | [General](general) | 11 |
 
 ## Template structure
