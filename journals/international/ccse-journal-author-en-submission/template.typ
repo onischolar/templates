@@ -120,6 +120,8 @@
    if ok(s("appendix")){
      let q=s("appendix")
      let a=counter("ccse-appendix")
+     counter(heading).update(0)
+     set heading(numbering:"A.1",supplement:[Appendix])
      show heading.where(level:1):it=>{a.step();context B([#T([Appendix #numbering("A",a.get().first())],w:"bold")#linebreak()#T(it.body)],above:6pt,below:6pt,sticky:true)}
      let top(x)=x.func()==heading and x.at("depth",default:1)==1
      if not top(q) and not (q.has("children") and q.children.any(top)){back([Appendix])}

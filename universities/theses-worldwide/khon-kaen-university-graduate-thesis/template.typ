@@ -171,7 +171,10 @@
   if has(abs-en){abstract-page(false,abs-en)}
   if named and has(s("dedication")){front(tr([คำอุทิศ],[DEDICATION]),align(center,s("dedication")))}
   if named and has(s("acknowledgements")){front(tr([กิตติกรรมประกาศ],[ACKNOWLEDGEMENTS]),{s("acknowledgements");v(pitch);align(right,tr(name-th,name-en))})}
-  let appnum=if en{"A"}else{thai-number}
+  let appnum=if en{"A"}else{(..ns)=>{
+    let n=ns.pos()
+    if n.len()==1{thai-number(n.first())}else{thai-number(n.first())+"."+numbering("1.1",..n.slice(1))}
+  }}
   let hnum(..ns)={
     let n=ns.pos()
     if n.len()==1 and en{numbering("I",n.first())}else{numbering("1.1.1.1",..n)}

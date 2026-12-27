@@ -275,6 +275,7 @@
         pagebreak(weak: true); reset()
         original-heading(x, if appendix { [附录#numbering("A", i)　#x.body] }
           else if humanities { [#numbering("一", i)、#x.body] } else { [第#numbering("一", i)章　#x.body] })
+        counter(heading).update((i,0))
       } else { pending.push(x) }
     }
     piece(pending, calc.max(1, i))

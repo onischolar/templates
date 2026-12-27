@@ -126,6 +126,7 @@
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
         if appendix {original-heading(x,[附录 #numbering("A",n) #x.body],level:2)}
         else {original-heading(x,[第 #n 章　#x.body])}
+        counter(heading).update((n,0))
       }else{chunk.push(x)}
     }
     part(chunk,calc.max(1,n))

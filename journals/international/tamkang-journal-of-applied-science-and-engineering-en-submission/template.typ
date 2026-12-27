@@ -106,6 +106,7 @@
   }
   if "appendix" in slots {
     header([Appendix])
+    counter(heading).update(0)
     set heading(numbering:"A.1")
     slots.appendix
   }

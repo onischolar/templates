@@ -157,7 +157,7 @@
     let appnum(n)=numbering("A1",calc.max(1,k.get().first()),n)
     restart()
     counter(heading).update(0)
-    set heading(numbering:(n,..rest)=>numbering("A1.1",calc.max(1,k.get().first()),..rest.pos()))
+    set heading(numbering:"A1.1")
     show figure.where(kind:image):set figure(numbering:appnum)
     show figure.where(kind:table):set figure(numbering:appnum)
     set math.equation(numbering:n=>"("+appnum(n)+")")

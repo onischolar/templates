@@ -95,6 +95,7 @@
     render-bib(s("bibliography"), size: 8pt, leading: 3pt, entry-spacing: 3pt, hanging-indent: 10pt)
   }
   if has(s("appendix")) {
+    counter(heading).update(0)
     set heading(numbering: "A.1")
     s("appendix")
   }

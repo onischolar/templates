@@ -215,6 +215,7 @@
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
         let label=if app{[附录#numbering("A",i)　#x.body]}else{[第#i#[]章　#x.body]}
         tag(label);labeled(heading(numbering:none,label),target:x.at("label",default:none))
+        counter(heading).update((i,0))
       }else{part.push(x)}
     }
     put(part,calc.max(i,1))

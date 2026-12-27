@@ -178,9 +178,9 @@
     counter(figure.where(kind:table)).update(0)
     counter(math.equation).update(0)
   }
-  let spread(items,app:false)={
-    let k=if app{2}else{0}
-    if app and not items.any(is-chapter){new();restart();k=3;heading([附录 C],numbering:none)}
+  let spread(items,app:false,offset:0)={
+    let k=if app{offset}else{0}
+    if app and not items.any(is-chapter){new();restart();k+=1;heading([附录 #numbering("A",k)],numbering:none);counter(heading).update((k,))}
     for x in items{
       if is-chapter(x){
         new();restart();k+=1
@@ -188,12 +188,13 @@
           let h=heading([附录 #numbering("A",k)　#x.body],numbering:none)
           let a=x.at("label",default:none)
           if a==none{h}else{[#h#a]}
+          counter(heading).update((k,))
         }else{x}
       }else{
         let j=calc.max(1,k)
         set figure(numbering:n=>numbering(if app{"A.1"}else{"1.1"},j,n))
         set math.equation(numbering:n=>[(#numbering(if app{"A.1"}else{"1.1"},j,n))])
-        x
+        if app{set heading(numbering:"A.1");x}else{x}
       }
     }
   }
@@ -201,7 +202,10 @@
   new();set page(..page-spec,header:none,footer:foot("1"),footer-descent:6mm,numbering:none)
   if slots.bibliography!=none and slots.bibliography!=[]{sec([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:10pt,entry-spacing:0pt,hanging-indent:2em))}
   if not b and "acknowledgements" in slots{sec([致　谢],slots.acknowledgements)}
-  if not b and "publications" in slots{sec([附录 A　攻读学位期间的主要研究成果],slots.publications)}
-  if not b and "projects" in slots{sec([附录 B　攻读学位期间主持（参与）的科研（实践）项目],slots.projects)}
-  if "appendix" in slots{spread(nodes(slots.appendix),app:true)}
+  let pub=not b and "publications" in slots and slots.publications!=[]
+  let prj=not b and "projects" in slots and slots.projects!=[]
+  let a-count=0
+  if pub{a-count+=1;sec([附录 #numbering("A",a-count)　攻读学位期间的主要研究成果],slots.publications)}
+  if prj{a-count+=1;sec([附录 #numbering("A",a-count)　攻读学位期间主持（参与）的科研（实践）项目],slots.projects)}
+  if "appendix" in slots{spread(nodes(slots.appendix),app:true,offset:a-count)}
 }

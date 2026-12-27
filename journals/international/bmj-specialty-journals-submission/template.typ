@@ -31,7 +31,7 @@
     if val not in ("",none,[]) { [#strong(title) #val]; parbreak() }
   }
   let sections = ()
-  let abs-parts = (("abstract-introduction", "Introduction"), ("abstract-background", "Background"), ("abstract-methods", "Methods"), ("abstract-measurements", "Measurements and Main Results"), ("abstract-results", "Results"), ("abstract-conclusions", "Conclusions"),)
+  let abs-parts = (("abstract-introduction", "Introduction"), ("abstract-background", "Background"), ("abstract-objective", "Objective"), ("abstract-methods", "Methods"), ("abstract-methods-and-analysis", "Methods and analysis"), ("abstract-measurements", "Measurements and Main Results"), ("abstract-results", "Results"), ("abstract-conclusions", "Conclusions"), ("abstract-conclusion", "Conclusion"),)
   let has-abstract = has("abstract") or abs-parts.any(x=>has(x.first()))
   let has-body = has("body") or ("introduction","methods","results","discussion","bibliography","tables","figures","appendix").any(has)
   set document(title:meta.title,author:authors.map(a=>a.name))
@@ -86,6 +86,10 @@
       parts.footnotes
     }
   }
+  if mode == "supplement" {
+    if meta.title != "" { block(below:12pt,text(size:14pt,weight:"bold",meta.title)) }
+    part("appendix","Supplementary material")
+  } else {
   if not is-main or not false {
     {
       set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
@@ -141,6 +145,7 @@
   part("introduction","Introduction")
   part("methods","Methods")
   part("patient-public-involvement","Patient and public involvement")
+  part("dissemination","Dissemination to participants and related patient and public communities")
   part("results","Results")
   if has("body") { slot("body"); parbreak() }
   part("discussion","Discussion")
@@ -150,6 +155,8 @@
   part("ethics","Ethics approval and consent to participate")
   part("consent-publication","Consent for publication")
   part("data-availability","Availability of data and materials")
+  part("transparency","Transparency statement")
+  part("provenance","Provenance and peer review")
   part("acknowledgements","Acknowledgments",allow:named)
   if has("bibliography") {
 
@@ -159,6 +166,7 @@
   part("figure-legends","Figure legends")
   part("tables","Tables")
   part("figures","Figures")
-  part("appendix","Supplementary material")
+  if not is-main { part("appendix","Supplementary material") }
+  }
   }
 }

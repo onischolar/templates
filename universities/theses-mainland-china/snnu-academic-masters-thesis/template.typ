@@ -175,7 +175,7 @@
     else {
       let i=0
       for x in items {
-        if chapter(x){i+=1;nxt();labeled(heading([附录#numbering("A",i) #h(1em)#x.body],numbering:none),target:x.at("label",default:none))}
+        if chapter(x){i+=1;nxt();labeled(heading([附录#numbering("A",i) #h(1em)#x.body],numbering:none),target:x.at("label",default:none));counter(heading).update((i,0))}
         else if x.func()==heading{
           let index=i
           labeled(heading(x.body,level:x.depth,numbering:(..ns)=>numbering("A.1",index,..ns.pos().slice(1))),target:x.at("label",default:none))

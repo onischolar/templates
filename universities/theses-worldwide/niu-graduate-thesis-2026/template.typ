@@ -206,7 +206,7 @@
         let anchor=if k>0 and repr(xs.at(k - 1).func())=="context"{xs.at(k - 1)}else{[]}
         if prefix.len()>0 and repr(prefix.last().func())=="context"{let ignored=prefix.pop()}
         let end=cuts.at(j + 1,default:xs.len())
-        if end < xs.len() and repr(xs.at(end - 1).func())=="context"{end-=1}
+        if end < xs.len() and repr(xs.at(end - 1).func())=="context"{end -= 1}
         let data=(prefix+xs.slice(k + 1,end)).join()
         if useful(data){
           n+=1;flip();anchor

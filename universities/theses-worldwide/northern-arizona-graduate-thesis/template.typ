@@ -163,6 +163,7 @@
    let anchor=h!=none and a.len()>0 and a.first().func()==(context []).func()
    if anchor {a.first()}
    if h!=none{head([CHAPTER #str(i+1): #upper(h.body)],source:h)}
+   counter(heading).update((i + 1,0))
    let numbering-fn(..v)=str(i+1)+"."+v.pos().slice(1).map(str).join(".")
    set heading(numbering:numbering-fn)
    (if anchor {a.slice(1)}else{a}).join()
@@ -185,6 +186,7 @@
      let anchor=h!=none and a.len()>0 and a.first().func()==(context []).func()
      if anchor {a.first()}
      head(if h==none{[APPENDIX #n]}else{[APPENDIX #n: #upper(h.body)]},source:h)
+     counter(heading).update((i + 1,0))
      let numbering-fn(..v)=n+"."+v.pos().slice(1).map(str).join(".")
      set heading(numbering:numbering-fn)
      (if anchor {a.slice(1)}else{a}).join()

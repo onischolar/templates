@@ -1,0 +1,103 @@
+{
+  "id": "journal-of-management-studies-submission",
+  "name": {
+    "zh": "管理研究杂志（Journal of Management Studies）投稿稿",
+    "en": "Journal of Management Studies Manuscript"
+  },
+  "description": {
+    "zh": "适用于管理研究杂志（Journal of Management Studies）的研究论文投稿。",
+    "en": "For research article submissions to Journal of Management Studies."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "journal-of-management-studies",
+  "reference": {
+    "label": "Journal of Management Studies author guidelines (accessed 2026-12-27)",
+    "url": "https://journalofmanagementstudies.ac.uk/publish/author-guidance/manuscript-preparation-guidelines/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Complete named review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        }
+      },
+      "description": "Export the manuscript, named title page and supplemental files separately as required.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the actual manuscript word count if required."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "ai-use-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "data-availability",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -5,14 +5,14 @@
     "en": "JAMA Network Original Investigation Submission"
   },
   "description": {
-    "zh": "适用于《美国医学会杂志》（JAMA）、JAMA Network Open、JAMA Surgery、JAMA Cardiology、JAMA Neurology、JAMA Oncology 和 JAMA Pediatrics 的原创研究论文投稿稿。",
-    "en": "Original Investigation manuscripts for JAMA, JAMA Network Open, JAMA Surgery, JAMA Cardiology, JAMA Neurology, JAMA Oncology and JAMA Pediatrics."
+    "zh": "适用于《美国医学会杂志》（JAMA）、JAMA Network Open、JAMA Surgery、JAMA Cardiology、JAMA Neurology、JAMA Oncology 和 JAMA Pediatrics 的原创研究论文投稿稿另适用于JAMA Internal Medicine、JAMA Psychiatry、JAMA Dermatology 的相同类型稿件。",
+    "en": "Original Investigation manuscripts for JAMA, JAMA Network Open, JAMA Surgery, JAMA Cardiology, JAMA Neurology, JAMA Oncology and JAMA Pediatrics. Also applicable to JAMA Internal Medicine, JAMA Psychiatry, JAMA Dermatology."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "reference": {
-    "label": "JAMA Network – shared Original Investigation author instructions (JAMA, JAMA Network Open, Surgery, Cardiology, Neurology, Oncology, Pediatrics; verified 2026-12-27)",
+    "label": "JAMA Network – shared Original Investigation author instructions (JAMA, JAMA Network Open, Surgery, Cardiology, Neurology, Oncology, Pediatrics; verified 2026-12-27); JAMA Internal Medicine, JAMA Psychiatry, JAMA Dermatology",
     "url": "https://jamanetwork.com/journals/jamanetworkopen/pages/instructions-for-authors"
   },
   "citationStyle": "american-medical-association",
@@ -39,6 +39,35 @@
         "en": "Word count"
       },
       "description": "Main-text word count (excluding title, abstract, acknowledgments, references, tables and legends)"
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": "Select complete proof, main manuscript or independent supplementary appendix. Place supplemental material in Appendix.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary appendix",
+          "zh": "独立补充附录"
+        }
+      }
     }
   },
   "review": {

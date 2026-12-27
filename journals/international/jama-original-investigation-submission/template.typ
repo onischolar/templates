@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  let mode = meta.at("document_mode", default: "review-copy")
   let authors = if meta.is_blind { () } else { meta.authors }
   let units-raw = meta.at("affiliations", default: ()).map(x =>
     if repr(x).starts-with("\"") { x } else { x.name })
@@ -55,7 +56,11 @@
   set math.equation(numbering: "(1)")
   show figure.where(kind: image): f => f
   show regex("[!-~]{56,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
-  block(sticky: true, below: 12pt, text(size: 15pt, weight: "bold", meta.title))
+  if mode == "supplement" {
+    if meta.title != "" { block(below: 12pt, text(size: 15pt, weight: "bold", meta.title)) }
+    show-part("appendix", [Supplementary Appendix])
+  } else {
+  if meta.title != "" { block(sticky: true, below: 12pt, text(size: 15pt, weight: "bold", meta.title)) }
   if authors.len() > 0 {
     block(below: 9pt, authors.enumerate().map(((i, a)) => {
       let degree = degrees.at(i, default: "")
@@ -106,5 +111,6 @@
   }
   if "figure-legends" in slots { pagebreak(weak: true); show-part("figure-legends", [Figure Legends]) }
   if "tables" in slots { pagebreak(weak: true); show-part("tables", [Tables]) }
-  if "appendix" in slots { pagebreak(weak: true); show-part("appendix", [Supplementary Appendix]) }
+  if mode != "manuscript" and "appendix" in slots { pagebreak(weak: true); show-part("appendix", [Supplementary Appendix]) }
+  }
 }

@@ -76,7 +76,12 @@
       }
     }
     if (slots.at("bibliography",default:none) not in (none,[],[ ])) { heading(numbering:none)[References];render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt) }
-    if "appendix" in slots { set heading(numbering:"A.1");heading(numbering:none)[Appendix];slots.appendix }
+    if "appendix" in slots {
+      counter(heading).update(0)
+      set heading(numbering: "A.1")
+      heading(numbering: none)[Appendix]
+      slots.appendix
+    }
   }
   let check=if meta.is_blind{g("blind_checklist_pdf")}else{g("checklist_pdf")}
   if check!="" {

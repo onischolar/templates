@@ -80,6 +80,7 @@
     section("Author note","author-note")
   }
   let private()={
+    section("Identifying footnotes","identifying-footnotes")
     section("Acknowledgments","acknowledgements")
     section("Funding","funding")
     section("Competing interests","conflicts")
@@ -136,6 +137,7 @@
     if available("abstract") or available("public-significance"){pagebreak(weak:true)}
     abstract()
     section("Public Significance Statement","public-significance")
+    section("General Scientific Summary","general-scientific-summary")
     if available("body") and available("abstract"){pagebreak(weak:true);first-title()}
     flow(s("body"),levels:(4,5))
     section("Transparency and Openness","transparency-blind")

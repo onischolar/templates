@@ -1,0 +1,121 @@
+{
+  "id": "european-journal-of-cancer-submission",
+  "name": {
+    "en": "European Journal of Cancer Manuscript",
+    "zh": "《欧洲癌症杂志》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original research submission manuscript for European Journal of Cancer.",
+    "zh": "适用于《欧洲癌症杂志》原创研究投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "elsevier-vancouver",
+  "reference": {
+    "label": "European Journal of Cancer – official instructions and verified source edition (accessed 2026-12-27)",
+    "url": "https://www.sciencedirect.com/journal/european-journal-of-cancer/publish/guide-for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the manuscript text word count required by the journal."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "figures-file",
+        "supplement",
+        "message-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "figures-file": {
+          "en": "Figures proof (source uploads separately)",
+          "zh": "图件核对稿（原图另传）"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "message-file": {
+          "en": "Highlights",
+          "zh": "独立要点文件"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "declaration-of-generative-ai",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "highlights"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.18.4"
+}

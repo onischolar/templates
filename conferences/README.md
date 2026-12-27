@@ -1,6 +1,6 @@
 # Conferences · 会议论文
 
-68 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
+78 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
 
 | Template | 模板 | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -48,14 +48,23 @@
 | [IEEE/CVF Computer Vision Paper](cvf-conference-paper) | IEEE/CVF 计算机视觉会议 论文 | `ieee` | [CVPR 2027 official author kit and guidelines](https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines) |
 | [IEEE/JSAP VLSI Technology and Circuits Symposium Paper](vlsi-symposium-technical-paper) | IEEE/JSAP 超大规模集成电路技术与电路研讨会论文 | `ieee` | [VLSI 2027 official author guide and A4/Letter Word templates revised 7 September 2026](https://www.vlsisymposium.org/authorsguide.html) |
 | [IEEEtran Two-Column Conference Manuscript](ieee-conference) | IEEEtran 双栏会议论文 | `ieee` | [IEEE Author Center conference templates and IEEEtran conference class](https://conferences.ieeeauthorcenter.ieee.org/write-your-paper/authoring-tools-and-templates/) |
+| [IEEJ National Convention Paper](ieej-national-convention-paper) | 日本电气学会全国大会讲演论文 | `nlm-citation-sequence-superscript` | [IEEJ 2027 National Convention official instructions and sample PDFs](https://www.iee.jp/blog/taikai2027-koen/) |
+| [IEEJ Technical Meeting Paper](ieej-technical-meeting-paper) | 日本电气学会研究会技术报告 | `nlm-citation-sequence-superscript` | [IEEJ technical meeting writing instructions and 2022 official Word and PDF specimens](https://www.iee.jp/tech_mtg/howto/) |
+| [IEICE Conference Paper](ieice-conference-proceedings) | 日本电子信息通信学会大会讲演论文 | `ieee` | [IEICE 2027 General Conference and 2026 Society Conference, current calls (format updated 2026)](https://www.ieice.org/jpn_r/activities/taikai/general/2027/announcement.html) |
+| [IEIE Annual Conference Paper](ieie-annual-conference-paper) | 韩国电子工学学会学术大会论文 | `ieee` | [IEIE 2026 Summer and Fall conference guidelines and identical official Word specimens](https://conf.theieie.org/2026s/pages/conference_paperinfo.vm) |
 | [IFAC Technical Meeting Paper](ifac-technical-meeting-paper) | IFAC 技术会议论文 | `elsevier-harvard` | [IFAC official technical meeting Author Guide and ifacconf package](https://ifac-control.org/conferences/author-guide/) |
 | [IJCAI-27 Conference Manuscript](ijcai-27) | IJCAI-27 双栏会议论文 | `elsevier-harvard` | [IJCAI 2027 official author kit](https://ijcai.org/authors_kit/) |
 | [International Astronautical Congress (IAC) Technical Paper](iac-conference-paper-submission) | 国际宇航大会 IAC 会议论文 | `elsevier-with-titles` | [IAC 2026 official manuscript guidelines and 2026 Word sample](https://www.iafastro.org/assets/files/events/iac/2026/IAC_2026_Manuscript_Guidelines.pdf) |
 | [Interspeech 2027 conference paper](interspeech-2027) | Interspeech 2027 会议论文 | `ieee` | [Interspeech 2027 Paper Kit and author instructions](https://interspeech2027.org/for_authors/prepare-a-submission/) |
 | [IOP Conference Series Proceedings Paper](iop-conference-series-proceedings-submission) | IOP Conference Series 会议论文 | `institute-of-physics-numeric` | [IOP Conference Series Word Guidelines and template (12 July 2024), current author guidance](https://publishingsupport.iopscience.iop.org/questions/templates-and-guidelines-for-proceedings-papers/) |
 | [IOS Press Book and Proceedings Article](ios-press-proceedings-manuscript) | IOS Press 图书及会议论文集投稿 | `elsevier-vancouver` | [IOS Press ECRC Book Article Instructions and Word/LaTeX samples (April 2022)](https://www.iospress.com/book-article-instructions) |
+| [IPSJ National Convention Paper](ipsj-national-convention-paper) | 日本信息处理学会全国大会讲演论文 | `ieee` | [IPSJ 89th National Convention (2027) manuscript instructions and official PDF sample](https://www.ipsj.or.jp/event/taikai/89/manuscript.html) |
 | [IPSJ SIG Technical Report](ipsj-sig-technical-report) | 日本信息处理学会研究报告投稿稿 | `ieee` | [IPSJ 2025 official v4.1 kit, rendered sample PDF](https://info1.ipsj.or.jp/kenkyukai/genko.html) |
 | [JACoW Conference Paper](jacow-proceedings-paper) | JACoW 双栏会议论文 | `ieee` | [JACoW Author Templates and Style Guides](https://www.jacow.org/Authors/Templates) |
+| [JPS Meeting Abstract](jps-meeting-abstract) | 日本物理学会大会讲演概要 | `ieee` | [JPS meeting instructions and official Japanese/English PDF specimens](https://jps.or.jp/activities/meetings/applications/g_kakikata.php) |
+| [JSAP Meeting Abstract](jsap-meeting-abstract) | 日本应用物理学会学术讲演会予稿 | `ieee` | [JSAP 74th Spring Meeting (2027) submission and official Word template](https://meeting.jsap.or.jp/entry) |
+| [JSCE Annual Meeting Paper](jsce-annual-meeting-paper) | 日本土木学会年次学术讲演会论文 | `ieee` | [JSCE 81st Annual Meeting (2026) current instructions and official Word specimen](https://committees.jsce.or.jp/zenkoku/node/96) |
+| [JSME Standard Conference Paper](jsme-conference-paper) | 日本机械学会讲演论文 | `ieee` | [JSME conference manuscript official instructions and 2026 Kanto specimen, current 2027 requirements](https://www.jsme.or.jp/publish/transact/) |
 | [LIPIcs Proceedings Final Manuscript](lipics-proceedings-final) | LIPIcs 会议论文终稿 | `springer-lecture-notes-in-computer-science-alphabetical` | [Dagstuhl Publishing: official LIPIcs author files](https://www.dagstuhl.de/publishing/series/details/lipics) |
 | [LREC 2026 Conference Paper](lrec-2026-conference-submission) | LREC 2026 会议论文 | `association-for-computational-linguistics` | [LREC 2026 Author’s Kit and September 2025 official Word template](https://lrec2026.info/authors-kit/) |
 | [NDSS Symposium 2027 Conference Manuscript](ndss-conference) | NDSS 2027 会议论文 | `ieee` | [NDSS Symposium 2027 Call for Papers and conference template](https://www.ndss-symposium.org/ndss2027/submissions/templates/) |
@@ -65,6 +74,7 @@
 | [PVLDB / VLDB Two-Column Submission](pvldb-v20-submission) | PVLDB / VLDB 双栏投稿稿 | `association-for-computing-machinery` | [VLDB 2027 / PVLDB Vol. 20 official formatting guidelines and manuscript template](https://www.vldb.org/2027/formatting-guidelines.html) |
 | [Robotics: Science and Systems 2027 Paper](rss-2027-submission) | RSS 2027 会议论文 | `springer-lecture-notes-in-computer-science-alphabetical` | [Robotics: Science and Systems 2027 official paper format and author template](https://roboticsconference.org/information/cfp/) |
 | [SAE International Technical Paper](sae-technical-paper-submission) | SAE International 技术论文 | `ieee` | [SAE Technical Paper Style Guide v3.8, official 2026 CSM SAE Word author template](https://www.universitacusano.com/csm/call-for-papers/) |
+| [SCEJ Annual Meeting Abstract](scej-annual-meeting-abstract) | 日本化学工学会年会讲演要旨 | `ieee` | [SCEJ 92nd Annual Meeting (2027) exact format and Word samples](https://www4.scej.org/meeting/92a/submit/abstformat.html) |
 | [SCITEPRESS Conference Proceedings Paper](scitepress-conference-proceedings-submission) | SCITEPRESS 国际会议论文 | `apa` | [SCITEPRESS conference Word package, October 2026 sample and April 2026 format instructions; VISAPP 2027 guidelines](https://visapp.scitevents.org/Templates.aspx) |
 | [SEG/AAPG IMAGE Abstract Manuscript](image-seg-aapg-technical-abstract-submission) | SEG/AAPG IMAGE 扩展与简短摘要 | `geophysics` | [IMAGE 2026 official abstract kit pp.11–12, expanded and short Word templates](https://2026.imageevent.org/call-for-abstracts) |
 | [SIAM Proceedings and SODA Review Manuscript](siam-conference-proceedings-submission) | SIAM 会议论文与 SODA 审稿稿 | `association-for-computing-machinery` | [SIAM Proceedings official macros 2.0 January 2025; SODA27 and ACDA27 submissions](https://www.siam.org/publications/proceedings/) |

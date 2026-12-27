@@ -103,7 +103,31 @@
     } else {it}
   }
 
-  let appendix() = {if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}}
+  let appendix()={
+    let material=s("appendix")
+    if has(material){
+      let pieces=if material.has("children"){material.children}else{(material,)}
+      let cuts=range(pieces.len()).filter(i=>pieces.at(i).func()==heading and pieces.at(i).at("depth",default:1)==1)
+      let count=calc.max(1,cuts.len())
+      for i in range(count){
+        pagebreak(weak:true)
+        let letter=numbering("A",i+1)
+        heading(numbering:none)[Appendix#if count>1{[ #letter]}]
+        let start=if i==0{0}else{cuts.at(i)}
+        let end=if cuts.len()>0{cuts.at(i+1,default:pieces.len())}else{pieces.len()}
+        counter(figure.where(kind:table)).update(0)
+        counter(figure.where(kind:image)).update(0)
+        counter(math.equation).update(0)
+        {
+          set figure(numbering:n=>[#letter#n])
+          set math.equation(numbering:n=>[(#letter#n)])
+          oni-run-in-headings(pieces.slice(start,end).join(),levels:(4,5))
+        }
+      }
+    }
+  }
+
+
 
   if mode=="title" {first-title(); if named {ident();private()}}
   else if mode=="supplement" {suppl()}

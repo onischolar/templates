@@ -153,6 +153,7 @@
         if prefix.len() > 0 and repr(prefix.last().func()) == "context" { prefix.pop() }
         if not serial { reset() }
         labelled-heading(n,heading(numbering: none, if app { [附录 #numbering("A", idx) #n.body] } else { [第#numbering("一", idx)章 #n.body] }))
+        counter(heading).update((idx,0))
         part = prefix
       } else { part.push(n) }
     }

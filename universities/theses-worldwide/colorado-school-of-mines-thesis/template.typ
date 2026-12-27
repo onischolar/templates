@@ -251,6 +251,7 @@
         section-heading([APPENDIX #letter])
         v(lead)
         {
+          counter(heading).update(0)
           set heading(numbering:(..ns)=>[#letter.#numbering("1.1",..ns.pos())])
           raw
         }

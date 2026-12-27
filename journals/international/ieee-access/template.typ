@@ -23,7 +23,7 @@
     let n=cs.len()
     let f(s)=text(font:latin-sans,size:7pt,s)
     let shorten(i)=cs.slice(0,i).join("") + if i==t.clusters().len() {""} else {"…"}
-    while n>0 and measure(box(f(shorten(n)))).width>405pt { n-=1 }
+    while n>0 and measure(box(f(shorten(n)))).width>405pt { n -= 1 }
     f(shorten(n))
   }
   set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: names)

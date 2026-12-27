@@ -104,6 +104,14 @@
     let index=0
     let body=nodes(slots.appendix)
     let chapter=counter("aer-appendix")
+    counter(heading).update(0)
+    set heading(supplement:[Appendix],numbering:(..ns)=>{
+      let x=ns.pos()
+      if x.len()==1{numbering("A",x.first())}
+      else{sn(..x)}
+    })
+    show heading.where(level:1):set heading(numbering:if body.filter(h1).len()>1 {"A"}else{none})
+    show heading.where(level:2):set heading(supplement:[Section])
     show heading.where(level:1): h=>context {
       let k=chapter.get().at(0,default:1)
       let prefix=if body.filter(h1).len()>1{[Appendix #numbering("A",k)]}else{[Appendix]}

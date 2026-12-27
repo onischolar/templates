@@ -123,6 +123,10 @@
     if part=="preview"{pagebreak(weak:true)}
     sec("supplementary",[Supplementary material])
   }
+  if part=="captions" or (part=="preview" and has(s("figure-legends"))) {
+    if part=="preview" {pagebreak(weak:true)}
+    sec("figure-legends",[Figure captions])
+  }
   if not meta.is_blind and (part=="biographies" or (part=="preview" and has(s("author-biographies")))) {
     if part=="preview" {pagebreak(weak:true)}
     sec("author-biographies",[Author biographies])

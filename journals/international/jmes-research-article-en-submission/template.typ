@@ -120,6 +120,8 @@
     render-bib(slots.at("bib_manual", default: none), leading: 1.55pt, entry-spacing: 1.55pt, hanging-indent: 1.65em);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,hanging-indent:1.65em,leading:1.55pt,entry-spacing:1.55pt)}
   }
   if "appendix" in slots {
+    counter(heading).update(0)
+    set heading(numbering:"A.1",supplement:[Appendix])
     let start(it)={ap.update(n=>n+1); eq.update(0);fig(image).update(0);fig(table).update(0);context heading-block([Appendix #ltr(ap.get()) #if it!=none {[: #it]}])}
     show heading.where(level:1):it=>start(it.body)
     context {
