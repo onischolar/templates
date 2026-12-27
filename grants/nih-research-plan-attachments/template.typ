@@ -11,7 +11,7 @@
   let attachment=meta.at("attachment",default:"strategy")
   let title=meta.at("title",default:"")
   let bib=present("bibliography") or slots.at("bib_manual",default:none)!=none or slots.at("bib_entries",default:()).len()>0
-  set document(title:title,author:())
+  set document(title:if has(title){title}else{"NIH Research Plan Attachments"},author:())
   set page(paper:"us-letter",margin:.5in,numbering:none,header:none,footer:none)
   set text(font:latin-sans,size:12pt,fill:black,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(leading:3pt,spacing:6pt,first-line-indent:0pt,justify:false)
@@ -44,6 +44,16 @@
       heading-line([Bibliography & References Cited])
       render-bib(src("bibliography"),size:12pt,leading:3pt,entry-spacing:6pt)
     }else if has(title){strong(title)}
+  }else if attachment=="r15-resources"{
+    if has(title){block(width:100%,sticky:true,below:8pt,strong(title))}
+    heading-line([Facilities & Other Resources])
+    section("student-profile",[Student profile and outcomes])
+    section("research-opportunities",[Student research opportunities])
+    section("institution-characteristics",[Institutional characteristics])
+    section("environment-impact",[Impact on the institutional research environment])
+    section("institution-resources",[Available resources])
+    section("other-sites",[Other performance sites and access])
+    if present("body"){src("body")}
   }else if attachment=="aims"{
     if present("specific-aims"){
       section("specific-aims",[Specific Aims])
@@ -60,6 +70,11 @@
     section("significance",[Significance])
     section("innovation",[Innovation])
     section("approach",[Approach])
+    if attachment=="r15-strategy"{
+      section("student-participation",[Student participation in research])
+      section("supervision",[Research supervision])
+      section("safety",[Laboratory safety])
+    }
     if present("body"){src("body")}
     if present("conclusion"){src("conclusion")}
     if present("appendix"){src("appendix")}

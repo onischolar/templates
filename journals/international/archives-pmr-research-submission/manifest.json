@@ -1,0 +1,155 @@
+{
+  "id": "archives-pmr-research-submission",
+  "name": {
+    "en": "Archives of Physical Medicine and Rehabilitation Manuscript",
+    "zh": "《物理医学与康复档案》（APMR）原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original research submission manuscript for Archives of Physical Medicine and Rehabilitation. Includes separate title page and main manuscript.",
+    "zh": "适用于《物理医学与康复档案》（APMR）原创研究投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "archives-of-physical-medicine-and-rehabilitation",
+  "reference": {
+    "label": "Archives of Physical Medicine and Rehabilitation – official instructions and verified source edition (accessed 2026-12-27)",
+    "url": "https://www.sciencedirect.com/journal/archives-of-physical-medicine-and-rehabilitation/publish/guide-for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the manuscript text word count required by the journal."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题"
+      },
+      "description": "Enter the running title or short title if required."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": "Enter degrees in author-list order, separated by semicolons."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Keep continuous manuscript line numbers for submission; turn off only for a separate accessible reading copy.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose complete review copy, main manuscript or separate files; use the named slots for required attachments.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "figures-file",
+        "tables-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Anonymous main manuscript",
+          "zh": "匿名投稿正文"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "figures-file": {
+          "en": "Figures proof (source uploads separately)",
+          "zh": "图件核对稿（原图另传）"
+        },
+        "tables-file": {
+          "en": "Separate tables file",
+          "zh": "独立表格"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "prior-presentations",
+    "funding",
+    "competing-interests",
+    "acknowledgements",
+    "device-status",
+    "clinical-trial-registration",
+    "abstract",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-interventions",
+    "abstract-main-outcome-measures",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "study-limitations",
+    "conclusions",
+    "suppliers",
+    "data-availability",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

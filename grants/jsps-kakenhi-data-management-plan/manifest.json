@@ -1,0 +1,57 @@
+{
+  "id": "jsps-kakenhi-data-management-plan",
+  "name": {
+    "zh": "日本科研费科研数据管理计划（DMP）",
+    "en": "JSPS KAKENHI Data Management Plan"
+  },
+  "description": {
+    "zh": "適用於日本學術振興會科研費各研究種目，按官方 DMP 樣式例四欄改為可讀的 A4 橫向科研資料管理計畫。",
+    "en": "Data management plan for all KAKENHI categories, following the official example items in a readable landscape document."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "ja-JP",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JSPS 科研費における研究データの管理・利活用について：DMP様式例及び作成上の注意（2026閲覧）",
+    "url": "https://www.jsps.go.jp/j-grantsinaid/01_seido/10_datamanagement/index.html"
+  },
+  "slotOrder": [
+    "research-team",
+    "dataset-description",
+    "data-access",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "created": {
+      "type": "string",
+      "label": {
+        "zh": "制定日期",
+        "en": "Date created"
+      },
+      "description": "Date of initial DMP.",
+      "default": ""
+    },
+    "updated": {
+      "type": "string",
+      "label": {
+        "zh": "更新日期",
+        "en": "Last update"
+      },
+      "description": "Latest DMP update date.",
+      "default": ""
+    },
+    "project_number": {
+      "type": "string",
+      "label": {
+        "zh": "课题编号",
+        "en": "Project no."
+      },
+      "description": "KAKENHI project number.",
+      "default": ""
+    }
+  }
+}

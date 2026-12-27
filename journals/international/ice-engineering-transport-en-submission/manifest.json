@@ -1,12 +1,12 @@
 {
   "id": "ice-engineering-transport-en-submission",
   "name": {
-    "zh": "ICE Transport 投稿稿",
-    "en": "ICE Transport Submission"
+    "zh": "英国土木工程师学会工程类期刊投稿稿",
+    "en": "ICE Engineering Journal Manuscript"
   },
   "description": {
-    "zh": "适用于 Proceedings of the Institution of Civil Engineers – Transport 的英文研究论文投稿稿。",
-    "en": "English research manuscript for submission to Proceedings of the Institution of Civil Engineers – Transport."
+    "zh": "适用于 ICE Transport、Bridge Engineering、Géotechnique、Ground Improvement、Magazine of Concrete Research 等采用 ICE Engineering 共通作者指南的期刊，支持主稿、图、表、独立作者简介/致谢。",
+    "en": "For ICE Engineering journals following the ICE Engineering author guidelines, including Transport, Bridge Engineering, Géotechnique, Ground Improvement and Magazine of Concrete Research."
   },
   "category": "journal",
   "class": "article",
@@ -53,13 +53,14 @@
           "en": "Separate author biographies and acknowledgements"
         }
       },
-      "setup": true
+      "setup": true,
+      "description": "Place separate artwork and tables in the Figures and Tables sections; export those sections independently."
     },
     "author_biographies": {
       "type": "string",
       "label": {
         "zh": "作者简介",
-        "en": "Actual author biographies (one line per author, separate document only)"
+        "en": "Author biographies"
       },
       "description": "Actual author biographies (one line per author, separate document only)"
     },
@@ -74,9 +75,10 @@
     "notation": {
       "type": "string",
       "label": {
-        "zh": "实际符号说明",
-        "en": "Actual notation and definitions"
-      }
+        "zh": "符号说明",
+        "en": "Notation"
+      },
+      "description": "Actual symbols and definitions."
     }
   },
   "review": {
@@ -84,5 +86,15 @@
       "author_biographies",
       "funding_statement"
     ]
-  }
+  },
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "tables",
+    "figures"
+  ]
 }

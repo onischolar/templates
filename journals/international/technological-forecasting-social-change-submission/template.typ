@@ -16,6 +16,10 @@
   set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
+  set par.line(numbering:n=>text(size:9pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if g("line_numbers",d:false)
+  show raw: set par.line(numbering:none)
+  show figure: set par.line(numbering:none)
+  show footnote.entry: set par.line(numbering:none)
   set heading(numbering:none)
   show heading: set par(first-line-indent:0pt, justify:false,leading:10pt)
   show heading: set block(width:100%,above:24pt,below:15.6pt,sticky:true)
@@ -41,6 +45,9 @@
   let abstract() = {
     section("Abstract","abstract")
     if meta.keywords_list.len()>0 { block([#emph[Keywords:] #meta.keywords_list.join("; ")]) }
+  }
+  let jel() = {
+    if has(g("jel_codes")) {block([#emph[JEL classification:] #g("jel_codes")])}
   }
   let ident() = {
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
@@ -122,15 +129,22 @@
   else if mode=="supplement" {suppl()}
   else if mode=="highlights" {first-title(t:[Highlights]);first-title();s("highlights")}
   else if mode=="graphical-abstract" {first-title(t:[Graphical abstract]);first-title();s("graphical-abstract")}
+  else if mode=="figures-file" {section("Figures","figures")}
+  else if mode=="tables-file" {section("Tables","tables")}
+  else if mode=="legends-file" {section("Figure legends","figure-legends")}
   else {
     first-title()
     if named{ident()}
     abstract()
+    jel()
       flow(s("body"))
       appendix()
     if not named {section("Declaration of generative AI use","ai-declaration-blind");section("Data availability","data-availability-blind")}else{section("Anonymous AI disclosure","ai-declaration-blind");section("Anonymous data availability","data-availability-blind")}
     if named{private()}
     refs()
+    section("Tables","tables")
+    section("Figures","figures")
+    section("Figure legends","figure-legends")
     if mode=="review-copy" {section("Supplementary material","supplement");section("Highlights","highlights");section("Graphical abstract","graphical-abstract")}
   }
 }

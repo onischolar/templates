@@ -1,0 +1,92 @@
+{
+  "id": "aci-journals-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "美国混凝土学会结构与材料期刊投稿稿",
+    "en": "ACI Structural and Materials Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACI Structural Journal 和 ACI Materials Journal 初投稿及终稿排版，支持独立图表题名表和作者简介。",
+    "en": "For ACI Structural Journal and ACI Materials Journal submissions, with author biographies, notation, and separate caption lists."
+  },
+  "reference": {
+    "label": "ACI Journal Author Guidelines and Submission Procedures (initial/resubmission and final)",
+    "url": "https://www.concrete.org/Portals/0/Files/PDF/Author-Guidelines.pdf"
+  },
+  "citationStyle": "aci-materials-journal",
+  "requires": "0.18.4",
+  "params": {
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Choose US Letter or A4 using the required margins.",
+      "options": [
+        "letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "letter": {
+          "zh": "Letter（1英寸）",
+          "en": "US Letter (1 in margins)"
+        },
+        "a4": {
+          "zh": "A4（20毫米）",
+          "en": "A4 (20 mm margins)"
+        }
+      },
+      "default": "letter",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Optional corresponding author name and contact information."
+    }
+  },
+  "slotOrder": [
+    "author-biographies",
+    "abstract",
+    "body",
+    "research-significance",
+    "acknowledgements",
+    "funding",
+    "notation",
+    "bibliography",
+    "appendix",
+    "table-captions",
+    "figure-legends",
+    "tables",
+    "figures",
+    "final-notes",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

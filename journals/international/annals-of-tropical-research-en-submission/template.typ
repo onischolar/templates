@@ -53,7 +53,7 @@
  let capture(body)={
   show figure:f=>{
    if f.kind in (image,table){
-    context [#metadata((kind:f.kind,body:f.body,caption:if f.caption==none{none}else{f.caption.body},source:f.location()))<atr-visual>]
+    context pdf.artifact([#metadata((kind:f.kind,body:f.body,caption:if f.caption==none{none}else{f.caption.body},source:f.location()))<atr-visual>])
    }else{f}
   }
   body

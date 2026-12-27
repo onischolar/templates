@@ -8,30 +8,83 @@
     "en": "NIH Research Plan Attachments"
   },
   "description": {
-    "zh": "适用于美国 NIH 科研资助申请的具体目标、研究策略和参考文献附件，包括 R01、R03、R21、RP1 等共同格式。",
-    "en": "For NIH Specific Aims, Research Strategy and Bibliography & References Cited attachments, including R01, R03, R21 and RP1."
+    "zh": "适用于美国 NIH 科研资助申请的具体目标、研究策略和参考文献附件，包括 R01、R03、R21、RP1 等共同格式。 R15（AREA／REAP）可单独选择研究策略及设施与科研资源附件。",
+    "en": "For NIH Specific Aims, Research Strategy and Bibliography & References Cited attachments, including R01, R03, R21 and RP1. R15 AREA/REAP research strategy and facilities/resources modes included."
   },
   "reference": {
-    "label": "NIH SF424 Research Instructions Forms I, R.400 and R.220; Format Attachments 30 September 2024; Page Limits 30 September 2026",
+    "label": "NIH SF424 Research Instructions Forms I, R.400 and R.220; Format Attachments 30 September 2024; Page Limits 30 September 2026; R15 PAR-25-134/PAR-25-298 §IV.2",
     "url": "https://www.grants.nih.gov/grants-process/write-application/how-to-apply-application-guide/format-attachments"
   },
   "requires": "0.18.4",
   "citationStyle": "american-sociological-association",
-  "slotOrder": ["abstract", "specific-aims", "introduction", "significance", "innovation", "approach", "body", "conclusion", "appendix", "bibliography"],
+  "slotOrder": [
+    "abstract",
+    "specific-aims",
+    "introduction",
+    "significance",
+    "innovation",
+    "approach",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography",
+    "student-participation",
+    "supervision",
+    "safety",
+    "student-profile",
+    "research-opportunities",
+    "institution-characteristics",
+    "environment-impact",
+    "institution-resources",
+    "other-sites"
+  ],
   "params": {
     "attachment": {
       "type": "string",
-      "label": {"zh": "附件类型", "en": "Attachment"},
-      "description": "Aims: 1 page, no figures. Strategy: R01 12 pages, R03/R21 6; RP1 per NOFO. References separate; add required PMCIDs manually.",
+      "label": {
+        "zh": "附件类型",
+        "en": "Attachment"
+      },
+      "description": "Aims 1 page; strategy R01/R15 12, R03/R21 6; R15 facilities separate. References separate; NOFO page limits apply.",
       "default": "strategy",
       "setup": true,
-      "options": ["strategy", "aims", "references"],
+      "options": [
+        "strategy",
+        "aims",
+        "references",
+        "r15-strategy",
+        "r15-resources"
+      ],
       "optionLabels": {
-        "strategy": {"zh": "研究策略", "en": "Research Strategy"},
-        "aims": {"zh": "具体目标", "en": "Specific Aims"},
-        "references": {"zh": "参考文献", "en": "Bibliography & References Cited"}
+        "strategy": {
+          "zh": "研究策略",
+          "en": "Research Strategy"
+        },
+        "aims": {
+          "zh": "具体目标",
+          "en": "Specific Aims"
+        },
+        "references": {
+          "zh": "参考文献",
+          "en": "Bibliography & References Cited"
+        },
+        "r15-strategy": {
+          "zh": "R15研究策略",
+          "en": "R15 Research Strategy"
+        },
+        "r15-resources": {
+          "zh": "R15设施与资源",
+          "en": "R15 Facilities and Resources"
+        }
       }
     }
   },
-  "review": {"privateFields": ["authors"], "privateSlots": ["acknowledgements"]}
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
 }

@@ -1,0 +1,63 @@
+{
+  "id": "jsps-overseas-research-fellowship-plan",
+  "name": {
+    "zh": "日本海外特别研究员研究计划（一般／RRA）",
+    "en": "JSPS Overseas Research Fellowship Application Contents (Standard/RRA)"
+  },
+  "description": {
+    "zh": "适用于2027年度海外特别研究员一般与RRA 申请内容文件（第4–10页），不含独立电子个人资料。",
+    "en": "JSPS Overseas Research Fellowship 2027 standard and RRA application contents, pages 4–10, excluding separate administrative fields."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "ja-JP",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JSPS 令和9（2027）年度採用分海外特別研究員／RRA 申請内容ファイル",
+    "url": "https://www.jsps.go.jp/j-ab/ab_sin.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "host-reason",
+    "ethics",
+    "research-capability",
+    "bibliography"
+  ],
+  "params": {
+    "scheme": {
+      "type": "string",
+      "label": {
+        "zh": "申请类别",
+        "en": "Form"
+      },
+      "description": "Select the official attachment form.",
+      "default": "standard",
+      "setup": true,
+      "options": [
+        "standard",
+        "rra"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "一般",
+          "en": "Standard"
+        },
+        "rra": {
+          "zh": "研究中断复归支援",
+          "en": "RRA"
+        }
+      }
+    },
+    "applicant": {
+      "type": "string",
+      "label": {
+        "zh": "申请者姓名",
+        "en": "Registered name"
+      },
+      "description": "Registered applicant name as on the electronic form.",
+      "default": ""
+    }
+  }
+}

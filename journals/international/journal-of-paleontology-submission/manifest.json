@@ -1,0 +1,130 @@
+{
+  "id": "journal-of-paleontology-submission",
+  "name": {
+    "zh": "《古生物学杂志》研究论文投稿稿",
+    "en": "Journal of Paleontology Research Submission"
+  },
+  "description": {
+    "zh": "适用于《Journal of Paleontology》研究论文与分类学论文。",
+    "en": "For Journal of Paleontology research and taxonomic manuscripts."
+  },
+  "class": "article",
+  "lang": "en-US",
+  "category": "journal",
+  "citationStyle": "journal-of-paleontology",
+  "reference": {
+    "label": "Publisher current Author Guidelines – Journal of Paleontology Research Submission",
+    "url": "https://www.cambridge.org/core/services/aop-file-manager/file/69960540dc074756dce8e24f"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Enter a running title of up to 60 characters."
+    },
+    "zoobank_uuid": {
+      "type": "string",
+      "label": {
+        "zh": "ZooBank UUID",
+        "en": "ZooBank UUID"
+      },
+      "description": "Enter the registered ZooBank identifier for new taxa."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address of the corresponding author."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the complete manuscript or a separate file. Supplementary material uses its own slot and appendices.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Enable continuous line numbers for journal review.",
+      "setup": true,
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "nontechnical-summary",
+    "introduction",
+    "methods",
+    "systematic-paleontology",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "competing-interests",
+    "author-contributions",
+    "data-availability",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supporting-information"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ai-disclosure"
+    ]
+  }
+}

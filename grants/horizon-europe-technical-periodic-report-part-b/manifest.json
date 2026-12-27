@@ -1,0 +1,108 @@
+{
+  "id": "horizon-europe-technical-periodic-report-part-b",
+  "name": {
+    "zh": "欧盟地平线欧洲科研项目技术进展报告 B 部分",
+    "en": "Horizon Europe and Euratom Technical Periodic Report (Part B)"
+  },
+  "description": {
+    "zh": "适用于地平线欧洲及Euratom项目技术期报B部分的离线科研正文草稿（EIC Accelerator仅终期报告）；项目定制版本由门户提供。",
+    "en": "Draft Horizon Europe and Euratom technical reports Part B. For EIC Accelerator, final report only. Confirm the exact project-specific Portal template before transfer."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "EU Grants Periodic report/Additional prefinancing report/Beneficiary termination report (HE) V1.1 01.05.2023, pp33–40; Portal manual V1.3 01.05.2026",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/temp-form/report/periodic-report_horizon-euratom_en.pdf"
+  },
+  "slotOrder": [
+    "objectives",
+    "work-packages",
+    "impact",
+    "dissemination",
+    "special-actions",
+    "review-followup",
+    "exploitation",
+    "open-science",
+    "deviations",
+    "resource-use",
+    "subcontracting",
+    "in-kind",
+    "appendix",
+    "body",
+    "bibliography"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "description": "Use the report or combined review. Confirm the exact tagged Part B template in your project's Portal before upload.",
+      "default": "report",
+      "options": [
+        "report",
+        "working"
+      ],
+      "optionLabels": {
+        "report": {
+          "zh": "技术进展报告",
+          "en": "Technical report"
+        },
+        "working": {
+          "zh": "完整工作稿",
+          "en": "Combined working draft"
+        }
+      },
+      "setup": true
+    },
+    "project_number": {
+      "type": "string",
+      "label": {
+        "zh": "项目编号",
+        "en": "Project number"
+      },
+      "description": "Grant agreement number.",
+      "default": ""
+    },
+    "acronym": {
+      "type": "string",
+      "label": {
+        "zh": "项目简称",
+        "en": "Project acronym"
+      },
+      "description": "Project acronym.",
+      "default": ""
+    },
+    "call_id": {
+      "type": "string",
+      "label": {
+        "zh": "征集编号",
+        "en": "Call identifier"
+      },
+      "description": "Call identifier if applicable.",
+      "default": ""
+    },
+    "period_number": {
+      "type": "string",
+      "label": {
+        "zh": "报告期号",
+        "en": "Reporting period number"
+      },
+      "description": "E.g. 1, 2, Final.",
+      "default": ""
+    },
+    "duration": {
+      "type": "string",
+      "label": {
+        "zh": "报告期日期",
+        "en": "Reporting duration"
+      },
+      "description": "Start and end date, e.g. 01/01/2026 to 31/12/2026.",
+      "default": ""
+    }
+  }
+}

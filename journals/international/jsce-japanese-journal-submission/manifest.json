@@ -1,0 +1,68 @@
+{
+  "id": "jsce-japanese-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "ja-JP",
+  "name": {
+    "zh": "日本土木学会日文论文集投稿稿",
+    "en": "JSCE Journal Japanese Manuscript"
+  },
+  "description": {
+    "zh": "日本土木学会论⽂集的日文稿（通常号、特集号），含日文摘要与文末英文题名、要旨。",
+    "en": "Japanese submissions to the JSCE journal regular and special issues, including Japanese abstract and English closing summary."
+  },
+  "reference": {
+    "label": "JSCE 2022-01 Japanese sample still specified in current 2026 pform (Word and PDF)",
+    "url": "https://committees.jsce.or.jp/jjsce/pform"
+  },
+  "citationStyle": "nlm-citation-sequence-superscript",
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English article title."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Optional corresponding author name and contact information."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

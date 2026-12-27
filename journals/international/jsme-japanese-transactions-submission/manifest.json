@@ -1,0 +1,94 @@
+{
+  "id": "jsme-japanese-transactions-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "ja-JP",
+  "name": {
+    "zh": "日本机械学会日文论文集投稿稿",
+    "en": "Transactions of the JSME (Japanese) Manuscript"
+  },
+  "description": {
+    "zh": "日本机械学会日文论文集投稿稿，含日英双语题名、摘要和文献译写栏。",
+    "en": "Japanese-language research articles for Transactions of the JSME; bilingual front matter and a separate reference-translation field."
+  },
+  "reference": {
+    "label": "JSME official author instructions and currently linked Japanese LaTeX specimen (2017)",
+    "url": "https://www.jsme.or.jp/publish/transact/for-authors.html"
+  },
+  "citationStyle": "elsevier-harvard",
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English article title."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Optional corresponding author name and contact information."
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日",
+        "en": "Received date"
+      },
+      "description": "Enter only an actual editorial date."
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修订日",
+        "en": "Revision date"
+      },
+      "description": "Enter only an actual editorial date."
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "录用日",
+        "en": "Accepted date"
+      },
+      "description": "Enter only an actual editorial date."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "conflicts",
+    "bibliography",
+    "reference-translations",
+    "appendix",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

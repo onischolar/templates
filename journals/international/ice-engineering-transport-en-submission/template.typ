@@ -1,6 +1,7 @@
-#import "/__oni__/prelude.typ": latin-serif
+#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  show: oni-academic-defaults
   let get(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in ("",none,[],())
   let part=get("document_part",d:"preview")
@@ -18,7 +19,7 @@
   let main=part in ("preview","main")
   let bios=get("author_biographies").split("\n")
   let fnd=get("funding_statement")
-  set document(title:meta.title,author:names)
+  set document(title:if has(meta.title){meta.title}else{"Manuscript"},author:names)
   set page(paper:"a4",margin:25.4mm,header:none,footer:none)
   set text(font:latin-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"en",region:"GB")
   set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
@@ -26,12 +27,16 @@
   show figure.where(kind:table):set figure(numbering:"I")
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
-  show figure.caption:c=>block(sticky:c.kind == table,width:100%,[#if c.numbering!=none{[#c.supplement #c.counter.display(c.numbering). ]}#c.body])
+  show figure.caption:set block(width:100%,sticky:true)
+  show figure.caption:set text(size:10pt)
+  show: oni-figures
   set table(stroke:(x:none,y:.45pt),inset:(x:6pt,y:4pt))
   set math.equation(numbering:"(1)",number-align:right)
   set footnote(numbering:"1")
   show footnote.entry:set par.line(numbering:none)
   let appendix=slots.at("appendix",default:none)
+  let table-parts=slots.at("tables",default:none)
+  let fig-parts=slots.at("figures",default:none)
   if main{
     block(width:100%,sticky:true,strong(meta.title))
     for (i,a) in au.enumerate(){
@@ -47,70 +52,49 @@
     {
       set heading(numbering:none)
       show heading:k=>block(width:100%,above:lead,below:lead,sticky:true,if k.level==1{strong(k.body)}else{emph(k.body)})
-      show ref:r=>context{
-        let e=r.element
-        if e!=none and e.func()==heading and e.numbering==none{link(e.location(),e.body)}else{r}
+      if part=="main" {
+        show figure:f=>{
+          let p=oni-parts(f)
+          if p==none {f}
+          else{
+            block(width:100%,above:6pt,below:6pt,sticky:true,emph([Insert #p.number here]))
+          }
+        }
+        set par(spacing:lead+6pt)
+        slots.body
+        if has(appendix){band("Appendix");appendix;parbreak()}
+        if has(table-parts){table-parts;parbreak()}
+        if has(fig-parts){fig-parts;parbreak()}
+      }else{
+        set par(spacing:lead+6pt)
+        slots.body
+        if has(appendix){band("Appendix");appendix;parbreak()}
+        if has(table-parts){band("Separate tables");table-parts;parbreak()}
+        if has(fig-parts){band("Separate figures");fig-parts;parbreak()}
       }
-      show figure:f=>context{
-        let n=if f.numbering==none{[]}else{f.counter.display(f.numbering)}
-        let c=if f.caption==none{[]}else{f.caption.body}
-        [#metadata((is-table:(f.kind==table or f.body.func()==table), num:n, body:f.body, caption:c)) <ice-exhibit>]
-      }
-      show table:t=>[#metadata((is-table:true,num:[],body:t,caption:[])) <ice-exhibit>]
-      set par(spacing:lead+6pt)
-      slots.body
-      if has(appendix){band("Appendix");appendix;parbreak()}
     }
     if refs.len()>0 or has(slots.at("bibliography",default:none)){
       band("References")
       (slots.at("bib_manual", default: none));if refs.len()>0{oni-bib-default(mode:"hanging",entries:refs,hanging-indent:24pt,leading:lead,entry-spacing:lead)}
     }
     context{
-      let ns=query(<ice-exhibit>).filter(e=>has(e.value.caption))
-      if ns.len()>0{
+      let fs=query(figure).filter(f=>f.kind in (image,table) and f.caption!=none)
+      if fs.len()>0{
         band("Figures and tables caption list")
-        for e in ns{
-          let x=e.value
-          let s=if x.is-table{[Table]}else{[Figure]}
-          [#link(e.location(),[#s #x.num.]) #x.caption]
+        for f in fs{
+          let n=numbering(f.numbering,..f.counter.at(f.location()))
+          [#f.supplement #n. #f.caption.body]
           parbreak()
         }
       }
     }
   }
   if part in ("figures","tables"){
-    let b=slots.body
-    let nn=if b.has("children"){b.children}else{(b,)}
-    show figure:f=>if (part=="tables")== ((f.kind==table or f.body.func()==table)){
-      if part=="figures" { show grid:g=>block(breakable:false,sticky:true,g); f } else {f}
-    }else{[]}
-    for x in nn{
-      if x.has("child") or x.func()==figure{x;parbreak()}
-      if x.func()==table and part=="tables"{x;parbreak()}
-    }
-  }
-  if part=="preview"{
-    context{
-      let ns=query(<ice-exhibit>)
-      for group in (false,true){
-        let gg=ns.filter(n=>n.value.is-table==group)
-        if gg.len()>0{
-          pagebreak(weak:true)
-          for e in gg{
-            let x=e.value
-            let cap=if group{[Table #x.num. #x.caption]}else{[Figure #x.num. #x.caption]}
-            if group and has(x.caption){block(width:100%,sticky:true,cap)}
-            if group { set figure.caption(position:top);x.body } else {
-              show grid:g=>block(breakable:false,sticky:true,g)
-              let pieces=x.body.fields().at("children",default:(x.body,))
-              pieces.first()
-              if has(x.caption){block(width:100%,cap)}
-              if pieces.len()>1{set figure.caption(position:top);pieces.slice(1).join()}
-            }
-            parbreak()
-          }
-        }
-      }
+    if part=="tables" and has(table-parts){table-parts}
+    else if part=="figures" and has(fig-parts){fig-parts}
+    else{
+      if part=="tables" {[No separate tables have been entered. Place the tables in the Tables section of your manuscript, then export this document again.]}
+      else {[No separate figures have been entered. Place the figures in the Figures section of your manuscript, then export this document again.]}
     }
   }
   if not blind and part in ("preview","author-details") and (bios.any(has) or has(notes) or has(fnd)){

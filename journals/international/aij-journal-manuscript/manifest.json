@@ -1,0 +1,94 @@
+{
+  "id": "aij-journal-manuscript",
+  "class": "article",
+  "category": "journal",
+  "lang": "ja-JP",
+  "name": {
+    "zh": "日本建筑学会结构／规划／环境论文集投稿稿",
+    "en": "Architectural Institute of Japan Journal Manuscript"
+  },
+  "description": {
+    "zh": "日本建筑学会结构、规划、环境论文集日文稿，含英文摘要；亦可选择2027结构工学论文集73B。",
+    "en": "Japanese research articles for AIJ structural, planning and environmental journals, with English summary and the optional 2027 Vol.73B structural engineering heading."
+  },
+  "reference": {
+    "label": "AIJ paper instructions and typesetting handbook; 2027 Vol.73B official Word specimen",
+    "url": "https://www.aij.or.jp/jpn/transaction/ronbun/shippitu.pdf"
+  },
+  "citationStyle": "nlm-citation-sequence-superscript",
+  "requires": "0.18.4",
+  "params": {
+    "series": {
+      "type": "string",
+      "label": {
+        "zh": "论文集",
+        "en": "Publication"
+      },
+      "description": "Select the standard AIJ paper or the 2027 Vol.73B structural series.",
+      "options": [
+        "general",
+        "73b"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "结构／规划／环境",
+          "en": "Standard AIJ journal"
+        },
+        "73b": {
+          "zh": "2027结构工学论文集73B",
+          "en": "Structural Engineering Vol.73B (2027)"
+        }
+      },
+      "default": "general",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English article title."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Optional corresponding author name and contact information."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "notes",
+    "bibliography",
+    "data-availability",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

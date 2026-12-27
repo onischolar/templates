@@ -22,6 +22,9 @@
     }
     v(5pt)
   }
+  if authors.len()==0 and not meta.is_blind and slots.at("present-addresses",default:none) not in (none,[],[ ]) {
+    block(below: 4pt, text(size:10pt, slots.at("present-addresses")))
+  }
   if "abstract" in slots {
     block(below: 10pt, text(weight: "bold", slots.abstract))
   }

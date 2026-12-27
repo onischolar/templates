@@ -1,0 +1,153 @@
+{
+  "id": "language-learning-submission",
+  "name": {
+    "zh": "语言学习投稿稿",
+    "en": "Language Learning Manuscript"
+  },
+  "description": {
+    "zh": "适用于《语言学习》研究论文投稿，含匿名主稿、独立具名题名页及补充材料。",
+    "en": "For submissions to Language Learning; anonymous manuscript, separate title page and supplementary files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Language Learning current author instructions (accessed 2026-12-27)",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14679922/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover",
+        "materials",
+        "oasis"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Named review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "materials": {
+          "zh": "匿名材料/豁免说明",
+          "en": "Materials or exemption"
+        },
+        "oasis": {
+          "zh": "通俗摘要（OASIS）",
+          "en": "Accessible summary"
+        }
+      },
+      "description": "Choose the main manuscript or one of the required separate files. Named review copy is for checking, not blinded submission.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the actual manuscript word count if required."
+    },
+    "display_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图表位置",
+        "en": "Display placement"
+      },
+      "description": "Select inline figures and tables or separate end pages with location marks.",
+      "default": "inline",
+      "options": [
+        "inline",
+        "end"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "随文",
+          "en": "Inline"
+        },
+        "end": {
+          "zh": "文末附页",
+          "en": "At end"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "notes",
+    "cover-letter",
+    "materials",
+    "materials-exemption",
+    "oasis-purpose",
+    "oasis-method",
+    "oasis-findings",
+    "oasis-considerations"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

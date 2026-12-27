@@ -1,0 +1,117 @@
+{
+  "id": "scripta-materialia-submission",
+  "name": {
+    "zh": "《材料快报》研究短文投稿稿",
+    "en": "Scripta Materialia Research Letter Submission"
+  },
+  "description": {
+    "zh": "适用于《Scripta Materialia》研究短文。",
+    "en": "For Scripta Materialia research letters."
+  },
+  "class": "article",
+  "lang": "en-US",
+  "category": "journal",
+  "citationStyle": "elsevier-without-titles",
+  "reference": {
+    "label": "Publisher current Author Guidelines – Scripta Materialia Research Letter Submission",
+    "url": "https://www.sciencedirect.com/journal/scripta-materialia/publish/guide-for-authors"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Enter the abbreviated title within the journal limit."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address of the corresponding author."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the complete manuscript or a separate file. Supplementary material uses its own slot and appendices.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "competing-interests",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "highlights",
+    "graphical-abstract",
+    "supporting-information"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ai-disclosure"
+    ]
+  }
+}

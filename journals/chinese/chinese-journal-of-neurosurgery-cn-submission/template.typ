@@ -129,9 +129,9 @@
       let parts = oni-parts(f)
       if parts == none { return f }
       let n = counter(figure.where(kind: f.kind)).at(f.location()).first()
-      [#metadata((kind: f.kind, number: n, location: f.location(), body: parts.body, title: parts.title, translated: parts.translated, note: parts.note, footnotes: parts.footnotes))#tag]
+      pdf.artifact([#metadata((kind: f.kind, number: n, location: f.location(), body: parts.body, title: parts.title, translated: parts.translated, note: parts.note, footnotes: parts.footnotes))#tag])
     }
-    show table: t => [#metadata((kind: table, number: none, location: none, body: t, title: none, translated: none, note: none, footnotes: []))#tag]
+    show table: t => pdf.artifact([#metadata((kind: table, number: none, location: none, body: t, title: none, translated: none, note: none, footnotes: []))#tag])
     body
     if has(s("appendix")) { heading(numbering: none)[附录]; s("appendix") }
     if has(s("tables")) { s("tables") }

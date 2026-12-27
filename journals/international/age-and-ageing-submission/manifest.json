@@ -1,0 +1,130 @@
+{
+  "id": "age-and-ageing-submission",
+  "name": {
+    "en": "Age and Ageing Manuscript",
+    "zh": "《年龄与衰老》（Age and Ageing）研究论文投稿稿"
+  },
+  "description": {
+    "en": "Original research submission manuscript for Age and Ageing. Includes separate title page and main manuscript.",
+    "zh": "适用于《年龄与衰老》（Age and Ageing）研究论文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "age-and-ageing",
+  "reference": {
+    "label": "Age and Ageing – official instructions and verified source edition (accessed 2026-12-27)",
+    "url": "https://academic.oup.com/ageing/pages/General_Instructions"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the manuscript text word count required by the journal."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题"
+      },
+      "description": "Enter the running title or short title if required."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": "Enter degrees in author-list order, separated by semicolons."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose complete review copy, main manuscript or separate files; use the named slots for required attachments.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Anonymous main manuscript",
+          "zh": "匿名投稿正文"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "author-contributions",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-subjects",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "key-points",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

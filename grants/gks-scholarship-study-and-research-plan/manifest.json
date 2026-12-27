@@ -1,0 +1,107 @@
+{
+  "id": "gks-scholarship-study-and-research-plan",
+  "name": {
+    "zh": "韩国政府 GKS 奖学金个人陈述与学习／研究计划",
+    "en": "Global Korea Scholarship Personal Statement / Study Plan / Research Proposal"
+  },
+  "description": {
+    "zh": "适用于韩国政府 GKS 研究生2026年 Form 2／3／4 正文，以及本科2027年在线个人陈述与学习计划起草。",
+    "en": "2026 GKS-G Forms 2–4 and 2027 GKS-U online personal statement/study-plan drafting; actual online fields remain on the official portal."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NIIED 2026 GKS-G Application Forms; Study in Korea Graduate & Undergraduate online application user guides (current 2026/2027 calls)",
+    "url": "https://overseas.mofa.go.kr/ge-en/brd/m_28696/view.do?seq=113"
+  },
+  "slotOrder": [
+    "body",
+    "bibliography"
+  ],
+  "params": {
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "文书类别",
+        "en": "Document type"
+      },
+      "description": "Select one independent essay: graduate Forms 2–4 or undergraduate online draft.",
+      "default": "grad-study",
+      "setup": true,
+      "options": [
+        "grad-personal",
+        "grad-study",
+        "grad-research",
+        "ug-personal",
+        "ug-study"
+      ],
+      "optionLabels": {
+        "grad-personal": {
+          "zh": "研究生个人陈述",
+          "en": "Graduate personal statement"
+        },
+        "grad-study": {
+          "zh": "研究生学习计划",
+          "en": "Graduate study plan"
+        },
+        "grad-research": {
+          "zh": "研究生研究计划",
+          "en": "Graduate research proposal"
+        },
+        "ug-personal": {
+          "zh": "本科个人陈述",
+          "en": "Undergraduate personal statement"
+        },
+        "ug-study": {
+          "zh": "本科学习计划",
+          "en": "Undergraduate study plan"
+        }
+      }
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "用途",
+        "en": "Layout"
+      },
+      "description": "Paper adds date, full name and signature lines; online draft omits these.",
+      "default": "paper",
+      "setup": true,
+      "options": [
+        "paper",
+        "online"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "纸本附件",
+          "en": "Paper form"
+        },
+        "online": {
+          "zh": "在线起草",
+          "en": "Online draft"
+        }
+      }
+    },
+    "applicant": {
+      "type": "string",
+      "label": {
+        "zh": "姓名",
+        "en": "Full name"
+      },
+      "description": "Full applicant name.",
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Date (yyyy-mm-dd).",
+      "default": ""
+    }
+  }
+}

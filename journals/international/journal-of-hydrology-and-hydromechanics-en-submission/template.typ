@@ -63,14 +63,14 @@
       let tab=f.kind==table or f.body.func()==table
       let n=if f.numbering==none{[]}else{f.counter.display(f.numbering)}
       let cap=if f.caption==none{none}else{f.caption.body}
-      [#metadata((origin:f.location(),is-table:tab,num:n,body:f.body,cap:cap)) <jhh-list>]
+      pdf.artifact([#metadata((origin:f.location(),is-table:tab,num:n,body:f.body,cap:cap)) <jhh-list>])
       if has(cap){
         block(width:100%,above:lead,below:lead,[
           #text(size:9pt)[#strong[#if tab{[Table]}else{[Fig.]} #n.] #cap]
         ])
       }
     }
-    show table:t=>[#metadata((origin:none,is-table:true,num:[],body:t,cap:none)) <jhh-list>]
+    show table:t=>pdf.artifact([#metadata((origin:none,is-table:true,num:[],body:t,cap:none)) <jhh-list>])
     slots.body
     if has(appendix){heading([Appendix]);appendix;parbreak()}
   }
@@ -85,7 +85,7 @@
     for it in query(<jhh-list>){
       let v=it.value
       pagebreak(weak:true)
-      if v.origin!=none{[#metadata(v.origin) <jhh-destination>]}
+      if v.origin!=none{pdf.artifact([#metadata(v.origin) <jhh-destination>])}
       let label=if v.is-table{[Table]}else{[Fig.]}
       let caption=if has(v.cap){text(size:9pt)[#link(it.location(),strong([#label #v.num.])) #v.cap]}else{[]}
       if v.is-table and has(caption){block(width:100%,below:lead,sticky:true,caption)}
