@@ -12,7 +12,7 @@
   let contributors=if signed {meta.authors}else{()}
   let all-units=contributors.map(a=>a.affiliation_list).flatten()
   let units=all-units.map(u=>u.name).filter(valid).dedup()
-  let authors(en:false)=contributors.map(a=>{
+  let authors(en:false)=contributors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let idx=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(x=>x==n)+1))
     [#if en and valid(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and idx.len()>0 {super(idx.join(","))}]
   }).join(if en {", "}else{[，]})
@@ -51,10 +51,10 @@
   if valid(s("abstract")) {row([#text(font:zh-strong)[摘要：]#s("abstract")],size:11pt)}
   if meta.keywords_list.len()>0 {row([#text(font:zh-strong)[关键词：]#meta.keywords_list.join("；")],size:11pt)}
   if valid(m("classification")) {row([#text(font:zh-strong)[中图分类号：]#m("classification")],size:10.5pt)}
-  if valid(m("title_en")) or valid(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if valid(m("title_en")) or valid(s("abstract-en")) or meta.keywords_en_list.len()>0 or contributors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if valid(m("title_en")) {row(m("title_en"),font:latin-serif,size:16pt,weight:"bold",pos:center,above:8pt,sticky:true)}
-    if contributors.len()>0 {row(authors(en:true),font:latin-serif,pos:center,sticky:true)}
-    if units.len()>0 {row([( #addresses(en:true) )],font:latin-serif,size:11pt,pos:center)}
+    if contributors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(authors(en:true),font:latin-serif,pos:center,sticky:true)}
+    if units.len()>0 and (contributors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or contributors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row([( #addresses(en:true) )],font:latin-serif,size:11pt,pos:center)}
     if valid(s("abstract-en")) {row([*Abstract:* #s("abstract-en")],font:latin-serif,size:11pt)}
     if meta.keywords_en_list.len()>0 {row([*Keywords:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:11pt)}
   }

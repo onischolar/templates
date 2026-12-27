@@ -43,7 +43,7 @@
   let loc=g("unit_locations").split("\n")
   let loc-en=g("unit_locations_en").split("\n")
   let anum(a)=a.affiliation_list.map(u=>us.position(n=>n==u.name)+1).dedup().map(str).join(",")
-  let people(en:false)=authors.map(a=>{
+  let people(en:false)=authors.filter(a=>not en or a.at("name_en",default:"") not in (none,"")).map(a=>{
     let nm=if en and a.at("name_en",default:"") not in (none,""){a.name_en}else{a.name}
     [#nm#if us.len()>1 and anum(a)!=""{super(anum(a))}]
   }).join("　")
@@ -170,10 +170,11 @@
     block(sticky:true,row([[参考文献]],fs:8.9pt,font:zh-sans,gap:lead))
     render-bib(s("bibliography"),size:8.2pt,leading:4.2pt,entry-spacing:4.2pt,hanging-indent:2em)
   }else{[]}
-  if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
+  if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){
     let end=block(width:100%,{
       if g("title_en")!=""{row(g("title_en"),fs:10.5pt,font:latin-serif,weight:"bold",where:center,gap:5pt)}
-      if authors.len()>0{row(people(en:true),fs:8.9pt,font:latin-serif,where:center,gap:3pt);unit-lines(en:true)}
+      if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(people(en:true),fs:8.9pt,font:latin-serif,where:center,gap:3pt)}
+    if (authors.any(a=>a.at("name_en",default:"") not in (none,"")) or authors.any(a=>a.at("affiliation_list",default:()).any(u=>u.at("name_en",default:"") not in (none,"")))) {unit-lines(en:true)}
       if has("abstract-en"){row([#strong[[Abstract]] #s("abstract-en")],fs:8.9pt,font:latin-serif,gap:3pt,indent:2em)}
       if meta.keywords_en_list.len()>0{row([#strong[[Keywords]] #meta.keywords_en_list.join("; ")],fs:8.9pt,font:latin-serif,gap:3pt,indent:2em)}
     })

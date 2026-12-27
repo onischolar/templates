@@ -1,6 +1,8 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  set footnote.entry(separator: none, clearance: 0pt, gap: 0pt)
+  show footnote.entry: none
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let p(k)=if blind{""}else{g(k)}
@@ -125,7 +127,7 @@
     }else{r}
   }
   let nt=counter("sufe-endnote")
-  show footnote.entry:_=>[]
+
   show footnote:n=>{
     nt.step()
     context{

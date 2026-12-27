@@ -11,7 +11,7 @@
   let authors=if signed {meta.authors}else{()}
   let affiliations=authors.map(a=>a.affiliation_list).flatten()
   let units=affiliations.map(u=>u.name).filter(present).dedup()
-  let byline(en:false)=authors.map(a=>{
+  let byline(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ids=a.affiliation_list.map(u=>u.name).filter(u=>u in units).dedup().map(u=>str(units.position(v=>v==u)+1))
     [#if en and present(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and ids.len()>0 {super(ids.join(", "))}#if not en and a.at("corresponding",default:false) {super("**")}]
   }).join(if en {", "}else{[　]})
@@ -49,10 +49,10 @@
   if present(field("classification")) or present(field("document_code")) or present(field("article_number")) {
     line([#if present(field("classification")) [中图分类号：#field("classification")]#if present(field("document_code")) [　文献标识码：#field("document_code")]#if present(field("article_number")) [　文章编号：#field("article_number")]],size:9pt)
   }
-  if present(field("title_en")) or present(slot("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if present(field("title_en")) or present(slot("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if present(field("title_en")) {line(field("title_en"),font:latin-serif,size:16pt,weight:"bold",pos:center,above:8pt,sticky:true)}
-    if authors.len()>0 {line(byline(en:true),font:latin-serif,size:12pt,pos:center,sticky:true)}
-    if units.len()>0 {line([( #addresses(en:true) )],font:latin-serif,size:9pt,pos:center)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {line(byline(en:true),font:latin-serif,size:12pt,pos:center,sticky:true)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {line([( #addresses(en:true) )],font:latin-serif,size:9pt,pos:center)}
     if present(slot("abstract-en")) {line([*Abstract:* #slot("abstract-en")],font:latin-serif)}
     if meta.keywords_en_list.len()>0 {line([*Key words:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:9pt)}
   }

@@ -117,12 +117,12 @@
       }
     }
   }
-  if has(field("title_en")) or has(slot("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if has(field("title_en")) or has(slot("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a=>oni-a.at("name_en",default:"") not in (none,"")) {
     v(9pt)
     set text(font:latin-serif,lang:"en")
     if has(field("title_en")) {row(field("title_en"),font:latin-serif,size:14pt,weight:"bold",where:center,sticky:true)}
     if authors.len()>0 and authors.any(a=>has(a.at("name_en",default:""))) {
-      row(authors.map(a=>name(a,english:true)).join("  "),font:latin-serif,where:center,sticky:true)
+      row(authors.filter(a=>has(a.at("name_en",default:""))).map(a=>name(a,english:true)).join("  "),font:latin-serif,where:center,sticky:true)
     }
     if units.any(u=>has(u.name_en)) {
       for (i,u) in units.enumerate() {

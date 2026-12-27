@@ -12,7 +12,7 @@
   let people=if signed {meta.authors}else{()}
   let all-units=people.map(a=>a.affiliation_list).flatten()
   let units=all-units.map(u=>u.name).filter(has).dedup()
-  let author-line(en:false)=people.map(a=>{
+  let author-line(en:false)=people.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ids=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(x=>x==n)+1))
     let cor=a.at("corresponding",default:false)
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and ids.len()>0 or cor {super([#if units.len()>1 {ids.join(",")}#if cor {"*"}])}]
@@ -54,10 +54,10 @@
   if meta.keywords_list.len()>0 {line([#text(font:zh-strong)[关键词：]#meta.keywords_list.join("；")],size:10pt)}
   let code-pairs=(("classification","中图分类号"),("document_code","文献标志码")).filter(((k,l))=>has(m(k)))
   if code-pairs.len()>0 {line(code-pairs.map(((k,l))=>[#text(font:zh-strong)[#l：]#m(k)]).join([　　]),size:9.5pt)}
-  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if has(m("title_en")) {line(m("title_en"),font:latin-serif,size:14pt,weight:"bold",pos:center,above:7pt,below:10pt,sticky:true)}
-    if people.len()>0 {line(author-line(en:true),font:latin-serif,pos:center,sticky:true)}
-    if units.len()>0 {line([( #unit-line(en:true) )],font:latin-serif,size:10pt,pos:center)}
+    if people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {line(author-line(en:true),font:latin-serif,pos:center,sticky:true)}
+    if units.len()>0 and (people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or people.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {line([( #unit-line(en:true) )],font:latin-serif,size:10pt,pos:center)}
     if has(s("abstract-en")) {line([*Abstract:* #s("abstract-en")],font:latin-serif,size:10pt)}
     if meta.keywords_en_list.len()>0 {line([*Key words:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:10pt)}
   }

@@ -38,8 +38,12 @@
     }
   },if "literature-review" in slots {0pt} else {44pt})
   row([研究方#linebreak()法与思#linebreak()路],{
-    slots.body
-    if "appendix" in slots {slots.appendix}
+    {
+     set par(spacing: 8pt)
+     set block(spacing: 8pt)
+     slots.body
+     if "appendix" in slots {slots.appendix}
+    }
   },0pt)
   if named {
     row([指导教#linebreak()师意见],s("advisor-opinion"),if "advisor-opinion" in slots {0pt} else {96pt})

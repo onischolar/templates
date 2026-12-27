@@ -11,7 +11,7 @@
   let people=if signed {meta.authors}else{()}
   let units-full=people.map(a=>a.affiliation_list).flatten()
   let units=units-full.map(u=>u.name).filter(has).dedup()
-  let author-line(en:false)=people.map(a=>{
+  let author-line(en:false)=people.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let idx=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(x=>x==n)+1))
     let cor=a.at("corresponding",default:false)
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and idx.len()>0 or cor {super([#if units.len()>1 {idx.join(",")}#if cor {"*"}])}]
@@ -87,10 +87,10 @@
     row([参考文献：],font:zh-strong,size:10.5pt,above:10pt,sticky:true)
     render-bib(refs,size:9.5pt,leading:5pt,entry-spacing:5pt)
   }
-  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if has(m("title_en")) {row(m("title_en"),font:latin-serif,size:14pt,weight:"bold",pos:center,above:10pt,sticky:true)}
-    if people.len()>0 {row(author-line(en:true),font:latin-serif,pos:center,sticky:true)}
-    if units.len()>0 {row([( #address-line(en:true) )],font:latin-serif,size:10pt,pos:center)}
+    if people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(author-line(en:true),font:latin-serif,pos:center,sticky:true)}
+    if units.len()>0 and (people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or people.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row([( #address-line(en:true) )],font:latin-serif,size:10pt,pos:center)}
     if has(s("abstract-en")) {row([*Abstract:* #s("abstract-en")],font:latin-serif,size:10pt)}
     if meta.keywords_en_list.len()>0 {row([*Key words:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:10pt)}
   }

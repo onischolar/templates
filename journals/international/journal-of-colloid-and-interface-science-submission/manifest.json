@@ -1,0 +1,146 @@
+{
+  "id": "journal-of-colloid-and-interface-science-submission",
+  "name": {
+    "zh": "《胶体与界面科学杂志》研究论文投稿稿",
+    "en": "Journal of Colloid and Interface Science Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Journal of Colloid and Interface Science》研究论文、结构式摘要与独立补充材料。",
+    "en": "For research manuscripts, structured abstracts and separate supporting material in Journal of Colloid and Interface Science."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "elsevier-with-titles",
+  "reference": {
+    "label": "Current JCIS Guide for Authors, Journal-specific article structure and reference examples; December 2026 published research articles",
+    "url": "https://www.sciencedirect.com/journal/journal-of-colloid-and-interface-science/publish/guide-for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the main manuscript or an independent supporting file. For a structured abstract use the three named abstract sections.",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true,
+      "default": "review-copy"
+    },
+    "abstract_method": {
+      "type": "string",
+      "label": {
+        "zh": "摘要研究方法",
+        "en": "Abstract method"
+      },
+      "description": "Select Experiments or Simulations for the structured abstract method section.",
+      "options": [
+        "Experiments",
+        "Simulations"
+      ],
+      "optionLabels": {
+        "Experiments": {
+          "zh": "实验",
+          "en": "Experiments"
+        },
+        "Simulations": {
+          "zh": "模拟",
+          "en": "Simulations"
+        }
+      },
+      "default": "Experiments"
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-hypothesis",
+    "abstract-experiments",
+    "abstract-findings",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.18.4"
+}

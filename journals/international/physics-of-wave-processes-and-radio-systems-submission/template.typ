@@ -21,7 +21,7 @@
   let authors = if named { meta.authors } else { () }
   let records = authors.map(a => a.at("affiliation_list", default: ())).flatten()
   let units = records.map(a => a.at("name", default: "")).filter(has).dedup()
-  let author-names(en: false) = authors.map(a => {
+  let author-names(en: false) = authors.filter(a=>not en or has(a.at("name_en",default:""))).map(a => {
     let n = if en and has(a.at("name_en", default: "")) { a.name_en } else { a.name }
     let ns = a.at("affiliation_list", default: ()).map(x => x.at("name",default: "")).filter(has).dedup()
     let indices = ns.map(x => units.position(u=>u==x) + 1)
@@ -66,7 +66,7 @@
   if units.len()>0 { center-line(affiliation(),size:10pt,above:5pt) }
   if has(s("abstract")){v(5pt);small([#strong(tr([Аннотация.],[Abstract.])) #s("abstract")])}
   if meta.keywords_list.len()>0 {small([#strong(tr([Ключевые слова:],[Keywords:])) #meta.keywords_list.join(", ")])}
-  if ru and (has(val("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0){
+  if ru and (has(val("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a=>oni-a.at("name_en",default:"") not in (none,""))){
     set text(lang:"en",region:"GB")
     if has(val("title_en")){ center-line(val("title_en"),size:14pt,bold:true,above:10pt) }
     let en-names=authors.filter(a=>has(a.at("name_en",default:"")))

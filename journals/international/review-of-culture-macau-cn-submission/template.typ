@@ -49,8 +49,8 @@
   if has(s("abstract")){line([#strong[摘　要　]#s("abstract")],size:12pt)}
   if meta.keywords_list.len()>0{line([#strong[關鍵詞　]#meta.keywords_list.join("；")],size:12pt,below:12pt)}
   if has(m("title_en")){line(m("title_en"),face:latin-serif,size:14pt,weight:"bold",pos:center,sticky:true)}
-  if authors.len()>0 and has(m("title_en")){
-    let names=authors.map(a=>{let n=a.at("name_en",default:"");if has(n){n}else{a.name}})
+  if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){
+    let names=authors.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, ""))
     line(names.join(", "),face:latin-serif,size:12pt,pos:center)
   }
   if has(s("abstract-en")){line([#strong[Abstract: ]#s("abstract-en")],face:latin-serif,size:12pt)}

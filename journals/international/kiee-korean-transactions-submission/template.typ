@@ -9,9 +9,10 @@
   let units(x) = x.at("affiliation_list", default: ()).filter(u => has(u.name))
   let orgs = authors.map(units).flatten().dedup(key: u => u.name)
   let indexes(x) = units(x).map(u => str(orgs.position(t => t.name == u.name) + 1)).join(",")
-  let english(x) = if has(x.at("name_en", default: "")) { x.name_en } else { x.name }
+  let english(x) = x.at("name_en", default: "")
+  let en-authors = authors.filter(x => has(english(x)))
   let localnames = authors.map(x => [#x.name#if has(indexes(x)){super(indexes(x))}]).join([　])
-  let englishnames = authors.map(x => [#english(x)#if has(indexes(x)){super(indexes(x))}]).join(", ")
+  let englishnames = en-authors.map(x => [#english(x)#if has(indexes(x)){super(indexes(x))}]).join(", ")
   let centered(z, content, bold: false, above: 0pt, below: 0pt, face: zh-serif) = block(width: 100%, above: above, below: below, align(center, text(font: face, size: z, weight: if bold {"bold"}else{"regular"}, content)))
   let named-units(size) = {
     if authors.len() > 0 {
@@ -35,7 +36,7 @@
     if has(content) {block(width: 100%, above: 5pt, below: 5pt, text(size: z, [#strong(label) #content]))}
   }
   let keys(label, z, english-only: false) = {
-    let words = if english-only and has(v("keywords_en")) {v("keywords_en")} else {meta.keywords_list.join(", ")}
+    let words = if english-only {v("keywords_en")} else {meta.keywords_list.join(", ")}
     if has(words) {para(label, z, words)}
   }
   let section(k, label) = {
@@ -82,14 +83,16 @@
       set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
       if has(v("title_en")){centered(16pt,v("title_en"),bold:true,face:latin-serif,above:14pt,below:7pt)}
       if has(meta.title){centered(13pt,meta.title,bold:true,below:9pt)}
-      if authors.len()>0 {centered(12pt,englishnames,face:latin-serif,below:3pt);centered(12pt,localnames,below:10pt)}
+      if en-authors.len()>0 {centered(12pt,englishnames,face:latin-serif,above:5pt,below:5pt)}
+      if authors.len()>0 {centered(12pt,localnames,above:5pt,below:10pt)}
       line(length:100%,stroke:.5pt)
-      if has(s("abstract-en")) or has(s("abstract")) {
+      if has(s("abstract-en")) {
         centered(9pt,[Abstract],bold:true,face:latin-serif,above:4pt,below:4pt)
-        {set text(font:latin-serif,lang:"en");para([],9pt,if has(s("abstract-en")){s("abstract-en")}else{s("abstract")})}
-        if has(s("abstract")) and has(s("abstract-en")){para([요약],9pt,s("abstract"))}
+        {set text(font:latin-serif,lang:"en");para([],9pt,s("abstract-en"))}
       }
-      if meta.keywords_list.len()>0 or has(v("keywords_en")){centered(9pt,[Key Words],bold:true,face:latin-serif,above:5pt);keys([],9pt,english-only:true)}
+      if has(s("abstract")) {para([요약],9pt,s("abstract"))}
+      if has(v("keywords_en")){centered(9pt,[Key Words],bold:true,face:latin-serif,above:5pt);keys([],9pt,english-only:true)}
+      if not has(v("keywords_en")) {keys([핵심어:],9pt)}
       line(length:100%,stroke:.5pt)
     })
   }

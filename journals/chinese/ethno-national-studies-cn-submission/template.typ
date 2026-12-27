@@ -203,9 +203,9 @@
     parbreak()
     slots.at("bibliography", default: none)
   }
-  if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
+  if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){
     if g("title_en")!=""{row(g("title_en"),fs:14pt,font:latin-serif,weight:"bold",where:center,gap:pitch)}
-    if authors.len()>0 and authors.any(a=>a.at("name_en",default:"")!=""){row(authors.map(a=>a.at("name_en",default:a.name)).join(", "),font:latin-serif,where:center,gap:lead)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){row(authors.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, "")).join(", "),font:latin-serif,where:center,gap:lead)}
     if has("abstract-en"){row([#strong[Abstract: ]#notes(s("abstract-en"))],font:latin-serif,gap:lead)}
     if meta.keywords_en_list.len()>0{row([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],font:latin-serif,gap:lead)}
   }

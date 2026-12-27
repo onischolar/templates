@@ -12,7 +12,7 @@
   let authors=if signed {meta.authors}else{()}
   let records=authors.map(a=>a.affiliation_list).flatten()
   let units=records.map(u=>u.name).filter(present).dedup()
-  let names(en:false)=authors.map(a=>{
+  let names(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let nums=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(v=>v==n)+1))
     let marks=nums.join(",")
     if a.at("corresponding",default:false) {marks=marks+"*"}
@@ -53,10 +53,10 @@
   if present(m("classification")) {codes.push([中图分类号：#m("classification")])}
   if present(m("document_type")) {codes.push([文献标志码：#m("document_type")])}
   if codes.len()>0 {field(codes.join("　"),size:10.5pt)}
-  if present(m("title_en")) or present(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if present(m("title_en")) or present(s("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if present(m("title_en")) {field(m("title_en"),font:latin-serif,size:15pt,weight:"bold",pos:center,above:8pt,sticky:true)}
-    if authors.len()>0 {field(names(en:true),font:latin-serif,size:11pt,pos:center,sticky:true)}
-    if units.len()>0 {field(affiliates(en:true),font:latin-serif,size:10.5pt,pos:center)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {field(names(en:true),font:latin-serif,size:11pt,pos:center,sticky:true)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {field(affiliates(en:true),font:latin-serif,size:10.5pt,pos:center)}
     if present(s("abstract-en")) {field([*Abstract:* #s("abstract-en")],font:latin-serif)}
     if meta.keywords_en_list.len()>0 {field([*Key words:* #meta.keywords_en_list.join("; ")],font:latin-serif)}
   }

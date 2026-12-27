@@ -63,9 +63,9 @@
   if nonempty(field("title_en")) {
     row(field("title_en"), size: 14pt, face: latin-serif, weight: "bold", alignment: center, sticky: true)
   }
-  if nonempty(part("abstract-en")) or meta.keywords_en_list.len() > 0 {
+  if nonempty(part("abstract-en")) or meta.keywords_en_list.len() > 0 or authors.any(oni-a=>oni-a.at("name_en",default:"") not in (none,"")) {
     if authors.len() > 0 {
-      row(authors.map(a => if nonempty(a.at("name_en", default: "")) { a.name_en } else { a.name }).join(", "), face: latin-serif, alignment: center, sticky: true)
+      if authors.any(oni-a=>oni-a.at("name_en",default:"") not in (none,"")) {row(authors.map(oni-a=>oni-a.at("name_en",default:"")).filter(oni-name=>oni-name not in (none,"")).join(", "), face: latin-serif, alignment: center, sticky: true)}
       let ens = affiliations.map(a => a.at("name_en", default: "")).filter(nonempty).dedup()
       if ens.len() > 0 { row(ens.join("; "), face: latin-serif, alignment: center) }
     }

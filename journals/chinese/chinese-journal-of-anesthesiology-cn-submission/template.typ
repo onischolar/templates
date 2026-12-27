@@ -10,7 +10,7 @@
   let authors=if signed {meta.authors}else{()}
   let affiliations=authors.map(a=>a.affiliation_list).flatten()
   let units=affiliations.map(u=>u.name).filter(present).dedup()
-  let byline(en:false)=authors.map(a=>{
+  let byline(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let numbers=a.affiliation_list.map(u=>u.name).filter(u=>u in units).dedup().map(u=>str(units.position(v=>v==u)+1))
     [#if en and present(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and numbers.len()>0 {super(numbers.join(","))}]
   }).join(if en {", "}else{[　]})
@@ -51,11 +51,11 @@
   if signed and present(field("funding")) {line([*基金项目：*#field("funding")],size:10.5pt)}
   if present(field("trial_registration")) {line([*临床试验注册：*#field("trial_registration")])}
   if present(field("guideline_registration")) {line([*实践指南注册：*#field("guideline_registration")])}
-  let english=present(field("title_en")) or present(slot("abstract-en")) or meta.keywords_en_list.len()>0 or present(field("guideline_registration_en")) or present(field("trial_registration_en")) or (signed and present(field("funding_en")))
+  let english=present(field("title_en")) or present(slot("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or present(field("guideline_registration_en")) or present(field("trial_registration_en")) or (signed and present(field("funding_en")))
   if english {
     if present(field("title_en")) {line(field("title_en"),font:latin-serif,size:14pt,weight:"bold",above:8pt,sticky:true)}
-    if authors.len()>0 {line(byline(en:true),font:latin-serif,sticky:true)}
-    if units.len()>0 {line(addresses(en:true),font:latin-serif,size:10.5pt)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {line(byline(en:true),font:latin-serif,sticky:true)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {line(addresses(en:true),font:latin-serif,size:10.5pt)}
     if signed and present(correspondence(en:true)) {
       line([#if authors.len()==1 [Email: ]else[Corresponding author: ]#correspondence(en:true)],font:latin-serif,size:10.5pt)
     }

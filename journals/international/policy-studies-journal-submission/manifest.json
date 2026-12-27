@@ -1,0 +1,129 @@
+{
+  "id": "policy-studies-journal-submission",
+  "name": {
+    "zh": "政策研究杂志（PSJ）投稿稿",
+    "en": "Policy Studies Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于政策研究杂志（PSJ）的研究论文投稿，包含所需独立文件。",
+    "en": "For research article submissions to Policy Studies Journal and accompanying files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Policy Studies Journal author guidelines (accessed 2026-12-27)",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15410072/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover",
+        "abstract",
+        "appendix",
+        "anonymous-complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Named review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "anonymous-complete": {
+          "zh": "匿名完整核对稿",
+          "en": "Complete anonymous copy"
+        }
+      },
+      "description": "Main: use plain-text references to separately uploaded appendix. Complete anonymous copy retains appendix and linked references.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the actual manuscript word count if required."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "cover-letter",
+    "ethics-blind",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -2,6 +2,8 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set footnote.entry(separator: none, clearance: 0pt, gap: 0pt)
+  show footnote.entry: none
   let get(k)=meta.at(k,default:"")
   let authors=if meta.is_blind{()}else{meta.authors}
   let memberships(a)=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup()
@@ -21,10 +23,10 @@
     background:context{
       let p=counter(page).get().first()
       if p==1{
-        place(top+right,dx:-35.9pt,dy:35pt,image("agu-logo-large.pdf",height:24pt))
+        place(top+right,dx:-35.9pt,dy:35pt,image("agu-logo-large.svg",height:24pt,alt:"American Geophysical Union"))
         if journal!=""{place(top+left,dx:35.9pt,dy:75pt,text(journal,font:latin-sans,size:22pt,weight:"bold",top-edge:1em,bottom-edge:0pt))}
       }else{
-        place(top+left,dx:35.9pt,dy:40pt,image("agu-logo-small.pdf",height:24pt))
+        place(top+left,dx:35.9pt,dy:40pt,image("agu-logo-small.svg",height:24pt,alt:"American Geophysical Union"))
         if journal!=""{
           place(top+left,dx:35.9pt,dy:47pt,block(width:540.2pt,align(center,
             text(journal,font:latin-serif,size:14pt,weight:"bold",fill:blue,top-edge:1em,bottom-edge:0pt))))
@@ -94,15 +96,10 @@
   show figure:set block(above:8pt,below:8pt)
   show table:set par.line(numbering:none)
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
-  set table(stroke:none,inset:3pt)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(k=>k.func()==table.hline){
-      table(columns:t.columns,table.header(table.hline(stroke:.7pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.7pt))
-    }else{t}
-  }
+  // Native cell strokes retain the Wiley-like three-rule table and semantic table tags.
+  set table(stroke: (_, y) => if y == 0 { (top: 0.7pt, bottom: 0.5pt) }, inset: 3pt)
   show footnote:n=>[(#n.body)]
-  show footnote.entry:it=>[]
+
   set math.equation(numbering:"(1)",number-align:right)
   {
     set par(leading:3pt,spacing:9pt)

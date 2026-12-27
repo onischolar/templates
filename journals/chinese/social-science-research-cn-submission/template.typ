@@ -45,9 +45,9 @@
   }
   if present(val("title_en")){
     center-text(val("title_en"),font:latin-serif,fs:14pt,after:6pt)
-    if people.any(a=>present(a.at("name_en",default:""))){
-      center-text(people.map(a=>if present(a.at("name_en",default:"")){a.name_en}else{a.name}).join(", "),font:latin-serif,fs:11pt,after:6pt,sticky:false)
-    }
+  }
+  if people.any(oni-a=>oni-a.at("name_en",default:"") not in (none,"")) {
+    center-text(people.map(oni-a=>oni-a.at("name_en",default:"")).filter(oni-name=>oni-name not in (none,"")).join(", "),font:latin-serif,fs:11pt,after:6pt,sticky:false)
   }
   // The journal's printed issue restarts the circled note numbers on every page.
   set footnote.entry(separator:line(length:35%,stroke:.5pt),indent:0pt,clearance:9pt,gap:3pt)

@@ -1,0 +1,200 @@
+{
+  "id": "journal-of-neuroscience-submission",
+  "name": {
+    "en": "Journal of Neuroscience Manuscript",
+    "zh": "《神经科学杂志》研究论文投稿稿"
+  },
+  "description": {
+    "en": "Original research submission manuscript for Journal of Neuroscience.",
+    "zh": "适用于《神经科学杂志》研究论文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "the-journal-of-neuroscience",
+  "reference": {
+    "label": "Journal of Neuroscience – official instructions and verified source edition (accessed 2026-12-27)",
+    "url": "https://www.jneurosci.org/content/information-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the manuscript text word count required by the journal."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题"
+      },
+      "description": "Enter the running title or short title if required."
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "图数"
+      },
+      "description": "Enter the relevant count."
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表数"
+      },
+      "description": "Enter the relevant count."
+    },
+    "significance_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Significance statement word count",
+        "zh": "意义词数"
+      },
+      "description": "Enter the relevant count."
+    },
+    "introduction_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Introduction word count",
+        "zh": "引言词数"
+      },
+      "description": "Enter the relevant count."
+    },
+    "discussion_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Discussion word count",
+        "zh": "讨论词数"
+      },
+      "description": "Enter the relevant count."
+    },
+    "extended_data_count": {
+      "type": "string",
+      "label": {
+        "en": "Extended data count",
+        "zh": "扩展数据数量"
+      },
+      "description": "Enter the relevant count."
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "en": "Page count",
+        "zh": "页数"
+      },
+      "description": "Enter the relevant count."
+    },
+    "multimedia_count": {
+      "type": "string",
+      "label": {
+        "en": "Multimedia count",
+        "zh": "多媒体数"
+      },
+      "description": "Enter the number of multimedia files."
+    },
+    "model_count": {
+      "type": "string",
+      "label": {
+        "en": "3D model count",
+        "zh": "三维模型数"
+      },
+      "description": "Enter the number of 3D models."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Keep continuous manuscript line numbers for submission; turn off only for a separate accessible reading copy.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "abstract",
+    "significance-statement",
+    "introduction",
+    "methods",
+    "experimental-design-and-statistical-analysis",
+    "results",
+    "body",
+    "discussion",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -1,19 +1,19 @@
 {
   "id": "earth-planetary-science-letters-submission",
   "name": {
-    "zh": "《地球与行星科学快报》研究投稿稿",
-    "en": "Earth and Planetary Science Letters Research Manuscript"
+    "zh": "爱思唯尔地球、农业与环境科学期刊投稿稿",
+    "en": "Elsevier Earth, Agricultural and Environmental Science Research Manuscript"
   },
   "description": {
-    "zh": "适用于《Earth and Planetary Science Letters》研究论文的投稿稿件。",
-    "en": "For research manuscripts submitted to Earth and Planetary Science Letters."
+    "zh": "适用于《地球与行星科学快报》、《Geoderma（土壤科学）》、《农业与森林气象学》、《大田作物研究》、《农业系统》、《环境建模与软件》、《海洋污染通报》、《环境管理杂志》、《环境研究》研究论文的具名投稿稿和独立附件。",
+    "en": "For named research submissions and separate attachments to Earth and Planetary Science Letters, Geoderma, Agricultural and Forest Meteorology, Field Crops Research, Agricultural Systems, Environmental Modelling & Software, Marine Pollution Bulletin, Journal of Environmental Management and Environmental Research."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "elsevier-harvard",
   "reference": {
-    "label": "Current journal author guidelines – Earth and Planetary Science Letters",
+    "label": "Current Elsevier journal guides; Geoderma double spacing; 2016 publisher Marine Pollution Bulletin guide and 2026 article; journal list in description",
     "url": "https://www.sciencedirect.com/journal/earth-and-planetary-science-letters/publish/guide-for-authors?via%3Dihub="
   },
   "params": {
@@ -39,7 +39,7 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Use Supporting Information for tables longer than one page. Use a standalone draft for an independent supplemental reference list.",
+      "description": "For submission use Main manuscript and separate files. EPSL: place tables longer than one page in Supporting Information.",
       "options": [
         "review-copy",
         "manuscript",
@@ -93,8 +93,37 @@
         "zh": "行号",
         "en": "Line numbers"
       },
-      "description": "Use continuous line numbering for editorial review.",
+      "description": "Enable for EPSL, Geoderma, Field Crops Research and Environmental Research; otherwise select if needed.",
       "default": true,
+      "setup": true
+    },
+    "spacing_style": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Use EPSL double, Geoderma double throughout, or standard spacing for the other journals.",
+      "options": [
+        "double",
+        "double-all",
+        "normal"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍（EPSL）",
+          "en": "Double (EPSL)"
+        },
+        "double-all": {
+          "zh": "全文双倍（Geoderma）",
+          "en": "Double throughout (Geoderma)"
+        },
+        "normal": {
+          "zh": "常规行距",
+          "en": "Standard spacing"
+        }
+      },
+      "default": "double",
       "setup": true
     }
   },

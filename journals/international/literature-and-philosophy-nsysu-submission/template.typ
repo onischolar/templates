@@ -133,11 +133,11 @@
       set par(first-line-indent:0pt,hanging-indent:2em,leading:6pt,spacing:6pt)
       s("selected-bibliography")
     }
-    if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0{
+    if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or au.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){
       pagebreak(weak:true)
       row(m("title_en"),font:latin-serif,size:16pt,weight:"bold",pos:center,sticky:true)
-      if au.len()>0{
-        row(au.map(a=>{let n=a.at("name_en",default:"");if has(n){n}else{a.name}}).join(", "),font:latin-serif,size:14pt,pos:center)
+      if au.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){
+        row(au.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, "")).join(", "),font:latin-serif,size:14pt,pos:center)
       }
       if has(s("abstract-en")){row([Abstract],font:latin-serif,size:14pt,pos:center,sticky:true);row(s("abstract-en"),font:latin-serif)}
       if meta.keywords_en_list.len()>0{row([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],font:latin-serif)}

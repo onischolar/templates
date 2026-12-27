@@ -1,0 +1,116 @@
+{
+  "id": "expert-systems-with-applications-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《专家系统与应用》双匿名论文投稿稿",
+    "en": "Expert Systems with Applications Double-anonymized Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Expert Systems with Applications》（专家系统与应用）双匿名研究稿及独立实名题名页、亮点和补充材料。",
+    "en": "For Expert Systems with Applications research submissions, with an anonymous manuscript, named editor-only title page, highlights and supplementary materials."
+  },
+  "reference": {
+    "label": "Expert Systems with Applications current Guide for Authors, Dec 2026: double-anonymized files and APA Seventh Edition references",
+    "url": "https://www.sciencedirect.com/journal/expert-systems-with-applications/publish/guide-for-authors?via%3Dihub"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Anonymous reviewer files; the named title page is for editors only.",
+      "options": [
+        "main",
+        "title-page",
+        "highlights",
+        "supplement",
+        "working"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "title-page": {
+          "zh": "实名题名页",
+          "en": "Named title page"
+        },
+        "highlights": {
+          "zh": "匿名亮点",
+          "en": "Anonymous highlights"
+        },
+        "supplement": {
+          "zh": "匿名补充材料",
+          "en": "Anonymous supplementary material"
+        },
+        "working": {
+          "zh": "实名核对稿",
+          "en": "Named working proof"
+        }
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Full corresponding author name, postal address and email for the editor-only title page."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the actual manuscript word count if requested."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "supplementary",
+    "contact-details",
+    "correspondence"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "correspondence"
+    ]
+  }
+}

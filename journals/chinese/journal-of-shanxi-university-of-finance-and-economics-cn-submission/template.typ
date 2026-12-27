@@ -10,7 +10,7 @@
   let authors=if named {meta.authors}else{()}
   let affiliations=authors.map(a=>a.affiliation_list).flatten()
   let units=affiliations.map(a=>a.name).filter(has).dedup()
-  let names(en:false)=authors.map(a=>if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}).join(if en {", "}else{"，"})
+  let names(en:false)=authors.filter(a=>not en or a.at("name_en",default:"") not in (none,"")).map(a=>if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}).join(if en {", "}else{"，"})
   let addresses(en:false)=units.map(u=>{
     let x=affiliations.find(a=>a.name==u and has(a.at("name_en",default:"")))
     if en and x!=none {x.name_en}else{u}
@@ -38,11 +38,11 @@
   if units.len()>0 {row([（#addresses()）],pos:center)}
   if has(slot("abstract")) {row([#strong[摘要：]#slot("abstract")])}
   if meta.keywords_list.len()>0 {row([#strong[关键词：]#meta.keywords_list.join("；")])}
-  let english=has(field("title_en")) or has(slot("abstract-en")) or meta.keywords_en_list.len()>0
+  let english=has(field("title_en")) or has(slot("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, ""))
   if english {
     if has(field("title_en")) {row(field("title_en"),font:latin-serif,size:14pt,weight:"bold",pos:center,sticky:true)}
-    if authors.len()>0 {row(names(en:true),font:latin-serif,pos:center,sticky:true)}
-    if units.len()>0 {row([(#addresses(en:true))],font:latin-serif,pos:center)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(names(en:true),font:latin-serif,pos:center,sticky:true)}
+    if units.len()>0 and (authors.any(a=>a.at("name_en",default:"") not in (none,"")) or authors.any(a=>a.at("affiliation_list",default:()).any(u=>u.at("name_en",default:"") not in (none,"")))) {row([(#addresses(en:true))],font:latin-serif,pos:center)}
     if has(slot("abstract-en")) {row([#strong[Abstract: ]#slot("abstract-en")],font:latin-serif)}
     if meta.keywords_en_list.len()>0 {row([#strong[Key words: ]#meta.keywords_en_list.join("; ")],font:latin-serif)}
   }

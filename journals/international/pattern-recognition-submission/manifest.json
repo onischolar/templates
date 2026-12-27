@@ -1,0 +1,151 @@
+{
+  "id": "pattern-recognition-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《模式识别》研究论文投稿稿",
+    "en": "Pattern Recognition Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Pattern Recognition》（模式识别）单匿名研究论文，按官方单栏字号与页边距排版，含独立研究亮点、图形摘要、图说明及补材。",
+    "en": "For Pattern Recognition single-anonymized research papers, with the prescribed single-column margins, spacing and separate attachments."
+  },
+  "reference": {
+    "label": "Pattern Recognition Guide for Authors, 9 December 2026; Journal-specific Writing and Formatting, Figures, Highlights and References",
+    "url": "https://www.sciencedirect.com/science/journal/00313203/publish/guide-for-authors"
+  },
+  "citationStyle": "elsevier-with-titles",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Main manuscript, proof, highlights, graphical abstract, separate captions or supplementary material.",
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "figure-captions",
+        "figures"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figure-captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Full corresponding author contact details. The journal appoints one corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the actual manuscript word count if requested."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "1.5-spaced Word-style layout or double-spaced LaTeX-style layout.",
+      "options": [
+        "one-and-half",
+        "double"
+      ],
+      "default": "one-and-half",
+      "setup": true,
+      "optionLabels": {
+        "one-and-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note"
+    ]
+  }
+}

@@ -111,9 +111,9 @@
   if present(sect("bib_manual")){heading(numbering:none)[参考文献];sect("bib_manual")}
   if present(val("title_en")){
     center-text(val("title_en"),font:latin-serif,fs:14pt,after:6pt)
-    if people.any(a=>present(a.at("name_en",default:""))){
-      center-text(people.map(a=>if present(a.at("name_en",default:"")){a.name_en}else{a.name}).join(", "),font:latin-serif,fs:11pt,after:6pt,sticky:false)
-    }
+  }
+  if people.any(a=>present(a.at("name_en",default:""))){
+    center-text(people.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, "")).join(", "),font:latin-serif,fs:11pt,after:6pt,sticky:false)
   }
   if present(sect("abstract-en")){intro-row("Abstract: ",sect("abstract-en"),english:true)}
   if meta.keywords_en_list.len()>0{intro-row("Keywords: ",meta.keywords_en_list.join("; "),english:true)}

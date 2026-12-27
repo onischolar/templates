@@ -57,9 +57,17 @@
    #pad(x:5.3pt,top:0.4pt,block(breakable:true)[
     #t([答辩记录须包含：论文内容概述、答辩小组提出的关键问题及学生回答、答辩小组对论文的建议和评价。],s:9pt)
     #parbreak()
-    #slots.body
+    #{
+     set par(spacing: 7.15pt)
+     set block(spacing: 8pt)
+     slots.body
+    }
     #if (slots.at("bibliography",default:none) not in (none,[],[ ])) {block(sticky:true,[参考文献]);manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries,leading:3.15pt,entry-spacing:3.15pt)}
-    #if "appendix" in slots {slots.appendix}
+    #if "appendix" in slots {
+     set par(spacing: 7.15pt)
+     set block(spacing: 8pt)
+     slots.appendix
+    }
    ])
    #v(1fr)
    #block(width:100%,breakable:false)[

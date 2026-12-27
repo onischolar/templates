@@ -136,6 +136,23 @@
     #if it.numbering!=none{context [#numbering(span,..counter(heading).at(it.location()))#h(.6em)]}
     #it.body
   ],size:14pt,bold:it.level<=3)))
+  show: oni-figures.with(layout: parts => {
+    let translated = if parts.translated != none {
+      block(above: 3pt, align(center, text(size: 9pt, weight: "bold", parts.translated)))
+    }
+    if parts.above {
+      parts.words
+      parts.caption
+      translated
+      parts.body
+    } else {
+      parts.body
+      parts.caption
+      translated
+    }
+    if parts.note != none { block(above: 3pt, align(left, parts.note)) }
+    parts.footnotes
+  })
   let t=figure.where(kind:table)
   let p=figure.where(kind:image)
   show figure:set align(center)

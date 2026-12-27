@@ -51,13 +51,13 @@
   let ids(a)=units(a).map(u=>str(affiliations.position(x=>x==u.name)+1)).dedup().join(",")
   let english-unit(name)={let u=all-units.find(u=>u.name==name and u.at("name_en",default:"")!="");if u==none{name}else{u.name_en}}
   let author-block(en:false)=if aa.len()>0 {
-    align(center,block(below:5pt,block-text(aa.map(a=>{
+    if not en or aa.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {align(center,block(below:5pt,block-text(aa.filter(a=>not en or a.at("name_en",default:"") not in (none,"")).map(a=>{
       let name=if en{a.at("name_en",default:a.name)}else{a.name}
       [#name#if numbered and ids(a)!="" {super(ids(a))}]
-    }).join(if en{[, ]}else{[　]}),size:if en{10.5pt}else{14pt},font:if en{latin-serif}else{zh-fangsong},lang:if en{"en"}else{"zh"})))
-    for (i, aff) in affiliations.enumerate() {
+    }).join(if en{[, ]}else{[　]}),size:if en{10.5pt}else{14pt},font:if en{latin-serif}else{zh-fangsong},lang:if en{"en"}else{"zh"})))}
+    if not en or (aa.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or aa.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {for (i, aff) in affiliations.enumerate() {
       align(center,block(block-text([#if numbered {super(str(i+1)); h(.35em)}#if en{english-unit(aff)}else{aff}],size:if en{7.5pt}else{9pt},font:if en{latin-serif}else{zh-serif},lang:if en{"en"}else{"zh"})))
-    }
+    }}
   }
   author-block()
   if "abstract" in slots {block(block-text([*摘　要*　#slots.abstract],justify:true))}
@@ -87,7 +87,7 @@
     render-bib(refs,size:9pt,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:14pt)
   }
   let en=meta.at("title_en",default:"")
-  if en!="" or "abstract-en" in slots {
+  if en!="" or "abstract-en" in slots or aa.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if en!=""{block(above:14pt,below:7pt,sticky:true,align(center,block-text(en,size:14pt,font:latin-serif,lang:"en")))}
     author-block(en:true)
   }

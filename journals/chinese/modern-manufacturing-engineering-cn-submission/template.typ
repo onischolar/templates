@@ -11,7 +11,7 @@
   let authors=if named {meta.authors}else{()}
   let aff=authors.map(a=>a.affiliation_list).flatten()
   let units=aff.map(a=>a.name).filter(has).dedup()
-  let names(en:false)=authors.map(a=>{
+  let names(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ids=a.affiliation_list.map(u=>u.name).filter(u=>u in units).dedup().map(u=>str(units.position(v=>u==v)+1))
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and ids.len()>0 {super(ids.join(","))}]
   }).join(if en {", "}else{"，"})
@@ -36,10 +36,10 @@
   if has(m("classification")) or has(m("document_code")) {
     row([#if has(m("classification")) [中图分类号：#m("classification")]#if has(m("document_code")) [　文献标识码：#m("document_code")]],size:9pt)
   }
-  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if has(m("title_en")) {row(m("title_en"),font:latin-serif,size:14pt,pos:center,weight:"bold",above:7pt,sticky:true)}
-    if authors.len()>0 {row(names(en:true),font:latin-serif,pos:center,sticky:true)}
-    if units.len()>0 {row([(#addresses(en:true))],font:latin-serif,size:9pt,pos:center)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(names(en:true),font:latin-serif,pos:center,sticky:true)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row([(#addresses(en:true))],font:latin-serif,size:9pt,pos:center)}
     if has(s("abstract-en")) {row([#strong[Abstract:] #s("abstract-en")],font:latin-serif)}
     if meta.keywords_en_list.len()>0 {row([#strong[Key words:] #meta.keywords_en_list.join("; ")],font:latin-serif)}
   }

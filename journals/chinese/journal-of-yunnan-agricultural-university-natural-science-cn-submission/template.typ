@@ -10,7 +10,7 @@
   let people = if meta.is_blind { () } else { meta.authors }
   let affs = people.map(a => a.affiliation_list).flatten()
   let units = affs.map(u => u.name).filter(filled).dedup()
-  let author-names(en: false) = people.map(a => {
+  let author-names(en: false) = people.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a => {
     let ns = a.affiliation_list.map(u => u.name).filter(n => n in units).dedup()
     let ids = ns.map(n => str(units.position(x => x == n) + 1))
     let name = if en and filled(a.at("name_en", default: "")) { a.name_en } else { a.name }
@@ -55,10 +55,10 @@
     if filled(m(k)) { codes.push([*#label：*#m(k)]) }
   }
   if codes.len() > 0 { front(codes.join(h(2em)), below: 10pt) }
-  if filled(m("title_en")) or filled(s("abstract-en")) or meta.keywords_en_list.len() > 0 {
+  if filled(m("title_en")) or filled(s("abstract-en")) or meta.keywords_en_list.len() > 0 or people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if filled(m("title_en")) { front(m("title_en"), size: 22pt, font: latin-serif, bold: true, pitch: 32pt, pos: center, below: 8pt, sticky: true) }
-    if people.len() > 0 { front(author-names(en: true), size: 12pt, font: latin-serif, bold: true, pos: center, below: 6pt, sticky: true) }
-    if units.len() > 0 { front(addresses(en: true), size: 9pt, font: latin-serif, pos: center, below: 6pt) }
+    if people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) { front(author-names(en: true), size: 12pt, font: latin-serif, bold: true, pos: center, below: 6pt, sticky: true) }
+    if units.len() > 0 and (people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or people.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) { front(addresses(en: true), size: 9pt, font: latin-serif, pos: center, below: 6pt) }
     if filled(s("abstract-en")) { front([*Abstract:*#linebreak()#s("abstract-en")], font: latin-serif, below: 8pt) }
     if meta.keywords_en_list.len() > 0 { front([*Keywords:* #meta.keywords_en_list.join("; ")], font: latin-serif, below: 12pt) }
   }

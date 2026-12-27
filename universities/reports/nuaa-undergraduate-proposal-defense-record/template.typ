@@ -44,9 +44,17 @@
   table.cell(breakable:true,block(width:100%,above:0pt,below:0pt,breakable:true)[
    #pad(top:10.1pt,x:5.4pt)[
     #block(above:0pt,below:0pt,sticky:true,text(tracking:1.6pt,tx([开题答辩记录（教师提问与学生回答情况）])))
-    #slots.body
+    #{
+     set par(spacing: 7.6pt)
+     set block(spacing: 8pt)
+     slots.body
+    }
     #if (slots.at("bibliography",default:none) not in (none,[],[ ])) {block(sticky:true,[参考文献]);({render-bib((slots.at("bib_manual", default: none)), leading:3.6pt, entry-spacing:3.6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)}})}
-    #if "appendix" in slots {slots.appendix}
+    #if "appendix" in slots {
+     set par(spacing: 7.6pt)
+     set block(spacing: 8pt)
+     slots.appendix
+    }
    ]
    #v(1fr)
    #block(width:100%,above:0pt,below:0pt,breakable:false,table(columns:(77.4pt,1fr),stroke:st,inset:(x:0pt,top:0pt,bottom:6pt),align:center+horizon,

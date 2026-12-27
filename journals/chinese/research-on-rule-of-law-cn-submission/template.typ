@@ -79,9 +79,9 @@
   if ok(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
   if not meta.is_blind and ok(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}
   if ok(slot("bib_manual")){band([补充参考文献],font:zh-strong,keep:true);slot("bib_manual")}
-  if ok(field("title_en")) or ok(slot("abstract-en")) or meta.keywords_en_list.len()>0{
+  if ok(field("title_en")) or ok(slot("abstract-en")) or meta.keywords_en_list.len()>0 or writers.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){
     if ok(field("title_en")){band(field("title_en"),size:14pt,font:latin-serif,w:"bold",pos:center,keep:true)}
-    if writers.len()>0{band(writers.map(a=>if ok(a.at("name_en",default:"")){a.name_en}else{a.name}).join(", "),font:latin-serif,pos:center,keep:true)}
+    if writers.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){band(writers.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, "")).join(", "),font:latin-serif,pos:center,keep:true)}
     if ok(slot("abstract-en")){band([#strong[Abstract: ]#slot("abstract-en")],font:latin-serif)}
     if meta.keywords_en_list.len()>0{band([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],font:latin-serif)}
   }

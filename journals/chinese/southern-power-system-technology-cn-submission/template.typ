@@ -14,7 +14,7 @@
     let u=affiliations.find(u=>u.name==n and has(u.at("name_en",default:"")))
     if u==none {n}else{u.name_en}
   }
-  let people(en:false)=authors.map(a=>{
+  let people(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ids=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(v=>v==n)+1))
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if ids.len()>0 {super(ids.join(","))}]
   }).join(if en {", "}else{"，"})
@@ -57,8 +57,8 @@
     {
       set text(font:latin-serif,lang:"en")
       if has(m("title_en")) {row(m("title_en"),size:14pt,font:latin-serif,weight:"bold",where:center,sticky:true,lead:4.5pt,above:8pt,below:5pt)}
-      if authors.len()>0 {row(people(en:true),size:10.5pt,font:latin-serif,where:center,sticky:true,below:3pt)}
-      if units.len()>0 {row([(#orgs(en:true))],font:latin-serif,where:center,below:9pt)}
+      if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(people(en:true),size:10.5pt,font:latin-serif,where:center,sticky:true,below:3pt)}
+      if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row([(#orgs(en:true))],font:latin-serif,where:center,below:9pt)}
       if has(s("abstract-en")) {row([#strong[Abstract: ]#s("abstract-en")],font:latin-serif)}
       if meta.keywords_en_list.len()>0 {row([#strong[Key words: ]#meta.keywords_en_list.join("; ")],font:latin-serif,below:5pt)}
     }

@@ -11,7 +11,8 @@
   let units(x) = x.at("affiliation_list",default:()).filter(u=>has(u.name))
   let orgs = a.map(units).flatten().dedup(key:u=>u.name)
   let marks(x) = units(x).map(u=>str(orgs.position(v=>v.name==u.name)+1)).join(",")
-  let enname(x) = if has(x.at("name_en", default: "")) { x.name_en } else { x.name }
+  let enname(x) = x.at("name_en", default: "")
+  let en-authors = a.filter(x => has(enname(x)))
   let enunit(x) = if has(x.at("name_en", default: "")) { x.name_en } else { x.name }
   let sec(k, label) = {
     if has(s(k)) {
@@ -70,8 +71,11 @@
     block(width:100%,above:12pt,below:12pt,align(right,text(size:12pt,a.map(x=>[#x.name#if has(marks(x)){super("*"+marks(x))}]).join([，]))))
   }
   if has(g("title_en")) {block(width:100%,above:10pt,below:10pt,align(center,text(size:12pt,weight:"bold",g("title_en"))))}
-  if a.len()>0 {
-    block(width:100%,above:2pt,below:2pt,align(center,text(size:12pt,a.map(x=>[#enname(x)#if has(marks(x)){super("*"+marks(x))}]).join(", "))))
+  if en-authors.len()>0 {
+    block(width:100%,above:6pt,below:6pt,align(center,text(size:12pt,en-authors.map(x=>[#enname(x)#if has(marks(x)){super("*"+marks(x))}]).join(", "))))
+  }
+  // Affiliation information must stay visible even when no English author name has been entered.
+  if orgs.len()>0 {
     for (i,u) in orgs.enumerate() {block(width:100%,align(center,text(size:8pt,[#super("*"+str(i+1)) #enunit(u)])))}
   }
   if not meta.is_blind and (has(g("correspondence")) or has(s("contact-details"))) {
@@ -79,15 +83,25 @@
   }
   let dates = (("Received",g("received")),("Revised",g("revised")),("Accepted",g("accepted"))).filter(x=>has(x.at(1)))
   if dates.len()>0 {block(width:100%,above:10pt,below:10pt,align(center,strong(dates.map(x=>x.at(0)+": "+x.at(1)).join("; "))))}
-  if has(s("abstract")) or has(s("abstract-en")) {
+  if has(s("abstract-en")) {
     block(above:14pt,below:8pt,{
       strong[Abstract]
       parbreak()
-      if has(s("abstract-en")) {{set text(font:latin-serif,lang:"en");s("abstract-en")}}
-      if has(s("abstract")) {s("abstract")}
+      set text(font:latin-serif,lang:"en")
+      s("abstract-en")
     })
   }
-  if meta.keywords_list.len()>0 {block(above:5pt,below:10pt,[#emph(strong[Keywords:]) #meta.keywords_list.join(", ")])}
+  if has(s("abstract")) {
+    block(above:14pt,below:8pt,{
+      strong[概要]
+      parbreak()
+      s("abstract")
+    })
+  }
+  if meta.keywords_list.len()>0 {
+    let label = if has(s("abstract-en")) {[Keywords:]} else {[キーワード：]}
+    block(above:5pt,below:10pt,[#emph(strong(label)) #meta.keywords_list.join(", ")])
+  }
 
   }
   s("body")

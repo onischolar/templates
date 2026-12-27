@@ -140,12 +140,12 @@
       set text(font:zh-kai)
       render-bib(sect("bibliography"),size:9pt,leading:1.8pt,entry-spacing:1.8pt)
     }
-    if present(val("title_en")) or present(sect("abstract-en")) or meta.keywords_en_list.len()>0{
+    if present(val("title_en")) or present(sect("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(a=>present(a.at("name_en",default:""))){
       set page(..geo,columns:1)
       if present(val("title_en")){
         row(val("title_en"),face:latin-serif,fs:14pt,weight:"bold",where:center,sticky:true)
-        if authors.any(a=>present(a.at("name_en",default:""))){row(authors.map(a=>if present(a.at("name_en",default:"")){a.name_en}else{a.name}).join(", "),face:latin-serif,fs:11pt,where:center)}
       }
+      if authors.any(a=>present(a.at("name_en",default:""))){row(authors.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, "")).join(", "),face:latin-serif,fs:11pt,where:center)}
       if present(sect("abstract-en")){row([#strong[Abstract: ]#sect("abstract-en")],face:latin-serif,fs:10.5pt)}
       if meta.keywords_en_list.len()>0{row([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],face:latin-serif,fs:10.5pt)}
     }

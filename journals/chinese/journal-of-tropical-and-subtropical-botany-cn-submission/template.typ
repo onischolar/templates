@@ -14,7 +14,7 @@
     let u = authors.map(a => a.affiliation_list).flatten().find(u => u.name == n and has(u.at("name_en", default: "")))
     if u == none { n } else { u.name_en }
   }
-  let names(english: false) = authors.map(a => {
+  let names(english: false) = authors.filter(a => not english or a.at("name_en", default: "") not in (none, "")).map(a => {
     let ns = a.affiliation_list.map(u => u.name).filter(n => n in units).dedup()
     let ids = ns.map(n => str(units.position(x => x == n) + 1))
     [#if english and has(a.at("name_en", default: "")) { a.name_en } else { a.name }#if units.len() > 1 and ids.len() > 0 { super(ids.join(",")) }#if a.at("corresponding", default: false) { super("*") }]
@@ -51,8 +51,8 @@
   if has(s("abstract")) { row([#strong[摘要：]#s("abstract")], size: 10.5pt) }
   if meta.keywords_list.len() > 0 { row([#strong[关键词：]#meta.keywords_list.join("；")], size: 10.5pt) }
   if has(m("title_en")) { row(m("title_en"), size: 16pt, font: latin-serif, weight: "bold", where: left, above: 7pt, below: 5pt, sticky: true) }
-  if authors.len() > 0 { row(names(english: true), size: 12pt, font: latin-serif, where: left, sticky: true) }
-  if units.len() > 0 { row(emph([(#orgs(english: true))]), size: 10.5pt, font: latin-serif, where: left, below: 5pt) }
+  if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) { row(names(english: true), size: 12pt, font: latin-serif, where: left, sticky: true) }
+  if units.len() > 0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) { row(emph([(#orgs(english: true))]), size: 10.5pt, font: latin-serif, where: left, below: 5pt) }
   if has(s("abstract-en")) { row([#strong[Abstract: ]#s("abstract-en")], size: 10.5pt, font: latin-serif) }
   if meta.keywords_en_list.len() > 0 { row([#strong[Key words: ]#meta.keywords_en_list.join("; ")], size: 10.5pt, font: latin-serif, below: 6pt) }
   let body = s("body")

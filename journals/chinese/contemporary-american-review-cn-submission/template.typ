@@ -7,6 +7,7 @@
   let val(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:none)
   let authors=if meta.is_blind{()}else{meta.authors}
+  let english-authors = authors.filter(a => exists(a.at("name_en", default: "")))
   let units=authors.map(a=>a.at("affiliation_list",default:())).flatten().map(a=>a.name).filter(exists).dedup()
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:(x:28mm,y:25.4mm),numbering:"1",number-align:bottom+center)
@@ -84,9 +85,9 @@
   if exists(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
   if not meta.is_blind and exists(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}
   if exists(slot("bib_manual")){band([补充参考文献],font:zh-strong,keep:true);slot("bib_manual")}
-  if exists(val("title_en")) or exists(slot("abstract-en")) or meta.keywords_en_list.len()>0{
-    if exists(val("title_en")){band(val("title_en"),font:latin-serif,size:13pt,w:"bold",pos:left,after:8pt,keep:authors.len()>0)}
-    if authors.len()>0{band(authors.map(a=>if exists(a.at("name_en",default:"")){a.name_en}else{a.name}).join(", "),font:latin-serif,size:11pt,w:"bold",pos:left)}
+  if exists(val("title_en")) or exists(slot("abstract-en")) or meta.keywords_en_list.len()>0 or english-authors.len() > 0{
+    if exists(val("title_en")){band(val("title_en"),font:latin-serif,size:13pt,w:"bold",pos:left,after:8pt,keep:english-authors.len()>0)}
+    if english-authors.len()>0{band(english-authors.map(a=>a.name_en).join(", "),font:latin-serif,size:11pt,w:"bold",pos:left)}
     if exists(slot("abstract-en")){band([#strong[[Abstract] ]#slot("abstract-en")],font:latin-serif,size:11pt)}
     if meta.keywords_en_list.len()>0{band([#strong[[Keywords] ]#meta.keywords_en_list.join("; ")],font:latin-serif,size:11pt)}
   }

@@ -11,7 +11,8 @@
   let units(x) = x.at("affiliation_list",default:()).filter(u=>has(u.name))
   let orgs = a.map(units).flatten().dedup(key:u=>u.name)
   let marks(x) = units(x).map(u=>str(orgs.position(v=>v.name==u.name)+1)).join(",")
-  let enname(x) = if has(x.at("name_en", default: "")) { x.name_en } else { x.name }
+  let enname(x) = x.at("name_en", default: "")
+  let en-authors = a.filter(x => has(enname(x)))
   let enunit(x) = if has(x.at("name_en", default: "")) { x.name_en } else { x.name }
   let sec(k, label) = {
     if has(s(k)) {
@@ -72,12 +73,17 @@
       if has(g("title_en")) {block(width:100%,below:10pt,align(center,text(size:9pt,upper(g("title_en")))))}
       if a.len()>0 {
         block(width:100%,above:9pt,below:6pt,align(center,text(size:10.5pt,a.map(x=>[#x.name#if has(marks(x)){super([＊#marks(x)])}]).join([，]))))
-        block(width:100%,below:10pt,align(center,text(size:9pt,style:"italic",a.map(enname).join(", "))))
+      }
+      if en-authors.len()>0 {
+        block(width:100%,above:6pt,below:10pt,align(center,text(size:9pt,style:"italic",en-authors.map(enname).join(", "))))
       }
       if has(s("abstract-en")) or has(s("abstract")){
         block(width:100%,above:4pt,below:4pt,pad(x:5mm,text(size:8pt,{
           if has(s("abstract-en")) {{set text(font:latin-serif,lang:"en");s("abstract-en")}}
-          if has(s("abstract")) {s("abstract")}
+          if has(s("abstract")) {
+            if has(s("abstract-en")) {parbreak()}
+            s("abstract")
+          }
         })))
       }
       if meta.keywords_list.len()>0{block(width:100%,above:3pt,below:8pt,pad(x:5mm,text(size:8pt,style:"italic",[#strong[Keywords:] #meta.keywords_list.join(", ")])))}

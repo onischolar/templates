@@ -12,7 +12,7 @@
   let people=if named {meta.authors}else{()}
   let affs=people.map(a=>a.affiliation_list).flatten()
   let units=affs.map(a=>a.name).filter(filled).dedup()
-  let authors(en:false)=people.map(a=>{
+  let authors(en:false)=people.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let marks=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(v=>v==n)+1))
     [#if en and filled(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and marks.len()>0 {super(marks.join(","))}]
   }).join(", ")
@@ -36,8 +36,8 @@
   if meta.keywords_list.len()>0 {front([#text(font:zh-strong,weight:"bold")[关键词：]#meta.keywords_list.join("；")])}
   if filled(m("classification")) {front([中图分类号：#m("classification")])}
   if filled(m("title_en")) {front(m("title_en"),font:latin-serif,size:14pt,weight:"bold",pos:center,above:8pt,sticky:true)}
-  if people.len()>0 {front(authors(en:true),font:latin-serif,pos:center,sticky:true)}
-  if units.len()>0 {front([(#institutions(en:true))],font:latin-serif,pos:center)}
+  if people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {front(authors(en:true),font:latin-serif,pos:center,sticky:true)}
+  if units.len()>0 and (people.any(a=>a.at("name_en",default:"") not in (none,"")) or people.any(a=>a.at("affiliation_list",default:()).any(u=>u.at("name_en",default:"") not in (none,"")))) {front([(#institutions(en:true))],font:latin-serif,pos:center)}
   if filled(slot("abstract-en")) {front([#strong[Abstract: ]#slot("abstract-en")],font:latin-serif)}
   if meta.keywords_en_list.len()>0 {front([#strong[Key words: ]#meta.keywords_en_list.join("; ")],font:latin-serif)}
   if named and ("author_bio","corresponding_bio","funding","contact_email","contact_phone","contact_address").any(k=>filled(m(k))) {

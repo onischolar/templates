@@ -15,7 +15,8 @@
     let u=affiliations.find(u=>u.name==n and has(u.at("name_en",default:"")))
     if u==none {n}else{u.name_en}
   }
-  let people(en:false)=authors.map(a=>{
+  let english-authors = authors.filter(a => has(a.at("name_en", default: "")))
+  let people(en:false)=(if en { english-authors } else { authors }).map(a=>{
     let ids=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(v=>v==n)+1))
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and ids.len()>0 {super(ids.join(","))}]
   }).join(if en {", "}else{"，"})
@@ -96,8 +97,8 @@
     render-bib(refs,size:8.5pt,leading:4.1pt,entry-spacing:4.1pt)
   }
   if has(m("title_en")) {row(m("title_en"),font:latin-serif,size:12pt,weight:"bold",where:center,above:24pt,below:8pt,sticky:true)}
-  if authors.len()>0 {row(people(en:true),font:latin-serif,size:10.5pt,style:"italic",where:center,sticky:true,below:4pt)}
-  if units.len()>0 {row([(#orgs(en:true))],font:latin-serif,size:8pt,where:center,below:6pt)}
+  if english-authors.len() > 0 {row(people(en:true),font:latin-serif,size:10.5pt,style:"italic",where:center,sticky:true,below:4pt)}
+  if units.len()>0 and (english-authors.len() > 0 or affiliations.any(a => has(a.at("name_en", default: "")))) {row([(#orgs(en:true))],font:latin-serif,size:8pt,where:center,below:6pt)}
   if has(s("abstract-en")) {row([#strong[Abstract:] #s("abstract-en")],size:8pt,font:latin-serif,leading:6.5pt,above:6pt)}
   if meta.keywords_en_list.len()>0 {row([#strong[Key words:] #meta.keywords_en_list.join("; ")],size:8pt,font:latin-serif,leading:6.5pt,above:6pt)}
   if signed {

@@ -66,9 +66,9 @@
       if filled(v(k)){front([〖#label〗#v(k)],size:10.5pt)}
     }
   }
-  if filled(v("title_en")) or filled(s("abstract-en")) or meta.keywords_en_list.len()>0{
+  if filled(v("title_en")) or filled(s("abstract-en")) or meta.keywords_en_list.len()>0 or aa.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){
     if filled(v("title_en")){front(v("title_en"),font:latin-serif,size:14pt,weight:"bold",pos:center,keep:aa.len()>0 or filled(s("abstract-en")) or meta.keywords_en_list.len()>0)}
-    if aa.len()>0{front(aa.map(a=>if filled(a.at("name_en",default:"")){a.name_en}else{a.name}).join(", "),font:latin-serif,pos:center,keep:filled(s("abstract-en")) or meta.keywords_en_list.len()>0)}
+    if aa.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){front(aa.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, "")).join(", "),font:latin-serif,pos:center,keep:filled(s("abstract-en")) or meta.keywords_en_list.len()>0)}
     if filled(s("abstract-en")){front([#strong[Abstract: ]#s("abstract-en")],font:latin-serif)}
     if meta.keywords_en_list.len()>0{front([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],font:latin-serif)}
   }

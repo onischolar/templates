@@ -11,7 +11,7 @@
   let authors=if named {meta.authors}else{()}
   let all-aff=authors.map(a=>a.affiliation_list).flatten()
   let units=all-aff.map(u=>u.name).filter(present).dedup()
-  let display-names(en:false)=authors.map(a=>{
+  let display-names(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let numbers=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(v=>v==n)+1))
     [#if en and present(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and numbers.len()>0 {super(numbers.join(","))}]
   }).join(if en {", "}else{"，"})
@@ -38,8 +38,8 @@
   if present(m("document_code")) {index.push([\[文献标志码\]　#m("document_code")])}
   if index.len()>0 {row(index.join(h(1em)),size:10.5pt)}
   if present(m("title_en")) {row(m("title_en"),size:16pt,font:latin-serif,weight:"bold",where:center,sticky:true,above:6pt)}
-  if authors.len()>0 {row(display-names(en:true),font:latin-serif,where:center,sticky:true)}
-  if units.len()>0 {row([(#display-units(en:true))],font:latin-serif,size:10.5pt,where:center)}
+  if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(display-names(en:true),font:latin-serif,where:center,sticky:true)}
+  if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row([(#display-units(en:true))],font:latin-serif,size:10.5pt,where:center)}
   if present(s("abstract-en")) {row([#strong[\[Abstract\]]　#s("abstract-en")],font:latin-serif,size:10.5pt)}
   if meta.keywords_en_list.len()>0 {row([#strong[\[Keywords\]]　#meta.keywords_en_list.join("; ")],font:latin-serif,size:10.5pt)}
   if named and ("funding","author_bio","corresponding_bio").any(k=>present(m(k))) {

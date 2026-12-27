@@ -27,7 +27,15 @@
    else{let buf="";for c in z.clusters(){if buf!="" and measure(text(buf+c)).width>w{text(buf);linebreak();buf=c}else{buf+=c}};text(buf)}
   }
  }
- let slot(k)=slots.at(k,default:[])
+ let slot(k) = {
+  let content = slots.at(k, default: [])
+  if content in (none, [], [ ], "") or k in ("bibliography", "bib_manual") { content }
+  else {
+   set block(spacing: 8pt)
+   set par(spacing: 12pt)
+   content
+  }
+ }
  let c(x,i)=x.at(i,default:"")
  let sel=g("directions").replace("；",";").split(";")
  let unit=if p("unit")==""{u(lead)}else{p("unit")}

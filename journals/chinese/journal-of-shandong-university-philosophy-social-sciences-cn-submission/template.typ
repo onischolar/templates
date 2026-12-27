@@ -12,7 +12,7 @@
   let authors=if signed {meta.authors}else{()}
   let all-units=authors.map(a=>a.affiliation_list).flatten()
   let units=all-units.map(u=>u.name).filter(has).dedup()
-  let byline(en:false)=authors.map(a=>{
+  let byline(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ids=a.affiliation_list.map(u=>u.name).filter(u=>u in units).dedup().map(u=>str(units.position(x=>x==u)+1))
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if en and units.len()>1 and ids.len()>0 {super(ids.join(","))}]
   }).join(if en {", "}else{[　]})
@@ -115,10 +115,10 @@
       render-bib(manual,size:9pt,leading:4pt,entry-spacing:4pt)
     }
   }
-  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if has(m("title_en")) {row(m("title_en"),font:latin-serif,size:12pt,weight:"bold",pos:center,above:14pt,sticky:true)}
-    if authors.len()>0 {row(byline(en:true),font:latin-serif,pos:center)}
-    if units.len()>0 {row([( #addresses(en:true) )],font:latin-serif,size:9.5pt,pos:center)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(byline(en:true),font:latin-serif,pos:center)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row([( #addresses(en:true) )],font:latin-serif,size:9.5pt,pos:center)}
     if has(s("abstract-en")) {row([*Abstract:* #s("abstract-en")],font:latin-serif,size:10pt)}
     if meta.keywords_en_list.len()>0 {row([*Key words:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:10pt)}
   }

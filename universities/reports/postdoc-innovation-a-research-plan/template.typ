@@ -27,7 +27,11 @@
     table.cell(breakable:true,align:left+top,[
       #{
         if not all-body {block(height:height - 6.5pt, text(size:12pt,"（限 " + str(limit) + " 字）"))}
-        else if has(part(k)) {part(k)}
+        else if has(part(k)) {
+          set par(spacing: 7.6pt)
+          set block(spacing: 8pt)
+          part(k)
+        }
         else {text(size:12pt,"（限 " + str(limit) + " 字）")}
       }
       #if bib and (slots.at("bibliography", default: none) not in (none, [], [ ])) {render-bib(slots.bibliography)}

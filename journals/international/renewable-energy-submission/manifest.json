@@ -4,15 +4,15 @@
   "category": "journal",
   "lang": "en-US",
   "name": {
-    "zh": "《Renewable Energy》《Building and Environment》研究论文投稿稿",
-    "en": "Renewable Energy and Building and Environment Manuscript"
+    "zh": "Elsevier 顺序数字制工程期刊投稿稿",
+    "en": "Elsevier Numbered Engineering Manuscript"
   },
   "description": {
-    "zh": "适用于 Renewable Energy 与 Building and Environment 单匿名研究论文及独立研究亮点、图形摘要、补充材料；建筑环境期刊选择双倍行距。",
-    "en": "Initial research manuscripts for Renewable Energy and Building and Environment, with separate attachments and double spacing option."
+    "zh": "适用于 Renewable Energy、Building and Environment、Construction and Building Materials、Mechanical Systems and Signal Processing、Applied Thermal Engineering、International Journal of Heat and Mass Transfer、Computer Methods in Applied Mechanics and Engineering、Composite Structures、Composites Part B: Engineering、Knowledge-Based Systems、Journal of Alloys and Compounds、Corrosion Science、Applied Surface Science、Chemical Engineering Journal 的单匿名研究论文。",
+    "en": "For research articles in Renewable Energy, Building and Environment, Construction and Building Materials, Mechanical Systems and Signal Processing, Applied Thermal Engineering, International Journal of Heat and Mass Transfer, Computer Methods in Applied Mechanics and Engineering, Composite Structures, Composites Part B: Engineering, Knowledge-Based Systems, Journal of Alloys and Compounds, Corrosion Science, Applied Surface Science and Chemical Engineering Journal."
   },
   "reference": {
-    "label": "Elsevier Renewable Energy Guide for Authors (December 2026); Building and Environment current official Guide for Authors (double spacing)",
+    "label": "Elsevier Renewable Energy Guide for Authors (December 2026); Building and Environment current official Guide for Authors (double spacing); current journal Guide for Authors for the listed numbered engineering journals (Dec 2026); natural-science lane checked JAC, Corrosion Science, Applied Surface Science, Chemical Engineering Journal",
     "url": "https://www.sciencedirect.com/journal/renewable-energy/publish/guide-for-authors"
   },
   "citationStyle": "renewable-energy",
@@ -24,13 +24,14 @@
         "zh": "输出文件",
         "en": "Document output"
       },
-      "description": "Main manuscript, complete proof or a separate upload.",
+      "description": "Main or separate uploads. CMAME: choose biographies (100 words per author); supply portraits separately.",
       "options": [
         "preview",
         "main",
         "highlights",
         "graphical-abstract",
-        "supplement"
+        "supplement",
+        "biographies"
       ],
       "optionLabels": {
         "preview": {
@@ -52,6 +53,10 @@
         "supplement": {
           "zh": "独立补充材料",
           "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
         }
       },
       "default": "preview",
@@ -63,7 +68,7 @@
         "zh": "通信信息",
         "en": "Corresponding author"
       },
-      "description": "Optional corresponding author name and contact information."
+      "description": "Enter the corresponding author and full postal contact details."
     },
     "word_count": {
       "type": "string",
@@ -81,11 +86,60 @@
       },
       "default": false,
       "setup": true,
-      "description": "Enable for Building and Environment; leave disabled for Renewable Energy."
+      "description": "Enable for Building and Environment or Knowledge-Based Systems. Leave 1.5 line spacing off."
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "1.5倍行距",
+        "en": "1.5 line spacing"
+      },
+      "description": "Enable for International Journal of Heat and Mass Transfer review articles. Leave double line spacing off.",
+      "default": false,
+      "setup": true
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": "Enable for Mechanical Systems and Signal Processing; enter ORCID iDs in the authors fields.",
+      "default": false,
+      "setup": true
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "description": "CBM: title ≤150 characters; choose five-part and fill Background, Aim, Methods, Key Results and Conclusions.",
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "default": "standard",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Standard abstract"
+        },
+        "structured": {
+          "zh": "五段结构摘要",
+          "en": "Five-part structured abstract"
+        }
+      }
     }
   },
   "slotOrder": [
     "abstract",
+    "abstract-background",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
     "body",
     "acknowledgements",
     "funding",
@@ -98,7 +152,8 @@
     "highlights",
     "graphical-abstract",
     "supplementary",
-    "contact-details"
+    "contact-details",
+    "author-biographies"
   ],
   "review": {
     "privateFields": [

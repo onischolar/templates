@@ -12,7 +12,8 @@
   let contributors=if signed {meta.authors}else{()}
   let affiliations=contributors.map(a=>a.affiliation_list).flatten()
   let units=affiliations.map(u=>u.name).filter(present).dedup()
-  let byline(en:false)=contributors.map(a=>{
+  let english-authors = contributors.filter(a => present(a.at("name_en", default: "")))
+  let byline(en:false)=(if en { english-authors } else { contributors }).map(a=>{
     let idx=a.affiliation_list.map(u=>u.name).filter(u=>u in units).dedup().map(u=>str(units.position(x=>x==u)+1))
     let cor=a.at("corresponding",default:false)
     [#if en and present(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and idx.len()>0 or cor {super([#if units.len()>1 {idx.join(",")}#if cor {"**"}])}]
@@ -62,10 +63,10 @@
   let codes=(("classification","中图分类号"),("document_code","文献标志码")).filter(((k,l))=>present(m(k)))
   if codes.len()>0 {para(codes.map(((k,l))=>[#text(font:zh-strong)[#l：]#m(k)]).join([　　]),size:9pt,below:2pt)}
   if present(m("doi")) {para([#text(font:zh-strong)[DOI：]#m("doi")],size:9pt,below:4pt)}
-  if present(m("title_en")) or present(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if present(m("title_en")) or present(s("abstract-en")) or meta.keywords_en_list.len()>0 or english-authors.len() > 0 {
     if present(m("title_en")) {para(m("title_en"),font:latin-serif,size:15pt,weight:"bold",above:10pt,below:13pt,leading:6pt,sticky:true)}
-    if contributors.len()>0 {para(byline(en:true),font:latin-sans,size:11pt,below:3pt,sticky:true)}
-    if units.len()>0 {para(text(style:"italic",addresses(en:true)),font:latin-serif,size:10.5pt,below:12pt)}
+    if english-authors.len() > 0 {para(byline(en:true),font:latin-sans,size:11pt,below:3pt,sticky:true)}
+    if units.len()>0 and (english-authors.len() > 0 or affiliations.any(a => present(a.at("name_en", default: "")))) {para(text(style:"italic",addresses(en:true)),font:latin-serif,size:10.5pt,below:12pt)}
     if present(s("abstract-en")) {para([#text(font:latin-sans)[Abstract:] #s("abstract-en")],font:latin-serif,leading:5pt,below:4pt)}
     if meta.keywords_en_list.len()>0 {para([#text(font:latin-sans)[Key words:] #meta.keywords_en_list.join("; ")],font:latin-serif,leading:5pt,below:5pt)}
   }

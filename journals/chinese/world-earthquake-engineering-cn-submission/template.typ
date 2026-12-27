@@ -11,7 +11,7 @@
   let authors=if signed {meta.authors}else{()}
   let records=authors.map(a=>a.affiliation_list).flatten()
   let units=records.map(u=>u.name).filter(good).dedup()
-  let names(en:false)=authors.map(a=>{
+  let names(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ids=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(v=>v==n)+1))
     [#if en and good(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and ids.len()>0 {super(ids.join(","))}]
   }).join(if en {", "}else{[，]})
@@ -70,10 +70,10 @@
   if good(m("classification")) {marks.push([中图分类号：#m("classification")])}
   if good(m("document_type")) {marks.push([文献标志码：#m("document_type")])}
   if marks.len()>0 {row(marks.join("　"),size:9pt)}
-  if good(m("title_en")) or good(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if good(m("title_en")) or good(s("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if good(m("title_en")) {row(m("title_en"),font:latin-serif,size:14pt,weight:"bold",pos:center,above:9pt,sticky:true)}
-    if authors.len()>0 {row(names(en:true),font:latin-serif,size:10.5pt,pos:center,sticky:true)}
-    if units.len()>0 {row(affiliation(en:true),font:latin-serif,size:9pt,pos:center,sticky:true)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(names(en:true),font:latin-serif,size:10.5pt,pos:center,sticky:true)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row(affiliation(en:true),font:latin-serif,size:9pt,pos:center,sticky:true)}
     if good(s("abstract-en")) {row([*Abstract:* #s("abstract-en")],font:latin-serif,size:10.5pt)}
     if meta.keywords_en_list.len()>0 {row([*Key words:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:10pt)}
   }

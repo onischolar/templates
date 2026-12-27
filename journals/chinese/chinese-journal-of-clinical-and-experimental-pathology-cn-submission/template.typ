@@ -11,7 +11,7 @@
   let authors=if signed {meta.authors}else{()}
   let affiliations=authors.map(a=>a.affiliation_list).flatten()
   let units=affiliations.map(a=>a.name).filter(has).dedup()
-  let byline(en:false)=authors.map(a=>{
+  let byline(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ids=a.affiliation_list.map(u=>u.name).filter(u=>u in units).dedup().map(u=>str(units.position(n=>n==u)+1))
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and ids.len()>0 {super(ids.join(","))}]
   }).join(if en {", "}else{"，"})
@@ -48,10 +48,10 @@
     row([#if has(m("classification")) [中图分类号：#m("classification")]#if has(m("document_code")) [　文献标志码：#m("document_code")]],size:9pt)
   }
   if has(m("doi")) {row([DOI: #m("doi")],font:latin-serif,size:9pt)}
-  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if has(m("title_en")) {row(m("title_en"),font:latin-serif,size:12pt,weight:"bold",above:8pt,sticky:true)}
-    if authors.len()>0 {row(byline(en:true),font:latin-serif,size:10.5pt,sticky:true)}
-    if units.len()>0 {row(addresses(en:true),font:latin-serif,size:9pt)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(byline(en:true),font:latin-serif,size:10.5pt,sticky:true)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row(addresses(en:true),font:latin-serif,size:9pt)}
     if has(s("abstract-en")) {row([*ABSTRACT:* #s("abstract-en")],font:latin-serif,size:9pt)}
     if meta.keywords_en_list.len()>0 {row([*Key words:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:9pt)}
     if signed and has(m("funding_en")) {row([*Fund program:* #m("funding_en")],font:latin-serif,size:9pt)}

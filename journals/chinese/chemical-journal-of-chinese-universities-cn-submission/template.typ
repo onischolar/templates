@@ -10,7 +10,7 @@
   let names=if signed {meta.authors}else{()}
   let all-units=names.map(a=>a.affiliation_list).flatten()
   let units=all-units.map(a=>a.name).filter(has).dedup()
-  let people(en:false)=names.map(a=>{
+  let people(en:false)=names.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ids=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(x=>x==n)+1))
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and ids.len()>0 {super(ids.join(","))}]
   }).join(if en {", "}else{"，"})
@@ -89,8 +89,8 @@
     render-bib(refs,size:10.5pt,leading:4.5pt,entry-spacing:4.5pt)
   }
   if has(m("title_en")) {line(m("title_en"),font:latin-serif,size:15pt,weight:"bold",where:center,sticky:true,above:10pt)}
-  if names.len()>0 {line(people(en:true),font:latin-serif,where:center,sticky:true)}
-  if units.len()>0 {line([(#institutes(en:true))],font:latin-serif,size:10.5pt,where:center)}
+  if names.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {line(people(en:true),font:latin-serif,where:center,sticky:true)}
+  if units.len()>0 and (names.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or names.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {line([(#institutes(en:true))],font:latin-serif,size:10.5pt,where:center)}
   if has(s("abstract-en")) {line([#strong[Abstract]　#s("abstract-en")],font:latin-serif,size:10.5pt)}
   if meta.keywords_en_list.len()>0 {line([#strong[Key words]　#meta.keywords_en_list.join("; ")],font:latin-serif,size:10.5pt)}
   if signed and has(m("funding_en")) {line([Supported by #m("funding_en")],font:latin-serif,size:9pt)}

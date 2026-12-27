@@ -15,7 +15,7 @@
     let u=affiliations.find(u=>u.name==n and has(u.at("name_en",default:"")))
     if u==none {n}else{u.name_en}
   }
-  let people(english:false)=authors.map(a=>{
+  let people(english:false)=authors.filter(a => not english or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ids=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(u=>u==n)+1))
     [#if english and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if ids.len()>0 {super(ids.join(","))}#if a.at("equal_contribution",default:false) {super("#")}#if a.at("corresponding",default:false) {super("*")}]
   }).join(if english {", "}else{"，"})
@@ -59,8 +59,8 @@
   {
     set text(font:latin-serif,lang:"en")
     if has(m("title_en")) {row(m("title_en"),font:latin-serif,size:18pt,sticky:true,above:7pt,below:5pt)}
-    if authors.len()>0 {row(people(english:true),font:latin-serif,sticky:true)}
-    if units.len()>0 {row(orgs(english:true),font:latin-serif)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(people(english:true),font:latin-serif,sticky:true)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row(orgs(english:true),font:latin-serif)}
     if has(s("abstract-en")) {row([Abstract: #s("abstract-en")],font:latin-serif)}
     if meta.keywords_en_list.len()>0 {row([Keywords: #meta.keywords_en_list.join("; ")],font:latin-serif,below:8pt)}
   }

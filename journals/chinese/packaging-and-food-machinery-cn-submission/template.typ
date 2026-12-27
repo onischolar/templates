@@ -36,8 +36,8 @@
   if meta.keywords_list.len()>0 {row([#strong[关键词：]#meta.keywords_list.join("；")])}
   if has(m("classification")) {row([中图分类号：#m("classification")　文献标志码：#m("document_code")])}
   if has(m("title_en")) {row(m("title_en"),font:latin-serif,weight:"bold",where:center,sticky:true)}
-  if authors.len()>0 {row(authors.map(a=>author(a,en:true)).join(", "),font:latin-serif,where:center,sticky:true)}
-  if units.len()>0 {row([(#unit-list(en:true))],font:latin-serif,where:center)}
+  if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(authors.filter(a=>a.at("name_en",default:"") not in (none,"")).map(a=>author(a,en:true)).join(", "),font:latin-serif,where:center,sticky:true)}
+  if units.len()>0 and (authors.any(a=>a.at("name_en",default:"") not in (none,"")) or authors.any(a=>a.at("affiliation_list",default:()).any(u=>u.at("name_en",default:"") not in (none,"")))) {row([(#unit-list(en:true))],font:latin-serif,where:center)}
   if has(s("abstract-en")) {row([#strong[Abstract: ]#s("abstract-en")],font:latin-serif)}
   if meta.keywords_en_list.len()>0 {row([#strong[Key words: ]#meta.keywords_en_list.join("; ")],font:latin-serif)}
   // Paper's contributor data belong in the first-page footer.

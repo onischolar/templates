@@ -11,7 +11,8 @@
   let authors=if signed {meta.authors}else{()}
   let all=authors.map(a=>a.affiliation_list).flatten()
   let units=all.map(a=>a.name).filter(good).dedup()
-  let names(en:false)=authors.map(a=>{
+  let english-authors = authors.filter(a => good(a.at("name_en", default: "")))
+  let names(en:false)=(if en { english-authors } else { authors }).map(a=>{
     let ns=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(v=>v==n)+1))
     [#if en and good(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and ns.len()>0 {super(ns.join(","))}]
   }).join(if en {", "}else{[，]})
@@ -48,10 +49,10 @@
     if good(m("document_type")) {codes.push([【文献标识码】　#m("document_type")])}
     if good(m("article_id")) {codes.push([【文章编号】　#m("article_id")])}
     if codes.len()>0 {row(codes.join("　"),size:9pt)}
-    if good(m("title_en")) or good(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+    if good(m("title_en")) or good(s("abstract-en")) or meta.keywords_en_list.len()>0 or english-authors.len() > 0 {
       if good(m("title_en")) {row(m("title_en"),size:12pt,font:latin-serif,weight:"bold",pos:center,above:6pt,sticky:true)}
-      if authors.len()>0 {row(names(en:true),size:9pt,font:latin-serif,pos:center,sticky:true)}
-      if units.len()>0 {row(addr(en:true),size:8.5pt,font:latin-serif,weight:"regular",pos:center)}
+      if english-authors.len() > 0 {row(names(en:true),size:9pt,font:latin-serif,pos:center,sticky:true)}
+      if units.len()>0 and (english-authors.len() > 0 or all.any(a => good(a.at("name_en", default: "")))) {row(addr(en:true),size:8.5pt,font:latin-serif,weight:"regular",pos:center)}
       if good(s("abstract-en")) {row([*【Abstract】*　#s("abstract-en")],size:9pt,font:latin-serif)}
       if meta.keywords_en_list.len()>0 {row([*【Keywords】*　#meta.keywords_en_list.join("; ")],size:9pt,font:latin-serif)}
     }

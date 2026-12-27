@@ -10,9 +10,10 @@
   let units(x) = x.at("affiliation_list", default: ()).filter(u => has(u.name))
   let orgs = authors.map(units).flatten().dedup(key: u => u.name)
   let indexes(x) = units(x).map(u => str(orgs.position(t => t.name == u.name) + 1)).join(",")
-  let english(x) = if has(x.at("name_en", default: "")) { x.name_en } else { x.name }
+  let english(x) = x.at("name_en", default: "")
+  let en-authors = authors.filter(x => has(english(x)))
   let localnames = authors.map(x => [#x.name#if has(indexes(x)){super(indexes(x))}]).join([　])
-  let englishnames = authors.map(x => [#english(x)#if has(indexes(x)){super(indexes(x))}]).join(", ")
+  let englishnames = en-authors.map(x => [#english(x)#if has(indexes(x)){super(indexes(x))}]).join(", ")
   let centered(z, content, bold: false, above: 0pt, below: 0pt, face: zh-serif) = block(width: 100%, above: above, below: below, align(center, text(font: face, size: z, weight: if bold {"bold"}else{"regular"}, content)))
   let named-units(size) = {
     if authors.len() > 0 {
@@ -36,7 +37,7 @@
     if has(content) {block(width: 100%, above: 5pt, below: 5pt, text(size: z, [#strong(label) #content]))}
   }
   let keys(label, z, english-only: false) = {
-    let words = if english-only and has(v("keywords_en")) {v("keywords_en")} else {meta.keywords_list.join(", ")}
+    let words = if english-only {v("keywords_en")} else {meta.keywords_list.join(", ")}
     if has(words) {para(label, z, words)}
   }
   let section(k, label) = {
@@ -78,7 +79,7 @@
   show footnote.entry: set text(size: 7.5pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 2pt)
   set page(header: align(left,text(size:8.5pt,[情報処理学会研究報告#linebreak() IPSJ SIG Technical Report])))
-  if has(meta.title) or has(v("title_en")) or authors.len() > 0 or has(s("abstract")) or has(s("abstract-en")) or meta.keywords_list.len()>0 or has(v("correspondence")) or has(s("contact-details")) {
+  if has(meta.title) or has(v("title_en")) or authors.len() > 0 or has(s("abstract")) or has(s("abstract-en")) or meta.keywords_list.len()>0 or has(v("keywords_en")) or has(v("correspondence")) or has(s("contact-details")) {
     place(top, scope: "parent", float: true, {
       set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
       if has(meta.title){centered(18.4pt,meta.title,bold:true,above:2pt,below:18pt)}
@@ -88,6 +89,7 @@
         keys([キーワード：],8.5pt)
       })
       if has(v("title_en")){centered(14.2pt,v("title_en"),bold:true,face:latin-serif,above:22pt,below:12pt)}
+      if en-authors.len()>0 {centered(10.3pt,englishnames,face:latin-serif,above:8pt,below:9pt)}
       pad(x:18mm,{
         {set text(font:latin-serif,lang:"en");para([Abstract:],8.5pt,s("abstract-en"))}
         if has(v("keywords_en")){para([Keywords:],8.5pt,v("keywords_en"))}

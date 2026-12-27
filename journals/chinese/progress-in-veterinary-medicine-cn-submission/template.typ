@@ -22,7 +22,7 @@
   let units=raw-units.dedup(key:u=>u.name)
   let ids(a)=a.affiliation_list.filter(u=>has(u.name)).map(u=>str(units.position(x=>x.name==u.name)+1)).dedup()
   let en-unit(u)=raw-units.find(x=>x.name==u.name and has(x.at("name_en",default:"")))
-  let names(en:false)=authors.map(a=>[
+  let names(en:false)=authors.filter(a=>not en or has(a.at("name_en",default:""))).map(a=>[
     #if en and has(a.at("name_en",default:"")){a.name_en}else{a.name}#if ids(a).len()>0{super(ids(a).join(","))}
   ]).join(if en{[, ]}else{[，]})
   let addresses(en:false)=units.enumerate().filter(((i,u))=>not en or en-unit(u)!=none).map(((i,u))=>[
@@ -130,7 +130,7 @@
   if not meta.is_blind and has(get("contact_address")) {
     row([联系人及邮寄地址：#get("contact_address")],fs:8.25pt,pitch:13pt)
   }
-  if has(get("title_en")) or has(slot("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if has(get("title_en")) or has(slot("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a=>oni-a.at("name_en",default:"") not in (none,"")) {
     context {
       if measure(english-end,width:481.9pt).height > 310pt {
         set page(..frame,columns:1)

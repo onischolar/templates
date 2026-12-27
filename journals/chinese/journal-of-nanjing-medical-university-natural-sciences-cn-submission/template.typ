@@ -11,7 +11,7 @@
   let authors = if signed { meta.authors } else { () }
   let affiliations = authors.map(a => a.affiliation_list).flatten()
   let units = affiliations.map(u => u.name).filter(good).dedup()
-  let byline(en: false) = authors.map(a => {
+  let byline(en: false) = authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a => {
     let ids = a.affiliation_list.map(u => u.name).filter(n => n in units).dedup().map(n => str(units.position(x => x == n) + 1))
     let name = if en and good(a.at("name_en", default: "")) { a.name_en } else { a.name }
     [#name#if units.len() > 1 and ids.len() > 0 { super(ids.join(",")) }#if a.at("corresponding", default: false) { super(text("*")) }]
@@ -58,10 +58,10 @@
     }
     if ids.len() > 0 { row(ids.join(h(1em)), size: 9pt) }
     if good(m("doi")) { row([doi：#m("doi")], size: 9pt) }
-    if good(m("title_en")) or good(s("abstract-en")) or meta.keywords_en_list.len() > 0 {
+    if good(m("title_en")) or good(s("abstract-en")) or meta.keywords_en_list.len() > 0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
       if good(m("title_en")) { row(m("title_en"), size: 13pt, font: latin-serif, weight: "bold", pos: left, above: 5pt, below: 9pt, sticky: true) }
-      if authors.len() > 0 { row(byline(en: true), size: 11pt, font: latin-serif, pos: left, below: 6pt, sticky: true) }
-      if units.len() > 0 { row(text(style:"italic",addresses(en:true)), size: 10pt, font: latin-serif, weight: "regular", pos: left, below: 8pt) }
+      if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) { row(byline(en: true), size: 11pt, font: latin-serif, pos: left, below: 6pt, sticky: true) }
+      if units.len() > 0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) { row(text(style:"italic",addresses(en:true)), size: 10pt, font: latin-serif, weight: "regular", pos: left, below: 8pt) }
       if good(s("abstract-en")) { row([*［Abstract］* #s("abstract-en")], size: 9pt, font: latin-serif) }
       if meta.keywords_en_list.len() > 0 { row([*［Key words］* #meta.keywords_en_list.join("; ")], size: 9pt, font: latin-serif) }
     }

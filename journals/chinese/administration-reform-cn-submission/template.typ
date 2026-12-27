@@ -11,7 +11,7 @@
   let authors=if signed {meta.authors}else{()}
   let unit-records=authors.map(a=>a.affiliation_list).flatten()
   let units=unit-records.map(u=>u.name).filter(has).dedup()
-  let names(en:false)=authors.map(a=>if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}).join(if en {", "}else{[　]})
+  let names(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}).join(if en {", "}else{[　]})
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:(x:30mm,y:25mm),numbering:"1",number-align:center+bottom)
   set text(font:zh-serif,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt)
@@ -66,9 +66,9 @@
     row([参考文献],font:zh-strong,size:12pt,above:9pt,sticky:true)
     render-bib(s("bibliography"),size:10.5pt,leading:5pt,entry-spacing:5pt)
   }
-  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if has(m("title_en")) {row(m("title_en"),font:latin-serif,size:15pt,weight:"bold",pos:center,above:9pt,sticky:true)}
-    if authors.len()>0 {row(names(en:true),font:latin-serif,pos:center,size:11pt,sticky:true)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(names(en:true),font:latin-serif,pos:center,size:11pt,sticky:true)}
     let english=unit-records.map(u=>u.at("name_en",default:"")).filter(has).dedup()
     if english.len()>0 {row(english.join("; "),font:latin-serif,pos:center,size:10.5pt,sticky:true)}
     if has(s("abstract-en")) {row([*Abstract:* #s("abstract-en")],font:latin-serif,size:11pt)}

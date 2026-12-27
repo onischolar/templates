@@ -11,7 +11,8 @@
   let units(x) = x.at("affiliation_list",default:()).filter(u=>has(u.name))
   let orgs = a.map(units).flatten().dedup(key:u=>u.name)
   let marks(x) = units(x).map(u=>str(orgs.position(v=>v.name==u.name)+1)).join(",")
-  let enname(x) = if has(x.at("name_en", default: "")) { x.name_en } else { x.name }
+  let enname(x) = x.at("name_en", default: "")
+  let en-authors = a.filter(x => has(enname(x)))
   let enunit(x) = if has(x.at("name_en", default: "")) { x.name_en } else { x.name }
   let sec(k, label) = {
     if has(s(k)) {
@@ -87,11 +88,11 @@
   sec("acknowledgements",[謝辞])
   if has(s("appendix")) {s("appendix")}
   bib([参考文献],9pt,3pt)
-  if has(g("title_en")) or has(s("abstract-en")) {
+  if has(g("title_en")) or has(s("abstract-en")) or en-authors.len()>0 {
     place(bottom,scope:"parent",float:true,{
       set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
       if has(g("title_en")){block(width:100%,above:10mm,below:8pt,align(center,text(size:12pt,weight:"bold",upper(g("title_en")))))}
-      if a.len()>0{block(width:100%,align(center,text(size:11pt,a.map(enname).join(", "))))}
+      if en-authors.len()>0{block(width:100%,above:6pt,below:6pt,align(center,text(size:11pt,en-authors.map(enname).join(", "))))}
       if has(s("abstract-en")) {block(width:100%,above:6pt,{set text(font:latin-serif,lang:"en");s("abstract-en")})}
     })
   }

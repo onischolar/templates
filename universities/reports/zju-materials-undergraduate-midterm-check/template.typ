@@ -47,9 +47,17 @@
   table.cell(breakable:true,block(width:100%,height:527pt,breakable:true,place(top+center,dy:184pt,vertical("目前已完成任务",148pt)))),
   table.cell(breakable:true,pad(x:4pt,y:8pt,block(width:100%,breakable:true)[
    主要内容：（学生填写，毕业论文进展情况，字数不少于1000字）
-   #parbreak()#slots.body
+   #parbreak()#{
+     set par(spacing: 7.6pt)
+     set block(spacing: 8pt)
+     slots.body
+    }
    #if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {block(sticky:true,[参考文献]);slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)}
-   #if "appendix" in slots {slots.appendix}
+   #if "appendix" in slots {
+     set par(spacing: 7.6pt)
+     set block(spacing: 8pt)
+     slots.appendix
+    }
   ])),
   [],frame(table(columns:(48%,1fr),stroke:none,inset:(x:4pt,top:0pt,bottom:6pt),align:left+horizon,
    table.vline(x:1,stroke:st),label([是否符合任务书要求的进度（导师填写）],35pt),align(center+horizon,pair("on_schedule","是","否")))),

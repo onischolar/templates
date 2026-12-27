@@ -24,7 +24,7 @@
   let people=if named {meta.authors}else{()}
   let aff=people.map(a=>a.affiliation_list).flatten()
   let units=aff.map(u=>u.name).filter(has).dedup()
-  let authors(en:false)=people.map(a=>{
+  let authors(en:false)=people.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let nums=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(v=>v==n)+1))
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if nums.len()>0 or a.at("corresponding",default:false) {super([#nums.join(",")#if a.at("corresponding",default:false) {text("*")}])}]
   }).join("　")
@@ -54,8 +54,8 @@
   if has(s("abstract")) {row([#text(font:zh-strong,weight:"bold")[摘 要]　#s("abstract")],size:9pt,font:zh-fangsong)}
   if meta.keywords_list.len()>0 {row([#text(font:zh-strong,weight:"bold")[关键词]　#meta.keywords_list.join("；")],size:9pt,font:zh-fangsong)}
   if has(m("title_en")) {row(m("title_en"),size:14pt,font:latin-sans,weight:"bold",above:6pt,sticky:true)}
-  if people.len()>0 {row(authors(en:true),font:latin-serif,sticky:true)}
-  if units.len()>0 {row(institute(en:true),size:9pt,font:latin-serif)}
+  if people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(authors(en:true),font:latin-serif,sticky:true)}
+  if units.len()>0 and (people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or people.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row(institute(en:true),size:9pt,font:latin-serif)}
   if emails.len()>0 {row([\* #if contacts.len()>1 {[Co-corresponding authors]}else{[Corresponding author]}, #emails.join("; ")],size:9pt,font:latin-serif)}
   if has(s("abstract-en")) {row([#strong[Abstract]　#s("abstract-en")],size:9pt,font:latin-serif)}
   if meta.keywords_en_list.len()>0 {row([#strong[Keywords]　#meta.keywords_en_list.join("; ")],size:9pt,font:latin-serif)}

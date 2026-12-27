@@ -57,8 +57,8 @@
     if g("title_en")!=""{
       row([#text(font:latin-serif,size:15pt,weight:"bold",g("title_en"))#if g("subtitle_en")!=""{text(font:latin-serif,size:12pt,[: #g("subtitle_en")])}],fs:15pt,font:latin-serif,gap:9pt)
     }
-    if authors.len()>0 and (g("title_en")!="" or has("abstract-en")){
-      row(authors.map(a=>if a.at("name_en",default:"") not in (none,""){a.name_en}else{a.name}).join("  "),font:latin-serif,gap:8pt)
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){
+      row(authors.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, "")).join("  "),font:latin-serif,gap:8pt)
     }
     if has("abstract-en"){
       block(sticky:true,row([Abstract],font:latin-serif,weight:"bold",gap:lead))

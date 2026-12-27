@@ -11,7 +11,7 @@
   let authors=if signed {meta.authors}else{()}
   let aff=authors.map(a=>a.affiliation_list).flatten()
   let orgs=aff.map(u=>u.name).filter(present).dedup()
-  let name-list(en:false)=authors.map(a=>{
+  let name-list(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ids=a.affiliation_list.map(u=>u.name).filter(n=>n in orgs).dedup().map(n=>str(orgs.position(x=>x==n)+1))
     [#if en and present(a.at("name_en",default:"")) {a.name_en}else{a.name}#if orgs.len()>1 and ids.len()>0 {super(ids.join(","))}]
   }).join(if en {", "}else{"，"})
@@ -35,8 +35,8 @@
   if meta.keywords_list.len()>0 {frame([#strong[关键词：]#meta.keywords_list.join("；")],size:10.5pt)}
   if present(m("classification")) {frame([中图分类号：#m("classification")],size:10.5pt)}
   if present(m("title_en")) {frame(m("title_en"),font:latin-serif,size:16pt,weight:"bold",align-to:center,sticky:true,above:6pt)}
-  if authors.len()>0 {frame(name-list(en:true),font:latin-serif,align-to:center,sticky:true)}
-  if orgs.len()>0 {frame([(#org-list(en:true))],font:latin-serif,size:10.5pt,align-to:center)}
+  if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {frame(name-list(en:true),font:latin-serif,align-to:center,sticky:true)}
+  if orgs.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {frame([(#org-list(en:true))],font:latin-serif,size:10.5pt,align-to:center)}
   if present(s("abstract-en")) {frame([#strong[Abstract:] #s("abstract-en")],font:latin-serif)}
   if meta.keywords_en_list.len()>0 {frame([#strong[Keywords:] #meta.keywords_en_list.join("; ")],font:latin-serif,size:10.5pt)}
   if signed {

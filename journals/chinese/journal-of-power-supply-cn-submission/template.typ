@@ -11,7 +11,7 @@
   let authors=if signed {meta.authors}else{()}
   let all-units=authors.map(a=>a.affiliation_list).flatten()
   let units=all-units.map(a=>a.name).filter(has).dedup()
-  let names(en:false)=authors.map(a=>{
+  let names(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let indices=a.affiliation_list.map(u=>u.name).filter(u=>u in units).dedup().map(u=>str(units.position(x=>x==u)+1))
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and indices.len()>0 {super(indices.join(","))}]
   }).join(if en {", "}else{[，]})
@@ -53,10 +53,10 @@
   if meta.keywords_list.len()>0 {
     line([#text(font:zh-strong,weight:"bold")[关键词：]#meta.keywords_list.join("；")],font:zh-kai,size:9pt,leading:4.5pt,indent:2em)
   }
-  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if has(m("title_en")) {line(m("title_en"),font:latin-serif,size:16pt,weight:"bold",pos:center,above:8pt,below:12pt,leading:6pt,sticky:true)}
-    if authors.len()>0 {line(names(en:true),font:latin-serif,pos:center,sticky:true)}
-    if units.len()>0 {line([( #addresses(en:true) )],font:latin-serif,size:9pt,pos:center,below:12pt)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {line(names(en:true),font:latin-serif,pos:center,sticky:true)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {line([( #addresses(en:true) )],font:latin-serif,size:9pt,pos:center,below:12pt)}
     if has(s("abstract-en")) {line([*Abstract:* #s("abstract-en")],font:latin-serif,size:9pt,leading:4.5pt,indent:2em)}
     if meta.keywords_en_list.len()>0 {line([*Keywords:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:9pt,leading:4.5pt,indent:2em)}
   }

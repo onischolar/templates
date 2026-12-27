@@ -12,7 +12,7 @@
   let authors=if signed {meta.authors}else{()}
   let affiliations=authors.map(a=>a.affiliation_list).flatten()
   let units=affiliations.map(u=>u.name).filter(has).dedup()
-  let names(en:false)=authors.map(a=>{
+  let names(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let indices=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(x=>x==n)+1))
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and indices.len()>0 {super(indices.join(","))}]
   }).join(if en {", "}else{[　]})
@@ -90,10 +90,10 @@
     line([参考文献：],font:zh-strong,size:11pt,above:10pt,sticky:true)
     render-bib(refs,size:10pt,leading:5pt,entry-spacing:5pt)
   }
-  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if has(m("title_en")) {line(m("title_en"),font:latin-serif,size:14pt,weight:"bold",pos:center,above:11pt,sticky:true)}
-    if authors.len()>0 {line(names(en:true),font:latin-serif,pos:center,sticky:true)}
-    if units.len()>0 {line([( #addresses(en:true) )],font:latin-serif,size:10pt,pos:center)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {line(names(en:true),font:latin-serif,pos:center,sticky:true)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {line([( #addresses(en:true) )],font:latin-serif,size:10pt,pos:center)}
     if has(s("abstract-en")) {line([*Abstract:* #s("abstract-en")],font:latin-serif,size:10.5pt)}
     if meta.keywords_en_list.len()>0 {line([*Key words:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:10.5pt)}
   }

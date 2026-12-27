@@ -59,7 +59,7 @@
     field([关键词：],meta.keywords_list.join("；"))
     field([中图分类号：],g("classification"))
     if g("title_en")!=""{centered(g("title_en"),font:latin-sans,size:14pt,weight:"bold",gap:pitch)}
-    if authors.len()>0{centered(authors.map(a=>a.at("name_en",default:a.name)).join(h(1.2em)),font:latin-serif,size:11pt)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){centered(authors.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, "")).join(h(1.2em)),font:latin-serif,size:11pt)}
     if has("abstract-en"){field([Abstract: ],s("abstract-en"))}
     field([Keywords: ],meta.keywords_en_list.join("; "))
     if not meta.is_blind{

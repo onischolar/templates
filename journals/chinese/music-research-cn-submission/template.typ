@@ -105,10 +105,10 @@
     field([联系方式：],g("contact"))
     if has("acknowledgements"){field([致谢：],s("acknowledgements"))}
   }
-  if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
+  if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){
     set text(font:latin-serif,size:10pt,top-edge:10pt,bottom-edge:0pt)
     if g("title_en")!=""{full(g("title_en"),font:latin-serif,size:12pt,weight:"bold",where:center)}
-    if authors.len()>0{full(authors.map(a=>a.at("name_en",default:a.name)).join("　"),font:latin-serif,where:center)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){full(authors.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, "")).join("　"),font:latin-serif,where:center)}
     if has("abstract-en"){field([Abstract: ],s("abstract-en"))}
     if meta.keywords_en_list.len()>0{field([Keywords: ],meta.keywords_en_list.join("; "))}
   }

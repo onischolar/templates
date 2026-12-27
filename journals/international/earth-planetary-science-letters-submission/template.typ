@@ -40,13 +40,16 @@
       parbreak()
     }
   }
+  let spacing-style = get("spacing_style", default: "double")
+  let lead = if spacing-style == "normal" {5pt} else {15.6pt}
+  let space = if spacing-style == "normal" {8pt} else {18.6pt}
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 1in, numbering: "1", number-align: bottom + right)
   set text(font: latin-serif, size: 12pt, lang: "en", top-edge: 1em, bottom-edge: 0pt, hyphenate: false)
-  set par(first-line-indent: 0pt, leading: 15.6pt, spacing: 18.6pt, justify: false)
+  set par(first-line-indent: 0pt, leading: lead, spacing: space, justify: false)
   set heading(numbering: "1.1")
   show heading: set text(size: 12pt, weight: "bold")
-  show heading: set block(above: 24.6pt, below: 15.6pt, sticky: true)
+  show heading: set block(above: space + 6pt, below: lead, sticky: true)
   show heading: set par(first-line-indent: 0pt)
   show heading.where(level: 2): set text(size: 12pt, weight: "bold")
   show heading.where(level: 3): set text(size: 12pt, style: "italic")
@@ -57,15 +60,17 @@
   show raw: set par.line(numbering: none)
   show figure: set par.line(numbering: none)
   show footnote.entry: set par.line(numbering: none)
+  show footnote.entry: set text(size: 10pt) if spacing-style == "double-all"
+  show footnote.entry: set par(leading: 13pt, spacing: 13pt) if spacing-style == "double-all"
   set figure(numbering: "1", gap: 7pt)
   set figure.caption(separator: [. ])
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: image): set figure.caption(position: bottom)
-  show figure.caption: set par(first-line-indent:0pt, leading: 15.6pt, spacing: 15.6pt)
+  show figure.caption: set par(first-line-indent:0pt, leading: lead, spacing: lead)
   show figure.caption: it => block(width: 100%, sticky: it.position == top, align(left, it))
-  show figure: set block(above: 18.6pt, below: 18.6pt)
+  show figure: set block(above: space, below: space)
   set table(align: left + top, inset: (x: 4pt, y: 6pt))
-  show table.cell: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
+  show table.cell: set par(first-line-indent: 0pt, leading: if spacing-style == "double-all" {lead} else {4pt}, spacing: if spacing-style == "double-all" {lead} else {4pt}, justify: false)
   set math.equation(numbering: "(1)", number-align: right)
   show math.equation.where(block: true): set block(above: 12pt, below: 12pt)
   let title-line() = {
@@ -128,7 +133,13 @@
     if mode != "title-page" {
       if has("abstract") {
         heading(numbering: none)[Abstract]
-        if has("abstract") {slot("abstract"); parbreak()}
+        {
+          set heading(numbering: none)
+          show heading: set text(size: 12pt, weight: "bold")
+          show heading: set block(above: space, below: lead, sticky: true)
+          slot("abstract")
+          parbreak()
+        }
       }
       if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
       part("introduction", "Introduction")
@@ -145,7 +156,7 @@
       part("ai-disclosure", "Disclosure of AI Use")
       if has("bibliography") {
         heading(numbering:none)[References]
-        render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
+        render-bib(slots.bibliography, size: 12pt, leading: lead, entry-spacing: lead + 1pt)
       }
       part("tables", "Tables")
       part("figure-legends", "Figure Legends")

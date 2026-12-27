@@ -11,7 +11,15 @@
  let u(x)=x.at("affiliation_list",default:()).map(e=>e.name).join("；")
  let td=p("team").replace("；",";").split(";").map(x=>x.replace("｜","|").split("|"))
  let c(x,i)=x.at(i,default:"")
- let s(k)=slots.at(k,default:[])
+ let s(k) = {
+  let content = slots.at(k, default: [])
+  if content in (none, [], [ ], "") or k in ("bibliography", "bib_manual") { content }
+  else {
+   set block(spacing: 8pt)
+   set par(spacing: 23.2pt)
+   content
+  }
+ }
  show: oni-academic-defaults
   show std.heading: set text(size:12pt)
  set document(title:meta.title,author:a.map(n))

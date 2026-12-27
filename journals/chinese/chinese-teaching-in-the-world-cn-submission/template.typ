@@ -14,7 +14,7 @@
     let i=units.position(x=>x==u)
     if i!=none{str(i+1)}
   }).filter(x=>x!=none).dedup().join(",")
-  let author-line(en:false)=authors.map(a=>[
+  let author-line(en:false)=authors.filter(a=>not en or a.at("name_en",default:"") not in (none,"")).map(a=>[
     #if en{a.at("name_en",default:a.name)}else{a.name}#if units.len()>1 and mark(a)!=""{super(mark(a))}
   ]).join(h(1.4em))
   let unit-line(en:false)=units.enumerate().map(((i,u))=>[
@@ -78,15 +78,13 @@
     render-bib(s("bibliography"),size:9.5pt,leading:5pt,entry-spacing:4pt,hanging-indent:2em)
   }
   if has("appendix"){heading(numbering:none)[附录];s("appendix")}
-  if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0 or (not meta.is_blind and (g("author_bio")!="" or g("contact")!="" or has("acknowledgements"))){
+  if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or (not meta.is_blind and (g("author_bio")!="" or g("contact")!="" or has("acknowledgements"))){
     pagebreak(weak:true)
     set text(font:latin-serif,size:10.5pt,top-edge:10.5pt)
     set par(leading:5.5pt,spacing:5.5pt,first-line-indent:(amount:1em,all:true))
     if g("title_en")!=""{centered(g("title_en"),font:latin-serif,size:14pt,weight:"bold",gap:pitch)}
-    if authors.len()>0{
-      centered(author-line(en:true),font:latin-serif,size:11pt)
-      if units.len()>0{centered(unit-line(en:true),font:latin-serif,size:10pt)}
-    }
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){centered(author-line(en:true),font:latin-serif,size:11pt)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))){centered(unit-line(en:true),font:latin-serif,size:10pt)}
     if has("abstract-en"){[#strong[Abstract ]#s("abstract-en")];parbreak()}
     if meta.keywords_en_list.len()>0{[#strong[Keywords ]#meta.keywords_en_list.join(", ")];parbreak()}
     if not meta.is_blind{

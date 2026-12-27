@@ -41,12 +41,12 @@ To change a template first, put its folder in the `Templates` folder inside your
 
 ## Template categories
 
-5152 templates. Each category lists the citation style of every template and the guidelines it is based on.
+5176 templates. Each category lists the citation style of every template and the guidelines it is based on.
 
 | Category | Templates |
 |---|---:|
 | [Chinese journals](journals/chinese) | 1972 |
-| [International journals](journals/international) | 641 |
+| [International journals](journals/international) | 665 |
 | [Conferences](conferences) | 68 |
 | [Theses, mainland China](universities/theses-mainland-china) | 558 |
 | [Theses, other regions](universities/theses-worldwide) | 1084 |

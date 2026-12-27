@@ -11,7 +11,8 @@
   let authors=if signed {meta.authors}else{()}
   let affiliations=authors.map(a=>a.affiliation_list).flatten()
   let units=affiliations.map(u=>u.name).filter(present).dedup()
-  let byline(en:false)=authors.map(a=>{
+  let english-authors = authors.filter(a => present(a.at("name_en", default: "")))
+  let byline(en:false)=(if en { english-authors } else { authors }).map(a=>{
     let indices=a.affiliation_list.map(u=>u.name).filter(u=>u in units).dedup().map(u=>str(units.position(v=>v==u)+1))
     [#if en and present(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and indices.len()>0 {super(indices.join(","))}#if a.at("corresponding",default:false) {super("*")}]
   }).join(if en {", "}else{"，"})
@@ -37,10 +38,10 @@
   if present(field("classification")) or present(field("document_code")) {
     line([#if present(field("classification")) [中图分类号：#field("classification")]#if present(field("document_code")) [　文献标志码：#field("document_code")]],size:9pt)
   }
-  if present(field("title_en")) or present(slot("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if present(field("title_en")) or present(slot("abstract-en")) or meta.keywords_en_list.len()>0 or english-authors.len() > 0 {
     if present(field("title_en")) {line(field("title_en"),font:latin-serif,size:16pt,weight:"bold",pos:center,above:8pt,sticky:true)}
-    if authors.len()>0 {line(byline(en:true),font:latin-serif,pos:center,sticky:true)}
-    if units.len()>0 {line([( #addresses(en:true) )],font:latin-serif,size:10.5pt,pos:center)}
+    if english-authors.len() > 0 {line(byline(en:true),font:latin-serif,pos:center,sticky:true)}
+    if units.len()>0 and (english-authors.len() > 0 or affiliations.any(a => present(a.at("name_en", default: "")))) {line([( #addresses(en:true) )],font:latin-serif,size:10.5pt,pos:center)}
     if present(slot("abstract-en")) {line([*Abstract:* #slot("abstract-en")],font:latin-serif)}
     if meta.keywords_en_list.len()>0 {line([*Key words:* #meta.keywords_en_list.join("; ")],font:latin-serif)}
   }

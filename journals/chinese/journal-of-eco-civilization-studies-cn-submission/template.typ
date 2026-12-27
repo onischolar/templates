@@ -118,10 +118,10 @@
       line-row([参考文献],font:zh-strong,hold:true)
       {set par(justify:false);render-bib(section("bibliography"),size:10pt,leading:4pt,entry-spacing:4pt)}
     }
-    if ok(value("title_en")) or ok(section("abstract-en")) or meta.keywords_en_list.len()>0{
+    if ok(value("title_en")) or ok(section("abstract-en")) or meta.keywords_en_list.len()>0 or people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){
       if ok(value("title_en")){line-row(value("title_en"),font:latin-serif,size:14pt,weight:"bold",where:center,hold:true)}
       if people.len()>0{
-        line-row(people.map(a=>if ok(a.at("name_en",default:"")){a.name_en}else{a.name}).join(", "),font:latin-serif,size:11pt,where:center)
+        if people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {line-row(people.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, "")).join(", "),font:latin-serif,size:11pt,where:center)}
         if en-units.len()>0{line-row([(#en-units.join("; "))],font:latin-serif,size:10.5pt,where:center)}
       }
       if ok(section("abstract-en")){line-row([#strong[Abstract: ]#section("abstract-en")],font:latin-serif,size:11pt)}

@@ -139,12 +139,13 @@
   let translated-title=if en{m("title_zh")}else{m("title_en")}
   let translated-abstract=if en{s("abstract-zh")}else{s("abstract-en")}
   let translated-keywords=if en{m("keywords_zh")}else{meta.keywords_en_list.join(", ")}
-  if has(translated-title) or has(translated-abstract) or has(translated-keywords){
+  if has(translated-title) or has(translated-abstract) or has(translated-keywords) or (not en and au.any(oni-a => oni-a.at("name_en", default: "") not in (none, ""))){
     pagebreak(weak:true)
     let trans-font=if en{zh-kai}else{latin-serif}
     row(if en{oni-passage("zh-TW",translated-title)}else{translated-title},font:trans-font,size:if en{21pt}else{16pt},pos:center,below:18pt,sticky:true)
-    if au.len()>0{
-      row(au.map(a=>if en{a.name}else{let n=a.at("name_en",default:"");if has(n){n}else{a.name}}).join(if en{"　"}else{", "}),font:trans-font,size:13pt,pos:center,sticky:true)
+    if (en and au.len()>0) or (not en and au.any(oni-a => oni-a.at("name_en", default: "") not in (none, ""))){
+      let translated = if en {au.map(a=>a.name)} else {au.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, ""))}
+      row(translated.join(if en{"　"}else{", "}),font:trans-font,size:13pt,pos:center,sticky:true)
     }
     if has(translated-abstract){
       row(if en{[提　要]}else{[Abstract]},font:trans-font,size:12pt,pos:center,sticky:true)

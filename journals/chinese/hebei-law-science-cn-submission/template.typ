@@ -10,7 +10,8 @@
   let authors=if signed {meta.authors}else{()}
   let aff=authors.map(a=>a.affiliation_list).flatten()
   let units=aff.map(a=>a.name).filter(present).dedup()
-  let names(en:false)=authors.map(a=>{
+  let english-authors = authors.filter(a => present(a.at("name_en", default: "")))
+  let names(en:false)=(if en { english-authors } else { authors }).map(a=>{
     let nums=a.affiliation_list.map(u=>u.name).filter(u=>u in units).dedup().map(n=>str(units.position(x=>x==n)+1))
     [#if en and present(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and nums.len()>0 {super(nums.join(","))}]
   }).join(if en {", "}else{[，]})
@@ -45,10 +46,10 @@
   if present(slot("abstract")) {line([*摘要：*#slot("abstract")],size:11pt,font:zh-kai)}
   if meta.keywords_list.len()>0 {line([*关键词：*#meta.keywords_list.join("；")],size:11pt,font:zh-kai)}
   if present(field("classification")) {line([*中图分类号：*#field("classification")],size:10.5pt)}
-  if present(field("title_en")) or present(slot("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if present(field("title_en")) or present(slot("abstract-en")) or meta.keywords_en_list.len()>0 or english-authors.len() > 0 {
     if present(field("title_en")) {line(field("title_en"),size:16pt,font:latin-serif,weight:"bold",pos:center,above:8pt,sticky:true)}
-    if authors.len()>0 {line(names(en:true),font:latin-serif,pos:center,sticky:true)}
-    if units.len()>0 {line([( #addresses(en:true) )],size:11pt,font:latin-serif,pos:center)}
+    if english-authors.len() > 0 {line(names(en:true),font:latin-serif,pos:center,sticky:true)}
+    if units.len()>0 and (english-authors.len() > 0 or aff.any(a => present(a.at("name_en", default: "")))) {line([( #addresses(en:true) )],size:11pt,font:latin-serif,pos:center)}
     if present(slot("abstract-en")) {line([*Abstract:* #slot("abstract-en")],font:latin-serif,size:11pt)}
     if meta.keywords_en_list.len()>0 {line([*Keywords:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:11pt)}
   }

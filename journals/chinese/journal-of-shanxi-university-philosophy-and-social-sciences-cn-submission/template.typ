@@ -29,7 +29,7 @@
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:where==left)
     align(where,c)
   })
-  let names(en:false)=authors.map(a=>{
+  let names(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     if en and has(a.at("name_en",default:"")){a.name_en}else{a.name}
     let ids=a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u in units).dedup()
     if units.len()>1 and ids.len()>0{super(ids.map(u=>str(units.position(x=>x==u)+1)).join(","))}
@@ -69,10 +69,10 @@
       if has(field("document_code")){h(2em);[文献标志码：#field("document_code")]}
     },size:10.5pt)
   }
-  if has(field("title_en")) or has(part("abstract-en")) or meta.keywords_en_list.len()>0{
+  if has(field("title_en")) or has(part("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if has(field("title_en")){line-item(field("title_en"),size:14pt,face:latin-serif,weight:"bold",where:center,sticky:true)}
     if authors.len()>0{
-      line-item(names(en:true),size:11pt,face:latin-serif,where:center,sticky:true)
+      if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {line-item(names(en:true),size:11pt,face:latin-serif,where:center,sticky:true)}
       let a=organizations(en:true)
       if has(a){line-item(a,size:10.5pt,face:latin-serif,where:center,sticky:has(part("abstract-en")))}
     }

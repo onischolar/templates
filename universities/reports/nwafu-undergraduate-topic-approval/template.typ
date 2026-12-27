@@ -61,9 +61,17 @@
   table.cell(breakable:true,block(width:100%,breakable:true)[
    #pad(x:5.4pt,top:5.5pt,block(breakable:true)[
    #block(above:0pt,below:0pt,sticky:true,tx([立题理由（立题背景、目的和意义，不少于300字）]))
-   #slots.body
+   #{
+     set par(spacing: 7.6pt)
+     set block(spacing: 8pt)
+     slots.body
+    }
    #if (slots.bibliography not in (none,[])) {block(sticky:true,[参考文献]);render-bib(slots.at("bib_manual", default: none), leading: 3.6pt, entry-spacing: 3.6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)}}
-   #if "appendix" in slots {slots.appendix}
+   #if "appendix" in slots {
+     set par(spacing: 7.6pt)
+     set block(spacing: 8pt)
+     slots.appendix
+    }
    ])
    #v(1fr)
    #pad(left:170.4pt,sig([指导教师签名：]))

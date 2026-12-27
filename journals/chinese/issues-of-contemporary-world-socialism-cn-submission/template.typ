@@ -76,9 +76,9 @@
   if nonempty(item("appendix")){heading(numbering:none)[附录];item("appendix")}
   if not meta.is_blind and nonempty(item("acknowledgements")){heading(numbering:none)[致谢];item("acknowledgements")}
   if nonempty(item("bib_manual")){lineblock([补充参考文献],font:zh-strong,keep:true);item("bib_manual")}
-  if nonempty(val("title_en")) or nonempty(item("abstract-en")) or meta.keywords_en_list.len()>0{
+  if nonempty(val("title_en")) or nonempty(item("abstract-en")) or meta.keywords_en_list.len()>0 or writers.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){
     if nonempty(val("title_en")){lineblock(val("title_en"),font:latin-serif,size:14pt,w:"bold",pos:center,keep:writers.len()>0)}
-    if writers.len()>0{lineblock(writers.map(a=>if nonempty(a.at("name_en",default:"")){a.name_en}else{a.name}).join(", "),font:latin-serif,pos:center)}
+    if writers.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")){lineblock(writers.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, "")).join(", "),font:latin-serif,pos:center)}
     if nonempty(item("abstract-en")){lineblock([#strong[Abstract: ]#item("abstract-en")],font:latin-serif)}
     if meta.keywords_en_list.len()>0{lineblock([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],font:latin-serif)}
   }

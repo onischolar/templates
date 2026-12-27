@@ -2,7 +2,15 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:),slots: (:))={
   let m(k)=meta.at(k,default:none)
-  let s(k)=slots.at(k,default:[])
+  let s(k) = {
+  let content = slots.at(k, default: [])
+  if content in (none, [], [ ], "") or k in ("bibliography", "bib_manual") { content }
+  else {
+   set block(spacing: 8pt)
+   set par(spacing: 11.8pt)
+   content
+  }
+ }
   let has(x)=x not in ([],[ ],none,"")
   let blind=m("is_blind")==true
   let nm=if blind or m("authors")==none{()}else{m("authors").map(a=>a.at("name",default:"")).filter(x=>x!="")}

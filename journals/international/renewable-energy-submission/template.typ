@@ -34,12 +34,15 @@
         if has(x.at("email", default:"")) {
           block(width:100%,x.email)
         }
+        if g("include_orcid",d:false) and has(x.at("orcid",default:"")) {
+          block(width:100%,text(size:11pt,[#x.name: #x.orcid]))
+        }
       }
     }
   }
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center)
   set text(font:latin-serif,size:12pt,top-edge:.85em,bottom-edge:-.15em)
-  set par(leading:if g("double_spacing",d:false){15.6pt}else{9pt},spacing:if g("double_spacing",d:false){15.6pt}else{8pt},justify:false,first-line-indent:0pt)
+  set par(leading:if g("double_spacing",d:false){15.6pt}else if g("review_spacing",d:false){8.7pt}else{9pt},spacing:if g("double_spacing",d:false){15.6pt}else if g("review_spacing",d:false){8.7pt}else{8pt},justify:false,first-line-indent:0pt)
   set heading(numbering:"1.1")
   show heading:set text(size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
@@ -68,7 +71,14 @@
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
     }
     if not meta.is_blind{contact()}
-    sec("abstract",[Abstract])
+    let structured-abstract = (("abstract-background",[Background]),("abstract-aim",[Aim]),("abstract-methods",[Methods]),("abstract-key-results",[Key Results]),("abstract-conclusions",[Conclusions]))
+    if (g("abstract_format",d:"standard") == "structured" and has(s("abstract"))) or structured-abstract.any(x=>has(s(x.first()))) {
+      heading(numbering:none,outlined:false,level:1,[Abstract])
+      for (k,label) in structured-abstract {
+        if has(s(k)) {block(width:100%,below:4pt,[#strong(label): #s(k)])}
+      }
+      if has(s("abstract")) {s("abstract")}
+    } else {sec("abstract",[Abstract])}
     if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
     if has(g("word_count")){block(width:100%,text(size:10pt,[Word count: #g("word_count")]))}
     s("body")
@@ -112,5 +122,9 @@
   if part=="supplement" or (part=="preview" and has(s("supplementary"))) {
     if part=="preview"{pagebreak(weak:true)}
     sec("supplementary",[Supplementary material])
+  }
+  if not meta.is_blind and (part=="biographies" or (part=="preview" and has(s("author-biographies")))) {
+    if part=="preview" {pagebreak(weak:true)}
+    sec("author-biographies",[Author biographies])
   }
 }

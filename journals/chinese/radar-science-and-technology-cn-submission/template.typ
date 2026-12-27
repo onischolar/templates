@@ -11,7 +11,7 @@
   let authors=if named {meta.authors}else{()}
   let aff=authors.map(a=>a.affiliation_list).flatten()
   let units=aff.map(u=>u.name).filter(has).dedup()
-  let names(en:false)=authors.map(a=>{
+  let names(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ix=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(v=>v==n)+1))
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if ix.len()>0 and units.len()>1 {super(ix.join(","))}]
   }).join(if en {", "}else{"，"})
@@ -35,8 +35,8 @@
   if meta.keywords_list.len()>0 {row([#strong[关键词：]#meta.keywords_list.join("；")],size:10.5pt)}
   if has(m("classification")) {row([中图分类号：#m("classification")],size:10.5pt)}
   if has(m("title_en")) {row(m("title_en"),size:16pt,font:latin-serif,weight:"bold",where:center,sticky:true)}
-  if authors.len()>0 {row(names(en:true),font:latin-serif,where:center)}
-  if units.len()>0 {row([(#locations(en:true))],size:10.5pt,font:latin-serif,where:center)}
+  if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(names(en:true),font:latin-serif,where:center)}
+  if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row([(#locations(en:true))],size:10.5pt,font:latin-serif,where:center)}
   if has(s("abstract-en")) {row([#strong[Abstract: ]#s("abstract-en")],size:10.5pt,font:latin-serif)}
   if meta.keywords_en_list.len()>0 {row([#strong[Key words: ]#meta.keywords_en_list.join("; ")],size:10.5pt,font:latin-serif)}
   if named and has(m("funding")) {

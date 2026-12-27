@@ -18,7 +18,14 @@
  let unit(x)=x.at("affiliation_list",default:()).map(e=>e.name).join("；")
  let g(k)={let x=meta.at(k,default:"");if x==none{""}else{str(x)}}
  let p(k)=if blind{""}else{g(k)}
- let s(k)=slots.at(k,default:[])
+ let s(k) = {
+  let content = slots.at(k, default: [])
+  if content in (none, [], [ ], "") or k in ("bibliography", "bib_manual") { content }
+  else {
+   set block(spacing: 8pt)
+   content
+  }
+ }
  let split(x)=x.replace("｜","|").split("|")
  let ld=split(p("leader"))
  let td=p("team").replace("；",";").split(";").map(split)

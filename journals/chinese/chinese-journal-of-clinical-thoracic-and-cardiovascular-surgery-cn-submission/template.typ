@@ -9,7 +9,7 @@
   let authors=if signed {meta.authors}else{()}
   let all=authors.map(a=>a.affiliation_list).flatten()
   let units=all.map(u=>u.name).filter(good).dedup()
-  let byline(en:false)=authors.map(a=>{
+  let byline(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ids=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(v=>v==n)+1))
     [#if en and good(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and ids.len()>0 {super(ids.join(","))}]
   }).join(if en {", "}else{[　]})
@@ -53,10 +53,10 @@
   }
   if good(s("abstract")) {row([#text(font:zh-strong)[〖摘要〗]　#s("abstract")],size:11pt)}
   if meta.keywords_list.len()>0 {row([#text(font:zh-strong)[〖关键词〗]　#meta.keywords_list.join("；")],size:11pt)}
-  if good(m("title_en")) or good(s("abstract-en")) or meta.keywords_en_list.len()>0 {
+  if good(m("title_en")) or good(s("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if good(m("title_en")) {row(m("title_en"),font:latin-serif,size:15pt,weight:"bold",pos:center,above:8pt,sticky:true)}
-    if authors.len()>0 {row(byline(en:true),font:latin-serif,pos:center,size:11pt,sticky:true)}
-    if units.len()>0 {row(address(en:true),font:latin-serif,pos:center,size:10.5pt)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(byline(en:true),font:latin-serif,pos:center,size:11pt,sticky:true)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row(address(en:true),font:latin-serif,pos:center,size:10.5pt)}
     if signed and good(contact(en:true)) {row([Corresponding author: #contact(en:true)],font:latin-serif,size:10.5pt)}
     if good(s("abstract-en")) {row([*〖Abstract〗*　#s("abstract-en")],font:latin-serif,size:11pt)}
     if meta.keywords_en_list.len()>0 {row([*〖Keywords〗*　#meta.keywords_en_list.join("; ")],font:latin-serif,size:11pt)}

@@ -12,7 +12,7 @@
   let people=if named {meta.authors}else{()}
   let aff=people.map(a=>a.affiliation_list).flatten()
   let units=aff.map(a=>a.name).filter(has).dedup()
-  let names(en:false)=people.map(a=>{
+  let names(en:false)=people.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let idx=a.affiliation_list.map(u=>u.name).filter(x=>x in units).dedup().map(x=>str(units.position(y=>y==x)+1))
     let cor=a.at("corresponding",default:false)
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if idx.len()>0 or cor {super([#idx.join(",")#if cor {text("*")}])}]
@@ -44,11 +44,11 @@
     }
     if has(slot("abstract")) {row([#strong[［摘要］] #slot("abstract")])}
     if meta.keywords_list.len()>0 {row([#strong[［关键词］] #meta.keywords_list.join("；")])}
-    let english=has(field("title_en")) or has(slot("abstract-en")) or meta.keywords_en_list.len()>0 or (named and has(field("funding_en")))
+    let english=has(field("title_en")) or has(slot("abstract-en")) or meta.keywords_en_list.len()>0 or people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or (named and has(field("funding_en")))
     if english {
       if has(field("title_en")) {row(field("title_en"),font:latin-serif,size:13pt,weight:"bold",above:7pt,sticky:true)}
-      if people.len()>0 {row(names(en:true),font:latin-serif,size:10pt,sticky:true)}
-      if units.len()>0 {row(addresses(en:true),font:latin-serif,size:9pt)}
+      if people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(names(en:true),font:latin-serif,size:10pt,sticky:true)}
+      if units.len()>0 and (people.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or people.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {row(addresses(en:true),font:latin-serif,size:9pt)}
       if named and has(field("funding_en")) {row([#strong[ACKNOWLEDGMENTS ]#field("funding_en")],font:latin-serif,size:9pt)}
       if has(slot("abstract-en")) {row([#strong[[Abstract]] #slot("abstract-en")],font:latin-serif)}
       if meta.keywords_en_list.len()>0 {row([#strong[[Keywords]] #meta.keywords_en_list.join("; ")],font:latin-serif)}

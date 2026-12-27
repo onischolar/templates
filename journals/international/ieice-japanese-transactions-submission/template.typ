@@ -10,9 +10,10 @@
   let units(x) = x.at("affiliation_list", default: ()).filter(u => has(u.name))
   let orgs = authors.map(units).flatten().dedup(key: u => u.name)
   let indexes(x) = units(x).map(u => str(orgs.position(t => t.name == u.name) + 1)).join(",")
-  let english(x) = if has(x.at("name_en", default: "")) { x.name_en } else { x.name }
+  let english(x) = x.at("name_en", default: "")
+  let en-authors = authors.filter(x => has(english(x)))
   let localnames = authors.map(x => [#x.name#if has(indexes(x)){super(indexes(x))}]).join([　])
-  let englishnames = authors.map(x => [#english(x)#if has(indexes(x)){super(indexes(x))}]).join(", ")
+  let englishnames = en-authors.map(x => [#english(x)#if has(indexes(x)){super(indexes(x))}]).join(", ")
   let centered(z, content, bold: false, above: 0pt, below: 0pt, face: zh-serif) = block(width: 100%, above: above, below: below, align(center, text(font: face, size: z, weight: if bold {"bold"}else{"regular"}, content)))
   let named-units(size) = {
     if authors.len() > 0 {
@@ -36,7 +37,7 @@
     if has(content) {block(width: 100%, above: 5pt, below: 5pt, text(size: z, [#strong(label) #content]))}
   }
   let keys(label, z, english-only: false) = {
-    let words = if english-only and has(v("keywords_en")) {v("keywords_en")} else {meta.keywords_list.join(", ")}
+    let words = if english-only {v("keywords_en")} else {meta.keywords_list.join(", ")}
     if has(words) {para(label, z, words)}
   }
   let section(k, label) = {
@@ -77,13 +78,13 @@
   show table.cell: set par(first-line-indent: 0pt, spacing: 3pt, leading: 3pt)
   show footnote.entry: set text(size: 7.5pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 2pt)
-  if has(meta.title) or has(v("title_en")) or authors.len() > 0 or has(s("abstract")) or has(s("abstract-en")) or meta.keywords_list.len()>0 or has(v("correspondence")) or has(s("contact-details")) {
+  if has(meta.title) or has(v("title_en")) or authors.len() > 0 or has(s("abstract")) or has(s("abstract-en")) or meta.keywords_list.len()>0 or has(v("keywords_en")) or has(v("correspondence")) or has(s("contact-details")) {
     place(top, scope: "parent", float: true, {
       set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
       if has(meta.title){centered(13pt,meta.title,bold:true,below:6pt)}
       if authors.len()>0 {centered(10.5pt,localnames,below:9pt)}
       if has(v("title_en")){centered(11pt,v("title_en"),face:latin-serif,below:6pt)}
-      if authors.len()>0 {centered(10pt,englishnames,face:latin-serif,below:8pt)}
+      if en-authors.len()>0 {centered(10pt,englishnames,face:latin-serif,above:5pt,below:8pt)}
       para([あらまし],8pt,s("abstract"))
       keys([キーワード],8pt)
     })

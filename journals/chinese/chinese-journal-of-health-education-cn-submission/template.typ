@@ -11,9 +11,9 @@
   let authors=if named {meta.authors}else{()}
   let affiliations=authors.map(a=>a.affiliation_list).flatten()
   let units=affiliations.map(a=>a.name).filter(has).dedup()
-  let names(en:false)=authors.map(a=>if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}).join(if en {", "}else{"，"})
+  let names(en:false)=authors.filter(a=>not en or a.at("name_en",default:"") not in (none,"")).map(a=>if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}).join(if en {", "}else{"，"})
   let first-en=if authors.len()>0 {
-    authors.first().affiliation_list.map(x=>if has(x.at("name_en",default:"")) {x.name_en}else{x.name}).filter(has).join("; ")
+    authors.first().affiliation_list.map(x=>x.at("name_en",default:"")).filter(has).join("; ")
   }else{""}
   let survey=field("article_type")=="survey"
   set document(title:meta.title,author:authors.map(a=>a.name))
@@ -31,9 +31,9 @@
   if meta.keywords_list.len()>0 {row([#strong[〖关键词〗] #meta.keywords_list.join("；")])}
   // The journal's survey manuscripts print only the English title.
   if has(field("title_en")) {row(field("title_en"),font:latin-serif,size:14pt,weight:"bold",above:8pt,sticky:true)}
-  if not survey and (has(field("title_en")) or has(slot("abstract-en")) or meta.keywords_en_list.len()>0) {
+  if not survey and (has(field("title_en")) or has(slot("abstract-en")) or meta.keywords_en_list.len()>0 or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, ""))) {
     if authors.len()>0 {
-      row([#names(en:true)#if has(first-en) {[. #first-en]}],font:latin-serif,size:10.5pt,sticky:true)
+      if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or has(first-en) {row([#names(en:true)#if has(first-en) {if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {[. ]};first-en}],font:latin-serif,size:10.5pt,sticky:true)}
     }
     if has(slot("abstract-en")) {row([#strong[Abstract:] #slot("abstract-en")],font:latin-serif)}
     if meta.keywords_en_list.len()>0 {row([#strong[Key words:] #meta.keywords_en_list.join("; ")],font:latin-serif)}

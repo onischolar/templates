@@ -83,11 +83,14 @@
   let other-title=if uk{p("title_en")}else{p("title_uk")}
   let other-summary=if uk{s("abstract-en")}else{s("abstract-uk")}
   let other-keys=if uk{meta.keywords_en_list.join("; ")}else{p("keywords_uk")}
-  if has(other-title) or has(other-summary) or has(other-keys){
+  if has(other-title) or has(other-summary) or has(other-keys) or (uk and people.any(oni-a => oni-a.at("name_en", default: "") not in (none, ""))){
     block(width:100%,above:16pt,below:10pt,{
       set text(lang:if uk{"en"}else{"uk"})
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
-      if people.len()>0{line(emph(people.map(a=>if uk and has(a.at("name_en",default:"")){a.name_en}else{a.name}).join(", ")))}
+      if (uk and people.any(oni-a => oni-a.at("name_en", default: "") not in (none, ""))) or (not uk and people.len()>0) {
+        let translated = if uk {people.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, ""))} else {people.map(a=>a.name)}
+        line(emph(translated.join(", ")))
+      }
       if has(other-title){block(sticky:has(other-summary),text(size:12pt,weight:"bold",upper(other-title)))}
       abstract-body(other-summary,tr([Abstract.],[Резюме.]),other-keys,tr([Keywords:],[Ключові слова:]),if uk{"en"}else{"uk"})
     })

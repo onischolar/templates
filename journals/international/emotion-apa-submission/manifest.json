@@ -1,0 +1,124 @@
+{
+  "id": "emotion-apa-submission",
+  "name": {
+    "zh": "情绪／心理学评论投稿稿",
+    "en": "Emotion / Psychological Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于《情绪》（Emotion）和《心理学评论》（Psychological Review）的 APA 7 研究论文投稿，可选匿名主稿及独立投稿信、题名页。",
+    "en": "For Emotion and Psychological Review submissions in APA 7, with optional masked manuscript and separate cover and title pages."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Emotion author guidelines (accessed 2026-12-27)",
+    "url": "https://www.apa.org/pubs/journals/emo/submit"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover",
+        "abstract",
+        "masked"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "具名普通投稿",
+          "en": "Named manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Named review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        },
+        "masked": {
+          "zh": "匿名主稿",
+          "en": "Masked manuscript"
+        }
+      },
+      "description": "Normal review is named. Select Masked manuscript and a separate Named title page for optional masked review.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the actual manuscript word count if required."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "cover-letter",
+    "constraints-on-generality",
+    "transparency-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

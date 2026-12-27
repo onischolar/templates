@@ -57,12 +57,12 @@
         field([#text(font: zh-strong)[#l]#val(k)], size: 9pt, offset: 7mm)
       }
     }
-    if valid(val("title_en")) or valid(section("abstract-en")) or meta.keywords_en_list.len() > 0 {
+    if valid(val("title_en")) or valid(section("abstract-en")) or meta.keywords_en_list.len() > 0 or persons.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
       if valid(val("title_en")) {
         field(val("title_en"), size: 14pt, face: latin-serif, weight: "bold", align-to: center, sticky: true)
       }
       if persons.len() > 0 {
-        field(persons.map(a => if valid(a.at("name_en", default: "")) { a.name_en } else { a.name }).join(", "), face: latin-serif, align-to: center, sticky: true)
+        if persons.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {field(persons.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, "")).join(", "), face: latin-serif, align-to: center, sticky: true)}
         let en-orgs = institutions.map(a => a.at("name_en", default: "")).filter(valid).dedup()
         if en-orgs.len() > 0 { field(en-orgs.join("; "), face: latin-serif, align-to: center) }
       }

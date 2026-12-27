@@ -99,10 +99,10 @@
     line-row(m("title_en"), font: latin-serif, size: 15pt, weight: "bold", where: center, above: 10pt, below: 6pt, sticky: true)
   }
   if named {
-    let english-names = people.map(a => if has(a.at("name_en", default: "")) { a.name_en } else { a.name }).filter(has)
-    let english-units = people.map(a => a.affiliation_list).flatten().map(u => if has(u.at("name_en", default: "")) { u.name_en } else { u.name }).filter(has).dedup()
+    let english-names = people.map(oni-a => oni-a.at("name_en", default: "")).filter(oni-name => oni-name not in (none, ""))
+    let english-units = people.map(a => a.affiliation_list).flatten().map(u => u.at("name_en", default: "")).filter(has).dedup()
     if english-names.len() > 0 or english-units.len() > 0 {
-      line-row([#english-names.join(", ")#if english-units.len() > 0 { [ (#english-units.join("; "))] }], size: 10.5pt, font: latin-serif, where: center, below: 7pt, sticky: true)
+      line-row([ #if english-names.len()>0 {english-names.join(", ")}#if english-units.len() > 0 { [ (#english-units.join("; "))] }], size: 10.5pt, font: latin-serif, where: center, below: 7pt, sticky: true)
     }
   }
   if has(s("abstract-en")) { line-row([#strong[Abstract: ]#s("abstract-en")], font: latin-serif, indent: 2em) }

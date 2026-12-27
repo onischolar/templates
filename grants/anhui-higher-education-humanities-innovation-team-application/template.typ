@@ -17,7 +17,15 @@
  let g(k)={let v=meta.at(k,default:"");if v==none{""}else{str(v)}}
  let p(k)=if blind{""}else{g(k)}
  let u(x)=x.at("affiliation_list",default:()).map(e=>e.name).join("；")
- let s(k)=slots.at(k,default:[])
+ let s(k) = {
+  let content = slots.at(k, default: [])
+  if content in (none, [], [ ], "") or k in ("bibliography", "bib_manual") { content }
+  else {
+   set block(spacing: 8pt)
+   set par(spacing: 12pt)
+   content
+  }
+ }
  let split(x)=x.replace("｜","|").split("|")
  let rows(x)=x.replace("；",";").split(";").filter(v=>v!="").map(split)
  let c(x,i)=x.at(i,default:"")

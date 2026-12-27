@@ -13,7 +13,7 @@
   let units=raw-units.dedup(key:u=>u.name)
   let numbers(a)=a.affiliation_list.filter(u=>has(u.name)).map(u=>str(units.position(x=>x.name==u.name)+1)).dedup()
   let unit-en(u)=raw-units.find(x=>x.name==u.name and has(x.at("name_en",default:"")))
-  let names(en:false)=authors.map(a=>[
+  let names(en:false)=authors.filter(a=>not en or has(a.at("name_en",default:""))).map(a=>[
     #if en and has(a.at("name_en",default:"")){a.name_en}else{a.name}
     #if units.len()>1 and numbers(a).len()>0{super(numbers(a).join(","))}
   ]).join(if en{[, ]}else{[　]})

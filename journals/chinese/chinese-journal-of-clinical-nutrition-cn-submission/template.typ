@@ -12,7 +12,7 @@
   let authors=if signed {meta.authors}else{()}
   let all-affiliations=authors.map(a=>a.affiliation_list).flatten()
   let units=all-affiliations.map(u=>u.name).filter(has).dedup()
-  let byline(en:false)=authors.map(a=>{
+  let byline(en:false)=authors.filter(a => not en or a.at("name_en", default: "") not in (none, "")).map(a=>{
     let ns=a.affiliation_list.map(u=>u.name).filter(n=>n in units).dedup().map(n=>str(units.position(x=>x==n)+1))
     [#if en and has(a.at("name_en",default:"")) {a.name_en}else{a.name}#if units.len()>1 and ns.len()>0 {super(ns.join(","))}]
   }).join(if en {", "}else{[　]})
@@ -49,10 +49,10 @@
   if meta.keywords_list.len()>0 {line([*关键词：*#meta.keywords_list.join("；")])}
   if signed and has(m("funding")) {line([基金项目：#m("funding")],size:10.5pt)}
   if has(m("trial_registration")) {line([临床试验注册：#m("trial_registration")],size:10.5pt)}
-  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or (signed and has(m("funding_en"))) or has(m("trial_registration_en")) {
+  if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 or (signed and has(m("funding_en"))) or has(m("trial_registration_en")) or authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {
     if has(m("title_en")) {line(m("title_en"),size:15pt,font:latin-serif,weight:"bold",above:8pt,sticky:true)}
-    if authors.len()>0 {line(byline(en:true),font:latin-serif,sticky:true)}
-    if units.len()>0 {line(affiliations(en:true),font:latin-serif,size:10.5pt)}
+    if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {line(byline(en:true),font:latin-serif,sticky:true)}
+    if units.len()>0 and (authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) or authors.any(oni-a => oni-a.at("affiliation_list", default: ()).any(oni-u => oni-u.at("name_en", default: "") not in (none, "")))) {line(affiliations(en:true),font:latin-serif,size:10.5pt)}
     if signed and has(contact(en:true)) {line([Corresponding author: #contact(en:true)],font:latin-serif,size:10.5pt)}
     if has(s("abstract-en")) {line([*Abstract:* #s("abstract-en")],font:latin-serif)}
     if meta.keywords_en_list.len()>0 {line([*Key words:* #meta.keywords_en_list.join("; ")],font:latin-serif)}
