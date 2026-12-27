@@ -9,7 +9,7 @@
   let h(t)=block(above:10pt,below:5pt,sticky:true,width:100%,text(weight:"bold",t))
   set heading(numbering:"1.1")
   show heading:set block(above:9pt,below:5pt,sticky:true)
-  show heading:set text(weight:"bold")
+  show heading:set text(size:11pt,weight:"bold")
   set figure(gap:6pt)
   show figure.caption:set block(width:100%,sticky:true)
   show figure.where(kind:table):set figure.caption(position:top)

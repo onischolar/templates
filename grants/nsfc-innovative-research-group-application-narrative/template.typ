@@ -55,6 +55,7 @@
   set text(font:zh-kai+latin-serif,lang:"zh",size:14pt,top-edge:14pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:28pt,all:true),leading:8pt,spacing:8pt,justify:true)
   set heading(numbering:"1.1")
+  show std.heading: set text(size:14pt)
   show heading: it=>block(sticky:true,above:6pt,below:6pt,text(weight:"bold",it.body))
   show figure.where(kind:image): it=>context {
     let gap=text.size+par.leading

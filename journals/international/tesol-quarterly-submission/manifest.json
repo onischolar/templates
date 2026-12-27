@@ -1,0 +1,138 @@
+{
+  "id": "tesol-quarterly-submission",
+  "name": {
+    "zh": "TESOL季刊投稿稿",
+    "en": "TESOL Quarterly Manuscript"
+  },
+  "description": {
+    "zh": "适用于TESOL季刊研究论文投稿，包含所需独立文件。",
+    "en": "For research article submissions to TESOL Quarterly and accompanying files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "TESOL Quarterly current author instructions (accessed 2026-12-27)",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15457249/homepage/ForAuthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover",
+        "abstract",
+        "appendix",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Named review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        }
+      },
+      "description": "Initial: anonymous main and named title; select Separate appendix, figures or tables when uploaded alone.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the actual manuscript word count if required."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "cover-letter",
+    "figures",
+    "tables",
+    "permissions",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter",
+      "permissions",
+      "trial-registration"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -75,6 +75,7 @@
   set text(font:zh-kai,lang:"zh",size:14pt,top-edge:1em,bottom-edge:0pt,fill:black,overhang:false)
   set par(leading:8pt,spacing:8pt,justify:true,first-line-indent:(amount:2em,all:true))
   set heading(numbering:"1.1")
+  show std.heading: set text(size:14pt)
   show heading: it => block(sticky:true,above:8pt,below:8pt,text(weight:"bold",it.body))
   show figure: set block(above:1.4em,below:1.4em)
   align(center,text(size:16pt,weight:"bold","报告正文（2026版）"))

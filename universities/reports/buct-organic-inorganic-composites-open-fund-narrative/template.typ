@@ -9,6 +9,7 @@
   set text(font:zh-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"zh",overhang:false)
   set par(leading:6pt,spacing:6pt,first-line-indent:0pt,justify:true)
   set heading(numbering:none)
+  show std.heading: set text(size:12pt)
   show heading:set block(sticky:true)
   show raw.where(block:true):oni-raw-block
   show figure.where(kind:table):set figure.caption(position:top)

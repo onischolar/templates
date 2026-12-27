@@ -13,6 +13,7 @@
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt,overhang:false)
   set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
   set heading(numbering:none)
+  show std.heading: set text(size:12pt)
   show heading:set block(sticky:true)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)

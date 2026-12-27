@@ -1,0 +1,79 @@
+{
+  "id": "ksce-korean-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "韩国土木学会国文论文集投稿稿",
+    "en": "KSCE Korean Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于韩国土木学会国文论文集的单栏审稿版，含英韩摘要及研究领域。",
+    "en": "Korean KSCE Journal of Civil and Environmental Engineering Research single-column review manuscript."
+  },
+  "lang": "ko-KR",
+  "reference": {
+    "label": "KSCE official submission HWP, current author instructions",
+    "url": "https://www.ksce.or.kr/pages_submission/submission_guide.vm"
+  },
+  "citationStyle": "american-society-of-civil-engineers",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-biographies",
+    "contact-details"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English article title."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords separated by commas."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author name and email."
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Research field"
+      },
+      "description": "Enter the research area, e.g. Hydraulics."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "received",
+      "revised",
+      "accepted"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-biographies",
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

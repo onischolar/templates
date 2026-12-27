@@ -18,6 +18,7 @@
   set par(leading:6pt,spacing:6pt,first-line-indent:0pt,justify:false)
   set table(align:left+top)
   show heading:set block(above:6pt,below:6pt,sticky:true)
+  show heading: set text(size:12pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
   show figure.where(kind:table):it=>context {

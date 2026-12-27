@@ -46,6 +46,7 @@
 #let unit-pledge="本单位完全了解重庆市教育科学规划领导小组办公室有关管理规定，完全意识到本声明的法律后果由本单位承担；保证课题负责人之申报书所填写内容完全属实，无意识形态方面问题；课题负责人和参加者的政治素质和业务能力适合承担该课题研究工作；能够提供完成课题所需的时间、经费和条件，同意承担课题的管理职责和信誉保证。"
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
+  show std.heading: set text(size:12pt)
  let n=not meta.is_blind
  let m(k)=meta.at(k,default:"")
  let p(k)=if n {m(k)}else {""}

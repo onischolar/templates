@@ -27,7 +27,11 @@
        if units.len()>0{linebreak();units.join("; ")}
      })
    }
-   s("cover-roles")
+   {
+     show heading: set text(size:11.5pt,weight:"bold",style:"italic")
+     show heading.where(level:3): set text(weight:"regular")
+     s("cover-roles")
+   }
  }
  pagebreak()
  let section(t,c)={

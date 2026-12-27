@@ -83,7 +83,7 @@
   set heading(numbering:"1.1")
   show heading: hd=>context {
     let n=if hd.numbering==none {[]}else{[#numbering(hd.numbering,..counter(heading).at(hd.location()))#h(.4em)]}
-    block(sticky:true,above:9pt,below:9pt,plain(n+hd.body))
+    block(sticky:true,above:9pt,below:9pt,plain(text(size:12pt,n+hd.body)))
   }
   show figure.where(kind:image): f=>context {
     if f.placement==none {block(above:9pt,below:9pt,f)}

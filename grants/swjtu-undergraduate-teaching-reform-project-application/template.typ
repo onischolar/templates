@@ -34,6 +34,7 @@
   set par(leading:9pt,spacing:9pt,justify:true,first-line-indent:0pt)
   set heading(numbering:"1.1")
   show heading:set block(sticky:true,above:9pt,below:9pt)
+  show heading: set text(size:12pt)
   show figure:set block(above:21pt,below:21pt)
   show figure.where(kind:table):set figure.caption(position:top)
   set figure(gap:6pt)
@@ -71,6 +72,7 @@
     counter(page).update(1)
     {
       set text(size:10.5pt,top-edge:10.5pt)
+      show heading: set text(size:10.5pt)
       table(columns:(65pt,1fr,59pt,1fr,65pt,1fr),
         [姓 名],name(lead),[性别],dates.at(0,default:""),[出生年月],dates.at(1,default:""),
         [专业技术职务],dates.at(2,default:""),[行政职务],dates.at(3,default:""),[研究领域],dates.at(4,default:""),

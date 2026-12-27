@@ -1,0 +1,138 @@
+{
+  "id": "earth-planetary-science-letters-submission",
+  "name": {
+    "zh": "《地球与行星科学快报》研究投稿稿",
+    "en": "Earth and Planetary Science Letters Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Earth and Planetary Science Letters》研究论文的投稿稿件。",
+    "en": "For research manuscripts submitted to Earth and Planetary Science Letters."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "Current journal author guidelines – Earth and Planetary Science Letters",
+    "url": "https://www.sciencedirect.com/journal/earth-and-planetary-science-letters/publish/guide-for-authors?via%3Dihub="
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter the number of words according to the journal’s instructions."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Use Supporting Information for tables longer than one page. Use a standalone draft for an independent supplemental reference list.",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true,
+      "default": "review-copy"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Use continuous line numbering for editorial review.",
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.18.4"
+}

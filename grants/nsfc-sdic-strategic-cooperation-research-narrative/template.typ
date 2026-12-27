@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:)) = {
  show:oni-academic-defaults
+  show std.heading: set text(size:11pt)
  set document(title:meta.title,author:())
  set page(paper:"a4",margin:(x:90pt,y:72pt),numbering:none,footer-descent:22%,
  footer:align(left,block(inset:(left:135.7pt),text(font:latin-sans,size:9pt,context counter(page).display("1")))))

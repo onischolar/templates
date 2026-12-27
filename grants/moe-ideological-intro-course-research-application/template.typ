@@ -37,6 +37,7 @@
   set text(font:zh-serif,lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   set par(leading:9pt,spacing:9pt,justify:true)
   set heading(numbering:"1.1")
+  show std.heading: set text(size:10.5pt)
   show heading:set block(sticky:true,above:13pt,below:9pt)
   show figure:set block(above:19.5pt,below:19.5pt)
   show figure.where(kind:table):set figure.caption(position:top)

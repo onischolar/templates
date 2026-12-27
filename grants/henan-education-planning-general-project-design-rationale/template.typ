@@ -10,6 +10,7 @@
   set text(font: zh-fangsong, size: 14.06pt, lang: "zh", fill: black, top-edge: 14.06pt, bottom-edge: 0pt, overhang: false)
   set par(leading: 5.38pt, spacing: 0pt, justify: false)
   set heading(numbering: none)
+  show std.heading: set text(size:14.06pt)
   set table(align: left + top,stroke:(_,y)=>(top:if y==0{.9pt}else{none},bottom:if y==0{.5pt}else{none}))
   show heading: set block(sticky: true)
   show figure.where(kind: table): set figure.caption(position: top)

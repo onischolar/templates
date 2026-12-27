@@ -70,6 +70,7 @@
   let narrative(b)={
     set par(first-line-indent:if ko{body-size}else{18pt})
     show heading:set par(first-line-indent:0pt)
+    show heading:set text(size:body-size,top-edge:body-size,weight:"bold")
     show table.cell:set par(first-line-indent:0pt)
     show footnote.entry:set par(first-line-indent:0pt)
     b

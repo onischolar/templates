@@ -12,7 +12,13 @@
   let m(k,d:"")={let x=meta.at(k,default:d);if x in (none,""){d}else{x}}
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,[],[ ],"")
-  let sec(label,c,lvl:1)={heading(level:lvl,label);if has(c){c}}
+  let sec(label,c,lvl:1)={
+    heading(level:lvl,label)
+    if has(c){
+      show heading:set text(size:13pt,weight:"bold")
+      c
+    }
+  }
   set heading(numbering:none)
   show heading:set block(sticky:true,above:10pt,below:6pt)
   show figure.caption:set par(leading:5pt,spacing:4pt,justify:false)
@@ -23,7 +29,8 @@
   set page(paper:"a4",margin:(x:20mm,y:25mm),numbering:none)
   set text(font:zh-serif,size:13pt,lang:"ko",top-edge:13pt,bottom-edge:0pt)
   set par(leading:7.8pt,spacing:7.8pt,first-line-indent:0pt,justify:false)
-  show heading:set text(size:14pt,weight:"bold")
+  show heading:set text(size:13pt,weight:"bold")
+  show heading.where(level:1):set text(size:14pt,weight:"bold")
   show heading.where(level:2):set text(size:13pt,weight:"bold")
   show heading.where(level:3):set text(size:13pt,weight:"bold")
   set outline(indent:6mm)

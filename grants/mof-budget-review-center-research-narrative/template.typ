@@ -23,7 +23,7 @@
   set text(font:he,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt,overhang:false)
   set par(first-line-indent:0pt,leading:10.1pt,spacing:10.1pt,justify:true)
   set heading(numbering:"1.1")
-  show heading:set text(weight:"bold")
+  show heading:set text(size:12pt,weight:"bold")
   show heading:set block(sticky:true)
   show raw.where(block:true):oni-raw-block
   show figure.where(kind:image):it=>context {

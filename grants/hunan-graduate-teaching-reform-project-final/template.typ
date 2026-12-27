@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  show std.heading: set text(size:13pt)
   let blind=meta.is_blind
   let get(k)={let x=meta.at(k,default:"");if x==none {""} else {x}}
   let pv(k)=if blind {""} else {get(k)}

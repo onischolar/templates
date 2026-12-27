@@ -34,6 +34,7 @@
   set text(font:face,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:24pt,all:true),leading:body-gap,spacing:body-gap,justify:true)
   set heading(numbering:"1.1")
+  show std.heading: set text(size:12pt)
   show heading:set block(above:body-gap,below:body-gap,sticky:true)
   show figure:set block(above:body-step,below:body-step)
   set figure(gap:6pt)

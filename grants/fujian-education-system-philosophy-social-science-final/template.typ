@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  show std.heading: set text(size:12pt)
   let named=not meta.is_blind
   let sg=latin-serif+zh-serif
   let he=zh-strong

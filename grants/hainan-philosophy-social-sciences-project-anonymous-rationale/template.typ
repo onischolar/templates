@@ -11,7 +11,7 @@
   set text(font:zh-kai,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(leading:13pt,spacing:13pt,justify:true)
   set heading(numbering:"1.1")
-  show heading: set text(font:zh-sans)
+  show heading: set text(size:12pt,font:zh-sans)
   show heading: set block(above:13pt,below:13pt,sticky:true)
   show figure.where(kind:image): it => context {
     let line=text.size+par.leading

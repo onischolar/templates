@@ -31,7 +31,12 @@
  show figure.caption:set par(leading:3pt,justify:false)
  show figure.where(kind:table):set figure.caption(position:top)
  show figure.where(kind:image):set figure.caption(position:bottom)
- let sec(k,l,level:2)=if has(s(k)){heading(level:level,l);s(k);parbreak()}
+ let answer-content(k)={
+   show heading: set text(size:10pt,weight:"bold",style:"normal")
+   show heading.where(level:2):set text(size:10pt,style:"italic")
+   s(k)
+ }
+ let sec(k,l,level:2)=if has(s(k)){heading(level:level,l);answer-content(k);parbreak()}
  let tag(t)=block(sticky:true,text(size:8pt,fill:rgb("#595959"),t))
  let bib=has(s("bibliography")) or s("bib_manual")!=none or slots.at("bib_entries",default:()).len()>0
  let info-table(t,rows)=table(
@@ -74,7 +79,7 @@
      sec("subcontracting","5.2.1 Unforeseen subcontracting")
      sec("in-kind","5.2.2 Unforeseen use of in-kind contributions")
    }
-   if has(s("body")){s("body")}
+   if has(s("body")){answer-content("body")}
    tag("#§WRK-PLA-WP§#")
    if bib {
      heading(level:1,[References])

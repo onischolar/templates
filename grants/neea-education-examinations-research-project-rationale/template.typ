@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  show std.heading: set text(size:10.5pt)
   set document(title: meta.title, author: ())
   set page(paper:"a4",margin:(top:72pt,bottom:72pt,left:54pt,right:54pt), numbering:none,
     footer:align(center,text(font:latin-serif,size:10.5pt,context counter(page).display("1"))), footer-descent:35%)

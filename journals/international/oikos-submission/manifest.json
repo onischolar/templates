@@ -1,0 +1,120 @@
+{
+  "id": "oikos-submission",
+  "name": {
+    "zh": "北欧生态学会五刊双匿名投稿稿",
+    "en": "Nordic Society Oikos Journals Anonymous Manuscript"
+  },
+  "description": {
+    "zh": "适用于Oikos、Ecography、Wildlife Biology、Journal of Avian Biology、Nordic Journal of Botany 的通用双匿名研究论文（不含专用软件说明和分类论文）。",
+    "en": "For double-anonymous research papers in Oikos, Ecography, Wildlife Biology, Journal of Avian Biology and Nordic Journal of Botany (excluding specialized software and taxonomic papers)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "oikos",
+  "reference": {
+    "label": "Current journal author guidelines – Oikos",
+    "url": "https://nso-journals.org/author-guidelines"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Full copy retains all content. Select main or separate files for submission. Use printed labels for references across separate PDFs.",
+      "options": [
+        "review-copy",
+        "anonymous-main",
+        "title-page",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "data-statement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "anonymous-main": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "data-statement": {
+          "zh": "数据声明",
+          "en": "Data statement"
+        }
+      },
+      "setup": true,
+      "default": "review-copy"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Use continuous line numbering for editorial review.",
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "speculations",
+    "alternative-viewpoints",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "data-availability",
+    "supporting-information"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.18.4"
+}

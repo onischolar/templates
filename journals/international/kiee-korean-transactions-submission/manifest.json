@@ -1,0 +1,95 @@
+{
+  "id": "kiee-korean-transactions-submission",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "韩国电气学会国文论文集投稿稿",
+    "en": "KIEE Korean Transactions Manuscript"
+  },
+  "description": {
+    "zh": "适用于韩国电气学会国文论文集，含英文题名、摘要、作者及最终版信息。",
+    "en": "Korean KIEE Transactions manuscripts with English metadata and final-paper details."
+  },
+  "lang": "ko-KR",
+  "reference": {
+    "label": "KIEE 2026-09-22 official final manuscript PDF and filing instructions",
+    "url": "https://www.kiee.or.kr/pages_submission/submission_info.vm"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-biographies",
+    "contact-details"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English article title."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords separated by commas."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author name and email."
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter only the actual editorial date, if known."
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revised date"
+      },
+      "description": "Enter only the actual editorial date, if known."
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": "Enter only the actual editorial date, if known."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "received",
+      "revised",
+      "accepted"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-biographies",
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

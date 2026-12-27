@@ -13,7 +13,7 @@
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
   let all-aff = authors.map(affiliations).flatten().dedup()
   set document(title: if has(title) {title} else {"Untitled manuscript"}, author: authors.map(a => a.name))
-  set page(paper:"us-letter",margin:1in,header:context {set text(size:12pt);set par(first-line-indent:0pt);align(left,upper(g("short_title")));place(right+top,counter(page).display("1"))})
+  set page(paper:"us-letter",margin:1in,header:context {set text(size:12pt);set par(first-line-indent:0pt);set par(leading:2pt,spacing:2pt);grid(columns:(1fr,auto),column-gutter:1em,align:(left+top,right+top),upper(g("short_title")),counter(page).display("1"))})
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)

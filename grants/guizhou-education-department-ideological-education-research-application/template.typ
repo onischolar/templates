@@ -22,6 +22,7 @@
  "E.大中小学心理健康教育工作研究　 F.高校马克思主义学院内涵式发展研究",
  "G.思政课教学改革与质量提升研究　 H.民办高校思想政治工作研究")
  show: oni-academic-defaults
+  show std.heading: set text(size:12pt)
  set document(title:meta.title,author:a.map(n))
  set text(font:zh-serif,size:12pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)
  set page(paper:"a4",margin:(left:65.3pt,right:64.7pt,top:85pt,bottom:66pt))

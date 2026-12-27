@@ -12,7 +12,6 @@
   let m(k,d:"")={let x=meta.at(k,default:d);if x in (none,""){d}else{x}}
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,[],[ ],"")
-  let sec(label,c,lvl:1)={heading(level:lvl,label);if has(c){c}}
   set heading(numbering:none)
   show heading:set block(sticky:true,above:10pt,below:6pt)
   show figure.caption:set par(leading:5pt,spacing:4pt,justify:false)
@@ -29,9 +28,17 @@
   set document(title:m("title",d:"Sejong Science Fellowship Research Proposal"),author:())
   set page(paper:"a4",margin:(x:15mm,top:if ko{25mm}else{16mm},bottom:if ko{25mm}else{18.49mm}),numbering:none)
   let body-size=if ko{11pt}else{10pt}
+  let sec(label,c,lvl:1)={
+    heading(level:lvl,label)
+    if has(c){
+      show heading:set text(size:if lvl==1{body-size}else{10pt},weight:"bold")
+      c
+    }
+  }
   set text(font:if ko{zh-sans}else{latin-sans},size:body-size,lang:if ko{"ko"}else{"en"},top-edge:body-size,bottom-edge:0pt)
   set par(leading:4.5pt,spacing:5pt,first-line-indent:0pt,justify:false)
-  show heading:set text(size:14pt,weight:"bold")
+  show heading:set text(size:10pt,weight:"bold")
+  show heading.where(level:1):set text(size:14pt,weight:"bold")
   show heading.where(level:2):set text(size:10pt,weight:"bold")
   let grant-title=if domestic{bi([2027년도 세종과학펠로우십(국내트랙) 신규과제],[2027 Sejong Science Fellowship (Domestic Track)])}else{[2027 Sejong Science Fellowship (Return and Recruitment Track)]}
   let title-table()={

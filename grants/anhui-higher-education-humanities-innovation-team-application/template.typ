@@ -26,6 +26,7 @@
  let m=rows(p("team"))
  let kx=rows(p("key_people"))
  show: oni-academic-defaults
+  show std.heading: set text(size:12pt)
  set document(title:meta.title,author:a.map(n))
  set page(paper:"a4",margin:(left:76.6pt,right:76.6pt,top:101pt,bottom:102pt))
  set text(font:(latin-serif,zh-serif).flatten(),size:12pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)

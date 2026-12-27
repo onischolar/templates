@@ -17,6 +17,7 @@
   set text(font: zh-fangsong, lang: "zh", region: "CN", size: 16pt, fill: black, top-edge: 16pt, bottom-edge: 0pt, overhang: false)
   set par(leading: 14pt, spacing: 14pt, first-line-indent: (amount: 32pt, all: true), justify: false)
   set heading(numbering: none)
+  show std.heading: set text(size:16pt)
   show heading: h => {
     set par(first-line-indent: 0pt)
     block(width: 100%, sticky: true, above: 14pt, below: 14pt, text(font: zh-sans, h))

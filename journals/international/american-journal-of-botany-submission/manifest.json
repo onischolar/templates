@@ -1,0 +1,143 @@
+{
+  "id": "american-journal-of-botany-submission",
+  "name": {
+    "zh": "《美国植物学杂志》研究投稿稿",
+    "en": "American Journal of Botany Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《American Journal of Botany》研究论文的投稿稿件。",
+    "en": "For research manuscripts submitted to American Journal of Botany."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-journal-of-botany",
+  "reference": {
+    "label": "Current journal author guidelines – American Journal of Botany",
+    "url": "https://bsapubs.onlinelibrary.wiley.com/hub/journal/15372197/homepage/forauthors"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Enter the short title within the journal’s character limit."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter the editorial receipt date, if known."
+    },
+    "accepted_date": {
+      "type": "string",
+      "label": {
+        "zh": "修订接受",
+        "en": "Revision accepted"
+      },
+      "description": "Enter the revision acceptance date, if known."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Full copy retains all content. Select main or separate files for submission. Use printed labels for references across separate PDFs.",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        }
+      },
+      "setup": true,
+      "default": "review-copy"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Use continuous line numbering for editorial review.",
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-premise",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "bibliography",
+    "tables",
+    "appendix",
+    "figure-legends",
+    "figures",
+    "supporting-information"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.18.4"
+}

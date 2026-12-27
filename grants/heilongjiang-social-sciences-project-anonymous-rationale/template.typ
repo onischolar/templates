@@ -23,7 +23,7 @@
     if it.placement==none and measure(block(width:457pt,it)).height <= 180pt {block(breakable:false,it)} else {it}
   }
   set heading(numbering:"1.1")
-  show heading: set text(font:zh-sans)
+  show heading: set text(size:12pt,font:zh-sans)
   show heading: set block(above:8pt,below:8pt,sticky:true)
   show figure.where(kind:image): it => context {
     let line=text.size+par.leading

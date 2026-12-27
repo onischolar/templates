@@ -69,6 +69,12 @@
   set math.equation(numbering:"(1)")
   let rule(label)=block(width:100%,above:6pt,below:8pt,grid(columns:(1fr,auto,1fr),column-gutter:4pt,align:center+horizon,line(length:100%,stroke:(dash:"dashed",paint:black,thickness:0.5pt)),text(size:11pt,label),line(length:100%,stroke:(dash:"dashed",paint:black,thickness:0.5pt))))
   let prose(x)={
+    show heading: set text(size: 11pt, weight: "bold", style: "normal")
+    show heading.where(level: 2): set text(size: 11pt, weight: "bold", style: "italic")
+    show heading.where(level: 3): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 4): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 5): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 6): set text(size: 11pt, weight: "regular", style: "italic")
     set par(first-line-indent:1.2em)
     show heading:set par(first-line-indent:0pt)
     x
@@ -120,11 +126,11 @@
       heading(numbering:none,[5\. Capacity of the Participating Organisation(s)])
       if has(s("organisation-overview")){
         block(width:100%,above:12.65pt,below:6pt,sticky:true,strong([5.1 Template table: #emph([Overview of Participating Organisations])]))
-        {set table(stroke:0.5pt+black,inset:5pt,fill:(x,y)=>if y==0{rgb("#d9d9d9")}else{none});s("organisation-overview")}
+        {set table(stroke:0.5pt+black,inset:5pt,fill:(x,y)=>if y==0{rgb("#d9d9d9")}else{none});prose(s("organisation-overview"))}
       }
       if has(s("organisation-capacity")){
         block(width:100%,above:12.65pt,below:6pt,sticky:true,strong([5.2 Template table: #emph([Capacity of the Participating Organisations])]))
-        {set table(stroke:0.5pt+black,inset:5pt);s("organisation-capacity")}
+        {set table(stroke:0.5pt+black,inset:5pt);prose(s("organisation-capacity"))}
       }
     }
     section([6\. Additional ethics information],"additional-ethics",level:1)

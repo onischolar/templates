@@ -1,9 +1,19 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
   let has(x)=x not in (none,"",[],[ ])
   let s(k)=slots.at(k,default:none)
+  let answer-content(k)={
+    show heading: set text(size: 10pt, weight: "bold", style: "normal")
+    show heading.where(level: 2): set text(size: 10pt, weight: "bold", style: "italic")
+    show heading.where(level: 3): set text(size: 10pt, weight: "regular", style: "italic")
+    show heading.where(level: 4): set text(size: 10pt, weight: "regular", style: "italic")
+    show heading.where(level: 5): set text(size: 10pt, weight: "regular", style: "italic")
+    show heading.where(level: 6): set text(size: 10pt, weight: "regular", style: "italic")
+    show heading: set text(fill: black)
+    show heading: set block(fill: none, inset: 0pt)
+    s(k)
+  }
   let vmeta(k,default:"")={
     let v=meta.at(k,default:default)
     if v==none{default}else{str(v)}
@@ -83,11 +93,11 @@
     }
     let sub(label,key)=if has(s(key)){
       heading(level:2,numbering:none,label)
-      s(key)
+      answer-content(key)
     }
     let data(label,key)=if has(s(key)){
       heading(level:2,numbering:none,label)
-      {set table(fill:(x,y)=>if y==0 {rgb("#d9d9d9")}else{none});s(key)}
+      {set table(fill:(x,y)=>if y==0 {rgb("#d9d9d9")}else{none});answer-content(key)}
     }
     heading(numbering:none,[Context])
     kv([Field],field)
@@ -101,22 +111,22 @@
     if small {
       let answer(label,k)=if has(s(k)){
         block(width:100%,fill:luma(230),inset:(x:4pt,y:4pt),sticky:true,above:6pt,below:4pt,label)
-        s(k)
+        answer-content(k)
         parbreak()
       }
       if has(s("priorities-topics")){
         major([Priorities and topics])
-        s("priorities-topics")
+        answer-content("priorities-topics")
       }
       if ("project-description","small-objectives","small-target-groups","small-motivation","needs-analysis","small-organisational-needs","small-transnational","small-horizontal","body").any(k=>has(s(k))) {
         major([Project description])
         answer([Concrete objectives, outcomes and priorities], "small-objectives")
-        if has(s("project-description")) { s("project-description"); parbreak() }
-        if has(s("body")) { s("body"); parbreak() }
+        if has(s("project-description")) { answer-content("project-description"); parbreak() }
+        if has(s("body")) { answer-content("body"); parbreak() }
         answer([Target groups and identified needs], "small-target-groups")
         answer([Motivation and funding rationale], "small-motivation")
         answer([Needs and goals of participating organisations and target groups], "small-organisational-needs")
-        if has(s("needs-analysis")) { s("needs-analysis"); parbreak() }
+        if has(s("needs-analysis")) { answer-content("needs-analysis"); parbreak() }
         answer([Benefits of transnational cooperation], "small-transnational")
         answer([Inclusion, sustainability, digital dimension and civic engagement], "small-horizontal")
       }
@@ -125,10 +135,10 @@
         if not blind {
           sub([Applicant organisation],"applicant-organisation")
           sub([Partner organisations],"partner-organisations")
-          if has(s("partnership-composition")) { s("partnership-composition") }
+          if has(s("partnership-composition")) { answer-content("partnership-composition") }
         }
         heading(level:2,[Cooperation arrangements])
-        if has(s("partnership-arrangements")) { s("partnership-arrangements"); parbreak() }
+        if has(s("partnership-arrangements")) { answer-content("partnership-arrangements"); parbreak() }
         answer([Partnership formation and strengths], "small-partnership-formation")
         answer([Project management and communication], "small-management")
         answer([Use of Erasmus+ platforms], "small-platforms")
@@ -138,9 +148,9 @@
         major([Activities])
         data([Planned activities],"activities")
         // The published KA220's more generic work-plan fields remain usable as part of activity planning.
-        if has(s("work-package-overview")) { s("work-package-overview"); parbreak() }
-        if has(s("project-management")) { s("project-management"); parbreak() }
-        if has(s("work-packages")) { s("work-packages"); parbreak() }
+        if has(s("work-package-overview")) { answer-content("work-package-overview"); parbreak() }
+        if has(s("project-management")) { answer-content("project-management"); parbreak() }
+        if has(s("work-packages")) { answer-content("work-packages"); parbreak() }
         heading(level:2,[Activity details])
         answer([Content of the proposed activity],"activity-description")
         answer([Target groups and beneficiaries],"activity-targets")
@@ -151,25 +161,25 @@
       if has(s("budget")) or has(s("grant-distribution")) {
         major([Budget summary])
         data([Activities and estimated costs (EUR)],"budget")
-        if has(s("grant-distribution")) { s("grant-distribution") }
+        if has(s("grant-distribution")) { answer-content("grant-distribution") }
         kv([Project lump sum (EUR)],vmeta("lump_sum"))
       }
       if ("impact-dissemination","impact-evaluation","impact-sustainability","impact-sharing").any(k=>has(s(k))) {
         major([Impact and follow-up])
-        if has(s("impact-dissemination")) { s("impact-dissemination"); parbreak() }
+        if has(s("impact-dissemination")) { answer-content("impact-dissemination"); parbreak() }
         answer([Evaluation and measurement of objectives],"impact-evaluation")
         answer([Long-term development and continued use],"impact-sustainability")
         answer([Sharing and use of results],"impact-sharing")
       }
       if ("abstract","summary-objectives","summary-implementation","summary-results","project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en").any(k=>has(s(k))) {
         major([Project summary])
-        if has(s("abstract")) { s("abstract") }
+        if has(s("abstract")) { answer-content("abstract") }
         answer([Objectives],"summary-objectives")
         answer([Implementation],"summary-implementation")
         answer([Results],"summary-results")
         if ("project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en").any(k=>has(s(k))){
           heading(level:2,[English translation])
-          if has(s("project-summary-en")) and s("project-summary-en")!=s("abstract"){s("project-summary-en")}
+          if has(s("project-summary-en")) and s("project-summary-en")!=s("abstract"){answer-content("project-summary-en")}
           answer([Objectives],"summary-objectives-en")
           answer([Implementation],"summary-implementation-en")
           answer([Results],"summary-results-en")
@@ -181,15 +191,15 @@
       major([Project summary])
       let answer(label,k)=if has(s(k)){
         block(width:100%,fill:rgb("#d9d9d9"),inset:3pt,sticky:true,label)
-        s(k)
+        answer-content(k)
       }
-      if has(s("abstract")){s("abstract")}
+      if has(s("abstract")){answer-content("abstract")}
       answer([Objectives],"summary-objectives")
       answer([Implementation],"summary-implementation")
       answer([Results],"summary-results")
       if ("project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en").any(k=>has(s(k))){
         heading(level:2,numbering:none,[English translation])
-        if has(s("project-summary-en")) and s("project-summary-en")!=s("abstract"){s("project-summary-en")}
+        if has(s("project-summary-en")) and s("project-summary-en")!=s("abstract"){answer-content("project-summary-en")}
         answer([Objectives],"summary-objectives-en")
         answer([Implementation],"summary-implementation-en")
         answer([Results],"summary-results-en")
@@ -197,7 +207,7 @@
     }
     if not blind and has(s("partnership-composition")){
       major([Partnership composition])
-      s("partnership-composition")
+      answer-content("partnership-composition")
     }
     if has(s("budget")) or has(s("grant-distribution")){
       major([Budget])
@@ -217,11 +227,11 @@
     }
     if has(s("partnership-arrangements")){
       major([Partnership and cooperation arrangements])
-      s("partnership-arrangements")
+      answer-content("partnership-arrangements")
     }
     if has(s("impact-dissemination")){
       major([Impact and dissemination])
-      s("impact-dissemination")
+      answer-content("impact-dissemination")
     }
     if has(s("work-package-overview")) or has(s("project-management")) or has(s("work-packages")) or has(s("activities")) or has(s("activity-description")) {
       major([Project design and implementation])
@@ -233,14 +243,14 @@
         page(paper:"a4",flipped:true,margin:12mm,header:header,footer:footer,[
           #heading(numbering:none,[Activities])
           #set table(fill:(x,y)=>if y==0 {rgb("#d9d9d9")}else{none})
-          #s("activities")
+          #answer-content("activities")
         ])
       }
       if has(s("activity-description")){sub([Description of the activities],"activity-description")}
     }
-    if has(s("body")){s("body")}
+    if has(s("body")){answer-content("body")}
     }
-    if has(s("appendix")){major([Annexes]);s("appendix")}
+    if has(s("appendix")){major([Annexes]);answer-content("appendix")}
     if has(s("bibliography")) or has(s("bib_manual")) or slots.at("bib_entries",default:()).len()>0 {
       major([References])
       render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:3pt)

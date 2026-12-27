@@ -14,6 +14,7 @@
   set text(font:(..zh-serif,..latin-serif),lang:"zh",size:10.5pt,top-edge:1em,bottom-edge:0pt)
   set par(leading:5.1pt,spacing:5.1pt,justify:true)
   set heading(numbering:"1.1")
+  show heading: set text(size:10.5pt)
   show heading: it=>block(above:8pt,below:6pt,sticky:true,it)
   let linefield(c)=block(width:100%,above:0pt,below:0pt,inset:(bottom:2pt),stroke:(bottom:.55pt),c)
   let checkbox(k,x)=[#{if g(k)==x{"☑"}else{"□"}}#x]

@@ -1,0 +1,95 @@
+{
+  "id": "jspe-japanese-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "日本精密工学会誌投稿稿",
+    "en": "JSPE Japanese Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于日本精密工学会誌的日文研究论文，含英文题名、摘要及关键词。",
+    "en": "Japanese JSPE research manuscripts with English title, summary and keywords."
+  },
+  "lang": "ja-JP",
+  "reference": {
+    "label": "JSPE official writing manual and currently linked sample.pdf",
+    "url": "https://www.jspe.or.jp/publication/sub_jspe/"
+  },
+  "citationStyle": "nlm-citation-sequence-superscript",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-biographies",
+    "contact-details"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English article title."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords separated by commas."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author name and email."
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter only the actual editorial date, if known."
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revised date"
+      },
+      "description": "Enter only the actual editorial date, if known."
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": "Enter only the actual editorial date, if known."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "received",
+      "revised",
+      "accepted"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-biographies",
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

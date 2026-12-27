@@ -1,7 +1,18 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
-  let at(k)=slots.at(k,default:none)
+  let at(k)={
+    let raw=slots.at(k,default:none)
+    if k=="bibliography" or raw in (none,[],[ ],""){raw}else{
+      show heading: set text(size: 11pt, weight: "bold", style: "normal")
+    show heading.where(level: 2): set text(size: 11pt, weight: "bold", style: "italic")
+    show heading.where(level: 3): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 4): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 5): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 6): set text(size: 11pt, weight: "regular", style: "italic")
+      raw
+    }
+  }
   let has(x)=x not in (none,"",[],[ ],())
   let get(k,d:"")=meta.at(k,default:d)
   let fr=get("document_language",d:"en")=="fr" or meta.lang_code=="fr"

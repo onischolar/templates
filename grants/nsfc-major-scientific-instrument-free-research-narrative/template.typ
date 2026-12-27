@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:)) = {
+  show std.heading: set text(size:14pt)
  let blue=rgb("#0070c0")
  set document(title:meta.title,author:())
  set page(paper:"a4",margin:(left:85.05pt,right:85.05pt,y:72pt),numbering:"1",footer-descent:30%)

@@ -1,0 +1,71 @@
+{
+  "id": "jkics-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "韩国通信学会论文集投稿稿",
+    "en": "J-KICS Korean Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于韩国通信学会 J-KICS 国文论文，支持审稿和具名核对版。",
+    "en": "Korean J-KICS manuscript, with review and named-proof layout."
+  },
+  "lang": "ko-KR",
+  "reference": {
+    "label": "J-KICS official 2026 Word sample and author guidance",
+    "url": "https://engjournal.kics.or.kr/static/author"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-biographies",
+    "contact-details"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English article title."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords separated by commas."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author name and email."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "received",
+      "revised",
+      "accepted"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-biographies",
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

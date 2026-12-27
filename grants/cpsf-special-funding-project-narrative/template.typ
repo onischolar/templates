@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  show std.heading: set text(size:12pt)
   let get(k) = meta.at(k, default: "")
   let use(k) = { let value = slots.at(k, default: []); if value == none { [] } else { value } }
   let border = .5pt

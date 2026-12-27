@@ -14,7 +14,7 @@
   set text(font:latin-serif,lang:"en",size:size,top-edge:size,bottom-edge:0pt)
   set par(leading:lead,spacing:lead,justify:false)
   set heading(numbering:none)
-  show heading: set text(weight:"bold")
+  show heading: set text(size:size,weight:"bold")
   show heading: set block(above:lead,below:lead,sticky:true)
   show figure.where(kind:image): it => context {
     let line=text.size+par.leading

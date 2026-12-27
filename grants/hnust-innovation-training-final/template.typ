@@ -49,6 +49,7 @@
       ..header)
   }
   show:oni-academic-defaults
+  show std.heading: set text(size:12pt)
   set document(title:meta.title,author:names)
   set text(font:font,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),justify:true,leading:5pt,spacing:5pt)

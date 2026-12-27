@@ -11,6 +11,7 @@
     }
   }
   show: oni-academic-defaults
+  show std.heading: set text(size:14pt)
   let blind=meta.is_blind
   let get(k)={let s=meta.at(k,default:"");if s==none {""} else {s}}
   let pv(k)=if blind {""} else {get(k)}

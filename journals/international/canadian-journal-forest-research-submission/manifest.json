@@ -1,0 +1,117 @@
+{
+  "id": "canadian-journal-forest-research-submission",
+  "name": {
+    "zh": "《加拿大森林研究杂志》研究投稿稿",
+    "en": "Canadian Journal of Forest Research Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Canadian Journal of Forest Research》研究论文的投稿稿件。",
+    "en": "For research manuscripts submitted to Canadian Journal of Forest Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "canadian-journal-of-fisheries-and-aquatic-sciences",
+  "reference": {
+    "label": "Publisher 2026 Just-IN author manuscript (current guidelines inaccessible)",
+    "url": "https://cdnsciencepub.com/doi/pdf/10.1139/cjfr-2026-0234?download=true"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Full copy retains all content. Select main or separate files for submission. Use printed labels for references across separate PDFs.",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        }
+      },
+      "setup": true,
+      "default": "review-copy"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Use continuous line numbering for editorial review.",
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.18.4"
+}

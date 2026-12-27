@@ -1,0 +1,109 @@
+{
+  "id": "plant-journal-submission",
+  "name": {
+    "zh": "《植物学杂志》研究论文投稿稿",
+    "en": "The Plant Journal Research Submission"
+  },
+  "description": {
+    "zh": "适用于《The Plant Journal》研究论文的投稿稿件。",
+    "en": "For research manuscripts submitted to The Plant Journal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "the-plant-journal",
+  "reference": {
+    "label": "Current journal author guidelines – The Plant Journal",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1365313x/homepage/forauthors.html"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Full copy retains all content. Select main or separate files for submission. Use printed labels for references across separate PDFs.",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        }
+      },
+      "setup": true,
+      "default": "review-copy"
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "significance",
+    "introduction",
+    "results",
+    "body",
+    "discussion",
+    "methods",
+    "ai-disclosure",
+    "data-availability",
+    "author-contributions",
+    "competing-interests",
+    "acknowledgements",
+    "funding",
+    "supplement-list",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.18.4"
+}

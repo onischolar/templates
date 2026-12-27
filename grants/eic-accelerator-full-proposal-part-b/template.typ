@@ -39,6 +39,12 @@
   )
   let put(k, parent: 2) = if present(k) {
     set heading(offset: parent)
+    show heading: set text(size: 11pt, weight: "bold", style: "normal")
+    show heading.where(level: 2): set text(size: 11pt, weight: "bold", style: "italic")
+    show heading.where(level: 3): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 4): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 5): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 6): set text(size: 11pt, weight: "regular", style: "italic")
     src(k)
     parbreak()
   }

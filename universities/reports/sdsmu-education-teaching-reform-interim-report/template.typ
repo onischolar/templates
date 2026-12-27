@@ -31,6 +31,7 @@
  let P(k)=p(k).replace("；",";").split(";").filter(x=>x!="")
  let line(x)=block(width:274pt,stroke:(bottom:.45pt),above:0pt,below:0pt,hc(14pt,safe(x,260pt)))
  show: oni-academic-defaults
+  show std.heading: set text(size:12pt)
  set document(title:meta.title,author:authors.map(n))
  set text(font:zh-serif,size:12pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)
  set par(leading:8pt,spacing:8pt)

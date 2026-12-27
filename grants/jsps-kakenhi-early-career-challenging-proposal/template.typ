@@ -172,7 +172,7 @@
   set text(font:body-font,size:if en{10pt}else{11pt},lang:lang,top-edge:1em,bottom-edge:0pt)
   set par(leading:if en{8pt}else{7pt},spacing:if en{8pt}else{7pt},justify:true,first-line-indent:0pt)
   set heading(numbering:none)
-  show heading:set text(font:head-font,weight:"bold")
+  show heading:set text(size:if en{10pt}else{11pt},font:head-font,weight:"bold")
   show heading:set block(sticky:true,above:10pt,below:5pt)
   set figure(gap:6pt)
   show figure:set block(above:6pt,below:6pt)

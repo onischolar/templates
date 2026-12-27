@@ -9,6 +9,7 @@
   set text(font:zh-fangsong,size:16pt,lang:"zh",top-edge:16pt,bottom-edge:0pt,overhang:false)
   set par(justify:false,leading:15.7pt,spacing:15.7pt,first-line-indent:0pt)
   set heading(numbering:none)
+  show std.heading: set text(size:16pt)
   show heading:set block(sticky:true)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)

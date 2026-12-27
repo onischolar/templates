@@ -9,7 +9,7 @@
   let mode = get("document_mode", default:"review-copy")
   let is-title = mode == "title-page"
   let is-main = mode == "manuscript"
-  let named = not meta.is_blind and not is-main
+  let named = not meta.is_blind and mode in ("review-copy", "title-page")
   let authors = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en",default:"") != "" { u.name_en } else { u.at("name",default:"") }
   let units(a) = a.at("affiliation_list",default:()).map(affname).filter(x=>x!="").dedup()

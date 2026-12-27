@@ -13,6 +13,7 @@
  let c(x,i)=x.at(i,default:"")
  let s(k)=slots.at(k,default:[])
  show: oni-academic-defaults
+  show std.heading: set text(size:12pt)
  set document(title:meta.title,author:a.map(n))
  set page(paper:"a4",margin:(left:84.3pt,right:78.6pt,top:105.2pt,bottom:73.7pt))
  set text(font:zh-fangsong,size:12pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)

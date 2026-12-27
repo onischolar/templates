@@ -11,6 +11,7 @@
  let s(k)=slots.at(k,default:[])
  let unit=lead.at("affiliation_list",default:()).map(x=>x.name).join("；")
  show: oni-academic-defaults
+  show std.heading: set text(size:14pt)
  set document(title:meta.title,author:a.map(n))
  set page(paper:"a4",margin:(left:72.5pt,right:69.5pt,top:72pt,bottom:72pt))
  set text(font:zh-kai,size:14pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)

@@ -29,6 +29,7 @@
   set text(font:zh-kai,lang:"zh",size:11pt,top-edge:11pt,bottom-edge:0pt)
   set par(leading:7pt,spacing:7pt,first-line-indent:0pt,justify:true)
   set heading(numbering:"1.1")
+  show std.heading: set text(size:11pt)
   show heading:set block(above:7pt,below:7pt,sticky:true)
   show figure.where(kind:image):it=>context {
     let step=text.size+par.leading

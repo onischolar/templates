@@ -47,6 +47,7 @@
  let frame(x)=block(width:100%,stroke:.55pt,above:0pt,below:0pt,inset:9pt,breakable:true,x)
  let label-vertical(x)=stack(dir:ttb,spacing:10pt,..x.clusters())
  show: oni-academic-defaults
+  show std.heading: set text(size:12pt)
  set document(title:meta.title,author:authors.map(n))
  set page(paper:"a4",margin:(x:51pt,top:72pt,bottom:87pt))
  set text(font:zh-serif,size:11pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)

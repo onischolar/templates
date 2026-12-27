@@ -39,11 +39,11 @@
   }
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center)
   set text(font:latin-serif,size:12pt,top-edge:.85em,bottom-edge:-.15em)
-  set par(leading:9pt,spacing:8pt,justify:false,first-line-indent:0pt)
+  set par(leading:if g("double_spacing",d:false){15.6pt}else{9pt},spacing:if g("double_spacing",d:false){15.6pt}else{8pt},justify:false,first-line-indent:0pt)
   set heading(numbering:"1.1")
   show heading:set text(size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
-  show heading:set block(above:12pt,below:6pt,sticky:true)
+  show heading:set block(above:if g("double_spacing",d:false){20pt}else{12pt},below:if g("double_spacing",d:false){15.6pt}else{6pt},sticky:true)
   show heading.where(level:2):set text(size:11pt,style:"italic")
   show heading.where(level:3):set text(size:11pt,weight:"regular",style:"italic")
   show heading.where(level:4):set text(size:10pt,weight:"regular")
@@ -90,7 +90,7 @@
         counter(math.equation).update(0)
         {
           set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
-          show heading.where(level:1): h=>block(width:100%,above:12pt,below:6pt,sticky:true,strong([Appendix #letter. #h.body]))
+          show heading.where(level:1): h=>block(width:100%,above:if g("double_spacing",d:false){20pt}else{12pt},below:if g("double_spacing",d:false){15.6pt}else{6pt},sticky:true,strong([Appendix #letter. #h.body]))
           show figure.where(kind:table): set figure(numbering:n=>numbering("A.1",i+1,n))
           show figure.where(kind:image): set figure(numbering:n=>numbering("A.1",i+1,n))
           set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])

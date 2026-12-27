@@ -1,0 +1,156 @@
+{
+  "id": "systematic-biology-submission",
+  "name": {
+    "zh": "《系统生物学》研究投稿稿",
+    "en": "Systematic Biology Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Systematic Biology》研究论文的投稿稿件。",
+    "en": "For research manuscripts submitted to Systematic Biology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "systematic-biology",
+  "reference": {
+    "label": "Current journal author guidelines – Systematic Biology",
+    "url": "https://academic.oup.com/sysbio/pages/Manuscript_Preparation_Guidelines"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Enter the short title within the journal’s character limit."
+    },
+    "running_author": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running author"
+      },
+      "description": "Enter the compact author list for the running head."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "description": "Enter the telephone number with country code."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Enter the fax number with country code if applicable."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Full copy retains all content. Select main or separate files for submission. Use printed labels for references across separate PDFs.",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        }
+      },
+      "setup": true,
+      "default": "review-copy"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Use continuous line numbering for editorial review.",
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "funding",
+    "acknowledgements",
+    "data-availability",
+    "competing-interests",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supporting-information"
+  ],
+  "review": {
+    "privateFields": [
+      "running_author",
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.18.4"
+}

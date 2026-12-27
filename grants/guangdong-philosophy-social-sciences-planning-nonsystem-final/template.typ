@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
+  show std.heading: set text(size:12pt)
  let named=not meta.is_blind
  let m(k)=meta.at(k,default:"")
  let p(k)=if named {m(k)}else {""}

@@ -9,7 +9,7 @@
   set text(font:latin-serif,lang:"en",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(leading:3.6pt,spacing:3.6pt,justify:false)
   set heading(numbering:none)
-  show heading: set text(weight:"bold")
+  show heading: set text(size:12pt,weight:"bold")
   show heading: set block(above:4pt,below:4pt,sticky:true)
   show figure.where(kind:image): it => context {
     let line=text.size+par.leading

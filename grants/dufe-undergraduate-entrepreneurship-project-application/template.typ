@@ -35,6 +35,7 @@
   set par(leading:8.8pt,spacing:8.8pt,first-line-indent:0pt,justify:true)
   set heading(numbering:"1.1")
   show heading:set block(sticky:true,above:8.8pt,below:8.8pt)
+  show heading: set text(size:10.5pt)
   show figure:set block(above:19.3pt,below:19.3pt)
   show figure.where(kind:table):set figure.caption(position:top)
   set figure(gap:6pt)

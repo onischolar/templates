@@ -14,6 +14,7 @@
 #let pledge = "本人承诺对本《申报书》所填各项内容的真实性和有效性负责，保证政治方向、研究导向、价值取向正确，无知识产权争议与科研诚信问题。如获准立项，将严格按计划开展研究，遵守相关管理规定，按时完成研究任务。若填报失实或违反规定，愿承担全部责任。"
 #let oni-template(meta:(:),slots:(:)) = {
   show: oni-academic-defaults
+  show std.heading: set text(size:12pt)
   let blind=meta.is_blind
   let get(k)={let s=meta.at(k,default:"");if s==none {""} else {s}}
   let pv(k)=if blind {""} else {get(k)}

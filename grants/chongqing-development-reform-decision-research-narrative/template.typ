@@ -14,6 +14,7 @@
   set text(font: (latin-serif,zh-fangsong).flatten(), size: 10.5pt, top-edge: 10.5pt, bottom-edge: 0pt, lang: "zh")
   set par(leading: 18.5pt, spacing: 18.5pt, first-line-indent: 0pt, justify: false)
   set heading(numbering: "1.1")
+  show std.heading: set text(size:10.5pt)
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption.where(position: top): c => block(sticky: true, c)
   show figure.where(kind: image): it => context {

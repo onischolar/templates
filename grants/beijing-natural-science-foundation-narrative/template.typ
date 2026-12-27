@@ -13,8 +13,6 @@
   set heading(numbering:"1.1")
   show heading:set text(size:10.5pt,weight:"bold")
   show heading:set block(above:9pt,below:6pt,sticky:true)
-  show heading.where(level:1):set text(size:14pt)
-  show heading.where(level:2):set text(size:12pt)
   set figure(gap:8pt)
   show figure.caption:set text(size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,leading:4pt)

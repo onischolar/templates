@@ -20,7 +20,6 @@
   set heading(numbering: none)
   show heading: set block(sticky: true, above: 1.8pt, below: 1.8pt)
   show heading: set text(size: 12pt, weight: "bold")
-  show heading.where(level: 1): set text(size: 14.04pt)
   set table(align: left + top)
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: table): set block(breakable: true)

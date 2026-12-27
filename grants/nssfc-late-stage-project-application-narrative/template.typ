@@ -18,6 +18,7 @@
   set text(font:zh-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"zh")
   set par(leading:6pt,spacing:6pt,justify:true,first-line-indent:(amount:21pt,all:true))
   set heading(numbering:"1.1")
+  show std.heading: set text(size:12pt)
   show heading: set block(above:12pt,below:8pt,sticky:true)
   show table: set par(first-line-indent:0pt)
   show figure.where(kind:table): set figure.caption(position:top)

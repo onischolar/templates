@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:)) = {
+  show std.heading: set text(size:14pt)
  let cross=meta.at("project_kind",default:"general")=="interdisciplinary"
  let general = (
   "二、正文：请参照以下提纲撰写，要求内容翔实、清晰，层次分明。（请勿删除或改动下述提纲标题及括号中的文字）",

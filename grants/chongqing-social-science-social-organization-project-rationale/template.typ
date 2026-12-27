@@ -11,7 +11,7 @@
   set text(font:zh-fangsong,lang:"zh",size:16pt,top-edge:16pt,bottom-edge:0pt)
   set par(leading:9pt,spacing:9pt,justify:true)
   set heading(numbering:"1.1")
-  show heading: set text(font:zh-sans)
+  show heading: set text(size:16pt,font:zh-sans)
   show heading: set block(above:9pt,below:9pt,sticky:true)
   show figure.where(kind:image): it => context {
     show grid:g=>block(breakable:false,sticky:true,g)

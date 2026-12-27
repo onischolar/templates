@@ -116,7 +116,7 @@
         let c=if measure(block(width:474pt,content)).height < 1pt {a} else {
           set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt)
           set par(leading:8pt,spacing:8pt,first-line-indent:2em)
-          show heading: set text(font:zh-sans)
+          show heading: set text(size:12pt,font:zh-sans)
           content
         }
         let start=here()

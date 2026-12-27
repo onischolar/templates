@@ -1,0 +1,107 @@
+{
+  "id": "communications-earth-environment-submission",
+  "name": {
+    "zh": "《通讯：地球与环境》研究论文投稿稿",
+    "en": "Communications Earth & Environment Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Communications Earth & Environment》研究论文的投稿稿件。",
+    "en": "For research manuscripts submitted to Communications Earth & Environment."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "springer-vancouver-brackets",
+  "reference": {
+    "label": "Current journal author guidelines – Communications Earth & Environment",
+    "url": "https://www.nature.com/commsenv/submit/formatting-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Full copy retains all content. Select main or separate files for submission. Use printed labels for references across separate PDFs.",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        }
+      },
+      "setup": true,
+      "default": "review-copy"
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "introduction",
+    "results",
+    "body",
+    "discussion",
+    "methods",
+    "data-availability",
+    "code-availability",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supporting-information"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.18.4"
+}

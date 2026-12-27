@@ -20,7 +20,7 @@
   set par(leading: 7.5pt, spacing: 7.5pt, first-line-indent: (amount: 2em, all: true), justify: false)
   show heading: h => {
     set par(first-line-indent: 0pt)
-    block(width: 100%, sticky: true, above: 8pt, below: 6pt, text(font: zh-sans, weight: "bold", h))
+    block(width: 100%, sticky: true, above: 8pt, below: 6pt, text(font: zh-sans, size: 10.5pt, weight: "bold", h))
   }
   show figure.where(kind: image): it => context {let gap=text.size+par.leading; if it.placement==none {block(above:gap,below:gap,it)} else {set place(clearance:calc.max(gap.to-absolute(),place.clearance.to-absolute()));it}}
   show figure.caption.where(kind: table): set block(sticky: true)

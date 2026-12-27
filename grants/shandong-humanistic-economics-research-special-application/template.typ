@@ -28,6 +28,7 @@
 #let reason = "1．选题不当，不符合资助条件；2．课题论证不充分；3．负责人的素质或水平不适宜承担此项目；4．课题组力量不强或分工不当；5．资料准备不够；6．最终成果不明确；7．不具备完成本项目所需的其他条件；8．经过比较，本课题有更合适的承担人；9．其他原因（加以说明）。"
 #let oni-template(meta:(:),slots:(:)) = {
   show: oni-academic-defaults
+  show std.heading: set text(size:12pt)
   let blind=meta.is_blind
   let get(k)={let s=meta.at(k,default:"");if s==none {""} else {s}}
   let pv(k)=if blind {""} else {get(k)}

@@ -38,6 +38,7 @@
  let C(x)=table.cell(breakable:false,x)
  let field(k,x)=grid(columns:(103pt,1fr),align:horizon,k,field-line(x))
  show: oni-academic-defaults
+  show std.heading: set text(size:12pt)
  set document(title:meta.title,author:authors.map(n))
  set text(font:zh-serif,size:14pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)
  set par(leading:10pt,spacing:10pt)

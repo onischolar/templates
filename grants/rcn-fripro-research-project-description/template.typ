@@ -15,9 +15,18 @@
   show heading:set block(sticky:true,above:10pt,below:5pt)
   set figure(gap:7pt)
   show table.cell:set text(size:11pt)
+  let answer-content(k)={
+    show heading: set text(size: 11pt, weight: "bold", style: "normal")
+    show heading.where(level: 2): set text(size: 11pt, weight: "bold", style: "italic")
+    show heading.where(level: 3): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 4): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 5): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 6): set text(size: 11pt, weight: "regular", style: "italic")
+    s(k)
+  }
   let sec(k,label,level:2)={
     heading(level:level,label)
-    if has(s(k)){s(k);parbreak()}
+    if has(s(k)){answer-content(k);parbreak()}
   }
   let refs(label:[References])={
     if has(s("bibliography")){
@@ -28,13 +37,13 @@
   show heading.where(level:1):set text(size:14pt)
   show figure.caption:set text(size:9pt)
   if has(m("title")){text(size:14pt,weight:"bold",m("title"));parbreak()}
-  if has(s("abstract")){s("abstract")}
+  if has(s("abstract")){answer-content("abstract")}
   heading(level:1,"1. Excellence")
   sec("state-of-art","1.1 State of the art, knowledge needs and project objectives")
   sec("methodology","1.2 Research questions and hypotheses, theoretical approach and methodology")
   sec("ethics","1.3 Ethical issues")
   sec("novelty","1.4 Novelty and ambition")
-  if has(s("body")){s("body")}
+  if has(s("body")){answer-content("body")}
   heading(level:1,"2. Impact")
   if m("scheme",d:"researcher")=="mobility" {
     sec("career-prospects","2.1 Potential for enhancement of the career prospects of the researcher")
@@ -50,5 +59,5 @@
   sec("team","3.1 Project manager and project group")
   sec("management","3.2 Project organisation and management")
   refs()
-  if has(s("appendix")){s("appendix")}
+  if has(s("appendix")){answer-content("appendix")}
 }

@@ -11,6 +11,7 @@
   set text(font:zh-serif,size:16pt,top-edge:16pt,bottom-edge:0pt,lang:"zh",overhang:false)
   set par(leading:14pt,spacing:14pt,justify:false)
   set heading(numbering:none)
+  show std.heading: set text(size:16pt)
   show heading:set block(sticky:true)
   show raw.where(block:true):oni-raw-block
   show figure.where(kind:table):set figure.caption(position:top)

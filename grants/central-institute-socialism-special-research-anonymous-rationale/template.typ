@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))=context {
   show:oni-academic-defaults
+  show std.heading: set text(size:14pt)
   let get(k)=slots.at(k,default:[])
   let song=latin-serif.slice(0,2)+zh-serif
   let kai=latin-serif.slice(0,2)+zh-kai

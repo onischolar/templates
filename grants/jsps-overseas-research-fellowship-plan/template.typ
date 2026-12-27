@@ -56,7 +56,7 @@
       block(width:100%,height:15pt,{place(top+center,text("－"+str(here().page() + page-start - 1)+"－"));place(top+right,box(width:40%,[申請者登録名　#get("applicant")]))})
     }}else{none})
   set heading(numbering:"1.1")
-  show heading:set text(font:hfont,weight:"bold")
+  show heading:set text(font:hfont,size:size,weight:"bold")
   show heading:set block(above:9pt,below:5pt,sticky:true)
   set figure(gap:7pt)
   show figure.caption:set text(size:size)

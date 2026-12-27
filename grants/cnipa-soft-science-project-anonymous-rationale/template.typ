@@ -9,6 +9,7 @@
   set text(font: zh-fangsong, size: 14pt, top-edge: 14pt, bottom-edge: 0pt, lang: "zh")
   set par(leading: 14pt, spacing: 14pt, first-line-indent: 0pt, justify: false)
   set heading(numbering: "1.1")
+  show std.heading: set text(size:14pt)
   show figure.where(kind: image): it => context {
     let line = text.size + par.leading
     if it.placement == none { block(above: line, below: line, it) }

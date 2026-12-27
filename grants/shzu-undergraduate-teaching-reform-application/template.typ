@@ -27,6 +27,8 @@
  set document(title:meta.title,author:a.map(n))
  set page(paper:"a4",margin:(left:90pt,right:90pt,top:72pt,bottom:72pt))
  set text(font:(latin-serif,zh-serif).flatten(),size:12pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)
+ show heading: set text(font:zh-sans,size:12pt)
+ show heading.where(level:1): set text(size:14pt)
  set par(leading:11pt,spacing:11pt,first-line-indent:(amount:2em,all:true))
  let safe(x,w)=context{
   let v=if x==none{""}else{str(x)};for m in v.matches(regex("[!-~]+|[^!-~]+")){
@@ -87,6 +89,8 @@ parbreak()}
  set block(spacing:0pt)
  {
   set text(font:zh-sans,size:10.5pt)
+  show heading: set text(size:10.5pt)
+  show heading.where(level:1): set text(size:10.5pt)
   set par(leading:5.1pt,spacing:5.1pt,first-line-indent:0pt)
   table(columns:(27pt,51pt,71pt,50pt,59pt,57pt,1fr),stroke:.5pt,inset:3pt,align:center+horizon,
    table.cell(rowspan:4,[]),[姓 名],safe(n(lead),65pt),[性 别],safe(c(ld,0),44pt),[出生年月],safe(c(ld,1),94pt),

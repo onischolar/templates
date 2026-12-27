@@ -43,6 +43,7 @@
  set document(title:meta.title,author:authors.map(n))
  set page(paper:"a4",margin:(left:90pt,right:90pt,top:72pt,bottom:72pt))
  set text(font:zh-fangsong,size:14pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)
+ show heading: set text(size:14pt)
  set par(leading:8pt,spacing:8pt)
  show figure.where(kind:"proof"):set block(above:5pt,below:5pt)
  show figure.where(kind:"algorithm"): it=>block(above:6pt,below:6pt,{

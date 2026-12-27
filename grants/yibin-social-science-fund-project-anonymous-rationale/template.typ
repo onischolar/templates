@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))=context {
   show:oni-academic-defaults
+  show std.heading: set text(size:12pt)
   let get(k)=slots.at(k,default:[])
   let has(k)=get(k) not in (none,[],[ ],"") and measure(block(width:441pt,get(k))).height > .1pt
   let refs=slots.at("bib_entries",default:()).len()>0

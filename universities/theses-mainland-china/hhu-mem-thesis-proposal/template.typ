@@ -78,7 +78,7 @@
   )
   next()
   set heading(numbering:"1.1")
-  show heading: set text(font:black,size:14pt,weight:"bold")
+  show heading: set text(font:black,size:12pt,weight:"bold")
   show figure.where(kind:image): set figure(supplement:[图],numbering:"1")
   show figure.where(kind:table): set figure(supplement:[表],numbering:"1")
   show figure.where(kind:table): set figure.caption(position:top)

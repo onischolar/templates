@@ -85,6 +85,7 @@
  set document(title:meta.title,author:author)
  set page(paper:"a4",margin:(x:74pt,y:86pt),header:none,footer:foot,footer-descent:12pt)
  set text(font:zh-fangsong,size:16pt,lang:"zh",top-edge:16pt,bottom-edge:0pt)
+ show heading: set text(size:14pt)
  set par(leading:12.7pt,spacing:12.7pt)
  tx([附件4-1],16pt,f:zh-strong)
  v(8pt)

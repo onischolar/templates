@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+  show std.heading: set text(size:12pt)
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let lead=authors.at(0,default:(:))

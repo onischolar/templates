@@ -51,6 +51,7 @@
   set document(title:meta.title,author:authors.map(n))
   set page(paper:"a4",margin:(left:90pt,right:73.3pt,top:72pt,bottom:72pt))
   set text(font:zh-fangsong,lang:"zh",size:16pt,top-edge:1em,bottom-edge:0pt,overhang:false)
+  show heading: set text(size:16pt)
   set par(leading:10pt,spacing:10pt)
   context {
     let fit(l:0.0,r:1.0,n:8)={let x=(l+r)/2;if n==0{l}else if measure(block(width:432pt,cover(x))).height < 692pt{fit(l:x,r:r,n:n - 1)}else{fit(l:l,r:x,n:n - 1)}}
@@ -71,6 +72,7 @@
   head([一、项目负责人情况])
   {
     set text(font:zh-kai,size:12pt)
+    show heading: set text(size:12pt)
     let ww=(27pt,70.8pt,71.9pt,50pt,48.9pt,74.2pt,1fr)
     let vert(x)=stack(dir:ttb,spacing:if x=="项目负责人" {36pt} else {12pt},..x.clusters().map(c=>text(c)))
     let cv=if blind {[]} else {sl("cv")}
@@ -98,6 +100,7 @@
   head([二、项目主要成员情况])
   {
     set text(font:zh-kai,size:12pt)
+    show heading: set text(size:12pt)
     let w=(27pt,49pt,95pt,50pt,55pt,86pt,1fr)
     let header=table.header([主要成员情况],[姓名],[工作单位],[年龄],[专业技术职务],[承担工作],[签字])
     let person(i)={

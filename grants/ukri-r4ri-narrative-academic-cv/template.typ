@@ -15,7 +15,12 @@
   set text(font:("Arial",)+latin-sans,size:11pt,lang:"en",top-edge:11pt,bottom-edge:0pt,overhang:false)
   set par(first-line-indent:0pt,leading:1.72pt,spacing:1.72pt,justify:false)
   set heading(numbering:"1.1")
-  show heading:set text(weight:"bold")
+  show heading: set text(size: 11pt, weight: "bold", style: "normal")
+    show heading.where(level: 2): set text(size: 11pt, weight: "bold", style: "italic")
+    show heading.where(level: 3): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 4): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 5): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 6): set text(size: 11pt, weight: "regular", style: "italic")
   show heading:set block(sticky:true)
   show raw.where(block:true):oni-raw-block
   show figure.where(kind:image):it => context {

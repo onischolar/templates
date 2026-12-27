@@ -15,6 +15,7 @@
   set text(font:zh-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"zh",overhang:false)
   set par(leading:5pt,spacing:5pt,justify:false,first-line-indent:0pt)
   set heading(numbering:none)
+  show std.heading: set text(size:12pt)
   show heading:set block(sticky:true)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)

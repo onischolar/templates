@@ -27,6 +27,12 @@
   set text(font:latin-sans,size:11pt,lang:"en",top-edge:11pt,bottom-edge:0pt)
   set par(justify:false,leading:1.65pt,spacing:7.8pt,first-line-indent:0pt)
   set heading(numbering:none)
+  show heading: set text(size: 11pt, weight: "bold", style: "normal")
+    show heading.where(level: 2): set text(size: 11pt, weight: "bold", style: "italic")
+    show heading.where(level: 3): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 4): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 5): set text(size: 11pt, weight: "regular", style: "italic")
+    show heading.where(level: 6): set text(size: 11pt, weight: "regular", style: "italic")
   show heading:set block(sticky:true)
   show raw.where(block:true):oni-raw-block
   show figure.where(kind:table):set figure.caption(position:top)

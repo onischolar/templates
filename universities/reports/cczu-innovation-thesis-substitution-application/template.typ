@@ -21,6 +21,7 @@
  set document(title:meta.title,author:authors)
  set page(paper:"a4",margin:(x:90pt,y:72pt),header:none,footer:none,numbering:none)
  set text(font:zh-fangsong,lang:"zh",size:14pt,top-edge:14pt,bottom-edge:0pt)
+ show heading: set text(size:14pt)
  set par(first-line-indent:0pt,leading:17.2pt,spacing:17.2pt)
  v(138.4pt)
  c(txt([常州大学创新成果替代毕业论文],s:22pt,b:true,f:zh-serif))

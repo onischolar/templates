@@ -44,7 +44,7 @@
   })
   show heading: it=>context {
     let n=if it.numbering==none{[]}else{[#numbering(it.numbering,..counter(heading).at(it.location()))#h(.5em)]}
-    block(sticky:true,above:10pt,below:8pt,n+it.body)
+    block(sticky:true,above:10pt,below:8pt,text(size:12pt,n+it.body))
   }
   show figure.where(kind:image): f=>context {
     if f.placement==none {block(above:9pt,below:9pt,f)}

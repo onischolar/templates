@@ -38,6 +38,7 @@
   set text(font:zh-fangsong,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(leading:8pt,spacing:8pt,justify:true)
   set heading(numbering:"1.1")
+  show std.heading: set text(size:12pt)
   show heading:set block(sticky:true,above:10pt,below:10pt)
   set table(stroke:.55pt,inset:(x:4pt,y:6pt))
   show figure:set block(above:20pt,below:20pt)

@@ -1,0 +1,71 @@
+{
+  "id": "kiise-korean-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "韩国信息科学会论文集投稿稿",
+    "en": "Journal of KIISE Korean Manuscript"
+  },
+  "description": {
+    "zh": "适用于韩国信息科学会 Journal of KIISE 国文论文，含双语摘要与匿名审稿。",
+    "en": "Korean research articles for the Journal of KIISE, with bilingual abstracts and anonymous review."
+  },
+  "lang": "ko-KR",
+  "reference": {
+    "label": "KIISE current Guide for Authors and December 2026 published article (Vol.53 No.12)",
+    "url": "https://jok.kiise.or.kr/static/aim?lang=ko"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-biographies",
+    "contact-details"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English article title."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords separated by commas."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author name and email."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "received",
+      "revised",
+      "accepted"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-biographies",
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

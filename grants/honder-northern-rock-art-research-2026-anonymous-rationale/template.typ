@@ -7,7 +7,7 @@ set text(font:zh-serif,size:12pt,lang:"zh",fill:black,top-edge:12pt,bottom-edge:
 set par(first-line-indent:0pt,leading:7pt,spacing:7pt,justify:false)
 set table(align:left+top)
 set heading(numbering:"1.1")
-show heading:set text(font:zh-sans)
+show heading:set text(size:12pt,font:zh-sans)
 show heading:set block(above:7pt,below:7pt,sticky:true)
 show figure.where(kind:table):set figure.caption(position:top)
 show figure.where(kind:table):set block(breakable:true)

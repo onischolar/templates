@@ -13,6 +13,7 @@
     }
   }
  show:oni-academic-defaults
+  show std.heading: set text(size:16pt)
  let named=not meta.is_blind
  let m(k)=meta.at(k,default:"")
  let p(k)=if named {m(k)}else{""}

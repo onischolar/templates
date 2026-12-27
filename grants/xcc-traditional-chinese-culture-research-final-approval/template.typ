@@ -42,6 +42,7 @@
  let cover-rule(x)=block(width:262pt,stroke:(bottom:.5pt),above:0pt,below:0pt,hc(17pt,safe(x,246pt)))
  let optional(m,w,x)=context {let z=measure(block(width:w,x)).height;x;if z < m{v(m - z)}}
  show: oni-academic-defaults
+  show std.heading: set text(size:14pt)
  set document(title:meta.title,author:authors.map(n))
  set text(font:zh-serif,size:14pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)
  set par(leading:10pt,spacing:10pt)

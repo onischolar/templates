@@ -36,6 +36,7 @@
  let check(k,s)={s;box(width:9pt,height:9pt,stroke:.55pt,baseline:1pt,if k==s{align(center,text(font:zh-sans,size:7pt)[✓])})}
  let field(k,x,line)=grid(columns:(87pt,1fr),align:horizon,k,if line{block(width:239pt,above:0pt,below:0pt,stroke:(bottom:.45pt),hcell(12pt,x))}else{x})
  show: oni-academic-defaults
+  show std.heading: set text(size:10pt)
  set document(title:meta.title,author:authors.map(n))
  set page(paper:"a4",margin:(left:69.9pt,right:69.9pt,top:109pt,bottom:105pt),footer-descent:10%,footer:context {
   let i=counter(page).get().first()+4

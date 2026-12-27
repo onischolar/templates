@@ -21,7 +21,7 @@
   set text(font:song,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt,fill:black)
   set par(leading:6pt,spacing:6pt,justify:false,first-line-indent:0pt)
   set table(align:left+top)
-  show heading:set text(font:sans,weight:"bold")
+  show heading:set text(size:12pt,font:sans,weight:"bold")
   show heading:set block(above:6pt,below:6pt,sticky:true)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
