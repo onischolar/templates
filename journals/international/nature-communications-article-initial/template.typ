@@ -16,7 +16,7 @@
     }}else{heading(level: 1, outlined: false, title);intro-content}
     }
   }
-  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: authors.map(a => a.name))
+  set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 25mm, numbering: "1", number-align: bottom + right)
   set text(font: latin-serif, size: 11pt, lang: "en", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: 0pt, justify: false, leading: 5pt, spacing: 8pt)
@@ -40,7 +40,7 @@
   show figure.where(kind: image): f => block(f)
   show regex("[!-~]{50,}"): s => s.text.clusters().chunks(9).map(x => x.join("")).join(sym.zws)
   if not supplement-only {
-  block(sticky: true, below: 14pt, text(font: latin-sans, size: 17pt, weight: "bold", meta.title))
+  if meta.title != "" { block(sticky: true, below: 14pt, text(font: latin-sans, size: 17pt, weight: "bold", meta.title)) }
   if authors.len() > 0 {
     let membership(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
     for u in authors.map(a=>if membership(a).len()==0{("",)}else{membership(a)}).flatten().dedup() {
@@ -60,7 +60,7 @@
     if "equal-contributions" in slots { block(above: 7pt)[These authors contributed equally: #slots.at("equal-contributions")] }
     if "joint-supervision" in slots { block(above: 7pt)[These authors jointly supervised this work: #slots.at("joint-supervision")] }
   }
-  if "abstract" in slots or slots.body != [] { pagebreak(weak: true) }
+  if (meta.title != "" or authors.len() > 0) and ("abstract" in slots or slots.body != []) { pagebreak(weak: true) }
   section("abstract", [Abstract])
   section("introduction", [Introduction])
   section("results", [Results])

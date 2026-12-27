@@ -22,7 +22,7 @@
   }
   let parts = (("abstract-background", "Background"), ("abstract-methods", "Methods"),
     ("abstract-results", "Results"), ("abstract-conclusions", "Conclusions"))
-  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: authors.map(a => a.name))
+  set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: top + right)
   set text(font: latin-serif, size: 12pt, lang: "en", region: "US", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 12pt, all: false), justify: false, leading: 12pt, spacing: 12pt)
@@ -41,7 +41,7 @@
   show figure.where(kind: image): f => block(f)
   show regex("[!-~]{56,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
   if not supplement-only {
-  block(sticky: true, below: 12pt, text(size: 15pt, weight: "bold", meta.title))
+  if meta.title != "" { block(sticky: true, below: 12pt, text(size: 15pt, weight: "bold", meta.title)) }
   if authors.len() > 0 {
     block(below: 9pt, authors.enumerate().map(((i, a)) => {
       let degree = degrees.at(i, default: "")
@@ -58,7 +58,7 @@
     if "equal-contributions" in slots { footnote(slots.at("equal-contributions")) }
   }
   if not meta.is_blind and authors.len()==0 { slots.at("correspondence", default: []) }
-  if "abstract" in slots or parts.any(((k, name)) => k in slots) or slots.body != [] { pagebreak(weak: true) }
+  if (meta.title != "" or authors.len() > 0 or (not meta.is_blind and slots.at("correspondence", default: none) not in (none, [], [ ]))) and ("abstract" in slots or parts.any(((k, name)) => k in slots) or slots.body != []) { pagebreak(weak: true) }
   if "abstract" in slots or parts.any(((k, name)) => k in slots) {
     heading(outlined: false)[Abstract]
     if parts.any(((k, name)) => k in slots) {

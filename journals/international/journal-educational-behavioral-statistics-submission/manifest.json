@@ -1,0 +1,111 @@
+{
+  "id": "journal-educational-behavioral-statistics-submission",
+  "name": {
+    "zh": "教育与行为统计杂志投稿稿",
+    "en": "Journal of Educational and Behavioral Statistics Manuscript"
+  },
+  "description": {
+    "zh": "适用于教育与行为统计杂志的研究论文投稿。",
+    "en": "For research article submissions to Journal of Educational and Behavioral Statistics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Educational and Behavioral Statistics author guidelines (accessed 2026-12-27)",
+    "url": "https://journals.sagepub.com/author-instructions/jeb"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Complete named review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": "Export the manuscript, named title page and supplemental files separately as required.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the actual manuscript word count if required."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "cover-letter",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "biography",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -22,12 +22,6 @@
   let teal=rgb("#00a6b4")
   let doc-degree=if val("degree")=="bachelor"{loc([BACHELOR'S THESIS],[BACHELOROPPGAVE],[BACHELOROPPGÅVE])}else{loc([MASTER'S THESIS],[MASTEROPPGAVE],[MASTEROPPGÅVE])}
   let mode=val("output")
-  show ref: it=>context {
-    // Independent export has no link target in the other PDF.
-    if mode in ("appendix","main") and query(it.target).len()==0 {
-      [#loc([External reference:],[Ekstern referanse:],[Ekstern referanse:]) #str(it.target)]
-    }else{it}
-  }
   set page(paper:"a4",margin:25mm,numbering:none)
   set text(font:tnr,size:12pt,lang:loc("en","nb","nn"),top-edge:0.9em,bottom-edge:-0.15em)
   set par(justify:false,leading:6pt,spacing:14pt,first-line-indent:0pt)

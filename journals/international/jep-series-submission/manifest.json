@@ -1,18 +1,18 @@
 {
   "id": "jep-series-submission",
   "name": {
-    "zh": "Journal of Experimental Psychology: General 投稿稿",
-    "en": "Journal of Experimental Psychology: General Manuscript"
+    "zh": "实验心理学杂志：综合／学习、记忆与认知投稿稿",
+    "en": "Journal of Experimental Psychology: General / Learning, Memory, and Cognition Manuscript"
   },
   "description": {
-    "zh": "适用于 Journal of Experimental Psychology: General 的研究论文。",
-    "en": "For research manuscript submissions to Journal of Experimental Psychology: General."
+    "zh": "适用于《实验心理学杂志：综合》（General）与《实验心理学杂志：学习、记忆与认知》的APA7研究论文投稿。",
+    "en": "For APA 7 submissions to Journal of Experimental Psychology: General and Learning, Memory, and Cognition."
   },
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "apa",
   "reference": {
-    "label": "Journal of Experimental Psychology: General current APA guidelines",
+    "label": "APA JEP: General and JEP: Learning, Memory, and Cognition submission guidelines (2026)",
     "url": "https://www.apa.org/pubs/journals/xge/submit"
   },
   "params": {
@@ -27,7 +27,9 @@
         "manuscript",
         "title",
         "review-copy",
-        "supplement"
+        "supplement",
+        "masked",
+        "cover"
       ],
       "optionLabels": {
         "manuscript": {
@@ -45,9 +47,17 @@
         "supplement": {
           "zh": "补充材料",
           "en": "Separate supplementary material"
+        },
+        "masked": {
+          "zh": "匿名主稿",
+          "en": "Masked manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
         }
       },
-      "description": "Select the submission manuscript; export the title page and supplementary material separately as required.",
+      "description": "Named manuscript is standard. Select masked manuscript with named title page and cover letter for optional anonymous review.",
       "setup": true
     },
     "short_title": {
@@ -83,7 +93,12 @@
     "ai-declaration",
     "supplement",
     "public-significance",
-    "constraints-on-generality"
+    "constraints-on-generality",
+    "cover-letter",
+    "transparency-blind",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-declaration-blind"
   ],
   "review": {
     "privateSlots": [
@@ -93,7 +108,10 @@
       "conflicts",
       "author-contributions",
       "data-availability",
-      "ethics"
+      "ethics",
+      "cover-letter",
+      "contact-details",
+      "ai-declaration"
     ]
   },
   "requires": "0.18.4",

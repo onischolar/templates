@@ -1,0 +1,100 @@
+{
+  "id": "jsap-meeting-abstract",
+  "name": {
+    "zh": "日本应用物理学会学术讲演会予稿",
+    "en": "JSAP Meeting Abstract"
+  },
+  "description": {
+    "zh": "日本应用物理学会春季及秋季学术讲演会的一页予稿，支持日英双语题名和单／双栏。",
+    "en": "One-page abstracts for JSAP spring and autumn meetings, with bilingual heading and one or two columns."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "JSAP 74th Spring Meeting (2027) submission and official Word template",
+    "url": "https://meeting.jsap.or.jp/entry"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title; leave empty if no English title."
+    },
+    "presenter_index": {
+      "type": "number",
+      "label": {
+        "zh": "报告人序号",
+        "en": "Presenter index"
+      },
+      "description": "Enter the 1-based author position for the presentation mark, e.g. 2.",
+      "default": 1
+    },
+    "member_types": {
+      "type": "string",
+      "label": {
+        "zh": "作者类别",
+        "en": "Author categories"
+      },
+      "description": "Enter comma-separated author categories in author order, e.g. B,M1; leave unused positions empty."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "Enter the actual contact information, including email if required."
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "栏数",
+        "en": "Columns"
+      },
+      "description": "Choose one or two columns.",
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单栏",
+          "en": "Single column"
+        },
+        "double": {
+          "zh": "双栏",
+          "en": "Two columns"
+        }
+      },
+      "default": "single",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "member_types",
+      "presenter_index"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-biographies",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

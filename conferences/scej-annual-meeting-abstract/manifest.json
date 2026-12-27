@@ -1,0 +1,78 @@
+{
+  "id": "scej-annual-meeting-abstract",
+  "name": {
+    "zh": "日本化学工学会年会讲演要旨",
+    "en": "SCEJ Annual Meeting Abstract"
+  },
+  "description": {
+    "zh": "适用于日本化学工学会年会日文或英文讲演要旨，预留讲演号码区域。",
+    "en": "Japanese or English abstracts for SCEJ Annual Meetings."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "SCEJ 92nd Annual Meeting (2027) exact format and Word samples",
+    "url": "https://www4.scej.org/meeting/92a/submit/abstformat.html"
+  },
+  "params": {
+    "presenter_index": {
+      "type": "number",
+      "label": {
+        "zh": "报告人序号",
+        "en": "Presenter index"
+      },
+      "description": "Enter the 1-based author position for the presentation mark, e.g. 2.",
+      "default": 1
+    },
+    "member_types": {
+      "type": "string",
+      "label": {
+        "zh": "作者类别",
+        "en": "Author categories"
+      },
+      "description": "Enter comma-separated author categories in author order, e.g. B,M1; leave unused positions empty."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "Enter the actual contact information, including email if required."
+    },
+    "contact_author": {
+      "type": "number",
+      "label": {
+        "zh": "通讯作者序号",
+        "en": "Contact author index"
+      },
+      "description": "Enter the 1-based author position marked with an asterisk, e.g. 1.",
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "member_types",
+      "presenter_index",
+      "contact_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-biographies",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

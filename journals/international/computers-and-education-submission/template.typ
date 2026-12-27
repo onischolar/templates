@@ -7,7 +7,7 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover")
+  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover","biography")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -119,6 +119,8 @@
   }
 
   if mode=="title" {first-title(); if named {ident();private()}}
+  else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter")}}
+  else if mode=="biography" {first-title(t:[Author biographies]);if named{s("biography")}}
   else if mode=="supplement" {suppl()}
   else if mode=="highlights" {first-title(t:[Highlights]);first-title();s("highlights")}
   else if mode=="graphical-abstract" {first-title(t:[Graphical abstract]);first-title();s("graphical-abstract")}
@@ -126,6 +128,7 @@
     first-title()
     if named{ident()}
     abstract()
+    section("Educational relevance and implications statement","educational-relevance")
       flow(s("body"))
       appendix()
     if not named {section("Declaration of generative AI use","ai-declaration-blind");section("Data availability","data-availability-blind")}else{section("Anonymous AI disclosure","ai-declaration-blind");section("Anonymous data availability","data-availability-blind")}

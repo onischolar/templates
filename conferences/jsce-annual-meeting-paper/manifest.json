@@ -1,0 +1,92 @@
+{
+  "id": "jsce-annual-meeting-paper",
+  "name": {
+    "zh": "日本土木学会年次学术讲演会论文",
+    "en": "JSCE Annual Meeting Paper"
+  },
+  "description": {
+    "zh": "适用于日本土木学会全国大会年次学术讲演会的两页讲演论文，支持单栏及双栏。",
+    "en": "Two-page manuscripts for JSCE Annual Meetings, in one or two columns."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "JSCE 81st Annual Meeting (2026) current instructions and official Word specimen",
+    "url": "https://committees.jsce.or.jp/zenkoku/node/96"
+  },
+  "params": {
+    "presenter_index": {
+      "type": "number",
+      "label": {
+        "zh": "报告人序号",
+        "en": "Presenter index"
+      },
+      "description": "Enter the 1-based author position for the presentation mark, e.g. 2.",
+      "default": 1
+    },
+    "member_types": {
+      "type": "string",
+      "label": {
+        "zh": "作者类别",
+        "en": "Author categories"
+      },
+      "description": "Enter comma-separated author categories in author order, e.g. B,M1; leave unused positions empty."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "Enter the actual contact information, including email if required."
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "栏数",
+        "en": "Columns"
+      },
+      "description": "Choose one or two columns.",
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单栏",
+          "en": "Single column"
+        },
+        "double": {
+          "zh": "双栏",
+          "en": "Two columns"
+        }
+      },
+      "default": "single",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "member_types",
+      "presenter_index"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-biographies",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

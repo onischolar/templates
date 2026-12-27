@@ -40,7 +40,7 @@
     }))
   }
   if meta.title not in (none,[],"") {block(text(weight:"bold",meta.title))}
-  let core=("starting-point","duration","objectives","body","research-data","diversity","bibliography").any(has)
+  let core=("starting-point","duration","objectives","body","research-data","data-characteristics","data-documentation","data-storage","data-legal","data-reuse","data-responsibility","diversity","bibliography").any(has)
   if core {
     line(length:100%,stroke:.5pt+black)
     block(above:12pt,below:7.6pt,text(weight:"bold",tr([Beschreibung des Vorhabens],[Project Description])))
@@ -60,6 +60,31 @@
     counter(heading).update((2,3))
     heading(level:2,tr([Umgang mit Forschungsdaten],[Handling of research data]))
     if has("research-data"){part("research-data")}
+    if has("data-characteristics"){
+      heading(level:3,numbering:none,tr("Datenbeschreibung","Data description"))
+      part("data-characteristics")
+    }
+    if has("data-documentation"){
+      heading(level:3,numbering:none,tr("Dokumentation und Datenqualität","Documentation and data quality"))
+      part("data-documentation")
+    }
+    if has("data-storage"){
+      heading(level:3,numbering:none,tr("Speicherung und technische Archivierung","Storage and technical archiving"))
+      part("data-storage")
+    }
+    if has("data-legal"){
+      heading(level:3,numbering:none,tr("Rechtliche Verpflichtungen und Rahmenbedingungen","Legal obligations and conditions"))
+      part("data-legal")
+    }
+    if has("data-reuse"){
+      heading(level:3,numbering:none,tr("Datenaustausch und langfristige Datenzugänglichkeit","Data exchange and long-term accessibility"))
+      part("data-reuse")
+    }
+    if has("data-responsibility"){
+      heading(level:3,numbering:none,tr("Verantwortlichkeiten und Ressourcen","Responsibilities and resources"))
+      part("data-responsibility")
+    }
+
     heading(level:2,tr([Relevanz von Geschlecht und/oder Diversität im Forschungsvorhaben],[Relevance of sex, gender and/or diversity in the research project]))
     if has("diversity"){part("diversity")}
     counter(heading).update((2,))

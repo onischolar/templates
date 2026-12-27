@@ -1,19 +1,19 @@
 {
   "id": "bmc-series-research-article-submission",
   "name": {
-    "zh": "BMC Public Health 投稿稿",
-    "en": "BMC Public Health Submission Manuscript"
+    "zh": "BMC Medicine 与 BMC Public Health 研究论文投稿稿",
+    "en": "BMC Medicine and BMC Public Health Manuscript"
   },
   "description": {
-    "zh": "适用于 BMC Public Health 的研究论文投稿稿。",
-    "en": "Research submission manuscript for BMC Public Health."
+    "zh": "适用于 BMC Medicine 和 BMC Public Health 的研究论文投稿稿。",
+    "en": "Research submission manuscript for BMC Medicine and BMC Public Health."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-GB",
-  "citationStyle": "vancouver",
+  "citationStyle": "biomed-central",
   "reference": {
-    "label": "BMC Public Health – official author instructions (accessed 2026-12-27)",
+    "label": "BMC Public Health and BMC Medicine official research article guidelines (2022 archived BMC Medicine guide and 2026 published research)",
     "url": "https://link.springer.com/journal/12889/submission-guidelines"
   },
   "params": {
@@ -66,6 +66,35 @@
       "description": "Number manuscript lines for editorial review.",
       "default": true,
       "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": "Complete proof, main manuscript, or separate supplementary material. Put supplementary text and tables in Appendix.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -81,6 +110,8 @@
     "results",
     "body",
     "discussion",
+    "conclusions",
+    "abbreviations",
     "ethics",
     "consent-publication",
     "data-availability",
@@ -88,6 +119,7 @@
     "funding",
     "author-contributions",
     "acknowledgements",
+    "authors-information",
     "bibliography",
     "figure-legends",
     "tables",

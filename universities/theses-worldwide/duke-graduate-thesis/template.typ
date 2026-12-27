@@ -37,7 +37,7 @@
  let counts(e,pattern,counter-key)=numbering(pattern,..counter-key.at(e.location()))
  show ref:r=>context {
    let e=r.element
-   if e==none { str(r.target) }
+   if e==none { r }
    else if r.form=="page" { [p. #numbering(phase.at(e.location()),counter(page).at(e.location()).first())] }
    else if e.func()==figure and e.numbering!=none {
      let supplement=if r.supplement==none {[]}else if r.supplement==auto {e.supplement}else{r.supplement}
@@ -45,7 +45,7 @@
    } else if e.func()==math.equation and e.numbering!=none {
      let supplement=if r.supplement==none {[]}else if r.supplement==auto {e.supplement}else{r.supplement}
      [#supplement #counts(e,e.numbering,counter(math.equation))]
-   } else if e.func()==heading { if e.numbering==none {e.body}else{[Section #counts(e,e.numbering,counter(heading))]} }
+   } else if e.func()==heading { if e.numbering==none {e.body}else{[Section #str(counts(e,e.numbering,counter(heading))).trim(".",at:end)]} }
    else { [p. #numbering(phase.at(e.location()),counter(page).at(e.location()).first())] }
  }
  let single(b)={set par(first-line-indent:0pt,justify:false,leading:1.65pt,spacing:1.65pt);b}
@@ -167,7 +167,9 @@
      if top(e){
        n+=1
        if n>1{flip()}
-       fhead([Appendix #numbering("A",n): #e.body])
+       let replacement=fhead([Appendix #numbering("A",n): #e.body])
+       let tag=e.at("label",default:none)
+       if tag==none {replacement}else{[#replacement#tag]}
      }else{e}
    }
    appcount=calc.max(1,n)

@@ -197,7 +197,7 @@
     if target!=none and target.func()==heading and target.numbering not in(none,"A.1") and it.form=="normal" and it.supplement==auto{
       let nums=counter(heading).at(target.location())
       let words=range(nums.len()).map(i=>hn(..nums.slice(0,i+1))).join(" ")
-      link(it.target,words)
+      link(it.target,words.trim(".",at:end))
     }else{it}
   }
   {

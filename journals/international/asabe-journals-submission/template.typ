@@ -105,7 +105,7 @@
     sec("funding", [Funding])
     sec("author-contributions", [Author Contributions])
   }
-  sec("competing-interests", [Competing Interests])
+  if working { sec("competing-interests", [Competing Interests]) }
   sec("data-availability", [Data Availability])
   bib(size: 11pt, lead: 11pt)
   sec("nomenclature", [Nomenclature])

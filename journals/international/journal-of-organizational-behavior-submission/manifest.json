@@ -1,0 +1,127 @@
+{
+  "id": "journal-of-organizational-behavior-submission",
+  "name": {
+    "zh": "组织行为杂志投稿稿",
+    "en": "Journal of Organizational Behavior Manuscript"
+  },
+  "description": {
+    "zh": "适用于组织行为杂志的研究论文投稿。",
+    "en": "For research article submissions to Journal of Organizational Behavior."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Organizational Behavior author guidelines (accessed 2026-12-27)",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10991379/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "figures",
+        "tables",
+        "figure-captions",
+        "data-sheet"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Complete named review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "figure-captions": {
+          "zh": "图题清单",
+          "en": "Figure captions"
+        },
+        "data-sheet": {
+          "zh": "数据透明度表",
+          "en": "Data transparency table"
+        }
+      },
+      "description": "Anonymous main includes appendices. Select named title page, separate figures and data transparency table when needed.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the actual manuscript word count if required."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "figures",
+    "tables",
+    "figure-captions",
+    "data-sheet",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "data-sheet"
+    ]
+  },
+  "requires": "0.18.4"
+}

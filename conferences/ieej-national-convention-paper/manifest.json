@@ -1,0 +1,59 @@
+{
+  "id": "ieej-national-convention-paper",
+  "name": {
+    "zh": "日本电气学会全国大会讲演论文",
+    "en": "IEEJ National Convention Paper"
+  },
+  "description": {
+    "zh": "日本电气学会全国大会日英双语讲演论文，适用于一般讲演及采用同式的专题讲演。",
+    "en": "Bilingual proceedings papers for the IEEJ National Convention."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "ja-JP",
+  "citationStyle": "nlm-citation-sequence-superscript",
+  "reference": {
+    "label": "IEEJ 2027 National Convention official instructions and sample PDFs",
+    "url": "https://www.iee.jp/blog/taikai2027-koen/"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title; leave empty if no English title."
+    },
+    "presenter_index": {
+      "type": "number",
+      "label": {
+        "zh": "报告人序号",
+        "en": "Presenter index"
+      },
+      "description": "Enter the 1-based author position for the presentation mark, e.g. 2.",
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter_index"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-biographies",
+      "funding",
+      "author-contributions"
+    ]
+  },
+  "requires": "0.18.4"
+}

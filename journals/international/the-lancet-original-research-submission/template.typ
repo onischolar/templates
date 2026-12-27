@@ -2,6 +2,8 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  let mode = meta.at("document_mode", default: "review-copy")
+  let is-main = mode == "manuscript"
   let authors = if meta.is_blind { () } else { meta.authors }
   let units-raw = meta.at("affiliations", default: ()).map(x =>
     if repr(x).starts-with("\"") { x } else { x.name })
@@ -52,7 +54,17 @@
   show figure.where(kind: image): f => block(f)
   set math.equation(numbering: "(1)")
   show regex("[!-~]{61,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
-  block(below: 14pt, text(size: 16pt, weight: "bold", meta.title))
+  if mode == "supplement" {
+    set text(font: ("Times New Roman",) + latin-serif, size: 10pt)
+    set par(leading: 3.5pt, spacing: 4pt)
+    show heading: set text(size: 10pt, weight: "bold")
+    if meta.title != "" { block(below: 10pt, text(size: 12pt, weight: "bold", meta.title)) }
+    if slots.at("appendix", default: none) not in (none, [], [ ]) {
+      outline(title: [Contents])
+      slots.appendix
+    }
+  } else {
+  if meta.title != "" { block(below: 14pt, text(size: 16pt, weight: "bold", meta.title)) }
   if authors.len() > 0 {
     block(below: 10pt, authors.enumerate().map(((i, a)) => {
       let degree = degrees.at(i, default: "")
@@ -78,7 +90,7 @@
     if tel not in (none, "") { block(above:10pt)[#strong[Correspondence to:] #tel] }
     slots.at("correspondence", default: [])
   }
-  if "abstract" in slots or lines.any(((k, title)) => k in slots) or slots.body != [] { pagebreak(weak: true) }
+  if (meta.title != "" or authors.len() > 0 or (not meta.is_blind and (m("correspondence_phone") not in (none, "") or slots.at("correspondence", default: []) != []))) and ("abstract" in slots or lines.any(((k, title)) => k in slots) or slots.body != []) { pagebreak(weak: true) }
   if "abstract" in slots or lines.any(((k, title)) => k in slots) {
     heading(outlined: false)[Summary]
     if lines.any(((k, title)) => k in slots) {
@@ -117,5 +129,6 @@
   }
   section("figure-legends", [Figure legends])
   section("tables", [Tables])
-  section("appendix", [Appendix])
+  if not is-main { section("appendix", [Appendix]) }
+  }
 }

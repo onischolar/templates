@@ -64,7 +64,7 @@
   let named-manuscript=true
 
   let mode=g("document_part",d:"manuscript")
-  let named=not meta.is_blind and (mode in ("title","review-copy","accepted") or named-manuscript)
+  let named=not meta.is_blind and mode!="masked" and (mode in ("title","review-copy","accepted","cover") or named-manuscript)
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
   set page(numbering:"1",number-align:top+right)
   let ident()={
@@ -129,6 +129,7 @@
 
   if mode=="title"{first-title();if named{ident();private()}}
   else if mode=="supplement"{suppl()}
+  else if mode=="cover"{first-title([Cover letter]);if named{ident();s("cover-letter")}}
   else {
     first-title()
     if named{ident()}
@@ -137,9 +138,9 @@
     section("Public Significance Statement","public-significance")
     if available("body") and available("abstract"){pagebreak(weak:true);first-title()}
     flow(s("body"),levels:(4,5))
+    section("Transparency and Openness","transparency-blind")
     section("Constraints on Generality","constraints-on-generality")
-    public()
-    if named{private()}
+    if named{public();private()}else{section("Ethics statement","ethics-blind");section("Data availability","data-availability-blind");section("AI use statement","ai-declaration-blind")}
     refs(lead:15.6pt,gap:15.6pt)
     if available("appendix"){appendices()}
     if mode=="review-copy"{section("Supplementary material","supplement")}

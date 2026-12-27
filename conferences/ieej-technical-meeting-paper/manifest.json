@@ -1,0 +1,76 @@
+{
+  "id": "ieej-technical-meeting-paper",
+  "name": {
+    "zh": "日本电气学会研究会技术报告",
+    "en": "IEEJ Technical Meeting Paper"
+  },
+  "description": {
+    "zh": "适用于日本电气学会各部门共通研究会资料，含双语署名、英文概要和关键词。",
+    "en": "Research reports for IEEJ technical meetings, with bilingual metadata and English abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "ja-JP",
+  "citationStyle": "nlm-citation-sequence-superscript",
+  "reference": {
+    "label": "IEEJ technical meeting writing instructions and 2022 official Word and PDF specimens",
+    "url": "https://www.iee.jp/tech_mtg/howto/"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title; leave empty if no English title."
+    },
+    "presenter_index": {
+      "type": "number",
+      "label": {
+        "zh": "报告人序号",
+        "en": "Presenter index"
+      },
+      "description": "Enter the 1-based author position for the presentation mark, e.g. 2.",
+      "default": 1
+    },
+    "paper_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper number"
+      },
+      "description": "Enter the assigned technical meeting paper number, e.g. PE-27-001."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords separated by commas."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter_index",
+      "paper_number"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-biographies",
+      "funding",
+      "author-contributions"
+    ]
+  },
+  "requires": "0.18.4"
+}

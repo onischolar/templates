@@ -202,7 +202,7 @@
     let e=it.element
     if e!=none and e.func()==heading{
       if e.numbering==none{link(it.target,e.body)}else{
-        link(it.target,numbering(e.numbering,..counter(heading).at(e.location()).slice(0,e.level)))
+        link(it.target,number-text(numbering(e.numbering,..counter(heading).at(e.location()).slice(0,e.level))).trim(".",at:end))
       }
     }else{it}
   }

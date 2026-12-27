@@ -88,7 +88,7 @@
       align(right, text(size: 10pt, meta.preprint_identifier))
       v(10pt)
     }
-    block(sticky: true, below: 6pt, text(font: latin-sans, weight: "bold", meta.title))
+    if meta.title != "" { block(sticky: true, below: 6pt, text(font: latin-sans, weight: "bold", meta.title)) }
     pad(left: .5in, {
       set par(first-line-indent: 0pt, justify: false, leading: 7pt)
       named
@@ -98,7 +98,7 @@
       if "abstract" in slots { block(below: 6pt, slots.abstract) }
       if meta.keywords != "" { block(above: 7pt)[#strong[Keywords:] #meta.keywords] }
     })
-    if slots.body != [] { pagebreak(weak: true) }
+    if (meta.title != "" or authors.len() > 0 or meta.at("preprint_identifier", default: "") != "" or meta.at("manuscript_date", default: "") != "" or slots.at("abstract", default: none) not in (none, [], [ ]) or meta.keywords != "") and slots.body != [] { pagebreak(weak: true) }
     slots.body
     sect("conclusion", [CONCLUSIONS])
     sect("supplementary-material", [SUPPLEMENTARY MATERIAL])

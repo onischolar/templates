@@ -144,7 +144,7 @@
       let label = if nums.len() == 1 { numbering("I.",nums.first()) } else {
         nums.enumerate().map(((i,n)) => numbering(if i==0 {"I."} else if i==1 {"1."} else if i==2 {"(1)"} else if i==3 {"1)"} else if i==4 {"a."} else {"(a)"},n)).join(" ")
       }
-      link(it.target,label)
+      link(it.target,label.trim(".",at:end))
     } else { it }
   }
   {

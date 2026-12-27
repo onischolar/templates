@@ -1,0 +1,156 @@
+{
+  "id": "eurosurveillance-submission",
+  "name": {
+    "en": "Eurosurveillance Manuscript",
+    "zh": "《欧洲监测》研究与监测论文投稿稿"
+  },
+  "description": {
+    "en": "Original research submission manuscript for Eurosurveillance. Includes separate title page and main manuscript.",
+    "zh": "适用于《欧洲监测》研究与监测论文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "eurosurveillance",
+  "reference": {
+    "label": "Eurosurveillance – official instructions and verified source edition (accessed 2026-12-27)",
+    "url": "https://www.eurosurveillance.org/for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the manuscript text word count required by the journal."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Keep continuous manuscript line numbers for submission; turn off only for a separate accessible reading copy.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Anonymous manuscript, separate title page, public health message and supplement; use complete copy to check all sections.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "figures-file",
+        "supplement",
+        "message-file"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Anonymous main manuscript",
+          "zh": "匿名投稿正文"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "figures-file": {
+          "en": "Figures proof (source uploads separately)",
+          "zh": "图件核对稿（原图另传）"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "message-file": {
+          "en": "Key public health message",
+          "zh": "公共卫生要点"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "equal-contributions",
+    "collaborators",
+    "data-availability",
+    "competing-interests",
+    "funding",
+    "ethical-statement",
+    "use-of-artificial-intelligence-tools",
+    "preprint",
+    "acknowledgements",
+    "other-notes-and-disclaimers",
+    "author-contributions",
+    "abstract",
+    "abstract-background",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "key-public-health-message",
+    "public-message-purpose",
+    "public-message-findings",
+    "public-message-impact"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "equal-contributions",
+      "collaborators",
+      "data-availability",
+      "ethical-statement",
+      "use-of-artificial-intelligence-tools",
+      "preprint",
+      "other-notes-and-disclaimers"
+    ]
+  },
+  "requires": "0.18.4"
+}

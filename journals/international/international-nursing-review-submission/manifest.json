@@ -1,0 +1,157 @@
+{
+  "id": "international-nursing-review-submission",
+  "name": {
+    "en": "International Nursing Review Manuscript",
+    "zh": "《国际护理评论》原创研究投稿稿"
+  },
+  "description": {
+    "en": "Original research submission manuscript for International Nursing Review. Includes separate title page and main manuscript.",
+    "zh": "适用于《国际护理评论》原创研究投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "International Nursing Review – official instructions and verified source edition (accessed 2026-12-27)",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14667657/homepage/ForAuthors.html"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Full postal address for the corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Main text word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the manuscript text word count required by the journal."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Author degrees",
+        "zh": "作者学位"
+      },
+      "description": "Enter degrees in author-list order, separated by semicolons."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Use named sections or Body, not both for the same section. Choose separate export modes for independently uploaded material.",
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Anonymous main manuscript",
+          "zh": "匿名投稿正文"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": "Enter the corresponding author’s phone number."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": "The corresponding author’s fax number, if applicable."
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "author-roles-and-professional-credentials",
+    "funding",
+    "competing-interests",
+    "acknowledgements",
+    "author-contributions",
+    "abstract",
+    "abstract-aim",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "abstract-implications-for-nursing",
+    "abstract-implications-for-nursing-and-health-policy",
+    "introduction",
+    "background",
+    "aim-of-study",
+    "methods",
+    "research-design",
+    "sample-and-setting",
+    "data-collection",
+    "ethical-considerations",
+    "data-analysis",
+    "results",
+    "body",
+    "discussion",
+    "study-limitations",
+    "conclusion-and-recommendations",
+    "implications-for-nursing-practice-and-policy",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "author-roles-and-professional-credentials"
+    ]
+  },
+  "requires": "0.18.4"
+}

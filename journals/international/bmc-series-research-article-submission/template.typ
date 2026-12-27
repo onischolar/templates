@@ -63,6 +63,9 @@
   show raw: set par.line(numbering:none)
   show figure: set par.line(numbering:none)
   show footnote.entry: set par.line(numbering:none)
+  if mode == "supplement" {
+    part("appendix","Supplementary material")
+  } else {
   if not is-main or not false {
     {
       set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
@@ -118,7 +121,9 @@
   part("results","Results")
   if has("body") { slot("body"); parbreak() }
   part("discussion","Discussion")
-  let decls = (("ethics", "Ethics approval and consent to participate"), ("consent-publication", "Consent for publication"), ("data-availability", "Availability of data and materials"), ("competing-interests", "Competing interests"), ("funding", "Funding"), ("author-contributions", "Author contributions"), ("acknowledgements", "Acknowledgments"),)
+  part("conclusions","Conclusions")
+  part("abbreviations","Abbreviations")
+  let decls = (("ethics", "Ethics approval and consent to participate"), ("consent-publication", "Consent for publication"), ("data-availability", "Availability of data and materials"), ("competing-interests", "Competing interests"), ("funding", "Funding"), ("author-contributions", "Author contributions"), ("acknowledgements", "Acknowledgments"), ("authors-information", "Authors’ information"),)
   if decls.any(x=>has(x.first())) {
     heading(numbering:none)[Declarations]
     for (k,title) in decls {
@@ -137,6 +142,7 @@
   part("figure-legends","Figure legends")
   part("tables","Tables")
   part("figures","Figures")
-  part("appendix","Supplementary material")
+  if not is-main { part("appendix","Supplementary material") }
+  }
   }
 }
