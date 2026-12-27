@@ -57,26 +57,13 @@
   show table:set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt,justify:false)
   set table(stroke:.5pt,inset:(x:4.5pt,y:4pt))
-  show table:it=>{
-    let fields=it.fields()
-    let cells=fields.remove("children")
-    let head=cells.at(0,default:none)
-    if head==none or head.func()!=table.header {it}
-    else {
-      let color-head(c)={
-        if c.func() in (table.hline,table.vline) {c}
-        else if c.func()==table.cell {
-          let cf=c.fields()
-          let body=cf.remove("body")
-          if not cf.keys().contains("fill") {cf.insert("fill",tablefill)}
-          table.cell(..cf,text(fill:teal,weight:"bold",body))
-        } else {table.cell(fill:tablefill,text(fill:teal,weight:"bold",c))}
-      }
-      let hf=head.fields()
-      let hc=hf.remove("children")
-      if hc.all(c=>c.func() in (table.hline,table.vline) or c.func()==table.cell and c.has("fill")) {it}
-      else {table(..fields,table.header(..hf,..hc.map(color-head)),..cells.slice(1))}
-    }
+  show table: set table(fill: (x, y) => if y == 0 { tablefill } else { none })
+  show table: it => {
+    let head = it.at("children", default: ()).at(0, default: none)
+    if head != none and head.func() == table.header {
+      show table.cell.where(y: 0): set text(fill: teal, weight: "bold")
+      it
+    } else { it }
   }
   show footnote.entry:set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
   show footnote.entry:set par(leading:4pt,spacing:4pt,first-line-indent:0pt,justify:false)
@@ -135,7 +122,7 @@
     hd([References])
     {
       set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
-      ({render-bib((slots.at("bib_manual", default: none)), hanging-indent:14.4pt, leading:3.4pt, entry-spacing:9.4pt);if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:14.4pt,leading:3.4pt,entry-spacing:9.4pt)}})
+      ({render-bib((slots.at("bib_manual", default: none)), hanging-indent:14.4pt, leading:3.4pt, entry-spacing:9.4pt);if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries.map(e => e + (label: "[" + str(e.index) + "]",)),mode:"hanging",hanging-indent:14.4pt,leading:3.4pt,entry-spacing:9.4pt)}})
     }
   }
   if "appendix" in slots {slots.appendix}
