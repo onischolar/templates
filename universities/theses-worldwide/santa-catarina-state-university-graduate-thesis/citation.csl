@@ -2,7 +2,7 @@
 <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" demote-non-dropping-particle="never" default-locale="pt-BR">
   <!--Em caso de sobrenome composto, este nao sera desmontado para a montagem da citacao ou bibliografia como no caso de L. Van Der Pijl-->
   <info>
-    <title>ABNT — artigos conforme NBR 6023:2025</title>
+    <title>ABNT — local de publicação do periódico</title>
     <title-short>ABNT</title-short>
     <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/santa-catarina-state-university-graduate-thesis/citation.csl</id>
     <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/santa-catarina-state-university-graduate-thesis/citation.csl" rel="self"/>
@@ -168,18 +168,6 @@ aparecera a expess o 'et. al.'. Na regra da ABNT 2023 essa expressao deve aparec
     </names>
   </macro>
   <!--A macro 'access' e utilizada em arquivos de paginas da web. Ela e responsavel por mostrar a URL do site pesquisado e a data do acesso-->
-  <!-- Artigos: NBR 6023:2025, exemplares dos manuais UDESC e UNIPAMPA. -->
-  <macro name="article-access">
-    <group delimiter=". ">
-      <text variable="DOI" prefix="DOI: "/>
-      <text variable="URL" prefix="Disponível em: "/>
-      <date variable="accessed" prefix="Acesso em: ">
-        <date-part name="day" suffix=" "/>
-        <date-part name="month" form="short" suffix=" " text-case="lowercase"/>
-        <date-part name="year"/>
-      </date>
-    </group>
-  </macro>
   <macro name="access">
     <group delimiter=". ">
       <group delimiter=": ">
@@ -372,20 +360,10 @@ em caixa alta. Utiliza-se antes do nome da conferencia a expressao "In". Segundo
               <text variable="issue"/>
             </group>
           </group>
-          <choose>
-            <if variable="page">
-              <group delimiter=" ">
-                <label variable="page" form="short"/>
-                <text variable="page"/>
-              </group>
-            </if>
-            <else-if variable="article-number">
-              <text variable="article-number"/>
-            </else-if>
-            <else>
-              <text variable="number"/>
-            </else>
-          </choose>
+          <group delimiter=" ">
+            <label variable="page" form="short"/>
+            <text variable="page"/>
+          </group>
         </group>
       </else-if>
       <!--Se for capitulo de livro aparecera o volume "v." e a pagina "p."-->
@@ -542,7 +520,9 @@ em caixa alta. Utiliza-se antes do nome da conferencia a expressao "In". Segundo
               <text macro="issued"/>
               <!--Data-->
             </group>
-            <text macro="article-access"/>
+            <!--Documento online (NBR 6023:2018, 7.7.2): DOI, endereco e data de acesso-->
+            <text variable="DOI" prefix="DOI: "/>
+            <text macro="access"/>
           </group>
         </else-if>
         <!--Tese-->

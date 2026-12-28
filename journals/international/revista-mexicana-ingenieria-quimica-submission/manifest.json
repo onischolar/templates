@@ -1,0 +1,112 @@
+{
+  "id": "revista-mexicana-ingenieria-quimica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Mexicana de Ingeniería Química – Research Article",
+    "zh": "《墨西哥化学工程杂志》研究论文投稿"
+  },
+  "description": {
+    "en": "Research article manuscript for Revista Mexicana de Ingeniería Química, with bilingual abstracts and the journal’s article format.",
+    "zh": "适用于《墨西哥化学工程杂志》研究论文投稿，支持双语摘要与该刊文章格式。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-mexicana-ingenieria-quimica-submission/citation.csl",
+  "reference": {
+    "label": "Revista Mexicana de Ingeniería Química – Author guidelines",
+    "url": "https://rmiq.org/iqfvp/authors.html"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "cover-letter",
+        "artwork",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "artwork": {
+          "en": "Tables and figures",
+          "zh": "图表文件"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for an English or Portuguese manuscript.",
+        "zh": "英、葡语主稿的西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，使用逗号分隔。"
+      }
+    },
+    "sent_date": {
+      "type": "string",
+      "label": {
+        "en": "Sent date",
+        "zh": "投稿日期"
+      },
+      "description": {
+        "en": "Day/month/year, as on the official template.",
+        "zh": "日/月/年格式。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "conclusions",
+    "acknowledgements",
+    "nomenclature",
+    "contributions",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "contributions",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

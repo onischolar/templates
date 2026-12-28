@@ -1,0 +1,102 @@
+{
+  "id": "ekonomski-pregled-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "hr-HR",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ekonomski-pregled-submission/ekonomski-pregled-apa.csl",
+  "name": {
+    "zh": "《经济评论》（克罗地亚）投稿论文",
+    "en": "Ekonomski pregled — Manuscript"
+  },
+  "description": {
+    "zh": "适用于克罗地亚经济学会《Ekonomski pregled》英语及克罗地亚语稿件，含双语摘要和文末图表。",
+    "en": "For English and Croatian submissions to Ekonomski pregled, including bilingual abstracts and figures and tables after references."
+  },
+  "reference": {
+    "label": "Ekonomski pregled — Upute autorima",
+    "url": "https://ojs.srce.hr/ekonomski-pregled/about"
+  },
+  "params": {
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Other-language title"
+      },
+      "description": "Title in English or Croatian.",
+      "setup": false
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Other-language keywords"
+      },
+      "description": "Keywords in the other abstract language.",
+      "setup": false
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Complete author postal address.",
+      "setup": false
+    },
+    "position": {
+      "type": "string",
+      "label": {
+        "zh": "职务",
+        "en": "Position"
+      },
+      "description": "Author job title.",
+      "setup": false
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Author telephone number.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "competing-interests",
+    "ai-declaration",
+    "acknowledgements",
+    "funding",
+    "ethics-statement",
+    "data-availability",
+    "author-note",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "abstract-other"
+  ],
+  "review": {
+    "privateFields": [
+      "postal_address",
+      "position",
+      "telephone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "data-availability",
+      "ethics-statement",
+      "private-coi",
+      "cover-letter"
+    ]
+  }
+}

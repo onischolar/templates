@@ -1,0 +1,113 @@
+{
+  "id": "central-european-economic-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "《中欧经济期刊》投稿论文",
+    "en": "Central European Economic Journal — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Central European Economic Journal》研究论文，含标题页、替代文字表和投稿信。",
+    "en": "For research manuscripts submitted to Central European Economic Journal, with separate title page, alt-text form and cover letter."
+  },
+  "reference": {
+    "label": "CEEJ — Submission Guidelines (November 2026)",
+    "url": "https://ceej.wne.uw.edu.pl/for-authors/submission-and-formatting-instructions/"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the manuscript, title page, complete draft, Alt-text form or cover letter.",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "alt",
+        "cover"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "alt": {
+          "zh": "替代文字表",
+          "en": "Alt-text form"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL codes"
+      },
+      "description": "JEL classification codes, e.g. D24, O33.",
+      "setup": false
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "Complete institution postal address.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "competing-interests",
+    "ai-declaration",
+    "acknowledgements",
+    "funding",
+    "ethics-statement",
+    "data-availability",
+    "author-note",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "private-coi",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "postal_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "data-availability",
+      "ethics-statement",
+      "private-coi",
+      "cover-letter"
+    ]
+  }
+}

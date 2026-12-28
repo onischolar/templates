@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="pt-BR">
+ <info><title>Revista Brasileira de Ensino de Física</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-brasileira-de-ensino-de-fisica-submission/references.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-brasileira-de-ensino-de-fisica-submission/references.csl" rel="self"/><link href="https://www.scielo.br/journal/rbef/about/?ilang=pt_BR#instructions" rel="documentation"/><updated>2026-12-29T00:00:00+00:00</updated></info>
+ <locale><terms><term name="and">e</term><term name="et-al">et al.</term></terms></locale>
+ <locale xml:lang="pt"><terms><term name="editor" form="verb">editado por</term></terms></locale>
+ <macro name="author"><names variable="author"><name initialize-with="." and="text" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="publisher"><group prefix="(" suffix=")" delimiter=", "><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/></group></macro>
+ <macro name="locator"><choose><if variable="article-number"><text variable="article-number"/></if><else><text variable="page-first"/></else></choose></macro>
+ <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=","><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+ <bibliography second-field-align="flush" et-al-min="11" et-al-use-first="10"><layout suffix="."><text variable="citation-number" prefix="[" suffix="]"/><group delimiter=", "><text macro="author"/><choose>
+ <if type="article-journal article-magazine"><group delimiter=" "><text variable="container-title"/><group delimiter=", "><text variable="volume" font-weight="bold"/><group delimiter=" "><text macro="locator"/><text macro="year" prefix="(" suffix=")"/></group></group></group></if>
+ <else-if type="book"><group delimiter=" "><text variable="title" font-style="italic"/><text macro="publisher"/></group><text variable="volume" prefix="v. "/><group delimiter=" "><number variable="edition"/><label variable="edition" form="short"/></group></else-if>
+ <else-if type="chapter"><group delimiter=" "><text term="in" suffix=":"/><text variable="container-title" font-style="italic"/><names variable="editor"><label form="verb" suffix=" "/><name initialize-with="."/></names><text macro="publisher"/></group></else-if>
+ <else-if type="paper-conference"><group delimiter=" "><text term="in" suffix=":"/><text variable="container-title" font-style="italic"/><group prefix="(" suffix=")" delimiter=", "><text variable="event-place"/><text macro="year"/></group></group></else-if>
+ <else-if type="thesis"><group delimiter=". "><text variable="title" font-style="italic"/><group delimiter=", "><text variable="genre"/><text variable="publisher"/><group delimiter=" "><text variable="publisher-place"/><text macro="year" prefix="(" suffix=")"/></group></group></group></else-if>
+ <else><group delimiter=" "><text variable="title"/><text macro="year" prefix="(" suffix=")"/><text variable="URL"/></group></else>
+ </choose></group></layout></bibliography>
+</style>

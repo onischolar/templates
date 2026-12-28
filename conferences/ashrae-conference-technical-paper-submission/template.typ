@@ -51,7 +51,10 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   set math.equation(numbering:"(1)",number-align:right)
   show heading:set text(font:("Arial",)+latin-sans)
-  show heading.where(level:1):it=>block(width:100%,sticky:true,above:12pt,below:6pt,text(font:("Arial",)+latin-sans,weight:"bold",upper(it.body)))
+  show heading.where(level:1):it=>context{
+    let title=if it.numbering!=none{[#it.supplement #numbering(it.numbering,..counter(heading).at(it.location())): #it.body]}else{it.body}
+    block(width:100%,sticky:true,above:12pt,below:6pt,text(font:("Arial",)+latin-sans,weight:"bold",upper(title)))
+  }
   show heading.where(level:2):set text(weight:"bold")
   show heading.where(level:3):it=>strong[#it.body. ] 
   show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):set text(style:"italic")

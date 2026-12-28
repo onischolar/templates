@@ -1,0 +1,279 @@
+{
+  "id": "kirikkale-university-graduate-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "克勒克卡莱大学硕士与博士学位论文",
+    "en": "Kırıkkale University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于克勒克卡莱大学自然科学、社会科学和健康科学研究生院的土耳其语硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses in Turkish for the Institutes of Natural, Social and Health Sciences at Kırıkkale University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Lisansüstü Tez Yazım Kılavuzu (2021 / 2026)",
+    "url": "https://sgbe.kku.edu.tr/Idari/Sayfa/Index?Sayfa=EnstituTezYazimKilavuzu"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "dedication",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "advisor_affiliation",
+      "coadvisor_affiliation",
+      "jury",
+      "director",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select thesis degree.",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "default": "master",
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Yüksek Lisans"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doktora"
+        }
+      },
+      "setup": true
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Institute"
+      },
+      "description": "Choose the graduate institute.",
+      "options": [
+        "science",
+        "social",
+        "health"
+      ],
+      "default": "science",
+      "optionLabels": {
+        "science": {
+          "zh": "自然科学",
+          "en": "Fen Bilimleri Enstitüsü"
+        },
+        "social": {
+          "zh": "社会科学",
+          "en": "Sosyal Bilimler Enstitüsü"
+        },
+        "health": {
+          "zh": "健康科学",
+          "en": "Sağlık Bilimleri Enstitüsü"
+        }
+      },
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Anabilim Dalı, e.g. Biyoloji.",
+      "setup": true
+    },
+    "programme_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "Programme in English"
+      },
+      "description": "Department of the programme, e.g. Biology."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Unvan, adı SOYADI, e.g. Prof. Dr. Ayşe ÖZDEMİR.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Academic title, given name and surname."
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Advisor affiliation"
+      },
+      "description": "University, faculty and department."
+    },
+    "coadvisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师单位",
+        "en": "Co-advisor affiliation"
+      },
+      "description": "University, faculty and department."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation of the thesis title."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Comma-separated keywords."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Submission year, e.g. 2026.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year, e.g. Aralık 2026."
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文日期",
+        "en": "Date in English"
+      },
+      "description": "Month and year, e.g. December 2026."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Date of defence."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury members"
+      },
+      "description": "Names and affiliations (separate members by semicolons; chair first)."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "Institute director"
+      },
+      "description": "Academic title, given name and surname."
+    },
+    "vote": {
+      "type": "string",
+      "label": {
+        "zh": "表决结果",
+        "en": "Decision"
+      },
+      "description": "Jury voting result.",
+      "options": [
+        "unanimous",
+        "majority"
+      ],
+      "default": "unanimous",
+      "optionLabels": {
+        "unanimous": {
+          "zh": "一致通过",
+          "en": "Oy birliği"
+        },
+        "majority": {
+          "zh": "多数通过",
+          "en": "Oy çokluğu"
+        }
+      }
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Thesis or spine.",
+      "options": [
+        "thesis",
+        "spine"
+      ],
+      "default": "thesis",
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis"
+        },
+        "spine": {
+          "zh": "书脊",
+          "en": "Spine"
+        }
+      }
+    },
+    "spine_width": {
+      "type": "string",
+      "label": {
+        "zh": "书脊宽度",
+        "en": "Spine width"
+      },
+      "description": "Width in millimetres, e.g. 25."
+    }
+  }
+}

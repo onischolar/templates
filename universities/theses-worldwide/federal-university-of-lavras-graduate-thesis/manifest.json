@@ -1,0 +1,224 @@
+{
+  "id": "federal-university-of-lavras-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/federal-university-of-lavras-graduate-thesis/citation.csl",
+  "name": {
+    "zh": "拉夫拉斯联邦大学硕博士学位论文",
+    "en": "Federal University of Lavras Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于拉夫拉斯联邦大学（UFLA）采用学校通用 ABNT 格式的硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s dissertations and doctoral theses at Universidade Federal de Lavras following the university’s general ABNT format. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UFLA – Manual de Normalização e Estrutura de Trabalhos Acadêmicos, 6ª ed. (2025)",
+    "url": "https://repositorio.ufla.br/handle/1/59838"
+  },
+  "slotOrder": [
+    "catalogue-card",
+    "errata",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "funding",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-fr",
+    "impact",
+    "abbreviations",
+    "acronyms",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "requires": "0.19.0",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Grau"
+      },
+      "description": "Selecione a titulação.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ]
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Programa"
+      },
+      "description": "Nome do programa de pós-graduação, p. ex. Ciências Ambientais.",
+      "default": "",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Área do título"
+      },
+      "description": "Área da titulação, p. ex. Letras.",
+      "default": "",
+      "setup": true
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Área de concentração"
+      },
+      "description": "Área de concentração do programa.",
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Orientador(a)"
+      },
+      "description": "Nome e titulação do orientador.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Coorientador(a)"
+      },
+      "description": "Nome e titulação do coorientador.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "Cidade"
+      },
+      "description": "Cidade, p. ex. Lavras.",
+      "default": "Lavras",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Ano"
+      },
+      "description": "Ano de depósito, p. ex. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Data da defesa"
+      },
+      "description": "Data por extenso, p. ex. 12 de março de 2026.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Banca examinadora"
+      },
+      "description": "Nome|Instituição|Função; separe membros por ponto e vírgula. Função opcional.",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtítulo"
+      },
+      "description": "Subtítulo, quando houver.",
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "Keywords"
+      },
+      "description": "Termos em inglês, separados por ponto e vírgula.",
+      "default": ""
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Impressão"
+      },
+      "description": "Arquivo frente única ou impressão frente e verso.",
+      "default": "anverso",
+      "setup": true,
+      "options": [
+        "anverso",
+        "anverso-verso"
+      ]
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Palabras clave"
+      },
+      "description": "Términos en español, separados por punto y coma.",
+      "default": ""
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语关键词",
+        "en": "Mots-clés"
+      },
+      "description": "Mots-clés en français, séparés par des points-virgules.",
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "Título em inglês"
+      },
+      "description": "Título do trabalho em inglês, conforme a ata de defesa."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "committee",
+      "chair",
+      "chair_institution",
+      "advisor_institution"
+    ],
+    "privateSlots": [
+      "catalogue-card",
+      "dedication",
+      "acknowledgements",
+      "approval",
+      "funding"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "archives-of-environmental-protection-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/archives-of-environmental-protection-submission/aep-harvard.csl",
+  "name": {
+    "zh": "《环境保护档案》投稿论文",
+    "en": "Archives of Environmental Protection — Manuscript"
+  },
+  "description": {
+    "zh": "适用于波兰科学院《Archives of Environmental Protection》研究及综述论文，可导出完整稿、投稿正文和独立图表。",
+    "en": "For research and review papers submitted to Archives of Environmental Protection, with complete draft, submission text and separate figures and tables."
+  },
+  "reference": {
+    "label": "AEP — Instructions for Authors",
+    "url": "https://wydawnictwo.pan.pl/index.php/aep/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Complete draft, submission text without title/authors, figures, tables or submission information.",
+      "setup": true,
+      "options": [
+        "complete",
+        "text",
+        "figures",
+        "tables",
+        "info"
+      ],
+      "default": "complete",
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete draft"
+        },
+        "text": {
+          "zh": "不含题署的正文",
+          "en": "Submission text (without title or author information)"
+        },
+        "figures": {
+          "zh": "单独图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "单独表",
+          "en": "Tables"
+        },
+        "info": {
+          "zh": "投稿信息",
+          "en": "Submission information"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics-statement",
+    "data-availability",
+    "author-note",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "data-availability"
+    ]
+  }
+}

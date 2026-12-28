@@ -1,0 +1,176 @@
+{
+  "id": "universidad-austral-chile-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-CL",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Universidad Austral de Chile – Doctoral Dissertation",
+    "zh": "智利南方大学博士学位论文"
+  },
+  "description": {
+    "en": "Doctoral Dissertation under the central graduate studies presentation guidelines of Universidad Austral de Chile. A community template by OniScholar.",
+    "zh": "适用于智利南方大学研究生院通用规范的博士学位论文。OniScholar 社区模板。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/universidad-austral-chile-doctoral-thesis/citation.csl",
+  "reference": {
+    "label": "UACh Pauta de presentación de tesis de Doctorado",
+    "url": "https://www.postgradociencias.uach.cl/Documentos/pautapresentaciontesisdoctorado.doc"
+  },
+  "params": {
+    "faculty": {
+      "type": "string",
+      "label": {
+        "en": "Facultad",
+        "zh": "学院"
+      },
+      "description": {
+        "en": "Full faculty name, e.g. Facultad de Ciencias.",
+        "zh": "学院全称，如 Facultad de Ciencias。"
+      },
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "en": "Nombre del grado",
+        "zh": "学位名称"
+      },
+      "description": {
+        "en": "Degree name, e.g. Magíster en Ciencias.",
+        "zh": "完整学位名称，如 Magíster en Ciencias。"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "en": "Profesor patrocinante",
+        "zh": "导师"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "en": "Comisión evaluadora",
+        "zh": "答辩委员会"
+      },
+      "description": {
+        "en": "Names separated by semicolons.",
+        "zh": "委员姓名用分号隔开。"
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "en": "Fecha de defensa",
+        "zh": "答辩日期"
+      },
+      "description": {
+        "en": "E.g. 8 de abril de 2026.",
+        "zh": "如 8 de abril de 2026。"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "en": "Año",
+        "zh": "年份"
+      },
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "en": "Ciudad",
+        "zh": "地点"
+      },
+      "description": {
+        "en": "E.g. Valdivia, Chile.",
+        "zh": "如 Valdivia, Chile。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，逗号分隔。"
+      }
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "en": "Exportar",
+        "zh": "导出文件"
+      },
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "spine"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "en": "Tesis",
+          "zh": "学位论文"
+        },
+        "spine": {
+          "en": "Lomo",
+          "zh": "书脊"
+        }
+      },
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "en": "Tamaño de letra",
+        "zh": "字号"
+      },
+      "default": "14",
+      "options": [
+        "12",
+        "14"
+      ],
+      "optionLabels": {
+        "12": {
+          "en": "12 pt",
+          "zh": "12 磅"
+        },
+        "14": {
+          "en": "14 pt",
+          "zh": "14 磅"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "cover-logo"
+    ]
+  }
+}

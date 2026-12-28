@@ -1,0 +1,178 @@
+{
+  "id": "universidad-austral-chile-masters-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-CL",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Universidad Austral de Chile – Master’s Thesis",
+    "zh": "智利南方大学硕士学位论文"
+  },
+  "description": {
+    "en": "Master’s Thesis under the central graduate studies presentation guidelines of Universidad Austral de Chile. A community template by OniScholar.",
+    "zh": "适用于智利南方大学研究生院通用规范的硕士学位论文。OniScholar 社区模板。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/universidad-austral-chile-masters-thesis/citation.csl",
+  "reference": {
+    "label": "UACh Pauta de presentación de tesis y trabajo final de Magíster",
+    "url": "https://humanidades.uach.cl/wp-content/uploads/2023/11/pauta_presentacion_tesis_magister.pdf"
+  },
+  "params": {
+    "faculty": {
+      "type": "string",
+      "label": {
+        "en": "Facultad",
+        "zh": "学院"
+      },
+      "description": {
+        "en": "Full faculty name, e.g. Facultad de Ciencias.",
+        "zh": "学院全称，如 Facultad de Ciencias。"
+      },
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "en": "Nombre del grado",
+        "zh": "学位名称"
+      },
+      "description": {
+        "en": "Degree name, e.g. Magíster en Ciencias.",
+        "zh": "完整学位名称，如 Magíster en Ciencias。"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "en": "Profesor patrocinante",
+        "zh": "导师"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "en": "Comisión evaluadora",
+        "zh": "答辩委员会"
+      },
+      "description": {
+        "en": "Names separated by semicolons.",
+        "zh": "委员姓名用分号隔开。"
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "en": "Fecha de defensa",
+        "zh": "答辩日期"
+      },
+      "description": {
+        "en": "E.g. 8 de abril de 2026.",
+        "zh": "如 8 de abril de 2026。"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "en": "Año",
+        "zh": "年份"
+      },
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "en": "Ciudad",
+        "zh": "地点"
+      },
+      "description": {
+        "en": "E.g. Valdivia, Chile.",
+        "zh": "如 Valdivia, Chile。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，逗号分隔。"
+      }
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "en": "Exportar",
+        "zh": "导出文件"
+      },
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "spine"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "en": "Tesis",
+          "zh": "学位论文"
+        },
+        "spine": {
+          "en": "Lomo",
+          "zh": "书脊"
+        }
+      },
+      "setup": true
+    },
+    "work_type": {
+      "type": "string",
+      "label": {
+        "en": "Tipo de trabajo",
+        "zh": "论文类型"
+      },
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "final-work"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "en": "Tesis de Magíster",
+          "zh": "硕士论文"
+        },
+        "final-work": {
+          "en": "Trabajo Final de Magíster",
+          "zh": "硕士最终成果"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "declaration",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "cover-logo",
+      "declaration"
+    ]
+  }
+}

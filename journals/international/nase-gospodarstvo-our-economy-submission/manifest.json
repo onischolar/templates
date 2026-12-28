@@ -1,0 +1,118 @@
+{
+  "id": "nase-gospodarstvo-our-economy-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nase-gospodarstvo-our-economy-submission/ngoe-apa-all-authors.csl",
+  "name": {
+    "zh": "《我们的经济》（斯洛文尼亚）投稿论文",
+    "en": "Naše gospodarstvo / Our Economy — Manuscript"
+  },
+  "description": {
+    "zh": "适用于马里博尔大学《Naše gospodarstvo / Our Economy》研究论文。",
+    "en": "For original research manuscripts submitted to Naše gospodarstvo / Our Economy."
+  },
+  "reference": {
+    "label": "University of Maribor — Naše gospodarstvo / Our Economy Author Guidelines",
+    "url": "https://journals.um.si/index.php/oe/en/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, title page or complete draft.",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL codes"
+      },
+      "description": "JEL codes, e.g. D24, O33.",
+      "setup": false
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Full institutional postal address.",
+      "setup": false
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Contact telephone number.",
+      "setup": false
+    },
+    "academic_title": {
+      "type": "string",
+      "label": {
+        "zh": "学术职称",
+        "en": "Academic title"
+      },
+      "description": "Author academic title or titles.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "data-availability",
+    "competing-interests",
+    "ethics-statement",
+    "notes",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "academic_title",
+      "postal_address",
+      "telephone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "data-availability"
+    ]
+  }
+}

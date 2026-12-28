@@ -1,0 +1,78 @@
+{
+  "id": "cnmac-conference-paper",
+  "name": {
+    "zh": "巴西应用与计算数学大会（CNMAC）论文",
+    "en": "Brazilian Congress of Applied and Computational Mathematics (CNMAC) Paper"
+  },
+  "description": {
+    "zh": "CNMAC 现行 v2.0 一栏论文，两页研究摘要及5–7页完整稿，葡语或英语，IEEE文献。",
+    "en": "CNMAC v2.0 two-page extended abstracts and five-to-seven-page full papers, in Portuguese or English, with IEEE references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "CNMAC 2027 — Normas para submissão (modelos v2.0)",
+    "url": "https://www.cnmac.org.br/novo/index.php/CNMAC/conteudo/2027/106/215"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Article category"
+      },
+      "description": "Category 1 extended abstract or Category 2 full paper.",
+      "options": [
+        "abstract",
+        "full"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "研究摘要",
+          "en": "Category 1: extended abstract"
+        },
+        "full": {
+          "zh": "完整论文",
+          "en": "Category 2: full paper"
+        }
+      },
+      "default": "full",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  }
+}

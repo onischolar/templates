@@ -1,0 +1,115 @@
+{
+  "id": "revista-mexicana-ciencias-pecuarias-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Mexicana de Ciencias Pecuarias – Research manuscript",
+    "zh": "《墨西哥畜牧科学杂志》论文投稿"
+  },
+  "description": {
+    "en": "Manuscripts for Revista Mexicana de Ciencias Pecuarias, including original research, research notes and reviews, with bilingual title and abstracts.",
+    "zh": "适用于《墨西哥畜牧科学杂志》研究论文、研究简报及综述，支持双语题名、摘要。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-mexicana-ciencias-pecuarias-submission/citation.csl",
+  "reference": {
+    "label": "Revista Mexicana de Ciencias Pecuarias – Directrices para autores/as",
+    "url": "https://cienciaspecuarias.inifap.gob.mx/index.php/Pecuarias/about/submissions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "authors",
+        "artwork",
+        "final-text"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscrito",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Manuscrito completo",
+          "zh": "完整稿"
+        },
+        "authors": {
+          "en": "Carta y datos de autoría",
+          "zh": "投稿信与作者信息"
+        },
+        "artwork": {
+          "en": "Figuras y tablas",
+          "zh": "图表文件"
+        },
+        "final-text": {
+          "en": "Texto final",
+          "zh": "最终文字稿"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for an English or Portuguese manuscript.",
+        "zh": "英、葡语主稿的西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，使用逗号分隔。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "tables",
+    "figures",
+    "conclusions",
+    "acknowledgements",
+    "conflicts",
+    "bibliography",
+    "appendix",
+    "cover-letter",
+    "originality-letter",
+    "rights-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "cover-letter",
+      "originality-letter",
+      "rights-letter"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "archives-of-civil-engineering-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/archives-of-civil-engineering-submission/ace-ieee.csl",
+  "name": {
+    "zh": "《土木工程档案》投稿论文",
+    "en": "Archives of Civil Engineering — Manuscript"
+  },
+  "description": {
+    "zh": "适用于波兰科学院与华沙理工大学《Archives of Civil Engineering》研究、综述及案例论文。",
+    "en": "For research papers, review papers and case studies submitted to Archives of Civil Engineering."
+  },
+  "reference": {
+    "label": "ACE — Official Manuscript Template",
+    "url": "https://ace.il.pw.edu.pl/dl/37767ce8006b0b2e79c2a4373df7284b/"
+  },
+  "params": {
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Paper type"
+      },
+      "description": "Research paper, Review paper or Case study.",
+      "setup": true,
+      "options": [
+        "Research paper",
+        "Review paper",
+        "Case study"
+      ],
+      "default": "Research paper"
+    },
+    "academic_titles": {
+      "type": "string",
+      "label": {
+        "zh": "学术职称",
+        "en": "Academic titles"
+      },
+      "description": "Author academic titles, separated by semicolons in author order.",
+      "setup": false
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Institutional postal addresses, separated by semicolons in author order.",
+      "setup": false
+    },
+    "title_pl": {
+      "type": "string",
+      "label": {
+        "zh": "波兰语题名",
+        "en": "Polish title"
+      },
+      "description": "Title in Polish for the optional Polish summary.",
+      "setup": false
+    },
+    "keywords_pl": {
+      "type": "string",
+      "label": {
+        "zh": "波兰语关键词",
+        "en": "Polish keywords"
+      },
+      "description": "Up to six Polish keywords, comma separated.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics-statement",
+    "data-availability",
+    "bibliography",
+    "appendix",
+    "abstract-pl",
+    "figures",
+    "tables",
+    "figure-legends",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "academic_titles",
+      "postal_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "data-availability"
+    ]
+  }
+}

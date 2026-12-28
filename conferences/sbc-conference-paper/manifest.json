@@ -1,0 +1,109 @@
+{
+  "id": "sbc-conference-paper",
+  "name": {
+    "zh": "巴西计算机学会（SBC）会议论文",
+    "en": "Brazilian Computer Society (SBC) Conference Paper"
+  },
+  "description": {
+    "zh": "巴西计算机学会官方一栏会议论文，葡文稿和英文稿、作者年引文，适用完整论文及会议摘要。",
+    "en": "Official-style single-column SBC conference manuscripts, with Portuguese/English abstracts, author-date references and abstract-only output."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "SBC — Modelos para Publicação de Artigos",
+    "url": "https://www.sbc.org.br/wp-content/uploads/2024/07/modelosparapublicaodeartigos.zip"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/sbc-conference-paper/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Full paper, first-page abstract, or complete proof including additional abstracts.",
+      "options": [
+        "main",
+        "abstract",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "完整论文",
+          "en": "Full paper"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Abstract page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "number_sections": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Section numbering"
+      },
+      "description": "Numbered or unnumbered headings.",
+      "options": [
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "on": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "off": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "on",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "supplementary",
+    "abstract-en",
+    "abstract-pt"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  }
+}

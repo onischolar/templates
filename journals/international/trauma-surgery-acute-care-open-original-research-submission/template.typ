@@ -20,7 +20,7 @@
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(above:15.6pt+12pt,below:15.6pt,sticky:true)
-  show heading.where(level:1):h=>block(width:100%,above:27.6pt,below:15.6pt,sticky:true,upper(h.body))
+  show heading.where(level:1):h=>block(width:100%,above:27.6pt,below:15.6pt,sticky:true,upper(if h.numbering!=none{[#h.supplement #context numbering(h.numbering,..counter(heading).at(h.location())): #h.body]}else{h.body}))
   show heading.where(level:3):set text(weight:"regular")
   show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):set text(weight:"regular",style:"italic")
   show figure:set block(above:10pt,below:10pt)

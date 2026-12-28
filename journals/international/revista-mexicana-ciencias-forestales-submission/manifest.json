@@ -1,0 +1,118 @@
+{
+  "id": "revista-mexicana-ciencias-forestales-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Mexicana de Ciencias Forestales – Research Article",
+    "zh": "《墨西哥林业科学杂志》研究论文投稿"
+  },
+  "description": {
+    "en": "Research article manuscript for Revista Mexicana de Ciencias Forestales, including multilingual abstracts and the journal’s reference format.",
+    "zh": "适用于《墨西哥林业科学杂志》研究论文投稿，支持多语摘要及该刊规定的参考文献格式。"
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Revista Mexicana de Ciencias Forestales – Author guidelines",
+    "url": "https://cienciasforestales.inifap.gob.mx/index.php/forestales/es/directrices"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "author-details",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "author-details": {
+          "en": "Author and submission information",
+          "zh": "作者与投稿信息"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for an English or Portuguese manuscript.",
+        "zh": "英、葡语主稿的西语译题。"
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "en": "Título em português",
+        "zh": "葡语题名"
+      },
+      "description": {
+        "en": "Portuguese translation, when applicable.",
+        "zh": "适用时填写葡语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，使用逗号分隔。"
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡语关键词"
+      },
+      "description": {
+        "en": "Portuguese keywords separated by semicolons.",
+        "zh": "葡语关键词，使用分号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-pt",
+    "body",
+    "acknowledgements",
+    "conflict-of-interest",
+    "contributions",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "cover-letter",
+    "copyright-transfer"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "contributions",
+      "cover-letter",
+      "copyright-transfer"
+    ]
+  }
+}

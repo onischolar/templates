@@ -1,0 +1,255 @@
+{
+  "id": "archivos-argentinos-de-pediatria-original-article-submission",
+  "name": {
+    "zh": "《阿根廷儿科学档案》原创研究投稿稿",
+    "en": "Archivos Argentinos de Pediatría Original Research"
+  },
+  "description": {
+    "zh": "适用于《阿根廷儿科学档案》原创研究投稿，包含所需标题页及正文等分件。",
+    "en": "Original research submission manuscript for Archivos Argentinos de Pediatría, with title page and manuscript options."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "es-AR",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/archivos-argentinos-de-pediatria-original-article-submission/references.csl",
+  "reference": {
+    "label": "Instrucciones para autores",
+    "url": "https://www.sap.org.ar/docs/publicaciones/archivosarg/Reglamento/AAP_espanol.pdf"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose manuscript or a separate submission component.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "cover",
+        "tables",
+        "figures",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "图题图注",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Main manuscript word count.",
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author's postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author's telephone number.",
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author's fax number.",
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author's email address.",
+      "default": ""
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the other manuscript language.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose No competing interests only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose No funding only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验登记号",
+        "en": "Trial registration"
+      },
+      "description": "Public registry name, registration number and date.",
+      "default": ""
+    },
+    "research_institution": {
+      "type": "string",
+      "label": {
+        "zh": "研究机构",
+        "en": "Research institution"
+      },
+      "description": "Name, address and telephone of the institution where the study was conducted.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "statistics",
+    "ai-methods",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "author-contributions",
+    "cover-letter",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "authorship-approval",
+    "data-sharing",
+    "data-sharing-blind",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "correspondence_email",
+      "research_institution"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "cover-letter",
+      "authorship-approval",
+      "data-sharing",
+      "suggested-reviewers"
+    ]
+  }
+}

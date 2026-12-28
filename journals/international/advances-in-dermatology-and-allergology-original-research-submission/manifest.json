@@ -1,0 +1,276 @@
+{
+  "id": "advances-in-dermatology-and-allergology-original-research-submission",
+  "name": {
+    "zh": "《皮肤病学与过敏学进展》原创研究投稿稿",
+    "en": "Advances in Dermatology and Allergology Original Research"
+  },
+  "description": {
+    "zh": "适用于《皮肤病学与过敏学进展》原创研究投稿，包含所需正文及独立文件。",
+    "en": "Original research manuscript for Advances in Dermatology and Allergology, with the required submission components."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/advances-in-dermatology-and-allergology-original-research-submission/references.csl",
+  "reference": {
+    "label": "Instructions for Authors",
+    "url": "https://www.termedia.pl/Journal/Postepy_Dermatologii_i_Alergologii_Advances_in_Dermatology_and_Allergology-7/For-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose main manuscript, title page, cover letter, display files, supplementary material, or complete review copy.",
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover",
+        "tables",
+        "figures",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest qualifications in author order, e.g. MBBS; FRCS.",
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author's postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author's telephone number.",
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author's email address.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose No competing interests only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose No funding only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Main manuscript word count.",
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数",
+        "en": "Table count"
+      },
+      "description": "Number of tables.",
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Figure count"
+      },
+      "description": "Number of figures.",
+      "default": ""
+    },
+    "institution_head": {
+      "type": "string",
+      "label": {
+        "zh": "机构负责人",
+        "en": "Institution head"
+      },
+      "description": "Academic title and full name of institution head.",
+      "default": ""
+    },
+    "study_department": {
+      "type": "string",
+      "label": {
+        "zh": "研究部门",
+        "en": "Study department"
+      },
+      "description": "Department or hospital and department to which the work is attributed.",
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author’s fax number.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "aims",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "statistics",
+    "ai-methods",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "author-contributions",
+    "cover-letter",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "ai-methods-blind",
+    "ai-declaration-blind",
+    "authorship-confirmation"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_email",
+      "author_degrees",
+      "institution_head",
+      "study_department",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "cover-letter",
+      "ai-methods",
+      "ai-declaration",
+      "authorship-confirmation"
+    ]
+  }
+}

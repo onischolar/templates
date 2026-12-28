@@ -1,0 +1,103 @@
+{
+  "id": "studia-socjologiczne-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pl-PL",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/studia-socjologiczne-submission/studia-socjologiczne.csl",
+  "name": {
+    "zh": "《社会学研究》（波兰科学院）投稿论文",
+    "en": "Studia Socjologiczne — Manuscript"
+  },
+  "description": {
+    "zh": "适用于波兰科学院《Studia Socjologiczne》的波兰语及英语研究论文，含文后图表和尾注。",
+    "en": "For Polish and English research manuscripts submitted to Studia Socjologiczne, with endnotes and figures and tables at the end."
+  },
+  "reference": {
+    "label": "Studia Socjologiczne — Dla autorów",
+    "url": "https://journals.pan.pl/sts/151010?language=pl"
+  },
+  "params": {
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Other-language keywords"
+      },
+      "description": "Keywords in the language of the other abstract.",
+      "setup": false
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, separate signed author declaration or response letter.",
+      "setup": true,
+      "options": [
+        "main",
+        "declaration",
+        "response"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "declaration": {
+          "zh": "作者声明",
+          "en": "Author declaration"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": "Short title, ideally 30–35 characters.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-other",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics-statement",
+    "ai-declaration",
+    "data-availability",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "author-note",
+    "declaration",
+    "cover-letter",
+    "notes"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "declaration",
+      "cover-letter"
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "ekonomista-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pl-PL",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ekonomista-submission/apa-polish.csl",
+  "name": {
+    "zh": "《经济学家》（波兰）投稿论文",
+    "en": "Ekonomista — Manuscript"
+  },
+  "description": {
+    "zh": "适用于波兰经济学会《Ekonomista》的波兰语和英语研究论文，含双语题摘、JEL 分类和图表分件。",
+    "en": "For Polish and British English research manuscripts submitted to Ekonomista, with bilingual title and abstracts, JEL codes, and separate table and figure exports."
+  },
+  "reference": {
+    "label": "Ekonomista — Information for Authors and Article Template",
+    "url": "https://ekonomista.pte.pl/Information-for-Authors,4445.html"
+  },
+  "params": {
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Other-language keywords"
+      },
+      "description": "Keywords in the language of the other abstract.",
+      "setup": false
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main article, complete table or figure file, or response to reviewers.",
+      "setup": true,
+      "options": [
+        "main",
+        "tables",
+        "figures",
+        "response"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "tables": {
+          "zh": "单独表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "单独插图",
+          "en": "Separate figures"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      }
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Other-language title"
+      },
+      "description": "English title for Polish text or Polish title for English text.",
+      "setup": false
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL codes"
+      },
+      "description": "Three to five JEL codes, separated by commas.",
+      "setup": false
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用",
+        "en": "AI use"
+      },
+      "description": "Select whether AI disclosure is required; enter details in the AI declaration section.",
+      "options": [
+        "not-declared",
+        "no-disclosure",
+        "disclosed"
+      ],
+      "default": "not-declared",
+      "optionLabels": {
+        "not-declared": {
+          "zh": "未声明",
+          "en": "Not declared"
+        },
+        "no-disclosure": {
+          "zh": "无需披露",
+          "en": "No AI use requiring disclosure"
+        },
+        "disclosed": {
+          "zh": "已使用并声明",
+          "en": "AI use requiring disclosure"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-other",
+    "introduction",
+    "body",
+    "conclusion",
+    "tables",
+    "figures",
+    "appendix",
+    "acknowledgements",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ai-declaration",
+    "funding",
+    "data-availability",
+    "anonymous-data-availability",
+    "ethics-statement",
+    "figure-legends",
+    "bibliography",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

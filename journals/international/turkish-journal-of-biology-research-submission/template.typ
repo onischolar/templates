@@ -48,7 +48,12 @@
   let author-name(i,a)={
     let families=g("author_surnames").split(";").map(str.trim)
     let family=if i < families.len() and has(families.at(i)){families.at(i)}else{a.name.split(" ").last()}
-    if has(family) and a.name.ends-with(family){a.name.slice(0,a.name.len() - family.len())+upper(family)}else{a.name}
+    let norm(v)=lower(v.replace("İ","i")).replace("ı","i")
+    let chars=a.name.clusters()
+    let count=family.clusters().len()
+    if has(family) and count<=chars.len() and norm(chars.slice(chars.len() - count).join(""))==norm(family){
+      chars.slice(0,chars.len() - count).join("")+upper(family)
+    }else{a.name}
   }
   let title-line(c)=if has(c){block(width:100%,sticky:true,below:lead,align(left,strong(c)))}
   let title-page()={

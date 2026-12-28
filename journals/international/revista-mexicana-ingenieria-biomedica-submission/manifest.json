@@ -1,0 +1,125 @@
+{
+  "id": "revista-mexicana-ingenieria-biomedica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Mexicana de Ingeniería Biomédica – Manuscript",
+    "zh": "《墨西哥生物医学工程杂志》投稿"
+  },
+  "description": {
+    "en": "Research articles and reviews for Revista Mexicana de Ingeniería Biomédica, including the bilingual manuscript, title page and cover letter.",
+    "zh": "适用于《墨西哥生物医学工程杂志》研究及综述投稿，含双语主稿、题名页及投稿信。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-mexicana-ingenieria-biomedica-submission/citation.csl",
+  "reference": {
+    "label": "RMIB – Author guidelines and official templates (November 2026)",
+    "url": "https://www.rmib.com.mx/index.php/rmib/about/submissions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "cover-letter",
+        "complete",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for an English or Portuguese manuscript.",
+        "zh": "英、葡语主稿的西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，使用逗号分隔。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类别"
+      },
+      "default": "Research article",
+      "options": [
+        "Research article",
+        "Review article",
+        "Technical note",
+        "Letter to the editor"
+      ],
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "tables",
+    "figures",
+    "conclusions",
+    "funding",
+    "acknowledgements",
+    "ethics",
+    "conflicts",
+    "data-availability",
+    "ai-disclosure",
+    "author-contributions",
+    "bibliography",
+    "appendix",
+    "cover-letter",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

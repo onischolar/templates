@@ -1,0 +1,119 @@
+{
+  "id": "revista-fitotecnia-mexicana-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Fitotecnia Mexicana – Research article",
+    "zh": "《墨西哥植物育种杂志》研究论文投稿"
+  },
+  "description": {
+    "en": "Research manuscripts and scientific notes for Revista Fitotecnia Mexicana, with bilingual abstracts and separate figures and legends.",
+    "zh": "适用于《墨西哥植物育种杂志》研究论文及科学简报，支持双语摘要和分件图表。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-fitotecnia-mexicana-submission/citation.csl",
+  "reference": {
+    "label": "Revista Fitotecnia Mexicana – Guía de Autores, versión 2026",
+    "url": "https://revfitotecnia.mx/index.php/RFM/article/download/2074/1982/3083"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "authors",
+        "artwork",
+        "figure-legends",
+        "tables"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscrito",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Manuscrito completo",
+          "zh": "完整稿"
+        },
+        "authors": {
+          "en": "Carta de presentación",
+          "zh": "投稿信"
+        },
+        "artwork": {
+          "en": "Figuras y tablas",
+          "zh": "图表文件"
+        },
+        "figure-legends": {
+          "en": "Leyendas de figuras",
+          "zh": "图题文件"
+        },
+        "tables": {
+          "en": "Tablas",
+          "zh": "表格文件"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for an English or Portuguese manuscript.",
+        "zh": "英、葡语主稿的西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，使用逗号分隔。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Running title of no more than six words.",
+        "zh": "不超过六个词的短题名。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "tables",
+    "figures",
+    "conclusions",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

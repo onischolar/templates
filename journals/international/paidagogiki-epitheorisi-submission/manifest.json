@@ -1,0 +1,117 @@
+{
+  "id": "paidagogiki-epitheorisi-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "el-GR",
+  "requires": "0.19.0",
+  "citationStyle": "apa-6th-edition",
+  "name": {
+    "zh": "《希腊教育评论》投稿论文",
+    "en": "Παιδαγωγική Επιθεώρηση (Paidagogiki Epitheorisi) — Manuscript"
+  },
+  "description": {
+    "zh": "适用于希腊教育学会《Παιδαγωγική Επιθεώρηση》的研究论文和综述，含文末双语摘要与作者信息页。",
+    "en": "For research papers and reviews submitted to the Hellenic Educational Society journal Paidagogiki Epitheorisi, with end-of-manuscript bilingual abstracts and author information."
+  },
+  "reference": {
+    "label": "Παιδαγωγική Επιθεώρηση — Οδηγίες προς τους συγγραφείς",
+    "url": "https://www.pee.gr/?lang=en&page_id=499"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript or separate author information page.",
+      "setup": true,
+      "options": [
+        "main",
+        "author-info"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "author-info": {
+          "zh": "作者信息",
+          "en": "Author information"
+        }
+      }
+    },
+    "academic_title": {
+      "type": "string",
+      "label": {
+        "zh": "学术职称",
+        "en": "Academic title"
+      },
+      "description": "Academic or professional title.",
+      "setup": false
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Full mailing address.",
+      "setup": false
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Telephone with area code.",
+      "setup": false
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Fax number with area code.",
+      "setup": false
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Other-language keywords"
+      },
+      "description": "Up to five keywords in the other abstract language.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "abstract",
+    "abstract-other",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "academic_title",
+      "postal_address",
+      "telephone",
+      "fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note"
+    ]
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "id": "revista-administracao-contemporanea-submission",
+  "name": {
+    "zh": "《当代管理杂志》投稿稿",
+    "en": "Revista de Administração Contemporânea (Journal of Contemporary Administration) Manuscript"
+  },
+  "description": {
+    "zh": "巴西管理学会实证、理论、方法论文及教学案例投稿稿，APA第7版、按稿型结构式摘要及独立投稿信。",
+    "en": "RAC articles and teaching cases in APA seventh-edition style; structured abstracts by submission type and separate cover letter."
+  },
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "RAC — Instructions for authors",
+    "url": "https://rac.anpad.org.br/index.php/rac/about/submissions"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Main manuscript, cover letter with open science statement or complete proof.",
+      "options": [
+        "main",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Manuscript type determining the structured abstract.",
+      "options": [
+        "empirical",
+        "essay",
+        "methodological",
+        "provocation",
+        "executive",
+        "technological",
+        "case"
+      ],
+      "optionLabels": {
+        "empirical": {
+          "zh": "实证论文",
+          "en": "Theoretical-empirical article"
+        },
+        "essay": {
+          "zh": "理论论文",
+          "en": "Theoretical essay"
+        },
+        "methodological": {
+          "zh": "方法论文",
+          "en": "Methodological article"
+        },
+        "provocation": {
+          "zh": "学术议论",
+          "en": "Provocation"
+        },
+        "executive": {
+          "zh": "管理者来信",
+          "en": "Executive letter"
+        },
+        "technological": {
+          "zh": "技术论文",
+          "en": "Technological article"
+        },
+        "case": {
+          "zh": "教学案例",
+          "en": "Case for teaching"
+        }
+      },
+      "default": "empirical",
+      "setup": true
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Portuguese title."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Portuguese keywords separated by semicolons."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords separated by semicolons."
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文题名",
+        "en": "Spanish title"
+      },
+      "description": "Spanish title."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "Spanish keywords separated by semicolons."
+    },
+    "secondary_language": {
+      "type": "string",
+      "label": {
+        "zh": "第二摘要语言",
+        "en": "Second abstract language"
+      },
+      "description": "For English manuscripts: Portuguese, Spanish, or English-only for eligible authors.",
+      "options": [
+        "pt",
+        "es",
+        "none"
+      ],
+      "optionLabels": {
+        "pt": {
+          "zh": "葡萄牙语",
+          "en": "Portuguese"
+        },
+        "es": {
+          "zh": "西班牙语",
+          "en": "Spanish"
+        },
+        "none": {
+          "zh": "仅英语",
+          "en": "English only"
+        }
+      },
+      "default": "pt",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "supplementary",
+    "ethics",
+    "anonymous-ethics",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-es",
+    "abstract-objective",
+    "abstract-theory",
+    "abstract-method",
+    "abstract-result",
+    "abstract-conclusion",
+    "abstract-thesis",
+    "abstract-proposal",
+    "abstract-provocation",
+    "cover-letter",
+    "open-science",
+    "teaching-notes",
+    "author-bio"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-bio",
+      "author-note",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "cover-letter",
+      "responsibility",
+      "permissions",
+      "open-science"
+    ]
+  },
+  "class": "article"
+}

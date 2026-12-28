@@ -1,0 +1,280 @@
+{
+  "id": "international-journal-of-automotive-and-mechanical-engineering-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《国际汽车与机械工程杂志》研究论文投稿",
+    "en": "International Journal of Automotive and Mechanical Engineering Research Submission"
+  },
+  "description": {
+    "zh": "适用于 International Journal of Automotive and Mechanical Engineering 原创研究论文投稿。",
+    "en": "Original research manuscripts for International Journal of Automotive and Mechanical Engineering."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-automotive-and-mechanical-engineering-research-submission/references.csl",
+  "reference": {
+    "label": "Author Guidelines and Manuscript Template",
+    "url": "https://journal.ump.edu.my/index.php/ijame/guideline"
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "graphical-abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "preprint",
+    "bibliography",
+    "bib_manual",
+    "symbols",
+    "abbreviations",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "consent",
+      "preprint",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose a main manuscript, separate material or a complete checking copy.",
+      "options": [
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "正文",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "default": "main"
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address for the corresponding author."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Telephone for the corresponding author."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Received date."
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revised date"
+      },
+      "description": "Revised date."
+    },
+    "accepted_date": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": "Accepted date."
+    },
+    "published_date": {
+      "type": "string",
+      "label": {
+        "zh": "发表日期",
+        "en": "Published date"
+      },
+      "description": "Published date."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose the funding statement.",
+      "options": [
+        "custom",
+        "none"
+      ],
+      "optionLabels": {
+        "custom": {
+          "zh": "自行填写",
+          "en": "Custom statement"
+        },
+        "none": {
+          "zh": "无",
+          "en": "No funding"
+        }
+      },
+      "default": "custom"
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose the conflict-of-interest statement.",
+      "options": [
+        "custom",
+        "none"
+      ],
+      "optionLabels": {
+        "custom": {
+          "zh": "自行填写",
+          "en": "Custom statement"
+        },
+        "none": {
+          "zh": "无",
+          "en": "No competing interests"
+        }
+      },
+      "default": "custom"
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "description": "Choose the ethics statement.",
+      "options": [
+        "custom",
+        "none"
+      ],
+      "optionLabels": {
+        "custom": {
+          "zh": "自行填写",
+          "en": "Custom statement"
+        },
+        "none": {
+          "zh": "无",
+          "en": "No human or animal subjects"
+        }
+      },
+      "default": "custom"
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性",
+        "en": "Data availability"
+      },
+      "description": "Choose the data availability statement.",
+      "options": [
+        "custom",
+        "none"
+      ],
+      "optionLabels": {
+        "custom": {
+          "zh": "自行填写",
+          "en": "Custom statement"
+        },
+        "none": {
+          "zh": "无",
+          "en": "No new data"
+        }
+      },
+      "default": "custom"
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI",
+        "en": "Generative AI"
+      },
+      "description": "Choose the AI disclosure.",
+      "options": [
+        "custom",
+        "none",
+        "language"
+      ],
+      "optionLabels": {
+        "custom": {
+          "zh": "自行填写",
+          "en": "Custom statement"
+        },
+        "none": {
+          "zh": "无",
+          "en": "No generative AI used"
+        },
+        "language": {
+          "zh": "语言润色",
+          "en": "Language editing only"
+        }
+      },
+      "default": "custom"
+    }
+  }
+}

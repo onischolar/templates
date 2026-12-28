@@ -1,0 +1,97 @@
+{
+  "id": "drustvena-istrazivanja-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "hr-HR",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/drustvena-istrazivanja-submission/apa-all-authors.csl",
+  "name": {
+    "zh": "《社会研究》（克罗地亚）投稿论文",
+    "en": "Društvena istraživanja — Manuscript"
+  },
+  "description": {
+    "zh": "适用于克罗地亚《Društvena istraživanja》的克罗地亚语和英语研究论文，含双语摘要和审稿回复导出。",
+    "en": "For Croatian and English research manuscripts submitted to Društvena istraživanja, including bilingual abstracts and a response-to-reviewers export."
+  },
+  "reference": {
+    "label": "Društvena istraživanja — Instructions for contributors",
+    "url": "https://di-journal-pilar.hr/index.php/drustvena-istrazivanja/pages/view/author"
+  },
+  "params": {
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Other-language keywords"
+      },
+      "description": "Keywords in the language of the other abstract.",
+      "setup": false
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main article or response letter to reviewers.",
+      "setup": true,
+      "options": [
+        "main",
+        "response"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Response to reviewers"
+        }
+      }
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "单位地址",
+        "en": "Institution address"
+      },
+      "description": "Full institutional postal address.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-other",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics-statement",
+    "ai-declaration",
+    "data-availability",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "author-note",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "postal_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

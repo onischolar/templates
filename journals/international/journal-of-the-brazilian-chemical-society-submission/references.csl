@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+<info>
+<title>Journal of the Brazilian Chemical Society</title>
+<title-short>JBCS</title-short>
+<id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-brazilian-chemical-society-submission/references.csl</id>
+<link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-brazilian-chemical-society-submission/references.csl" rel="self"/>
+<link href="http://www.zotero.org/styles/american-institute-of-physics" rel="template"/>
+<link href="https://jbcs.sbq.org.br/instr.authors" rel="documentation"/>
+<author>
+<name>SBQ</name>
+<email>publication@jbcs.sbq.org.br</email>
+</author>
+<contributor>
+<name>Cristina Adamo, Paula Homem de Mello</name>
+<uri/>
+</contributor>
+<category citation-format="numeric"/>
+<category field="chemistry"/>
+<issn>1678-4790</issn>
+<summary>Reference style for JBCS</summary>
+<updated>2023-11-30T16:44:02+00:00</updated>
+<rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+</info>
+<macro name="author">
+<names variable="author" suffix=";">
+<name delimiter="; " delimiter-precedes-et-al="never" delimiter-precedes-last="never" initialize-with=". " name-as-sort-order="all"/>
+<label form="long" prefix=", " suffix=" "/>
+<substitute>
+<names variable="editor"/>
+<names variable="translator"/>
+</substitute>
+</names>
+</macro>
+<macro name="editor">
+<names variable="editor">
+<name delimiter="; " suffix="," initialize-with=". " name-as-sort-order="all"/>
+<label form="short" prefix=" " suffix=";"/>
+</names>
+</macro>
+<macro name="year-date">
+<choose>
+<if type="book article article-journal chapter thesis paper-conference report webpage">
+<date variable="issued">
+<date-part name="year"/>
+</date>
+</if>
+<else>
+<text value=""/>
+</else>
+</choose>
+</macro>
+<macro name="day-date">
+<choose>
+<if variable="issued">
+<date variable="issued" suffix=".">
+<date-part name="day" suffix=" "/>
+<date-part name="month" form="long" suffix=" "/>
+<date-part name="year" range-delimiter="." suffix="."/>
+</date>
+</if>
+<else>
+<text term="no date" form="short"/>
+</else>
+</choose>
+</macro>
+<macro name="publisher">
+<group delimiter=", ">
+<group delimiter=": ">
+<text variable="publisher" strip-periods="false"/>
+<text variable="publisher-place"/>
+</group>
+<text macro="year-date"/>
+</group>
+</macro>
+<macro name="edition">
+<choose>
+<if is-numeric="edition">
+<group delimiter=" ">
+<number suffix="a." variable="edition"/>
+<text term="edition" form="short" suffix=".;"/>
+</group>
+</if>
+<else>
+<text variable="edition"/>
+</else>
+</choose>
+</macro>
+<citation collapse="citation-number">
+<sort>
+<key variable="citation-number"/>
+</sort>
+<layout delimiter="," vertical-align="sup">
+<group delimiter=", "><text variable="citation-number"/>
+<group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+</citation>
+<bibliography entry-spacing="0" second-field-align="flush">
+<layout>
+<text variable="citation-number" vertical-align="baseline" suffix="."/>
+<text macro="author" prefix=" " suffix=" "/>
+<choose>
+<if type="book graphic legal_case legislation" match="any">
+<group delimiter="; ">
+<group delimiter=", ">
+<text variable="title" text-case="title" font-style="italic" suffix=";"/>
+<text macro="edition"/>
+</group>
+<group delimiter=", ">
+<text macro="publisher"/>
+</group>
+</group>
+</if>
+<else-if type="chapter" match="any">
+<group delimiter=" " suffix=".">
+<text value="In"/>
+<group delimiter="; ">
+<text variable="container-title" text-case="title" strip-periods="false" font-style="italic"/>
+<text macro="editor"/>
+<text macro="edition"/>
+</group>
+<group delimiter=", ">
+<text macro="publisher"/>
+<group delimiter=" ">
+<text variable="chapter-number" prefix="ch. "/>
+</group>
+</group>
+</group>
+</else-if>
+<else-if type="patent">
+<group delimiter=" ">
+<text variable="number" font-style="italic" prefix=" "/>
+<text macro="day-date" prefix="(" suffix=")"/>
+</group>
+</else-if>
+<else-if type="thesis">
+<group delimiter=", ">
+<text variable="status"/>
+<text variable="title" text-case="title"/>
+<text variable="genre"/>
+<text variable="publisher"/>
+<text variable="locator"/>
+<text macro="year-date"/>
+</group>
+</else-if>
+<else>
+<group delimiter=" ">
+<text variable="container-title" form="short" text-case="title" font-style="italic"/>
+<group delimiter=", ">
+<text macro="year-date" font-weight="bold"/>
+<group delimiter=" ">
+<text variable="volume" form="long" font-style="italic" suffix=","/>
+<choose><if variable="article-number"><text variable="article-number" suffix="."/></if><else><text variable="page-first" suffix="."/>
+</else></choose><text variable="DOI" prefix="[https://doi.org/" suffix="]"/>
+<text variable="PMID" prefix="http://www.ncbi.nlm.nih.gov/pubmed/"/>
+<choose>
+<if match="none" variable="DOI PMID">
+<text variable="URL"/>
+</if>
+</choose>
+</group>
+</group>
+</group>
+</else>
+</choose>
+</layout>
+</bibliography>
+</style>

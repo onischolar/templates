@@ -1,0 +1,220 @@
+{
+  "id": "bolu-abant-izzet-baysal-university-graduate-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "博卢阿班特伊泽特贝萨尔大学硕士与博士学位论文",
+    "en": "Bolu Abant İzzet Baysal University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于博卢阿班特伊泽特贝萨尔大学研究生院土耳其语及英语硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Turkish- and English-language master’s and doctoral theses at Bolu Abant İzzet Baysal University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Tez Yazım Kılavuzu ve Şablonu / Thesis Writing Guide and Template (v7)",
+    "url": "https://lisansustu.ibu.edu.tr/tr/page/tez-ve-mezuniyet-islemleri/17810"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "preface",
+    "abstract",
+    "abstract-en",
+    "abstract-tr",
+    "abbreviations",
+    "symbols",
+    "acknowledgements",
+    "dedication",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "advisor_affiliation",
+      "jury",
+      "director",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "preface",
+      "acknowledgements",
+      "dedication"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "default": "master",
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Department name in manuscript language, e.g. Biology.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Graduate programme in manuscript language, e.g. Molecular Biology.",
+      "setup": true
+    },
+    "department_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文院系",
+        "en": "Translated department"
+      },
+      "description": "Department name in the other abstract language."
+    },
+    "programme_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文专业",
+        "en": "Translated programme"
+      },
+      "description": "Programme name in the other abstract language."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Title, given name and surname, e.g. Prof. Dr. Ayşe ÖZDEMİR.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Title, given name and surname."
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor institution"
+      },
+      "description": "University name."
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Thesis title in the other abstract language."
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Comma-separated keywords of the translated abstract."
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "date_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文日期",
+        "en": "Translated date"
+      },
+      "description": "Month and year in the other abstract language."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Date of defence."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury members"
+      },
+      "description": "Title, name, institution; separate members with semicolons."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "Institute director"
+      },
+      "description": "Title and name of the director."
+    },
+    "decision": {
+      "type": "string",
+      "label": {
+        "zh": "表决结果",
+        "en": "Decision"
+      },
+      "description": "Jury voting decision.",
+      "options": [
+        "unanimous",
+        "majority"
+      ],
+      "default": "unanimous",
+      "optionLabels": {
+        "unanimous": {
+          "zh": "一致通过",
+          "en": "Unanimous"
+        },
+        "majority": {
+          "zh": "多数通过",
+          "en": "Majority"
+        }
+      }
+    }
+  }
+}

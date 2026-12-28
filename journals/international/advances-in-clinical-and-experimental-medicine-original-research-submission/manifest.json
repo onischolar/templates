@@ -1,0 +1,243 @@
+{
+  "id": "advances-in-clinical-and-experimental-medicine-original-research-submission",
+  "name": {
+    "zh": "《临床与实验医学进展》原创研究投稿稿",
+    "en": "Advances in Clinical and Experimental Medicine Original Research"
+  },
+  "description": {
+    "zh": "适用于《临床与实验医学进展》原创研究，含主稿、摘要、参考文献、图表等独立投稿文件及完整核对稿。",
+    "en": "Original research for Advances in Clinical and Experimental Medicine, with separate manuscript, abstract, reference and display files, and a complete review copy."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/advances-in-clinical-and-experimental-medicine-original-research-submission/references.csl",
+  "reference": {
+    "label": "Instructions for Authors",
+    "url": "https://advances.umw.edu.pl/en/instructions-for-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose a complete review copy or submission component. Graphical abstract includes article title and fits one A4 page.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "metadata",
+        "abstract",
+        "references",
+        "tables",
+        "figures",
+        "legends",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "metadata": {
+          "zh": "投稿元数据",
+          "en": "Submission metadata"
+        },
+        "abstract": {
+          "zh": "摘要",
+          "en": "Abstract"
+        },
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure legends"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author's postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author's telephone number.",
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author's email address.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose No competing interests only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose No funding only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry name and registration number.",
+      "default": ""
+    },
+    "supplement_doi": {
+      "type": "string",
+      "label": {
+        "zh": "补材DOI",
+        "en": "Supplement DOI"
+      },
+      "description": "DOI of the deposited supplementary files.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "highlights",
+    "background",
+    "objective",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "statistics",
+    "ai-methods",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "ai-methods-blind",
+    "ai-declaration-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "graphical-abstract",
+    "supplement-description",
+    "preprint-disclosure",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_email"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "ai-methods",
+      "ai-declaration",
+      "consent-publication",
+      "preprint-disclosure",
+      "suggested-reviewers"
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": "gazi-university-journal-of-science-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《加齐大学科学学报》研究论文投稿",
+    "en": "Gazi University Journal of Science Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Gazi University Journal of Science 研究论文及综述投稿。",
+    "en": "Research and review manuscripts for Gazi University Journal of Science."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/gazi-university-journal-of-science-research-submission/references.csl",
+  "reference": {
+    "label": "Author Guidelines and Required Manuscript Files",
+    "url": "https://dergipark.org.tr/en/pub/gujs/writing-rules"
+  },
+  "slotOrder": [
+    "highlights",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_surnames",
+      "phone",
+      "fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ethics"
+    ]
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export part"
+      },
+      "description": "Select main article, title page or complete review copy.",
+      "options": [
+        "main",
+        "title",
+        "complete"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select research or review.",
+      "options": [
+        "Research Article",
+        "Review Article"
+      ],
+      "default": "Research Article",
+      "optionLabels": {
+        "Research Article": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "Review Article": {
+          "zh": "综述",
+          "en": "Review Article"
+        }
+      }
+    },
+    "section": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Section"
+      },
+      "description": "Section from the journal’s title page, e.g. Computer Engineering."
+    },
+    "author_surnames": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓氏",
+        "en": "Author surnames"
+      },
+      "description": "Family names in author order separated by semicolons, e.g. ÖZDEMİR; SMITH."
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number."
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax number."
+    }
+  }
+}

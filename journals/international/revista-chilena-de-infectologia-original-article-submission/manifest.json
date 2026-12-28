@@ -1,0 +1,282 @@
+{
+  "id": "revista-chilena-de-infectologia-original-article-submission",
+  "name": {
+    "zh": "《智利感染病学杂志》原创研究投稿稿",
+    "en": "Revista Chilena de Infectología Original Research"
+  },
+  "description": {
+    "zh": "适用于《智利感染病学杂志》原创研究投稿，包含所需标题页及正文等分件。",
+    "en": "Original research submission manuscript for Revista Chilena de Infectología, with title page and manuscript options."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CL",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-chilena-de-infectologia-original-article-submission/references.csl",
+  "reference": {
+    "label": "Instrucciones para autores",
+    "url": "https://revinf.cl/index.php/revinf/about/submissions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose manuscript or a separate submission component.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "declarations",
+        "translation",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "declarations": {
+          "zh": "作者签署声明",
+          "en": "Signed author statements"
+        },
+        "translation": {
+          "zh": "译文主稿",
+          "en": "Translated manuscript"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Main manuscript word count.",
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author's postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author's telephone number.",
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author's fax number.",
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author's email address.",
+      "default": ""
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the other manuscript language.",
+      "default": ""
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the other language.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose No competing interests only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose No funding only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验登记号",
+        "en": "Trial registration"
+      },
+      "description": "Registry name and registration number.",
+      "default": ""
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用情况",
+        "en": "AI use"
+      },
+      "description": "Choose No AI only if applicable. If AI was used, describe how.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "No AI used"
+        },
+        "used": {
+          "zh": "使用",
+          "en": "AI used"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-translated",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "statistics",
+    "ai-methods",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "objective",
+    "translated-body",
+    "translated-abstract-introduction",
+    "translated-abstract-objective",
+    "translated-abstract-methods",
+    "translated-abstract-results",
+    "translated-abstract-discussion",
+    "translated-abstract-conclusion",
+    "authorship-declaration",
+    "ethics-certificate",
+    "ai-declaration-blind",
+    "ai-methods-blind",
+    "abstract-discussion",
+    "introduction-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "correspondence_email"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "authorship-declaration",
+      "ethics-certificate",
+      "ai-methods",
+      "ai-declaration"
+    ]
+  }
+}

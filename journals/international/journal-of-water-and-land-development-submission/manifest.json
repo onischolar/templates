@@ -1,0 +1,98 @@
+{
+  "id": "journal-of-water-and-land-development-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-water-and-land-development-submission/jwld-harvard.csl",
+  "name": {
+    "zh": "《水土开发期刊》投稿论文",
+    "en": "Journal of Water and Land Development — Manuscript"
+  },
+  "description": {
+    "zh": "适用于波兰科学院与技术和生命科学研究所《Journal of Water and Land Development》研究论文，含标题页及投稿信。",
+    "en": "For research manuscripts submitted to Journal of Water and Land Development, including title page and cover letter."
+  },
+  "reference": {
+    "label": "JWLD — Author Guidelines and Article Template",
+    "url": "https://wydawnictwo.pan.pl/index.php/jwld/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, title page, complete manuscript or cover letter.",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "cover"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Full institutional postal addresses.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "abbreviations",
+    "supplementary-material",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics-statement",
+    "ai-declaration",
+    "data-availability",
+    "author-note",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "postal_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "cover-letter",
+      "data-availability"
+    ]
+  }
+}

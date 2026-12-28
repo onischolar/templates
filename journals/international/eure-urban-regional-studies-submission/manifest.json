@@ -1,0 +1,106 @@
+{
+  "id": "eure-urban-regional-studies-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CL",
+  "requires": "0.19.0",
+  "name": {
+    "en": "EURE – Revista de Estudios Urbano Regionales – Research Article",
+    "zh": "《城市与区域研究》（EURE）研究论文投稿"
+  },
+  "description": {
+    "en": "Research manuscript for EURE – Revista de Estudios Urbano Regionales, with multilingual titles and abstracts and journal-specific references and figures.",
+    "zh": "适用于《城市与区域研究》（EURE）研究论文投稿，支持多语题名、摘要及该刊规定的文献与图表格式。"
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "EURE – Revista de Estudios Urbano Regionales – Directrices para autores/as",
+    "url": "https://www.eure.cl/index.php/eure/about/submissions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete draft",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for an English or Portuguese manuscript.",
+        "zh": "英、葡语主稿的西语译题。"
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "en": "Título em português",
+        "zh": "葡语题名"
+      },
+      "description": {
+        "en": "Portuguese translation, when applicable.",
+        "zh": "适用时填写葡语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，使用逗号分隔。"
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡语关键词"
+      },
+      "description": {
+        "en": "Portuguese keywords, separated by commas.",
+        "zh": "葡语关键词，使用逗号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-pt",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

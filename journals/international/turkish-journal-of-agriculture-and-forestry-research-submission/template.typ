@@ -47,15 +47,26 @@
   let author-name(i,a)={
     let families=g("author_surnames").split(";").map(str.trim)
     let family=if i < families.len() and has(families.at(i)){families.at(i)}else{a.name.split(" ").last()}
-    if has(family) and a.name.ends-with(family){a.name.slice(0,a.name.len() - family.len())+upper(family)}else{a.name}
+    let norm(v)=lower(v.replace("İ","i")).replace("ı","i")
+    let chars=a.name.clusters()
+    let count=family.clusters().len()
+    if has(family) and count<=chars.len() and norm(chars.slice(chars.len() - count).join(""))==norm(family){
+      chars.slice(0,chars.len() - count).join("")+upper(family)
+    }else{a.name}
   }
-  let title-line(c)=if has(c){block(width:100%,sticky:true,below:lead,align(left,strong(c)))}
+  let title-line(c)=if has(c){block(width:100%,sticky:true,below:lead,{
+    set par(first-line-indent:0pt,justify:false)
+    align(center,strong(c))
+  })}
   title-line(meta.title)
   if named {
     let names=authors.enumerate().map(((i,a))=>[#author-name(i,a)#if units(a).len()>0{super(units(a).map(u=>str(orgs.position(v=>v==u)+1)).join(","))}#if a.at("corresponding",default:false){super("*")}])
-    if names.len()>0{strong(names.join(", "));parbreak()}
-    for (i,u) in orgs.enumerate(){[#super(str(i+1)) #u];parbreak()}
-    for a in authors.filter(a=>a.at("corresponding",default:false)){pair([Correspondence],a.at("email",default:""))}
+    align(center,{
+      set par(justify:false)
+      if names.len()>0{strong(names.join(", "));parbreak()}
+      for (i,u) in orgs.enumerate(){[#super(str(i+1)) #u];parbreak()}
+      for a in authors.filter(a=>a.at("corresponding",default:false)){pair([Correspondence],a.at("email",default:""))}
+    })
     if authors.any(a=>has(a.at("orcid",default:""))) {
       strong[ORCIDs:]
       parbreak()

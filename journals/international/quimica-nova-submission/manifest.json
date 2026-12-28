@@ -1,0 +1,122 @@
+{
+  "id": "quimica-nova-submission",
+  "name": {
+    "zh": "《化学新论》投稿稿",
+    "en": "Química Nova Manuscript"
+  },
+  "description": {
+    "zh": "化学研究及综述投稿稿，按本刊版式和顺序编码引文。",
+    "en": "Chemical research and review manuscript with the journal’s official layout and numeric citation style."
+  },
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "Química Nova — Instructions to authors",
+    "url": "https://quimicanova.sbq.org.br/conteudo.asp?page=2"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/quimica-nova-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Main manuscript, supplementary information, cover letter or complete proof.",
+      "options": [
+        "main",
+        "supplement",
+        "complete",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English manuscript title."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords separated by semicolons."
+    },
+    "graphical_abstract_text": {
+      "type": "string",
+      "label": {
+        "zh": "图形摘要说明",
+        "en": "Graphical abstract text"
+      },
+      "description": "English text describing the graphical abstract in up to three lines."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "supplementary",
+    "ethics",
+    "anonymous-ethics",
+    "abstract-en",
+    "graphical-abstract",
+    "supplementary-description",
+    "anonymous-author-contributions",
+    "present-address",
+    "cover-letter",
+    "supplementary-references"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-bio",
+      "author-note",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "cover-letter",
+      "responsibility",
+      "permissions",
+      "present-address"
+    ]
+  },
+  "class": "article"
+}

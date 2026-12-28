@@ -1,0 +1,112 @@
+{
+  "id": "chungara-revista-antropologia-chilena-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Chungara, Revista de Antropología Chilena – Manuscript",
+    "zh": "《智利人类学评论》投稿"
+  },
+  "description": {
+    "en": "Manuscripts for Chungara, Revista de Antropología Chilena, with bilingual abstracts and separate figure legends and tables.",
+    "zh": "适用于《智利人类学评论》论文投稿，支持双语摘要及图题、表格分件。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chungara-revista-antropologia-chilena-submission/citation.csl",
+  "reference": {
+    "label": "Chungara – Instrucciones para autores",
+    "url": "https://www.chungara.cl/index.php/es/instrucciones-para-autores"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "artwork",
+        "figure-legends",
+        "tables"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscrito",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Manuscrito completo",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Figuras y tablas",
+          "zh": "图表文件"
+        },
+        "figure-legends": {
+          "en": "Leyendas de figuras",
+          "zh": "图题文件"
+        },
+        "tables": {
+          "en": "Tablas",
+          "zh": "表格文件"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for an English or Portuguese manuscript.",
+        "zh": "英、葡语主稿的西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，使用逗号分隔。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Números de línea",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "bibliography",
+    "notes",
+    "appendix",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

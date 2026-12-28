@@ -55,7 +55,16 @@
     if named {
       let family=g("author_surnames").split(";").map(str.trim)
       let family-name(i,a)=if i < family.len() and has(family.at(i)){family.at(i)}else{a.name.split(" ").last()}
-      let names=authors.enumerate().map(((i,a))=>[#if has(family-name(i,a)) and a.name.ends-with(family-name(i,a)){a.name.slice(0,a.name.len() - family-name(i,a).len())+upper(family-name(i,a))}else{a.name}#if units(a).len()>0{super(units(a).map(u=>str(orgs.position(v=>v==u)+1)).join(","))}#if a.at("corresponding",default:false){super("*")}])
+      let printed-name(i,a)={
+        let surname=family-name(i,a)
+        let norm(v)=lower(v.replace("İ","i")).replace("ı","i")
+        let chars=a.name.clusters()
+        let count=surname.clusters().len()
+        if has(surname) and count<=chars.len() and norm(chars.slice(chars.len() - count).join(""))==norm(surname){
+          chars.slice(0,chars.len() - count).join("")+upper(surname)
+        }else{a.name}
+      }
+      let names=authors.enumerate().map(((i,a))=>[#printed-name(i,a)#if units(a).len()>0{super(units(a).map(u=>str(orgs.position(v=>v==u)+1)).join(","))}#if a.at("corresponding",default:false){super("*")}])
       align(center,strong(names.join(", ")))
       for (i,u) in orgs.enumerate(){align(center,[#super(str(i+1)) #u]);parbreak()}
       for a in authors.filter(a=>a.at("corresponding",default:false)){pair([Correspondence],a.name);pair([Email],a.at("email",default:""));pair([Address],a.at("address",default:""))}

@@ -1,0 +1,90 @@
+{
+  "id": "sociologie-romaneasca-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "ro-RO",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sociologie-romaneasca-submission/sociologie-romaneasca.csl",
+  "name": {
+    "zh": "《罗马尼亚社会学》投稿论文",
+    "en": "Sociologie Românească (Romanian Sociology Review) — Manuscript"
+  },
+  "description": {
+    "zh": "适用于罗马尼亚科学院《Sociologie Românească》的罗马尼亚语、英语和法语研究论文。",
+    "en": "For Romanian, English and French research manuscripts submitted to Sociologie Românească (Romanian Sociology Review)."
+  },
+  "reference": {
+    "label": "Sociologie Românească — Author Guidelines and Publication Policies",
+    "url": "https://www.revistasociologieromaneasca.ro/sr/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript or separate author information page.",
+      "setup": true,
+      "options": [
+        "main",
+        "author-info"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "author-info": {
+          "zh": "作者信息",
+          "en": "Author information"
+        }
+      }
+    },
+    "country": {
+      "type": "string",
+      "label": {
+        "zh": "国家",
+        "en": "Country"
+      },
+      "description": "Country of the author affiliation.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "anonymous-funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-declaration",
+    "ethics-statement",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "author-biography",
+    "correspondence"
+  ],
+  "review": {
+    "privateFields": [
+      "country"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "author-biography",
+      "correspondence"
+    ]
+  }
+}

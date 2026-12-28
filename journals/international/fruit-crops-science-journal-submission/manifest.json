@@ -1,0 +1,166 @@
+{
+  "id": "fruit-crops-science-journal-submission",
+  "name": {
+    "zh": "《果树作物科学杂志》（原巴西果树学杂志）投稿稿",
+    "en": "Fruit Crops Science Journal (formerly Revista Brasileira de Fruticultura) Manuscript"
+  },
+  "description": {
+    "zh": "巴西果树科学学会现刊研究论文、科学简报与综述，英葡双语摘要、连续行号、ABNT引文。",
+    "en": "Research articles, scientific communications and reviews for the Brazilian Society of Fruit Science journal, with English/Portuguese abstracts, continuous line numbering and ABNT references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Fruit Crops Science Journal — Instructions to authors",
+    "url": "https://www.scielo.br/journal/fruit/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/fruit-crops-science-journal-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Required in submission; may be disabled for a proof.",
+      "options": [
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "on": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "off": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      },
+      "default": "on",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Main manuscript, cover letter, supplementary material or complete proof.",
+      "options": [
+        "main",
+        "complete",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Article type"
+      },
+      "description": "Journal manuscript category.",
+      "options": [
+        "Scientific Article",
+        "Scientific Communication",
+        "Literature Review"
+      ],
+      "optionLabels": {
+        "Scientific Article": {
+          "zh": "研究论文",
+          "en": "Scientific article"
+        },
+        "Scientific Communication": {
+          "zh": "科学简报",
+          "en": "Scientific communication"
+        },
+        "Literature Review": {
+          "zh": "文献综述",
+          "en": "Literature review"
+        }
+      },
+      "default": "Scientific Article",
+      "setup": true
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Title in Portuguese."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese index terms"
+      },
+      "description": "Three to five Portuguese index terms, separated by commas."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "cover-letter",
+    "originality",
+    "author-approval",
+    "suggested-reviewers",
+    "supplementary",
+    "abstract-pt"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics",
+      "cover-letter",
+      "originality",
+      "author-approval",
+      "suggested-reviewers"
+    ]
+  }
+}

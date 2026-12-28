@@ -1,0 +1,136 @@
+{
+  "id": "central-european-journal-of-public-health-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/central-european-journal-of-public-health-submission/cejph-vancouver.csl",
+  "name": {
+    "zh": "《中欧公共卫生期刊》投稿论文",
+    "en": "Central European Journal of Public Health — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Central European Journal of Public Health》研究论文，含摘要页、独立表格和图例导出。",
+    "en": "For research manuscripts submitted to Central European Journal of Public Health, including a separate summary page and exports for tables and figures."
+  },
+  "reference": {
+    "label": "CEJPH — Instruction to Authors",
+    "url": "https://cejph.szu.cz/artkey/inf-990000-0800_Author-instructions.php"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose manuscript, title page, tables, figures or complete draft.",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "tables",
+        "figures",
+        "complete"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "图与图例",
+          "en": "Figures and legends"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      }
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Full postal address of the corresponding author.",
+      "setup": false
+    },
+    "summary_objectives": {
+      "type": "string",
+      "label": {
+        "zh": "研究目的",
+        "en": "Objectives"
+      },
+      "description": "Summary objectives.",
+      "setup": false
+    },
+    "summary_methods": {
+      "type": "string",
+      "label": {
+        "zh": "研究方法",
+        "en": "Methods"
+      },
+      "description": "Summary methods.",
+      "setup": false
+    },
+    "summary_results": {
+      "type": "string",
+      "label": {
+        "zh": "结果",
+        "en": "Results"
+      },
+      "description": "Summary results.",
+      "setup": false
+    },
+    "summary_conclusions": {
+      "type": "string",
+      "label": {
+        "zh": "结论",
+        "en": "Conclusions"
+      },
+      "description": "Summary conclusions.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "competing-interests",
+    "funding",
+    "ethics-statement",
+    "data-availability",
+    "author-note",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "postal_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "data-availability",
+      "declaration"
+    ]
+  }
+}

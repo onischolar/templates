@@ -1,0 +1,191 @@
+{
+  "id": "gdansk-university-of-technology-diploma-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pl-PL",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/gdansk-university-of-technology-diploma-thesis/gut-iso690.csl",
+  "name": {
+    "zh": "格但斯克理工大学本科与硕士学位论文",
+    "en": "Gdańsk University of Technology — Bachelor’s and Master’s Diploma Thesis"
+  },
+  "description": {
+    "zh": "适用于格但斯克理工大学本科、工程及硕士学位论文的波兰语和英语稿件。OniScholar 社区模板。",
+    "en": "For Polish and English bachelor’s, engineering and master’s diploma theses at Gdańsk University of Technology. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Politechnika Gdańska — Zarządzenie Rektora nr 43/2026, załączniki 6–7",
+    "url": "https://cdn.files.pg.edu.pl/eti/Dziekanat/regulaminy/ZR%2043-2026.pdf"
+  },
+  "params": {
+    "thesis_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Choose the degree or engineering project.",
+      "setup": true,
+      "options": [
+        "engineering",
+        "project",
+        "bachelor",
+        "master"
+      ],
+      "default": "master",
+      "optionLabels": {
+        "engineering": {
+          "zh": "工程学位论文",
+          "en": "Engineering diploma thesis"
+        },
+        "project": {
+          "zh": "工程毕业项目",
+          "en": "Engineering diploma project"
+        },
+        "bachelor": {
+          "zh": "本科论文",
+          "en": "Bachelor’s thesis"
+        },
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Thesis or separately submitted student declaration.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "declaration"
+      ],
+      "default": "thesis",
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "declaration": {
+          "zh": "声明",
+          "en": "Declaration"
+        }
+      }
+    },
+    "study_mode": {
+      "type": "string",
+      "label": {
+        "zh": "学习方式",
+        "en": "Mode of study"
+      },
+      "description": "Full-time or part-time studies.",
+      "setup": true,
+      "options": [
+        "full-time",
+        "part-time"
+      ],
+      "default": "full-time",
+      "optionLabels": {
+        "full-time": {
+          "zh": "全日制",
+          "en": "Full-time"
+        },
+        "part-time": {
+          "zh": "非全日制",
+          "en": "Part-time"
+        }
+      }
+    },
+    "student_ids": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student IDs"
+      },
+      "description": "Album number for each student, separated by commas.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Faculty name as on the official title page.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field of study"
+      },
+      "description": "Name of the degree programme.",
+      "setup": true
+    },
+    "specialization": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialization/profile"
+      },
+      "description": "Specialization or profile, if applicable.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Title, academic degree and full name.",
+      "setup": true
+    },
+    "other_title": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Other-language title"
+      },
+      "description": "English translation for Polish thesis; Polish title for English thesis.",
+      "setup": true
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Other-language keywords"
+      },
+      "description": "English keywords for Polish thesis.",
+      "setup": false
+    },
+    "interfaculty": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学院",
+        "en": "Interfaculty faculties"
+      },
+      "description": "Faculties jointly responsible for an interfaculty programme.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "declaration",
+    "figures",
+    "tables",
+    "figure-legends"
+  ]
+}

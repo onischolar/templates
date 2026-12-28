@@ -1,0 +1,165 @@
+{
+  "id": "economics-and-business-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/economics-and-business-review-submission/ebr-apa-all-authors.csl",
+  "name": {
+    "zh": "《经济与商业评论》（波兹南）投稿论文",
+    "en": "Economics and Business Review — Manuscript"
+  },
+  "description": {
+    "zh": "适用于波兹南经济大学《Economics and Business Review》初稿和录用稿。",
+    "en": "For initial and accepted manuscripts submitted to Economics and Business Review."
+  },
+  "reference": {
+    "label": "Economics and Business Review — Author Guidelines",
+    "url": "https://www.journals.ue.poznan.pl/ebr/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the manuscript, title page, complete draft.",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "annex"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "annex": {
+          "zh": "单独附录",
+          "en": "Supplementary annexes"
+        }
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL codes"
+      },
+      "description": "JEL classification codes, e.g. D24, O33.",
+      "setup": false
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "Complete institution postal address.",
+      "setup": false
+    },
+    "publication_stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Submission stage"
+      },
+      "description": "Initial review or accepted manuscript production.",
+      "setup": true,
+      "options": [
+        "initial",
+        "accepted"
+      ],
+      "default": "initial"
+    },
+    "annex_mode": {
+      "type": "string",
+      "label": {
+        "zh": "附录去向",
+        "en": "Annex placement"
+      },
+      "description": "Include annexes in the manuscript or export them separately.",
+      "setup": false,
+      "options": [
+        "include",
+        "separate"
+      ],
+      "default": "include"
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "生成式人工智能",
+        "en": "Generative AI use"
+      },
+      "description": "Choose whether generative AI was used; describe tools and purposes in the AI declaration section.",
+      "options": [
+        "none",
+        "used",
+        "not-declared"
+      ],
+      "default": "not-declared",
+      "optionLabels": {
+        "none": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "used": {
+          "zh": "已使用",
+          "en": "Used"
+        },
+        "not-declared": {
+          "zh": "未声明",
+          "en": "Not declared"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "competing-interests",
+    "ai-declaration",
+    "acknowledgements",
+    "funding",
+    "ethics-statement",
+    "data-availability",
+    "author-note",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "open-science",
+    "previous-version"
+  ],
+  "review": {
+    "privateFields": [
+      "postal_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "data-availability",
+      "ethics-statement",
+      "private-coi",
+      "cover-letter",
+      "previous-version"
+    ]
+  }
+}

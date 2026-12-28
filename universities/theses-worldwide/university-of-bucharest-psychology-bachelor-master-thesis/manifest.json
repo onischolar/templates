@@ -1,0 +1,128 @@
+{
+  "id": "university-of-bucharest-psychology-bachelor-master-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ro-RO",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "布加勒斯特大学心理学本科及硕士学位论文",
+    "en": "University of Bucharest Psychology Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于布加勒斯特大学心理学与教育科学学院心理学专业的本科和硕士学位论文。OniScholar 社区模板。",
+    "en": "For Psychology bachelor’s and master’s theses at the Faculty of Psychology and Educational Sciences, University of Bucharest. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "FPSE — Ghid practic pentru elaborarea tezelor de licență și disertație (2022–2023)",
+    "url": "https://fpse.unibuc.ro/wp-content/uploads/Studenti/Finalizare%20studii/2024/ghid%20licenta%20disertatie%20psihologie%202022.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Alegeți teza de licență sau disertația de masterat.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "default": "bachelor",
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Departamentul programului de studiu sau al coordonatorului.",
+      "setup": true,
+      "options": [
+        "cognitive",
+        "applied"
+      ],
+      "default": "cognitive",
+      "optionLabels": {
+        "cognitive": {
+          "zh": "心理与认知科学系",
+          "en": "Psychology and Cognitive Sciences"
+        },
+        "applied": {
+          "zh": "应用心理学与心理治疗系",
+          "en": "Applied Psychology and Psychotherapy"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Titlul didactic, gradul științific, prenumele și numele coordonatorului.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Anul realizării tezei, de exemplu 2027.",
+      "setup": true
+    },
+    "author_display": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Prenumele NUMELE conform actului de identitate.",
+      "setup": false
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Other-language keywords"
+      },
+      "description": "Cuvinte-cheie în limba celui de-al doilea rezumat.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-other",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "declaration",
+    "abbreviations"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "author_display"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  }
+}

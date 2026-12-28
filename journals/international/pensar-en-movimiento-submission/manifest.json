@@ -1,0 +1,141 @@
+{
+  "id": "pensar-en-movimiento-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Pensar en Movimiento – Journal of Exercise and Health Sciences – Research Article",
+    "zh": "《运动与健康科学》研究论文投稿"
+  },
+  "description": {
+    "en": "Research article manuscript for Pensar en Movimiento – Journal of Exercise and Health Sciences, with bilingual abstracts and the journal’s article format.",
+    "zh": "适用于《运动与健康科学》研究论文投稿，支持双语摘要与该刊文章格式。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pensar-en-movimiento-submission/citation.csl",
+  "reference": {
+    "label": "Pensar en Movimiento – Journal of Exercise and Health Sciences – Author guidelines",
+    "url": "https://revistas.ucr.ac.cr/index.php/rpem/directrices"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "author-details",
+        "plain-language",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "author-details": {
+          "en": "Author and originality information",
+          "zh": "作者与原创声明"
+        },
+        "plain-language": {
+          "en": "Plain-language summary",
+          "zh": "通俗摘要"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for an English or Portuguese manuscript.",
+        "zh": "英、葡语主稿的西语译题。"
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "en": "Título em português",
+        "zh": "葡语题名"
+      },
+      "description": {
+        "en": "Portuguese translation, when applicable.",
+        "zh": "适用时填写葡语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，使用逗号分隔。"
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡语关键词"
+      },
+      "description": {
+        "en": "Portuguese keywords, separated by commas.",
+        "zh": "葡语关键词，用逗号分隔。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Two to five words from the article title.",
+        "zh": "选题名中的二至五个词。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-pt",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "plain-language-summary",
+    "author-contributions",
+    "originality-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "originality-letter"
+    ]
+  }
+}
