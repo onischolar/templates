@@ -1,0 +1,92 @@
+{
+  "id": "revista-chilena-de-derecho-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CL",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Chilena de Derecho – Research article",
+    "zh": "《智利法律评论》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Revista Chilena de Derecho, including bilingual abstracts, abbreviated footnote citations and classified references.",
+    "zh": "适用于《智利法律评论》法学研究论文投稿，支持双语摘要、脚注短引及分类文献。"
+  },
+  "reference": {
+    "label": "Normas editoriales 2026 – Revista Chilena de Derecho",
+    "url": "https://revistachilenadederecho.uc.cl/index.php/Rchd/libraryFiles/downloadPublic/24"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-chilena-de-derecho-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translation of the title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "en": "AI use declaration",
+        "zh": "人工智能使用声明"
+      },
+      "description": {
+        "en": "Describe AI use when applicable.",
+        "zh": "如适用，说明人工智能工具使用情况。"
+      }
+    },
+    "academic_details": {
+      "type": "string",
+      "label": {
+        "en": "Academic details",
+        "zh": "学术信息"
+      },
+      "description": {
+        "en": "Highest degree and postal address for each author.",
+        "zh": "各作者最高学位及通信地址。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ],
+    "privateFields": [
+      "ai_disclosure",
+      "academic_details"
+    ]
+  }
+}

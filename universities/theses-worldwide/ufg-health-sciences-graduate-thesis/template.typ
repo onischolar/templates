@@ -281,6 +281,7 @@
   if has("bibliography") or has("bib_manual") {
     heading(level: 1, numbering: none)[Referências]
     if has("bibliography") {
+      set par(justify: false)
       render-bib(slot("bibliography"), size: 12pt, leading: 1.8pt, entry-spacing: 13.8pt, hanging-indent: 0pt)
     } else {
       set par(first-line-indent: 0pt, justify: false, leading: 1.8pt, spacing: 13.8pt)

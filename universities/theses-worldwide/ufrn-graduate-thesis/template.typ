@@ -260,7 +260,10 @@
   }}
   if present("bibliography") or present("bib_manual"){
     heading(level:1,numbering:none)[REFERÊNCIAS]
-    if present("bibliography"){render-bib(content("bibliography"),size:12pt,leading:1.8pt,entry-spacing:13.8pt,hanging-indent:0pt)}
+    if present("bibliography"){
+      set par(justify: false)
+      render-bib(content("bibliography"),size:12pt,leading:1.8pt,entry-spacing:13.8pt,hanging-indent:0pt)
+    }
     else{set par(first-line-indent:0pt,justify:false,leading:1.8pt,spacing:13.8pt);content("bib_manual")}
   }
   let back(k,term)={

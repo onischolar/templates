@@ -106,15 +106,23 @@
     f
     v(calc.max(0pt,(if named and authors.len()>0{456pt}else{441pt})-h))
   }
+  let capitalize-keyword(k)={
+    let chars=k.clusters()
+    if chars.len()==0 or k.starts-with(regex("^[a-z][A-Z]")){k}
+    else{upper(chars.first())+chars.slice(1).join("")}
+  }
+  let keywords=meta.keywords_list.map(k=>k.split(" ").map(capitalize-keyword).join(" ")).join(" - ")
   block(width:100%,sticky:true,text(size:14pt,weight:"bold",[SUMMARY]))
   context{
     let a=s("abstract")
     if has(a){a}
     let h=if has(a){measure(a,width:16cm).height}else{0pt}
-    v(calc.max(0pt,176pt-h))
+    // Preserve the original one-line anchor; reserve additional keyword lines from the fixed cover spacing.
+    let extra=if has(keywords){calc.max(0pt,measure([#keywords],width:16cm).height - measure([A],width:16cm).height)}else{0pt}
+    v(calc.max(0pt,176pt - h - extra))
   }
   block(width:100%,sticky:true,text(size:14pt,weight:"bold",[KEYWORDS]))
-  if meta.keywords_list.len()>0{meta.keywords_list.join(", ")}
+  if has(keywords){keywords}
   if ("body","bibliography","bib_manual","appendix","tables","figures","supplementary","acknowledgements","funding").any(k=>has(s(k))){
     pagebreak(weak:true)
     counter(page).update(1)

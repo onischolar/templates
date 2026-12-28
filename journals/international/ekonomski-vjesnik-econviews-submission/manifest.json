@@ -1,0 +1,130 @@
+{
+  "id": "ekonomski-vjesnik-econviews-submission",
+  "name": {
+    "zh": "《经济观点》投稿稿（Econviews）",
+    "en": "Ekonomski vjesnik / Econviews manuscript"
+  },
+  "description": {
+    "zh": "《经济观点》投稿稿（Econviews），含独立稿件部分。",
+    "en": "Ekonomski vjesnik / Econviews manuscript with separate submission components."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Econviews — Author Guidelines and Manuscript Templates",
+    "url": "https://ojs.srce.hr/ekonomski-vjesnik/about/submissions"
+  },
+  "params": {
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL codes"
+      },
+      "description": "e.g. O11, M23, L13."
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the required submission document.",
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "ai"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "ai": {
+          "zh": "AI使用声明",
+          "en": "AI use disclosure statement"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "Select None only when no conflict exists.",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "zh": "在栏目中填写",
+          "en": "Enter declaration"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      },
+      "default": "provided",
+      "setup": false
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "Use of generative AI"
+      },
+      "description": "Select None only when no generative AI was used; otherwise enter the disclosure statement.",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "zh": "在栏目中填写",
+          "en": "Enter disclosure"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "None"
+        }
+      },
+      "default": "provided",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methodology",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics-approval",
+    "ai-declaration"
+  ]
+}

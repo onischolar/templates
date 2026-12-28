@@ -1,0 +1,83 @@
+{
+  "id": "revista-asociacion-geologica-argentina-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-AR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista de la Asociación Geológica Argentina – Research article",
+    "zh": "《阿根廷地质学会会刊》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Revista de la Asociación Geológica Argentina, including bilingual abstracts and end-positioned tables and figures.",
+    "zh": "适用于《阿根廷地质学会会刊》科研论文投稿，含双语摘要及文末图表。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – Revista de la Asociación Geológica Argentina",
+    "url": "https://revista.geologica.org.ar/raga/es/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-asociacion-geologica-argentina-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translation of the title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信信息"
+      },
+      "description": {
+        "en": "Corresponding author’s name and email.",
+        "zh": "通信作者姓名及邮箱。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

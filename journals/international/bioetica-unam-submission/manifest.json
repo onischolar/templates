@@ -1,0 +1,114 @@
+{
+  "id": "bioetica-unam-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Bioética UNAM – Research article",
+    "zh": "《墨西哥国立自治大学生物伦理学》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Bioética UNAM, including its separate title page and bilingual abstracts.",
+    "zh": "适用于《墨西哥国立自治大学生物伦理学》科研论文投稿，含独立题名页及双语摘要。"
+  },
+  "reference": {
+    "label": "Normas para autoras/es – Bioética UNAM",
+    "url": "https://revista.bioetica.unam.mx/index.php/pub/normaspersonasautoras"
+  },
+  "citationStyle": "chicago-author-date",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translation of the title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信信息"
+      },
+      "description": {
+        "en": "Corresponding author’s email, phone and postal address.",
+        "zh": "通信作者的邮箱、电话与地址。"
+      }
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "en": "AI use declaration",
+        "zh": "人工智能使用声明"
+      },
+      "description": {
+        "en": "Describe AI use, or state that no AI tools were used.",
+        "zh": "说明人工智能工具使用情况，或声明未使用。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest"
+    ],
+    "privateFields": [
+      "correspondence",
+      "ai_disclosure"
+    ]
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "id": "ondokuz-mayis-university-graduate-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "十九五月大学硕博士与艺术学位论文",
+    "en": "Ondokuz Mayıs University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于十九五月大学研究生院硕士、博士及艺术专业学位论文。OniScholar 社区模板。",
+    "en": "Master’s, doctoral and proficiency-in-art theses at the Institute of Graduate Studies of Ondokuz Mayıs University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Tez Yazım Kılavuzu ve 2026 Tez Yazım Şablonları",
+    "url": "https://lisansustu.omu.edu.tr/tr/ogrenci/yl-dr-sy-tez-savunma-sinavi"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "preface",
+    "acknowledgements",
+    "abbreviations",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "ethics-decision",
+    "vita",
+    "publications",
+    "awards"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "advisor_other",
+      "jury",
+      "director",
+      "defense_date",
+      "author_surname",
+      "similarity",
+      "single_source",
+      "orcid",
+      "funding"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "preface",
+      "acknowledgements",
+      "vita",
+      "publications",
+      "awards"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor",
+        "art"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "art": {
+          "zh": "艺术学位",
+          "en": "Proficiency in art"
+        }
+      }
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Electronic deposit starts with the inner title page, includes unsigned approval; remove private contacts from your CV.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "deposit"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整装订稿",
+          "en": "Complete bound thesis"
+        },
+        "deposit": {
+          "zh": "电子存档稿",
+          "en": "Electronic deposit"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Department"
+      },
+      "description": "Department",
+      "default": "",
+      "setup": true
+    },
+    "department_other": {
+      "type": "string",
+      "label": {
+        "zh": "专业译名",
+        "en": "Translated department"
+      },
+      "description": "Translated department",
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Advisor",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Co-advisor",
+      "default": ""
+    },
+    "advisor_other": {
+      "type": "string",
+      "label": {
+        "zh": "导师译名",
+        "en": "Translated advisor"
+      },
+      "description": "Translated advisor",
+      "default": ""
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Jury"
+      },
+      "description": "Semicolon-separated names, universities and departments.",
+      "default": ""
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Institute director"
+      },
+      "description": "Institute director",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Defence date",
+      "default": ""
+    },
+    "author_surname": {
+      "type": "string",
+      "label": {
+        "zh": "大写姓氏",
+        "en": "Uppercase surname"
+      },
+      "description": "Printed surname, e.g. ÖZDEMİR.",
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Month",
+      "default": "",
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Translated title"
+      },
+      "description": "Translated title",
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Translated keywords",
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助信息",
+        "en": "Funding"
+      },
+      "description": "Funding",
+      "default": ""
+    },
+    "ethics_required": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审查",
+        "en": "Ethics approval"
+      },
+      "description": "Ethics approval",
+      "default": "unset",
+      "options": [
+        "unset",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未选择",
+          "en": "Unspecified"
+        },
+        "yes": {
+          "zh": "需要",
+          "en": "Required"
+        },
+        "no": {
+          "zh": "无需",
+          "en": "Not required"
+        }
+      }
+    },
+    "similarity": {
+      "type": "string",
+      "label": {
+        "zh": "总相似度",
+        "en": "Similarity percentage"
+      },
+      "description": "Similarity percentage",
+      "default": ""
+    },
+    "single_source": {
+      "type": "string",
+      "label": {
+        "zh": "单源相似度",
+        "en": "Single-source percentage"
+      },
+      "description": "Single-source percentage",
+      "default": ""
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "ORCID",
+      "default": ""
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "章标题对齐",
+        "en": "Chapter heading alignment"
+      },
+      "description": "Chapter heading alignment",
+      "default": "left",
+      "options": [
+        "left",
+        "center"
+      ],
+      "optionLabels": {
+        "left": {
+          "zh": "左对齐",
+          "en": "Left"
+        },
+        "center": {
+          "zh": "居中",
+          "en": "Centered"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Program"
+      },
+      "description": "Program within the department, if applicable.",
+      "default": ""
+    }
+  }
+}

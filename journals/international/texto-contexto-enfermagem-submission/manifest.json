@@ -1,0 +1,116 @@
+{
+  "id": "texto-contexto-enfermagem-submission",
+  "name": {
+    "zh": "《护理文本与语境》投稿稿",
+    "en": "Texto & Contexto Enfermagem Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊研究论文投稿主稿、独立标题页和完整稿。",
+    "en": "For Texto & Contexto Enfermagem submission manuscripts, separate title pages and complete drafts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "Texto & Contexto Enfermagem — Normas e instruções para submissão dos manuscritos",
+    "url": "https://periodicos.ufsc.br/index.php/textoecontexto/instru2"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/texto-contexto-enfermagem-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Selecione o documento a exportar.",
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "appendix"
+      ],
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Categoria do artigo.",
+      "options": [
+        "Artigo original",
+        "Relato de experiência",
+        "Reflexão",
+        "Revisão"
+      ],
+      "default": "Artigo original",
+      "setup": true
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Nome, e-mail e demais dados para correspondência."
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验登记",
+        "en": "Study registration"
+      },
+      "description": "Número e endereço do registro do estudo, quando aplicável."
+    },
+    "thesis_origin": {
+      "type": "string",
+      "label": {
+        "zh": "文章来源",
+        "en": "Article origin"
+      },
+      "description": "Título, programa e ano da tese, dissertação ou projeto."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "figures",
+    "tables",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "thesis_origin"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

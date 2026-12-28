@@ -1,0 +1,162 @@
+{
+  "id": "revista-latino-americana-de-enfermagem-submission",
+  "name": {
+    "zh": "《拉丁美洲护理学杂志》投稿稿",
+    "en": "Revista Latino-Americana de Enfermagem (RLAE) Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊正文、独立标题页、研究亮点或完整稿；正文引用按期刊 Vancouver 规范不印页码定位。",
+    "en": "For RLAE submission manuscripts, separate title pages, highlights and complete drafts. Citation page locators are omitted under the journal’s rules."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "RLAE — Instruções para os autores",
+    "url": "https://revistas.usp.br/rlae/pt_BR/Instructionsforauthors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-latino-americana-de-enfermagem-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Selecione o documento a exportar.",
+      "options": [
+        "main",
+        "title-page",
+        "highlights",
+        "complete",
+        "appendix"
+      ],
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Categoria do artigo.",
+      "options": [
+        "Artigo original",
+        "Artigo de revisão",
+        "Carta ao editor",
+        "Editorial"
+      ],
+      "default": "Artigo original",
+      "setup": true
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Nome, e-mail e demais dados para correspondência."
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验登记",
+        "en": "Study registration"
+      },
+      "description": "Número e endereço do registro do estudo, quando aplicável."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语关键词",
+        "en": "Portuguese descriptors"
+      },
+      "description": "Seis descritores DeCS/MeSH, separados por ponto e vírgula."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语关键词",
+        "en": "English descriptors"
+      },
+      "description": "Seis descritores DeCS/MeSH, separados por ponto e vírgula."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish descriptors"
+      },
+      "description": "Seis descritores DeCS/MeSH, separados por ponto e vírgula."
+    },
+    "thesis_origin": {
+      "type": "string",
+      "label": {
+        "zh": "论文来源",
+        "en": "Thesis origin"
+      },
+      "description": "Título e instituição da dissertação ou tese."
+    },
+    "author_scholarships": {
+      "type": "string",
+      "label": {
+        "zh": "作者奖学金",
+        "en": "Author scholarships"
+      },
+      "description": "Nome do autor e agência de bolsa, se aplicável."
+    },
+    "author_abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "作者缩写",
+        "en": "Abbreviated author names"
+      },
+      "description": "Nomes Vancouver na ordem dos autores, separados por ponto e vírgula; p. ex. Silva MJ; Lima J.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "highlights",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "figures",
+    "tables",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "anonymous-ethics",
+    "competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "thesis_origin",
+      "author_scholarships",
+      "author_abbreviations"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

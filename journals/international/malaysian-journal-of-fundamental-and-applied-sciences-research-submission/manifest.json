@@ -1,0 +1,164 @@
+{
+  "id": "malaysian-journal-of-fundamental-and-applied-sciences-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《马来西亚基础与应用科学学报》研究论文投稿",
+    "en": "Malaysian Journal of Fundamental and Applied Sciences Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Malaysian Journal of Fundamental and Applied Sciences 研究、综述与科研短文的简洁投稿稿件格式。",
+    "en": "Simple submission manuscript format for research, review and short communications in Malaysian Journal of Fundamental and Applied Sciences."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-MY",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/malaysian-journal-of-fundamental-and-applied-sciences-research-submission/mjfas.csl",
+  "reference": {
+    "label": "MJFAS Guide to Authors",
+    "url": "https://mjfas.utm.my/index.php/mjfas/guidetoauthors"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts-of-interest",
+    "ethics",
+    "data-availability",
+    "author-contributions",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "graphical-abstract"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select main manuscript or separate submitted material.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "graphical-abstract",
+        "contributions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要",
+          "en": "Separate graphical abstract"
+        },
+        "contributions": {
+          "zh": "独立作者贡献",
+          "en": "Separate author contributions"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "description": "Select research article, review, short communication, or scientific commentary.",
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "short",
+        "commentary"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "short": {
+          "zh": "短讯",
+          "en": "Short Communication"
+        },
+        "commentary": {
+          "zh": "科学评论",
+          "en": "Scientific Commentary"
+        }
+      }
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者邮箱",
+        "en": "Corresponding email"
+      },
+      "description": "Institutional email of the corresponding author.",
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Three to five keywords for the alternate abstract.",
+      "default": ""
+    },
+    "blind_conflict_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Blind conflict declaration"
+      },
+      "description": "Anonymized statement for peer review, without identifying details.",
+      "default": ""
+    },
+    "blind_ethics_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Blind ethics declaration"
+      },
+      "description": "Anonymized ethics statement without identifying details.",
+      "default": ""
+    },
+    "blind_data_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据声明",
+        "en": "Blind data declaration"
+      },
+      "description": "Data availability without identifying authors or institutions.",
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_email"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts-of-interest",
+      "ethics",
+      "author-contributions",
+      "data-availability"
+    ]
+  }
+}

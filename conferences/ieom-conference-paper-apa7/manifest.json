@@ -1,0 +1,113 @@
+{
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics",
+      "author-bio"
+    ]
+  },
+  "id": "ieom-conference-paper-apa7",
+  "name": {
+    "zh": "国际工业工程与运营管理（IEOM）会议论文与摘要（APA 7）",
+    "en": "IEOM Conference Paper and Abstract (APA 7)"
+  },
+  "description": {
+    "zh": "适用于采用新版 APA 第7版引文要求的 IEOM 国际工业工程与运营管理会议研究全文与摘要。",
+    "en": "Full papers and abstracts for IEOM conferences using the updated APA 7 citation format."
+  },
+  "reference": {
+    "label": "IEOM Boston 2027 — Paper and Abstract Templates",
+    "url": "https://ieomsociety.org/boston2027/authors/"
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "description": "Full paper or abstract-only document.",
+      "default": "full",
+      "options": [
+        "full",
+        "abstract"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整论文",
+          "en": "Full paper"
+        },
+        "abstract": {
+          "zh": "摘要稿",
+          "en": "Abstract only"
+        }
+      },
+      "setup": true
+    },
+    "conference_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Conference name"
+      },
+      "description": "Full current conference name, location and dates."
+    },
+    "conference_code": {
+      "type": "string",
+      "label": {
+        "zh": "会议简称",
+        "en": "Conference code"
+      },
+      "description": "Short conference identifier for the footer.",
+      "default": "IEOM"
+    },
+    "doi_url": {
+      "type": "string",
+      "label": {
+        "zh": "DOI 链接",
+        "en": "DOI URL"
+      },
+      "description": "Assigned paper DOI as complete URL (if available)."
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "description": "Proceedings ISBN if assigned."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "supplementary",
+    "author-bio"
+  ]
+}

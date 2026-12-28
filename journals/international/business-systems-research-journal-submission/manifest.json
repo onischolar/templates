@@ -1,0 +1,110 @@
+{
+  "id": "business-systems-research-journal-submission",
+  "name": {
+    "zh": "《商业系统研究》投稿稿",
+    "en": "Business Systems Research Journal manuscript"
+  },
+  "description": {
+    "zh": "适用于《Business Systems Research Journal》研究论文，提供独立标题页。",
+    "en": "For Business Systems Research Journal research manuscripts, with a separate title page."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "BSR Instructions and Paper Template",
+    "url": "https://www.bsrjournal.org/for-authors"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, separate title page or complete draft.",
+      "options": [
+        "main",
+        "title",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL classification"
+      },
+      "description": "e.g. D24, R23."
+    },
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Choose the paper type.",
+      "options": [
+        "Research article",
+        "Case Study"
+      ],
+      "optionLabels": {
+        "Research article": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "Case Study": {
+          "zh": "案例研究",
+          "en": "Case Study"
+        }
+      },
+      "default": "Research article",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-method",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-biography",
+    "correspondence",
+    "competing-interests",
+    "data-availability",
+    "ai-declaration",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-biography",
+      "correspondence"
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "malaysian-journal-of-science-original-article-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《马来西亚科学杂志》研究论文投稿",
+    "en": "Malaysian Journal of Science Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于马来亚大学理学院 Malaysian Journal of Science 的英语研究论文、综述和短文。",
+    "en": "English original articles, reviews and short communications for the Malaysian Journal of Science."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-MY",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/malaysian-journal-of-science-original-article-submission/malaysian-journal-of-science.csl",
+  "reference": {
+    "label": "MJS Author Guidelines and Manuscript Templates",
+    "url": "https://ejournal.um.edu.my/index.php/MJS/about/submissions"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "graphical-abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "reviewers",
+      "corresponding_author"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main text, separate title page, complete manuscript, or graphical abstract.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "graphical"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "独立标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "graphical": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Field of interest"
+      },
+      "description": "Select one subject area.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "biological",
+        "bioinformatics",
+        "physics",
+        "mathematics",
+        "chemistry",
+        "geology"
+      ],
+      "optionLabels": {
+        "biological": {
+          "zh": "生物科学",
+          "en": "Biological Sciences"
+        },
+        "bioinformatics": {
+          "zh": "生物信息和计算生物学",
+          "en": "Bioinformatics and Computational Biology"
+        },
+        "physics": {
+          "zh": "物理学",
+          "en": "Physics"
+        },
+        "mathematics": {
+          "zh": "数学",
+          "en": "Mathematical Sciences"
+        },
+        "chemistry": {
+          "zh": "化学",
+          "en": "Chemistry"
+        },
+        "geology": {
+          "zh": "地质学",
+          "en": "Geology"
+        },
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        }
+      }
+    },
+    "reviewers": {
+      "type": "string",
+      "label": {
+        "zh": "推荐审稿人",
+        "en": "Suggested reviewers"
+      },
+      "description": "Three names, institutional emails and interests; separate reviewers with semicolons.",
+      "default": ""
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者邮箱",
+        "en": "Corresponding author email"
+      },
+      "description": "Email address of the corresponding author.",
+      "default": ""
+    },
+    "keywords_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语关键词",
+        "en": "Malay keywords"
+      },
+      "description": "Malay keywords separated by commas.",
+      "default": ""
+    }
+  }
+}

@@ -98,9 +98,17 @@
     front(l([KEBENARAN PENGGUNAAN],[PERMISSION TO USE]))
     set par(leading:single,spacing:9pt,justify:true)
     if has(s("permission")){s("permission")}else{
-      l([Dengan mengemukakan tesis ini sebagai memenuhi syarat ijazah pascasiswazah Universiti Utara Malaysia (UUM), saya bersetuju bahawa Perpustakaan UUM boleh menyediakan tesis ini untuk rujukan. Kebenaran menyalin untuk tujuan ilmiah boleh diberikan oleh penyelia atau Dekan; penggunaan untuk keuntungan kewangan memerlukan kebenaran bertulis saya.],[In presenting this thesis in fulfillment of the requirements for a Post Graduate degree from Universiti Utara Malaysia (UUM), I agree that the Library of this university may make it freely available for inspection. Permission for copying in whole or in part for scholarly purposes may be granted by my supervisor(s) or, in their absence, the Dean. Copying or publication for financial gain requires my written permission.])
-      parbreak()
-      l([Permohonan untuk menggunakan bahan tesis ini hendaklah ditujukan kepada:],[Request for permission to copy or to make other use of materials in this thesis in whole or in part should be addressed to:])
+      let work=if mixed{"dissertation/project paper"}else{"thesis"}
+      let work-ms=if mixed{"disertasi/kertas projek"}else{"tesis"}
+      if ms{
+        [Dengan mengemukakan #work-ms ini #if mixed{[sebagai memenuhi sebahagian syarat]}else{[sebagai memenuhi syarat]} ijazah pascasiswazah Universiti Utara Malaysia (UUM), saya bersetuju bahawa Perpustakaan universiti ini boleh menyediakannya untuk pemeriksaan. Saya juga bersetuju bahawa kebenaran menyalin #work-ms ini dalam apa jua cara, secara keseluruhan atau sebahagian, untuk tujuan ilmiah boleh diberikan oleh penyelia saya atau, sekiranya mereka tiada, oleh Pengarah Unit Pengajian Pascasiswazah, Kolej Perniagaan, tempat saya menyiapkan #work-ms ini. Sebarang penyalinan, penerbitan atau penggunaan #work-ms ini atau sebahagiannya untuk keuntungan kewangan tidak dibenarkan tanpa kebenaran bertulis saya. Penghargaan sewajarnya hendaklah diberikan kepada saya dan UUM bagi sebarang penggunaan ilmiah bahan dalam #work-ms saya.]
+        parbreak()
+        [Permohonan untuk menyalin atau menggunakan bahan dalam #work-ms ini, secara keseluruhan atau sebahagian, hendaklah ditujukan kepada:]
+      }else{
+        [In presenting this #work in #if mixed{[partial fulfillment]}else{[fulfillment]} of the requirements for a Post Graduate degree from the Universiti Utara Malaysia (UUM), I agree that the Library of this university may make it freely available for inspection. I further agree that permission for copying this #work in any manner, in whole or in part, for scholarly purposes may be granted by my supervisor(s) or in their absence, by the Director of Postgraduate Studies Unit, College of Business where I did my #work. It is understood that any copying or publication or use of this #work or parts of it for financial gain shall not be allowed without my written permission. It is also understood that due recognition shall be given to me and to the UUM in any scholarly use which may be made of any material in my #work.]
+        parbreak()
+        [Request for permission to copy or to make other use of materials in this #work in whole or in part should be addressed to:]
+      }
       v(8mm)
       align(center,[Dean of Othman Yeop Abdullah Graduate School of Business \ Universiti Utara Malaysia \ 06010 UUM Sintok \ Kedah Darul Aman])
     }
@@ -125,7 +133,7 @@
     front(l([PENGAKUAN],[DECLARATION]))
     set par(leading:lead,spacing:lead,justify:true)
     if has(s("declaration")){s("declaration")}else{
-      l([Saya mengesahkan bahawa karya ini adalah hasil kerja asal saya, kecuali sumber yang telah diakui dengan sewajarnya. Karya ini tidak pernah dikemukakan untuk sebarang anugerah akademik yang lain.],[I certify that except where due acknowledgement has been made, the work is that of the author alone; it has not been submitted previously, in whole or in part, to qualify for any other academic award. Any editorial work by a third party is acknowledged.])
+      l([Saya mengesahkan bahawa kecuali penghargaan sewajarnya telah diberikan, karya ini adalah hasil penulis seorang diri; karya ini belum pernah dikemukakan sebelum ini, secara keseluruhan atau sebahagian, untuk layak memperoleh sebarang anugerah akademik lain; kandungan tesis ini adalah hasil kerja yang telah dijalankan sejak tarikh permulaan rasmi program penyelidikan yang diluluskan; dan segala kerja penyuntingan, berbayar atau tidak berbayar, yang dijalankan oleh pihak ketiga telah diakui.],[I certify that except where due acknowledgement has been made, the work is that of the author alone; the work has not been submitted previously, in whole or in part, to qualify for any other academic award; the content of the thesis is the result of work which has been carried out since the official commencement date of the approved research program; and any editorial work, paid or unpaid, carried out by a third party is acknowledged.])
     }
     if has(s("publications")){v(15pt);strong(l([SENARAI PENERBITAN],[LIST OF PUBLICATIONS]));parbreak();s("publications")}
     if has(s("conferences")){v(15pt);strong(l([SENARAI PERSIDANGAN],[LIST OF CONFERENCES]));parbreak();s("conferences")}

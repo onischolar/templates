@@ -156,9 +156,10 @@
   }
   if has("epigraph") {
     v(1fr)
-    align(right, block(width: 50%, {
-      set par(first-line-indent: 0pt, justify: false, leading: single, spacing: single)
-      s("epigraph")
+    pad(left: 8cm, block(width: 100%, {
+      set text(size: 10pt, style: "italic")
+      set par(first-line-indent: 0pt, justify: false, leading: 1.5pt, spacing: 1.5pt)
+      align(right, s("epigraph"))
     }))
     recto()
   }
@@ -315,6 +316,7 @@
   if has("bibliography") or has("bib_manual") {
     heading(level: 1, numbering: none)[REFERÊNCIAS]
     if has("bibliography") {
+      set par(first-line-indent: 0pt, justify: false)
       render-bib(s("bibliography"), size: 12pt, leading: single, entry-spacing: 13.8pt, hanging-indent: 0pt)
     } else {
       set par(first-line-indent: 0pt, justify: false, leading: single, spacing: 13.8pt)

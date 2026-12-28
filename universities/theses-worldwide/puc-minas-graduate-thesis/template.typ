@@ -213,6 +213,7 @@
   if has("bibliography") or has("bib_manual") {
     next()
     head(tr([REFERÊNCIAS],[REFERENCES]),listed:true)
+    set par(justify: false)
     render-bib(s("bibliography"),size:12pt,leading:2pt,entry-spacing:14pt,hanging-indent:0pt)
   }
   if has("glossary") {next();head(tr([GLOSSÁRIO],[GLOSSARY]),listed:true);s("glossary")}

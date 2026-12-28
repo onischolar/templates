@@ -238,6 +238,7 @@
     next()
     head(tr([REFERÊNCIAS],[REFERENCES]),listed:true)
     set par(first-line-indent:0pt,leading:0pt,spacing:12pt)
+    set par(justify: false)
     render-bib(s("bibliography"),size:12pt,leading:0pt,entry-spacing:12pt,hanging-indent:0pt)
   }
   let endmatter(k,label)=if has(k) {

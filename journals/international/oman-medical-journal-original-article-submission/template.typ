@@ -81,7 +81,11 @@
       if has(s("abstract-conclusions")) and not has(s("abstract-conclusion")){pair([Conclusion],s("abstract-conclusions"))}
     }
     pair([Clinical trial registration],g("trial_registration"))
-    if meta.keywords_list.len()>0{pair([Keywords],meta.keywords_list.join(", "))}
+    let capitalized(k)=k.replace(regex("[\\p{L}][\\p{L}\\p{N}./-]*"),m=>{
+      let w=m.text
+      if w.len()>1 and w==lower(w) and w.at(0).match(regex("[a-z]"))!=none{upper(w.at(0))+w.slice(1)}else{w}
+    })
+    if meta.keywords_list.len()>0{pair([Keywords],meta.keywords_list.map(capitalized).join("; "))}
   }
   let sections()={
     set par(first-line-indent:.5in)

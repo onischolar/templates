@@ -45,7 +45,7 @@
     set par(first-line-indent: 0pt, justify: false, leading: lead, spacing: lead)
     align(center, [*#upper(meta.title)*#if val("subtitle") != "" { [: #linebreak() *#val("subtitle")*] }])
   })
-  let nature = [#kind apresentada #if programme != "" { [ao Programa de Pós-Graduação em #programme da] } else { [à] } Centro Federal de Educação Tecnológica de Minas Gerais (CEFET-MG), para obtenção do título de #degree#if val("degree_field") != "" { [ em #val("degree_field")] }#if val("concentration") != "" { [. Área de concentração: #val("concentration")] }.]
+  let nature = [#kind apresentada #if programme != "" { [ao Programa de Pós-Graduação em #programme do] } else { [ao] } Centro Federal de Educação Tecnológica de Minas Gerais (CEFET-MG), para obtenção do título de #degree#if val("degree_field") != "" { [ em #val("degree_field")] }#if val("concentration") != "" { [. Área de concentração: #val("concentration")] }.]
   set document(title: meta.title, author: authors)
   set text(font: if val("family", default: "Times New Roman") == "Arial" { ("Arial",) + latin-sans } else { ("Times New Roman",) + latin-serif }, size: 12pt, lang: "pt", region: "BR", fill: black, hyphenate: false, top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: first-indent, all: true), justify: true, leading: lead, spacing: lead)
@@ -296,6 +296,10 @@
   show figure: set align(center)
   show figure.caption: set align(left)
   show figure.caption: set par(first-line-indent: 0pt, leading: lead, justify: false)
+  show figure.where(kind: table): it => {
+    show figure.caption: set par(leading: single, spacing: single)
+    it
+  }
   show figure: set block(above: lead, below: lead)
   set table(align: left + top)
   show table.cell: set par(first-line-indent: 0pt, leading: 2pt, justify: false)
@@ -313,6 +317,7 @@
   if has("bibliography") or has("bib_manual") {
     heading(level: 1, numbering: none)[REFERÊNCIAS]
     if has("bibliography") {
+      set par(first-line-indent: 0pt, justify: false)
       render-bib(s("bibliography"), size: 12pt, leading: single, entry-spacing: 13.8pt, hanging-indent: 0pt)
     } else {
       set par(first-line-indent: 0pt, justify: false, leading: single, spacing: 13.8pt)

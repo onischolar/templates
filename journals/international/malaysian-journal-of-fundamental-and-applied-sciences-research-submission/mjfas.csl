@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US">
+  <info>
+    <title>Malaysian Journal of Fundamental and Applied Sciences (submission)</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/malaysian-journal-of-fundamental-and-applied-sciences-research-submission/mjfas.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/malaysian-journal-of-fundamental-and-applied-sciences-research-submission/mjfas.csl" rel="self"/>
+    <link href="https://mjfas.utm.my/index.php/mjfas/guidetoauthors" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <updated>2026-12-29T00:00:00+00:00</updated>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with="." delimiter=", "/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <name initialize-with="." delimiter=", "/>
+      <label form="short" prefix=" (" suffix=".)"/>
+    </names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="place">
+    <group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/></group>
+  </macro>
+  <macro name="pages">
+    <group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group>
+  </macro>
+  <macro name="entry">
+    <choose>
+      <if type="article-journal">
+        <group delimiter=", ">
+          <text macro="author"/>
+          <group delimiter=" ">
+            <text variable="container-title" form="short"/>
+            <text variable="volume"/>
+            <text macro="year" prefix="(" suffix=")"/>
+            <text variable="page"/>
+          </group>
+        </group>
+      </if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter=", ">
+          <text macro="author"/>
+          <group prefix="in: " delimiter=", "><text macro="editor"/><text variable="container-title"/><text variable="event-place"/></group>
+          <text macro="place"/>
+          <text macro="pages"/>
+        </group>
+      </else-if>
+      <else-if type="patent">
+        <group delimiter=", ">
+          <text macro="author"/>
+          <group delimiter=" "><text variable="authority"/><text variable="number" prefix="Patent "/><text macro="year" prefix="(" suffix=")"/></group>
+          <text variable="publisher" prefix="to "/>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=", ">
+          <text macro="author"/>
+          <text variable="title"/>
+          <text macro="place"/>
+          <text macro="pages"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+  </citation>
+  <bibliography second-field-align="flush" entry-spacing="0" line-spacing="2">
+    <sort><key variable="citation-number"/></sort>
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=". ">
+        <text macro="entry"/>
+        <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL"/></else-if></choose>
+      </group>
+      <text value="."/>
+    </layout>
+  </bibliography>
+</style>

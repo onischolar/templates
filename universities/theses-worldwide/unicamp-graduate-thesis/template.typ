@@ -214,6 +214,7 @@
   if exists("bibliography") or exists("bib_manual") {
     heading(level: 1, numbering: none)[REFERÊNCIAS GERAIS]
     if exists("bibliography") {
+      set par(justify: false)
       render-bib(slot("bibliography"), size: size, leading: leading, entry-spacing: leading, hanging-indent: 0pt)
     } else {
       set par(first-line-indent: 0pt, justify: false)

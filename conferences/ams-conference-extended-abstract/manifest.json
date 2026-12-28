@@ -1,0 +1,105 @@
+{
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics",
+      "author-note"
+    ]
+  },
+  "id": "ams-conference-extended-abstract",
+  "name": {
+    "zh": "美国气象学会（AMS）会议扩展摘要",
+    "en": "AMS Conference Extended Abstract"
+  },
+  "description": {
+    "zh": "适用于美国气象学会 AMS 会议正式扩展摘要。",
+    "en": "Extended abstracts for American Meteorological Society conferences."
+  },
+  "reference": {
+    "label": "AMS Extended Abstract Instructions",
+    "url": "https://www.ametsoc.org/ams/meetings-events/abstract-author-and-presenter-information/abstract-author-instructions/extended-abstract-instructions/"
+  },
+  "lang": "en-US",
+  "citationStyle": "american-meteorological-society",
+  "params": {
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "US Letter or A4 as required.",
+      "default": "us-letter",
+      "options": [
+        "us-letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "us-letter": {
+          "zh": "US Letter",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "setup": true
+    },
+    "paper_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper number"
+      },
+      "description": "Paper number from the final program, e.g. J7.2."
+    },
+    "corresponding_author_number": {
+      "type": "number",
+      "label": {
+        "zh": "通讯作者序号",
+        "en": "Corresponding author number"
+      },
+      "description": "Author number for correspondence, e.g. 1.",
+      "default": 1
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Complete postal address for the corresponding author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "supplementary",
+    "author-note"
+  ]
+}

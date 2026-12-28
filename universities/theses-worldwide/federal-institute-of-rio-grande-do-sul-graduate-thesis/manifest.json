@@ -1,0 +1,254 @@
+{
+  "id": "federal-institute-of-rio-grande-do-sul-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/federal-institute-of-rio-grande-do-sul-graduate-thesis/citation.csl",
+  "name": {
+    "zh": "南里奥格兰德联邦教育科技学院硕博士学位论文",
+    "en": "Federal Institute of Rio Grande do Sul Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于南里奥格兰德联邦教育科技学院（IFRS）采用学校统一规范的硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s dissertations and doctoral theses at Federal Institute of Rio Grande do Sul (IFRS). A community template by OniScholar."
+  },
+  "reference": {
+    "label": "IFRS – Manual para Elaboração de Trabalhos Acadêmicos, 2ª ed. (2024)",
+    "url": "https://ifrs.edu.br/ensino/bibliotecas/servicos/"
+  },
+  "slotOrder": [
+    "catalogue-card",
+    "errata",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "funding",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-fr",
+    "abbreviations",
+    "acronyms",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "requires": "0.19.0",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Grau"
+      },
+      "description": "Selecione a titulação.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ]
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Programa"
+      },
+      "description": "Nome do programa de pós-graduação, p. ex. Ciências Ambientais.",
+      "default": "",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Área do título"
+      },
+      "description": "Área da titulação, p. ex. Letras.",
+      "default": "",
+      "setup": true
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Área de concentração"
+      },
+      "description": "Área de concentração do programa.",
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Orientador(a)"
+      },
+      "description": "Nome e titulação do orientador.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Coorientador(a)"
+      },
+      "description": "Nome e titulação do coorientador.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "Cidade"
+      },
+      "description": "Cidade do campus, p. ex. Bento Gonçalves.",
+      "default": "Bento Gonçalves",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Ano"
+      },
+      "description": "Ano de depósito, p. ex. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Data da defesa"
+      },
+      "description": "Data por extenso, p. ex. 12 de março de 2026.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Banca examinadora"
+      },
+      "description": "Nome|Instituição|Função; separe os membros com ponto e vírgula. Função opcional.",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtítulo"
+      },
+      "description": "Subtítulo, quando houver.",
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "Keywords"
+      },
+      "description": "Termos em inglês, separados por ponto e vírgula.",
+      "default": ""
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Impressão"
+      },
+      "description": "Arquivo frente única ou impressão frente e verso.",
+      "default": "anverso",
+      "setup": true,
+      "options": [
+        "anverso",
+        "anverso-verso"
+      ]
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Palabras clave"
+      },
+      "description": "Términos en español, separados por punto y coma.",
+      "default": ""
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语关键词",
+        "en": "Mots-clés"
+      },
+      "description": "Mots-clés en français, séparés par des points-virgules.",
+      "default": ""
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校区",
+        "en": "Campus"
+      },
+      "description": "Nome do campus, p. ex. Vacaria.",
+      "default": "",
+      "setup": true
+    },
+    "research_line": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Linha de pesquisa"
+      },
+      "description": "Linha de pesquisa do programa.",
+      "default": ""
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Número do volume, quando houver mais de um.",
+      "default": ""
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Fonte"
+      },
+      "description": "Fonte indicada pela biblioteca.",
+      "default": "Times New Roman",
+      "setup": true,
+      "options": [
+        "Times New Roman",
+        "Arial"
+      ]
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "catalogue-card",
+      "dedication",
+      "acknowledgements",
+      "approval",
+      "funding"
+    ]
+  }
+}

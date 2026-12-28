@@ -1,0 +1,300 @@
+{
+  "id": "international-journal-of-sports-physical-therapy-original-research-submission",
+  "name": {
+    "zh": "《国际运动物理治疗杂志》原创研究投稿稿",
+    "en": "International Journal of Sports Physical Therapy Original Research"
+  },
+  "description": {
+    "zh": "适用于《国际运动物理治疗杂志》原创研究投稿稿及独立提交文件。",
+    "en": "Original research manuscript and submission components for International Journal of Sports Physical Therapy."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Instructions for Authors",
+    "url": "https://ijspt.org/authors/instructions-for-authors/"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose manuscript, complete review copy, title page, cover letter, tables, figures, legends, or supplementary material.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover",
+        "tables",
+        "figures",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest qualifications in author order, e.g. MBBS; FRCS.",
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author's postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author's telephone number.",
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author's email address.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose No competing interests only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose No funding only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Main manuscript word count excluding references.",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry name and registration number.",
+      "default": ""
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用",
+        "en": "AI use"
+      },
+      "description": "Select whether AI or LLM tools were used. Describe any use in the relevant manuscript field.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "used": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Show continuous line numbers in the submission manuscript. Disable for an accessible review PDF.",
+      "default": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author’s fax number.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "statistics",
+    "ai-methods",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "author-contributions",
+    "cover-letter",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "ai-methods-blind",
+    "ai-declaration-blind",
+    "presentation",
+    "ai-cover",
+    "funding-blind",
+    "author-contacts",
+    "study-site",
+    "study-site-blind",
+    "reporting-checklist",
+    "abstract-study-design",
+    "abstract-evidence-level",
+    "abstract-clinical-relevance",
+    "abstract-known",
+    "abstract-adds",
+    "study-period",
+    "protocol",
+    "video-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_email",
+      "author_degrees",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "cover-letter",
+      "ai-methods",
+      "ai-declaration",
+      "presentation",
+      "ai-cover",
+      "author-contacts",
+      "study-site"
+    ]
+  }
+}

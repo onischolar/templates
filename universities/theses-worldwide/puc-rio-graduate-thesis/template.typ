@@ -279,6 +279,7 @@
     if has("bibliography") or has("bib_manual") {
       next()
       heading(level:1,tr([Referências bibliográficas],[References]))
+      set par(justify: false)
       render-bib(s("bibliography"),size:12pt,leading:2pt,entry-spacing:12pt,hanging-indent:0pt)
     }
     if has("glossary") {next();heading(level:1,tr([Glossário],[Glossary]));s("glossary")}

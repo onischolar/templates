@@ -1,0 +1,117 @@
+{
+  "id": "brazilian-oral-research-submission",
+  "name": {
+    "zh": "《巴西口腔研究》投稿稿",
+    "en": "Brazilian Oral Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊研究论文、短篇通信和综述投稿，包括独立标题页、图表文件和补充材料。",
+    "en": "For Brazilian Oral Research research articles, short communications and reviews, with separate title page, artwork and supplementary material exports."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Brazilian Oral Research — Instructions to Authors",
+    "url": "https://www.scielo.br/journal/bor/about/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/brazilian-oral-research-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Select the part to export.",
+      "options": [
+        "main",
+        "title-page",
+        "artwork",
+        "complete",
+        "supplement",
+        "declarations",
+        "tables",
+        "graphical-abstract"
+      ],
+      "default": "main",
+      "setup": true
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Name and email address for correspondence."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Manuscript category.",
+      "options": [
+        "Original research",
+        "Short communication",
+        "Systematic review",
+        "Letter to the editor"
+      ],
+      "default": "Original research",
+      "setup": true
+    },
+    "thematic_area": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Thematic area"
+      },
+      "description": "Research area, e.g. Cariology or Dental Materials."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ethics",
+    "anonymous-ethics",
+    "figures",
+    "tables",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics"
+    ]
+  },
+  "class": "article"
+}

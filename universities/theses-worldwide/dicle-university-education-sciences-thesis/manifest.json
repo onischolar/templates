@@ -1,0 +1,206 @@
+{
+  "id": "dicle-university-education-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "迪杰莱大学教育科学硕博士学位论文",
+    "en": "Dicle University Educational Sciences Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于迪杰莱大学教育科学研究生院硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses at Dicle University Institute of Educational Sciences. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Eğitim Bilimleri Enstitüsü Tez Yazım Kılavuzu (2021)",
+    "url": "https://www.dicle.edu.tr/tr/birimler/egitim-bilimleri-enstitusu/sayfalar/tez-yazim-yazim-kilavuzu-3096"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "preface",
+    "acknowledgements",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "abbreviations",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "jury",
+      "director",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "preface",
+      "acknowledgements",
+      "vita"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Department"
+      },
+      "description": "Department",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Program"
+      },
+      "description": "Program",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Advisor",
+      "default": "",
+      "setup": true
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Examining committee"
+      },
+      "description": "Separate names and roles with semicolons.",
+      "default": ""
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Institute director"
+      },
+      "description": "Institute director",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Defence date",
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Month and year",
+      "default": "",
+      "setup": true
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Translated keywords",
+      "default": ""
+    },
+    "decision": {
+      "type": "string",
+      "label": {
+        "zh": "答辩决议",
+        "en": "Decision"
+      },
+      "description": "Decision",
+      "default": "unanimous",
+      "options": [
+        "unanimous",
+        "majority"
+      ],
+      "optionLabels": {
+        "unanimous": {
+          "zh": "一致通过",
+          "en": "Unanimous"
+        },
+        "majority": {
+          "zh": "多数通过",
+          "en": "Majority"
+        }
+      }
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Translated title"
+      },
+      "description": "Translated title",
+      "default": ""
+    },
+    "department_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种专业",
+        "en": "Translated department"
+      },
+      "description": "Translated department",
+      "default": ""
+    },
+    "program_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种项目",
+        "en": "Translated program"
+      },
+      "description": "Translated program",
+      "default": ""
+    }
+  }
+}

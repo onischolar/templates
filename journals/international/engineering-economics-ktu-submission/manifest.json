@@ -1,0 +1,120 @@
+{
+  "id": "engineering-economics-ktu-submission",
+  "name": {
+    "zh": "《工程经济学》投稿稿（立陶宛）",
+    "en": "Inžinerinė Ekonomika–Engineering Economics manuscript"
+  },
+  "description": {
+    "zh": "适用于立陶宛考纳斯理工大学《Engineering Economics》研究论文，含独立标题页。",
+    "en": "For Kaunas University of Technology’s Inžinerinė Ekonomika–Engineering Economics research manuscripts, with a separate title page."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Engineering Economics — Submission Templates",
+    "url": "https://inzeko.ktu.lt/index.php/EE/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Export main, title page or complete manuscript. Use the journal’s separate signed Author’s Guarantee form.",
+      "options": [
+        "main",
+        "title",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI 声明",
+        "en": "AI declaration"
+      },
+      "description": "Select None only if no generative AI was used; otherwise enter details.",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "zh": "在栏目中填写",
+          "en": "Enter statement in section"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      },
+      "default": "provided",
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突声明",
+        "en": "Competing interests"
+      },
+      "description": "Select None only if there are no competing interests; otherwise enter details.",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "zh": "在栏目中填写",
+          "en": "Enter statement in section"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      },
+      "default": "provided",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "ai-declaration",
+    "competing-interests",
+    "acknowledgements",
+    "funding",
+    "author-biography",
+    "correspondence",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-biography",
+      "correspondence"
+    ]
+  }
+}

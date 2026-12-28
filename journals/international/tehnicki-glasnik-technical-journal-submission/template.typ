@@ -51,8 +51,8 @@
   show figure.caption:set block(width:100%,sticky:true,above:4pt,below:4pt)
   show figure:set block(above:10pt,below:10pt)
   set table(align:center+horizon,stroke:.5pt)
-  show table:set text(size:9pt)
-  show table.cell:set par(first-line-indent:0pt,leading:1.35pt)
+  show table:set text(size:8pt)
+  show table.cell:set par(first-line-indent:0pt,leading:1.2pt)
   set math.equation(numbering:"(1)",supplement:[Eq.])
   let app-num(n)=[#numbering("A",counter(heading).get().first()).#n]
   let eq-app(n)=[(#app-num(n))]
@@ -104,10 +104,26 @@
   place(top,scope:"parent",float:true,titleblock())
   if has(s("introduction")){heading([Introduction]);s("introduction")}
   s("body")
-  field([Conclusions],s("conclusion"))
+  if has(s("conclusion")){heading([Conclusions]);s("conclusion")}
   s("figures")
   s("tables")
   s("figure-legends")
+  if not meta.is_blind{
+    field([Acknowledgements],s("acknowledgements"))
+    field([Funding],s("funding"))
+    field([Author note],s("author-note"))
+  }
+  field([Conflict of interest],s("competing-interests"))
+  field([Data availability],s("data-availability"))
+  field([Ethics],s("ethics-statement"))
+  field([Declaration of AI use],s("ai-declaration"))
+  if has(s("bibliography")) or has(slots.at("bib_manual",default:none)){
+    heading([References])
+    set text(size:9pt)
+    set par(first-line-indent:0pt,leading:1.35pt,spacing:1.35pt)
+    let manual=slots.at("bib_manual",default:none)
+    if has(s("bibliography")){render-bib(s("bibliography"),size:9pt,leading:1.35pt,entry-spacing:1.35pt)}else if has(manual){manual}
+  }
   if has(s("appendix")){
     counter(heading).update(0)
     set heading(numbering:"A.1",supplement:[Appendix])
@@ -124,22 +140,6 @@
       h
     }
     s("appendix")
-  }
-  if not meta.is_blind{
-    field([Acknowledgements],s("acknowledgements"))
-    field([Funding],s("funding"))
-    field([Author note],s("author-note"))
-  }
-  field([Conflict of interest],s("competing-interests"))
-  field([Data availability],s("data-availability"))
-  field([Ethics],s("ethics-statement"))
-  field([Declaration of AI use],s("ai-declaration"))
-  if has(s("bibliography")) or has(slots.at("bib_manual",default:none)){
-    heading(numbering:none,[References])
-    set text(size:9pt)
-    set par(first-line-indent:0pt,leading:1.35pt,spacing:1.35pt)
-    let manual=slots.at("bib_manual",default:none)
-    if has(s("bibliography")){render-bib(s("bibliography"),size:9pt,leading:1.35pt,entry-spacing:1.35pt)}else if has(manual){manual}
   }
   if authors.len()>0{
     v(10pt)

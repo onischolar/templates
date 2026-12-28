@@ -1,0 +1,115 @@
+{
+  "id": "journal-of-business-economics-and-management-submission",
+  "name": {
+    "zh": "《商业经济与管理杂志》投稿稿",
+    "en": "Journal of Business Economics and Management manuscript"
+  },
+  "description": {
+    "zh": "《商业经济与管理杂志》投稿稿，含独立标题页。",
+    "en": "Journal of Business Economics and Management manuscript with separate title page."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Guidelines for Authors and Word Templates",
+    "url": "https://journals.vilniustech.lt/index.php/JBEM/guidelinesforauthors"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, title page or complete manuscript.",
+      "options": [
+        "main",
+        "title",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal correspondence address."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突声明",
+        "en": "Disclosure statement"
+      },
+      "description": "Select None only when no competing interests exist; otherwise enter the statement.",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "zh": "在栏目中填写",
+          "en": "Enter statement"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      },
+      "default": "provided",
+      "setup": false
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL classification"
+      },
+      "description": "e.g. M41, C83, L20."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "author-note",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "author-note"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  }
+}

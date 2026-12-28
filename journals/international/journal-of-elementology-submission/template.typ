@@ -30,6 +30,7 @@
   set page(paper:"a4",margin:(top:20mm,bottom:25mm,x:12.7mm),numbering:"1")
   set text(font:("Times New Roman",)+latin-serif,size:12pt,top-edge:1em,bottom-edge:0pt,lang:meta.lang_code)
   set par(justify:true,first-line-indent:(amount:6mm,all:true),leading:8.7pt,spacing:8.7pt)
+  set par.line(numbering:"1",numbering-scope:"document") if mode=="Manuscript" and meta.at("line_numbers",default:true)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
@@ -37,12 +38,21 @@
   show heading.where(level:1):h=>upper(h)
   show heading.where(level:3):set text(style:"italic")
   show heading.where(level:4):set text(weight:"regular",style:"italic")
-  show figure.where(kind:image):set figure(supplement:[Fig.])
+  show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.where(kind:table):set figure(supplement:[Table])
   show figure.where(kind:image):set figure.caption(position:bottom)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set figure.caption(separator:[. ])
-  show figure.caption:set align(center)
+  show figure.caption: it => context {
+    if it.kind == image {
+      let cap = if it.numbering == none { it.body } else { [Fig. #it.counter.display(it.numbering). #it.body] }
+      let width = measure(cap).width
+      block(width: 100%, {
+        set par(first-line-indent: 0pt, justify: false, leading: 8.7pt)
+        align(if width <= 184.6mm { center } else { left }, cap)
+      })
+    } else { align(center, it) }
+  }
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:8.7pt)
   show figure.caption:set block(width:100%,sticky:true,above:6pt,below:6pt)
   show figure:set block(above:9pt,below:9pt)

@@ -28,10 +28,10 @@
   set page(paper:"a4",margin:25mm,numbering:none,background:image("assets/cover.svg",width:100%,height:100%,alt:""))
   set text(font:font,size:11pt,top-edge:11pt,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:single,spacing:single,justify:false)
-  let cover(outer)=align(center,{
+  let jurors=priv("jury").split(";").map(str.trim).filter(has)
+  let cover()=align(center,{
     set par(leading:3pt,spacing:3pt)
-    if outer{image("assets/logo.png",width:28mm,alt:"Mersin University emblem")}
-    else{v(15mm);image("assets/logo.png",width:28mm,alt:"Mersin University emblem")}
+    image("assets/logo.png",width:28mm,alt:"Mersin University emblem")
     v(1fr)
     text(size:16pt,top-edge:16pt,weight:"bold",uppertr(meta.title))
     v(10mm)
@@ -45,21 +45,52 @@
       parbreak()
       l([FEN BİLİMLERİ ENSTİTÜSÜ],[INSTITUTE OF NATURAL AND APPLIED SCIENCES])
       if has(dep){parbreak();uppertr(dep);[ ];l([ANABİLİM DALI],[DEPARTMENT])}
-      if not outer and has(adv){parbreak();l([Danışman:],[Advisor:]);[ ];adv}
-      if not outer and has(coadv){parbreak();coadv}
       v(1fr)
       [MERSİN]
       if has(date){parbreak();uppertr(date)}
       v(7mm)
     }
   })
-  cover(true)
-  next()
-  set page(background:none)
-  cover(false)
+  cover()
   next()
   counter(page).update(1)
-  set page(numbering:"i",number-align:bottom+right,footer-descent:50%)
+  set page(background:none,numbering:"i",footer:none)
+  {
+    show heading:it=>[]
+    heading(level:1,numbering:none,outlined:true,l([İÇ KAPAK],[INNER COVER]))
+  }
+  align(center,{
+    set text(size:14pt,top-edge:14pt,weight:"bold")
+    set par(leading:3pt,spacing:3pt)
+    v(10mm)
+    text(size:16pt,top-edge:16pt,uppertr(meta.title))
+    v(1fr)
+    uppertr(deg)
+    v(1fr)
+    if has(a){uppertr(a);parbreak()}
+    if has(priv("orcid")){[ORCID ID: #priv("orcid")];parbreak()}
+    v(1fr)
+    l([MERSİN ÜNİVERSİTESİ \ FEN BİLİMLERİ ENSTİTÜSÜ],[MERSIN UNIVERSITY \ INSTITUTE OF NATURAL AND APPLIED SCIENCES])
+    if has(dep){v(5mm);uppertr(dep);parbreak();l([ANABİLİM DALI],[DEPARTMENT])}
+    if named and (has(adv) or has(coadv) or jurors.len()>0){
+      v(1fr)
+      l([DANIŞMAN VE JÜRİ ÜYELERİ],[ADVISOR AND JURY MEMBERS])
+      v(5mm)
+      {
+        set text(size:12pt,top-edge:12pt)
+        if has(adv){[#l([DANIŞMAN:],[ADVISOR:]) #adv];parbreak()}
+        if has(priv("advisor_orcid")){[(ORCID: #priv("advisor_orcid"))];parbreak()}
+        if has(coadv){[#l(text("2. DANIŞMAN:"),[SECOND ADVISOR:]) #coadv];parbreak()}
+        if has(priv("coadvisor_orcid")){[(ORCID: #priv("coadvisor_orcid"))];parbreak()}
+        for j in jurors{[#l([JÜRİ ÜYESİ:],[JURY MEMBER:]) #j];parbreak()}
+      }
+    }
+    v(1fr)
+    [MERSİN]
+    if has(date){parbreak();uppertr(date)}
+  })
+  next()
+  set page(numbering:"i",footer:auto,number-align:bottom+right,footer-descent:50%)
   let front(t)={
     show heading:set text(size:11pt,top-edge:11pt,weight:"bold")
     show heading:set block(width:100%,sticky:true,above:0pt,below:15pt)

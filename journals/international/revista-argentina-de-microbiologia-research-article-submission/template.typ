@@ -96,11 +96,17 @@
       if p==none{return f}
       let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
       pdf.artifact([#metadata((kind:f.kind,num:[#f.supplement #n],body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<ram-art>])
-      if not source-only{block(width:100%,[#{f.supplement} #n — #tr([see its separate export.],[véase su exportación independiente.])])}
+      if not source-only{
+        if f.kind==table{
+          block(width:100%,tr([Insert #f.supplement #n here. The table appears after the references.],[Insertar #f.supplement #n aquí. La tabla aparece después de las referencias.]))
+        }else{
+          block(width:100%,tr([#f.supplement #n is supplied in the separate figures export. Its caption appears after the references.],[#f.supplement #n está en la exportación independiente de figuras. Su título aparece después de las referencias.]))
+        }
+      }
     }
-    show table:t=>pdf.artifact([
-      #metadata((kind:table,num:none,body:t,title:none,translated:none,note:none,footnotes:none))<ram-art>
-    ])
+    show table:t=>{
+      pdf.artifact([#metadata((kind:table,num:none,body:t,title:none,translated:none,note:none,footnotes:none))<ram-art>#if not source-only{block(width:100%,tr([The table appears after the references.],[La tabla aparece después de las referencias.]))}])
+    }
     if source-only{
       show selector(text).or(raw,quote,heading,ref,math.equation,list,enum,parbreak):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<ram-source-note>])}
@@ -110,12 +116,25 @@
   show footnote.entry:e=>context if mode not in ("tables","figures") or not query(<ram-source-note>).any(m=>m.value==e.note.location()){e}
   let replay(kind)=context{
     for (i,item) in query(<ram-art>).map(x=>x.value).filter(x=>x.kind==kind).enumerate(){
-      if i>0{pagebreak(weak:true)}
-      let cap=block(width:100%,above:6pt,below:6pt,sticky:kind==table,[#strong(item.num) #item.title])
+      if i>0 or (mode=="main" and kind==table){pagebreak(weak:true)}
+      let cap=if has(item.num) or has(item.title){block(width:100%,above:6pt,below:6pt,sticky:kind==table,align(left,[#strong(item.num) #item.title]))}else{none}
       if kind==table{cap;item.body}else{align(center,item.body);cap}
       if has(item.translated){block(width:100%,item.translated)}
       if has(item.note){block(width:100%,item.note)}
       if has(item.footnotes){item.footnotes}
+    }
+  }
+  let figure-captions()=context{
+    let items=query(<ram-art>).map(x=>x.value).filter(x=>x.kind==image)
+    if items.len()>0{
+      pagebreak(weak:true)
+      heading(numbering:none,tr([Figure captions],[Títulos de figuras]))
+      for item in items{
+        block(width:100%,above:6pt,below:5pt,align(left,[#strong(item.num) #item.title]))
+        if has(item.translated){block(width:100%,item.translated)}
+        if has(item.note){block(width:100%,item.note)}
+        if has(item.footnotes){item.footnotes}
+      }
     }
   }
   if mode=="title"{titlepage()}
@@ -133,9 +152,8 @@
     title()
     if not blind{people-info()}
     abstracts()
-    s("body")
-    s("tables")
-    s("figures")
+    if mode=="complete"{s("body");s("tables");s("figures")}
+    else{capture({s("body");s("tables");s("figures")})}
     field([Conclusions],s("conclusions"))
     if not blind{
       field([Acknowledgments],s("acknowledgements"))
@@ -147,7 +165,10 @@
       heading(numbering:none,[References])
       render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt,hanging-indent:0.5in)
     }
-    appendix()
+    if mode=="complete"{appendix()}
+    else{
+      capture(appendix())
+    }
     if mode=="complete"{
       field([Highlights],s("highlights"))
       field([Graphical abstract],s("graphical-abstract"))
@@ -160,5 +181,6 @@
         if has(s("ethical-disclosures")){block(width:100%,[Ethical disclosures are included in their separate export.])}
       }
     }
+    if mode!="complete"{figure-captions();replay(table)}
   }
 }

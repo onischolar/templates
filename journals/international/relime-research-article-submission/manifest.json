@@ -1,0 +1,139 @@
+{
+  "id": "relime-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "RELIME – Revista Latinoamericana de Investigación en Matemática Educativa",
+    "zh": "《拉丁美洲数学教育研究》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for RELIME, including four-language abstracts and the separate author-identification document.",
+    "zh": "适用于《拉丁美洲数学教育研究》投稿，支持四语摘要和独立作者信息页。"
+  },
+  "reference": {
+    "label": "Normas para publicación – RELIME",
+    "url": "https://www.relime.org/index.php/relime/es/normas-de-publicacion"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/relime-research-article-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translation of the title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "en": "AI use declaration",
+        "zh": "人工智能使用声明"
+      },
+      "description": {
+        "en": "Describe AI use when applicable.",
+        "zh": "如适用，说明人工智能工具使用情况。"
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡语关键词"
+      },
+      "description": {
+        "en": "Portuguese keywords separated by semicolons.",
+        "zh": "葡语关键词，用分号分隔。"
+      }
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "en": "French keywords",
+        "zh": "法语关键词"
+      },
+      "description": {
+        "en": "French keywords separated by semicolons.",
+        "zh": "法语关键词，用分号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Name of the corresponding author.",
+        "zh": "通信作者姓名。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "identification"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "identification": {
+          "en": "Author identification",
+          "zh": "作者信息页"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-pt",
+    "abstract-fr",
+    "body",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ],
+    "privateFields": [
+      "ai_disclosure",
+      "correspondence"
+    ]
+  }
+}

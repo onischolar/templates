@@ -1,0 +1,86 @@
+{
+  "id": "economic-and-business-review-ljubljana-submission",
+  "name": {
+    "zh": "《经济与商业评论》投稿稿（卢布尔雅那）",
+    "en": "Economic and Business Review manuscript"
+  },
+  "description": {
+    "zh": "适用于卢布尔雅那大学经济与商学院《Economic and Business Review》论文，含独立标题页。",
+    "en": "For research submissions to the University of Ljubljana’s Economic and Business Review, including a separate title page."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Economic and Business Review — Author Guidelines (2026)",
+    "url": "https://www.ebrjournal.net/home/author_guidelines.html"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, separate title page or complete draft.",
+      "options": [
+        "main",
+        "title",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL classification"
+      },
+      "description": "e.g. D24, R23."
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短页眉",
+        "en": "Running head"
+      },
+      "description": "Short form of the paper title."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "competing-interests",
+    "ai-declaration",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability"
+    ]
+  }
+}

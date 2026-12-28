@@ -95,7 +95,7 @@
       if has(sk){block(width:100%)[#emph[Palabras clave:] #sk]}
     }
     if has(en) or has(ek){
-      if has(es) or has(sk){pagebreak(weak:true)}
+      if has(es) and has(en){pagebreak(weak:true)}
       field([Abstract],en)
       if has(ek){block(width:100%)[#emph[Keywords:] #ek]}
     }
@@ -150,7 +150,7 @@
   }
   title-page()
   if mode!="title-page"{
-    if has(s("abstract")) or has(s("abstract-es")) or has(s("abstract-en")) or m("keywords_list",default:()).len()>0{
+    if has(s("abstract")) or has(s("abstract-es")) or has(s("abstract-en")) or m("keywords_list",default:()).len()>0 or m("keywords_en_list",default:()).len()>0 or has(m("keywords_es")){
       pagebreak(weak:true)
       front()
     }

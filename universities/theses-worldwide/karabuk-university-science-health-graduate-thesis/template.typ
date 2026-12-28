@@ -34,7 +34,7 @@
   let single=1.8pt
   let font=("Times New Roman",)+latin-serif
   let dep=g("department")
-  let dept=if has(dep){l([#dep Anabilim Dalı],[Department of #dep])}
+  let dept=if has(dep){l([#dep Anabilim Dalında],[Department of #dep])}
   let next()=pagebreak(weak:true)
   let university=l([Karabük Üniversitesi],[Karabuk University])
   let institute=l([Lisansüstü Eğitim Enstitüsü],[Institute of Graduate Programs])

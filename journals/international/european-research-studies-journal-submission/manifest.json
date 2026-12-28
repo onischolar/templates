@@ -1,0 +1,109 @@
+{
+  "id": "european-research-studies-journal-submission",
+  "name": {
+    "zh": "《欧洲研究学刊》投稿稿",
+    "en": "European Research Studies Journal manuscript"
+  },
+  "description": {
+    "zh": "《欧洲研究学刊》投稿稿，含独立稿件部分。",
+    "en": "European Research Studies Journal manuscript with separate submission components."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-research-studies-journal-submission/ersj-harvard.csl",
+  "reference": {
+    "label": "European Research Studies Journal — Instructions and Article/Abstract Templates",
+    "url": "https://ersj.eu/page/instructions-to-authors"
+  },
+  "params": {
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL codes"
+      },
+      "description": "e.g. O11, M23, L13."
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose main article, standalone abstract or complete draft.",
+      "options": [
+        "main",
+        "abstract",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main article"
+        },
+        "abstract": {
+          "zh": "摘要",
+          "en": "Standalone abstract"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete draft"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Paper type"
+      },
+      "description": "e.g. Research paper, Review article."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "Select None only when no conflict exists.",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "zh": "在栏目中填写",
+          "en": "Enter declaration"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      },
+      "default": "provided",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methodology",
+    "abstract-findings",
+    "abstract-implications",
+    "abstract-originality",
+    "introduction",
+    "body",
+    "conclusion",
+    "funding",
+    "competing-interests",
+    "acknowledgements",
+    "data-availability",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "author-note"
+  ]
+}
