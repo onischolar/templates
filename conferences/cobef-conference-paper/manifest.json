@@ -1,0 +1,144 @@
+{
+  "id": "cobef-conference-paper",
+  "name": {
+    "zh": "巴西制造工程大会（COBEF）论文",
+    "en": "Brazilian Congress of Manufacturing Engineering (COBEF) Paper"
+  },
+  "description": {
+    "zh": "COBEF 当前官方作者稿，葡语或英语正文及另一语种文末信息、独立投稿摘要。",
+    "en": "COBEF full manuscripts in Portuguese or English, with translated end matter and abstract-only output."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "COBEF 2027 — Instruções para autores e modelo Word",
+    "url": "https://eventos.abcm.org.br/cobef2027/instrucoes-para-autores/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/cobef-conference-paper/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Full paper or abstract to transfer to the submission form.",
+      "options": [
+        "main",
+        "abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "完整论文",
+          "en": "Full paper"
+        },
+        "abstract": {
+          "zh": "提交摘要",
+          "en": "Abstract for submission"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_id": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper ID"
+      },
+      "description": "Paper identifier assigned by the congress, e.g. COBEF2027XXXX."
+    },
+    "conference_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Conference name"
+      },
+      "description": "Congress name for the running header, e.g. Congresso Brasileiro de Engenharia de Fabricação."
+    },
+    "conference_details": {
+      "type": "string",
+      "label": {
+        "zh": "会议时间地点",
+        "en": "Conference details"
+      },
+      "description": "Date and venue for the running header."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": "Short title for the running header."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title for a Portuguese manuscript."
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Portuguese title for an English manuscript."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Up to five English keywords."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Up to five Portuguese keywords."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "supplementary",
+    "abstract-en",
+    "abstract-pt"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  }
+}

@@ -12,7 +12,7 @@
   let TB=T("Table","Tabela")
   set document(title:meta.title,author:if meta.is_blind{()}else{au.map(a=>a.name)})
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:right+bottom)
-  set text(font:latin-serif,size:12pt,top-edge:1em,bottom-edge:0pt,lang:meta.lang_code)
+  set text(font:("Times New Roman",)+latin-serif,size:12pt,top-edge:1em,bottom-edge:0pt,lang:meta.lang_code)
   set par(justify:true,first-line-indent:(amount:12.5mm,all:true),leading:8.7pt,spacing:8.7pt)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
@@ -81,7 +81,7 @@
   set footnote.entry(separator:[])
   let capture(body)={
     show figure:f=>context{
-      if f.kind in (image,table){
+      if f.kind==image{
         let p=oni-parts(f)
         let n=counter(figure.where(kind:f.kind)).at(f.location()).first()
         let nr=if f.numbering==none{none}else{numbering(f.numbering,n)}
@@ -89,7 +89,6 @@
         block(above:5pt,below:5pt,[#if f.kind==image{F}else{TB} #nr — #T("see after the text.","zob. na końcu tekstu.")])
       }else{f}
     }
-    show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,note:none,translated:none,nr:none))<studia-object>#block(above:5pt,below:5pt)[#T("Unnumbered table — see after the text.","Tabela bez numeru — zob. na końcu tekstu.")]])
     body
   }
   let part=meta.at("export_part",default:"main")
@@ -114,6 +113,14 @@
       authors()
       if has(g("short_title")){[#T("Running title","Skrócony tytuł"): #g("short_title")];parbreak()}
     }
+    let fund = if meta.is_blind { s("anonymous-funding") }
+      else if has(s("funding")) { s("funding") } else { s("anonymous-funding") }
+    if has(fund) {
+      place(bottom, float: true, block(width: 100%, {
+        set par(first-line-indent: 0pt)
+        fund
+      }))
+    }
     abstract(T("Abstract","Streszczenie"),s("abstract"),meta.keywords_list.join(", "))
     abstract(if local{[Abstract]}else{[Streszczenie]},s("abstract-other"),g("keywords_other"),other:true)
     capture({
@@ -122,7 +129,6 @@
       field(T("Conclusions","Wnioski"),s("conclusion"))
       if not meta.is_blind{
         field(T("Acknowledgements","Podziękowania"),s("acknowledgements"))
-        if has(s("funding")){footnote(s("funding"))}
         field(T("Competing interests","Konflikt interesów"),s("competing-interests"))
         field(T("Data availability","Dostępność danych"),s("data-availability"))
       }

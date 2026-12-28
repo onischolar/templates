@@ -1,0 +1,76 @@
+{
+  "id": "croatian-economic-survey-submission",
+  "name": {
+    "zh": "《克罗地亚经济调查》投稿稿",
+    "en": "Croatian Economic Survey manuscript"
+  },
+  "description": {
+    "zh": "《克罗地亚经济调查》投稿稿。",
+    "en": "Croatian Economic Survey manuscript."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/croatian-economic-survey-submission/apa6-journal.csl",
+  "reference": {
+    "label": "Guidelines for Authors",
+    "url": "https://www.eizg.hr/publikacije-i-proizvodi/publikacije/croatian-economic-survey/za-autore/upute-za-autore/454"
+  },
+  "params": {
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL classification"
+      },
+      "description": {
+        "zh": "填写分类号，如 C23、O47。",
+        "en": "Enter JEL codes, e.g. C23, O47."
+      }
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "notes",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding"
+    ]
+  }
+}

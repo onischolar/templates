@@ -70,7 +70,10 @@
     s("appendix")
   }
   let bib-section(n)=if has(s("bibliography")) or has(slots.at("bib_manual",default:none)){
-    heading(level:1,numbering:none,n)
+    {
+      show heading: set text(size: 12pt)
+      heading(level:1,numbering:none,n)
+    }
     let manual=slots.at("bib_manual",default:none)
     if has(manual){manual}
     let languages=(pl:[Polish],ru:[Russian],uk:[Ukrainian],bg:[Bulgarian],cs:[Czech],sk:[Slovak],de:[German],fr:[French],es:[Spanish],pt:[Portuguese],it:[Italian],ro:[Romanian],hu:[Hungarian],zh:[Chinese],ja:[Japanese],ko:[Korean],hr:[Croatian],sr:[Serbian],el:[Greek],tr:[Turkish],ar:[Arabic])

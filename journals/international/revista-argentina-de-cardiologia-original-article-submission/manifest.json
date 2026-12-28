@@ -1,0 +1,142 @@
+{
+  "id": "revista-argentina-de-cardiologia-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-AR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Argentina de Cardiología – Original Article",
+    "zh": "《阿根廷心脏病学杂志》原创研究投稿"
+  },
+  "description": {
+    "en": "Original research manuscript for Revista Argentina de Cardiología, with bilingual front matter and the journal’s Index Medicus reference style.",
+    "zh": "适用于《阿根廷心脏病学杂志》原创研究稿，含双语前置页及该刊Index Medicus引文格式。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-argentina-de-cardiologia-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Revista Argentina de Cardiología – Instrucciones para redactar un artículo",
+    "url": "https://www.rac.sac.org.ar/index.php/rac/Instruccionespararedactarunarticulo"
+  },
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for the English manuscript.",
+        "zh": "英语稿的西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Up to six terms from DeCS, separated by commas.",
+        "zh": "最多6个DeCS西语主题词，逗号分隔。"
+      }
+    },
+    "corresponding_name": {
+      "type": "string",
+      "label": {
+        "en": "Autor de correspondencia",
+        "zh": "通讯作者"
+      },
+      "description": {
+        "en": "Name of the corresponding author.",
+        "zh": "通讯作者姓名。"
+      }
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "en": "Dirección postal",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Complete mailing address of the corresponding author.",
+        "zh": "通讯作者完整邮政地址。"
+      }
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Número de palabras",
+        "zh": "正文字数"
+      },
+      "description": {
+        "en": "Word count of body text, excluding title, abstract, references, tables and legends.",
+        "zh": "不含题名、摘要、书目、表格、图题的正文字数。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "tables",
+        "figures",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "独立图片"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "conclusions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "funding",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "conflict-of-interest"
+    ]
+  }
+}

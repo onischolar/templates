@@ -1,0 +1,145 @@
+{
+  "id": "revista-de-biologia-marina-y-oceanografia-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CL",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista de Biología Marina y Oceanografía – Manuscript",
+    "zh": "《海洋生物学与海洋学杂志》投稿"
+  },
+  "description": {
+    "en": "Manuscripts for Revista de Biología Marina y Oceanografía, with bilingual titles, abstracts and captions, and the journal’s CBE-based references.",
+    "zh": "适用于《海洋生物学与海洋学杂志》投稿，支持双语题名、摘要、图表题及该刊引文格式。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-biologia-marina-y-oceanografia-submission/citation.csl",
+  "reference": {
+    "label": "Revista de Biología Marina y Oceanografía – Directrices para autores",
+    "url": "https://biologiamarina.uv.cl/index.php/rbmo/about/submissions"
+  },
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translation for an English manuscript.",
+        "zh": "英语稿的西语译题。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Título abreviado",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Running title of at most 60 characters, in the main manuscript language.",
+        "zh": "主稿语言的简短题名，不超过60字符。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Three to five Spanish keywords separated by commas.",
+        "zh": "3至5个西语关键词，逗号分隔。"
+      }
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "en": "Dirección postal",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full postal address of the corresponding author.",
+        "zh": "通讯作者完整邮政地址。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Tipo de artículo",
+        "zh": "稿件类型"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "review",
+        "scientific-note"
+      ],
+      "optionLabels": {
+        "article": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "scientific-note": {
+          "en": "Scientific note",
+          "zh": "科研短报"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "cover-letter",
+      "conflict-of-interest"
+    ]
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "id": "mackenzie-presbyterian-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/mackenzie-presbyterian-university-graduate-thesis/citation.csl",
+  "name": {
+    "zh": "麦肯齐长老会大学硕博士学位论文",
+    "en": "Mackenzie Presbyterian University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于麦肯齐长老会大学采用学校通用 ABNT 格式的硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s dissertations and doctoral theses at Universidade Presbiteriana Mackenzie following the university's general ABNT format. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Guia Mackenzie de Trabalhos Acadêmicos, 2ª ed. revista (2021)",
+    "url": "https://www.mackenzie.br/fileadmin/ARQUIVOS/Public/top/midias_noticias/editora/2022/Guia_Mackenzie_2021_revisado.pdf"
+  },
+  "slotOrder": [
+    "catalogue-card",
+    "errata",
+    "funding-identification",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "funding",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-fr",
+    "abbreviations",
+    "acronyms",
+    "symbols",
+    "ai-declaration",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "requires": "0.19.0",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Grau"
+      },
+      "description": "Selecione a titulação.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ]
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Programa"
+      },
+      "description": "Nome do programa de pós-graduação, p. ex. Ciências Ambientais.",
+      "default": "",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Área do título"
+      },
+      "description": "Área da titulação, p. ex. Letras.",
+      "default": "",
+      "setup": true
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Área de concentração"
+      },
+      "description": "Área de concentração do programa.",
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Orientador(a)"
+      },
+      "description": "Nome e titulação do orientador.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Coorientador(a)"
+      },
+      "description": "Nome e titulação do coorientador.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "Cidade"
+      },
+      "description": "Cidade, p. ex. São Paulo.",
+      "default": "São Paulo",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Ano"
+      },
+      "description": "Ano de depósito, p. ex. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Data da defesa"
+      },
+      "description": "Data por extenso, p. ex. 12 de março de 2026.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Banca examinadora"
+      },
+      "description": "Nome|Instituição|Função; separe membros por ponto e vírgula. Função opcional.",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtítulo"
+      },
+      "description": "Subtítulo, quando houver.",
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "Keywords"
+      },
+      "description": "Termos em inglês, separados por ponto e vírgula.",
+      "default": ""
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Impressão"
+      },
+      "description": "Arquivo frente única ou impressão frente e verso.",
+      "default": "anverso",
+      "setup": true,
+      "options": [
+        "anverso",
+        "anverso-verso"
+      ]
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Presidente da banca"
+      },
+      "description": "Nome e titulação do presidente da banca.",
+      "default": ""
+    },
+    "chair_institution": {
+      "type": "string",
+      "label": {
+        "zh": "主席单位",
+        "en": "Instituição do presidente"
+      },
+      "description": "Sigla ou nome da instituição do presidente.",
+      "default": ""
+    },
+    "advisor_institution": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Instituição do orientador"
+      },
+      "description": "Sigla ou nome da instituição do orientador.",
+      "default": ""
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Fonte"
+      },
+      "description": "Fonte do texto.",
+      "default": "Times New Roman",
+      "options": [
+        "Times New Roman",
+        "Arial"
+      ],
+      "setup": true
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Palabras clave"
+      },
+      "description": "Términos en español, separados por punto y coma.",
+      "default": ""
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语关键词",
+        "en": "Mots-clés"
+      },
+      "description": "Mots-clés en français, séparés par des points-virgules.",
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "committee",
+      "chair",
+      "chair_institution",
+      "advisor_institution"
+    ],
+    "privateSlots": [
+      "catalogue-card",
+      "dedication",
+      "acknowledgements",
+      "approval",
+      "funding",
+      "funding-identification",
+      "ai-declaration"
+    ]
+  }
+}

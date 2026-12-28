@@ -1,0 +1,227 @@
+{
+  "id": "karabuk-university-science-health-graduate-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "卡拉比克大学自然与健康科学硕博士学位论文",
+    "en": "Karabük University Science and Health Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于卡拉比克大学研究生院自然科学、健康科学领域土耳其语及英语硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "Turkish- and English-language master’s and doctoral theses in science and health sciences at Karabük University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/karabuk-university-science-health-graduate-thesis/karabuk-university.csl",
+  "reference": {
+    "label": "Science and Health Sciences Thesis Writing Guide and Template (2026)",
+    "url": "https://lisansustu.karabuk.edu.tr/icerikGoster.aspx?BA=index.aspx&K=S&id=1040"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "advisor_department",
+      "author_surname",
+      "defense_date",
+      "jury",
+      "director"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "acknowledgements",
+      "vita"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s or doctoral thesis.",
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Department in manuscript language, e.g. Chemistry.",
+      "setup": true
+    },
+    "department_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文院系",
+        "en": "Translated department"
+      },
+      "description": "Department in the other language."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Thesis advisor"
+      },
+      "description": "Academic title and full name.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二指导教师",
+        "en": "Co-advisor"
+      },
+      "description": "Academic title and full name, if applicable."
+    },
+    "advisor_department": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Advisor department"
+      },
+      "description": "Department and institution."
+    },
+    "author_surname": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓氏",
+        "en": "Author surname"
+      },
+      "description": "Family name in uppercase, e.g. ÖZDEMİR."
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Defense month and year"
+      },
+      "description": "Month and year, e.g. Eylül 2026.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year on exterior cover, e.g. 2026.",
+      "setup": true
+    },
+    "date_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文年月",
+        "en": "Translated month and year"
+      },
+      "description": "Month and year in the other language."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Date of oral defense."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Examining committee"
+      },
+      "description": "Members in order, with institutions; separate by semicolons."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Institute director"
+      },
+      "description": "Academic title and full name."
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Thesis title in the other language."
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in other language, separated by commas."
+    },
+    "science_code": {
+      "type": "string",
+      "label": {
+        "zh": "学科代码",
+        "en": "Science code"
+      },
+      "description": "Scientific field code."
+    },
+    "decision": {
+      "type": "string",
+      "label": {
+        "zh": "表决结果",
+        "en": "Decision"
+      },
+      "description": "Unanimous or majority acceptance.",
+      "options": [
+        "unanimous",
+        "majority"
+      ],
+      "default": "unanimous",
+      "optionLabels": {
+        "unanimous": {
+          "zh": "一致通过",
+          "en": "Unanimous"
+        },
+        "majority": {
+          "zh": "多数通过",
+          "en": "Majority"
+        }
+      }
+    }
+  }
+}

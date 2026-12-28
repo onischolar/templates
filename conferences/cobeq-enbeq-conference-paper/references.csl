@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" demote-non-dropping-particle="never" default-locale="pt-BR">
+  <!--Em caso de sobrenome composto, este nao sera desmontado para a montagem da citacao ou bibliografia como no caso de L. Van Der Pijl-->
+  <info>
+    <title-short>ABNT</title-short>
+    <author>
+      <name>Juliana Geyna Régis</name>
+      <email>juliana.regis@ipea.gov.br</email>
+    </author>
+    <contributor>
+      <name>Lucas Mation</name>
+      <email>lucas.mation@ipea.gov.br</email>
+    </contributor>
+    <contributor>
+      <name>Eduardo Michelotti Bettoni</name>
+      <email>webtur@ufpr.br</email>
+    </contributor>
+    <contributor>
+      <name>Paulo Augusto Nascimento</name>
+      <email>paulo.nascimento@ipea.gov.br</email>
+    </contributor>
+    <contributor>
+      <name>Iuri Gavronski</name>
+      <email>iuri at ufrgs dot br</email>
+    </contributor>
+    <contributor>
+      <name>José Antonio Meira da Rocha</name>
+      <email>joseantoniorocha@gmail.com</email>
+      <uri>http://meiradarocha.jor.br</uri>
+    </contributor>
+    <contributor>
+      <name>Mario José</name>
+      <email>gnumario [at-mark] gmail [dot-mark] com</email>
+    </contributor>
+    <contributor>
+      <name>Pedro P. Palazzo</name>
+      <email>palazzo@unb.br</email>
+      <uri>https://palazzo.pt</uri>
+    </contributor>
+    <contributor>
+      <name>Daniel Corrêa Lobato</name>
+      <email>daniel@lobato.org</email>
+    </contributor>
+    <contributor>
+      <name>Patrick O'Brien</name>
+    </contributor>
+    <category citation-format="author-date"/>
+    <category field="generic-base"/>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  <title>COBEQ / ENBEQ research paper</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/cobeq-enbeq-conference-paper/references.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/cobeq-enbeq-conference-paper/references.csl" rel="self"/><link href="https://www.zotero.org/styles/associacao-brasileira-de-normas-tecnicas" rel="template"/><updated>2026-12-29T00:00:00+00:00</updated></info>
+  <locale xml:lang="pt">
+    <terms>
+      <!--Os termos abaixo serao utilizados quando houverem nomes de editores. Apos a citacao dos nomes, eles irao aparecer entre parenteses.-->
+      <term name="editor" form="short">
+        <single>org</single>
+        <multiple>orgs</multiple>
+      </term>
+      <term name="container-author" form="short">
+        <single>ed</single>
+        <multiple>eds</multiple>
+      </term>
+      <term name="collection-editor" form="short">
+        <single>ed</single>
+        <multiple>eds</multiple>
+      </term>
+      <term name="in">in</term>
+      <term name="no-place" form="short">s. l.</term>
+    </terms>
+  </locale>
+  <!--A macro 'container-contribuitor' e responsavel por mostrar os nomes dos editores, serao apresentados SOBRENOME, INICIAIS PRENOMES 
+tendo as inicias separadas por ponto.-->
+  <!--A macro 'secundary-contribuitor' e responsavel por mostrar os nomes dos organizadores, serao apresentados SOBRENOME, INICIAIS PRENOMES
+tendo as inicias separadas por ponto.-->
+  <!--A macro 'translator' e responsavel por mostrar os nomes dos tradutores, serao apresentados SOBRENOME, INICIAIS PRENOMES
+tendo as inicias separadas por ponto. -->
+  <!--A macro 'author' e responsavel por mostrar os nomes dos autores na bibliografia, serao no formato SOBRENOME, INICIAIS PRENOMES, tendo 
+as inicias separadas por ponto. Quando houver mais de tres autores, somente o primeiro sera mostrado e no lugar dos outros
+aparecera a expess o 'et. al.'. Na regra da ABNT 2023 essa expressao deve aparecer em italico-->
+  <!--A macro 'author-short' e responsavel por mostrar os nomes dos autores na citacao (no meio do texto). Nela aparecera apenas o ultimo nome
+  do autor. Na atualizacao de 2023 da regra da ABNT, o nome nao aparece mais em caixa alta na citacao, apenas na bibliografia-->
+  <!--A macro 'access' e utilizada em arquivos de paginas da web. Ela e responsavel por mostrar a URL do site pesquisado e a data do acesso-->
+  <!--A macro 'title' e responsavel por mostrar o titulo principal do arquivo. Em todos os tipos ele aparecera em negrito logo apos os nomes dos
+autores, exceto em arquivos do tipo 'artigo de jornal, artigo de revista, artigo de periodico, trabalho em evento', nesses arquivos eles irao aparecer em fonte normal.-->
+  <!-- Titulo do livro-->
+  <!--A macro 'publisher' e responsavel por mostrar o nome da editora responsavel pela publicacao-->
+  <!--A macro 'event' sera utilizada em arquivos do tipo Evento/Conferencia. Ela e responsavel por mostrar o nome da conferencia, que tera formatacao
+em caixa alta. Utiliza-se antes do nome da conferencia a expressao "In". Segundo a regra da ABNT ela deve ser em fonte normal-->
+  <!--A macro 'issued' e utilizada quando devemos mostrar a data completa exemplo: 03 mar. 2011.-->
+  <!--A macro 'issued' e utilizada quando desejamos que apareca apenas o ano-->
+  <!--A macro 'edition' e responsavel por mostrar o numero da edicao.-->
+  <!--A macro 'locators'tem como funcao mostrar os dados complementares do arquivo (paginas, secao, volume, etc)-->
+  <macro name="author"><names variable="author"><name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", "><name-part name="family" text-case="uppercase"/></name><substitute><text variable="title"/></substitute></names></macro><macro name="author-short"><names variable="author"><name form="short" delimiter=", " delimiter-precedes-last="never" and="text"/><substitute><text variable="title"/></substitute></names></macro><macro name="year"><date variable="issued"><date-part name="year"/></date></macro><citation et-al-min="3" et-al-use-first="1" collapse="year" disambiguate-add-year-suffix="true"><sort><key macro="author"/><key variable="issued"/></sort><layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><text macro="author-short"/><text macro="year"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation><bibliography hanging-indent="true" entry-spacing="0"><sort><key macro="author"/><key variable="issued"/><key variable="title"/></sort><layout suffix="."><text macro="author" suffix=", "/><choose><if type="article-journal"><text variable="title" suffix=". "/><group delimiter=", "><text variable="container-title" form="short" font-style="italic"/><text variable="volume" prefix="v. "/><text variable="issue" prefix="n. "/><text variable="page" prefix="p. "/><text variable="number"/><text macro="year"/></group></if><else-if type="chapter paper-conference" match="any"><text variable="title" suffix=". "/><group delimiter=", "><text variable="container-title" font-style="italic"/><text variable="publisher-place"/><text variable="page" prefix="p. "/><text macro="year"/></group></else-if><else><text variable="title" font-style="italic" suffix=". "/><group delimiter=", "><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group><text macro="year"/></group></else></choose><text variable="DOI" prefix=". https://doi.org/"/><choose><if variable="DOI" match="none"><text variable="URL" prefix=". "/></if></choose></layout></bibliography></style>

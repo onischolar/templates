@@ -1,0 +1,239 @@
+{
+  "id": "mersin-university-natural-sciences-graduate-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "梅尔辛大学自然科学硕博士学位论文",
+    "en": "Mersin University Institute of Natural and Applied Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于梅尔辛大学自然与应用科学研究生院硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses at the Institute of Natural and Applied Sciences, Mersin University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Fen Bilimleri Enstitüsü Tez Yazım Yönergesi (2024) ve 2025 Tez Şablonu",
+    "url": "https://mersin.edu.tr/tr/akademik/fen-bilimleri-enstitusu/surecler-ve-formlar/"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "acknowledgements",
+    "abbreviations",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "jury",
+      "director",
+      "defense_date",
+      "funding",
+      "ethics_approval"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "acknowledgements",
+      "vita"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Deposit copy excludes approval, ethical declaration and CV under §18(4).",
+      "default": "complete",
+      "options": [
+        "complete",
+        "deposit"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete thesis"
+        },
+        "deposit": {
+          "zh": "电子存档稿",
+          "en": "Electronic deposit"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Department"
+      },
+      "description": "Department",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Academic title, full name and department.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Co-advisor",
+      "default": ""
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Examining committee"
+      },
+      "description": "Separate names and roles with semicolons.",
+      "default": ""
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Institute director"
+      },
+      "description": "Institute director",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Defence date",
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Month",
+      "default": "",
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Translated thesis title"
+      },
+      "description": "Translated thesis title",
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Translated keywords",
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金信息",
+        "en": "Funding"
+      },
+      "description": "Funding",
+      "default": ""
+    },
+    "ethics_approval": {
+      "type": "string",
+      "label": {
+        "zh": "伦理批准",
+        "en": "Ethical approval"
+      },
+      "description": "Ethical approval",
+      "default": ""
+    },
+    "vote": {
+      "type": "string",
+      "label": {
+        "zh": "答辩决议",
+        "en": "Decision"
+      },
+      "description": "Decision",
+      "default": "unanimous",
+      "options": [
+        "unanimous",
+        "majority"
+      ],
+      "optionLabels": {
+        "unanimous": {
+          "zh": "一致通过",
+          "en": "Unanimous"
+        },
+        "majority": {
+          "zh": "多数通过",
+          "en": "Majority"
+        }
+      }
+    }
+  }
+}

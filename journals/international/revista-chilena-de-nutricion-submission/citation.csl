@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" initialize-with="" initialize-with-hyphen="false" name-as-sort-order="all" sort-separator=" " name-delimiter=", " page-range-format="expanded">
+  <info><title>Revista Chilena de Nutrición – Vancouver manuscript</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-chilena-de-nutricion-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-chilena-de-nutricion-submission/citation.csl" rel="self"/><link href="http://www.zotero.org/styles/vancouver" rel="template"/><link href="https://revistachilenadenutricion.com/authorsrules" rel="documentation"/><author>
+      <name>Michael Berkowitz</name>
+      <email>mberkowi@gmu.edu</email>
+    </author>
+    <author>
+      <name>Andrew Dunning</name>
+      <uri>https://orcid.org/0000-0003-0464-5036</uri>
+    </author>
+    <contributor>
+      <name>Petr Hlustik</name>
+      <uri>https://orcid.org/0000-0002-1951-0671</uri>
+    </contributor>
+    <contributor>
+      <name>Sebastian Karcher</name>
+      <uri>https://orcid.org/0000-0001-8249-7388</uri>
+    </contributor>
+    <contributor>
+      <name>Charles Parnot</name>
+      <uri>https://orcid.org/0000-0002-7346-5883</uri>
+    </contributor>
+    <contributor>
+      <name>Sean Takats</name>
+      <uri>https://orcid.org/0000-0002-7851-5069</uri>
+    </contributor>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  <category citation-format="numeric"/><category field="medicine"/><updated>2026-12-29T00:00:00+00:00</updated></info>
+  <locale>
+    <terms>
+      <term name="et-al">et al.</term>
+      <term name="page" form="short">p.</term>
+      <term name="editor" form="short">ed.</term>
+      <term name="edition" form="short">ed.</term>
+    </terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name delimiter=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="edition">
+    <group delimiter=" ">
+      <number variable="edition" form="ordinal"/>
+      <label variable="edition" form="short"/>
+    </group>
+  </macro>
+  <macro name="journal">
+    <group delimiter=" ">
+      <text variable="container-title" form="short" suffix="."/>
+      <group delimiter="; ">
+        <text macro="year"/>
+        <group delimiter=": ">
+          <text variable="volume"/>
+          <text variable="page"/>
+        </group>
+      </group>
+    </group>
+  </macro>
+  <macro name="bookinfo">
+    <group delimiter=", ">
+      <text variable="publisher-place"/>
+      <text variable="publisher"/>
+      <text macro="year"/>
+    </group>
+  </macro>
+  <macro name="pages">
+    <group delimiter=" ">
+      <label variable="page" form="short"/>
+      <text variable="page"/>
+    </group>
+  </macro>
+  <macro name="chapterinfo">
+    <group delimiter=". ">
+      <names variable="editor">
+        <name delimiter=", "/>
+        <label form="short" prefix=", "/>
+      </names>
+      <text variable="container-title"/>
+      <text macro="bookinfo"/>
+      <text macro="pages"/>
+    </group>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=",">
+      <group delimiter=", ">
+        <text variable="citation-number"/>
+        <group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group>
+      </group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="7" et-al-use-first="6" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". "/>
+      <group delimiter=". ">
+        <text macro="author"/>
+        <choose>
+          <if type="article-journal">
+            <text variable="title"/>
+            <text macro="journal"/>
+          </if>
+          <else-if type="book">
+            <text variable="title"/>
+            <text macro="edition"/>
+            <text macro="bookinfo"/>
+            <text macro="pages"/>
+          </else-if>
+          <else-if type="chapter paper-conference" match="any">
+            <text variable="title"/>
+            <text macro="chapterinfo"/>
+          </else-if>
+          <else>
+            <text variable="title"/>
+            <text macro="bookinfo"/>
+            <text variable="URL"/>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>

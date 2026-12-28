@@ -11,7 +11,7 @@
   let authors=if named{meta.authors}else{()}
   let lead=8.7pt
   set document(title:meta.title,author:authors.map(a=>a.name))
-  set page(paper:"a4",margin:(left:30mm,right:20mm,top:20mm,bottom:20mm),numbering:"1",number-align:bottom+right)
+  set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:bottom+right)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(leading:lead,spacing:lead,justify:false,first-line-indent:0pt)
   set heading(numbering:none)

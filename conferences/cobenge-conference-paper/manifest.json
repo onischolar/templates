@@ -1,0 +1,117 @@
+{
+  "id": "cobenge-conference-paper",
+  "name": {
+    "zh": "巴西工程教育大会（COBENGE）论文",
+    "en": "Brazilian Congress on Engineering Education (COBENGE) Paper"
+  },
+  "description": {
+    "zh": "COBENGE 技术报告和学术海报全文投稿，ABNT引文，完整核对稿、投稿PDF和在线表单资料分开导出。",
+    "en": "COBENGE technical-session and poster papers, ABNT references, complete proof, submission PDF and separate online form information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "COBENGE 2026 — Editais e templates (STs e SPs)",
+    "url": "https://cobenge26.abenge.org.br/conteudo/editais-e-templates"
+  },
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Complete proof, submission PDF omitting form data (enable anonymous review), or online form information.",
+      "options": [
+        "complete",
+        "submission",
+        "form"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "submission": {
+          "zh": "投稿论文PDF",
+          "en": "Submission PDF"
+        },
+        "form": {
+          "zh": "在线表单信息",
+          "en": "Online form information"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title appearing at the end of Portuguese/Spanish manuscript."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords."
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Portuguese title for the online form."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Portuguese keywords for the online form."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "supplementary",
+    "abstract-en",
+    "abstract-pt"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  }
+}

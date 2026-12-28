@@ -1,0 +1,173 @@
+{
+  "id": "education-and-science-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《教育与科学》（Eğitim ve Bilim）研究论文投稿",
+    "en": "Education and Science Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于土耳其教育协会《Education and Science（Eğitim ve Bilim）》土耳其语或英语研究论文，含标题页、主稿及补充材料导出。",
+    "en": "Research articles for Education and Science (Eğitim ve Bilim), with title page, main document and supplementary material exports."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Author Guidelines and Title Page Template",
+    "url": "https://educationandscience.ted.org.tr/authorGuidelines"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-tr",
+    "body",
+    "figures",
+    "tables",
+    "author-contributions",
+    "ethics",
+    "competing-interests",
+    "funding",
+    "previous-presentation",
+    "acknowledgements",
+    "ai-disclosure",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "supplementary-material"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "correspondence_phone",
+      "correspondence_address",
+      "equal_contributions",
+      "author_marks"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "ethics",
+      "competing-interests",
+      "funding",
+      "previous-presentation",
+      "acknowledgements",
+      "ai-disclosure"
+    ]
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Full manuscript, main document, title page or supplementary material.",
+      "default": "full",
+      "options": [
+        "full",
+        "main",
+        "title-page",
+        "supplement"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整稿",
+          "en": "Full manuscript"
+        },
+        "main": {
+          "zh": "主稿",
+          "en": "Main document"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the other language (Turkish or English)."
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the other language, separated by commas."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Full name of the corresponding author."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "description": "Phone number including country code."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address of corresponding author."
+    },
+    "equal_contributions": {
+      "type": "string",
+      "label": {
+        "zh": "共同贡献",
+        "en": "Equal contributions"
+      },
+      "description": "Author names and contribution symbols @, # or + as applicable."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Main document word count."
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Figures"
+      },
+      "description": "Number of manuscript figures."
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数",
+        "en": "Tables"
+      },
+      "description": "Number of manuscript tables."
+    },
+    "author_marks": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献标记",
+        "en": "Author contribution marks"
+      },
+      "description": "Per-author contribution symbols @, # or + separated by semicolons, in author order."
+    }
+  }
+}

@@ -157,7 +157,7 @@
   if has("epigraph") {
     v(1fr)
     align(right, block(width: 50%, {
-      set par(first-line-indent: 0pt, justify: false, leading: single, spacing: single)
+      set par(first-line-indent: 0pt, justify: false, leading: lead, spacing: lead)
       s("epigraph")
     }))
     recto()

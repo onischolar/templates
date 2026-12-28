@@ -65,9 +65,9 @@
       if item.note!=none {block(item.note)}
     }
   }
-  let field(label,value,level:1) = {
+  let field(label,value,level:1,numbered:false) = {
     if has(value) {
-      heading(level:level,numbering:none,label)
+      heading(level:level,numbering:if numbered{"1.1"}else{none},label)
       value
       parbreak()
     }
@@ -165,17 +165,18 @@
     if meta.keywords_list.len()>0 {pair([Keywords],meta.keywords_list.join("; "))}
     field([Key points],s("key-points"))
     capture-art({
-    field([Introduction],s("introduction"))
-    field([Background],s("background"))
-    field([Materials and methods],s("methods"))
-    field([Ethics approval],s(if named{"ethics"}else{"anonymous-ethics"}),level:if has(s("methods")){2}else{1})
+    counter(heading).update(0)
+    field([Introduction],s("introduction"),numbered:true)
+    field([Background],s("background"),numbered:true)
+    field([Materials and methods],s("methods"),numbered:true)
+    field([Ethics approval],s(if named{"ethics"}else{"anonymous-ethics"}),level:if has(s("methods")){2}else{1},numbered:true)
     s("body")
     parbreak()
-    field([Results],s("results"))
-    field([Discussion],s("discussion"))
-    field([Conclusions],s("conclusions"))
+    field([Results],s("results"),numbered:true)
+    field([Discussion],s("discussion"),numbered:true)
+    field([Conclusions],s("conclusions"),numbered:true)
     })
-    field([Relevance for clinical practice],s("implications"))
+    field([Relevance for clinical practice],s("implications"),numbered:true)
     field([Acknowledgements: AI disclosure],s("ai-disclosure"))
     let extra=has(s("supplementary")) or has(s("supplementary-references")) or has(s("appendix"))
     if extra and mode!="complete" {

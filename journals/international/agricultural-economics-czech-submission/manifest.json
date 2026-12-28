@@ -1,0 +1,104 @@
+{
+  "id": "agricultural-economics-czech-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/agricultural-economics-czech-submission/agricecon.csl",
+  "name": {
+    "zh": "《农业经济》（捷克）投稿论文",
+    "en": "Agricultural Economics – Czech — Manuscript"
+  },
+  "description": {
+    "zh": "适用于捷克农业科学院《Agricultural Economics – Czech》研究、综述、科学信息及案例论文。",
+    "en": "For research papers, reviews, scientific information and case studies submitted to Agricultural Economics – Czech."
+  },
+  "reference": {
+    "label": "Instructions for Authors (2026)",
+    "url": "https://agricecon.agriculturejournals.cz/artkey/inf-990000-2600_Instructions-for-authors-AGRIECON.php"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Manuscript with end figures/tables, separate title page, supplement, or accompanying letter.",
+      "setup": true,
+      "options": [
+        "Manuscript",
+        "Title page",
+        "Supplement",
+        "Cover letter"
+      ],
+      "default": "Manuscript"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Category of the manuscript.",
+      "setup": true,
+      "options": [
+        "Original paper",
+        "Review",
+        "Scientific information",
+        "Case study"
+      ],
+      "default": "Original paper"
+    },
+    "character_count": {
+      "type": "string",
+      "label": {
+        "zh": "字符数",
+        "en": "Character count"
+      },
+      "description": "Number of characters including spaces.",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Continuous line numbers for the manuscript.",
+      "setup": false,
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics-statement",
+    "data-availability",
+    "author-contributions",
+    "author-note",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary-material",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

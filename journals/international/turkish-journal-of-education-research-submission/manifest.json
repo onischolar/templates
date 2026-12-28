@@ -1,0 +1,100 @@
+{
+  "id": "turkish-journal-of-education-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《土耳其教育杂志》（TURJE）论文投稿",
+    "en": "Turkish Journal of Education Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Turkish Journal of Education（TURJE）的英文教育研究论文，含独立标题页及土耳其语摘要、扩展摘要。",
+    "en": "English-language education research manuscripts for Turkish Journal of Education (TURJE), including a separate title page and Turkish abstracts."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Author Guidelines and Manuscript Template",
+    "url": "https://dergipark.org.tr/en/pub/turje/writing-rules"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-tr",
+    "body",
+    "figures",
+    "tables",
+    "ethics",
+    "ethics-blind",
+    "acknowledgements",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "extended-abstract",
+    "data-sources",
+    "ai-disclosure",
+    "ai-disclosure-blind"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics",
+      "ai-disclosure"
+    ]
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the full manuscript, main text or title page.",
+      "default": "full",
+      "options": [
+        "full",
+        "main",
+        "title-page"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整稿",
+          "en": "Full manuscript"
+        },
+        "main": {
+          "zh": "主稿",
+          "en": "Main text"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        }
+      },
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": "Short manuscript title."
+    },
+    "title_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语题名",
+        "en": "Turkish title"
+      },
+      "description": "Turkish title for works from Türkiye."
+    },
+    "keywords_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语关键词",
+        "en": "Turkish keywords"
+      },
+      "description": "Turkish keywords separated by commas."
+    }
+  }
+}

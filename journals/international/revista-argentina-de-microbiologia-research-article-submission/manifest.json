@@ -1,0 +1,165 @@
+{
+  "id": "revista-argentina-de-microbiologia-research-article-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Argentine Journal of Microbiology – Original Article",
+    "zh": "《阿根廷微生物学杂志》研究论文投稿"
+  },
+  "description": {
+    "en": "Original article for Revista Argentina de Microbiología (Argentine Journal of Microbiology), with Spanish title and abstract and the journal’s alphabetical superscript reference system.",
+    "zh": "适用于《阿根廷微生物学杂志》研究论文投稿，支持西语译题和摘要，以及按作者排序的上标引文。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-argentina-de-microbiologia-research-article-submission/citation.csl",
+  "reference": {
+    "label": "Revista Argentina de Microbiología – Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/revista-argentina-de-microbiologia/publish/guide-for-authors"
+  },
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translation of the manuscript title.",
+        "zh": "主稿的西语译题。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "英文短题名"
+      },
+      "description": {
+        "en": "Concise English running title.",
+        "zh": "简短英文题名。"
+      }
+    },
+    "short_title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish short title",
+        "zh": "西语短题名"
+      },
+      "description": {
+        "en": "Concise Spanish running title.",
+        "zh": "简短西语题名。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Three to six Spanish keywords separated by commas.",
+        "zh": "3至6个西语关键词，逗号分隔。"
+      }
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "en": "Postal address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Postal address and telephone of the corresponding author.",
+        "zh": "通讯作者的邮政地址及电话。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "tables",
+        "figures",
+        "supplement",
+        "highlights",
+        "cover-letter",
+        "disclosures",
+        "graphical-abstract",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Separate figures and captions",
+          "zh": "独立图片与图题"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "研究亮点"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "disclosures": {
+          "en": "Ethical disclosures",
+          "zh": "伦理披露"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "body",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "highlights",
+    "cover-letter",
+    "ethical-disclosures",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "cover-letter",
+      "ethical-disclosures"
+    ]
+  }
+}

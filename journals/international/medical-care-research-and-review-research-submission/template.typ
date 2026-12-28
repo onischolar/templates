@@ -13,7 +13,7 @@
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:bottom+center)
   set text(font:latin-serif,lang:"en",size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(justify:false,first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
-  set heading(numbering:"1.1")
+  set heading(numbering:none)
   show heading:set text(weight:"bold",size:12pt)
   show heading:set block(above:27.6pt,below:15.6pt,sticky:true)
   show heading.where(level:2):set text(style:"italic")

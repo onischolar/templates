@@ -1,0 +1,113 @@
+{
+  "id": "revista-mexicana-de-ciencias-geologicas-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Mexicana de Ciencias Geológicas – Manuscript",
+    "zh": "《墨西哥地质科学杂志》投稿"
+  },
+  "description": {
+    "en": "Manuscript for Revista Mexicana de Ciencias Geológicas, including the initial combined submission and revised manuscript with individual artwork export.",
+    "zh": "适用于《墨西哥地质科学杂志》投稿，支持初次投稿整稿及修订稿与图表分件。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-mexicana-de-ciencias-geologicas-submission/citation.csl",
+  "reference": {
+    "label": "Revista Mexicana de Ciencias Geológicas – Guidelines",
+    "url": "https://rmcg.unam.mx/index.php/rmcg/guidelines"
+  },
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translation of the title, if applicable.",
+        "zh": "需要时填写西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Five or six Spanish keywords separated by commas.",
+        "zh": "5或6个西语关键词，用逗号分隔。"
+      }
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "en": "Postal address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full postal address of the corresponding author.",
+        "zh": "通讯作者完整邮政地址。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "initial",
+      "options": [
+        "initial",
+        "revised",
+        "tables",
+        "figures",
+        "letter"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Complete initial submission",
+          "zh": "初次投稿整稿"
+        },
+        "revised": {
+          "en": "Revised manuscript and figure captions",
+          "zh": "修订稿及图题"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "letter": {
+          "en": "Cover and revision letters",
+          "zh": "投稿及修改信"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "cover-letter",
+    "revision-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "cover-letter",
+      "revision-letter"
+    ]
+  }
+}

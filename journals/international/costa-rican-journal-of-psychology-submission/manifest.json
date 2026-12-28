@@ -1,0 +1,115 @@
+{
+  "id": "costa-rican-journal-of-psychology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CR",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《哥斯达黎加心理学杂志》投稿",
+    "en": "Costa Rican Journal of Psychology – Manuscript"
+  },
+  "description": {
+    "zh": "适用于《哥斯达黎加心理学杂志》双语摘要、APA 7格式的投稿。",
+    "en": "APA 7 manuscript for the Costa Rican Journal of Psychology, with bilingual abstracts."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/costa-rican-journal-of-psychology-submission/citation.csl",
+  "reference": {
+    "label": "Costa Rican Journal of Psychology – Author Guidelines",
+    "url": "https://www.rcps-cr.org/openjournal/index.php/RCPs/about/submissions"
+  },
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translation for an English manuscript.",
+        "zh": "英语稿的西语译题。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Título abreviado",
+        "zh": "页眉短标题"
+      },
+      "description": {
+        "en": "Running title, at most 50 characters.",
+        "zh": "页眉短标题，不超过50字符。"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "en": "Fecha",
+        "zh": "提交日期"
+      },
+      "description": {
+        "en": "Manuscript date, e.g. 12 de marzo de 2026.",
+        "zh": "稿件提交日期。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Five to eight Spanish keywords separated by commas.",
+        "zh": "5至8个西语关键词，逗号分隔。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "author-contributions"
+    ]
+  }
+}

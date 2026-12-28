@@ -1,0 +1,73 @@
+{
+  "id": "acta-universitatis-agriculturae-et-silviculturae-mendelianae-brunensis-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-universitatis-agriculturae-et-silviculturae-mendelianae-brunensis-submission/mendel.csl",
+  "name": {
+    "zh": "《布尔诺孟德尔大学农业与林业学报》投稿论文",
+    "en": "Acta Universitatis Agriculturae et Silviculturae Mendelianae Brunensis — Manuscript"
+  },
+  "description": {
+    "zh": "适用于布尔诺孟德尔大学农业、技术和社会经济学相关学报的研究论文与综述。",
+    "en": "For research papers and reviews in biological, technical and socio-economic issues related to agriculture submitted to Acta Universitatis Agriculturae et Silviculturae Mendelianae Brunensis."
+  },
+  "reference": {
+    "label": "Preparation of Manuscript",
+    "url": "https://acta.mendelu.cz/for-authors/inf-990000-2200_Preparation-of-Manuscript.php"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the main manuscript or required separate cover letter.",
+      "setup": true,
+      "options": [
+        "Manuscript",
+        "Cover letter"
+      ],
+      "default": "Manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Continuous manuscript line numbering required for submission.",
+      "default": true,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics-statement",
+    "data-availability",
+    "author-note",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

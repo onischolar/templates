@@ -51,7 +51,12 @@
     if por!=eng and por!=spa{title(por)}
     if not has(eng) and not has(spa) and not has(por){title(m("title"))}
   }
-  let field(label,value)=if has(value){block(width:100%,sticky:true,above:6pt,below:4pt,strong(upper(label)));value;parbreak()}
+  let field(label,value,chapter:false)=if has(value){
+    let label-body=strong(upper(label))
+    block(width:100%,sticky:true,above:6pt,below:4pt,if chapter{align(center,label-body)}else{label-body})
+    value
+    parbreak()
+  }
   let units(a)=a.at("affiliation_list",default:()).map(v=>v.at("name",default:"")).filter(has).dedup()
   let orgs=people.map(units).flatten().dedup()
   let people-info()=if people.len()>0{
@@ -71,9 +76,9 @@
     let es-keys=if lang=="es"{(m("keywords_list",default:()).join(", "),m("keywords_es")).filter(has).dedup().join(", ")}else{m("keywords_es")}
     let en-keys=if lang=="en"{(m("keywords_list",default:())+m("keywords_en_list",default:())).dedup()}else{m("keywords_en_list",default:())}
     let pt-keys=if lang=="pt"{(m("keywords_list",default:()).join(", "),m("keywords_pt")).filter(has).dedup().join(", ")}else{m("keywords_pt")}
-    let esp()={field([RESUMEN],if has(es-ab){text(lang:"es",es-ab)});if has(es-keys){block(width:100%)[#strong[Palabras clave:] #es-keys]}}
-    let eng()={field([SUMMARY],if has(en-ab){text(lang:"en",en-ab)});if has(en-keys){block(width:100%)[#strong[Index words:] #en-keys.join(", ")]}}
-    let por()={field([Resumo],if has(pt-ab){text(lang:"pt",pt-ab)});if has(pt-keys){block(width:100%)[#strong[Palavras-chave:] #pt-keys]}}
+    let esp()={field([RESUMEN],if has(es-ab){text(lang:"es",es-ab)},chapter:true);if has(es-keys){block(width:100%)[#strong[Palabras clave:] #es-keys]}}
+    let eng()={field([SUMMARY],if has(en-ab){text(lang:"en",en-ab)},chapter:true);if has(en-keys){block(width:100%)[#strong[Index words:] #en-keys.join(", ")]}}
+    let por()={field([Resumo],if has(pt-ab){text(lang:"pt",pt-ab)},chapter:true);if has(pt-keys){block(width:100%)[#strong[Palavras-chave:] #pt-keys]}}
     if lang=="en"{eng();esp()}else{esp();eng()}
   }
   let authorfile()=if not blind{
@@ -177,8 +182,8 @@
       s("body")
       s("tables")
       s("figures")
-      field(tr([Conclusiones],[Conclusions],[Conclusões]),s("conclusions"))
-      if not blind{field(tr([Agradecimientos],[Acknowledgments],[Agradecimentos]),s("acknowledgements"))}
+      field(tr([Conclusiones],[Conclusions],[Conclusões]),s("conclusions"),chapter:true)
+      if not blind{field(tr([Agradecimientos],[Acknowledgments],[Agradecimentos]),s("acknowledgements"),chapter:true)}
       if has(s("bibliography")){
         heading(numbering:none,tr([Bibliografía],[Bibliography],[Bibliografia]))
         render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt,hanging-indent:0.5in)

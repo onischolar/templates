@@ -1,0 +1,130 @@
+{
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  },
+  "id": "cigre-paris-session-paper",
+  "name": {
+    "zh": "国际大电网会议（CIGRE）巴黎年会论文",
+    "en": "CIGRE Paris Session Paper"
+  },
+  "description": {
+    "zh": "适用于 CIGRE 巴黎年会全文论文及论文提要。",
+    "en": "Full papers and synopses for the CIGRE Paris Session."
+  },
+  "reference": {
+    "label": "CIGRE Paris Session — Full Paper Template and Instructions V2 (2026)",
+    "url": "https://session.cigre.org/fileadmin/cru-1771952707/Session_2026/CFP/2026_FULL_PAPER_TEMPLATE_AND_INSTRUCTIONS_V2.pdf"
+  },
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/cigre-paris-session-paper/references.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Paper format"
+      },
+      "description": "Choose full paper or the two-page synopsis.",
+      "default": "full",
+      "setup": true,
+      "options": [
+        "full",
+        "synopsis"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "论文全文",
+          "en": "Full paper"
+        },
+        "synopsis": {
+          "zh": "论文提要",
+          "en": "Synopsis"
+        }
+      }
+    },
+    "paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper ID"
+      },
+      "description": "Five-digit full-paper ID, e.g. 10001.",
+      "setup": true
+    },
+    "study_committee": {
+      "type": "string",
+      "label": {
+        "zh": "专业委员会",
+        "en": "Study committee"
+      },
+      "description": "Committee code and name, e.g. A2 Power transformers and reactors.",
+      "setup": true
+    },
+    "preferential_subject": {
+      "type": "string",
+      "label": {
+        "zh": "优先主题",
+        "en": "Preferential subject"
+      },
+      "description": "Subject code and title, e.g. PS2 Power transformer digitalisations journey.",
+      "setup": true
+    },
+    "conference_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Session name"
+      },
+      "description": "Current session name and year.",
+      "default": "Paris Session"
+    },
+    "conference_details": {
+      "type": "string",
+      "label": {
+        "zh": "会议日期地点",
+        "en": "Session date and venue"
+      },
+      "description": "Dates and venue as provided by the session."
+    },
+    "author_countries": {
+      "type": "string",
+      "label": {
+        "zh": "作者国家",
+        "en": "Author countries"
+      },
+      "description": "Countries in author order, separated by semicolons."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "supplementary"
+  ]
+}

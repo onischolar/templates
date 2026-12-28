@@ -1,0 +1,102 @@
+{
+  "id": "czech-journal-of-animal-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/czech-journal-of-animal-science-submission/journal.csl",
+  "name": {
+    "zh": "《捷克动物科学杂志》投稿论文",
+    "en": "Czech Journal of Animal Science — Manuscript"
+  },
+  "description": {
+    "zh": "适用于捷克农业科学院《Czech Journal of Animal Science》投稿论文。",
+    "en": "For manuscripts submitted to Czech Journal of Animal Science."
+  },
+  "reference": {
+    "label": "Czech Journal of Animal Science — Instructions for Authors (2026)",
+    "url": "https://cjas.agriculturejournals.cz/artkey/inf-990000-2700_Instructions-for-authors-CJAS.php"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, separate title page, supplement, or accompanying letter.",
+      "setup": true,
+      "options": [
+        "Manuscript",
+        "Title page",
+        "Supplement",
+        "Cover letter"
+      ],
+      "default": "Manuscript"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Category of the manuscript.",
+      "setup": true,
+      "options": [
+        "Original paper",
+        "Review"
+      ],
+      "default": "Original paper"
+    },
+    "character_count": {
+      "type": "string",
+      "label": {
+        "zh": "字符数",
+        "en": "Character count"
+      },
+      "description": "Number of characters including spaces.",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Continuous line numbers for the manuscript.",
+      "setup": false,
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics-statement",
+    "data-availability",
+    "author-contributions",
+    "author-note",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary-material",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

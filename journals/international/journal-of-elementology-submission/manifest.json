@@ -1,0 +1,101 @@
+{
+  "id": "journal-of-elementology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "harvard-limerick",
+  "name": {
+    "zh": "《元素学杂志》投稿论文",
+    "en": "Journal of Elementology — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Journal of Elementology》原创研究与综述论文。",
+    "en": "For original research and review manuscripts submitted to Journal of Elementology."
+  },
+  "reference": {
+    "label": "Guidelines for Authors and Manuscript Template",
+    "url": "https://jsite.uwm.edu.pl/en/guidelines-for-authors/"
+  },
+  "params": {
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Paper type"
+      },
+      "description": "Original research or review.",
+      "setup": true,
+      "options": [
+        "ORIGINAL PAPER",
+        "REVIEW"
+      ],
+      "default": "ORIGINAL PAPER"
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript or separate cover letter.",
+      "setup": true,
+      "options": [
+        "Manuscript",
+        "Cover letter"
+      ],
+      "default": "Manuscript"
+    },
+    "corresponding_degree": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者职称",
+        "en": "Corresponding author title"
+      },
+      "description": "Professional or academic title of the corresponding author.",
+      "setup": false
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address of the corresponding author in English.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "supplementary-material",
+    "data-availability",
+    "ethics-statement",
+    "author-note",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_degree",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

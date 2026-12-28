@@ -27,9 +27,9 @@
   show table.cell:set par(leading:8.7pt,spacing:8.7pt)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:5pt,first-line-indent:0pt)
-  let field(label,value,level:1) = {
+  let field(label,value,level:1,numbered:false) = {
     if has(value) {
-      heading(level:level,numbering:none,label)
+      heading(level:level,numbering:if numbered{"1.1"}else{none},label)
       value
       parbreak()
     }
@@ -183,10 +183,11 @@
     }
     pair([Lived Experience or Public Contribution],s("lived-experience"))
     if meta.keywords_list.len()>0 {pair([Keywords],meta.keywords_list.join("; "))}
-    field([Introduction],s("introduction"))
-    field([Materials and methods],s("methods"))
-    field([Ethics approval],if named{s("ethics")}else{s("anonymous-ethics")},level:2)
-    field([Informed consent],if named{s("consent")}else{s("anonymous-consent")},level:2)
+    counter(heading).update(0)
+    field([Introduction],s("introduction"),numbered:true)
+    field([Materials and methods],s("methods"),numbered:true)
+    field([Ethics approval],if named{s("ethics")}else{s("anonymous-ethics")},level:2,numbered:true)
+    field([Informed consent],if named{s("consent")}else{s("anonymous-consent")},level:2,numbered:true)
     {
       show figure.where(kind:image):f=>if mode in ("revision","manuscript") {record-art(f)}else{f}
       show figure.where(kind:table):f=>if mode in ("revision","manuscript") {record-art(f)}else{f}
@@ -194,11 +195,11 @@
       s("body")
     }
     parbreak()
-    field([Results],s("results"))
-    field([Discussion],s("discussion"))
-    field([Conclusions],s("conclusions"))
+    field([Results],s("results"),numbered:true)
+    field([Discussion],s("discussion"),numbered:true)
+    field([Conclusions],s("conclusions"),numbered:true)
     field([Consent for publication],if named{s("consent-publication")}else{s("anonymous-consent-publication")})
-    field([Implications for nursing practice, research, policy and education],s("implications"))
+    field([Implications for nursing practice, research, policy and education],s("implications"),numbered:true)
     refs()
     if mode!="revision" {
       deferred-art(table)

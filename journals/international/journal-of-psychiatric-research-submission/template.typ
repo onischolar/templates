@@ -18,7 +18,7 @@
   set page(paper: "a4", margin: 1in, numbering: "1")
   set text(font: latin-serif, lang: "en", size: 12pt)
   set par(justify: false, first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
-  set heading(numbering: "1.1")
+  set heading(numbering: "1.1.")
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set block(above: 16pt, below: 8pt, sticky: true)
   show heading.where(level: 2): set text(size: 12pt, weight: "bold", style: "italic")
@@ -36,9 +36,9 @@
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 4pt, spacing: 4pt, first-line-indent: 0pt)
   set math.equation(numbering: "(1)")
-  let field(label, value, level: 1) = {
+  let field(label, value, level: 1, numbered: false) = {
     if has(value) {
-      heading(level: level, numbering: none, outlined: false, label)
+      heading(level: level, numbering: if numbered {"1.1."} else {none}, outlined: false, label)
       value
       parbreak()
     }
@@ -96,16 +96,17 @@
     }
   }
   let method-notes(level: 2) = {
-    field([Ethical approval], s("ethics"), level: level)
-    field([Consent], s("consent"), level: level)
+    field([Ethical approval], s("ethics"), level: level, numbered:level>1)
+    field([Consent], s("consent"), level: level, numbered:level>1)
   }
   let print-body() = {
     let body = s("body")
     let titles = ([Methods], [METHODS], [Materials and Methods], [Materials and methods], [Material and Methods], [Patients and Methods])
     let is-method(el) = el.func() == heading and el.at("body", default: none) in titles
     let in-body = has(body) and body.at("children", default: (body,)).any(is-method)
-    field([Introduction], s("introduction"))
-    field([Methods], s("methods"))
+    counter(heading).update(0)
+    field([Introduction], s("introduction"), numbered:true)
+    field([Methods], s("methods"), numbered:true)
     if has(s("methods")) { method-notes() }
     if has(body) {
       if in-body and not has(s("methods")) {
@@ -124,9 +125,9 @@
       parbreak()
     }
     if not has(s("methods")) and not in-body { method-notes(level: 1) }
-    field([Results], s("results"))
-    field([Discussion], s("discussion"))
-    field([Conclusion], s("conclusions"))
+    field([Results], s("results"), numbered:true)
+    field([Discussion], s("discussion"), numbered:true)
+    field([Conclusion], s("conclusions"), numbered:true)
   }
   let declarations() = {
     field([Author contributions], s("author-contributions"))

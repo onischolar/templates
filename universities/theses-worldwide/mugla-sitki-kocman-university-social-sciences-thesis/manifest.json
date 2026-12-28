@@ -1,0 +1,379 @@
+{
+  "id": "mugla-sitki-kocman-university-social-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "穆拉瑟特克科奇曼大学社会科学学位论文",
+    "en": "Muğla Sıtkı Koçman University Social Sciences Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于穆拉瑟特克科奇曼大学社会科学研究生院硕士、博士及艺术专业学位论文。OniScholar 社区模板。",
+    "en": "Master’s, doctoral and proficiency-in-art theses at the Institute of Social Sciences, Muğla Sıtkı Koçman University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Lisansüstü Tez Yazım Kılavuzu (Senate decision 30 July 2025)",
+    "url": "https://sosyalbilimler.mu.edu.tr/tr/tez-ve-proje-yazim-kilavuzu-976"
+  },
+  "slotOrder": [
+    "approval",
+    "minutes",
+    "declaration",
+    "social-declaration",
+    "abstract",
+    "abstract-en",
+    "abstract-tr",
+    "preface",
+    "acknowledgements",
+    "abbreviations",
+    "transcription",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "discussion",
+    "conclusion",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "index",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "coadvisor",
+      "author_surname",
+      "jury",
+      "director",
+      "defense_date",
+      "submission_date",
+      "committee_date",
+      "committee_no",
+      "defense_time",
+      "regulation_article",
+      "ai_mode",
+      "ai_uses",
+      "ai_other",
+      "social_uses",
+      "social_other",
+      "sdg_uses",
+      "sdg_other"
+    ],
+    "privateSlots": [
+      "approval",
+      "minutes",
+      "declaration",
+      "social-declaration",
+      "preface",
+      "acknowledgements",
+      "vita"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "default": "master",
+      "options": [
+        "master",
+        "doctor",
+        "art"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "art": {
+          "zh": "艺术博士",
+          "en": "Proficiency in Art"
+        }
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Department in manuscript language.",
+      "setup": true
+    },
+    "department_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语院系",
+        "en": "Turkish department"
+      },
+      "description": "Turkish department name in translated forms."
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Programme name, if different from the department."
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Student number.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Academic title and full name.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二指导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "Academic title and full name, if applicable."
+    },
+    "author_surname": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓氏",
+        "en": "Author surname"
+      },
+      "description": "Uppercase family name, e.g. ÖZDEMİR."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Jury members"
+      },
+      "description": "Names and titles separated by semicolons, excluding the supervisor."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Institute director"
+      },
+      "description": "Academic title and full name."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of thesis submission.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Date of oral defense."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Date of final submission to the institute."
+    },
+    "committee_date": {
+      "type": "string",
+      "label": {
+        "zh": "委员会决定日期",
+        "en": "Committee decision date"
+      },
+      "description": "Date of the board decision appointing the jury."
+    },
+    "committee_no": {
+      "type": "string",
+      "label": {
+        "zh": "委员会决定编号",
+        "en": "Committee decision number"
+      },
+      "description": "Decision number appointing the jury."
+    },
+    "defense_time": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间",
+        "en": "Defense time"
+      },
+      "description": "Time of the oral defense."
+    },
+    "regulation_article": {
+      "type": "string",
+      "label": {
+        "zh": "规章条款",
+        "en": "Regulation article"
+      },
+      "description": "Article number of the graduate regulation."
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Thesis title in the other language."
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the other language."
+    },
+    "ai_uses": {
+      "type": "string",
+      "label": {
+        "zh": "AI用途",
+        "en": "AI use categories"
+      },
+      "description": "Numbers of selected rows in the AI form, separated by commas, e.g. 2,9."
+    },
+    "ai_other": {
+      "type": "string",
+      "label": {
+        "zh": "AI其他用途",
+        "en": "Other AI uses"
+      },
+      "description": "Description of other AI uses, if selected."
+    },
+    "social_uses": {
+      "type": "string",
+      "label": {
+        "zh": "社会贡献",
+        "en": "Social contribution categories"
+      },
+      "description": "Selected rows in the social contribution form, e.g. 2,5."
+    },
+    "social_other": {
+      "type": "string",
+      "label": {
+        "zh": "其他社会贡献",
+        "en": "Other social contribution"
+      },
+      "description": "Other contribution, if selected."
+    },
+    "sdg_uses": {
+      "type": "string",
+      "label": {
+        "zh": "可持续发展目标",
+        "en": "Sustainable development goals"
+      },
+      "description": "Selected UN sustainable development goal numbers, e.g. 4,10."
+    },
+    "sdg_other": {
+      "type": "string",
+      "label": {
+        "zh": "其他发展目标",
+        "en": "Other goals"
+      },
+      "description": "Other goal, if selected."
+    },
+    "decision": {
+      "type": "string",
+      "label": {
+        "zh": "表决结果",
+        "en": "Decision"
+      },
+      "description": "Unanimous or majority vote.",
+      "default": "unanimous",
+      "options": [
+        "unanimous",
+        "majority"
+      ],
+      "optionLabels": {
+        "unanimous": {
+          "zh": "一致通过",
+          "en": "Unanimous"
+        },
+        "majority": {
+          "zh": "多数通过",
+          "en": "Majority"
+        }
+      }
+    },
+    "ai_mode": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "AI use"
+      },
+      "description": "Choose AI use status for the mandatory ethics declaration.",
+      "default": "unset",
+      "options": [
+        "unset",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未设置",
+          "en": "Not set"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "used": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      },
+      "setup": true
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Full copy or deposit copy without personal curriculum vitae.",
+      "default": "full",
+      "options": [
+        "full",
+        "deposit"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整稿",
+          "en": "Full copy"
+        },
+        "deposit": {
+          "zh": "电子存档稿",
+          "en": "Deposit copy"
+        }
+      },
+      "setup": true
+    }
+  }
+}

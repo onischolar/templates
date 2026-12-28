@@ -95,17 +95,21 @@
     if not meta.is_blind{
       field(T("Acknowledgements","Mulțumiri","Remerciements"),s("acknowledgements"))
     }
+    if g("funding_status")=="none" or has(if meta.is_blind{s("anonymous-funding")}else{s("funding")}) {
     heading(level:1,numbering:none,T("Funding","Finanțare","Financement"))
     if meta.is_blind{
-      if has(s("anonymous-funding")){s("anonymous-funding")}else{T([Funding details withheld for anonymous review.],[Detaliile finanțării sunt omise pentru evaluarea anonimă.],[Les détails du financement sont masqués pour l’évaluation anonyme.])}
+      if has(s("anonymous-funding")){s("anonymous-funding")}else if g("funding_status")=="none"{T([This research received no external funding.],[Această cercetare nu a primit finanțare externă.],[Cette recherche n'a reçu aucun financement externe.])}
     }else{
-      if has(s("funding")){s("funding")}else{T([This research received no external funding.],[Această cercetare nu a primit finanțare externă.],[Cette recherche n'a reçu aucun financement externe.])}
+      if has(s("funding")){s("funding")}else if g("funding_status")=="none"{T([This research received no external funding.],[Această cercetare nu a primit finanțare externă.],[Cette recherche n'a reçu aucun financement externe.])}
     }
+    }
+    if g("conflict_status")=="none" or has(if meta.is_blind{s("anonymous-competing-interests")}else{s("competing-interests")}) {
     heading(level:1,numbering:none,T("Conflict of Interest","Conflict de interese","Conflits d’intérêts"))
     if meta.is_blind{
-      if has(s("anonymous-competing-interests")){s("anonymous-competing-interests")}else{T([Statement withheld for anonymous review.],[Declarația este omisă pentru evaluarea anonimă.],[Déclaration masquée pour l’évaluation anonyme.])}
+      if has(s("anonymous-competing-interests")){s("anonymous-competing-interests")}else if g("conflict_status")=="none"{T([The authors declare no conflict of interest.],[Autorii declară că nu există conflicte de interese.],[Les auteurs ne déclarent aucun conflit d’intérêts.])}
     }else{
-      if has(s("competing-interests")){s("competing-interests")}else{T([The authors declare no conflict of interest.],[Autorii declară că nu există conflicte de interese.],[Les auteurs ne déclarent aucun conflit d’intérêts.])}
+      if has(s("competing-interests")){s("competing-interests")}else if g("conflict_status")=="none"{T([The authors declare no conflict of interest.],[Autorii declară că nu există conflicte de interese.],[Les auteurs ne déclarent aucun conflit d’intérêts.])}
+    }
     }
     field(T("Data Availability","Disponibilitatea datelor","Disponibilité des données"),if meta.is_blind{s("anonymous-data-availability")}else{s("data-availability")})
     field(T("AI Disclosure","Utilizarea inteligenței artificiale","Utilisation de l'intelligence artificielle"),s("ai-declaration"))

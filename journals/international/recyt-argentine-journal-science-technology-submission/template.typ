@@ -14,7 +14,7 @@
   let mode=m("document_mode",default:"main")
   set document(title:m("title"),author:people.map(a=>a.name))
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:top+right)
-  set text(font:latin-sans,size:11pt,lang:lang,hyphenate:false,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Arial",)+latin-sans,size:11pt,lang:lang,hyphenate:false,top-edge:1em,bottom-edge:0pt)
   set par(justify:false,first-line-indent:0pt,leading:(11pt * 0.725),spacing:(11pt * 0.725))
   set math.equation(numbering:"(1)",number-align:right)
   show math.equation.where(block:true):set align(left)

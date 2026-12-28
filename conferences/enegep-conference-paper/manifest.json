@@ -1,0 +1,109 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  },
+  "id": "enegep-conference-paper",
+  "name": {
+    "zh": "巴西生产工程年会（ENEGEP）论文",
+    "en": "ENEGEP National Meeting of Production Engineering Paper"
+  },
+  "description": {
+    "zh": "适用于巴西生产工程年会（ENEGEP）研究论文，封面与正文可分件导出。",
+    "en": "Research papers for ENEGEP, with a separate cover and manuscript export."
+  },
+  "reference": {
+    "label": "ENEGEP 2026 — Regras para submissão e modelos de artigo",
+    "url": "https://portal.abepro.org.br/enegep/2026/regras-para-submissao/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Cover and main article are submitted separately; enable anonymous review for submission body.",
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "submission",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "submission": {
+          "zh": "投稿正文",
+          "en": "Submission body"
+        },
+        "cover": {
+          "zh": "封面",
+          "en": "Cover"
+        }
+      }
+    },
+    "conference_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Meeting name"
+      },
+      "description": "Meeting name and edition, e.g. XLVI Encontro Nacional de Engenharia de Produção.",
+      "default": "ENCONTRO NACIONAL DE ENGENHARIA DE PRODUÇÃO",
+      "setup": true
+    },
+    "conference_theme": {
+      "type": "string",
+      "label": {
+        "zh": "会议主题",
+        "en": "Meeting theme"
+      },
+      "description": "Official theme of the current meeting."
+    },
+    "conference_details": {
+      "type": "string",
+      "label": {
+        "zh": "会议日期地点",
+        "en": "Meeting dates and location"
+      },
+      "description": "City, state and dates as shown in the current meeting guide."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "supplementary"
+  ]
+}

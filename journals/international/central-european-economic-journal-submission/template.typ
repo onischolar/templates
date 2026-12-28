@@ -14,7 +14,7 @@
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:center+bottom)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,top-edge:1em,bottom-edge:0pt,lang:meta.lang_code)
   set par(justify:true,first-line-indent:(amount:10mm,all:true),leading:15.6pt,spacing:15.6pt)
-  set heading(numbering:"1.1")
+  set heading(numbering:"1.1.")
   show heading:set text(size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(sticky:true,above:20.7pt,below:15.6pt)
@@ -79,7 +79,7 @@
     if has(g("postal_address")){g("postal_address");parbreak()}
     field([Acknowledgments],s("acknowledgements"))
     heading(level:1,numbering:none,[Funding])
-    if has(s("funding")){s("funding")}else{[This research received no external funding.]}
+    if has(s("funding")){s("funding")}else if g("funding_status")=="none"{[This research received no external funding.]}
     field([Ethics],s("ethics-statement"))
     field([Data],s("data-availability"))
     field([Conflict of interest details],s("private-coi"))
@@ -145,14 +145,14 @@
     if part=="complete"{frontmatter();private-fields();pagebreak(weak:true)}
     frontmatter()
     if not meta.is_blind and part!="complete"{private-fields()}
-    field([Introduction],s("introduction"))
+    if has(s("introduction")) { heading(level: 1, [Introduction]); s("introduction") }
     s("body")
-    field([Conclusions],s("conclusion"))
+    if has(s("conclusion")) { heading(level: 1, [Conclusions]); s("conclusion") }
     heading(level:1,numbering:none,[Declarations])
     block(sticky:true,strong([Conflict of interest]))
-    if has(s("competing-interests")){s("competing-interests")}else{[The author(s) declare no conflict of interest.]}
+    if has(s("competing-interests")){s("competing-interests")}else if g("conflict_status")=="none"{[The author(s) declare no conflict of interest.]}
     block(sticky:true,strong([Use of generative AI]))
-    if has(s("ai-declaration")){s("ai-declaration")}else{[No generative AI tools were used in the preparation of this manuscript.]}
+    if has(s("ai-declaration")){s("ai-declaration")}else if g("ai_status")=="none"{[No generative AI tools were used in the preparation of this manuscript.]}
     bib-section([References])
     appendix()
     s("figures");s("tables");s("figure-legends")

@@ -1,0 +1,204 @@
+{
+  "id": "salud-mental-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Salud Mental – Original Article",
+    "zh": "《精神健康》原创研究论文投稿"
+  },
+  "description": {
+    "en": "Original research article manuscript for Salud Mental, with bilingual title and abstracts, APA 7 reference style, title page and cover letter exports.",
+    "zh": "适用于墨西哥《精神健康》原创研究投稿，支持双语题名摘要、APA 7引用、标题页及投稿信分件。"
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Salud Mental – Guidelines for Authors",
+    "url": "https://revistasaludmental.gob.mx/index.php/salud_mental/guidelines"
+  },
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translation of the article title.",
+        "zh": "论文的西语译题。"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "英文短题名"
+      },
+      "description": {
+        "en": "English short title of up to six words.",
+        "zh": "最多六个词的英文短题名。"
+      }
+    },
+    "short_title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish short title",
+        "zh": "西语短题名"
+      },
+      "description": {
+        "en": "Spanish short title of up to six words.",
+        "zh": "最多六个词的西语短题名。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Four to six Spanish keywords separated by commas.",
+        "zh": "4至6个西语关键词，逗号分隔。"
+      }
+    },
+    "corresponding_name": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author",
+        "zh": "通讯作者"
+      },
+      "description": {
+        "en": "Name of the corresponding author.",
+        "zh": "通讯作者姓名。"
+      }
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "en": "Postal address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Complete postal address of the corresponding author.",
+        "zh": "通讯作者完整邮政地址。"
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "en": "Phone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Telephone number including area code.",
+        "zh": "含区号的联系电话。"
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "en": "Funding",
+        "zh": "资助情况"
+      },
+      "default": "not-stated",
+      "options": [
+        "not-stated",
+        "none"
+      ],
+      "optionLabels": {
+        "not-stated": {
+          "en": "Declaration in manuscript",
+          "zh": "稿件中填写"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflicts of interest",
+        "zh": "利益冲突"
+      },
+      "default": "not-stated",
+      "options": [
+        "not-stated",
+        "none"
+      ],
+      "optionLabels": {
+        "not-stated": {
+          "en": "Declaration in manuscript",
+          "zh": "稿件中填写"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      },
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "body",
+    "conclusions",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "cover-letter",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "conflict-of-interest",
+      "acknowledgements",
+      "cover-letter",
+      "reviewer-suggestions"
+    ]
+  }
+}

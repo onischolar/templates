@@ -14,7 +14,7 @@
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+center)
   set text(font:latin-serif,lang:"en",size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(justify:false,first-line-indent:0pt,leading:8.7pt,spacing:8.7pt)
-  set heading(numbering:"1.1")
+  set heading(numbering:none)
   show heading:set text(weight:"bold",size:12pt)
   show heading:set block(above:20.7pt,below:8.7pt,sticky:true)
   show heading.where(level:2):set text(style:"italic")

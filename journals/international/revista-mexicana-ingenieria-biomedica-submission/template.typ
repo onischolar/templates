@@ -53,7 +53,6 @@
     if has(esp) and esp!=eng{block(width:100%,sticky:true,align(center,text(size:12pt,esp)))}
   }
   let field(label,body)=if has(body){block(width:100%,sticky:true,above:7pt,below:4pt,strong(label));body;parbreak()}
-  let statement(label,body)=field(label,if has(body){body}else{[Not applicable / No aplica]})
   let front()={
     set par(first-line-indent:0pt)
     title()
@@ -69,7 +68,7 @@
     let sk=if en{m("keywords_es")}else{m("keywords_list",default:()).join(", ")}
     if has(ek) or has(sk){block(width:100%)[#strong[Keywords: ] #ek.join(", ") #if has(sk){[(#sk)]}]}
   }
-  let titlepage()={
+  let titlepage(include-manuscript-fields:true)={
     set page(margin:(x:18mm,y:16mm),columns:1)
     set par(first-line-indent:0pt)
     block(width:100%,align(center,text(size:14pt,weight:"bold",[Revista Mexicana de Ingeniería Biomédica])))
@@ -78,14 +77,17 @@
     if not blind{
       field([2. Afiliaciones / Affiliations],table(columns:(auto,1fr),stroke:0.5pt,table.header([N.º],[Institución / Institution]),..orgs.enumerate().map(((i,u))=>(str(i+1),u)).flatten()))
       field([3. Autores / Authors],table(columns:(auto,1fr,auto,1fr,1fr,auto),stroke:0.5pt,table.header([N.º],[Nombre / Name],[Af.],[ORCID],[Email],[Corresp.]),..people.enumerate().map(((i,a))=>(str(i+1),a.name,unit(a).map(u=>str(orgs.position(v=>v==u)+1)).join(", "),a.at("orcid",default:""),a.at("email",default:""),if a.at("corresponding",default:false){[X]}else{[]})).flatten()))
-      field([4. Contribución de los autores (CRediT) / Author contributions],s("author-contributions"))
-      statement([Financiamiento / Funding],s("funding"))
-      statement([Agradecimientos / Acknowledgements],s("acknowledgements"))
+      if include-manuscript-fields{
+        field([4. Contribución de los autores (CRediT) / Author contributions],s("author-contributions"))
+        field([Financiamiento / Funding],s("funding"))
+        field([Agradecimientos / Acknowledgements],s("acknowledgements"))
+      }
     }
-    statement([Declaración ética / Ethics statement],s("ethics"))
-    statement([Conflicto de intereses / Conflict of interest],s("conflicts"))
-    statement([Disponibilidad de datos / Data availability],s("data-availability"))
-    statement([Uso de inteligencia artificial / Use of AI],s("ai-disclosure"))
+    field([Declaración ética / Ethics statement],s("ethics"))
+    field([Conflicto de intereses / Conflict of interest],s("conflicts"))
+    if include-manuscript-fields{
+      field([Disponibilidad de datos / Data availability],if blind{s("data-availability-blind")}else{s("data-availability")})
+    }
   }
   let record(f)=context{
     let p=oni-parts(f)
@@ -159,7 +161,7 @@
   else if mode=="cover-letter"{coverletter()}
   else if mode=="graphical-abstract"{title();s("graphical-abstract")}
   else{
-    if not has(s("body")) and not has(s("bibliography")) and not has(s("appendix")) and not ("cover-letter","graphical-abstract","funding","acknowledgements","author-contributions","ethics","conflicts","data-availability","ai-disclosure","tables","figures","conclusions").any(k=>has(s(k))){front();return}
+    if not has(s("body")) and not has(s("bibliography")) and not has(s("appendix")) and not ("cover-letter","graphical-abstract","funding","acknowledgements","author-contributions","ethics","conflicts","data-availability","data-availability-blind","ai-disclosure","tables","figures","conclusions").any(k=>has(s(k))){front();return}
     set page(columns:2)
     place(top,scope:"parent",float:true,front())
     {
@@ -178,11 +180,11 @@
     }
     if not blind{
       field([FUNDING],s("funding"))
-      if mode=="main"{
-        field([ACKNOWLEDGEMENTS],s("acknowledgements"))
-        field([AUTHOR CONTRIBUTIONS (CRediT)],s("author-contributions"))
-      }
+      field([ACKNOWLEDGEMENTS],s("acknowledgements"))
+      field([AUTHOR CONTRIBUTIONS (CRediT)],s("author-contributions"))
     }
+    field(tr([DISPONIBILIDAD DE DATOS],[DATA AVAILABILITY STATEMENT]),if blind{s("data-availability-blind")}else{s("data-availability")})
+    field(tr([DECLARACIÓN DE USO DE INTELIGENCIA ARTIFICIAL],[ARTIFICIAL INTELLIGENCE USE DISCLOSURE]),s("ai-disclosure"))
     if has(s("bibliography")){
       heading(numbering:none)[REFERENCES]
       render-bib(s("bibliography"),size:9pt,leading:1.35pt,entry-spacing:3pt,hanging-indent:18pt)
@@ -190,11 +192,11 @@
     appendix()
     if mode=="complete"{
       pagebreak(weak:true)
-      titlepage()
+      titlepage(include-manuscript-fields:false)
       if not blind and has(s("cover-letter")){pagebreak(weak:true);coverletter()}
       if has(s("graphical-abstract")){pagebreak(weak:true);field([Graphical abstract / Resumen gráfico],s("graphical-abstract"))}
     }else{
-      if not blind and (has(s("acknowledgements")) or has(s("author-contributions")) or has(s("funding")) or has(s("ethics")) or has(s("data-availability")) or has(s("conflicts")) or has(s("ai-disclosure"))){block(width:100%)[#tr([Las declaraciones y los datos de autoría se encuentran en la exportación Hoja de título.],[Author details and declarations are included in the Title page export.])]}
+      if has(s("ethics")) or has(s("conflicts")){block(width:100%)[#tr([Las declaraciones de ética y de conflictos de intereses están en la exportación Hoja de título.],[The ethics and conflict-of-interest statements are included in the Title page export.])]}
       if not blind and has(s("cover-letter")){block(width:100%,tr([La carta de postulación está en la exportación Carta.],[The cover letter is included in the Cover letter export.]))}
       if has(s("graphical-abstract")){block(width:100%)[#tr([El resumen gráfico está disponible en la exportación Resumen gráfico.],[The graphical abstract is available in the Graphical abstract export.])]}
     }

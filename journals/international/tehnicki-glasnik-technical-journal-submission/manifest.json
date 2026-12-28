@@ -1,0 +1,91 @@
+{
+  "id": "tehnicki-glasnik-technical-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/tehnicki-glasnik-technical-journal-submission/tg.csl",
+  "name": {
+    "zh": "《技术学刊》投稿论文",
+    "en": "Tehnički glasnik / Technical Journal — Manuscript"
+  },
+  "description": {
+    "zh": "适用于克罗地亚《Tehnički glasnik / Technical Journal》技术科学研究、述评与专业论文。",
+    "en": "For original research, preliminary communications, reviews and professional papers submitted to Tehnički glasnik / Technical Journal."
+  },
+  "reference": {
+    "label": "Technical Journal — Instructions for Authors (2026)",
+    "url": "https://hrcak.srce.hr/upute/upute_autorima_Tehni%C4%8Dki_glasnik.pdf"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Paper categorization selected for submission.",
+      "setup": true,
+      "options": [
+        "Original scientific paper",
+        "Preliminary communication",
+        "Subject review",
+        "Professional paper"
+      ],
+      "default": "Original scientific paper"
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": "Running title used in the page header.",
+      "setup": false
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Date assigned by the editorial office.",
+      "setup": false
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": "Date assigned by the editorial office.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "ethics-statement",
+    "author-note",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

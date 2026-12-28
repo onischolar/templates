@@ -124,44 +124,46 @@
   }
   let fore(t)={centerline(strong(t));v(8pt)}
   let has-body=has(s("body")) or has(s("appendix")) or has(s("bibliography"))
-  if has-body{
-    next()
-    counter(page).update(1)
-    set page(numbering:"i",number-align:bottom+center)
-    fore(tr([ÍNDICE DE CONTENIDOS],[TABLE OF CONTENTS]))
-    {
-      set par(first-line-indent:0pt,leading:lead,spacing:3pt)
-      outline(title:none,depth:5,indent:1em)
-    }
-    context if query(figure.where(kind:table)).any(f=>f.caption!=none){
-      next()
-      fore(tr([ÍNDICE DE TABLAS],[LIST OF TABLES]))
-      set par(first-line-indent:0pt,leading:lead,spacing:3pt)
-      outline(title:none,target:figure.where(kind:table))
-    }
-    context if query(figure.where(kind:image,outlined:true)).any(f=>f.caption!=none){
-      next()
-      fore(tr([ÍNDICE DE FIGURAS],[LIST OF FIGURES]))
-      set par(first-line-indent:0pt,leading:lead,spacing:3pt)
-      outline(title:none,target:figure.where(kind:image,outlined:true))
-    }
-  }
-  if has(s("abbreviations")){next();fore(tr([ÍNDICE DE ABREVIATURAS],[LIST OF ABBREVIATIONS]));s("abbreviations")}
   let es-ab=if en{s("abstract-es")}else{s("abstract")}
   let en-ab=if en{s("abstract")}else{s("abstract-en")}
   let es-keys=if en{m("keywords_es")}else{m("keywords_list",default:()).join(", ")}
   let en-keys=if en{m("keywords_list",default:())}else{m("keywords_en_list",default:())}
-  if has(es-ab) or has(es-keys){
+  if has-body or has(s("abbreviations")) or has(es-ab) or has(es-keys) or has(en-ab) or has(en-keys){
     next()
-    fore([RESUMEN])
-    es-ab
-    if has(es-keys){block(width:100%)[#strong[Palabras clave:] #es-keys]}
-  }
-  if has(en-ab) or has(en-keys){
-    next()
-    fore([ABSTRACT])
-    if has(en-ab){text(lang:"en",en-ab)}
-    if has(en-keys){block(width:100%)[#strong[Keywords:] #en-keys.join(", ")]}
+    counter(page).update(1)
+    set page(numbering:"i",number-align:bottom+center)
+    if has-body{
+      fore(tr([ÍNDICE DE CONTENIDOS],[TABLE OF CONTENTS]))
+      {
+        set par(first-line-indent:0pt,leading:lead,spacing:3pt)
+        outline(title:none,depth:5,indent:1em)
+      }
+      context if query(figure.where(kind:table)).any(f=>f.caption!=none){
+        next()
+        fore(tr([ÍNDICE DE TABLAS],[LIST OF TABLES]))
+        set par(first-line-indent:0pt,leading:lead,spacing:3pt)
+        outline(title:none,target:figure.where(kind:table))
+      }
+      context if query(figure.where(kind:image,outlined:true)).any(f=>f.caption!=none){
+        next()
+        fore(tr([ÍNDICE DE FIGURAS],[LIST OF FIGURES]))
+        set par(first-line-indent:0pt,leading:lead,spacing:3pt)
+        outline(title:none,target:figure.where(kind:image,outlined:true))
+      }
+    }
+    if has(s("abbreviations")){next();fore(tr([ÍNDICE DE ABREVIATURAS],[LIST OF ABBREVIATIONS]));s("abbreviations")}
+    if has(es-ab) or has(es-keys){
+      next()
+      fore([RESUMEN])
+      es-ab
+      if has(es-keys){block(width:100%)[#strong[Palabras clave:] #es-keys]}
+    }
+    if has(en-ab) or has(en-keys){
+      next()
+      fore([ABSTRACT])
+      if has(en-ab){text(lang:"en",en-ab)}
+      if has(en-keys){block(width:100%)[#strong[Keywords:] #en-keys.join(", ")]}
+    }
   }
   if has-body{
     next()
@@ -170,7 +172,7 @@
     counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0)
     counter(math.equation).update(0)
-    set heading(numbering:"1.1.-",supplement:tr([Capítulo],[Chapter]))
+    set heading(numbering:"1.1.",supplement:tr([Capítulo],[Chapter]))
     show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)).or(heading.where(level:4)):set par(first-line-indent:0pt,justify:false)
     show heading:set text(size:pts,weight:"bold")
     show heading.where(level:3):set block(width:100%,sticky:true,above:step,below:step)

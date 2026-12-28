@@ -1,0 +1,81 @@
+{
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  },
+  "id": "icsv-congress-paper",
+  "name": {
+    "zh": "国际声与振动大会（ICSV）论文",
+    "en": "International Congress on Sound and Vibration (ICSV) Paper"
+  },
+  "description": {
+    "zh": "适用于国际声与振动大会（ICSV）会议全文论文。",
+    "en": "Full papers for the International Congress on Sound and Vibration (ICSV)."
+  },
+  "reference": {
+    "label": "ICSV33 — Full Paper Submission and official Word template (2027)",
+    "url": "https://icsv33.org/index.php?va=viewpage&vaid=497"
+  },
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/icsv-congress-paper/references.csl",
+  "params": {
+    "conference_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Congress name"
+      },
+      "description": "Congress abbreviation and full name, as shown in the current congress header.",
+      "default": "International Congress on Sound and Vibration",
+      "setup": true
+    },
+    "conference_details": {
+      "type": "string",
+      "label": {
+        "zh": "会议日期地点",
+        "en": "Congress date and location"
+      },
+      "description": "City, country and dates for current congress."
+    },
+    "presenting_author": {
+      "type": "number",
+      "label": {
+        "zh": "报告作者序号",
+        "en": "Presenting author number"
+      },
+      "description": "Author number whose email is printed, e.g. 1.",
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "supplementary"
+  ]
+}

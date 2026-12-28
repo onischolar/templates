@@ -3,7 +3,17 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults.with(continued: ("(continua)", "(continuação)", "(conclusão)"), repeat-caption: true, table-align: center)
   show: oni-figures.with(layout: part => {
-    if part.kind != image { oni-figure-layout(part) }
+    if part.kind != image {
+      let captions = { part.words; part.captions }
+      if part.above { captions; part.body } else { part.body; captions }
+      if part.note != none {
+        block(above: 0.35em, {
+          set par(first-line-indent: 0pt, leading: 1.65pt, spacing: 1.65pt)
+          align(left, text(size: 11pt, part.note))
+        })
+      }
+      part.footnotes
+    }
     else {
       layout(size => context {
         let w = calc.min(size.width, measure(part.body, width: size.width).width)
@@ -283,10 +293,10 @@
   show figure.where(kind: "quadro"): set figure(supplement: [Quadro])
   show figure.where(kind: "quadro"): set table(stroke: .5pt)
   show figure: set figure.caption(position: top, separator: [ – ])
-  show figure.caption: set text(size: 11pt)
+  show figure.caption: set text(size: 12pt)
   show figure: set align(center)
   show figure.caption: set align(left)
-  show figure.caption: set par(first-line-indent: 0pt, leading: 1.65pt, justify: false)
+  show figure.caption: set par(first-line-indent: 0pt, leading: 1.8pt, justify: false)
   show figure: set block(above: lead, below: lead)
   set table(align: left + top)
   show table.cell: set par(first-line-indent: 0pt, leading: 2pt, justify: false)

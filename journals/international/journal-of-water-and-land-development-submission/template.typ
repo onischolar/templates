@@ -8,7 +8,7 @@
   let au=meta.authors
   let local=meta.lang_code=="en"
   let T(en,l)=if local{l}else{en}
-  let F=T("Figure","Figure")
+  let F=[Fig.]
   let TB=T("Table","Table")
   set document(title:meta.title,author:if meta.is_blind{()}else{au.map(a=>a.name)})
   set page(paper:"a4",margin:25mm,numbering:none)
@@ -34,6 +34,11 @@
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:8.7pt)
   show figure.caption:set block(width:100%,sticky:true,above:5pt,below:5pt)
   show figure.caption:set align(left)
+  show figure.caption: it => context {
+    if it.kind in (image, table) and it.numbering != none {
+      block(width: 100%, sticky: it.kind == table, align(left, [#strong[#it.supplement #it.counter.display(it.numbering).] #it.body]))
+    } else { it }
+  }
   set table(align:left+top)
   show table:set par(first-line-indent:0pt,leading:4pt,justify:false)
   show footnote.entry:set text(size:10pt)

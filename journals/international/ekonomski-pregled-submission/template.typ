@@ -14,7 +14,14 @@
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:right+bottom)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,top-edge:1em,bottom-edge:0pt,lang:meta.lang_code)
   set par(justify:true,first-line-indent:(amount:0pt,all:true),leading:8.7pt,spacing:8.7pt)
-  set heading(numbering:"1.1")
+  let chapter-number(..nums) = [#numbering("1.1", ..nums.pos()).]
+  set heading(numbering: chapter-number)
+  show heading.where(level: 1, numbering: chapter-number): it => context {
+    block(width: 100%, sticky: true, above: 15pt, below: 8.7pt, {
+      set text(size: 12pt, weight: "bold")
+      [#numbering(it.numbering, ..counter(heading).at(it.location())) #upper(it.body)]
+    })
+  }
   show heading:set text(size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(sticky:true,above:15pt,below:8.7pt)
@@ -99,9 +106,9 @@
   if has(s("abstract-other")){field(T("Sažetak","Abstract"),s("abstract-other"))}
   if has(g("keywords_other")){parbreak();[*#T("Ključne riječi","Keywords"):* #g("keywords_other")]}
   capture({
-    field(T("Introduction","Uvod"),s("introduction"))
+    if has(s("introduction")) { heading(level: 1, T("Introduction", "Uvod")); s("introduction") }
     s("body")
-    field(T("Conclusions","Zaključak"),s("conclusion"))
+    if has(s("conclusion")) { heading(level: 1, T("Conclusions", "Zaključak")); s("conclusion") }
     if not meta.is_blind{
       field(T("Acknowledgements","Zahvale"),s("acknowledgements"))
       field(T("Funding","Financiranje"),s("funding"))

@@ -176,7 +176,7 @@
       if has("abstract") { s("abstract") }
       if meta.keywords != "" {
         v(20.7pt)
-        [*Palavras-chave:* #meta.keywords_list.join("; ").]
+        [*Palavras-chave:* #meta.keywords_list.join(". ").]
       }
     }
     recto()
@@ -190,7 +190,7 @@
       if has("abstract-en") { s("abstract-en") }
       if val("keywords_en") != "" {
         v(20.7pt)
-        [*Keywords:* #meta.keywords_en_list.join("; ").]
+        [*Keywords:* #meta.keywords_en_list.join(". ").]
       }
     }
     recto()
@@ -198,22 +198,22 @@
   if has("abstract-es") or val("keywords_es") != "" {
     page-title([RESUMEN])
     set text(lang: "es")
-    set par(first-line-indent: 0pt, leading: lead, spacing: lead)
+    set par(first-line-indent: 0pt, leading: single, spacing: single)
     if has("abstract-es") { s("abstract-es") }
     if val("keywords_es") != "" {
       v(12pt)
-      [*Palabras clave:* #val("keywords_es").trim(".").]
+      [*Palabras clave:* #val("keywords_es").trim(".").replace("; ", ". ").replace(";", ". ").]
     }
     recto()
   }
   if has("abstract-fr") or val("keywords_fr") != "" {
     page-title([RÉSUMÉ])
     set text(lang: "fr")
-    set par(first-line-indent: 0pt, leading: lead, spacing: lead)
+    set par(first-line-indent: 0pt, leading: single, spacing: single)
     if has("abstract-fr") { s("abstract-fr") }
     if val("keywords_fr") != "" {
       v(12pt)
-      [*Mots-clés :* #val("keywords_fr").trim(".").]
+      [*Mots-clés :* #val("keywords_fr").trim(".").replace("; ", ". ").replace(";", ". ").]
     }
     recto()
   }
@@ -296,7 +296,7 @@
   show figure.where(kind: "quadro"): set figure(supplement: [Quadro])
   show figure.where(kind: "quadro"): set table(stroke: .5pt)
   show figure: set figure.caption(position: top, separator: [ – ])
-  show figure.caption: set text(size: 12pt)
+  show figure.caption: set text(size: 10pt)
   show figure: set align(center)
   show figure.caption: set align(left)
   show figure.caption: set par(first-line-indent: 0pt, leading: 1.5pt, justify: false)
