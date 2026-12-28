@@ -7,6 +7,13 @@
   let s(k) = slots.at(k, default: none)
   let g(k, d: "") = meta.at(k, default: d)
   let lang = meta.lang_code
+  let primary-abstract = {
+    let primary = s("abstract")
+    let explicit = s("abstract-" + lang)
+    if has(primary) and has(explicit) and primary != explicit { primary; parbreak(); explicit }
+    else if has(primary) { primary }
+    else { explicit }
+  }
   let tr(pt, en, es) = if lang == "en" { en } else if lang == "es" { es } else { pt }
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
@@ -132,9 +139,9 @@
   }
   title-sheet()
   let second = if lang == "en" { "pt" } else { "en" }
-  if has(s("abstract")) or has(meta.keywords_list) or has(s("abstract-" + second)) or has(g("keywords_" + second)) {
+  if has(primary-abstract) or has(meta.keywords_list) or has(s("abstract-" + second)) or has(g("keywords_" + second)) {
     pagebreak(weak: true)
-    abs(lang, s("abstract"), meta.keywords_list.join("; "))
+    abs(lang, primary-abstract, meta.keywords_list.join("; "))
     abs(second, s("abstract-" + second), g("keywords_" + second))
   }
   collect-art({

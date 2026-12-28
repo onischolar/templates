@@ -112,9 +112,80 @@
       block(width: 100%, above: 9pt, [*Keywords:* #meta.keywords_list.join("; ")])
     }
   }
+  let appendices(visible:true)=if has(s("appendix")) { context {
+    let saved-headings = counter(heading).get()
+    let saved-images = counter(figure.where(kind: image)).get().first()
+    let saved-tables = counter(figure.where(kind: table)).get().first()
+    let saved-equations = counter(math.equation).get().first()
+    let ap = s("appendix")
+    let pieces = ap.at("children", default: (ap,))
+    let starts = range(pieces.len()).filter(i => pieces.at(i).func() == heading and pieces.at(i).at("depth", default: 1) == 1)
+    for i in range(calc.max(1, starts.len())) {
+      let letter = numbering("A", i + 1)
+      let first = if i == 0 { 0 } else { starts.at(i) }
+      let last = starts.at(i + 1, default: pieces.len())
+      counter(heading).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(figure.where(kind: image)).update(0)
+      counter(math.equation).update(0)
+      {
+        set heading(supplement: [Appendix], numbering: (..n) => if n.pos().len() == 1 { letter } else { letter + "." + n.pos().slice(1).map(str).join(".") })
+        show heading.where(level: 1): h => if visible{block(width: 100%, sticky: true, strong([Appendix #letter. #if h.body != [Appendix] {h.body}]))}
+        show figure.where(kind: table): set figure(numbering: n => numbering("A.1", i + 1, n))
+        show figure.where(kind: image): set figure(numbering: n => numbering("A.1", i + 1, n))
+        set math.equation(numbering: n => [(#numbering("A.1", i + 1, n))])
+        if starts.len() == 0 { heading(level: 1, [Appendix]) }
+        pieces.slice(first, last).join()
+      }
+    }
+    counter(figure.where(kind: image)).update(saved-images)
+    counter(figure.where(kind: table)).update(saved-tables)
+    counter(math.equation).update(saved-equations)
+    counter(heading).update(saved-headings)
+  } }
+  let art-data(f)=context{
+    let p=oni-parts(f)
+    let data=if p==none{(body:f.body,title:if f.caption==none{none}else{f.caption.body},translated:none,note:none,footnotes:none)}else{p}
+    pdf.artifact([#metadata((number:if f.numbering!=none{numbering(f.numbering,f.counter.at(f.location()).first())}else{none},body:data.body,title:data.title,translated:data.translated,note:data.note,footnotes:data.footnotes))<figure-proof>])
+  }
+  let figure-proof()={
+    set footnote.entry(separator:none)
+    {
+      show figure:f=>if f.kind==image{art-data(f)}
+      show table:none
+      show selector(text).or(raw).or(quote):none
+      show heading:none
+      show ref:none
+      show math.equation:none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+      show list:none
+      show enum:none
+      show parbreak:none
+      pdf.artifact({
+        for k in ("introduction","methods","results","body","discussion","conclusions","ethics","data-availability","ai-disclosure"){s(k)}
+        if named{
+          for k in ("acknowledgements","funding","competing-interests","conflict-of-interest","author-contributions","credit"){s(k)}
+        }
+        appendices(visible:false)
+        s("tables")
+        s("figures")
+      })
+    }
+    context for (i,item) in query(<figure-proof>).map(m=>m.value).enumerate(){
+      if i>0{pagebreak(weak:true)}
+      align(center,item.body)
+      if item.number!=none{block(width:100%,above:5pt,align(left,[Fig. #item.number. #if item.title!=none{item.title}]))}
+      else if item.title!=none{item.title}
+      if item.translated!=none{block(item.translated)}
+      if item.note!=none{block(item.note)}
+      if item.footnotes!=none{item.footnotes}
+    }
+    section("figure-legends",[Figure legends])
+  }
+  show footnote.entry:e=>context if mode!="figures-file" or not query(<source-note>).any(m=>m.value==e.note.location()){e}
   if mode == "figures-file" {
-    section("figures", [Figures])
-    section("figure-legends", [Figure legends])
+    set par.line(numbering:none)
+    figure-proof()
   } else {
     if mode == "complete" {
       [*Original Article*]
@@ -150,37 +221,7 @@
     section("author-contributions", [Author contributions])
     section("credit", [CRediT authorship contribution statement])
   }
-  if has(s("appendix")) { context {
-    let saved-headings = counter(heading).get()
-    let saved-images = counter(figure.where(kind: image)).get().first()
-    let saved-tables = counter(figure.where(kind: table)).get().first()
-    let saved-equations = counter(math.equation).get().first()
-    let ap = s("appendix")
-    let pieces = ap.at("children", default: (ap,))
-    let starts = range(pieces.len()).filter(i => pieces.at(i).func() == heading and pieces.at(i).at("depth", default: 1) == 1)
-    for i in range(calc.max(1, starts.len())) {
-      let letter = numbering("A", i + 1)
-      let first = if i == 0 { 0 } else { starts.at(i) }
-      let last = starts.at(i + 1, default: pieces.len())
-      counter(heading).update(0)
-      counter(figure.where(kind: table)).update(0)
-      counter(figure.where(kind: image)).update(0)
-      counter(math.equation).update(0)
-      {
-        set heading(supplement: [Appendix], numbering: (..n) => if n.pos().len() == 1 { letter } else { letter + "." + n.pos().slice(1).map(str).join(".") })
-        show heading.where(level: 1): h => block(width: 100%, sticky: true, strong([Appendix #letter. #if h.body != [Appendix] {h.body}]))
-        show figure.where(kind: table): set figure(numbering: n => numbering("A.1", i + 1, n))
-        show figure.where(kind: image): set figure(numbering: n => numbering("A.1", i + 1, n))
-        set math.equation(numbering: n => [(#numbering("A.1", i + 1, n))])
-        if starts.len() == 0 { heading(level: 1, [Appendix]) }
-        pieces.slice(first, last).join()
-      }
-    }
-    counter(figure.where(kind: image)).update(saved-images)
-    counter(figure.where(kind: table)).update(saved-tables)
-    counter(math.equation).update(saved-equations)
-    counter(heading).update(saved-headings)
-  } }
+  appendices()
   if has(s("bibliography")) or has(s("bib_manual")) {
     heading(numbering: none)[References]
     if has(s("bibliography")) {

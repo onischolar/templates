@@ -76,12 +76,13 @@
     }
   }
   let abstracts()={
-    let groups=(([Background],"abstract-background"),([Methods],"abstract-methods"),([Results],"abstract-results"),([Conclusions],"abstract-conclusion"))
-    if has(s("abstract")) or groups.any(v=>has(s(v.last()))){
+    let objective=(s("abstract-background"),s("abstract-objective")).filter(has).join([ ])
+    let conclusion=(s("abstract-conclusion"),s("abstract-conclusions")).filter(has).join([ ])
+    let groups=(([Background],objective),([Methods],s("abstract-methods")),([Results],s("abstract-results")),([Conclusions],conclusion))
+    if has(s("abstract")) or groups.any(v=>has(v.last())){
       heading(numbering:none,[Abstract])
       if has(s("abstract")){s("abstract");parbreak()}
-      for (label,key) in groups{pair(label,if key=="abstract-background"{[#s(key) #s("abstract-objective")]}else{s(key)})}
-      if has(s("abstract-conclusions")) and not has(s("abstract-conclusion")){pair([Conclusion],s("abstract-conclusions"))}
+      for (label,value) in groups{pair(label,value)}
     }
     if meta.keywords_list.len()>0{pair([Keywords],meta.keywords_list.join(", "))}
   }
@@ -147,7 +148,7 @@
         }
       }
     }
-    if mode=="complete"{field([Supplementary material],s("supplementary"));field([Supplementary references],s("supplementary-references"))}
+    if mode in ("complete","supplement"){field([Supplementary material],s("supplementary"));field([Supplementary references],s("supplementary-references"))}
   }
   let paragraphs(c,art:false)=if not has(c){()}else{c.at("children",default:(c,)).fold(([],),(out,el)=>if el.func()==parbreak {out+([],)} else if art and ((el.has("child") and el.child.func()==(context none).func()) or el.func() in (figure,table)){out.slice(0,-1)+(out.last()+el,[],)} else {out.slice(0,-1)+(out.last()+el,)}).filter(c=>c!=[])}
   let references(c)={
@@ -232,7 +233,7 @@
       field([Cover letter],s("cover-letter"))
     }
   }
-  else if mode=="supplement"{title-line();field([Supplementary material],s("supplementary"));field([Supplementary references],s("supplementary-references"));refs()}
+  else if mode=="supplement"{title-line();supplementary();refs()}
   else if mode=="graphical-abstract"{title-line();s("graphical-abstract")}
   else if mode in ("artwork","tables"){capture(place-art(narrative()),source-only:true);replay(kind:if mode=="tables"{table}else{image})}
   else{

@@ -86,10 +86,64 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:18pt,gap:5pt)
-  if mode == "figures-file" {
-    part("figures","Figures")
-  } else if mode == "tables-file" {
-    part("tables","Tables")
+  let main-tables(content) = {
+    if not is-main { content; return }
+    show figure.where(kind:table): set figure(alt: "Caption for a separately supplied table; the table grid is intentionally omitted.")
+    show figure.where(kind:table): it => context {
+      let parts=oni-parts(it)
+      if parts==none { it } else {
+        block(width:100%,above:8pt,below:8pt,{
+          set align(left)
+          if parts.number!=none { parts.number }
+          if parts.title!=none {
+            if parts.number!=none { [. ] }
+            parts.title
+          } else { [ (table supplied separately)] }
+        })
+        if parts.note!=none { parts.note }
+        parts.footnotes
+        oni-export-notice("The editable table is supplied separately. Use the Separate tables export to review it.", "可编辑表格需另外提交。请从独立表格导出核对。", "可編輯表格須另外提交。請從獨立表格匯出核對。")
+      }
+    }
+    show table: t => pdf.artifact([Unnumbered table — see Separate tables for the complete table.])
+    content
+  }
+  let art-kind = if mode == "tables-file" { table } else { image }
+  set footnote.entry(separator: none) if mode in ("figures-file", "tables-file")
+  show footnote.entry: e => context if mode not in ("figures-file", "tables-file") or not query(<proof-source-note>).any(m => m.value == e.note.location()) { e }
+  let art-proof() = {
+    {
+      show figure.where(kind: image).or(figure.where(kind: table)): f => context {
+        let p = oni-parts(f)
+        if f.kind == art-kind {
+          pdf.artifact([#metadata((n: if f.numbering == none { none } else { numbering(f.numbering, ..f.counter.at(f.location())) }, supplement: f.supplement, body: if p == none { f.body } else { p.body }, title: if p == none { if f.caption == none { none } else { f.caption.body } } else { p.title }, translated: if p == none { none } else { p.translated }, note: if p == none { none } else { p.note }, footnotes: if p == none { none } else { p.footnotes }))<proof-art>])
+        }
+      }
+      show image: it => if art-kind == image { pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-art>]) }
+      show table: it => if art-kind == table { pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-art>]) }
+      show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+      show footnote: f => context { pdf.artifact([#metadata(f.location())<proof-source-note>]) }
+      pdf.artifact(for k in ("funding", "competing-interests", "acknowledgements", "abstract", "abstract-objective", "abstract-methods", "abstract-results", "abstract-conclusions", "introduction", "methods", "results", "body", "discussion", "data-availability", "ethics", "figure-legends", "tables", "figures") { if has(k) and (named or k not in ("acknowledgements", "author-contributions", "competing-interests", "funding", "prior-presentations")) { slot(k) } })
+    }
+    context {
+      let items = query(<proof-art>).map(m => m.value)
+      if items.len() > 0 { heading(numbering: none, if art-kind == image { [Figures] } else { [Tables] }) }
+      for item in items {
+        let cap = if item.n != none or item.title != none { block(width: 100%, sticky: art-kind == table, above: 5pt, below: 5pt, [#if item.n != none { [#item.supplement #item.n. ] }#item.title]) }
+        if art-kind == table { cap }
+        if art-kind == image { align(center,item.body) } else { item.body }
+        if art-kind == image { cap }
+        for c in (item.translated,item.note) { if c != none { block(width: 100%, c) } }
+        item.footnotes
+        parbreak()
+      }
+      if items.len() == 0 and (art-kind == table or not has("figure-legends")) { [No #if art-kind == table { [tables] } else { [figures] } are present in the main manuscript.] }
+    }
+    if art-kind == image { {show figure.where(kind: image).or(figure.where(kind: table), table, image): none; part("figure-legends", "Figure legends")} }
+    if has("appendix") { [Appendix material remains in the complete checking copy or supplementary material export, as applicable.] }
+  }
+  if mode in ("figures-file", "tables-file") {
+    art-proof()
   } else if mode == "supplement" {
     if meta.title != "" { block(below:12pt,text(size:14pt,weight:"bold",meta.title)) }
     part("appendix","Supplementary material")
@@ -150,6 +204,7 @@
   }
   if meta.keywords_list.len()>0 { [*Keywords:* #meta.keywords_list.join(", ")]; parbreak() }
   if has-abstract and has-body { pagebreak(weak:true) }
+  main-tables({
   part("introduction","Introduction")
   part("methods","Methods")
   part("results","Results")
@@ -157,6 +212,7 @@
   part("discussion","Discussion")
   part("data-availability","Availability of data and materials")
   part("ethics","Ethics approval and consent to participate")
+  })
   if has("bibliography") {
     pagebreak(weak:true)
 
@@ -164,24 +220,7 @@
     render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
   }
   if has("figure-legends") { pagebreak(weak:true); part("figure-legends","Figure legends") }
-  if is-main {
-    show figure.where(kind:table): set figure(alt: "Caption for a separately supplied table; the table grid is intentionally omitted.")
-    show figure.where(kind:table): it => context {
-      let parts=oni-parts(it)
-      if parts==none { it } else {
-        block(width:100%,above:8pt,below:8pt,{
-          set align(left)
-          if parts.number!=none { parts.number }
-          if parts.title!=none {
-            if parts.number!=none { [. ] }
-            parts.title
-          } else { [ (table supplied separately)] }
-        })
-        if parts.note!=none { parts.note }
-      }
-    }
-    part("tables","Captions for separate tables")
-  } else { part("tables","Tables") }
+  main-tables(part("tables",if is-main { "Captions for separate tables" } else { "Tables" }))
   part("figures",if is-main { "Figure legends for separate images" } else { "Figures" })
   if has("appendix") { pagebreak(weak:true); part("appendix","Supplementary material") }
   }

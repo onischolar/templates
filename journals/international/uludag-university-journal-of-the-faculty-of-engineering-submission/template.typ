@@ -42,7 +42,7 @@
   }
   set heading(numbering:"1.1.")
   let abs(title,a,klabel,k)=if has(a) or has(k){
-    block(width:100%,above:11.5pt,below:11.5pt,{
+    block(width:100%,inset:(x:5mm),above:11.5pt,below:11.5pt,{
       set text(size:10pt,top-edge:10pt)
       set par(first-line-indent:0pt,leading:1.5pt,spacing:11.5pt,justify:true)
       if has(a){[#strong(title) #a];parbreak()}

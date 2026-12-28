@@ -132,18 +132,10 @@
     let selected=rows("table_rules",num(f)).map(x=>x.last())
     // One native table; custom header and extra statistical separators only for a simple rectangular header.
     if selected.len()>0{
-      show table:tab=>{
-        let head=tab.children.at(0,default:none)
-        let cells=tab.children
-        if head!=none and head.func()==table.header and not cells.any(v=>v.func()==table.hline){
-          let n=head.children.len();let mid=()
-          for (j,c) in cells.slice(1).enumerate(){
-            if n>0 and calc.rem(j,n)==0 and str(calc.floor(j/n)+1) in selected{mid.push(table.hline(stroke:.45pt))}
-            mid.push(c)
-          }
-          table(columns:tab.columns,align:left+top,table.header(..head.children),..mid,table.hline(stroke:.8pt))
-        }else{tab}
-      }
+      show table:set table(stroke:(_,y)=>{
+        if y==0{(top:.8pt,bottom:.45pt)}
+        else if str(y) in selected{(top:.45pt)}
+      })
       block(width:100%,breakable:true,core)
     }else{block(width:100%,breakable:true,core)}
   }

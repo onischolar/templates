@@ -6,7 +6,7 @@
   let get(k, default: "") = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(x) = x not in (none, "", [], [ ])
-  let mode = get("output_part", default: "abstract")
+  let mode = get("output_part", default: "proof")
   let kind = get("session_type", default: "poster")
   let named = mode == "proof" and not meta.is_blind
   let authors = if named { meta.authors } else { () }
@@ -161,7 +161,7 @@
     slot("tables")
     appendices()
     if has(slot("bibliography")) or has(slot("bib_manual")) {
-      heading(numbering: none)[References]
+      heading(numbering: none)[References (complete checking copy)]
       if has(slot("bibliography")) { render-bib(slot("bibliography"), size: 12pt, leading: lead, entry-spacing: lead, hanging-indent: .5in) }
       else { slot("bib_manual") }
     }

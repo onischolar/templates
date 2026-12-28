@@ -104,7 +104,8 @@
     if has("research-context"){
       set heading(offset:1)
       part("research-context")
-    } else if structured-context {
+    }
+    if structured-context {
       heading(level:2,tr([Angaben zu ethischen und/oder rechtlichen Aspekten des Vorhabens],[Ethical and/or legal aspects of the project]))
       heading(level:3,tr([Allgemeine ethische Aspekte und Verpflichtungen],[General ethical aspects and obligations]))
       if has("ethics") {part("ethics")}
@@ -148,7 +149,8 @@
     if has("requested-modules"){
       set heading(offset:1)
       part("requested-modules")
-    } else if structured-modules {
+    }
+    if structured-modules {
       heading(level:2,tr([Basismodul],[Basic Module]))
       heading(level:3,tr([Personalmittel],[Funding for Staff]))
       if has("staff") {part("staff")}

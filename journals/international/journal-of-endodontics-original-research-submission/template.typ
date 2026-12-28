@@ -129,6 +129,48 @@
       section("credit", [CRediT authorship contribution statement])
     }
   }
+  let collect-parts() = {
+    show figure: f => context {
+      if f.kind in (image, table) {
+        let p = oni-parts(f)
+        let n = counter(figure.where(kind: f.kind)).at(f.location()).first()
+        let nr = if f.numbering == none {none} else {numbering(f.numbering, n)}
+        pdf.artifact([#metadata((kind:f.kind, nr:nr,
+          body:if p==none{f.body}else{p.body},
+          title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},
+          translated:if p==none{none}else{p.translated},
+          note:if p==none{none}else{p.note}))<separate-object>])
+      }
+    }
+    show table: t => pdf.artifact([#metadata((kind:table,nr:none,body:t,title:none,translated:none,note:none))<separate-object>])
+    show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation): none
+    show footnote: f => context {pdf.artifact([#metadata(f.location())<separate-note>])}
+    show selector(list).or(enum).or(parbreak): none
+    pdf.artifact({
+      for k in ("introduction", "methods", "results", "body", "discussion", "conclusions", "tables", "figures") {
+        if has(s(k)){s(k)}
+      }
+    })
+  }
+  let export-parts(kind, legends:false) = {
+    collect-parts()
+    context {
+      for p in query(<separate-object>).map(x=>x.value).filter(p=>p.kind==kind) {
+        let cap=if p.nr!=none or p.title!=none {
+          [#if p.nr!=none {if p.kind==table {[Table]}else{[Figure]};[ #p.nr.]} #if p.title!=none {p.title}]
+        } else {none}
+        if legends {
+          if cap!=none {block(width:100%,above:8pt,below:8pt,cap)}
+        } else if p.kind==table {
+          if cap!=none{block(width:100%,sticky:true,above:8pt,below:5pt,cap)}
+          p.body
+        }
+        else {figure(p.body,kind:p.kind,numbering:none,supplement:[],caption:cap,outlined:false)}
+        if p.translated!=none{p.translated}
+        if p.note!=none{p.note}
+      }
+    }
+  }
   if mode == "cover-letter" {
     title-line()
     cover()
@@ -143,7 +185,8 @@
     }
     if supplement-present { refs(header: not has(s("supplementary-references"))) }
   } else if mode == "figures-file" {
-    section("figures", [Figures])
+    heading(numbering:none)[Figures]
+    export-parts(image)
     section("figure-legends", [Figure legends])
   } else {
     title-page()

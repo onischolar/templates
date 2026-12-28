@@ -1,0 +1,86 @@
+{
+  "id": "aas-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国天文学会（AAS）冬夏季会议研究摘要",
+    "en": "American Astronomical Society Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国天文学会冬季及夏季会议在线研究摘要。",
+    "en": "Research abstract for the American Astronomical Society winter and summer meetings."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "the-astrophysical-journal",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "AAS Meeting Sessions and Abstract Rules",
+    "url": "https://aas.org/meetings/aas-meeting-sessions-content"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "会议主题",
+        "en": "Topic"
+      },
+      "description": "Topic or session title selected in the submission form."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告类型",
+        "en": "Presentation type"
+      },
+      "description": "For example, contributed oral, iPoster or invited."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Name of the presenting author."
+    },
+    "sponsor": {
+      "type": "string",
+      "label": {
+        "zh": "推荐会员",
+        "en": "Sponsor"
+      },
+      "description": "Name of the active AAS member, if required."
+    },
+    "category": {
+      "type": "string",
+      "label": {
+        "zh": "研究分类",
+        "en": "Category"
+      },
+      "description": "Research category or UAT topic."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "competing-interests",
+    "competing-interests-blind",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "sponsor",
+      "presenter"
+    ]
+  }
+}

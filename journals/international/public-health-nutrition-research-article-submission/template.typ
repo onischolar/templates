@@ -41,28 +41,22 @@
   show math.equation.where(block: true): set block(above: 10pt, below: 10pt)
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 3.5pt, spacing: 4pt)
-  let field(k, label) = {
-    if has(get(k)) {
-      [*#label:* #get(k)]
-      parbreak()
-    }
+  let para(x) = if has(x) {
+    x
+    parbreak()
   }
-  let section(k, title) = {
-    if has(s(k)) {
-      let item = s(k)
-      let pieces = item.at("children", default: (item,))
-      if not pieces.any(el => el.func() == heading and el.at("depth", default: 1) == 1) {
-        heading(numbering: none, title)
-      }
-      item
-      parbreak()
-    }
+  let field(k, label) = if has(get(k)) {
+    para([*#label:* #get(k)])
   }
-  let title-line() = {
-    if has(meta.title) {
-      block(width: 100%, sticky: true, below: 12pt, text(size: 14pt, weight: "bold", meta.title))
+  let section(k, title) = if has(s(k)) {
+    let item = s(k)
+    let pieces = item.at("children", default: (item,))
+    if not pieces.any(el => el.func() == heading and el.at("depth", default: 1) == 1) {
+      heading(numbering: none, title)
     }
+    para(item)
   }
+  let title-line() = if has(meta.title) { block(width: 100%, sticky: true, below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
   let print-authors() = {
     if authors.len() > 0 {
       block(width: 100%, below: 8pt, {
@@ -88,9 +82,10 @@
       }
     }
     field("correspondence_address", "Corresponding author address")
-    if has(s("correspondence")) { s("correspondence"); parbreak() }
+    para(s("correspondence"))
   }
   let target(kind, n) = label("phn-display-" + (if kind == table { "table" } else { "image" }) + "-" + str(n))
+  let hidden = mode == "figures-file"
   let collect(f) = context {
     let parts = oni-parts(f)
     let item = (
@@ -101,8 +96,14 @@
       title: if parts == none { if f.caption == none { none } else { f.caption.body } } else { parts.title },
       translated: if parts == none { none } else { parts.translated },
       note: if parts == none { none } else { parts.note },
+      footnotes: if parts == none { none } else { parts.footnotes },
     )
-    [#metadata(item)<phn-deferred>]
+    pdf.artifact([#metadata(item)<phn-deferred>])
+    if not hidden { block(width: 100%, above: 5pt, below: 5pt, [#f.supplement #item.n here — #if f.kind == table { [see tables after References.] } else { [see Figure legends after References and the separate Figures file.] }]) }
+  }
+  let bare(t) = if not hidden {
+    pdf.artifact([#metadata((origin: none, kind: table, n: none, body: t, title: none, translated: none, note: none, footnotes: none))<phn-deferred>])
+    pdf.artifact(block(width: 100%, above: 5pt, below: 5pt, [Uncaptioned table — see tables after References.]))
   }
   show ref: r => context {
     let f = r.element
@@ -113,31 +114,24 @@
     } else { r }
   }
   let anchor(item) = [#metadata(none)#target(item.kind, item.n)]
-  let legend(item) = {
-    if item.title != none {
-      block(width: 100%, sticky: true, [Fig. #item.n. #item.title])
+  let replay(kind) = context {
+    show table: set par.line(numbering: none)
+    let items = query(<phn-deferred>).map(x => x.value).filter(x => x.kind == kind)
+    if kind == image and not hidden and (items.len() > 0 or has(s("figure-legends"))) { heading(numbering: none)[Figure legends] }
+    for (i,item) in items.enumerate() {
+      if hidden and i > 0 { pagebreak(weak: true) }
+      if item.n != none and not hidden { anchor(item) }
+      if hidden { align(center, item.body) }
+      if item.title != none { block(width: 100%, sticky: kind == table, below: 5pt, [#if kind==table{[Table]}else{[Fig.]} #item.n. #item.title]) }
+      if kind == table { item.body }
+      if item.translated != none { block(width: 100%, item.translated) }
+      if item.note != none { block(width: 100%, item.note) }
+      item.footnotes
+      if kind == image and not hidden { block(width: 100%, above: 5pt, [Upload the original artwork separately; choose Export mode → Figures file to view its proof.]) }
+      parbreak()
     }
-    if item.translated != none { block(width: 100%, sticky: true, item.translated) }
-    if item.note != none { block(width: 100%, sticky: true, item.note) }
-  }
-  let tail-tables() = context {
-    let tables = query(<phn-deferred>).map(x => x.value).filter(x => x.kind == table)
-    for item in tables {
-      anchor(item)
-      show figure.where(kind: table): set block(breakable: true)
-      figure(item.body, kind: table, supplement: [Table], caption: item.title, numbering: _ => str(item.n), placement: none, gap: 8pt)
-      if item.translated != none { item.translated }
-      if item.note != none { item.note }
-    }
-    counter(figure.where(kind: table)).update(tables.len())
-  }
-  let tail-legends() = context {
-    let images = query(<phn-deferred>).map(x => x.value).filter(x => x.kind == image)
-    if images.len() > 0 or has(s("figure-legends")) {
-      heading(numbering: none)[Figure legends]
-      for item in images { anchor(item); legend(item); block(width: 100%, above: 5pt, [Source artwork is not included in the revised manuscript. Upload the original separately; choose Export mode → Complete preview to view it.]) }
-      if has(s("figure-legends")) { s("figure-legends"); if has(s("figures")) { block(width: 100%, above: 5pt, [Artwork is separate; choose Export mode → Figures file to view the figures.]) } }
-    }
+    if kind == image and not hidden { s("figure-legends") }
+    if hidden and items.len() == 0 { [Upload the original figure files separately.] }
   }
   let print-abstract() = {
     let fields = (
@@ -150,7 +144,7 @@
     )
     if has(s("abstract")) or has(s("abstract-background")) or has(s("abstract-methods")) or fields.any(x => has(s(x.first()))) or has(s("abstract-conclusion")) {
       heading(numbering: none)[Abstract]
-      if has(s("abstract")) { s("abstract"); parbreak() }
+      para(s("abstract"))
       if has(s("abstract-background")) { [*Background:* #s("abstract-background")]; parbreak() }
       for (k, label) in fields {
         if has(s(k)) or (k == "abstract-design" and has(s("abstract-methods"))) {
@@ -160,55 +154,67 @@
       }
       if has(s("abstract-conclusion")) { [*Conclusions:* #s("abstract-conclusion")]; parbreak() }
     }
-    if meta.keywords_list.len() > 0 {
-      block(width: 100%, above: 9pt, [*Keywords:* #meta.keywords_list.join("; ")])
-    }
+    if meta.keywords_list.len() > 0 { block(width: 100%, above: 9pt, [*Keywords:* #meta.keywords_list.join("; ")]) }
   }
   let title-details() = {
     title-line()
     if named {
       print-authors()
       field("short_title", "Short title")
-      section("acknowledgements", [Acknowledgements])
-      section("funding", [Financial support])
-      section("competing-interests", [Declaration of interest])
-      section("conflict-of-interest", [Declaration of interest])
-      section("author-contributions", [Authorship])
-      section("credit", [CRediT authorship contribution statement])
-      section("ethics", [Ethical standards disclosure])
-      section("ai-disclosure", [AI disclosure])
+      for (k,label) in (
+        ("acknowledgements", [Acknowledgements]),
+        ("funding", [Financial support]),
+        ("competing-interests", [Declaration of interest]),
+        ("conflict-of-interest", [Declaration of interest]),
+        ("author-contributions", [Authorship]),
+        ("credit", [CRediT authorship contribution statement]),
+        ("ethics", [Ethical standards disclosure]),
+        ("ai-disclosure", [AI disclosure]),
+      ) { section(k,label) }
     }
   }
-  let refs(header: true) = {
-    if has(s("bibliography")) or has(s("bib_manual")) {
-      if header { pagebreak(weak: true); heading(numbering: none)[References] }
-      if has(s("bibliography")) {
-        render-bib(s("bibliography"), size: 12pt, leading: 8.7pt, entry-spacing: 8.7pt)
-      } else { s("bib_manual") }
-    }
+  let refs(header: true) = if has(s("bibliography")) or has(s("bib_manual")) {
+    if header { pagebreak(weak: true); heading(numbering: none)[References] }
+    if has(s("bibliography")) {
+      render-bib(s("bibliography"), size: 12pt, leading: 8.7pt, entry-spacing: 8.7pt)
+    } else { s("bib_manual") }
   }
   let print-main() = {
     print-abstract()
     section("introduction", [Introduction])
     if has(s("methods")) or has(s("ai-methods-disclosure")) {
       heading(numbering:none)[Methods]
-      if has(s("methods")) {s("methods");parbreak()}
+      para(s("methods"))
       if has(s("ai-methods-disclosure")) {heading(level:2,numbering:none)[AI use in methods];s("ai-methods-disclosure");parbreak()}
     }
     section("results", [Results])
-    if has(s("body")) { s("body"); parbreak() }
+    para(s("body"))
     section("discussion", [Discussion])
     section("conclusions", [Conclusions])
     section(if named{"data-availability"}else{"anonymous-data-availability"}, [Data availability])
   }
-  let print-appendix() = {
-    if has(s("appendix")) {
-      heading(numbering: none)[Supplementary material]
-      s("appendix")
-      parbreak()
-    }
+  let artwork-source() = {
+    print-main()
+    s("tables")
+    s("figures")
   }
-  let present-body = ("abstract", "abstract-objective", "abstract-background", "abstract-design", "abstract-methods", "abstract-results", "body", "bibliography", "appendix").any(k => has(s(k)))
+  let capture() = {
+    show figure.where(kind: image).or(figure.where(kind: table)): f => if not hidden or f.kind == image { collect(f) }
+    show table: bare
+    if hidden {
+      show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+      show footnote: _ => []
+      show footnote.entry: none
+      pdf.artifact(artwork-source())
+    } else { artwork-source() }
+  }
+  let print-appendix() = if has(s("appendix")) {
+    heading(numbering: none)[Supplementary material]
+    para(s("appendix"))
+  }
+  let present-body = ("abstract", "abstract-objective", "abstract-background", "abstract-design", "abstract-setting", "abstract-participants", "abstract-methods", "abstract-results", "abstract-conclusions", "abstract-conclusion",
+    "introduction", "methods", "ai-methods-disclosure", "results", "body", "discussion", "conclusions", "data-availability", "anonymous-data-availability",
+    "bibliography", "bib_manual", "appendix", "supplementary-references", "tables", "figure-legends", "figures").any(k => has(s(k)))
   if mode == "title-page" {
     title-details()
   } else if mode == "supplement" {
@@ -221,8 +227,8 @@
     if has(s("supplementary-references")) { section("supplementary-references", [References]) }
     refs(header: not has(s("supplementary-references")))
   } else if mode == "figures-file" {
-    if has(s("figures")) { section("figures", [Figures]) }
-    else { [Upload the original figure files separately. To export a figure proof, place the artwork in the Figures slot.] }
+    capture()
+    replay(image)
     section("figure-legends", [Figure legends])
   } else {
     if named { title-details(); if present-body { pagebreak(weak: true) } }
@@ -234,16 +240,10 @@
       show footnote.entry: set par.line(numbering: none)
         if not present-body and has(meta.title) { title-line() }
       if mode == "revision" {
-        {
-          show figure.where(kind: image): collect
-          show figure.where(kind: table): collect
-          print-main()
-          if has(s("figures")) and not has(s("figure-legends")) { s("figures") }
-        }
+        capture()
         refs()
-        tail-tables()
-        if has(s("tables")) { s("tables") }
-        tail-legends()
+        replay(table)
+        replay(image)
       } else {
         print-main()
         if mode == "complete" { print-appendix(); section("supplementary-references", [Supplementary references]) }

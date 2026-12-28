@@ -58,7 +58,7 @@
   let l=h.at("depth",default:1)
   block(width:100%,above:4.7pt,below:4.7pt,sticky:true,{
    set par(first-line-indent:0pt,leading:4.7pt,spacing:4.7pt)
-   context txt([#if l<=3 {[#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]}else{h.body}],font:if l<=2 {zh-sans}else{zh-serif})
+   context txt([#if l<=3 and h.numbering!=none {[#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]}else{h.body}],font:if l<=2 {zh-sans}else{zh-serif})
   })
  }
  set figure(supplement: auto)

@@ -1,0 +1,117 @@
+{
+  "id": "ecr-european-congress-of-radiology-research-abstract",
+  "name": {
+    "zh": "欧洲放射学大会（ECR）研究摘要",
+    "en": "European Congress of Radiology (ECR) Research Abstract"
+  },
+  "description": {
+    "zh": "适用于欧洲放射学大会在线分段研究摘要及核对稿。",
+    "en": "Structured research abstract for online submission to the European Congress of Radiology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ecr-european-congress-of-radiology-research-abstract/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ECR 2027 Writing Tips and Abstract Guidelines",
+    "url": "https://www.myesr.org/congress/submit/abstract-submission/writing-tips/"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "会议主题",
+        "en": "Topic"
+      },
+      "description": "Topic or session title selected in the submission form."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告类型",
+        "en": "Presentation format"
+      },
+      "description": "For example, oral or poster."
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Area of interest"
+      },
+      "description": "Selected Area of Interest keyword(s)."
+    },
+    "technique": {
+      "type": "string",
+      "label": {
+        "zh": "影像技术",
+        "en": "Imaging technique"
+      },
+      "description": "Selected imaging technique keyword(s)."
+    },
+    "procedure": {
+      "type": "string",
+      "label": {
+        "zh": "操作类别",
+        "en": "Procedure"
+      },
+      "description": "Selected procedure keyword(s)."
+    },
+    "focus": {
+      "type": "string",
+      "label": {
+        "zh": "专题",
+        "en": "Special focus"
+      },
+      "description": "Selected special-focus keyword(s)."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Full name of the presenting author."
+    },
+    "ai_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用",
+        "en": "AI assistance"
+      },
+      "description": "AI use declared in the online submission form."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "conclusion",
+    "limitations",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

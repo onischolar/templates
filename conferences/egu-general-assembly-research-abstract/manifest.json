@@ -1,0 +1,66 @@
+{
+  "id": "egu-general-assembly-research-abstract",
+  "name": {
+    "zh": "欧洲地球科学联盟（EGU）大会研究摘要",
+    "en": "EGU General Assembly Research Abstract"
+  },
+  "description": {
+    "zh": "适用于欧洲地球科学联盟年度大会在线提交的英文研究摘要核对稿。",
+    "en": "English abstract checking copy for online submission to the European Geosciences Union General Assembly."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "copernicus-publications",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "EGU27 How to Submit an Abstract",
+    "url": "https://www.egu27.eu/authors/how-to-submit.html"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "会议分场",
+        "en": "Session"
+      },
+      "description": "Session code and title selected in the programme.",
+      "setup": true
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告偏好",
+        "en": "Presentation preference"
+      },
+      "default": "",
+      "description": "Enter the preference selected in the submission form, e.g. PICO."
+    },
+    "participation": {
+      "type": "string",
+      "label": {
+        "zh": "参会方式",
+        "en": "Participation"
+      },
+      "default": "",
+      "description": "Enter the preference selected in the submission form, e.g. virtual."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

@@ -168,6 +168,7 @@
     let eth=s(if named{"ethics"}else{"ethics-blind"})
     let cons=s(if named{"consent"}else{"consent-blind"})
     let method-start()={
+      field([AI use],s(if named{"ai-declaration"}else{"ai-declaration-blind"}),level:2)
 
       if has(eth){eth;parbreak()}
       else if not named and has(s("ethics")){[IRB details: XXX.];parbreak()}
@@ -176,7 +177,7 @@
     }
     let extra(i)=if i==3{s("limitations");parbreak()}
     let idx=aliases.map(a=>nodes.position(e=>e.func()==heading and e.at("depth",default:e.at("level",default:1))==1 and e.body in a))
-    let has-extra(i)=if i==1{has(eth) or has(cons)}else if i==3{has(s("limitations"))}else{false}
+    let has-extra(i)=if i==1{has(eth) or has(cons) or has(s(if named{"ai-declaration"}else{"ai-declaration-blind"}))}else if i==3{has(s("limitations"))}else{false}
     let emit(i)=if has(s(keys.at(i))) or has-extra(i){heading(numbering:none,heads.at(i));if i==1{method-start()};s(keys.at(i));parbreak();extra(i)}
     let done=()
     let active=none
@@ -200,7 +201,6 @@
   let declarations()={
     if named{field([Author contributions],s("author-contributions"))}
     field([Data availability statement],s(if named{"data-availability"}else{"data-availability-blind"}))
-    field([AI disclosure],s(if named{"ai-declaration"}else{"ai-declaration-blind"}))
   }
   let cover()=if named{heading(numbering:none,[Cover letter]);title();s("cover-letter");parbreak();for a in authors{a.name;parbreak()}}
   let graphical()={show figure.where(kind:image):f=>{let p=oni-parts(f);align(center,p.body);if p.title!=none{align(center,p.title)};p.translated;p.note;p.footnotes};title();if named{for a in authors{[#a.name#if a.at("corresponding",default:false){text("*")}];parbreak()}};s("graphical-abstract-summary");parbreak();{show image:set image(width:50mm,height:60mm,fit:"contain");s("graphical-abstract")}}

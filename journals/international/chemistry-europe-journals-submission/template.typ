@@ -1,6 +1,5 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let get(k, default: "") = meta.at(k, default: default)
@@ -57,6 +56,42 @@
   show footnote.entry: set text(size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
   set footnote.entry(clearance: 12pt, gap: 5pt)
+  let separate(kind, legends:false, each-page:false) = {
+    {
+      show figure: f => context {
+        if f.kind in (image,table) {
+          let p=oni-parts(f)
+          if p!=none {
+            pdf.artifact([#metadata((kind:f.kind,number:p.number,body:p.body,title:p.title,translated:p.translated,note:p.note,
+              separator:if f.caption==none{[. ]}else{f.caption.at("separator",default:[. ])}))<independent-object>])
+          }
+        }
+      }
+      show table:t=>pdf.artifact([#metadata((kind:table,number:none,body:t,title:none,translated:none,note:none,separator:[]))<independent-object>])
+      show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<independent-note>])}
+      show selector(list).or(enum).or(parbreak):none
+      pdf.artifact({
+        for k in ("abstract", "introduction", "results", "body", "discussion", "conclusion", "experimental-section", "tables", "figures") {if has(k){slot(k)}}
+      })
+    }
+    context {
+      let shown=false
+      for p in query(<independent-object>).map(x=>x.value).filter(p=>p.kind==kind) {
+        let cap=if p.number!=none or p.title!=none {[#p.number#if p.number!=none and p.title!=none{p.separator}#p.title]}else{none}
+        if each-page and shown {pagebreak(weak:true)}
+        shown=true
+        if legends {
+          if cap!=none{block(width:100%,above:8pt,below:8pt,cap)}
+        }else if p.kind==table {
+          if cap!=none{block(width:100%,sticky:true,above:8pt,below:5pt,cap)}
+          p.body
+        }else{figure(p.body,kind:p.kind,numbering:none,supplement:[],caption:cap,outlined:false)}
+        if p.translated!=none{parbreak();p.translated}
+        if p.note!=none{parbreak();p.note}
+      }
+    }
+  }
   if mode == "supplement" {
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
     if has("supporting-information") or has("appendix") {
@@ -81,11 +116,15 @@
       slot("cover-letter")
     }
   } else if mode == "figures-file" {
-    part("figures", "Figures")
+    heading(numbering:none)[Figures]
+    separate(image)
   } else if mode == "tables-file" {
-    part("tables", "Tables")
+    heading(numbering:none)[Tables]
+    separate(table)
   } else if mode == "legends-file" {
-    part("figure-legends", "Figure legends")
+    heading(numbering:none)[Figure legends]
+    separate(image,legends:true)
+    if has("figure-legends"){parbreak();slot("figure-legends")}
   } else {
     if filled(meta.title) {
       block(width: 100%, below: 12pt, sticky: authors.len() > 0, text(size: 14pt, weight: "bold", meta.title))

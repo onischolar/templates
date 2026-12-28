@@ -1,6 +1,5 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
   let slots={
     let out=slots
@@ -21,12 +20,9 @@
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
-
   let mode = get("document_mode", default: "review-copy")
-  let is-title = false
   let is-main = mode == "manuscript"
   let named = not meta.is_blind
-
   let authors = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en",default:"") != "" { u.name_en } else { u.at("name",default:"") }
   let units(a) = a.at("affiliation_list",default:()).map(affname).filter(x=>x!="").dedup()
@@ -73,10 +69,8 @@
   set figure.caption(separator:[. ])
   show figure.where(kind:table): set figure.caption(position:top)
   show figure.where(kind:image): set figure.caption(position:bottom)
-  // Main-text export preserves the numbered legend and links to it, but not the
-  // image file that the journal expects to receive separately.
-  show figure.where(kind:image): set figure(alt: "Legend for a separately supplied figure; the original image is intentionally omitted.") if is-main
-  show figure.where(kind:image): it => context {
+  show figure.where(kind:image).or(figure.where(kind:table)): set figure(alt: "Legend for a separately supplied figure; the original image is intentionally omitted.") if is-main
+  show figure.where(kind:image).or(figure.where(kind:table)): it => context {
     let parts = if is-main { oni-parts(it) } else { none }
     if parts == none { it } else {
       block(width: 100%, above: 8pt, below: 8pt, {
@@ -89,10 +83,11 @@
       })
       if parts.translated != none { parts.translated }
       if parts.note != none { parts.note }
-      oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy (includes figures)” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿（含图）”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿（含圖）」檢視，並另行上傳原圖。")
+      if it.kind==table { oni-export-notice("The editable table is supplied separately. Select Separate tables to review it.", "可编辑表格需另交，请从独立表格导出核对。", "可編輯表格須另行提交，請從獨立表格匯出核對。") } else { oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy (includes figures)” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿（含图）”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿（含圖）」檢視，並另行上傳原圖。") }
       parts.footnotes
     }
   }
+  show table: t => if is-main { pdf.artifact([Unnumbered table — see Separate tables for the complete table.]) } else { t }
   show figure.caption: it => block(width:100%,sticky:it.position==top,align(left,it))
   show figure: set block(above:18pt,below:18pt)
   set table(align:left+top,inset:(x:4pt,y:5pt))
@@ -102,7 +97,7 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:18pt,gap:5pt)
-  let print-references(fresh: false, header: true, supplement: false) = {
+  let print-references(fresh: false, header: true) = {
     if has("bibliography") or has("bib_manual") {
       if fresh { pagebreak(weak: true) }
       if header { heading(numbering: none)[References] }
@@ -110,10 +105,44 @@
       else { slot("bib_manual") }
     }
   }
+  let art-kind = if mode == "tables-file" { table } else { image }
+  set footnote.entry(separator: none) if mode in ("figures-file", "tables-file")
+  show footnote.entry: e => context if mode not in ("figures-file", "tables-file") or not query(<proof-source-note>).any(m => m.value == e.note.location()) { e }
+  let art-proof() = {
+    {
+      show figure.where(kind: image).or(figure.where(kind: table)): f => context {
+        let p = oni-parts(f)
+        if f.kind == art-kind {
+          pdf.artifact([#metadata((n: if f.numbering == none { none } else { numbering(f.numbering, ..f.counter.at(f.location())) }, supplement: f.supplement, body: if p == none { f.body } else { p.body }, title: if p == none { if f.caption == none { none } else { f.caption.body } } else { p.title }, translated: if p == none { none } else { p.translated }, note: if p == none { none } else { p.note }, footnotes: if p == none { none } else { p.footnotes }))<proof-art>])
+        }
+      }
+      show image: it => if art-kind == image { pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-art>]) }
+      show table: it => if art-kind == table { pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-art>]) }
+      show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+      show footnote: f => context { pdf.artifact([#metadata(f.location())<proof-source-note>]) }
+      pdf.artifact(for k in ("trial-registration", "prior-presentations", "acknowledgements", "funding", "competing-interests", "abbreviations", "abstract", "abstract-background", "abstract-methods", "abstract-results", "abstract-conclusions", "introduction", "methods", "results", "body", "discussion", "ethics", "data-availability", "author-contributions", "figure-legends", "tables", "figures") { if has(k) and (not meta.is_blind or k not in ("acknowledgements", "author-contributions", "competing-interests", "data-availability", "ethics", "funding", "prior-presentations")) { slot(k) } })
+    }
+    context {
+      let items = query(<proof-art>).map(m => m.value)
+      if items.len() > 0 { heading(numbering: none, if art-kind == image { [Figures] } else { [Tables] }) }
+      for item in items {
+        let cap = if item.n != none or item.title != none { block(width: 100%, sticky: art-kind == table, above: 5pt, below: 5pt, [#if item.n != none { [#item.supplement #item.n. ] }#item.title]) }
+        if art-kind == table { cap }
+        if art-kind == image { align(center,item.body) } else { item.body }
+        if art-kind == image { cap }
+        for c in (item.translated,item.note) { if c != none { block(width: 100%, c) } }
+        item.footnotes
+        parbreak()
+      }
+      if items.len() == 0 and (art-kind == table or not has("figure-legends")) { [No #if art-kind == table { [tables] } else { [figures] } are present in the main manuscript.] }
+    }
+    if art-kind == image { {show figure.where(kind: image).or(figure.where(kind: table), table, image): none; part("figure-legends", "Figure legends")} }
+    if has("appendix") { [Appendix material remains in the complete checking copy or supplementary material export, as applicable.] }
+  }
   if mode == "figures-file" {
-    part("figures","Figures")
+    art-proof()
   } else if mode == "tables-file" {
-    part("tables","Tables")
+    art-proof()
   } else if mode == "supplement" {
     if meta.title != "" { block(below:12pt,text(size:14pt,weight:"bold",meta.title)) }
     if has("appendix") { part("appendix","Supplementary material") }
@@ -122,7 +151,7 @@
       part("tables", "Tables")
       part("figures", "Figures")
     }
-    print-references(supplement: true)
+    print-references()
   } else {
   if not is-main or not false {
     {
@@ -169,7 +198,7 @@
   } else {
     if meta.title!="" { block(below:12pt, text(size:14pt,weight:"bold",meta.title)) }
   }
-  if not is-title or false {
+  {
   if (meta.title!="" or authors.len()>0) and (has-abstract or has-body) and not (is-main and false) { pagebreak(weak:true) }
   if has-abstract {
     {
@@ -220,24 +249,7 @@
   part("author-contributions","Author contributions",allow:named)
   print-references(fresh: true)
   if has("figure-legends") { pagebreak(weak:true); part("figure-legends","Figure legends") }
-  if is-main {
-    show figure.where(kind:table): set figure(alt: "Caption for a separately supplied table; the table grid is intentionally omitted.")
-    show figure.where(kind:table): it => context {
-      let parts=oni-parts(it)
-      if parts==none { it } else {
-        block(width:100%,above:8pt,below:8pt,{
-          set align(left)
-          if parts.number!=none { parts.number }
-          if parts.title!=none {
-            if parts.number!=none { [. ] }
-            parts.title
-          } else { [ (table supplied separately)] }
-        })
-        if parts.note!=none { parts.note }
-      }
-    }
-    part("tables","Captions for separate tables")
-  } else { part("tables","Tables") }
+  part("tables",if is-main { "Captions for separate tables" } else { "Tables" })
   part("figures",if is-main { "Figure legends for separate images" } else { "Figures" })
   if not is-main { part("appendix","Supplementary material") } else if has("appendix") {
       oni-export-notice("Appendix material: Submit this separately. Select “Supplementary materials (separate file)” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料（单独文件）”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料（單獨檔案）」產生檔案。")

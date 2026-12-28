@@ -6,7 +6,7 @@
   show: oni-figures
   let s(k) = slots.at(k, default: none)
   let has(x) = x not in (none, "", [], (), [ ])
-  let complete=meta.at("document_mode",default:"submission")=="complete-draft"
+  let complete=meta.at("document_mode",default:"complete-draft")=="complete-draft"
   let authors = if meta.is_blind { () } else { meta.authors }
   let degrees = if meta.is_blind { () } else { meta.at("author_degrees", default: "").split(";") }
   let orgs = authors.map(a => a.affiliation_list).flatten().filter(u => has(u.name)).dedup(key: u => u.name)
@@ -81,7 +81,7 @@
   if complete and not meta.is_blind and has(s("acknowledgements")){heading(numbering:none)[Acknowledgements];s("acknowledgements")}
   if has(s("bibliography")) or has(s("bib_manual")){
     if complete{
-      heading(numbering:none)[References]
+      heading(numbering:none)[References (complete checking copy)]
       if has(s("bibliography")){render-bib(s("bibliography"),size:10pt,leading:2pt,entry-spacing:2pt)}else{s("bib_manual")}
     }else{block(width:100%,above:9pt,inset:5pt,stroke:.5pt)[Reference note (not part of submission text). Select Complete draft to review the reference list.]}
   }

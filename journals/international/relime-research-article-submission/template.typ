@@ -92,7 +92,7 @@
   }
   let abstracts()={
     for k in ("es","en","pt","fr"){
-      let a=if k==l{s("abstract")}else{s("abstract-"+k)}
+      let a=if k==l{(s("abstract"),s("abstract-"+k)).filter(has).join([ ])}else{s("abstract-"+k)}
       let ks=if k==l{m("keywords_list",default:()).join("; ")}else if k=="en"{m("keywords_en_list",default:()).join("; ")}else{m("keywords_"+k)}
       one-abs(k,a,ks)
     }

@@ -132,14 +132,44 @@
     appendix()
   }
 
+  set footnote.entry(separator:none) if mode in ("figures-file","tables-file","legends-file")
+  show footnote.entry:e=>context if not query(<source-note>).any(m=>m.value==e.note.location()){e}
+  let artwork(k,legends:false)={
+    {
+      show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
+        let p=oni-parts(f)
+        if p!=none and f.kind==k{
+          let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+          pdf.artifact([#metadata((raw:false,body:p.body,n:n,supplement:f.supplement,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes,alt:f.at("alt",default:none)))<export-art>])
+        }
+      }
+      show table:t=>if k==table{context{pdf.artifact([#metadata((raw:true,body:t))<export-art>])}}
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+      pdf.artifact([#s("body") #s("tables") #s("figures")])
+    }
+    counter(footnote).update(0)
+    context for (i,x) in query(<export-art>).map(m=>m.value).enumerate(){
+      if i>0 and not legends{pagebreak(weak:true)}
+      if x.raw{x.body;continue}
+      if legends{
+        block(width:100%,above:8pt,[#if x.n!=none{strong([#x.supplement #x.n. ])}#x.title])
+      }else{
+        figure(x.body,kind:k,supplement:x.supplement,numbering:if x.n==none{none}else{n=>x.n},caption:x.title,alt:x.alt)
+      }
+      if x.translated!=none{block(x.translated)}
+      if x.note!=none{block(x.note)}
+      x.footnotes
+    }
+  }
   if mode=="title" {first-title(); if named {ident();private()}}
   else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter")}}
   else if mode=="supplement" {suppl();if available("supplement") or available("appendix"){refs()}}
   else if mode=="highlights" {first-title(t:[Highlights]);first-title();s("highlights")}
   else if mode=="graphical-abstract" {first-title(t:[Graphical abstract]);first-title();s("graphical-abstract")}
-  else if mode=="figures-file" {section("Figures","figures")}
-  else if mode=="tables-file" {section("Tables","tables")}
-  else if mode=="legends-file" {section("Figure legends","figure-legends")}
+  else if mode=="figures-file" {heading(numbering:none)[Figures];artwork(image)}
+  else if mode=="tables-file" {heading(numbering:none)[Tables];artwork(table)}
+  else if mode=="legends-file" {heading(numbering:none)[Figure legends];artwork(image,legends:true);parbreak();s("figure-legends")}
   else {
     first-title()
     if named{ident()}

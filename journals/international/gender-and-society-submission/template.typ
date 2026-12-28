@@ -70,15 +70,15 @@
     else{s("bib_manual")}
   }
   let endnote-counter=counter("submission-endnote")
-  set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
-  show footnote.entry:it=>[]
-  show footnote:it=>context {
+  set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt) if mode!="displays"
+  show footnote.entry:it=>if mode=="displays"{it}else{[]}
+  show footnote:it=>if mode=="displays"{it}else{context {
     endnote-counter.step()
     context {
       let i=endnote-counter.get().first()
       [#metadata((index:i,body:it.body))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
     }
-  }
+  }}
   let endnotes(include-manual:true)=context {
     let entries=query(<submission-endnote>).map(e=>e.value)
     if entries.len()>0 or (include-manual and available("notes")){
@@ -94,9 +94,10 @@
   let record(f,extra:"")=context {
     let p=oni-parts(f)
     if p!=none{
-      [#metadata((kind:f.kind,extra:extra,n:numbering(f.numbering,fnum(f)),supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note))<display-export>]
+      pdf.artifact([#metadata((kind:f.kind,extra:extra,n:numbering(f.numbering,fnum(f)),supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note))<display-export>])
     }
   }
+  let record-table(t,extra:"")=pdf.artifact([#metadata((kind:table,extra:extra,n:none,supplement:none,body:t,title:none,translated:none,note:none))<display-export>])
   let appendix(body,export:false)={
     if has(body){
       let pieces=if body.has("children"){body.children}else{(body,)}
@@ -144,24 +145,27 @@
       show figure.where(kind:table):set figure(alt:"Separate table.")
       show figure.where(kind:image):record
       show figure.where(kind:table):record
-      s("body")
+      show table:record-table
+      pdf.artifact({
+        s("body")
       {
         show figure.where(kind:image):f=>record(f,extra:"tables")
         show figure.where(kind:table):f=>record(f,extra:"tables")
+        show table:t=>record-table(t,extra:"tables")
         s("tables")
       }
       {
         show figure.where(kind:image):f=>record(f,extra:"figures")
         show figure.where(kind:table):f=>record(f,extra:"figures")
+        show table:t=>record-table(t,extra:"figures")
         s("figures")
       }
       appendix(s("appendix"),export:true)
+      })
     }
     context {
       let all=query(<display-export>).map(x=>x.value)
-      let selected=0
-      let items=if selected>0{all.slice(calc.min(selected - 1,all.len()),calc.min(selected,all.len()))}else{all}
-      for (i,x) in items.enumerate(){
+      for (i,x) in all.enumerate(){
         if i>0{pagebreak(weak:true)}
         set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
         let cap()=if x.title!=none{block(width:100%,above:0pt,below:7pt,sticky:x.kind==table,[#strong[#x.supplement #x.n.] #x.title])}
@@ -173,16 +177,13 @@
         if x.translated!=none{block(x.translated)}
         if x.note!=none{block(x.note)}
       }
+    }
+    {
+      show figure.where(kind:image):_=>pdf.artifact([])
+      show figure.where(kind:table):_=>pdf.artifact([])
+      show table:_=>pdf.artifact([])
       for key in ("tables","figures"){
-        if selected==0 and available(key){
-          if all.any(x=>x.extra==key){
-            show figure.where(kind:image):set figure(alt:"Figure supplied above.")
-            show figure.where(kind:table):set figure(alt:"Table supplied above.")
-            show figure.where(kind:image):_=>[]
-            show figure.where(kind:table):_=>[]
-            s(key)
-          }else{pagebreak(weak:true);s(key)}
-        }
+        if available(key){s(key)}
       }
     }
     endnotes(include-manual:false)

@@ -62,7 +62,7 @@
     set heading(numbering:"A.1")
     s("appendix")
   }
-  if g("document_part",d:"abstract")=="proof" and (has(s("bibliography")) or has(s("bib_manual"))){
+  if g("document_part",d:"proof")=="proof" and (has(s("bibliography")) or has(s("bib_manual"))){
     heading(numbering:none)[References (review copy only)]
     if has(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:2pt,entry-spacing:2pt)}
     else{s("bib_manual")}
@@ -70,6 +70,6 @@
     block(above:8pt)[A separate reference list is not accepted in the single-page abstract. Select Complete review copy to inspect it.]
   }
   context {
-    if g("document_part",d:"abstract")=="abstract" and counter(page).get().first()>1 {block(width:100%,text(style:"italic")[The proceedings abstract must fit on one page. Shorten the manuscript before uploading.])}
+    if g("document_part",d:"proof")=="abstract" and counter(page).get().first()>1 {block(width:100%,text(style:"italic")[The proceedings abstract must fit on one page. Shorten the manuscript before uploading.])}
   }
 }

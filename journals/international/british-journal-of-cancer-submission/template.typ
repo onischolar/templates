@@ -1,6 +1,5 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
   let slots={
     let out=slots
@@ -29,7 +28,6 @@
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
   let all-units = author-list.map(units).flatten().dedup()
   let degrees = str(get("author_degrees", default: "")).split(";")
-  let aff-mark(n) = str(n)
   let part(k, title, level: 1, fresh: false, allow: true) = {
     if allow and has(k) {
       if fresh { pagebreak(weak: true) }
@@ -49,7 +47,6 @@
       parbreak()
     }
   }
-  let title-parts = ()
   let abstract-parts = (("abstract-background", "Background"), ("abstract-methods", "Methods"), ("abstract-results", "Results"), ("abstract-conclusions", "Conclusions"), ("abstract-clinical-trial-registration", "Clinical Trial Registration"),)
   let has-abstract = has("abstract") or abstract-parts.any(x => has(x.first()))
   let has-main = ("body","introduction","methods","results","discussion","bibliography","figures","tables","appendix").any(has)
@@ -82,7 +79,6 @@
   show raw: set par.line(numbering: none)
   show figure: set par.line(numbering: none)
   show footnote.entry: set par.line(numbering: none)
-  // The main file retains actual figure legends and all semantic labels; the original source image is submitted separately.
   show figure.where(kind: image): set figure(alt: "Legend for a separately supplied figure; the source image is omitted.") if is-main
   show figure.where(kind: image): it => context {
     let parts = if is-main { oni-parts(it) } else { none }
@@ -115,11 +111,11 @@
         for (i,a) in author-list.enumerate() {
           if i > 0 { [, ] }
           a.name
-          let marks = units(a).map(u => aff-mark(all-units.position(x => x == u) + 1))
+          let marks = units(a).map(u => str(all-units.position(x => x == u) + 1))
           if marks.len() > 0 { super(marks.join(",")) }
         }
       })
-      for (i,u) in all-units.enumerate() { [#super(aff-mark(i + 1)) #u]; parbreak() }
+      for (i,u) in all-units.enumerate() { [#super(str(i + 1)) #u]; parbreak() }
       let contacts = author-list.filter(a => a.at("corresponding", default: false))
       if contacts.len() == 0 {
         let eligible = author-list.filter(a => a.at("email", default: "") not in ("", none))
@@ -139,7 +135,6 @@
       field("short_title", [Short title:])
       field("word_count", [Main text word count:])
       field("abstract_word_count", [Abstract word count:])
-      for (k,title) in title-parts { part(k, title) }
     }
   }
   let print-keywords() = {
@@ -165,15 +160,45 @@
       else { slot("bib_manual") }
     }
   }
-  let print-supplement() = {
-    if has("appendix") {
-      part("appendix", "Supplementary material")
+  let print-supplement() = part("appendix", "Supplementary material")
+  let art-kind = if mode == "tables-file" { table } else { image }
+  set footnote.entry(separator: none) if mode in ("figures-file", "tables-file")
+  show footnote.entry: e => context if mode not in ("figures-file", "tables-file") or not query(<proof-source-note>).any(m => m.value == e.note.location()) { e }
+  let art-proof() = {
+    {
+      show figure.where(kind: image).or(figure.where(kind: table)): f => context {
+        let p = oni-parts(f)
+        if f.kind == art-kind {
+          pdf.artifact([#metadata((n: if f.numbering == none { none } else { numbering(f.numbering, ..f.counter.at(f.location())) }, supplement: f.supplement, body: if p == none { f.body } else { p.body }, title: if p == none { if f.caption == none { none } else { f.caption.body } } else { p.title }, translated: if p == none { none } else { p.translated }, note: if p == none { none } else { p.note }, footnotes: if p == none { none } else { p.footnotes }))<proof-art>])
+        }
+      }
+      show image: it => if art-kind == image { pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-art>]) }
+      show table: it => if art-kind == table { pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-art>]) }
+      show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+      show footnote: f => context { pdf.artifact([#metadata(f.location())<proof-source-note>]) }
+      pdf.artifact(for k in ("abstract", "abstract-background", "abstract-methods", "abstract-results", "abstract-conclusions", "abstract-clinical-trial-registration", "introduction", "methods", "results", "body", "discussion", "acknowledgements", "author-contributions", "funding", "data-availability", "ethics-approval-and-consent-to-participate", "competing-interests", "supplementary-information", "tables", "figure-legends", "figures") { if has(k) and (not meta.is_blind or k not in ("acknowledgements", "author-contributions", "competing-interests", "correspondence", "data-availability", "ethics-approval-and-consent-to-participate", "funding", "prior-presentations")) { slot(k) } })
     }
+    context {
+      let items = query(<proof-art>).map(m => m.value)
+      if items.len() > 0 { heading(numbering: none, if art-kind == image { [Figures] } else { [Tables] }) }
+      for item in items {
+        let cap = if item.n != none or item.title != none { block(width: 100%, sticky: art-kind == table, above: 5pt, below: 5pt, [#if item.n != none { [#item.supplement #item.n. ] }#item.title]) }
+        if art-kind == table { cap }
+        if art-kind == image { align(center,item.body) } else { item.body }
+        if art-kind == image { cap }
+        for c in (item.translated,item.note) { if c != none { block(width: 100%, c) } }
+        item.footnotes
+        parbreak()
+      }
+      if items.len() == 0 and (art-kind == table or not has("figure-legends")) { [No #if art-kind == table { [tables] } else { [figures] } are present in the main manuscript.] }
+    }
+    if art-kind == image { {show figure.where(kind: image).or(figure.where(kind: table), table, image): none; part("figure-legends", "Figure legends")} }
+    if has("appendix") { [Appendix material remains in the complete checking copy or supplementary material export, as applicable.] }
   }
   if mode == "figures-file" {
-    part("figures", "Figures")
+    art-proof()
   } else if mode == "tables-file" {
-    part("tables", "Tables")
+    art-proof()
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
     if has("appendix") { print-supplement() }

@@ -94,9 +94,8 @@
   set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
   show footnote.entry: it=>[]
   show footnote: it => context {
-    endnote-counter.step()
     context {
-      let i = endnote-counter.get().first()
+      let i = counter(footnote).at(it.location()).first()
       [#metadata((index:i,body:it.body))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
     }
   }
@@ -136,10 +135,14 @@
     block(width:100%,above:12pt,below:12pt,align(center,link(dest(f.kind,n),[Insert #f.supplement #numbering(f.numbering,n) about here])))
     [#metadata((origin:f.location(),kind:f.kind,n:n,lab:numbering(f.numbering,n),body:p.body,title:p.title,translated:p.translated,note:p.note,supplement:f.supplement,alt:alt-list(p.body)))<submission-deferred>]
   }
+  let mark-table(t)=context{
+    pdf.artifact([#metadata((origin:t.location(),kind:table,raw:true,body:t))<submission-deferred>#block(width:100%,above:12pt,below:12pt,align(center,[Insert unnumbered table about here]))])
+  }
   let deferred(k) = context {
     for item in query(<submission-deferred>).map(x=>x.value).filter(x => x.kind==k) {
       pagebreak(weak:true)
       set par(first-line-indent:0pt)
+      if item.at("raw",default:false){item.body;continue}
       [#metadata(none)#dest(k,item.n)]
       let caption() = {
         if item.title!=none {
@@ -151,7 +154,23 @@
         }
       }
       if k==table {caption()}
-      item.body
+      if k==table{
+        counter("display-note").update(0)
+        {
+          show footnote:n=>context{
+            counter("display-note").step()
+            context{
+              let j=counter("display-note").get().first()
+              pdf.artifact([#metadata((owner:item.n,index:j,body:n.body))<display-note>])
+              super(str(j))
+            }
+          }
+          item.body
+        }
+        context for n in query(<display-note>).map(m=>m.value).filter(n=>n.owner==item.n){
+          block(width:100%,above:4pt,[#super(str(n.index)) #n.body])
+        }
+      }else{item.body}
       if k==image {v(8pt); caption()}
       if item.translated!=none {block(above:6pt,item.translated)}
       if item.note!=none {block(above:5pt,item.note)}
@@ -161,12 +180,43 @@
   let manuscript-body() = {
     show figure.where(kind:image): mark
     show figure.where(kind:table): mark
+    show table:mark-table
     flow(s("body"))
+  }
+  set footnote.entry(separator:none) if mode in ("figures","tables","figure-captions")
+  show footnote.entry:e=>context if not query(<source-note>).any(m=>m.value==e.note.location()){e}
+  let artwork(k,legends:false)={
+    {
+      show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
+        let p=oni-parts(f)
+        if p!=none and f.kind==k{
+          let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+          pdf.artifact([#metadata((raw:false,body:p.body,n:n,supplement:f.supplement,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes,alt:f.at("alt",default:none)))<export-art>])
+        }
+      }
+      show table:t=>if k==table{context{pdf.artifact([#metadata((raw:true,body:t))<export-art>])}}
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+      pdf.artifact([#s("body") #s("tables") #s("figures")])
+    }
+    counter(footnote).update(0)
+    context for (i,x) in query(<export-art>).map(m=>m.value).enumerate(){
+      if i>0 and not legends{pagebreak(weak:true)}
+      if x.raw{x.body;continue}
+      if legends{
+        block(width:100%,above:8pt,[#if x.n!=none{strong([#x.supplement #x.n. ])}#x.title])
+      }else{
+        figure(x.body,kind:k,supplement:x.supplement,numbering:if x.n==none{none}else{n=>x.n},caption:x.title,alt:x.alt)
+      }
+      if x.translated!=none{block(x.translated)}
+      if x.note!=none{block(x.note)}
+      x.footnotes
+    }
   }
   if mode=="title" {first-title();if named{ident();private()}}
   else if mode=="supplement" {first-title(t:[Supplementary material]);first-title();flow(s("supplement"))}
   else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter");section("AI use statement","ai-declaration")}}
-  else if mode=="figure-captions" {first-title(t:[Figure legends]);flow(s("figure-captions"))}
+  else if mode=="figure-captions" {first-title(t:[Figure legends]);artwork(image,legends:true);parbreak();flow(s("figure-captions"))}
   else {
     first-title()
     if named{ident()}

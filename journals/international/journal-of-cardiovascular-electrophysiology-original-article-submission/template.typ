@@ -154,10 +154,33 @@
     supplement-content()
     refs()
   } else if mode == "artwork" {
-    if has(meta.title) { strong(meta.title); parbreak() }
-    for k in ("tables", "figures", "figure-legends") {
-      if has(s(k)) { s(k); parbreak() }
+    if has(meta.title) {strong(meta.title);parbreak()}
+    set footnote.entry(separator:none)
+    {
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,pagebreak): none
+      show footnote: f=>context {pdf.artifact([#metadata(f.location())<proof-hidden-note>])}
+      show figure.where(kind:image).or(figure.where(kind:table)):f=>context {
+        let p=oni-parts(f)
+        let n=if f.numbering==none {none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+        let item=(kind:f.kind,num:n,supplement:f.supplement,body:if p==none {f.body}else{p.body},title:if p!=none {p.title}else if f.caption!=none {f.caption.body},translated:if p!=none {p.translated},note:if p!=none {p.note})
+        pdf.artifact([#metadata(item)<artwork-proof>])
+      }
+      show table:t=>pdf.artifact([#metadata((kind:table,num:none,supplement:none,body:t,title:none,translated:none,note:none))<artwork-proof>])
+      pdf.artifact({
+        print-body()
+        s("tables")
+        s("figures")
+      })
     }
+    show footnote.entry:e=>context if not query(<proof-hidden-note>).any(m=>m.value==e.note.location()) {e}
+    context for (i,x) in query(<artwork-proof>).map(m=>m.value).enumerate() {
+      if i>0 {pagebreak(weak:true)}
+      let caption=if has(x.num) or has(x.title) {block(width:100%,sticky:x.kind==table,below:5pt)[#if has(x.supplement) {x.supplement;[ ]}#if has(x.num) {x.num;[. ]}#x.title]}
+      if x.kind==table {caption;x.body}else{align(center,x.body);caption}
+      if has(x.translated) {x.translated}
+      if has(x.note) {x.note}
+    }
+    if has(s("figure-legends")) {parbreak();s("figure-legends")}
   } else if mode == "cover" {
     field([Cover letter], s("cover-letter"))
   } else if mode == "title-page" {

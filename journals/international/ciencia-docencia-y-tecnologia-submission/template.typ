@@ -57,7 +57,7 @@
   let field(label,value)=if has(value){heading(numbering:none,label);value;parbreak()}
   let front()={
     set par(first-line-indent:0pt)
-    field(tr([Resumen],[Resumo]),s("abstract"))
+    field(tr([Resumen],[Resumo]),if pt{s("abstract")}else{(s("abstract"),s("abstract-es")).filter(has).dedup().join([ ])})
     if has(m("keywords_list",default:())){block(width:100%)[#emph[#tr("Palabras clave","Palavras-chave"):] #m("keywords_list",default:()).join(", ")]}
     if pt{
       field([Resumen],if has(s("abstract-es")){text(lang:"es",s("abstract-es"))})

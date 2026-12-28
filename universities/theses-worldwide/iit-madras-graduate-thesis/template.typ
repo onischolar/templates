@@ -225,8 +225,8 @@
       let numeric = raw.any(e => e.label != none)
       let sorted = if numeric { raw } else { raw.sorted(key: e => e.at("order", default: e.index)) }
       if sorted.len() > 0 {
-        oni-bib-default(mode: "numbered", entries: if numeric { sorted } else { sorted.enumerate().map(((i, e)) => {
-          e.label = [#(i + 1).]
+        oni-bib-default(mode: "grid", entries: if numeric { sorted } else { sorted.enumerate().map(((i, e)) => {
+          e.label = strong([#(i + 1).])
           e
         }) })
       }

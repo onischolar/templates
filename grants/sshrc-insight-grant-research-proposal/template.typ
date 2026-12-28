@@ -8,7 +8,7 @@
   let present(k)=has(src(k))
   let seq(c)=if c.has("children"){c.children}else{(c,)}
   let major(c)=c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1))
-  let part=meta.at("attachment",default:"description")
+  let part=meta.at("attachment",default:"working")
   let title=meta.at("title",default:"")
   let lng=meta.at("lang",default:"en-CA").split("-").first()
   let fr=lng=="fr"
@@ -45,11 +45,16 @@
     else if present("body"){heading(level:1,numbering:none,c);src("body")}
     else if has(title){strong(title)}
   }
+  let review-note=if meta.at("lang",default:"en") in ("zh-TW","zh-HK","zh-Hant"){[完整核對稿，請勿提交。申請時請分別匯出所需附件。]}
+    else if meta.at("lang_code",default:"en")=="zh"{[完整核对稿，请勿提交。申请时请分别导出所需附件。]}
+    else if meta.at("lang_code",default:"en")=="fr"{[Brouillon de vérification — ne pas soumettre. Exportez séparément les pièces requises pour la demande.]}
+    else{[Combined review draft — not for submission. Select the appropriate separate attachment when applying.]}
+  let print-refs()=if bib{
+    heading(level:1,numbering:none,tr([List of references or bibliography],[Liste des références ou bibliographie]))
+    if present("bibliography"){render-bib(src("bibliography"),size:12pt,leading:2pt,entry-spacing:5pt)}else{src("bib_manual")}
+  }
   if part=="references"{
-    if bib{
-      heading(level:1,numbering:none,tr([List of references or bibliography],[Liste des références ou bibliographie]))
-      render-bib(src("bibliography"),size:12pt,leading:2pt,entry-spacing:5pt)
-    }else if has(title){strong(title)}
+    if bib{print-refs()}else if has(title){strong(title)}
   }else if part=="summary"{
     standalone("abstract",tr([Summary of proposal],[Résumé de la proposition]))
   }else if part=="mobilization"{
@@ -65,6 +70,7 @@
       if present("body"){src("body")}
     }else if has(title){strong(title)}
   }else{
+    if part=="working"{block(width:100%,align(center,emph(review-note)))}
     if has(title){block(width:100%,sticky:true,below:8pt,strong(title))}
     section("objectives",tr([Objectives],[Objectifs]))
     section("context",tr([Context (including literature review and theoretical approach)],[Contexte (y compris la revue de littérature et l’approche théorique)]))
@@ -73,6 +79,15 @@
     if present("body"){src("body")}
     if present("conclusion"){src("conclusion")}
     if present("appendix"){src("appendix")}
+    if part=="working"{
+      section("abstract",tr([Summary of proposal],[Résumé de la proposition]))
+      section("knowledge-mobilization",tr([Knowledge mobilization plan],[Plan de mobilisation des connaissances]))
+      section("research-team",tr([A. Description of the research team],[A. Description de l’équipe de recherche]))
+      section("previous-output",tr([B. Description of previous and ongoing research results],[B. Résultats de recherche récents ou en cours]))
+      section("student-training",tr([C. Description of proposed student training strategies],[C. Stratégies proposées de formation]))
+      section("budget-justification",tr([Budget justification],[Justification du budget]))
+      print-refs()
+    }
   }
   if part in ("description",) and slots.at("abstract", default: none) not in (none, "", [], [ ], ()) {
     let lang = meta.at("lang", default: "en-CA")

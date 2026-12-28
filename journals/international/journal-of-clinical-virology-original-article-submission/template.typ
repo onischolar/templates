@@ -85,7 +85,6 @@
         if has(s(k)) { [*#title:* #s(k)]; parbreak() }
       }
     }
-    
     if has(s("abstract-trial-registration")) { [*Trial registration:* #s("abstract-trial-registration")]; parbreak() }
     if meta.keywords_list.len() > 0 { block(width: 100%, above: 12pt, [*Keywords:* #meta.keywords_list.join("; ")]) }
   }
@@ -149,17 +148,58 @@
   }
   let image-legend(f) = context {
     let p = oni-parts(f)
-    if p == none { [Image supplied separately. Choose Export mode → Full preview to view it.] }
+    if p == none { [Image supplied separately. Choose Export mode → Figure proof to view it.] }
     else {
       block(width: 100%, above: 8pt, below: 8pt, {
         set align(left)
         if p.number != none { p.number; [. ] }
         if p.title != none { p.title } else { [Image supplied separately] }
         if p.note != none { parbreak(); p.note }
-        
         parbreak()
-        text(style: "italic", [Original image is supplied separately. Choose Export mode → Full preview to view it.])
+        text(style: "italic", [Original image is supplied separately. Choose Export mode → Figure proof to view it.])
       })
+    }
+  }
+  let collect-parts() = {
+    show figure: f => context {
+      if f.kind in (image, table) {
+        let p = oni-parts(f)
+        let n = counter(figure.where(kind: f.kind)).at(f.location()).first()
+        let nr = if f.numbering == none {none} else {numbering(f.numbering, n)}
+        pdf.artifact([#metadata((kind:f.kind, nr:nr,
+          body:if p==none{f.body}else{p.body},
+          title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},
+          translated:if p==none{none}else{p.translated},
+          note:if p==none{none}else{p.note}))<separate-object>])
+      }
+    }
+    show table: t => pdf.artifact([#metadata((kind:table,nr:none,body:t,title:none,translated:none,note:none))<separate-object>])
+    show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation): none
+    show footnote: f => context {pdf.artifact([#metadata(f.location())<separate-note>])}
+    show selector(list).or(enum).or(parbreak): none
+    pdf.artifact({
+      for k in ("introduction", "methods", "results", "body", "discussion", "conclusions", "tables", "figures") {
+        if has(s(k)){s(k)}
+      }
+    })
+  }
+  let export-parts(kind, legends:false) = {
+    collect-parts()
+    context {
+      for p in query(<separate-object>).map(x=>x.value).filter(p=>p.kind==kind) {
+        let cap=if p.nr!=none or p.title!=none {
+          [#if p.nr!=none {if p.kind==table {[Table]}else{[Figure]};[ #p.nr.]} #if p.title!=none {p.title}]
+        } else {none}
+        if legends {
+          if cap!=none {block(width:100%,above:8pt,below:8pt,cap)}
+        } else if p.kind==table {
+          if cap!=none{block(width:100%,sticky:true,above:8pt,below:5pt,cap)}
+          p.body
+        }
+        else {figure(p.body,kind:p.kind,numbering:none,supplement:[],caption:cap,outlined:false)}
+        if p.translated!=none{p.translated}
+        if p.note!=none{p.note}
+      }
     }
   }
   if mode == "supplement" {
@@ -172,13 +212,17 @@
     }
     refs(header: not has(s("supplementary-references")))
   } else if mode == "figures-file" {
-    section("figures", [Figures])
+    heading(numbering:none)[Figures]
+    export-parts(image)
   } else if mode == "tables-file" {
-    section("tables", [Tables])
+    heading(numbering:none)[Tables]
+    export-parts(table)
   } else if mode == "highlights-file" {
     section("highlights", [Highlights])
   } else if mode == "legend-file" {
-    section("figure-legends", [Figure legends])
+    heading(numbering:none)[Figure legends]
+    export-parts(image,legends:true)
+    if has(s("figure-legends")){parbreak();s("figure-legends")}
   } else {
     title-page()
     if ("abstract", "abstract-background", "abstract-objective", "abstract-methods", "abstract-results", "abstract-conclusions", "abstract-trial-registration").any(k => has(s(k))) or meta.keywords_list.len() > 0 {
@@ -190,7 +234,6 @@
       if mode == "manuscript" {
         show figure.where(kind: image): set figure(alt: "Caption for image supplied separately.")
         show figure.where(kind: image): f => image-legend(f)
-
         print-body()
       } else { print-body() }
     }
@@ -198,7 +241,7 @@
     if mode == "manuscript" {
       section("tables", [Tables], fresh: true)
       section("figure-legends", [Figure legends], fresh: true)
-      if has(s("figures")) { block(width: 100%, above: 8pt, [Artwork files are supplied separately. Choose Export mode → Figure proof.]) }
+      if has(s("figures")) { block(width: 100%, above: 8pt, [Artwork is supplied separately. Choose Export mode → Figure proof to include the body and supplied figures.]) }
       if has(s("highlights")) { block(width: 100%, above: 8pt, [Highlights are submitted separately. Choose Export mode → Highlights file.]) }
       print-appendices()
       if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For an independently numbered reference list, create a separate supplement manuscript.]) }

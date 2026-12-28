@@ -20,6 +20,7 @@
   let g(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in (none,"",[],[ ],())
   let mode=g("document_part",d:"complete")
+  set footnote.entry(separator:none) if mode=="figures"
   let named=not meta.is_blind and mode in ("complete","main","title")
   let authors=if named{meta.authors}else{()}
   let units(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(has).dedup()
@@ -129,6 +130,47 @@
       if k=="highlights" {[研究亮點須另交。請在「匯出檔案」選擇「獨立研究亮點」。]}else{[補充材料須另交。請在「匯出檔案」選擇「獨立補充材料」。]}
     ))}
   }
+  let art-record(f)=context {
+    let p=oni-parts(f)
+    let n=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
+    let cap=if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title}
+    let body=if p==none{f.body}else{p.body}
+    let label=if n==none{none}else{[#f.supplement #n]}
+    let translated=if p==none{none}else{p.translated}
+    let note=if p==none{none}else{p.note}
+    let footnotes=if p==none{none}else{p.footnotes}
+    pdf.artifact([#metadata((kind:f.kind,body:body,label:label,title:cap,translated:translated,note:note,footnotes:footnotes))<art-file>])
+  }
+  let raw-record(t)=pdf.artifact([#metadata((kind:table,body:t,label:none,title:none,translated:none,note:none,footnotes:none))<art-file>])
+  let art-source(content,both:false)={
+    show figure:f=>if f.kind==image or (both and f.kind==table){art-record(f)}
+    show table:t=>if both{raw-record(t)}
+    show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation):none
+    show selector(list).or(enum).or(parbreak):none
+    show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+    pdf.artifact(content)
+  }
+  show footnote.entry:f=>context{if not query(<source-note>).any(m=>m.value==f.note.location()){f}}
+  let art-replay()=context {
+    for (i,p) in query(<art-file>).map(m=>m.value).enumerate(){
+      if i>0{pagebreak(weak:true)}
+      let caption=block(width:100%,sticky:p.kind==table,{
+        set par(first-line-indent:0pt)
+        if p.label!=none{[#p.label. ]}
+        if p.title!=none{p.title}
+        if p.translated!=none{parbreak();p.translated}
+      })
+      if p.kind==table{
+        caption
+        p.body
+      }else{
+        align(center,p.body)
+        caption
+      }
+      if p.note!=none{block(width:100%,above:4pt,p.note)}
+      p.footnotes
+    }
+  }
   if mode=="title"{title()}
   if mode in ("complete","main"){
     title()
@@ -165,9 +207,11 @@
   }
   if mode=="figures"{
     if has(meta.title){block(width:100%,text(size:14pt,weight:"bold",meta.title))}
-    section("figures","Figures")
+    set footnote.entry(separator:none)
+    art-source({s("body");s("tables");s("figures");appendix()})
+    art-replay()
     section("figure-legends","Figure legends")
-    if has(s("figures")) or has(s("figure-legends")){bib()}
+    bib()
   }
   if mode=="supplement"{
     if has(meta.title){block(width:100%,text(size:14pt,weight:"bold",meta.title))}

@@ -137,6 +137,62 @@
     section("supplementary", [Supporting information])
     section("supplementary-references", [Supplementary references])
   }
+  // A separate artwork proof uses the same source order and figure counters as the manuscript.
+  let artwork-capture(kind) = {
+    show figure.where(kind: image).or(figure.where(kind: table)): f => context {
+      if f.kind == kind {
+        let parts = oni-parts(f)
+        let num = if f.numbering == none { none } else { numbering(f.numbering, ..f.counter.at(f.location())) }
+        let artwork = (
+          kind: f.kind,
+          number: num,
+          supplement: f.supplement,
+          body: if parts == none { f.body } else { parts.body },
+          title: if parts == none { if f.caption == none { none } else { f.caption.body } } else { parts.title },
+          translated: if parts == none { none } else { parts.translated },
+          note: if parts == none { none } else { parts.note },
+          footnotes: if parts == none { none } else { parts.footnotes },
+        )
+        pdf.artifact([#metadata(artwork)<oni-proof-art>])
+      }
+    }
+    show table: t => if kind == table {
+      pdf.artifact([#metadata((kind: table, number: none, supplement: none, body: t, title: none, translated: none, note: none, footnotes: none))<oni-proof-art>])
+    }
+    show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+    show footnote: f => context { pdf.artifact([#metadata(f.location())<oni-proof-source-note>]) }
+    pdf.artifact({
+      s("introduction")
+      s("methods")
+      s("results")
+      s("body")
+      s("discussion")
+      s("conclusions")
+      s("tables")
+      s("figures")
+      main-appendix()
+    })
+  }
+  show footnote.entry: e => context if mode not in ("figures-file", "tables-file") or not query(<oni-proof-source-note>).any(x => x.value == e.note.location()) { e }
+  let artwork-proof(kind) = {
+    set footnote.entry(separator: none)
+    context {
+      let items = query(<oni-proof-art>).map(x => x.value)
+      if items.len() > 0 { heading(numbering: none, if kind == table { [Tables] } else { [Figures] }) }
+      for (i, item) in items.enumerate() {
+        if i > 0 { pagebreak(weak: true) }
+        let caption = if has(item.title) or has(item.number) {
+          block(width: 100%, sticky: kind == table, above: 6pt, below: 6pt, [#if has(item.supplement) { item.supplement; [ ] }#if has(item.number) { item.number; [. ] }#item.title])
+        } else { none }
+        if kind == table { caption; item.body } else { align(center, item.body); caption }
+        if has(item.translated) { block(width: 100%, item.translated) }
+        if has(item.note) { block(width: 100%, item.note) }
+        if has(item.footnotes) { item.footnotes }
+      }
+    }
+    if kind == image { section("figure-legends", [Figure legends]) }
+    artwork-capture(kind)
+  }
   if mode == "supplement" {
     title-line()
     if full-supplement { supplement-content() }
@@ -150,9 +206,9 @@
     title-line()
     section("permissions", [Permissions])
   } else if mode == "figures-file" {
-    section("figures", [Figures])
+    artwork-proof(image)
   } else if mode == "tables-file" {
-    section("tables", [Tables])
+    artwork-proof(table)
 
   } else {
     title-page()

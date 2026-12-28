@@ -7,7 +7,7 @@
   let s(k) = slots.at(k,default:none)
   let has(v) = v not in (none,"",[],[ ],())
   let present(k) = has(s(k))
-  let mode = g("document_part",d:"abstract")
+  let mode = g("document_part",d:"review-copy")
   let full = mode == "review-copy"
   let named = not meta.is_blind and mode in ("title","review-copy")
   let authors = if named {meta.authors} else {()}
@@ -83,7 +83,7 @@
     if named and present("acknowledgements"){heading(numbering:none)[Acknowledgments];s("acknowledgements")}
     if present("appendix"){heading(numbering:none)[Appendix];s("appendix")}
     if present("bibliography") or present("bib_manual"){
-      heading(numbering:none)[References]
+      heading(numbering:none)[References (complete checking copy)]
       if present("bibliography"){render-bib(s("bibliography"),size:12pt,leading:3.9pt,entry-spacing:3.9pt)}else{s("bib_manual")}
     }
   } else {

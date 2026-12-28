@@ -91,6 +91,38 @@
       }
     }
   }
+  let figures-file()={
+    set par.line(numbering:none)
+    show:oni-figures
+    {
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):_=>[]
+      show footnote:f=>context {pdf.artifact([#metadata(f.location())<fig-export-hidden-note>])}
+      show table:_=>pdf.artifact([#metadata(none)])
+      show figure:f=>context {
+        if f.kind!=image{return pdf.artifact([#metadata(none)])}
+        let p=oni-parts(f)
+        let item=if p==none{(body:f.body,n:f.counter.at(f.location()).first(),title:if f.caption==none{none}else{f.caption.body},note:none,translated:none,footnotes:[])}else{(body:p.body,n:f.counter.at(f.location()).first(),title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes)}
+        pdf.artifact([#metadata(item)<fig-export-item>])
+      }
+      for k in ("abstract","introduction","methods","results","body","discussion","conclusion","figures","figure-legends","tables",) {slot(k)}
+    }
+    context {
+      let items=query(<fig-export-item>).map(m=>m.value)
+      if items.len()>0{heading(numbering:none)[Figures]}
+      for (i,p) in items.enumerate(){
+        if i>0{pagebreak(weak:true)}
+        align(center,p.body)
+        if p.title!=none{block(width:100%,above:5pt,below:5pt)[Figure #p.n. #p.title]}
+        if p.translated!=none{p.translated}
+        if p.note!=none{p.note}
+        p.footnotes
+      }
+    }
+  }
+  set footnote.entry(separator:none) if mode=="figures-file"
+  show footnote.entry:e=>context {
+    if not query(<fig-export-hidden-note>).any(m=>m.value==e.note.location()){e}
+  }
   if mode == "supplement" {
     if meta.title!="" {block(below:12pt,text(size:14pt,weight:"bold",meta.title))}
     part("supporting-information","Supporting information")
@@ -103,8 +135,7 @@
       slot("bib_manual")
     }
   } else if mode == "figures-file" {
-    show figure.where(kind:image):it=>{pagebreak(weak:true);it}
-    slot("figures")
+    figures-file()
   } else if mode == "tables-file" {
     part("tables","Tables")
   } else {

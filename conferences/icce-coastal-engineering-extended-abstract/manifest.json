@@ -1,0 +1,89 @@
+{
+  "id": "icce-coastal-engineering-extended-abstract",
+  "name": {
+    "zh": "国际海岸工程大会 ICCE 扩展摘要",
+    "en": "International Conference on Coastal Engineering (ICCE) Extended Abstract"
+  },
+  "description": {
+    "zh": "适用于国际海岸工程大会 ICCE 扩展摘要投稿。",
+    "en": "Manuscript for the International Conference on Coastal Engineering (ICCE) Extended Abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "lang": "en-US",
+  "reference": {
+    "label": "ICCE 2026 Long Format Abstract",
+    "url": "https://www.icce2026.com/call-abstracts"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/icce-coastal-engineering-extended-abstract/references.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Extended abstract excludes footnotes; Complete manuscript retains them for review.",
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "扩展摘要",
+          "en": "Extended abstract"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    },
+    "presenting_author_number": {
+      "type": "number",
+      "label": {
+        "zh": "报告人序号",
+        "en": "Presenting author number"
+      },
+      "description": "Position in author list, starting at 1.",
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "appendix",
+    "supplementary",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  }
+}

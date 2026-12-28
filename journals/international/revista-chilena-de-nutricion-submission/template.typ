@@ -15,8 +15,8 @@
   let orgs=people.map(unit).flatten().dedup()
   let span=if en{m("title_es")}else{m("title")}
   let eng=if en{m("title")}else{m("title_en")}
-  let es-abstract=if en{s("abstract-es")}else{s("abstract")}
-  let en-abstract=if en{s("abstract")}else{s("abstract-en")}
+  let es-abstract=if en{s("abstract-es")}else{(s("abstract"),s("abstract-es")).filter(has).join([ ])}
+  let en-abstract=if en{(s("abstract"),s("abstract-en")).filter(has).join([ ])}else{s("abstract-en")}
   let es-keywords=if en{m("keywords_es")}else{m("keywords_list",default:()).join("; ")}
   let en-keywords=if en{m("keywords_list",default:()).join("; ")}else{m("keywords_en_list",default:()).join("; ")}
   set document(title:m("title"),author:people.map(a=>a.name))

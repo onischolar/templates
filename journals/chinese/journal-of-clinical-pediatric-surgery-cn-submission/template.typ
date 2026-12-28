@@ -113,24 +113,10 @@
       let index()=counter(figure.where(kind:f.kind)).at(f.location()).first()
       if t{context{
         let selected=rows("table_rules",index()).map(x=>x.last())
-        show table:tab=>{
-          let head=tab.children.at(0,default:none)
-          let cells=tab.children
-          if head!=none and head.func()==table.header and not cells.any(v=>v.func()==table.hline){
-            let n=head.children.len()
-            let mid=()
-            for (j,c) in cells.slice(1).enumerate(){
-              if calc.rem(j,n)==0{
-                let row-no=str(calc.floor(j/n)+1)
-                if row-no in selected{mid.push(table.hline(stroke:.45pt))}
-              }
-              mid.push(c)
-            }
-            table(columns:tab.columns,align:tab.align,
-              table.header(table.hline(stroke:.8pt),..head.children,table.hline(stroke:.45pt)),
-              ..mid,table.hline(stroke:.8pt))
-          }else{tab}
-        }
+        show table:set table(stroke:(_,y)=>{
+          if y==0{(top:.8pt,bottom:.45pt)}
+          else if str(y) in selected{(top:.45pt)}
+        })
         f
       };context{
         for x in rows("table_notes",index()){plain(x.last(),fs:9pt,pitch:14.4pt)}

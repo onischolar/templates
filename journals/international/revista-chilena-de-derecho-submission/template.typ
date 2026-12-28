@@ -68,7 +68,7 @@
     if has(keys){block(width:100%)[#if k=="es"{[Palabras clave:]}else{[Keywords:]} #keys]}
   }
   for k in (l,if l=="en"{"es"}else{"en"}){
-    let value=if k==l{s("abstract")}else{s("abstract-"+k)}
+    let value=if k==l{(s("abstract"),s("abstract-"+k)).filter(has).dedup().join([ ])}else{s("abstract-"+k)}
     let keys=if k==l{m("keywords_list",default:()).join(", ")}else if k=="en"{m("keywords_en_list",default:()).join(", ")}else{m("keywords_es")}
     abs(if k=="en"{[ABSTRACT]}else{[RESUMEN]},value,keys,k)
   }

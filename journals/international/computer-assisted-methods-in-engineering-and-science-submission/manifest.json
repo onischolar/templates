@@ -1,0 +1,118 @@
+{
+  "id": "computer-assisted-methods-in-engineering-and-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/computer-assisted-methods-in-engineering-and-science-submission/journal.csl",
+  "name": {
+    "zh": "《工程与科学计算机辅助方法》投稿论文",
+    "en": "Computer Assisted Methods in Engineering and Science — Submission"
+  },
+  "description": {
+    "zh": "适用于 Computer Assisted Methods in Engineering and Science 的研究论文投稿。 支持单独导出投稿信。",
+    "en": "For research manuscripts submitted to Computer Assisted Methods in Engineering and Science. Includes a separate cover-letter export."
+  },
+  "reference": {
+    "label": "Computer Assisted Methods in Engineering and Science — Instructions for Authors",
+    "url": "https://cames.ippt.gov.pl/index.php/cames/author-guidelines"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "en": "Export part",
+        "zh": "导出部分"
+      },
+      "description": "Choose manuscript or the cover letter for separate submission.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Show continuous line numbers for review. Turn off when exporting an accessible preview.",
+      "default": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "description": "Article classification for the cover letter.",
+      "options": [
+        "research",
+        "review",
+        "technical-note"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research paper",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review paper",
+          "zh": "综述"
+        },
+        "technical-note": {
+          "en": "Technical note",
+          "zh": "技术简报"
+        }
+      },
+      "default": "research"
+    },
+    "confirm_originality": {
+      "type": "boolean",
+      "label": {
+        "en": "Originality confirmation",
+        "zh": "原创性确认"
+      },
+      "description": "Enable only to confirm original work not published or submitted elsewhere.",
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "bibliography",
+    "appendix",
+    "cover-letter",
+    "highlights",
+    "suggested-reviewers",
+    "author-contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-biography",
+      "cover-letter",
+      "suggested-reviewers",
+      "author-contributions"
+    ]
+  }
+}

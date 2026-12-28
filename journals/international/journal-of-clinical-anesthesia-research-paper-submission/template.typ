@@ -36,7 +36,7 @@
   set math.equation(numbering: "(1)")
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
-  let figure-notice = [Source artwork is not included in the main manuscript. Upload the original image separately, or choose Export mode → Complete preview to view artwork.]
+  let figure-notice = [Source artwork is not included in the main manuscript. Upload the original image separately, or choose Export mode → Figures file to view its proof.]
   show figure.where(kind: image): set figure(alt: "Figure legend; original artwork supplied separately.") if mode == "manuscript"
   show figure.where(kind: image): it => context {
     if mode != "manuscript" { it }
@@ -167,13 +167,53 @@
     section("supplementary", [Supplementary material])
     section("supplementary-references", [Supplementary references])
   }
+  // Capture all manuscript images without laying out the unrelated source text.
+  let artwork-capture() = {
+    show figure.where(kind: image): f => context {
+      let parts = oni-parts(f)
+      let num = if f.numbering == none { none } else { numbering(f.numbering, ..f.counter.at(f.location())) }
+      let item = (number: num, supplement: f.supplement, parts: parts, body: f.body, title: if f.caption == none { none } else { f.caption.body })
+      pdf.artifact([#metadata(item)<oni-proof-art>])
+    }
+    show figure.where(kind: table): none
+    show table: none
+    show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+    show footnote: f => context { pdf.artifact([#metadata(f.location())<oni-proof-source-note>]) }
+    pdf.artifact({
+      for k in ("introduction", "methods", "results", "body", "discussion", "conclusions", "tables", "figures") { s(k) }
+      print-appendix()
+    })
+  }
+  show footnote.entry: e => context if mode != "figures-file" or not query(<oni-proof-source-note>).any(x => x.value == e.note.location()) { e }
+  let artwork-proof() = {
+    set footnote.entry(separator: none)
+    context {
+      let items = query(<oni-proof-art>).map(x => x.value)
+      if items.len() > 0 { heading(numbering: none)[Figures] }
+      for (i, item) in items.enumerate() {
+        if i > 0 { pagebreak(weak: true) }
+        let p = item.parts
+        let title = if p == none { item.title } else { p.title }
+        align(center, if p == none { item.body } else { p.body })
+        if has(title) or has(item.number) {
+          block(width: 100%, above: 6pt, below: 6pt, [#if has(item.supplement) { item.supplement; [ ] }#if has(item.number) { item.number; [. ] }#title])
+        }
+        if p != none {
+          if has(p.translated) { block(width: 100%, p.translated) }
+          if has(p.note) { block(width: 100%, p.note) }
+          p.footnotes
+        }
+      }
+    }
+    section("figure-legends", [Figure legends])
+    artwork-capture()
+  }
   if mode == "highlights" { title-line(); section("highlights", [Highlights]) }
   else if mode == "graphical-abstract" {
     title-line()
     section("graphical-abstract", [Graphical abstract])
   } else if mode == "figures-file" {
-    section("figures", [Figures])
-    section("figure-legends", [Figure legends])
+    artwork-proof()
   } else if mode == "supplement" {
     title-line()
     if supplement-present { print-supplement() }
@@ -187,23 +227,12 @@
   } else {
     title-page()
     print-abstract()
-    section("introduction", [Introduction], numbered: true)
-    section("methods", [Materials and Methods], numbered: true)
-    section("results", [Results], numbered: true)
+    for (k, name) in (("introduction", [Introduction]), ("methods", [Materials and Methods]), ("results", [Results])) { section(k, name, numbered: true) }
     if has(s("body")) { s("body"); parbreak() }
-    section("discussion", [Discussion], numbered: true)
-    section("conclusions", [Conclusions], numbered: true)
-    section("ethics", [Ethics approval])
-    section("consent-participate", [Informed consent])
-    section("consent-publication", [Consent for publication])
-    section("permissions", [Permissions])
-    section("data-availability", [Data availability])
+    for (k, name) in (("discussion", [Discussion]), ("conclusions", [Conclusions])) { section(k, name, numbered: true) }
+    for (k, name) in (("ethics", [Ethics approval]), ("consent-participate", [Informed consent]), ("consent-publication", [Consent for publication]), ("permissions", [Permissions]), ("data-availability", [Data availability])) { section(k, name) }
     if named {
-      section("funding", [Funding])
-      section("credit", [CRediT authorship contribution statement])
-      section("author-contributions", [Author contributions])
-      section("conflict-of-interest", [Declaration of competing interest])
-      section("competing-interests", [Competing interests])
+      for (k, name) in (("funding", [Funding]), ("credit", [CRediT authorship contribution statement]), ("author-contributions", [Author contributions]), ("conflict-of-interest", [Declaration of competing interest]), ("competing-interests", [Competing interests])) { section(k, name) }
     }
     section("ai-disclosure", [Declaration of generative AI and AI-assisted technologies])
     if named { section("acknowledgements", [Acknowledgements]) }

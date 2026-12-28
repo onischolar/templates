@@ -120,7 +120,7 @@
     if f.kind==image and mode=="revision"{
       notice([Figure #shownum(f): submit the source artwork as a separate image file. Its caption follows the references.])
     }else if f.kind==table and mode=="revision"{
-      notice([Table #shownum(f): submit the editable table separately. The separate Tables output uses the Tables section.])
+      notice([Table #shownum(f): submit the editable table separately. Choose Tables to export it.])
     }
   }
   let record-table(t) = context {
@@ -148,8 +148,8 @@
       }
       return
     }
-    for x in items {
-      pagebreak(weak: true)
+    for (i,x) in items.enumerate() {
+      if i > 0 or mode not in ("tables","figures") {pagebreak(weak:true)}
       if x.raw {
         x.body
         continue
@@ -172,13 +172,26 @@
   if mode=="supplement"{supplement();refs();return}
   if mode=="appendix"{appendix();refs();return}
   if mode=="summary-statement"{section("summary-statement",[Summary statement]);return}
+  set footnote.entry(separator:none) if mode in ("tables","figures")
+  show footnote.entry:e=>context if not query(<source-note>).any(m=>m.value==e.note.location()){e}
+  let separate(k) = {
+    {
+    show figure.where(kind:image).or(figure.where(kind:table)): record
+    show table: record-table
+    show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+    show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+    pdf.artifact([#s("body") #s("tables") #s("figures")])
+    }
+    counter(footnote).update(0)
+    deferred(k)
+  }
   if mode=="tables"{
     counter(figure.where(kind:table)).update(calc.max(0,g("tables_start_number",d:1) - 1))
-    section("tables",[Tables]);return
+    separate(table);return
   }
   if mode=="figures"{
     counter(figure.where(kind:image)).update(calc.max(0,g("figures_start_number",d:1) - 1))
-    section("figures",[Figures]);return
+    separate(image);return
   }
   title()
   if named{title-details()}

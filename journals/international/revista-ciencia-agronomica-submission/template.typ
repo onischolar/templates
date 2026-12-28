@@ -35,6 +35,13 @@
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let lang=meta.lang_code
+  let primary-abstract = {
+    let primary = s("abstract")
+    let explicit = s("abstract-" + lang)
+    if has(primary) and has(explicit) and primary != explicit { primary; parbreak(); explicit }
+    else if has(primary) { primary }
+    else { explicit }
+  }
   let tr(pt,en)=if lang=="pt"{pt}else{en}
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
@@ -119,7 +126,7 @@
     ]))
   }
   let keys=meta.keywords_list.map(x=>upper(x.at(0,default:""))+x.slice(1)+".").join(" ")
-  abstraction(lang,s("abstract"),keys)
+  abstraction(lang,primary-abstract,keys)
   let other=if lang=="pt"{"en"}else{"pt"}
   let tk=g(if lang=="pt"{"keywords_en"}else{"keywords_pt"})
   let transkeys=if has(tk){tk.split(regex("[;,] *")).filter(has).map(x=>upper(x.at(0,default:""))+x.slice(1).replace(regex("[.]$"),"")+".").join(" ")}else{""}

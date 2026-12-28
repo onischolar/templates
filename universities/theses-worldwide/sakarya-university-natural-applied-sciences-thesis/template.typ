@@ -29,7 +29,8 @@
   set page(paper:"a4",binding:left,margin:(inside:40mm,outside:25mm,top:25mm,bottom:25mm),numbering:none)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,hyphenate:false)
   set par(first-line-indent:0pt,leading:single,spacing:single,justify:false)
-  let front(t,outlined:true,centered:false)={
+  let front(t,outlined:true,centered:false,recto:true)={
+    if recto{major()}
     show heading:set text(size:12pt,top-edge:12pt,weight:"bold")
     show heading:set block(width:100%,sticky:true,above:0pt,below:18pt)
     show heading.where(level:1):it=>align(if centered{center}else{left},it.body)
@@ -78,7 +79,7 @@
     next()
   }
   if named and (has(author) or has(s("declaration"))){
-    front(l([ETİK İLKE VE KURALLARA UYGUNLUK BEYANNAMESİ],[STATEMENT OF COMPLIANCE WITH THE ETHICAL PRINCIPLES AND RULES]),outlined:false)
+    front(l([ETİK İLKE VE KURALLARA UYGUNLUK BEYANNAMESİ],[STATEMENT OF COMPLIANCE WITH THE ETHICAL PRINCIPLES AND RULES]),outlined:false,recto:false)
     set par(justify:true,leading:single,spacing:6pt)
     l([Sakarya Üniversitesi Fen Bilimleri Enstitüsü Lisansüstü Eğitim-Öğretim Yönetmeliğine ve Yükseköğretim Kurumları Bilimsel Araştırma ve Yayın Etiği Yönergesine uygun olarak hazırlamış olduğum “#meta.title” başlıklı tezin bana ait, özgün bir çalışma olduğunu; çalışmamın tüm aşamalarında yukarıda belirtilen yönetmelik ve yönergeye uygun davrandığımı, tezin içerdiği yenilik ve sonuçları başka bir yerden almadığımı, tezde kullandığım eserleri usulüne göre kaynak olarak gösterdiğimi, bu tezi başka bir bilim kuruluna akademik amaç ve unvan almak amacıyla vermediğimi ve 20.04.2016 tarihli Resmi Gazete’de yayımlanan Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 9/2 ve 22/2 maddeleri gereğince Sakarya Üniversitesi’nin abonesi olduğu intihal yazılım programı kullanılarak Enstitü tarafından belirlenmiş ölçütlere uygun rapor alındığını, #if has(pv("ethics_approval")){[etik kurul onay belgesi aldığımı (#pv("ethics_approval")), ]}çalışmamla ilgili yaptığım bu beyana aykırı bir durumun ortaya çıkması halinde doğabilecek her türlü hukuki sorumluluğu kabul ettiğimi beyan ederim.],[I declare that the thesis work titled “#meta.title”, which I have prepared in accordance with Sakarya University Graduate School of Natural and Applied Sciences regulations and Higher Education Institutions Scientific Research and Publication Ethics Directive, belongs to me, is an original work, I have acted in accordance with the regulations and directives mentioned above at all stages of my study, I did not get the innovations and results contained in the thesis from anywhere else, I duly cited the references for the works I used in my thesis, I did not submit this thesis to another scientific committee for academic purposes and to obtain a title, in accordance with articles 9/2 and 22/2 of the Graduate Education and Training Regulation published in the Official Gazette dated 20.04.2016, a report was received in accordance with criteria determined by the graduate school using the plagiarism software program to which Sakarya University is a subscriber, #if has(pv("ethics_approval")){[I have received an ethics committee approval document (#pv("ethics_approval")), ]}I accept all kinds of legal responsibility that may arise in case of a situation contrary to this statement.])
     if has(s("declaration")){parbreak();s("declaration")}
@@ -86,7 +87,7 @@
     align(right,{pv("defense_date");parbreak();if bound{v(12mm);l([İmza],[Signature]);parbreak()};author})
     next()
   }
-  if named and has(s("dedication")){front(l([İTHAF],[DEDICATION]),outlined:false);s("dedication");next()}
+  if named and has(s("dedication")){front(l([İTHAF],[DEDICATION]),outlined:false,recto:false);s("dedication");next()}
   if named and (has(s("preface")) or has(s("acknowledgements"))){front(l([TEŞEKKÜR],[ACKNOWLEDGEMENTS]));s("preface");if has(s("acknowledgements")){parbreak();s("acknowledgements")};next()}
   if has(s("body")){
     front(l([İÇİNDEKİLER],[CONTENTS]),outlined:false)
@@ -105,6 +106,7 @@
   let ta=if tr{combine(main,s("abstract-tr"))}else{s("abstract-tr")}
   let ea=if tr{s("abstract-en")}else{combine(main,s("abstract-en"))}
   let abst(c,turk)=if has(c){
+    major()
     let ti=if turk==tr{meta.title}else{g("title_other")}
     v(25mm)
     if has(ti){align(center,strong(if turk{upper(ti.replace("i","İ").replace("ı","I"))}else{upper(ti)}));v(18pt)}

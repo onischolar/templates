@@ -77,14 +77,13 @@
     }
   }
   let abstracts()={
-    let groups=(([Objective],"abstract-objective"),([Methods],"abstract-methods"),([Results],"abstract-results"),([Conclusion],"abstract-conclusion"),)
-    if has(s("abstract")) or has(s("abstract-background")) or groups.any(x=>has(s(x.last()))) {
+    let objective=(s("abstract-background"),s("abstract-objective")).filter(has).join([ ])
+    let conclusion=(s("abstract-conclusion"),s("abstract-conclusions")).filter(has).join([ ])
+    let groups=(([Objective],objective),([Methods],s("abstract-methods")),([Results],s("abstract-results")),([Conclusion],conclusion))
+    if has(s("abstract")) or groups.any(v=>has(v.last())){
       heading[Abstract]
-      if has(s("abstract")) {s("abstract");parbreak()}
-      let objective=(s("abstract-background"),s("abstract-objective")).filter(has).join([ ])
-      pair([Objective],objective)
-      for (label,key) in groups.slice(1){pair(label,s(key))}
-      if not has(s("abstract-conclusion")){pair([Conclusions],s("abstract-conclusions"))}
+      if has(s("abstract")){s("abstract");parbreak()}
+      for (label,value) in groups{pair(label,value)}
     }
     pair([Trial registration],g("trial_registration"))
     pair([Dataset identifier],s("dataset-id"))

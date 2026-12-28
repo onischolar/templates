@@ -168,7 +168,12 @@
     }
   }
   if not other-style and slots.at("bib_manual",default:none) not in (none,[],[ ],"") {
-    block(width:100%,sticky:true,[本刊默认采用注释式引文。请将手录参考文献移至正文相应注释；如需文末文献表，请选择非注释型引文样式。])
+    let bib-lang = meta.at("lang", default: "zh-CN")
+    let review-note = if bib-lang in ("zh-TW", "zh-HK", "zh-Hant") { [手錄文獻只在完整核對稿中顯示，不屬於正式投稿正文；該刊依注釋體例排引文。] }
+      else if bib-lang.starts-with("zh") { [手录文献只在完整核对稿中显示，不属于正式投稿正文；该刊依注释体例排引文。] }
+      else { [Handwritten references are shown only in the complete checking copy, not in the note-style submission.] }
+    block(width: 100%, above: 6pt, below: 6pt, review-note)
+    if meta.at("output_part", default: "complete") == "complete" { slots.at("bib_manual", default: none) }
   }
   if other-style and (slots.bib_entries.len() > 0 or slots.at("bibliography",default:none) not in (none,[],[ ],"") or slots.at("bib_manual",default:none) not in (none,[],[ ],"")) {
     parbreak()

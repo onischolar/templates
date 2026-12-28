@@ -1,0 +1,72 @@
+{
+  "id": "problemas-del-desarrollo-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Problemas del Desarrollo – Research article",
+    "zh": "《发展问题：拉丁美洲经济学》投稿"
+  },
+  "description": {
+    "en": "Research articles for Problemas del Desarrollo. Revista Latinoamericana de Economía, in Spanish or English.",
+    "zh": "适用于《发展问题：拉丁美洲经济学》西班牙语或英语研究论文投稿。"
+  },
+  "reference": {
+    "label": "Normas editoriales – Problemas del Desarrollo",
+    "url": "https://www.probdes.iiec.unam.mx/index.php/pde/directrices"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/problemas-del-desarrollo-submission/citation.csl",
+  "params": {
+    "jel": {
+      "type": "string",
+      "label": {
+        "en": "JEL classifications",
+        "zh": "JEL 分类号"
+      },
+      "description": {
+        "en": "Enter at least three codes, e.g. O14; O33; L16.",
+        "zh": "填写至少三个分类号，例如 O14；O33；L16。"
+      },
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "figures": {
+          "en": "Figure proof",
+          "zh": "图件核对稿"
+        },
+        "tables": {
+          "en": "Table proof",
+          "zh": "表件核对稿"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "ai-disclosure",
+    "bibliography"
+  ]
+}

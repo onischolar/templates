@@ -12,7 +12,7 @@
   let mode=m("document_mode",default:"main")
   let langs=(l,..("es","en","pt","fr").filter(k=>k!=l))
   let titles=(es:if l=="es"{m("title")}else{m("title_es")},en:if l=="en"{m("title")}else{m("title_en")},pt:if l=="pt"{m("title")}else{m("title_pt")},fr:if l=="fr"{m("title")}else{m("title_fr")})
-  let abs(k)=if k==l{s("abstract")}else{s("abstract-"+k)}
+  let abs(k)=if k==l{(s("abstract"),s("abstract-"+k)).filter(has).join([ ])}else{s("abstract-"+k)}
   let keys(k)=if k==l{m("keywords_list",default:()).join(", ")}else if k=="en"{m("keywords_en_list",default:()).join(", ")}else{m("keywords_"+k)}
   set document(title:m("title"),author:people.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:top+right)

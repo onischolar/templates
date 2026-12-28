@@ -1,6 +1,5 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
   let locale-notice(en,zh,tw)=if meta.at("lang",default:"en") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.at("lang_code",default:"en")=="zh"{zh}else{en}
   show: oni-academic-defaults
@@ -15,14 +14,14 @@
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
   let all-units = author-list.map(units).flatten().dedup()
   let degrees = str(get("author_degrees", default: "")).split(";")
-  let aff-mark(n) = numbering("a", n)
-  let part(k, title, level: 1, fresh: false, allow: true) = {
+  let str(n) = numbering("a", n)
+  let part(k, title, level: 1, fresh: false, allow: true, numbered: false) = {
     if allow and has(k) {
       if fresh { pagebreak(weak: true) }
       let item = slot(k)
       let children = item.fields().at("children", default: (item,))
       if not children.any(el => el.func() == heading and el.fields().at("depth", default: 0) == 1) {
-        heading(level: level, numbering: none, title)
+        if numbered { heading(level:level,title) } else { heading(level:level,numbering:none,title) }
       }
       item
       parbreak()
@@ -35,7 +34,6 @@
       parbreak()
     }
   }
-  let title-parts = (("competing-interests", "Competing interests"),)
   let abstract-parts = (("abstract-introduction", "INTRODUCTION"), ("abstract-methods", "METHODS"), ("abstract-results", "RESULTS"), ("abstract-discussion", "DISCUSSION"), ("abstract-clinical-trial-registration", "Clinical trial registration"),)
   let has-abstract = has("abstract") or abstract-parts.any(x => has(x.first()))
   let has-main = ("body","introduction","methods","results","discussion","bibliography","figures","tables","appendix").any(has)
@@ -63,9 +61,8 @@
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
   set footnote.entry(clearance: 18pt, gap: 5pt)
-  // The main file retains actual figure legends and all semantic labels; the original source image is submitted separately.
-  show figure.where(kind: image): set figure(alt: "Legend for a separately supplied figure; the source image is omitted.") if is-main
-  show figure.where(kind: image): it => context {
+  show figure.where(kind: image).or(figure.where(kind: table)): set figure(alt: "Legend for a separately supplied figure; the source image is omitted.") if is-main
+  show figure.where(kind: image).or(figure.where(kind: table)): it => context {
     let parts = if is-main { oni-parts(it) } else { none }
     if parts == none { if is-main and it.caption != none { it.caption } else { it } } else {
       block(width: 100%, above: 8pt, below: 8pt, sticky: parts.body.func() == grid or parts.translated != none or parts.note != none, align(left, {
@@ -75,8 +72,8 @@
           parts.title
         } else { [ (image supplied separately)] }
       }))
-      block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Upload original images separately. Select “Figures proof (source uploads separately)” under Export file to review the figures.","原图需另行上传。请在“导出文件”中选择“图件核对稿（原图另传）”核对图件。","原始圖檔須另行上傳。請在「匯出檔案」中選擇「圖件核對稿（原圖另傳）」核對圖件。")))
-      if parts.body.func() == grid {
+      block(width:100%,above:6pt,below:6pt,text(style:"italic",if it.kind==table{locale-notice("Table grid: Submit the editable table separately. Select Separate tables under Export file to review.", "表格需另交。请从独立表格导出核对。", "表格須另行提交。請從獨立表格匯出核對。")}else{locale-notice("Upload original images separately. Select “Figures proof (source uploads separately)” under Export file to review the figures.","原图需另行上传。请在“导出文件”中选择“图件核对稿（原图另传）”核对图件。","原始圖檔須另行上傳。請在「匯出檔案」中選擇「圖件核對稿（原圖另傳）」核對圖件。")}))
+      if it.kind==image and parts.body.func() == grid {
         show image: none
         show figure.where(kind: "oni-subfigure"): set figure(alt: "Legend for a separately supplied panel; the source image is omitted.")
         parts.body
@@ -86,6 +83,7 @@
       parts.footnotes
     }
   }
+  show table: t => if is-main { pdf.artifact([Unnumbered table — see Separate tables for the complete table.]) } else { t }
   let print-title(details: true) = {
     if meta.title != "" {
       block(width: 100%, below: 12pt, sticky: details and author-list.len() > 0,
@@ -98,11 +96,11 @@
           a.name
           let degree = degrees.at(i, default: "")
           if degree != "" { [, #degree] }
-          let marks = units(a).map(u => aff-mark(all-units.position(x => x == u) + 1))
+          let marks = units(a).map(u => str(all-units.position(x => x == u) + 1))
           if marks.len() > 0 { super(marks.join(",")) }
         }
       })
-      for (i,u) in all-units.enumerate() { [#super(aff-mark(i + 1)) #u]; parbreak() }
+      for (i,u) in all-units.enumerate() { [#super(str(i + 1)) #u]; parbreak() }
       let contacts = author-list.filter(a => a.at("corresponding", default: false))
       if contacts.len() == 0 {
         let eligible = author-list.filter(a => a.at("email", default: "") not in ("", none))
@@ -121,23 +119,15 @@
       field("short_title", [Short title:])
       field("word_count", [Main text word count:])
       field("abstract_word_count", [Abstract word count:])
-      for (k,title) in title-parts { part(k, title) }
+      part("competing-interests", "Competing interests")
     }
   }
-  let print-keywords() = {
-    if meta.keywords_list.len() > 0 {
-      [*Keywords:* #meta.keywords_list.join("; ")]
-      parbreak()
-    }
-  }
-  let print-abstract() = {
-    if has-abstract {
+  let print-abstract() = if has-abstract {
       heading(numbering: none)[Abstract]
       if has("abstract") { slot("abstract"); parbreak() }
       for (k,title) in abstract-parts {
         if has(k) { [#strong(title + ":") #slot(k)]; parbreak() }
       }
-    }
   }
   let print-references(fresh: false) = {
     if has("bibliography") or has("bib_manual") {
@@ -171,20 +161,52 @@
       }
     }
   }
-  let print-context() = {
-    if ("systematic-review","interpretation","future-directions").any(has) {
+  let print-context() = if ("systematic-review","interpretation","future-directions").any(has) {
       heading(numbering:none)[Research in Context]
       part("systematic-review", "Systematic review",level:2)
       part("interpretation", "Interpretation",level:2)
       part("future-directions", "Future directions",level:2)
+  }
+  let art-kind = if mode == "tables-file" { table } else { image }
+  set footnote.entry(separator: none) if mode in ("figures-file", "tables-file")
+  show footnote.entry: e => context if mode not in ("figures-file", "tables-file") or not query(<proof-source-note>).any(m => m.value == e.note.location()) { e }
+  let art-proof() = {
+    {
+      show figure.where(kind: image).or(figure.where(kind: table)): f => context {
+        let p = oni-parts(f)
+        if f.kind == art-kind {
+          pdf.artifact([#metadata((n: if f.numbering == none { none } else { numbering(f.numbering, ..f.counter.at(f.location())) }, supplement: f.supplement, body: if p == none { f.body } else { p.body }, title: if p == none { if f.caption == none { none } else { f.caption.body } } else { p.title }, translated: if p == none { none } else { p.translated }, note: if p == none { none } else { p.note }, footnotes: if p == none { none } else { p.footnotes }))<proof-art>])
+        }
+      }
+      show image: it => if art-kind == image { pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-art>]) }
+      show table: it => if art-kind == table { pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-art>]) }
+      show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+      show footnote: f => context { pdf.artifact([#metadata(f.location())<proof-source-note>]) }
+      pdf.artifact(for k in ("competing-interests", "abstract", "abstract-introduction", "abstract-methods", "abstract-results", "abstract-discussion", "abstract-clinical-trial-registration", "abbreviations", "introduction", "methods", "results", "body", "discussion", "acknowledgements", "funding", "author-contributions", "data-availability", "consent-statement", "tables", "figure-legends", "figures") { if has(k) and (not meta.is_blind or k not in ("acknowledgements", "author-contributions", "competing-interests", "consent-statement", "data-availability", "funding", "prior-presentations")) { slot(k) } })
     }
+    context {
+      let items = query(<proof-art>).map(m => m.value)
+      if items.len() > 0 { heading(numbering: none, if art-kind == image { [Figures] } else { [Tables] }) }
+      for item in items {
+        let cap = if item.n != none or item.title != none { block(width: 100%, sticky: art-kind == table, above: 5pt, below: 5pt, [#if item.n != none { [#item.supplement #item.n. ] }#item.title]) }
+        if art-kind == table { cap }
+        if art-kind == image { align(center,item.body) } else { item.body }
+        if art-kind == image { cap }
+        for c in (item.translated,item.note) { if c != none { block(width: 100%, c) } }
+        item.footnotes
+        parbreak()
+      }
+      if items.len() == 0 and (art-kind == table or not has("figure-legends")) { [No #if art-kind == table { [tables] } else { [figures] } are present in the main manuscript.] }
+    }
+    if art-kind == image { {show figure.where(kind: image).or(figure.where(kind: table), table, image): none; part("figure-legends", "Figure legends")} }
+    if has("appendix") { [Appendix material remains in the complete checking copy or supplementary material export, as applicable.] }
   }
   if mode=="context-file" {
     print-context()
   } else if mode=="highlights-file" {
     part("highlights","Highlights")
   } else if mode in ("figures-file","tables-file") {
-    if mode=="figures-file"{part("figures","Figures")}else{part("tables","Tables")}
+    art-proof()
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
     if has("appendix") { print-supplement() }
@@ -205,7 +227,10 @@
     print-title()
     if (meta.title != "" or author-list.len() > 0) and (has-abstract or has-main) { pagebreak(weak: true) }
     print-abstract()
-    print-keywords()
+    if meta.keywords_list.len() > 0 {
+      [*Keywords:* #meta.keywords_list.join("; ")]
+      parbreak()
+  }
     if not is-main { print-context(); part("highlights","Highlights") } else {
       if ("systematic-review","interpretation","future-directions").any(k=>has(k)) {block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Research in context: Submit this separately. Select “Research in context” under Export file to create it.","研究背景说明需另交。请在“导出文件”中选择“研究背景说明”生成文件。","研究背景說明須另行提交。請在「匯出檔案」中選擇「研究背景說明」產生檔案。")))}
       if has("highlights") {block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Highlights: Submit this separately. Select “Highlights” under Export file to create it.","研究亮点需另交。请在“导出文件”中选择“独立亮点”生成文件。","研究亮點須另行提交。請在「匯出檔案」中選擇「獨立亮點」產生檔案。")))}
@@ -214,20 +239,11 @@
     if has-abstract and has-main { pagebreak(weak: true) }
     {
       set heading(numbering:"1.1")
-      let numbered-part(k, title, level:1) = {
-        if has(k) {
-          let item=slot(k)
-          let children=item.fields().at("children",default:(item,))
-          if not children.any(el=>el.func()==heading and el.fields().at("depth",default:0)==1) { heading(level:level,title) }
-          item
-          parbreak()
-        }
-      }
-      numbered-part("introduction", "Introduction")
-    numbered-part("methods", "Methods")
-    numbered-part("results", "Results")
+      part("introduction", "Introduction", numbered:true)
+    part("methods", "Methods", numbered:true)
+    part("results", "Results", numbered:true)
     if has("body") { slot("body"); parbreak() }
-    numbered-part("discussion", "Discussion")
+    part("discussion", "Discussion", numbered:true)
     }
     part("acknowledgements", "Acknowledgments", allow: named)
     part("funding", "Funding", allow: named)
@@ -235,22 +251,7 @@
     part("data-availability", "Data availability")
     part("consent-statement", "Consent statement")
     print-references(fresh: true)
-    if is-main {
-      show figure.where(kind: table): set figure(alt: "Caption for a separately supplied table; the grid is omitted.")
-      show figure.where(kind: table): it => context {
-        let p = oni-parts(it)
-        if p == none { it } else {
-          block(width: 100%, above: 8pt, below: 8pt, sticky: p.note != none, align(left, {
-            if p.number != none { p.number }
-            if p.title != none { if p.number != none { [. ] }; p.title }
-          }))
-          block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Table grid: Submit this separately. Select “Separate tables file” under Export file to create it.","表格需另交。请在“导出文件”中选择“独立表格”生成文件。","表格須另行提交。請在「匯出檔案」中選擇「獨立表格」產生檔案。")))
-          if p.note != none { block(width: 100%, align(left, p.note)) }
-          p.footnotes
-        }
-      }
-      part("tables", "Captions for separate tables")
-    } else { part("tables", "Tables", fresh: true) }
+    part("tables", if is-main { "Captions for separate tables" } else { "Tables" }, fresh: not is-main)
     part("figure-legends", "Figure legends", fresh: true)
     part("figures", if is-main { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: true)
     if not is-main { print-supplement() } else if has("appendix") {block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Appendix: Submit this separately. Select “Separate supplementary material” under Export file to create it.","附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。","附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))}

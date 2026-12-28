@@ -1,4 +1,5 @@
 #import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
@@ -67,7 +68,17 @@
     s("background-statement")
   }
   if slots.at("bibliography", default: none) not in (none, [], [ ]) or slots.at("bib_manual", default: none) not in (none, [], [ ]) or slots.at("bib_entries", default: ()).len() > 0 {
-    block(width: 100%, above: 9pt, inset: 5pt, stroke: 0.5pt, [*Reference note (not part of submission text).* This abstract export does not include a separate reference list. The reference data remain in your manuscript. Follow the meeting instructions and include essential citations in the abstract text where permitted.])
+    if meta.at("reference_export",default:"review-copy") == "review-copy" {
+      block(width: 100%, above: 9pt, [*Complete review copy — reference list for checking, not for submission.*])
+      heading(numbering: none, outlined: false)[References]
+      if slots.at("bibliography",default:none) not in (none,[],[ ]) {
+        render-bib(slots.bibliography,size:10pt,leading:3pt,entry-spacing:3pt)
+      } else {
+        slots.at("bib_manual",default:none)
+      }
+    } else {
+      block(width: 100%, above: 9pt, inset: 5pt, stroke: 0.5pt, [*Reference note (not part of submission text).* The meeting has no separate reference-list field. Include essential citations in the abstract text only where permitted. Select Complete review copy under Export file to view the full list.])
+    }
   }
 
 }

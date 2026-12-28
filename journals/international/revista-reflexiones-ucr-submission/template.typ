@@ -101,6 +101,14 @@
       if has(m("thesis_origin")){field([Origen del artículo],m("thesis_origin"))}
       field([Agradecimientos],s("acknowledgements"))
     }
+    let contribution= s(if blind {"author-contributions-blind"} else {"author-contributions"})
+    if has(contribution) or m("authors",default:()).len()>1 {
+      heading(numbering:none,[Contribución de las personas autoras])
+      if has(contribution) {contribution;parbreak()}
+    }
+    heading(numbering:none,[Apoyo financiero])
+    let financial=s(if blind {"funding-blind"} else {"funding"})
+    if has(financial) {financial;parbreak()}
     if has(s("bibliography")){
       heading(numbering:none,[Referencias])
       render-bib(s("bibliography"),size:12pt,leading:8.7pt,entry-spacing:6pt,hanging-indent:0.5in)

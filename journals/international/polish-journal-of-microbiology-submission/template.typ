@@ -122,7 +122,7 @@
       author-info()
       if has(s("graphical-abstract")) {block[Graphical abstract is available from Export part → Graphical abstract.]}
       pair("Abstract",s("abstract"))
-      if meta.keywords_list.len()>0 {pair("Keywords",meta.keywords_list.sorted().join("; "))}
+      if meta.keywords_list.len()>0 {pair("Keywords",meta.keywords_list.join("; "))}
       
       capture(flow())
       if named {

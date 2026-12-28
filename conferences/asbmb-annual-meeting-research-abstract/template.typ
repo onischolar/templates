@@ -31,7 +31,7 @@
   show footnote.entry: set par(leading: 2pt, first-line-indent: 0pt)
   set math.equation(numbering: "(1)")
 
-  let complete = meta.at("document_mode", default: "submission") == "complete-draft"
+  let complete = meta.at("document_mode", default: "complete-draft") == "complete-draft"
   if complete {
     block(width: 100%, inset: 5pt, stroke: 0.5pt, [*Complete draft — not the submission proof.* Figures and tables are not accepted by this meeting.])
   }
@@ -84,9 +84,13 @@
   if slots.at("bibliography", default: none) not in (none, [], [ ]) or slots.at("bib_manual", default: none) not in (none, [], [ ]) or slots.at("bib_entries", default: ()).len() > 0 {
     if complete {
       heading(numbering: none, outlined: false, [Draft references (not part of submission text)])
-      slots.at("bibliography", default: none)
+      if slots.at("bibliography",default:none) not in (none,[],[ ]) {
+        render-bib(slots.bibliography,size:10pt,leading:3pt,entry-spacing:3pt)
+      } else {
+        slots.at("bib_manual",default:none)
+      }
     } else {
-      block(width: 100%, above: 9pt, inset: 5pt, stroke: 0.5pt, [*Reference note (not part of submission text).* This abstract export does not include a separate reference list. The reference data remain in your manuscript. Follow the meeting instructions and include essential citations in the abstract text where permitted.])
+      block(width: 100%, above: 9pt, inset: 5pt, stroke: 0.5pt, [*Reference note (not part of submission text).* This abstract export does not include a separate reference list. Select Complete draft to view the full reference list. Follow the meeting instructions and include essential citations in the abstract text where permitted.])
     }
   }
 

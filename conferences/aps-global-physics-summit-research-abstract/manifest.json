@@ -1,0 +1,87 @@
+{
+  "id": "aps-global-physics-summit-research-abstract",
+  "name": {
+    "zh": "美国物理学会（APS）全球物理大会研究摘要",
+    "en": "APS Global Physics Summit Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国物理学会全球物理大会（原三月会议等）的投稿摘要及受邀报告摘要核对稿。",
+    "en": "Contributed and invited research abstract checking copy for the APS Global Physics Summit (formerly including the March Meeting)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/aps-global-physics-summit-research-abstract/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "APS Global Physics Summit 2027 Contributed Abstract Guidelines",
+    "url": "https://summit.aps.org/attend/abstracts/contributed/"
+  },
+  "params": {
+    "abstract_type": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类别",
+        "en": "Abstract type"
+      },
+      "default": "contributed",
+      "options": [
+        "contributed",
+        "invited"
+      ],
+      "optionLabels": {
+        "contributed": {
+          "zh": "自由投稿",
+          "en": "Contributed"
+        },
+        "invited": {
+          "zh": "受邀报告",
+          "en": "Invited"
+        }
+      },
+      "description": "Contributed: about 1,300 characters. Invited: about 2,000 characters and sole invitee author.",
+      "setup": true
+    },
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "研究类别",
+        "en": "Sorting category"
+      },
+      "description": "Sorting category selected from the meeting list."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告偏好",
+        "en": "Presentation"
+      },
+      "description": "Enter oral, poster, or SPARK if available."
+    },
+    "participation": {
+      "type": "string",
+      "label": {
+        "zh": "参会方式",
+        "en": "Participation"
+      },
+      "description": "Enter on-site or virtual."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

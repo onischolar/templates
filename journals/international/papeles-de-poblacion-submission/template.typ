@@ -76,7 +76,7 @@
     let labs=(es:[Resumen],en:[Abstract],pt:[Resumo],fr:[Résumé],it:[Riassunto])
     let keys=(es:[Palabras clave:],en:[Key words:],pt:[Palavras-chave:],fr:[Mots-clés :],it:[Parole chiave:])
     for k in (l,..("es","en","pt","fr","it").filter(k=>k!=l)){
-      let v=if k==l{s("abstract")}else{s("abstract-"+k)}
+      let v=if k==l{(s("abstract"),s("abstract-"+k)).filter(has).join([ ])}else{s("abstract-"+k)}
       let kw=if k==l{m("keywords_list",default:()).join(", ")}else if k=="en"{m("keywords_en_list",default:()).join(", ")}else if k=="es"{m("keywords_es")}else{""}
       set text(lang:k)
       field(labs.at(k),v)

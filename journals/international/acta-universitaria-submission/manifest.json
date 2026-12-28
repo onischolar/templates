@@ -1,0 +1,131 @@
+{
+  "id": "acta-universitaria-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Acta Universitaria – Research article",
+    "zh": "《大学学报》（墨西哥瓜纳华托大学）投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Acta Universitaria, with bilingual abstracts and submission documents.",
+    "zh": "适用于《大学学报》（墨西哥瓜纳华托大学）论文投稿，支持双语摘要及投稿分件。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – Acta Universitaria",
+    "url": "https://www.actauniversitaria.ugto.mx/index.php/acta/es/artinvest/index"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Name of corresponding author and contact details.",
+        "zh": "通信作者姓名和联系方式。"
+      }
+    },
+    "author_addresses": {
+      "type": "string",
+      "label": {
+        "en": "Author addresses",
+        "zh": "作者地址"
+      },
+      "description": {
+        "en": "Authors’ full addresses and telephone contacts.",
+        "zh": "作者详细通信地址和电话。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "rights"
+      ],
+      "optionLabels": {
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "rights": {
+          "en": "Rights authorization",
+          "zh": "著作权授权"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix",
+    "rights-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "rights-declaration"
+    ],
+    "privateFields": [
+      "correspondence",
+      "author_addresses"
+    ]
+  }
+}

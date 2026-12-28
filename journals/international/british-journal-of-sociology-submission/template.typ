@@ -91,7 +91,7 @@
   let record(f,extra:"")=context {
     let p=oni-parts(f)
     if p!=none{
-      [#metadata((kind:f.kind,extra:extra,n:numbering(f.numbering,fnum(f)),supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note))<display-export>]
+      [#metadata((kind:f.kind,extra:extra,n:numbering(f.numbering,fnum(f)),supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<display-export>]
     }
   }
   let appendix(body,export:false)={
@@ -130,6 +130,7 @@
     endnotes(include-manual:false)
     if available("supplement"){refs()}
   }else if mode=="displays"{
+    let bare(t,extra:"")=context{pdf.artifact([#metadata((raw:true,kind:table,extra:extra,body:t))<display-export>])}
     {
       set par(first-line-indent:0pt,leading:0pt,spacing:0pt)
       show text:_=>[]
@@ -141,15 +142,18 @@
       show figure.where(kind:table):set figure(alt:"Separate table.")
       show figure.where(kind:image):record
       show figure.where(kind:table):record
+      show table:bare
       s("body")
       {
         show figure.where(kind:image):f=>record(f,extra:"tables")
         show figure.where(kind:table):f=>record(f,extra:"tables")
+        show table:t=>bare(t,extra:"tables")
         s("tables")
       }
       {
         show figure.where(kind:image):f=>record(f,extra:"figures")
         show figure.where(kind:table):f=>record(f,extra:"figures")
+        show table:t=>bare(t,extra:"figures")
         s("figures")
       }
       appendix(s("appendix"),export:true)
@@ -161,14 +165,30 @@
       for (i,x) in items.enumerate(){
         if i>0{pagebreak(weak:true)}
         set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
+        if x.at("raw",default:false){x.body;continue}
         let cap()=if x.title!=none{block(width:100%,above:0pt,below:7pt,sticky:x.kind==table,[#strong[#x.supplement #x.n.] #x.title])}
         if x.kind==table{cap()}
         {
-          x.body
+          if x.kind==table {
+            counter("display-table-note").update(0)
+            show footnote:n=>context{
+              counter("display-table-note").step()
+              context{
+                let j=counter("display-table-note").get().first()
+                pdf.artifact([#metadata((owner:i,index:j,body:n.body))<display-table-note>])
+                super(str(j))
+              }
+            }
+            x.body
+          }else{x.body}
+        }
+        context for n in query(<display-table-note>).map(m=>m.value).filter(n=>n.owner==i){
+          block(width:100%,above:4pt,[#super(str(n.index)) #n.body])
         }
         if x.kind==image{v(7pt);cap()}
         if x.translated!=none{block(x.translated)}
         if x.note!=none{block(x.note)}
+        x.footnotes
       }
       for key in ("tables","figures"){
         if selected==0 and available(key){
@@ -177,6 +197,7 @@
             show figure.where(kind:table):set figure(alt:"Table supplied above.")
             show figure.where(kind:image):_=>[]
             show figure.where(kind:table):_=>[]
+            show table:_=>[]
             s(key)
           }else{pagebreak(weak:true);s(key)}
         }

@@ -175,10 +175,17 @@
   if has(s("bibliography")) or has(s("bib_manual")){
     chapterbreak();front(l([KAYNAKLAR],[REFERENCES]))
     set par(first-line-indent:0pt,leading:single,spacing:single)
-    if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:single,entry-spacing:single,hanging-indent:12.5mm)}else{s("bib_manual")}
+    if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:single,entry-spacing:15.6pt,hanging-indent:12.5mm)}else{s("bib_manual")}
   }
   if has(s("appendix")){
     chapterbreak()
+    front(l([EKLER],[APPENDICES]))
+    let heads=s("appendix").at("children",default:(s("appendix"),)).filter(x=>x.func()==heading and x.at("depth",default:x.at("level",default:1))==1)
+    set par(leading:single,spacing:15.6pt)
+    for (i,h) in heads.enumerate(){
+      [#l([EK],[APPENDIX]) #numbering("A",i+1). #h.body]
+      parbreak()
+    }
     set par(leading:single,spacing:13.8pt)
     counter(heading).update(0)
     set heading(numbering:"A.1",supplement:l([Ek],[Appendix]))

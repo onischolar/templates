@@ -128,7 +128,10 @@
     }
   }
   {
-    show figure:f=>if f.kind in (image,table){[#metadata(f)#moved]}else{f}
+    show figure:f=>context if f.kind in (image,table){
+      let p=oni-parts(f)
+      pdf.artifact([#metadata(f)#moved #metadata((loc:f.location(),parts:p))<moved-parts>])
+    }else{f}
     note([伦理审批：],"ethics_blind")
     body
     if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
@@ -160,36 +163,33 @@
       let n=if tab{tx}else{ix}
       let l=fig.at("label",default:none)
       let mark=if l==none{[]}else{[#metadata(none)#tail-id(l)]}
-      let body=fig.body
-      if tab{
-        show table:t=>{
-          let head=t.children.at(0,default:none)
-          let cells=t.children
-          let indexes=rows("table_rules",n).map(x=>x.last())
-          if head!=none and head.func()==table.header and not cells.any(v=>v.func()==table.hline){
-            let count=head.children.len()
-            let middle=()
-            for (j,c) in cells.slice(1).enumerate(){
-              if calc.rem(j,count)==0 and str(calc.floor(j/count)+1) in indexes{middle.push(table.hline(stroke:.45pt))}
-              middle.push(c)
-            }
-            table(columns:t.columns,align:t.align,
-              table.header(table.hline(stroke:.8pt),..head.children,table.hline(stroke:.45pt)),..middle,table.hline(stroke:.8pt))
-          }else{t}
-        }
-        figure([#mark#body],kind:table,caption:if fig.caption==none{none}else{fig.caption.body},supplement:[表],placement:none)
-      }else{
-        let extra=rows("figure_notes",n)
-        show grid:g=>block(sticky:true,breakable:false,g)
-        show figure.where(kind:image):set block(breakable:true)
-        show figure.caption.where(position:bottom):c=>context block(width:100%,breakable:true,{
-          c
-          for x in extra{plain(x.last(),fs:9pt,pitch:14.4pt)}
-        })
-        figure([#mark#body],kind:image,caption:if fig.caption==none{none}else{fig.caption.body},
-          supplement:[图],placement:none)
-        if fig.caption==none{for x in extra{plain(x.last(),fs:9pt,pitch:14.4pt)}}
+      let record=query(<moved-parts>).find(x=>x.value.loc==fig.location())
+      let p=if record!=none{record.value.parts}
+      let art=if p==none{fig.body}else{p.body}
+      let caption=if fig.caption!=none{
+        block(width:100%,sticky:tab,plain([#if tab{[表]}else{[图]}#n#h(.8em)#fig.caption.body],fs:9pt,pitch:14.4pt,edge:center))
       }
+      let translated=if p!=none and p.translated!=none{
+        block(width:100%,sticky:tab,plain(p.translated,fs:9pt,pitch:14.4pt,font:latin-serif,edge:center))
+      }
+      mark
+      if tab{
+        let indexes=rows("table_rules",n).map(x=>x.last())
+        show table:set table(stroke:(_,y)=>{
+          if y==0{(top:.8pt,bottom:.45pt)}
+          else if str(y) in indexes{(top:.45pt)}
+        })
+        caption
+        translated
+        art
+      }else{
+        block(width:100%,breakable:true,align(center,art))
+        caption
+        translated
+      }
+      if p!=none and p.note!=none{plain(p.note,fs:9pt,pitch:14.4pt)}
+      if p!=none{p.footnotes}
+      if not tab{for x in rows("figure_notes",n){plain(x.last(),fs:9pt,pitch:14.4pt)}}
       if tab{for x in rows("table_notes",n){plain(x.last(),fs:9pt,pitch:14.4pt)}}
     }
   }

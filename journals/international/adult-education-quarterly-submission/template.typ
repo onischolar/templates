@@ -100,6 +100,36 @@
     }
   }
   let body-flow(x)=if has(x){oni-run-in-headings(x,levels:(4,5))}
+  set footnote.entry(separator:none) if mode in ("figures","tables","figure-captions")
+  show footnote.entry:e=>context if not query(<source-note>).any(m=>m.value==e.note.location()){e}
+  let artwork(k,legends:false)={
+    {
+      show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
+        let p=oni-parts(f)
+        if p!=none and f.kind==k{
+          let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+          pdf.artifact([#metadata((raw:false,body:p.body,n:n,supplement:f.supplement,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes,alt:f.at("alt",default:none)))<export-art>])
+        }
+      }
+      show table:t=>if k==table{context{pdf.artifact([#metadata((raw:true,body:t))<export-art>])}}
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+      pdf.artifact([#s("body") #s("tables") #s("figures")])
+    }
+    counter(footnote).update(0)
+    context for (i,x) in query(<export-art>).map(m=>m.value).enumerate(){
+      if i>0 and not legends{pagebreak(weak:true)}
+      if x.raw{x.body;continue}
+      if legends{
+        block(width:100%,above:8pt,[#if x.n!=none{strong([#x.supplement #x.n. ])}#x.title])
+      }else{
+        figure(x.body,kind:k,supplement:x.supplement,numbering:if x.n==none{none}else{n=>x.n},caption:x.title,alt:x.alt)
+      }
+      if x.translated!=none{block(x.translated)}
+      if x.note!=none{block(x.note)}
+      x.footnotes
+    }
+  }
   if mode=="title"{
     titlepage()
     endnotes()
@@ -112,7 +142,7 @@
   }
   else if mode=="figures"{
     title()
-    if available("figures"){s("figures")}
+    artwork(image)
     endnotes()
   }
   else{

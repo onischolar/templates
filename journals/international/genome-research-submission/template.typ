@@ -59,8 +59,41 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:18pt,gap:5pt)
+  let tables-file() = {
+    show: oni-figures
+    {
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect): _=>[]
+      show footnote:f=>context {pdf.artifact([#metadata(f.location())<table-export-hidden-note>])}
+      show figure:f=>context {
+        if f.kind!=table {return pdf.artifact([#metadata(none)])}
+        let p=oni-parts(f)
+        let item=if p==none {
+          (n:f.counter.at(f.location()).first(),body:f.body,title:if f.caption==none{none}else{f.caption.body},note:none,translated:none,footnotes:[])
+        }else{(n:f.counter.at(f.location()).first(),body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes)}
+        pdf.artifact([#metadata(item)<table-export-item>])
+      }
+      show table:t=>context {pdf.artifact([#metadata((n:none,body:t,title:none,note:none,translated:none,footnotes:[]))<table-export-item>])}
+      for k in ("abstract","introduction","results","body","discussion","methods","tables","figure-legends","figures",) {if has(k){slot(k)}}
+    }
+    context {
+      let items=query(<table-export-item>).map(m=>m.value)
+      if items.len()>0{heading(numbering:none)[Tables]}
+      for (index,i) in items.enumerate(){
+        if index>0{pagebreak(weak:true)}
+        if i.title!=none{block(width:100%,sticky:true,below:5pt)[Table #i.n. #i.title]}
+        i.body
+        if i.translated!=none{i.translated}
+        if i.note!=none{i.note}
+        i.footnotes
+      }
+    }
+  }
+  set footnote.entry(separator:none) if mode=="tables-file"
+  show footnote.entry:e=>context {
+    if not query(<table-export-hidden-note>).any(m=>m.value==e.note.location()){e}
+  }
   if mode == "tables-file" {
-    part("tables","Tables")
+    tables-file()
   } else if mode == "supplement" {
     if meta.title != "" { block(below:11pt,text(size:14pt,weight:"bold",meta.title)) }
     part("appendix","Supplementary material")

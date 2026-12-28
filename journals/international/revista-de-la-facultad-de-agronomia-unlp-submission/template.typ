@@ -16,9 +16,9 @@
   let keylabels=(es:[Palabras clave:],en:[Keywords:],pt:[Palavras-chave:])
   let title=m("title")
   let ts=(es:if l=="es"{title}else{m("title_es")},en:if l=="en"{title}else{m("title_en")},pt:if l=="pt"{title}else{m("title_pt")})
-  let other=if l=="en"{if has(ts.es){"es"}else{"pt"}}else{"en"}
+  let other=if l=="en"{if has(ts.es) or has(s("abstract-es")){"es"}else{"pt"}}else{"en"}
   let keys(k)=if k==l{m("keywords_list",default:()).join(", ")}else if k=="en"{m("keywords_en_list",default:()).join(", ")}else{m("keywords_"+k)}
-  let abs(k)=if k==l{s("abstract")}else{s("abstract-"+k)}
+  let abs(k)=if k==l{(s("abstract"),s("abstract-"+k)).filter(has).join([ ])}else{s("abstract-"+k)}
   set document(title:title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:bottom+right,header:if mode=="main" and has(m("short_title")){align(right,text(size:9pt,m("short_title")))}else{none})
   set text(font:if rica{latin-serif}else{("Arial",)+latin-sans},size:12pt,lang:l,top-edge:1em,bottom-edge:0pt,hyphenate:false)
@@ -85,7 +85,7 @@
     if has(m("correspondence")){block(width:100%)[#tr([Correspondencia:],[Correspondence:],[Correspondência:]) #m("correspondence")]}
   }
   let abstracts()={
-    for k in (l,other){
+    for k in (l,other,..("es","en","pt").filter(k=>k not in (l,other) and has(abs(k)))){
       let a=abs(k);let ks=keys(k)
       if has(a) or has(ks){
         set text(lang:k)

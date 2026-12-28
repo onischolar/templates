@@ -1,12 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta:(:),slots:(:)) = {
   show:oni-academic-defaults
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",[],(),[ ])
   let mode=g("document_part",d:"main")
+  set footnote.entry(separator:none) if mode in ("figures","tables")
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
@@ -17,7 +17,6 @@
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:bottom+right)
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:6pt,spacing:10pt,justify:false)
-  
   set heading(numbering:"1.1")
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(above:14pt,below:8pt,sticky:true)
@@ -57,7 +56,6 @@
     if has(g("short_title")){[*Running title:* #g("short_title")];parbreak()}
     section("correspondence",[Correspondence])
     section("present-addresses",[Present addresses])
-    
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none)[References]
@@ -88,13 +86,23 @@
     if f.kind==image and mode in ("main","revision"){
       notice([Figure #shownum(f): submit the source artwork as a separate image file. Its caption follows the references.])
     }else if f.kind==table and mode=="revision"{
-      notice([Table #shownum(f): submit the editable table separately. The separate Tables output uses the Tables section.])
+      notice([Table #shownum(f): submit the editable table separately. Select the separate Tables output.])
     }
   }
   let record-table(t) = context {
     pdf.artifact([#metadata((origin: t.location(), kind: table, raw: true, body: t))<submission-deferred-art>])
     if mode=="revision"{pdf.artifact(notice([Unnumbered table: submit the editable original separately.]))}
   }
+  let source(content,k)={
+    set footnote.entry(separator:none)
+    show figure:f=>if f.kind==k{record(f)}
+    show table:t=>if k==table{record-table(t)}
+    show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation):none
+    show selector(list).or(enum).or(parbreak):none
+    show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+    pdf.artifact(content)
+  }
+  show footnote.entry:f=>context{if not query(<source-note>).any(m=>m.value==f.note.location()){f}}
   show ref: r => context {
     let f = r.element
     if f != none and f.func() == figure and f.kind in (image, table) and query(<submission-deferred-art>).any(m => m.value.origin == f.location()) {
@@ -116,8 +124,8 @@
       }
       return
     }
-    for x in items {
-      pagebreak(weak: true)
+    for (i,x) in items.enumerate() {
+      if mode not in ("figures","tables") or i>0{pagebreak(weak:true)}
       if x.raw {
         x.body
         continue
@@ -136,8 +144,6 @@
       x.footnotes
     }
   }
-
-  
   let appendix() = if has(s("appendix")) { context {
     let saved = (counter(heading), counter(figure.where(kind: table)), counter(figure.where(kind: image)), counter(math.equation)).map(c => (c,c.get()))
     let ap = s("appendix")
@@ -157,28 +163,28 @@
         show figure.where(kind: table): set figure(numbering: n => numbering("A.1", i + 1, n))
         show figure.where(kind: image): set figure(numbering: n => numbering("A.1", i + 1, n))
         set math.equation(numbering: n => [(#numbering("A.1", i + 1, n))])
-        show figure.where(kind:image):record
-        show figure.where(kind:table):f=>if mode=="revision"{record(f)}else{f}
-        show table:f=>if mode=="revision"{record-table(f)}else{f}
+        show figure.where(kind:image):f=>if mode=="tables"{none}else{record(f)}
+        show figure.where(kind:table):f=>if mode in ("revision","tables"){record(f)}else if mode=="figures"{none}else{f}
+        show table:f=>if mode in ("revision","tables"){record-table(f)}else if mode=="figures"{none}else{f}
         if starts.len() == 0 {heading(level: 1)[Appendix]}
         parts.slice(start, stop).join()
       }
     }
     for (c,n) in saved { c.update(n) }
   } }
-
     if mode=="supplement"{supplement();refs();return}
   if mode=="tables"{
     counter(figure.where(kind:table)).update(calc.max(0,g("tables_start_number",d:1) - 1))
-    section("tables",[Tables]);return
+    source({s("body");s("tables");s("figures");appendix()},table)
+    deferred(table);return
   }
   if mode=="figures"{
     counter(figure.where(kind:image)).update(calc.max(0,g("figures_start_number",d:1) - 1))
-    section("figures",[Figures]);return
+    source({s("body");s("tables");s("figures");appendix()},image)
+    deferred(image);return
   }
   title()
   if named{title-details()}
-  
   let abstract-parts=(("abstract-background",[Introduction]), ("abstract-methods",[Methods]), ("abstract-key-results",[Results]), ("abstract-conclusions",[Conclusion]))
   if has(s("abstract")) or abstract-parts.any(p=>has(s(p.first()))){
     heading(numbering:none)[Abstract]
@@ -189,7 +195,6 @@
   }
   let keywords=meta.keywords_list
   if keywords.len()>0{block(width:100%,above:4pt,below:8pt,[*Keywords:* #keywords.join(", ")])}
-  
   {
     show figure.where(kind:image):record
     show figure.where(kind:table):record
@@ -205,11 +210,9 @@
     section("ethics-statement",[Ethics statement])
   }
   section("ai-declaration",[Declaration of AI use])
-   
   section("supporting-note",[Supporting information])
   if mode in ("main","revision") and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
   refs()
-  
   if mode=="revision"{
     if has(s("tables")){show figure.where(kind:table):record;show table:record-table;s("tables")}
     deferred(table)
@@ -226,9 +229,7 @@
   }
   appendix()
   section("figure-legends",[Figure captions])
-  
   if mode=="preview"{
-    
     if has-si{pagebreak(weak:true);supplement()}
   }
 }

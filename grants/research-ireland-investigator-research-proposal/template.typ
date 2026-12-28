@@ -6,7 +6,7 @@
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ],())
-  let mode=m("document_part",d:"idea")
+  let mode=m("document_part",d:"working")
   set document(title:m("title"))
   set page(paper:"a4",margin:25mm,numbering:if mode in ("abstract","lay-abstract"){none}else{"1"},number-align:center+bottom)
   set text(font:("Calibri",)+latin-sans,size:11pt,lang:"en",region:"IE",fill:black,top-edge:1em,bottom-edge:0pt)
@@ -26,14 +26,29 @@
   let title()=if m("include_title",d:"yes")=="yes" and has(m("title")){
     block(width:100%,sticky:true,below:6pt,text(weight:"bold",m("title")))
   }
-  if mode=="idea"{
+  let review-note=if meta.at("lang",default:"en") in ("zh-TW","zh-HK","zh-Hant"){[完整核對稿，請勿提交。申請時請分別匯出所需附件。]}
+    else if meta.at("lang_code",default:"en")=="zh"{[完整核对稿，请勿提交。申请时请分别导出所需附件。]}
+    else if meta.at("lang_code",default:"en")=="fr"{[Brouillon de vérification — ne pas soumettre. Exportez séparément les pièces requises pour la demande.]}
+    else{[Combined review draft — not for submission. Select the appropriate separate attachment when applying.]}
+  let print-refs()=if has(s("bibliography")) or has(s("bib_manual")){
+    if has(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:1pt,entry-spacing:4pt,hanging-indent:10mm)}else{s("bib_manual")}
+  }
+  if mode=="working"{
+    block(width:100%,align(center,emph(review-note)))
+    title()
+    for (k,label) in (("abstract","Research abstract"),("lay-abstract","Lay abstract"),("research-idea","Research idea"),("research-plan","Research plan")){
+      if has(s(k)){heading(label);s(k);parbreak()}
+    }
+    if has(s("body")){s("body")}
+    if has(s("bibliography")) or has(s("bib_manual")){heading("References");print-refs()}
+  }else if mode=="idea"{
     title()
     if has(s("research-idea")){s("research-idea")}else if has(s("body")){s("body")}
   }else if mode=="plan"{
     title()
     if has(s("research-plan")){s("research-plan")}else if has(s("body")){s("body")}
   }else if mode=="references"{
-    if (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0){render-bib(s("bibliography"),size:11pt,leading:1pt,entry-spacing:4pt,hanging-indent:10mm)}else{title()}
+    if has(s("bibliography")) or has(s("bib_manual")){print-refs()}else{title()}
   }else if mode=="abstract"{
     if has(s("abstract")){s("abstract")}else if has(s("body")){s("body")}else{title()}
   }else if mode=="lay-abstract"{

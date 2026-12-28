@@ -1,0 +1,296 @@
+{
+  "id": "marmara-university-pure-applied-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "马尔马拉大学纯科学与应用科学硕博论文",
+    "en": "Marmara University Institute for Graduate Studies in Pure and Applied Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于马尔马拉大学纯科学与应用科学研究生院硕士和博士论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses for the Marmara University Institute for Graduate Studies in Pure and Applied Sciences. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/marmara-university-pure-applied-sciences-thesis/references.csl",
+  "reference": {
+    "label": "Marmara FBE Tez Yazım Kılavuzu and 2026 Template",
+    "url": "https://fbe.marmara.edu.tr/ogrenci/ogrenci-formlari/"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "preface",
+    "acknowledgements",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "claim-originality",
+    "symbols",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "publications",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "cover_author",
+      "advisor",
+      "coadvisor",
+      "advisor_affiliation",
+      "jury",
+      "director",
+      "defense_date",
+      "student_id",
+      "committee_date",
+      "committee_no"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "preface",
+      "acknowledgements",
+      "publications",
+      "vita"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Master’s or doctoral thesis.",
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Department"
+      },
+      "description": "Department in the manuscript language.",
+      "default": "",
+      "setup": true
+    },
+    "department_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种专业",
+        "en": "Translated department"
+      },
+      "description": "Department in the other language.",
+      "default": ""
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the other language.",
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the other language.",
+      "default": ""
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出封面",
+        "en": "Cover pages"
+      },
+      "description": "Outer and inner covers, or inner cover only.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "deposit"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "外封与内封",
+          "en": "Outer and inner covers"
+        },
+        "deposit": {
+          "zh": "仅内封",
+          "en": "Inner cover only"
+        }
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Program"
+      },
+      "description": "Academic program name.",
+      "default": ""
+    },
+    "program_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种项目",
+        "en": "Translated program"
+      },
+      "description": "Program in the other language.",
+      "default": ""
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Student number printed on the inner cover.",
+      "default": "",
+      "setup": true
+    },
+    "committee_date": {
+      "type": "string",
+      "label": {
+        "zh": "院委会日期",
+        "en": "Committee approval date"
+      },
+      "description": "Executive committee approval date.",
+      "default": ""
+    },
+    "committee_no": {
+      "type": "string",
+      "label": {
+        "zh": "院委会决议号",
+        "en": "Committee resolution number"
+      },
+      "description": "Approved resolution number.",
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor’s title and name.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Co-supervisor’s title and name.",
+      "default": ""
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor institution"
+      },
+      "description": "Institution or department of the supervisor.",
+      "default": ""
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评委",
+        "en": "Committee members"
+      },
+      "description": "Each member’s title and name, and institution, separated by vertical bars; separate members by semicolons.",
+      "default": ""
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Director"
+      },
+      "description": "Director’s title and name.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Defense date, e.g. 20.12.2026.",
+      "default": ""
+    },
+    "cover_author": {
+      "type": "string",
+      "label": {
+        "zh": "封面姓名",
+        "en": "Cover author"
+      },
+      "description": "Name as printed on the cover.",
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Publication year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "月份年份",
+        "en": "Month and year"
+      },
+      "description": "Month and year of thesis defense.",
+      "default": ""
+    },
+    "date_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种月份",
+        "en": "Translated month and year"
+      },
+      "description": "Defense month and year in the other language.",
+      "default": ""
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "页数",
+        "en": "Page count"
+      },
+      "description": "Number of pages.",
+      "default": ""
+    }
+  }
+}

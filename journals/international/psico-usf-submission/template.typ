@@ -124,11 +124,15 @@
       block(width: 100%, above: lead, below: lead, align(center, [#tr([Inserir], [Insert], [Insertar]) #f.supplement #numbering(f.numbering, n) #tr([aqui.], [here.], [aquí.])]))
     }
   }
+  let bare-record(t,external:false,position:none)=context {
+    pdf.artifact([#metadata((kind:table,n:none,external:external,target:none,numbering:"1",supplement:none,body:t,title:none,translated:none,note:none,footnotes:[]))<psicousf-art>])
+    if position!=none {pdf.artifact([#metadata(position)<psicousf-bare-position>])}
+  }
   let artwork() = context {
-    for i in query(<psicousf-art>).map(x => x.value) {
-      pagebreak(weak: true)
+    for (index,i) in query(<psicousf-art>).map(x => x.value).enumerate() {
+      if mode!="artwork" or index>0 {pagebreak(weak:true)}
       set par(first-line-indent: 0pt, leading: lead, spacing: lead, justify: false)
-      let cap = block(width: 100%, above: 6pt, below: 6pt, sticky: i.kind == table)[#strong[#i.supplement #numbering(i.numbering, i.n).] #if i.title != none { i.title }]
+      let cap = if i.n==none{[]}else{block(width: 100%, above: 6pt, below: 6pt, sticky: i.kind == table)[#strong[#i.supplement #numbering(i.numbering, i.n).] #if i.title != none { i.title }]}
       if i.kind == table { cap; i.body } else { i.body; cap }
       if i.translated != none { block(i.translated) }
       if i.note != none { block(i.note) }
@@ -143,15 +147,18 @@
     ()
   }
   let body-with-markers(c) = context {
-    let items = query(<psicousf-art>).map(x => x.value).filter(x => x.external)
+    let items = query(<psicousf-art>).map(x => x.value).filter(x => x.external and x.n!=none)
     let used = ()
     let groups = c.at("children", default: (c,)).fold(([],), (acc, el) => {
       if el.func() == parbreak { acc + ([],) } else { acc.slice(0,-1) + (acc.last() + el,) }
     }).filter(has)
     let marker(i) = block(width: 100%, above: lead, below: lead, align(center, [#tr([Inserir], [Insert], [Insertar]) #i.supplement #numbering(i.numbering, i.n) #tr([aqui.], [here.], [aquí.])]))
     let result = []
-    for paragraph in groups {
-      result += paragraph + parbreak()
+    for (index,paragraph) in groups.enumerate() {
+      result += {show table:t=>bare-record(t,position:index);paragraph} + parbreak()
+      if mode!="artwork" and query(<psicousf-bare-position>).any(m=>m.value==index) {
+        result += block(width:100%,above:lead,below:lead,align(center,tr([Tabela sem título: veja as ilustrações após as referências.], [Uncaptioned table: see the illustrations after the references.], [Tabla sin título: vea las ilustraciones después de las referencias.])))
+      }
       let targets = references(paragraph)
       if mode != "artwork" {
         for target in targets.dedup() {
@@ -193,6 +200,7 @@
       s("appendix")
     }
   }
+  set footnote.entry(separator:none) if mode=="artwork"
   show footnote.entry: e => context { if not query(<psicousf-hidden-note>).any(x => x.value == e.note.location()) { e } }
   if mode == "title-page" { title-sheet(identified: true) }
   else if mode == "anonymous-title" { title-sheet() }
@@ -205,6 +213,7 @@
       show figure.where(kind: image): record
       show figure.where(kind: table): record
       article()
+      show table:t=>bare-record(t,external:true)
       s("tables")
       s("figures")
     }
@@ -233,6 +242,7 @@
       {
         show figure.where(kind: image): f => record(f, external: true)
         show figure.where(kind: table): f => record(f, external: true)
+        show table:t=>bare-record(t,external:true)
         s("tables")
         s("figures")
       }

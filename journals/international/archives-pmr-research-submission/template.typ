@@ -160,10 +160,44 @@
       part("appendix", "Supplementary material")
     }
   }
+  let art-kind = if mode == "tables-file" { table } else { image }
+  set footnote.entry(separator: none) if mode in ("figures-file", "tables-file")
+  show footnote.entry: e => context if mode not in ("figures-file", "tables-file") or not query(<proof-source-note>).any(m => m.value == e.note.location()) { e }
+  let art-proof() = {
+    {
+      show figure.where(kind: image).or(figure.where(kind: table)): f => context {
+        let p = oni-parts(f)
+        if f.kind == art-kind {
+          pdf.artifact([#metadata((n: if f.numbering == none { none } else { numbering(f.numbering, ..f.counter.at(f.location())) }, supplement: f.supplement, body: if p == none { f.body } else { p.body }, title: if p == none { if f.caption == none { none } else { f.caption.body } } else { p.title }, translated: if p == none { none } else { p.translated }, note: if p == none { none } else { p.note }, footnotes: if p == none { none } else { p.footnotes }))<proof-art>])
+        }
+      }
+      show image: it => if art-kind == image { pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-art>]) }
+      show table: it => if art-kind == table { pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-art>]) }
+      show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+      show footnote: f => context { pdf.artifact([#metadata(f.location())<proof-source-note>]) }
+      pdf.artifact(for k in ("prior-presentations", "funding", "competing-interests", "acknowledgements", "device-status", "clinical-trial-registration", "abstract", "abstract-objective", "abstract-design", "abstract-setting", "abstract-participants", "abstract-interventions", "abstract-main-outcome-measures", "abstract-results", "abstract-conclusions", "abbreviations", "introduction", "methods", "results", "body", "discussion", "study-limitations", "conclusions", "suppliers", "data-availability", "tables", "figure-legends", "figures") { if has(k) and (not meta.is_blind or k not in ("acknowledgements", "author-contributions", "competing-interests", "funding", "prior-presentations")) { slot(k) } })
+    }
+    context {
+      let items = query(<proof-art>).map(m => m.value)
+      if items.len() > 0 { heading(numbering: none, if art-kind == image { [Figures] } else { [Tables] }) }
+      for item in items {
+        let cap = if item.n != none or item.title != none { block(width: 100%, sticky: art-kind == table, above: 5pt, below: 5pt, [#if item.n != none { [#item.supplement #item.n. ] }#item.title]) }
+        if art-kind == table { cap }
+        if art-kind == image { align(center,item.body) } else { item.body }
+        if art-kind == image { cap }
+        for c in (item.translated,item.note) { if c != none { block(width: 100%, c) } }
+        item.footnotes
+        parbreak()
+      }
+      if items.len() == 0 and (art-kind == table or not has("figure-legends")) { [No #if art-kind == table { [tables] } else { [figures] } are present in the main manuscript.] }
+    }
+    if art-kind == image { {show figure.where(kind: image).or(figure.where(kind: table), table, image): none; part("figure-legends", "Figure legends")} }
+    if has("appendix") { [Appendix material remains in the complete checking copy or supplementary material export, as applicable.] }
+  }
   if mode == "figures-file" {
-    part("figures", "Figures")
+    art-proof()
   } else if mode == "tables-file" {
-    part("tables", "Tables")
+    art-proof()
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
     if has("appendix") { print-supplement() }

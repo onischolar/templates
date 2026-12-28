@@ -18,7 +18,7 @@
     en:if lang=="en"{title}else{m("title_en")},
     pt:if lang=="pt"{title}else{m("title_pt")},
   )
-  let ab=(es:if lang=="es"{s("abstract")}else{s("abstract-es")},en:if lang=="en"{s("abstract")}else{s("abstract-en")},pt:if lang=="pt"{s("abstract")}else{s("abstract-pt")})
+  let ab=(es:if lang=="es"{(s("abstract"),s("abstract-es")).filter(has).join([ ])}else{s("abstract-es")},en:if lang=="en"{(s("abstract"),s("abstract-en")).filter(has).join([ ])}else{s("abstract-en")},pt:if lang=="pt"{(s("abstract"),s("abstract-pt")).filter(has).join([ ])}else{s("abstract-pt")})
   let keys=(es:if lang=="es"{m("keywords_list",default:()).join(", ")}else{m("keywords_es")},en:if lang=="en"{m("keywords_list",default:()).join(", ")}else{m("keywords_en_list",default:()).join(", ")},pt:if lang=="pt"{m("keywords_list",default:()).join(", ")}else{m("keywords_pt")})
   let order=(lang,"en","es","pt").dedup()
   set document(title:title,author:people.map(a=>a.name))

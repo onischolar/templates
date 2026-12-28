@@ -1,0 +1,280 @@
+{
+  "id": "nephrology-dialysis-transplantation-original-article-submission",
+  "name": {
+    "zh": "《肾脏病、透析与移植》原创研究论文",
+    "en": "Nephrology Dialysis Transplantation Original Article"
+  },
+  "description": {
+    "zh": "适用于《肾脏病、透析与移植》原创研究论文及独立投稿文件。",
+    "en": "Original articles and separate submission documents for Nephrology Dialysis Transplantation."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "nephrology-dialysis-transplantation",
+  "reference": {
+    "label": "Author guidelines",
+    "url": "https://academic.oup.com/ndt/pages/author-guidelines"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Main manuscript, complete checking copy and separate files. Submit original artwork separately when required.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "legends",
+        "tables",
+        "graphical",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure file"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table file"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author’s email address."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address, including country."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Select None only if there are no competing interests.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Select None only if no external funding was received.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running head"
+      },
+      "description": "Short title, no more than 50 characters."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Total manuscript word count."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Show manuscript line numbers.",
+      "default": true,
+      "setup": true
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Number of figures"
+      },
+      "description": "Number of figures."
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数",
+        "en": "Number of tables"
+      },
+      "description": "Number of tables."
+    },
+    "box_count": {
+      "type": "string",
+      "label": {
+        "zh": "框数",
+        "en": "Number of boxes"
+      },
+      "description": "Number of boxes."
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "文献数",
+        "en": "Number of references"
+      },
+      "description": "Number of references."
+    },
+    "correspondence_orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "Corresponding author ORCID"
+      },
+      "description": "ORCID identifier, if available."
+    },
+    "correspondence_x": {
+      "type": "string",
+      "label": {
+        "zh": "X 账号",
+        "en": "X handle"
+      },
+      "description": "Corresponding author X handle, if available."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "graphical-abstract",
+    "key-known",
+    "key-adds",
+    "key-impact",
+    "dataset-identifier",
+    "dataset-identifier-blind",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_email",
+      "correspondence_address",
+      "correspondence_orcid",
+      "correspondence_x"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "dataset-identifier"
+    ]
+  },
+  "class": "article"
+}

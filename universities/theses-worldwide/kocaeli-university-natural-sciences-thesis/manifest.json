@@ -1,0 +1,321 @@
+{
+  "id": "kocaeli-university-natural-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "科贾埃利大学自然科学硕博论文",
+    "en": "Kocaeli University Graduate School of Natural Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于科贾埃利大学自然科学研究生院硕士和博士论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses of the Kocaeli University Graduate School of Natural Sciences. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/kocaeli-university-natural-sciences-thesis/references.csl",
+  "reference": {
+    "label": "Kocaeli University FBE Tez Yazım Kılavuzu (2026 revision)",
+    "url": "https://api.kocaeli.edu.tr/api/FileOperation/OpenFile?filePath=1022/Document/Files/2026/04/20260428_dcb07_2026tykrevize1-38d.pdf"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "copyright",
+    "preface",
+    "acknowledgements",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "ethics-decision",
+    "publications",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_affiliation",
+      "jury",
+      "defense_date",
+      "cover_author",
+      "funding",
+      "funding_number",
+      "funding_support",
+      "ai_used",
+      "ai_date",
+      "ai_purpose",
+      "ai_tool",
+      "access_status"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "copyright",
+      "preface",
+      "acknowledgements",
+      "ethics-decision",
+      "publications",
+      "vita"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Master’s or doctoral thesis.",
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Department"
+      },
+      "description": "Department in the manuscript language.",
+      "default": "",
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the other language.",
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords translated in the same order.",
+      "default": ""
+    },
+    "funding_support": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Research support"
+      },
+      "description": "Whether financial or infrastructure support was received.",
+      "default": "unset",
+      "options": [
+        "unset",
+        "none",
+        "yes"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无资助",
+          "en": "No support"
+        },
+        "yes": {
+          "zh": "有资助",
+          "en": "Support received"
+        },
+        "unset": {
+          "zh": "未选",
+          "en": "Not selected"
+        }
+      }
+    },
+    "ai_used": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "AI tools"
+      },
+      "description": "Whether AI tools were used.",
+      "default": "unset",
+      "options": [
+        "unset",
+        "none",
+        "yes"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Used"
+        },
+        "unset": {
+          "zh": "未选",
+          "en": "Not selected"
+        }
+      }
+    },
+    "access_status": {
+      "type": "string",
+      "label": {
+        "zh": "公开状态",
+        "en": "Access status"
+      },
+      "description": "Approved access delay or no confidentiality restriction.",
+      "default": "unset",
+      "options": [
+        "unset",
+        "two",
+        "six",
+        "open"
+      ],
+      "optionLabels": {
+        "two": {
+          "zh": "延迟2年",
+          "en": "Two years"
+        },
+        "six": {
+          "zh": "延迟6个月",
+          "en": "Six months"
+        },
+        "open": {
+          "zh": "无保密决定",
+          "en": "No confidentiality decision"
+        },
+        "unset": {
+          "zh": "未选",
+          "en": "Not selected"
+        }
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Title and name of the supervisor.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor institution"
+      },
+      "description": "Institution of the supervisor.",
+      "default": ""
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评委",
+        "en": "Committee members"
+      },
+      "description": "Each name and institution separated by a vertical bar; separate members by semicolons.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Defense date, for example 20.12.2026.",
+      "default": ""
+    },
+    "cover_author": {
+      "type": "string",
+      "label": {
+        "zh": "封面姓名",
+        "en": "Cover author"
+      },
+      "description": "Name for the cover.",
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助机构",
+        "en": "Funding organization"
+      },
+      "description": "Institution or organization providing financial or infrastructure support.",
+      "default": ""
+    },
+    "funding_number": {
+      "type": "string",
+      "label": {
+        "zh": "项目编号",
+        "en": "Project number"
+      },
+      "description": "Project identifier.",
+      "default": ""
+    },
+    "ai_date": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用时间",
+        "en": "AI use dates"
+      },
+      "description": "Date or dates of use.",
+      "default": ""
+    },
+    "ai_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "AI用途",
+        "en": "AI use purpose"
+      },
+      "description": "What the tools were used for.",
+      "default": ""
+    },
+    "ai_tool": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具及版本",
+        "en": "AI tools and versions"
+      },
+      "description": "Name and version of each tool.",
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Publication year, for example 2026.",
+      "default": "",
+      "setup": true
+    },
+    "ethics_number": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批号",
+        "en": "Ethics approval number"
+      },
+      "description": "Ethics approval identification number.",
+      "default": ""
+    }
+  }
+}

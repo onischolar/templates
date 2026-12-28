@@ -18,9 +18,11 @@
     }
   }
   let bib(size:10pt,leading:2pt,hang:1.5em) = {
-    if has(s("bibliography")){
+    if has(s("bibliography")) or has(s("bib_manual")){
       heading(level:1,numbering:none)[References]
-      render-bib(s("bibliography"),size:size,leading:leading,entry-spacing:leading,hanging-indent:hang)
+      if has(s("bibliography")) {
+        render-bib(s("bibliography"),size:size,leading:leading,entry-spacing:leading,hanging-indent:hang)
+      } else { s("bib_manual") }
     }
   }
   let compact(content) = {
@@ -28,7 +30,8 @@
     content
   }
 
-  let refonly=g("export_file",d:"main")=="references"
+  let mode=g("export_file",d:"proof")
+  let refonly=mode=="references"
   let expanded=g("abstract_type",d:"expanded")=="expanded"
   let cols=if refonly or not expanded{1}else{2}
   set page(paper:"us-letter",margin:(top:if refonly{1in}else{1.5in},bottom:1.5in,x:1in),columns:cols,
@@ -75,7 +78,12 @@
     // Extra material is not discarded: include author-supplied appendix in the manuscript.
     if has(s("appendix")) {sec([Appendix],s("appendix"))}
     if has(s("bibliography")) or has(s("bib_manual")) {
-      block(width:100%,above:6pt,text(style:"italic")[References not included in the abstract manuscript. Select Separate references for the list to enter in the submission portal.])
+      if mode=="proof"{
+        block(width:100%,above:6pt,text(style:"italic")[Complete review copy — the reference list must be entered separately in the submission portal.])
+        bib()
+      }else{
+        block(width:100%,above:6pt,text(style:"italic")[References not included in the abstract manuscript. Select Separate references or Complete review copy to view them.])
+      }
     }
   }
 }

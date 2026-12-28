@@ -6,7 +6,7 @@
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
   let has(v)=v not in (none,"",[],[ ],())
-  let mode=g("document_mode")
+  let mode=meta.at("document_mode",default:"complete")
   let named=not meta.is_blind and mode in ("main","complete","title-page","cover")
   let authors=if named{meta.authors}else{()}
   let orgs=authors.map(a=>a.at("affiliation_list",default:()).map(u=>u.name)).flatten().filter(has).dedup()
@@ -56,12 +56,15 @@
     }
   }
   let abstracts()={
+    let conclusion=("abstract-conclusion","abstract-conclusions").map(s).filter(has).join([ ])
     let groups=(([Background],"abstract-background"),([Methods],"abstract-methods"),([Results],"abstract-results"),([Conclusions],"abstract-conclusion"))
-    if has(s("abstract")) or groups.any(v=>has(s(v.last()))) or has(s("abstract-objective")){
+    if has(s("abstract")) or groups.any(v=>has(s(v.last()))) or has(conclusion) or has(s("abstract-objective")){
       heading(numbering:none,[Abstract])
       if has(s("abstract")){s("abstract");parbreak()}
-      for (label,key) in groups{if has(s(key)) or (key=="abstract-background" and has(s("abstract-objective"))){[#s(key) #if key=="abstract-background"{s("abstract-objective")}];parbreak()}}
-      if has(s("abstract-conclusions")) and not has(s("abstract-conclusion")){pair([Conclusions],s("abstract-conclusions"))}
+      for (label,key) in groups{
+        let value=if key=="abstract-conclusion"{conclusion}else if key=="abstract-background"{(s(key),s("abstract-objective")).filter(has).join([ ])}else{s(key)}
+        if has(value){value;parbreak()}
+      }
     }
     if meta.keywords_list.len()>0{pair([Keywords],emph(meta.keywords_list.map(k=>if k.len()>0{upper(k.clusters().first())+k.clusters().slice(1).join("")}else{k}).join("; ")))}
     if has(s("abstract-translated")) or has(g("translated_keywords")){

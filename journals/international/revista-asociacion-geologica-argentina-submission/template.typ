@@ -15,8 +15,8 @@
   let mode=m("document_mode",default:"main")
   let es-title=if lang=="es"{title}else{m("title_es")}
   let en-title=if lang=="en"{title}else{m("title_en")}
-  let es-abstract=if lang=="es"{s("abstract")}else{s("abstract-es")}
-  let en-abstract=if lang=="en"{s("abstract")}else{s("abstract-en")}
+  let es-abstract=if lang=="es"{(s("abstract"),s("abstract-es")).filter(has).dedup().join([ ])}else{s("abstract-es")}
+  let en-abstract=if lang=="en"{(s("abstract"),s("abstract-en")).filter(has).dedup().join([ ])}else{s("abstract-en")}
   let es-keys=if lang=="es"{m("keywords_list",default:()).join(", ")}else{m("keywords_es")}
   let en-keys=if lang=="en"{m("keywords_list",default:()).join(", ")}else{m("keywords_en_list",default:()).join(", ")}
   set document(title:title,author:people.map(a=>a.name))

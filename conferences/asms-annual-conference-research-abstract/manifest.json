@@ -1,0 +1,70 @@
+{
+  "id": "asms-annual-conference-research-abstract",
+  "name": {
+    "zh": "美国质谱学会（ASMS）年会研究摘要",
+    "en": "ASMS Annual Conference Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国质谱学会年会在线填报前的分段研究摘要。",
+    "en": "Structured research abstract for the ASMS Annual Conference online submission form."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/asms-annual-conference-research-abstract/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ASMS Annual Conference Abstract Submission 2027",
+    "url": "https://asms.org/conferences/annual-conference/abstracts"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "会议分场",
+        "en": "Session"
+      },
+      "description": "Session code and title in the submission form."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告类型",
+        "en": "Presentation"
+      },
+      "description": "For example, oral or poster."
+    },
+    "session_second": {
+      "type": "string",
+      "label": {
+        "zh": "第二分场",
+        "en": "Second session"
+      },
+      "description": "Second-choice session when seeking an oral presentation."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "novel-aspect",
+    "competing-interests",
+    "competing-interests-blind",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  }
+}

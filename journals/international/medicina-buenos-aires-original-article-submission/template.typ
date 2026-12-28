@@ -70,11 +70,10 @@
   }
   let abstracts()={
     let main-groups=((l([Introducción],[Introduction]),"abstract-background"),(l([Material y métodos],[Material and methods]),"abstract-methods"),(l([Resultados],[Results]),"abstract-results"),(l([Discusión],[Discussion]),"abstract-conclusion"))
-    if has(s("abstract")) or has(s("abstract-objective")) or main-groups.any(x=>has(s(x.last()))) {
+    if has(s("abstract")) or has(s("abstract-objective")) or has(s("abstract-conclusions")) or main-groups.any(x=>has(s(x.last()))) {
       heading(l([Resumen],[Abstract]))
       if has(s("abstract")){s("abstract");parbreak()}
-      for (label,key) in main-groups{if key=="abstract-background"{let parts=(s(key),s("abstract-objective")).filter(has);if parts.len()>0{pair(label,parts.join([ ]))}}else{pair(label,s(key))}}
-      if not has(s("abstract-conclusion")){pair(l([Discusión],[Discussion]),s("abstract-conclusions"))}
+      for (label,key) in main-groups{if key=="abstract-background"{let parts=(s(key),s("abstract-objective")).filter(has);if parts.len()>0{pair(label,parts.join([ ]))}}else if key=="abstract-conclusion"{pair(label,(s(key),s("abstract-conclusions")).filter(has).join([ ]))}else{pair(label,s(key))}}
     }
     if meta.keywords_list.len()>0{pair(l([Palabras clave],[Keywords]),meta.keywords_list.join("; "))}
     let translated=((l([Introduction],[Introducción]),"abstract-en-background"),(l([Materials and methods],[Materiales y métodos]),"abstract-en-methods"),(l([Results],[Resultados]),"abstract-en-results"),(l([Discussion],[Discusión]),"abstract-en-conclusion"))
@@ -82,7 +81,7 @@
       title-line(t:if has(g("translated_title")){g("translated_title")}else{meta.at("title_en",default:"")})
       heading(l([Abstract],[Resumen]))
       if has(s("abstract-en")){s("abstract-en");parbreak()}
-      for (label,key) in translated{if key=="abstract-en-background"{let parts=(s(key),s("abstract-en-objective")).filter(has);if parts.len()>0{pair(label,parts.join([ ]))}}else{pair(label,s(key))}}
+      for (label,key) in translated{if key=="abstract-en-background"{let parts=(s(key),s("abstract-en-objective")).filter(has);if parts.len()>0{pair(label,parts.join([ ]))}}else if key=="abstract-conclusion"{pair(label,(s(key),s("abstract-conclusions")).filter(has).join([ ]))}else{pair(label,s(key))}}
     }
     let terms=meta.at("keywords_en_list",default:())
     if terms.len()>0{pair(l([Keywords],[Palabras clave]),terms.join("; "))}

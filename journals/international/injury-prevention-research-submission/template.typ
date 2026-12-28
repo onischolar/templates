@@ -174,7 +174,7 @@
       show list:none
       show enum:none
       show parbreak:none
-      body
+      pdf.artifact(body)
     }else{body}
   }
   let replay(kind,legends:false)=context {
@@ -207,7 +207,8 @@
     if has(meta.title){block(width:100%,strong(meta.title))}
     heading(numbering:none,if mode=="figures" {[Figures]}else{[Tables]})
     if mode=="tables" {
-      place-tables(body-part(),proof:true)
+      capture-art({body-part();s("tables")},only:true)
+      replay(table)
     }else{
     capture-art({for k in ("introduction","conceptual-framework","methods","anonymous-ethics","anonymous-consent","patient-public-involvement","body","results","discussion","limitations","conclusions","implications") {s(k)}},only:true)
     replay(image)

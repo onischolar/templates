@@ -41,12 +41,25 @@
   show table:set text(size:9pt)
   show table:set par(leading:3pt,spacing:3pt)
   show figure.where(kind:table):set figure(supplement:[Table])
-  show figure.where(kind:image):set figure(supplement:[Fig.])
-  set figure.caption(separator:[. ])
-  show figure.caption:set text(size:9pt,style:"italic")
-  show figure.caption:set par(leading:3pt,spacing:3pt)
-  show figure.caption:set block(width:100%,sticky:true,above:6pt,below:6pt)
-  show figure.caption:set align(left)
+  show figure.where(kind:image):set figure(supplement:[Figure])
+  show figure.where(kind:image):set figure.caption(position:top)
+  show figure.where(kind:table):set figure.caption(position:top)
+  show:oni-figures.with(layout:p=>{
+    p.words
+    if p.number!=none or p.title!=none{
+      block(width:100%,sticky:true,above:12pt,below:6pt,{
+        set text(size:12pt,style:"normal")
+        set align(left)
+        set par(leading:15.6pt,spacing:0pt,first-line-indent:0pt)
+        if p.number!=none{strong(p.number)}
+        if p.title!=none{if p.number!=none{linebreak()};emph(p.title)}
+        if p.translated!=none{linebreak();emph(p.translated)}
+      })
+    }
+    p.body
+    if p.note!=none{block(width:100%,above:6pt,p.note)}
+    p.footnotes
+  })
   let field(key,title)={
     let v=meta.at(key,default:"")
     if has(v) { parbreak(); strong(title); parbreak(); v; parbreak() }

@@ -157,7 +157,7 @@
       set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
       let manual=slots.at("bib_manual",default:none)
       if manual!=none{manual}
-      oni-bib-default(mode:"numbered",entries:slots.bib_entries,leading:6pt)
+      oni-bib-default(mode:"hanging",hanging-indent:1.5em,entries:slots.bib_entries,leading:6pt)
     }
   }
   if filled(field("title_en")){line-block(field("title_en"),font:latin-serif,size:15pt,bold:true,a:center,space:10pt,sticky:true)}

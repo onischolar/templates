@@ -150,11 +150,58 @@
     }
   }
 
+  set footnote.entry(separator:none) if mode in ("figures","tables","figure-captions")
+  show footnote.entry:e=>context if not query(<source-note>).any(m=>m.value==e.note.location()){e}
+  let artwork(k,legends:false)={
+    {
+      show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
+        let p=oni-parts(f)
+        if p!=none and f.kind==k{
+          let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+          pdf.artifact([#metadata((raw:false,body:p.body,n:n,supplement:f.supplement,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes,alt:f.at("alt",default:none)))<export-art>])
+        }
+      }
+      show table:t=>if k==table{context{pdf.artifact([#metadata((raw:true,body:t))<export-art>])}}
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+      pdf.artifact([#s("body") #s("tables") #s("figures")])
+    }
+    counter(footnote).update(0)
+    context for (i,x) in query(<export-art>).map(m=>m.value).enumerate(){
+      if i>0 and not legends{pagebreak(weak:true)}
+      if x.raw{x.body;continue}
+      if legends{
+        block(width:100%,above:8pt,[#if x.n!=none{strong([#x.supplement #x.n. ])}#x.title])
+      }else if k==table{
+        block(width:100%,below:6pt,sticky:true,align(center,[#if x.n!=none{[#x.supplement #x.n: ]}#x.title]))
+        counter("bps-table-note").update(0)
+        {
+          show footnote:n=>context{
+            counter("bps-table-note").step()
+            context{
+              let j=counter("bps-table-note").get().first()
+              pdf.artifact([#metadata((owner:i,index:j,body:n.body,origin:n.location()))<bps-table-note>])
+              super(symbol-note(j))
+            }
+          }
+          x.body
+        }
+        context for n in query(<bps-table-note>).map(m=>m.value).filter(n=>n.owner==i){
+          block(width:100%,above:4pt,[#super(symbol-note(n.index)) #n.body])
+        }
+      }else{
+        figure(x.body,kind:k,supplement:x.supplement,numbering:if x.n==none{none}else{n=>x.n},caption:x.title,alt:x.alt)
+      }
+      if x.translated!=none{block(x.translated)}
+      if x.note!=none{block(x.note)}
+      x.footnotes
+    }
+  }
   if mode=="title" {first-title();if named{ident();abstract();private()}}
   else if mode=="supplement" {first-title(t:[Supplementary material]);first-title();flow(s("supplement"));if available("supplement"){refs()}}
-  else if mode=="figures" {first-title(t:[Figures]);flow(s("figures"))}
-  else if mode=="tables" {first-title(t:[Tables]);flow(s("tables"))}
-  else if mode=="figure-captions" {first-title(t:[Figure legends]);flow(s("figure-captions"))}
+  else if mode=="figures" {first-title(t:[Figures]);artwork(image)}
+  else if mode=="tables" {first-title(t:[Tables]);artwork(table)}
+  else if mode=="figure-captions" {first-title(t:[Figure legends]);artwork(image,legends:true);parbreak();s("figure-captions")}
   else {
     first-title()
     if named{ident()}

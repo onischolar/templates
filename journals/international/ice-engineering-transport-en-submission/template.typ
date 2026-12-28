@@ -5,6 +5,7 @@
   let get(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in ("",none,[],())
   let part=get("document_part",d:"preview")
+  set footnote.entry(separator:none) if part in ("figures","tables")
   let blind=get("is_blind")==true
   let au=if blind{()}else{get("authors",d:())}
   let names=au.map(a=>if has(a.at("name_en",default:"")){a.name_en}else{a.name})
@@ -37,6 +38,53 @@
   let appendix=slots.at("appendix",default:none)
   let table-parts=slots.at("tables",default:none)
   let fig-parts=slots.at("figures",default:none)
+  let art-record(f)=context {
+    let p=oni-parts(f)
+    let n=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
+    let cap=if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title}
+    let body=if p==none{f.body}else{p.body}
+    let label=if n==none{none}else{[#f.supplement #n]}
+    let translated=if p==none{none}else{p.translated}
+    let note=if p==none{none}else{p.note}
+    let footnotes=if p==none{none}else{p.footnotes}
+    pdf.artifact([#metadata((kind:f.kind,body:body,label:label,title:cap,translated:translated,note:note,footnotes:footnotes))<art-file>])
+  }
+  let raw-record(t)=pdf.artifact([#metadata((kind:table,body:t,label:none,title:none,translated:none,note:none,footnotes:none))<art-file>])
+  let art-source(content,both:false)={
+    show figure:f=>if f.kind==image or (both and f.kind==table){art-record(f)}
+    show table:t=>if both{raw-record(t)}
+    show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation):none
+    show selector(list).or(enum).or(parbreak):none
+    show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+    pdf.artifact(content)
+  }
+  show footnote.entry:f=>context{if not query(<source-note>).any(m=>m.value==f.note.location()){f}}
+  let art-replay(kind)=context {
+    for (i,p) in query(<art-file>).map(m=>m.value).filter(p=>p.kind==kind).enumerate(){
+      if i>0{pagebreak(weak:true)}
+      let caption=block(width:100%,sticky:p.kind==table,{
+        set par(first-line-indent:0pt)
+        if p.label!=none{[#p.label. ]}
+        if p.title!=none{p.title}
+        if p.translated!=none{parbreak();p.translated}
+      })
+      if p.kind==table{
+        caption
+        p.body
+      }else{
+        align(center,p.body)
+        caption
+      }
+      if p.note!=none{block(width:100%,above:4pt,p.note)}
+      p.footnotes
+    }
+  }
+  let article-art-source()={
+    slots.body
+    if has(appendix){appendix}
+    if has(table-parts){table-parts}
+    if has(fig-parts){fig-parts}
+  }
   if main{
     block(width:100%,sticky:true,strong(meta.title))
     for (i,a) in au.enumerate(){
@@ -52,14 +100,16 @@
     {
       set heading(numbering:none)
       show heading:k=>block(width:100%,above:lead,below:lead,sticky:true,if k.level==1{strong(k.body)}else{emph(k.body)})
-      if part=="main" {
-        show figure:f=>{
-          let p=oni-parts(f)
-          if p==none {f}
-          else{
-            block(width:100%,above:6pt,below:6pt,sticky:true,emph([Insert #p.number here. Not included in this submission — place it in #if f.kind==table{[Tables]}else{[Figures]} and export Document output → #if f.kind==table{[Separate tables]}else{[Proof of original figure artwork]}.]))
-          }
+      if part=="main"{
+        show figure:f=>context{
+          if f.kind in (image,table){
+            let n=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
+            block(width:100%,above:6pt,below:6pt,emph([Insert #f.supplement #n here. Export #if f.kind==table{[Separate tables]}else{[Proof of original figure artwork]}.]))
+          }else{f}
         }
+        show figure.where(kind:image):set figure(alt:"Figure in separate artwork file.")
+        show figure.where(kind:table):set figure(alt:"Table in separate table file.")
+        show table:t=>pdf.artifact(block[Insert unnumbered table here. Export Separate tables.])
         set par(spacing:lead+6pt)
         slots.body
         if has(appendix){band("Appendix");appendix;parbreak()}
@@ -83,19 +133,23 @@
         band("Figures and tables caption list")
         for f in fs{
           let n=numbering(f.numbering,..f.counter.at(f.location()))
-          [#f.supplement #n. #f.caption.body]
+          let p=oni-parts(f)
+          [#f.supplement #n. #if p==none{f.caption.body}else{p.title}]
+          if p!=none{
+            if p.translated!=none{parbreak();p.translated}
+            if p.note!=none{parbreak();p.note}
+            p.footnotes
+          }
           parbreak()
         }
       }
     }
   }
   if part in ("figures","tables"){
-    if part=="tables" and has(table-parts){table-parts}
-    else if part=="figures" and has(fig-parts){fig-parts}
-    else{
-      if part=="tables" {[No separate tables have been entered. Place the tables in the Tables section of your manuscript, then export this document again.]}
-      else {[No separate figures have been entered. Place the figures in the Figures section of your manuscript, then export this document again.]}
-    }
+    set footnote.entry(separator:none)
+    let kind=if part=="tables"{table}else{image}
+    art-source(article-art-source(),both:part=="tables")
+    art-replay(kind)
   }
   if not blind and part in ("preview","author-details") and (bios.any(has) or has(notes) or has(fnd)){
     if main{pagebreak(weak:true)}

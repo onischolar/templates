@@ -134,24 +134,55 @@
       else { s("bib_manual") }
     }
   }
-  let collect-figure(f) = context {
+  let record(f) = context {
     let p = oni-parts(f)
     let title = if p == none { if f.caption == none { none } else { f.caption.body } } else { p.title }
-    if title != none {
-      let number = counter(figure.where(kind: image)).at(f.location()).first()
-      [#metadata((number: number, title: title))<obsu-legend>]
-    }
-    f
+    let n = f.counter.at(f.location()).first()
+    let item = (n:n, body:if p == none {f.body}else{p.body}, title:title, note:if p==none{none}else{p.note}, translated:if p==none{none}else{p.translated}, footnotes:if p==none{[] }else{p.footnotes})
+    pdf.artifact([#metadata((kind:f.kind, item:item))<obsu-art>])
+    if mode=="complete" { f }
+    else if mode=="manuscript" { block(width:100%,above:6pt,below:6pt)[Fig. #n — see Figure Legends; the original image is available in Figures file.] }
   }
   let legends() = context {
-    if has(s("figure-legends")) { section("figure-legends", [Figure Legends]) }
-    else {
-      let items = query(<obsu-legend>).map(x => x.value)
-      if items.len() > 0 {
-        heading(numbering: none)[Figure Legends]
-        for item in items { block(width: 100%, [Fig. #item.number. #item.title]) }
+    let items = query(<obsu-art>).map(m=>m.value).filter(x=>x.kind==image).map(x=>x.item)
+    if items.len()>0 or has(s("figure-legends")) {
+      heading(numbering:none)[Figure Legends]
+      for i in items {
+        block(width:100%,sticky:true)[Fig. #i.n. #i.title]
+        if mode != "complete" {
+          if i.translated != none { i.translated }
+          if i.note != none { i.note }
+          i.footnotes
+        }
+      }
+      if has(s("figure-legends")) { s("figure-legends") }
+    }
+  }
+  let files(kind) = {
+    {
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect): _=>[]
+      show footnote:f=>context {pdf.artifact([#metadata(f.location())<obsu-hidden-note>])}
+      show figure:f=>record(f)
+      show table:t=>context {pdf.artifact([#metadata((kind:table,item:(n:none,body:t,title:none,note:none,translated:none,footnotes:[])))<obsu-art>])}
+      for k in ("abstract","abstract-background","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","abstract-conclusions","introduction","methods","results","body","discussion","conclusions","figures","tables","figure-legends") {
+        if has(s(k)) {s(k)}
       }
     }
+    context for (index,i) in query(<obsu-art>).map(m=>m.value).filter(x=>x.kind==kind).map(x=>x.item).enumerate(){
+      if index>0 {pagebreak(weak:true)}
+      if kind==image {align(center,i.body)}
+      else {
+        if i.title!=none {block(width:100%,sticky:true)[Table #i.n. #i.title]}
+        i.body
+        if i.note!=none {i.note}
+        if i.translated!=none {i.translated}
+        i.footnotes
+      }
+    }
+  }
+  set footnote.entry(separator:none) if mode in ("figures-file","tables-file")
+  show footnote.entry:e=>context {
+    if not query(<obsu-hidden-note>).any(m=>m.value==e.note.location()) {e}
   }
   let supplement-present = ("appendix", "supplementary", "supplementary-references").any(k => has(s(k)))
   let supplement() = {
@@ -171,10 +202,9 @@
     title-line()
     section("graphical-abstract", [Graphical Abstract])
   } else if mode == "figures-file" {
-    section("figures", [Figures])
-    section("figure-legends", [Figure Legends])
+    files(image)
   } else if mode == "tables-file" {
-    section("tables", [Tables])
+    files(table)
   } else if mode == "supplement" {
     title-line()
     if supplement-present { supplement() }
@@ -194,9 +224,9 @@
     }
     if named and mode!="complete" {author-details()} else if mode != "complete" or not named or not details-present or main-present { title-line() }
     {
-      show figure.where(kind: image): collect-figure
+      show figure.where(kind: image): record
       show figure.caption.where(kind: image): it => context {
-        if not has(s("figure-legends")) { [#it.supplement #it.counter.display(it.numbering)] } else { it }
+        [#it.supplement #it.counter.display(it.numbering)]
       }
       print-abstract()
       print-body()

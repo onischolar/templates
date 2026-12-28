@@ -124,11 +124,12 @@
     parbreak()
     slots.at("bibliography", default: none)
   } else if not other-style and manual-bib not in (none, [], [ ], "") {
-    block(width:100%,above:5pt,below:5pt,text(style:"italic",
-      if meta.at("lang",default:"zh-CN") in ("zh-TW","zh-HK","zh-Hant") { [本刊採用隨文註釋，不列文末參考文獻表。手錄書目仍保留在原稿，請將相關條目移入相應註釋。] }
-      else if meta.at("lang_code",default:"zh")=="zh" { [本刊采用随文注释，不列文末参考文献表。手录书目仍保留在原稿，请将相关条目移入相应注释。] }
-      else { [This journal uses notes rather than an end-of-text reference list. Your manually entered references remain in the manuscript; move the relevant entries into the corresponding notes before submission.] }
-    ))
+    let bib-lang = meta.at("lang", default: "zh-CN")
+    let review-note = if bib-lang in ("zh-TW", "zh-HK", "zh-Hant") { [手錄文獻只在完整核對稿中顯示，不屬於正式投稿正文；該刊依注釋體例排引文。] }
+      else if bib-lang.starts-with("zh") { [手录文献只在完整核对稿中显示，不属于正式投稿正文；该刊依注释体例排引文。] }
+      else { [Handwritten references are shown only in the complete checking copy, not in the note-style submission.] }
+    block(width: 100%, above: 6pt, below: 6pt, review-note)
+    if meta.at("output_part", default: "complete") == "complete" { slots.at("bib_manual", default: none) }
   }
   if named{
     if p(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}

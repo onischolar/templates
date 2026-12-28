@@ -72,12 +72,12 @@
     }
   }
   let abstracts()={
+    let conclusion = (s("abstract-conclusion"),s("abstract-conclusions")).filter(has).join([ ])
     let groups=(([Introduction],"abstract-background"), ([Objectives],"abstract-objective"), ([Patients and methods],"abstract-methods"), ([Results],"abstract-results"), ([Conclusions],"abstract-conclusion"),)
-    if has(s("abstract")) or groups.any(x=>has(s(x.last()))) {
+    if has(s("abstract")) or groups.any(x=>has(s(x.last()))) or has(conclusion) {
       heading[Abstract]
       if has(s("abstract")) {s("abstract");parbreak()}
-      for (label,key) in groups {pair(label,s(key))}
-      if not has(s("abstract-conclusion")){pair([Conclusions],s("abstract-conclusions"))}
+      for (label,key) in groups {pair(label,if key=="abstract-conclusion"{conclusion}else{s(key)})}
     }
     if has(s("graphical-abstract")){
       {set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}

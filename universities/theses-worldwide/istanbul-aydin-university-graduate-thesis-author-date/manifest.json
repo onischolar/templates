@@ -1,0 +1,233 @@
+{
+  "id": "istanbul-aydin-university-graduate-thesis-author-date",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "伊斯坦布尔艾登大学硕士及博士学位论文（著者-出版年）",
+    "en": "Istanbul Aydın University Graduate Thesis (Author–Date)"
+  },
+  "description": {
+    "zh": "适用于伊斯坦布尔艾登大学研究生院土耳其语硕士、博士及艺术博士论文的著者-出版年制。OniScholar 社区模板。",
+    "en": "Turkish-language master’s, doctoral and proficiency-in-art theses in the author–date style at Istanbul Aydın University. A community template by OniScholar."
+  },
+  "lang": "tr-TR",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/istanbul-aydin-university-graduate-thesis-author-date/references.csl",
+  "reference": {
+    "label": "İstanbul Aydın Üniversitesi Lisansüstü Eğitim Enstitüsü Tez Yazım Kılavuzu (Eylül 2019)",
+    "url": "https://www.aydin.edu.tr/tr-tr/akademik/lisansustu-egitim-enstitusu/Documents/yeni-tez-yazim-klavuzu-turkce.pdf"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "preface",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "cv"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Tez türü.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor",
+        "art"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        },
+        "art": {
+          "zh": "艺术博士",
+          "en": "Proficiency in art"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Anabilim dalının tam adı.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Programın tam adı.",
+      "default": "",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Öğrenci numarası.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Unvan, ad ve soyad.",
+      "default": "",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Month and year"
+      },
+      "description": "Savunma ayı ve yılı; ör. Eylül 2026.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Varsa unvan, ad ve soyad.",
+      "default": ""
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor institution"
+      },
+      "description": "Danışmanın üniversitesi.",
+      "default": ""
+    },
+    "coadvisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师单位",
+        "en": "Co-supervisor institution"
+      },
+      "description": "Eş danışmanın üniversitesi.",
+      "default": ""
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评委",
+        "en": "Jury members"
+      },
+      "description": "Ad soyad | üniversite; ad soyad | üniversite.",
+      "default": ""
+    },
+    "delivery_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Delivery date"
+      },
+      "description": "Tezin teslim tarihi.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Tezin savunma tarihi.",
+      "default": ""
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Onur sözü tarihi.",
+      "default": ""
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出版本",
+        "en": "Output"
+      },
+      "description": "Cilt ve ön/arka boş yapraklar yalnız baskı sürümünde.",
+      "default": "print",
+      "setup": true,
+      "options": [
+        "print",
+        "electronic"
+      ],
+      "optionLabels": {
+        "print": {
+          "zh": "印刷完整稿",
+          "en": "Print copy"
+        },
+        "electronic": {
+          "zh": "电子稿",
+          "en": "Electronic copy"
+        }
+      }
+    },
+    "duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "双面打印",
+        "en": "Duplex printing"
+      },
+      "description": "100 sayfadan uzun tezlerde Giriş bölümünden itibaren çift taraflı.",
+      "default": false,
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "coadvisor",
+      "advisor_affiliation",
+      "coadvisor_affiliation",
+      "jury",
+      "delivery_date",
+      "defense_date",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "preface",
+      "acknowledgements",
+      "cv"
+    ]
+  }
+}

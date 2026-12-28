@@ -25,8 +25,8 @@
   }).filter(has).join(if en{"; "}else{"；"})
   let cn-title=if english{g("title_zh")}else{meta.title}
   let en-title=if english{meta.title}else{g("title_en")}
-  let cn-abs=if english{s("abstract-zh")}else{s("abstract")}
-  let en-abs=if english{s("abstract")}else{s("abstract-en")}
+  let cn-abs=if english{s("abstract-zh")}else{(s("abstract"),s("abstract-zh")).filter(has).join([ ])}
+  let en-abs=if english{(s("abstract"),s("abstract-en")).filter(has).join([ ])}else{s("abstract-en")}
   let cn-kw=if english{g("keywords_zh")}else{meta.keywords_list.join("；")}
   let en-kw=if english{meta.keywords_list.join("; ")}else{meta.keywords_en_list.join("; ")}
   set document(title:meta.title,author:authors.map(a=>a.name))

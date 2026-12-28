@@ -6,7 +6,7 @@
   show: oni-figures
   let s(k) = slots.at(k, default: none)
   let has(x) = x not in (none, "", [], (), [ ])
-  let complete = meta.at("document_mode", default: "Submission draft") == "Complete draft"
+  let complete = meta.at("document_mode", default: "Complete draft") == "Complete draft"
   let authors = if meta.is_blind { () } else { meta.authors }
   let orgs = authors.map(a => a.affiliation_list).flatten().filter(u => has(u.name)).dedup(key: u => u.name)
   set document(title: meta.title, author: authors.map(a => a.name))
@@ -104,9 +104,13 @@
   if slots.at("bibliography", default: none) not in (none, [], [ ]) or slots.at("bib_manual", default: none) not in (none, [], [ ]) or slots.at("bib_entries", default: ()).len() > 0 {
     if complete {
       heading(numbering: none, outlined: false, [Draft references (not part of submission text)])
-      slots.at("bibliography", default: none)
+      if slots.at("bibliography",default:none) not in (none,[],[ ]) {
+        render-bib(slots.bibliography,size:10pt,leading:3pt,entry-spacing:3pt)
+      } else {
+        slots.at("bib_manual",default:none)
+      }
     } else {
-      block(width: 100%, above: 9pt, inset: 5pt, stroke: 0.5pt, [*Reference note (not part of submission text).* This abstract export does not include a separate reference list. The reference data remain in your manuscript. Follow the meeting instructions and include essential citations in the abstract text where permitted.])
+      block(width: 100%, above: 9pt, inset: 5pt, stroke: 0.5pt, [*Reference note (not part of submission text).* This abstract export does not include a separate reference list. Select Complete draft to view the full reference list. Follow the meeting instructions and include essential citations in the abstract text where permitted.])
     }
   }
 

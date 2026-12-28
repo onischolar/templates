@@ -82,6 +82,51 @@
   show footnote.entry:set par(leading:2pt,first-line-indent:0pt)
   show footnote.entry:set par.line(numbering:none)
   let section(k,label)=if has(s(k)){heading(numbering:none,label);s(k)}
+  let artwork-node(el)=el.func() in (figure,table) or (el.has("child") and el.child.func()==(context none).func())
+  let chunks(c)=if not has(c){()}else{
+    let out=()
+    let run=[]
+    for el in c.at("children",default:(c,)){
+      if el.func()==parbreak or artwork-node(el){
+        if has(run){out+=((body:run,art:false),);run=[]}
+        if artwork-node(el){out+=((body:el,art:true),)}
+      }else{run+=el}
+    }
+    if has(run){out+=((body:run,art:false),)}
+    out
+  }
+  let references(c)={
+    if c.func()==ref{return(c.target,)}
+    if c.has("children"){return c.children.map(references).flatten()}
+    if c.has("body"){return references(c.body)}
+    if c.has("child"){return references(c.child)}
+    ()
+  }
+  let inline-artwork(c)=context{
+    let primary=chunks(c)
+    let external=("tables","figures").map(k=>chunks(s(k))).flatten()
+    if external.len()==0 and not primary.any(x=>x.art){c;return}
+    let records=primary+external
+    let observed=query(<agri-inline-art>).map(x=>x.value)
+    let targets=records.enumerate().map(((i,x))=>{
+      let seen=observed.filter(y=>y.index==i and y.target!=none)
+      if seen.len()==1 and (x.art or i>=primary.len()) and observed.filter(y=>y.target==seen.first().target).len()==1{seen.first().target}
+    })
+    let destinations=targets.map(t=>if t!=none{primary.position(p=>not p.art and t in references(p.body))})
+    let emit(i)={
+      show figure:f=>context{
+        if f.kind in (image,table) and f.has("label"){pdf.artifact([#metadata((index:i,target:f.label))<agri-inline-art>])}
+        f
+      }
+      records.at(i).body
+      parbreak()
+    }
+    for i in range(primary.len()){
+      if destinations.at(i)==none{emit(i)}
+      for k in range(records.len()).filter(k=>destinations.at(k)==i){emit(k)}
+    }
+    for i in range(primary.len(),records.len()).filter(i=>destinations.at(i)==none){emit(i)}
+  }
   let notice(t)=block(width:100%,text(style:"italic",t))
   let title-page()={
     block(width:100%,sticky:true,align(center,text(weight:"bold",size:12pt,meta.title)))
@@ -155,9 +200,7 @@
   {
     set par(first-line-indent:(amount:.5cm,all:true))
     show heading.where(level:1):h=>if g("article_type")=="Scientific Communication" and h.body in ([Introduction],[INTRODUCTION],[Material and Methods],[MATERIAL AND METHODS],[Results and Discussion],[RESULTS AND DISCUSSION],[Conclusions],[CONCLUSIONS]){[]}else{upper(h)}
-    s("body")
-    s("tables")
-    s("figures")
+    inline-artwork(s("body"))
   }
   if named and (has(s("acknowledgements")) or has(s("funding"))){heading(numbering:none)[Acknowledgments];s("acknowledgements");s("funding")}
   section(if named{"ethics"}else{"anonymous-ethics"},[Ethics approval])

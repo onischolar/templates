@@ -78,11 +78,10 @@
   }
   let abstracts()={
     let main-groups=((l([Introducción],[Introduction]),"abstract-background"),(l([Objetivo],[Objective]),"abstract-objective"),(l([Método],[Methods]),"abstract-methods"),(l([Resultados],[Results]),"abstract-results"),(l([Conclusiones],[Conclusions]),"abstract-conclusion"))
-    if has(s("abstract")) or main-groups.any(x=>has(s(x.last()))) {
+    if has(s("abstract")) or has(s("abstract-conclusions")) or main-groups.any(x=>has(s(x.last()))) {
       heading(l([Resumen],[Abstract]))
       if has(s("abstract")){s("abstract");parbreak()}
-      for (label,key) in main-groups{pair(label,s(key))}
-      if not has(s("abstract-conclusion")){pair(l([Conclusiones],[Conclusions]),s("abstract-conclusions"))}
+      for (label,key) in main-groups{pair(label,if key=="abstract-conclusion"{(s(key),s("abstract-conclusions")).filter(has).join([ ])}else{s(key)})}
     }
     if meta.keywords_list.len()>0{pair(l([Palabras clave],[Keywords]),meta.keywords_list.join("; "))}
     let translated=((l([Background],[Introducción]),"abstract-en-background"),(l([Objective],[Objetivo]),"abstract-en-objective"),(l([Methods],[Métodos]),"abstract-en-methods"),(l([Results],[Resultados]),"abstract-en-results"),(l([Conclusions],[Conclusiones]),"abstract-en-conclusion"))

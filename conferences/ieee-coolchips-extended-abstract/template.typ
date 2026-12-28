@@ -101,19 +101,25 @@
     if has(s("bibliography")){render-bib(s("bibliography"),size:10pt,leading:3pt,entry-spacing:3pt,hanging-indent:14pt)}
     else{render-bib(s("bib_manual"),size:10pt,leading:3pt,entry-spacing:3pt,hanging-indent:14pt)}
   }
+  pdf.artifact([#metadata(none)<coolchips-text-end>])
   context {
     let artwork=query(<conference-artwork>).map(x=>x.value)
     if artwork.len()>0 or has(s("tables")) or has(s("figures")){
-      if counter(page).get().first()>2{
-        block(width:100%,text(size:10pt,style:"italic",[COOL Chips allows at most two pages of extended-abstract text and references. Shorten the text before uploading.]))
-      }
       pagebreak(weak:true)
       for a in artwork{if a.raw{a.body}else{oni-figure-layout(a.parts)}}
       s("tables")
       s("figures")
     }
   }
-  context if counter(page).get().first()>3{
-    block(width:100%,text(size:10pt,style:"italic",[COOL Chips extended abstracts are limited to three pages. Reduce text or move additional results into the full paper before uploading.]))
+  pdf.artifact([#metadata(none)<coolchips-art-end>])
+  context {
+    let text-pages=counter(page).at(<coolchips-text-end>).first()
+    let total-pages=counter(page).at(<coolchips-art-end>).first()
+    if text-pages>2 {
+      block(width:100%,text(size:10pt,style:"italic",[COOL Chips allows at most two pages of extended-abstract text and references. Shorten the text before uploading.]))
+    }
+    if total-pages>3 {
+      block(width:100%,text(size:10pt,style:"italic",[COOL Chips extended abstracts are limited to three pages. Reduce text or move additional results into the full paper before uploading.]))
+    }
   }
 }

@@ -1,0 +1,140 @@
+{
+  "id": "investigaciones-geograficas-unam-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Investigaciones Geográficas (UNAM) – Research article",
+    "zh": "《地理研究》（墨西哥国立自治大学）投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Investigaciones Geográficas (UNAM), including bilingual abstracts and submission documents.",
+    "zh": "适用于《地理研究》（墨西哥国立自治大学）科研论文投稿，支持双语摘要和投稿分件。"
+  },
+  "reference": {
+    "label": "Lineamientos para autores/as – Investigaciones Geográficas (UNAM)",
+    "url": "https://www.investigacionesgeograficas.unam.mx/index.php/rig/normas"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by semicolons.",
+        "zh": "西语关键词，用分号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Corresponding author’s name and institutional email.",
+        "zh": "通信作者姓名及机构邮箱。"
+      }
+    },
+    "author_addresses": {
+      "type": "string",
+      "label": {
+        "en": "Postal addresses",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full postal addresses of the authors.",
+        "zh": "作者详细邮寄地址。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "letter",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Author title page",
+          "zh": "作者题名页"
+        },
+        "letter": {
+          "en": "Letter to the editor",
+          "zh": "投稿信"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表件"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "cover-letter",
+    "author-contributions",
+    "conflict-of-interest"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "cover-letter",
+      "author-contributions",
+      "conflict-of-interest"
+    ],
+    "privateFields": [
+      "author_addresses",
+      "correspondence"
+    ]
+  }
+}

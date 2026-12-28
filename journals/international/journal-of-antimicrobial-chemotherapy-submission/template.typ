@@ -176,32 +176,35 @@
     }
   }
 
-  let figures-file()={
+  let artwork-file(kind)={
+    set par.line(numbering:none)
     {
       show:oni-figures
-      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,table,figure.where(kind:table)): _=>[]
+      show selector(text).or(heading,math.equation,raw,quote,ref,list,enum,parbreak): _=>[]
       show footnote:f=>context {pdf.artifact([#metadata(f.location())<alt-hidden-note>])}
-      show figure.where(kind:image):f=>context {
+      show figure:f=>context {
+        if f.kind!=kind{return pdf.artifact([#metadata(none)])}
         let p=oni-parts(f)
         if p!=none {pdf.artifact([#metadata((body:p.body,title:p.title,number:p.number,translated:p.translated,note:p.note,footnotes:p.footnotes))<alt-art>])}
       }
-      for k in ("introduction","methods","results","body","discussion","conclusions","figures") {slots.at(k,default:[])}
+      show table:t=>context if kind==table{pdf.artifact([#metadata((body:t,title:none,number:none,translated:none,note:none,footnotes:[]))<alt-art>])}
+      for k in ("abstract","abstract-background","abstract-objectives","abstract-patients-and-methods","abstract-methods","abstract-results","abstract-conclusions","introduction","methods","results","body","discussion","tables","figures","figure-legends",) {if (kind==table or k not in ("tables","figure-legends")) {slots.at(k,default:[])}}
     }
     context for (i,p) in query(<alt-art>).map(x=>x.value).enumerate() {
       if i>0 {pagebreak(weak:true)}
-      align(center,p.body)
-      block(width:100%,[#p.number. #p.title])
-      alt-line(meaningful-alt(p.body,p.title))
+      if kind==table and p.title!=none {block(width:100%,sticky:true,below:5pt)[#p.number. #p.title]}
+      if kind==table{p.body}else{align(center,p.body);block(width:100%,[#p.number. #p.title]);alt-line(meaningful-alt(p.body,p.title))}
       if p.translated!=none {p.translated}
       if p.note!=none {p.note}
       p.footnotes
     }
   }
-  show footnote.entry:e=>context if mode!="figures-file" or not query(<alt-hidden-note>).any(m=>m.value==e.note.location()) {e}
+  set footnote.entry(separator:none) if mode in ("figures-file","tables-file")
+  show footnote.entry:e=>context if mode not in ("figures-file","tables-file") or not query(<alt-hidden-note>).any(m=>m.value==e.note.location()) {e}
   if mode == "figures-file" {
-    figures-file()
+    artwork-file(image)
   } else if mode == "tables-file" {
-    part("tables", "Tables")
+    artwork-file(table)
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 12pt, weight: "bold", meta.title)) }
     if supplied { print-supplement() }

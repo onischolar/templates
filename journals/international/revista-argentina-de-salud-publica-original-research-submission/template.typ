@@ -140,11 +140,9 @@
       }
       pair(l([Dirección postal],[Postal address]),g("correspondence_address"))
       if not authors.filter(a=>a.at("corresponding",default:false)).any(a=>a.at("email",default:"")==g("correspondence_email")){pair(l([Correo electrónico],[Email]),g("correspondence_email"))}
-
       pair([Títulos académicos y especialidades],g("author_degrees"))
       pair([Fecha de envío],g("submission_date"))
       pair([Registro Nacional de Investigaciones en Salud (RENIS)],g("research_registry"))
-
       field(l([Contactos adicionales],[Additional author contacts]),s("author-contacts"))
       field(l([Participación de cada persona autora],[Author contributions]),s("author-contributions"))
       field(l([Financiación],[Funding]),fund)
@@ -162,9 +160,7 @@
     if present{
       heading(numbering:none,if english{[Abstract]}else{[Resumen]})
       if has(s(prefix)){s(prefix);parbreak()}
-
       for (i,lab) in (if english{([Introduction],[Objectives],[Methods],[Results],[Discussion])}else{([Introducción],[Objetivos],[Métodos],[Resultados],[Discusión])}).enumerate(){pair(lab,s(keys.at(i)))}
-
     }
     let kw=if translated{g("translated_keywords")}else{meta.keywords_list.join("; ")}
     if has(kw){pair(if english{[Keywords]}else{[Palabras clave]},kw)}
@@ -172,7 +168,6 @@
   let sections()={
     let body=s("body")
     let nodes=if has(body){body.at("children",default:(body,))}else{()}
-
     let heads=(l([Introducción],[Introduction]),l([Métodos],[Methods]),l([Resultados],[Results]),l([Discusión],[Discussion]))
     let aliases=(([Introducción],[Introduction]),([Métodos],[Methods],[Método],[Materiales y métodos]),([Resultados],[Results]),([Discusión],[Discussion]))
     let keys=("introduction","methods","results","discussion")
@@ -183,7 +178,6 @@
       field(l([Relevancia para la formación de recursos humanos en salud],[Relevance to health workforce training]),s("relevance-training"),level:2)
       field(l([Relevancia para la investigación en salud],[Relevance to health research]),s("relevance-research"),level:2)
     }
-
     let idx=aliases.map(a=>nodes.position(e=>e.func()==heading and e.at("depth",default:e.at("level",default:1))==1 and e.body in a))
     let has-extra(i)=if i==1{has(s("ethics")) or has(s("ethics-blind")) or has(s("consent")) or has(s("consent-blind"))}else if i==3{("limitations","conclusion","relevance-policy","relevance-training","relevance-research").any(k=>has(s(k)))}else{false}
     let emit(i)=if has(s(keys.at(i))) or has-extra(i){heading(numbering:none,heads.at(i));s(keys.at(i));parbreak();extra(i)}
@@ -208,11 +202,9 @@
     heading(numbering:none,l([Carta al Editor],[Author statement]))
     title()
     s("cover-letter");parbreak()
-
     field([Publicaciones y presentaciones previas],s("prior-publication"))
     field([Aprobación ética],s("ethics-letter"))
     pair([Registro Nacional de Investigaciones en Salud],g("research_registry"))
-
     field(l([Participación de cada persona autora],[Author contributions]),s("author-contributions"))
     field(l([Conflicto de intereses],[Competing interests]),conflict-value)
     field(l([Declaración de IA],[AI disclosure]),ai-value)
@@ -229,29 +221,28 @@
   else{
     if mode=="complete" and named and (authors.len()>0 or ("author-contributions","author-contacts","funding","competing-interests").any(k=>has(s(k))) or has(fund) or has(conflict-value)){title-page();pagebreak(weak:true)}
     set par.line(numbering:if mode=="main" and g("line_numbers")!=false{"1"}else{none},number-align:left,numbering-scope:"document",number-clearance:10pt)
-
     abstract-group()
-
     if has(s("abstract-translation")) or ("-background","-objective","-methods","-results","-conclusion").any(k=>has(s("abstract-translation"+k))) or has(g("translated_keywords")){abstract-group(translated:true)}
-
     capture(combined())
     field(l([Abreviaturas],[Abbreviations]),s("abbreviations"))
-
     field(l([Disponibilidad de datos],[Data availability]),s(if named{"data-availability"}else{"data-availability-blind"}))
     field(l([Declaración de IA],[AI disclosure]),ai-value)
     if named{field(l([Agradecimientos],[Acknowledgements]),s("acknowledgements"))}
-    field(l([Conflicto de intereses],[Competing interests]),conflict-value)
+    if has(conflict-value) { field(l([Conflicto de intereses],[Competing interests]),conflict-value) }
+    else { heading(numbering:none,l([Conflicto de intereses],[Competing interests])) }
+    heading(numbering:none,l([Contribución de las personas autoras],[Author contributions]))
+    if g("authorship_confirmed")==true{
+      l([Todas las personas autoras han efectuado una contribución sustancial a la concepción o el diseño del estudio o a la recolección, análisis o interpretación de los datos; han participado en la redacción del artículo o en la revisión crítica de su contenido intelectual; han aprobado la versión final del manuscrito; y son capaces de responder respecto de todos los aspectos del manuscrito de cara a asegurar que las cuestiones relacionadas con la veracidad o integridad de todos sus contenidos han sido adecuadamente investigadas y resueltas.],[All authors have made a substantial contribution to the conception or design of the study or the collection, analysis or interpretation of the data; have contributed to the drafting or critical review of its intellectual content; have approved the final manuscript; and can take responsibility for all aspects of the manuscript to ensure that questions related to the accuracy or integrity of its contents have been appropriately investigated and resolved.])
+      parbreak()
+    }
     refs()
-
     if mode=="complete"{replay(table);replay(image);field(l([Leyendas de figuras],[Figure legends]),s("figure-legends"))}
     else if has(s("figure-legends")){l([Las leyendas se entregan en el archivo de figuras.],[Legends are supplied in the separate figure file.]);parbreak()}
-
     if mode=="complete"{supplement()}
     else if ("appendix","supplementary").any(k=>has(s(k))){l([Los anexos se entregan por separado. Seleccione Material suplementario.],[Appendices are supplied separately. Choose Supplementary material.]);parbreak()}
     if mode=="main" and named and (authors.len()>0 or ("funding","author-contributions","cover-letter").any(k=>has(s(k))) or has(fund)){l([Los datos de autoría y otras declaraciones se entregan en la Portada y Carta al Editor.],[Author details and declarations are supplied in the Title page and Author statement files.]);parbreak()}
     if mode=="complete" and named{
       field([Publicaciones y presentaciones previas],s("prior-publication"));field([Aprobación ética],s("ethics-letter"))
-
       field(l([Carta al Editor],[Author statement]),s("cover-letter"))
     }
   }

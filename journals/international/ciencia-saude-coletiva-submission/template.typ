@@ -11,6 +11,13 @@
   let s(k) = slots.at(k, default: none)
   let g(k, d: "") = meta.at(k, default: d)
   let lang = meta.lang_code
+  let primary-abstract = {
+    let primary = s("abstract")
+    let explicit = s("abstract-" + lang)
+    if has(primary) and has(explicit) and primary != explicit { primary; parbreak(); explicit }
+    else if has(primary) { primary }
+    else { explicit }
+  }
   let tr(pt, en, es, fr) = if lang == "en" { en } else if lang == "es" { es } else if lang == "fr" { fr } else { pt }
   let format-words(v) = if not has(v) { "" } else { v.split(regex("[;,；，]\\s*")).filter(x => x != "").join(", ") }
   let named = not meta.is_blind
@@ -51,7 +58,7 @@
   }
   let translations(code, alabel, klabel) = {
     let title = if code == lang { meta.title } else { g("title_" + code) }
-    let abstract = if code == lang { s("abstract") } else { s("abstract-" + code) }
+    let abstract = if code == lang { primary-abstract } else { s("abstract-" + code) }
     let words = format-words(if code == lang { meta.keywords_list.join(", ") } else { g("keywords_" + code) })
     if has(title) or has(abstract) or has(words) {
       set text(lang: code)

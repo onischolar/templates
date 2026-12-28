@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="tr-TR">
+  <info>
+    <title>İstanbul Aydın Üniversitesi (2019, author–date)</title>
+    <id>http://www.zotero.org/styles/istanbul-aydin-university-author-date-2019</id>
+    <link href="http://www.zotero.org/styles/istanbul-aydin-university-author-date-2019" rel="self"/>
+    <link href="https://www.aydin.edu.tr/tr-tr/akademik/lisansustu-egitim-enstitusu/Documents/yeni-tez-yazim-klavuzu-turkce.pdf" rel="documentation"/>
+    <category citation-format="author-date"/>
+    <updated>2026-12-29T00:00:00+00:00</updated>
+  </info>
+  <locale xml:lang="tr">
+    <terms><term name="et-al">vd.</term><term name="and">ve</term><term name="no date" form="short">t.y.</term><term name="page" form="short"><single>s.</single><multiple>ss.</multiple></term></terms>
+  </locale>
+  <macro name="author-inline">
+    <names variable="author"><name form="short" and="text" delimiter=", " delimiter-precedes-last="never"/><substitute><text variable="title" quotes="true"/></substitute></names>
+  </macro>
+  <macro name="year"><choose><if variable="issued"><date variable="issued"><date-part name="year"/></date></if><else><text term="no date" form="short"/></else></choose></macro>
+  <macro name="author-bib">
+    <names variable="author"><name and="text" name-as-sort-order="all" sort-separator=", " initialize-with=". " delimiter=", " delimiter-precedes-last="never"><name-part name="family" text-case="uppercase"/></name><substitute><names variable="editor"/><text variable="title" font-weight="bold"/></substitute></names>
+  </macro>
+  <macro name="title-body">
+    <choose><if type="book" match="any"><text variable="title" font-weight="bold"/></if><else><text variable="title" quotes="true"/></else></choose>
+  </macro>
+  <macro name="publisher"><group delimiter=", "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="details">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper chapter entry-encyclopedia paper-conference" match="any">
+        <group delimiter=", "><text macro="title-body"/><text variable="container-title" font-weight="bold"/><text variable="volume" prefix="cilt "/><text variable="issue" prefix="sayı "/><group delimiter=""><label variable="page" form="short"/><text variable="page"/></group></group>
+      </if>
+      <else-if type="thesis"><group delimiter=", "><text macro="title-body"/><text variable="genre" prefix="(" suffix=")"/><text macro="publisher"/></group></else-if>
+      <else-if type="webpage post-weblog" match="any"><group delimiter=", "><text macro="title-body"/><text variable="container-title"/><text variable="URL"/><date variable="accessed" prefix="(Erişim Tarihi: " suffix=")" delimiter="."><date-part name="day" form="numeric-leading-zeros"/><date-part name="month" form="numeric-leading-zeros"/><date-part name="year"/></date></group></else-if>
+      <else><group delimiter=", "><text macro="title-body"/><names variable="translator" prefix="Çev. "><name initialize-with=". "/></names><text macro="publisher"/><number variable="edition" suffix=". Baskı"/></group></else>
+    </choose>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <sort><key macro="author-inline"/><key macro="year"/></sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", "><text macro="author-inline"/><group delimiter=":"><text macro="year"/><text variable="locator"/></group></group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true">
+    <sort><key macro="author-bib"/><key macro="year"/><key variable="title"/></sort>
+    <layout suffix=".">
+      <choose>
+        <if variable="author editor" match="any"><group delimiter=" "><text macro="author-bib"/><text macro="year" prefix="(" suffix=")."/><text macro="details"/></group></if>
+        <else><group delimiter=", "><text macro="details"/><text macro="year"/></group></else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

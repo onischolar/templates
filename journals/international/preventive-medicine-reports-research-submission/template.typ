@@ -29,8 +29,7 @@
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set block(above: 17pt, below: 10pt, sticky: true)
   show heading.where(level: 2): set text(style: "italic")
-  show heading.where(level: 3): set text(style: "italic", weight: "regular")
-  show heading.where(level: 4): set text(style: "italic", weight: "regular")
+  show heading.where(level:3).or(heading.where(level:4)):set text(style:"italic",weight:"regular")
   set figure(gap: 6pt)
   show figure: set block(above: 10pt, below: 10pt)
   show figure.caption: set align(left)
@@ -108,9 +107,7 @@
     if meta.keywords_list.len() > 0 { pair([Keywords], meta.keywords_list.join("; ")) }
   }
   let method-notes(level: 2) = {
-    field([Data collection period],s("data-collection-period"),level:level)
-    field([Ethical considerations],s("ethics"),level:level)
-    field([Informed consent],s("consent"),level:level)
+    for (k,label) in (("data-collection-period",[Data collection period]),("ethics",[Ethical considerations]),("consent",[Informed consent])) {field(label,s(k),level:level)}
   }
   let print-body() = {
     set heading(numbering:"1.1.")
@@ -119,8 +116,7 @@
     let titles = ([Methods], [METHODS], [Method], [Materials and Methods], [Materials and methods], [Design and methods], [Methods/Methodology], [Methodology])
     let is-method(el) = el.func() == heading and el.at("body", default: none) in titles
     let in-body = has(contents) and contents.at("children", default: (contents,)).any(is-method)
-    section([Introduction],s("introduction"))
-    section([Methods],s("methods"))
+    for (k,label) in (("introduction",[Introduction]),("methods",[Methods])) {section(label,s(k))}
     if has(s("methods")) { method-notes() }
     if has(contents) {
       if in-body and not has(s("methods")) {
@@ -139,9 +135,7 @@
       parbreak()
     }
     if not has(s("methods")) and not in-body { method-notes(level:1) }
-    section([Results],s("results"))
-    section([Discussion],s("discussion"))
-    section([Conclusion],s("conclusions"))
+    for (k,label) in (("results",[Results]),("discussion",[Discussion]),("conclusions",[Conclusion])) {section(label,s(k))}
   }
   let print-appendix() = context {
     let doc=s("appendix")
@@ -157,9 +151,7 @@
       else { numbering("A.1",..ns) }
     },supplement:[Appendix])
     let reset() = {
-      counter(figure.where(kind:image)).update(0)
-      counter(figure.where(kind:table)).update(0)
-      counter(math.equation).update(0)
+      for target in (figure.where(kind:image),figure.where(kind:table),math.equation) {counter(target).update(0)}
     }
     let part(run) = if run.len()>0 { context {
       let prefix=numbering("A",calc.max(1,counter(heading).get().first()))
@@ -187,9 +179,7 @@
     counter(math.equation).update(es)
   }
   let supplement-content() = {
-    counter(figure.where(kind:image)).update(0)
-    counter(figure.where(kind:table)).update(0)
-    counter(math.equation).update(0)
+    for target in (figure.where(kind:image),figure.where(kind:table),math.equation) {counter(target).update(0)}
     show figure.where(kind:image): set figure(numbering:"S1")
     show figure.where(kind:table): set figure(numbering:"S1")
     set math.equation(numbering:"(S1)")
@@ -203,10 +193,34 @@
     supplement-content()
     refs()
   } else if mode == "artwork" {
-    if has(meta.title) { strong(meta.title); parbreak() }
-    for k in ("tables", "figures", "figure-legends") {
-      if has(s(k)) { s(k); parbreak() }
+    if has(meta.title) {strong(meta.title);parbreak()}
+    set footnote.entry(separator:none)
+    {
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,pagebreak): none
+      show footnote: f=>context {pdf.artifact([#metadata(f.location())<proof-hidden-note>])}
+      show figure.where(kind:image).or(figure.where(kind:table)):f=>context {
+        let p=oni-parts(f)
+        let n=if f.numbering==none {none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+        let item=(kind:f.kind,num:n,supplement:f.supplement,body:if p==none {f.body}else{p.body},title:if p!=none {p.title}else if f.caption!=none {f.caption.body},translated:if p!=none {p.translated},note:if p!=none {p.note})
+        pdf.artifact([#metadata(item)<artwork-proof>])
+      }
+      show table:t=>pdf.artifact([#metadata((kind:table,num:none,supplement:none,body:t,title:none,translated:none,note:none))<artwork-proof>])
+      pdf.artifact({
+        print-body()
+        s("tables")
+        s("figures")
+        print-appendix()
+      })
     }
+    show footnote.entry:e=>context if not query(<proof-hidden-note>).any(m=>m.value==e.note.location()) {e}
+    context for (i,x) in query(<artwork-proof>).map(m=>m.value).enumerate() {
+      if i>0 {pagebreak(weak:true)}
+      let caption=if has(x.num) or has(x.title) {block(width:100%,sticky:x.kind==table,below:5pt)[#if has(x.supplement) {x.supplement;[ ]}#if has(x.num) {x.num;[. ]}#x.title]}
+      if x.kind==table {caption;x.body}else{align(center,x.body);caption}
+      if has(x.translated) {x.translated}
+      if has(x.note) {x.note}
+    }
+    if has(s("figure-legends")) {parbreak();s("figure-legends")}
   } else if mode == "highlights" {
     field([Highlights],s("highlights"))
   } else if mode == "cover" {
@@ -224,23 +238,11 @@
     field([Consent for publication],s("consent-publication"))
     field([Data availability],s("data-availability"))
     field([Declaration of generative AI and AI-assisted technologies in the manuscript preparation process],s("ai-disclosure"))
-    
     if named {
-      field([Funding],s("funding"))
-      field([Declaration of competing interests],s("conflict-of-interest"))
-      field([Author contributions],s("author-contributions"))
-      field([CRediT],s("credit"))
-      field([Acknowledgments],s("acknowledgements"))
+      for (k,label) in (("funding",[Funding]),("conflict-of-interest",[Declaration of competing interests]),("author-contributions",[Author contributions]),("credit",[CRediT]),("acknowledgements",[Acknowledgments])) {field(label,s(k))}
     }
     refs()
-    if has(s("tables")) {
-      s("tables")
-      parbreak()
-    }
-    if has(s("figures")) {
-      s("figures")
-      parbreak()
-    }
+    for k in ("tables","figures") {if has(s(k)) {s(k);parbreak()}}
     print-appendix()
     field([Figure legends],s("figure-legends"))
     if supplement-present {

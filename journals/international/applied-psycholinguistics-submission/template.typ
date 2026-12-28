@@ -68,6 +68,7 @@
   }
   let private()={
     section("Acknowledgements","acknowledgements")
+    if named{section("Author contributions","author-contributions")}
     section("Funding","funding")
     section("Ethics statement","ethics")
   }

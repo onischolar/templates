@@ -146,6 +146,7 @@
       if not authors.filter(a=>a.at("corresponding",default:false)).any(a=>a.at("email",default:"")==g("correspondence_email")){pair([Email],g("correspondence_email"))}
 
       field([Additional author contacts],s("author-contacts"))
+      field([Author contributions],s("author-contributions"))
     }
   }
   let abstract-page()={
@@ -204,10 +205,10 @@
   let declarations()={
 
     if has(conflict-value){field([Conflict of interest statement],conflict-value)}else if meaningful{heading([Conflict of interest statement])}
-    if named{field([Acknowledgements],s("acknowledgements"));field([Author contributions],s("author-contributions"))}
-    field([Funding],fund)
     let data=s(if named{"data-availability"}else{"data-availability-blind"})
     if has(data){field([Data availability statement],data)}else if meaningful{heading([Data availability statement])}
+    if named{field([Acknowledgements],s("acknowledgements"))}
+    field([Funding],fund)
     field([Declaration of GenAI use],ai-value)
 
   }
@@ -226,7 +227,7 @@
     if mode=="legends"{field([Figure captions],s("figure-legends"))}
   }
   else{
-    if mode=="complete" and named and authors.len()>0{title-page();pagebreak(weak:true)}
+    if mode=="complete" and named and (authors.len()>0 or has(s("author-contributions"))){title-page();pagebreak(weak:true)}
     title()
     abstract-page()
 
@@ -243,6 +244,7 @@
     if mode=="complete"{supplement();if named{field([Cover letter],s("cover-letter"))}}
     else{
       if ("appendix","supplementary").any(k=>has(s(k))){[Supplementary material is submitted separately. Choose Supplementary material.];parbreak()}
+      if named and has(s("author-contributions")){[Author contributions are included in the Title page export.];parbreak()}
       if named and (authors.len()>0 or ("author-contacts","cover-letter").any(k=>has(s(k)))){[Author details are supplied in the Title page and Cover letter exports.];parbreak()}
     }
   }

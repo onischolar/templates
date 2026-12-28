@@ -169,8 +169,42 @@
       part("appendix", "Supplementary material")
     }
   }
+  set footnote.entry(separator: none) if mode == "figures-file"
+  show footnote.entry: e => context if mode != "figures-file" or not query(<proof-source-note>).any(m => m.value == e.note.location()) { e }
+  let figures-proof() = {
+    {
+      show figure.where(kind: image): f => context {
+        let p = oni-parts(f)
+        pdf.artifact([#metadata((n: if f.numbering == none { none } else { numbering(f.numbering, ..f.counter.at(f.location())) }, supplement: f.supplement, body: if p == none { f.body } else { p.body },
+          title: if p == none { if f.caption == none { none } else { f.caption.body } } else { p.title },
+          translated: if p == none { none } else { p.translated }, note: if p == none { none } else { p.note }, footnotes: if p == none { none } else { p.footnotes }))<proof-image>])
+      }
+      show image: it => pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-image>])
+      show figure.where(kind: table).or(table): none
+      show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+      show footnote: f => context { pdf.artifact([#metadata(f.location())<proof-source-note>]) }
+      pdf.artifact({
+        print-abstract()
+        for k in ("introduction", "methods", "results", "body", "discussion", "acknowledgements", "data-availability", "clinical-trial-registration", "tables", "figure-legends", "figures") { if has(k) and (named or k not in ("acknowledgements", "author-contributions", "data-availability", "funding")) { slot(k) } }
+      })
+    }
+    context {
+      let items = query(<proof-image>).map(m => m.value)
+      if items.len() > 0 { heading(numbering: none)[Figures] }
+      for item in items {
+        align(center, item.body)
+        if item.n != none or item.title != none { block(width: 100%, above: 5pt, below: 5pt, [#if item.n != none { [#item.supplement #item.n. ] }#item.title]) }
+        for c in (item.translated,item.note) { if c != none { block(width: 100%, c) } }
+        item.footnotes
+        parbreak()
+      }
+      if items.len() == 0 and not has("figure-legends") { oni-export-notice("No figures are present in the main manuscript. Tables remain in the manuscript.", "主稿中没有图件，表格仍在主稿中。", "主稿中沒有圖件，表格仍在主稿中。") }
+    }
+    {show figure.where(kind: image).or(figure.where(kind: table), table, image): none; part("figure-legends", "Figure legends")}
+    if has("appendix") { oni-export-notice("Supporting information is included in the separate Supplementary material export.", "补充材料请通过独立补充材料导出。", "補充材料請透過獨立補充材料匯出。") }
+  }
   if mode == "figures-file" {
-    part("figures", "Figures")
+    figures-proof()
   } else if mode == "tables-file" {
     part("tables", "Tables")
   } else if mode == "supplement" {

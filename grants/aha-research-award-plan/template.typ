@@ -11,7 +11,7 @@
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ],())
-  let mode=m("document_part",d:"fellowship")
+  let mode=m("document_part",d:"working")
   set document(title:if has(m("title")){m("title")}else{"American Heart Association Research Award Plan"})
   set page(paper:"us-letter",margin:0.75in,numbering:none,number-align:right+bottom)
   set text(font:("Arial",)+latin-sans,size:12pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
@@ -26,9 +26,10 @@
   show figure.where(kind:image):set figure.caption(position:bottom)
   show table.cell:set par(leading:2pt,spacing:3pt,justify:false)
   let sec(k,l)={if has(s(k)){if l!=""{heading(level:1,l)};s(k);parbreak()}}
-  let refs(l)={if has(s("bibliography")){if l!=""{heading(level:1,l)};render-bib(s("bibliography"),size:12pt,leading:4pt,entry-spacing:3pt,hanging-indent:8mm)}}
+  let refs(l)={if has(s("bibliography")) or has(s("bib_manual")){if l!=""{heading(level:1,l)};if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:4pt,entry-spacing:3pt,hanging-indent:8mm)}else{s("bib_manual")}}}
   let title()=if has(m("title")){heading(level:1,m("title"))}
 
+  if mode=="working"{block(width:100%,align(center,emph[Combined review draft — not for submission. Select the appropriate separate attachment when applying.]))}
   if mode=="working" or not (("aims", "significance", "preliminary", "approach", "ethics", "career-goals", "career-activities", "mentor", "career-evaluation", "body", "bibliography").any(k=>has(s(k)))) {title()}
   if mode=="fellowship" {
     sec("aims","1. Specific Aims")

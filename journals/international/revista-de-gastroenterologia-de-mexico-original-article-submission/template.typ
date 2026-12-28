@@ -79,11 +79,10 @@
   let abstracts()={
     let first=((l([Introducción y objetivos],[Introduction and aims]),"abstract-background"),(l([Material y métodos],[Materials and methods]),"abstract-methods"),(l([Resultados],[Results]),"abstract-results"),(l([Conclusiones],[Conclusions]),"abstract-conclusion"))
     let other=((l([Introduction and aims],[Introducción y objetivos]),"abstract-background-translated"),(l([Materials and methods],[Material y métodos]),"abstract-methods-translated"),(l([Results],[Resultados]),"abstract-results-translated"),(l([Conclusions],[Conclusiones]),"abstract-conclusion-translated"))
-    if has(s("abstract")) or first.any(v=>has(s(v.last()))) {
+    if has(s("abstract")) or has(s("abstract-objective")) or has(s("abstract-conclusions")) or first.any(v=>has(s(v.last()))) {
       heading(numbering:none,l([Resumen],[Abstract]))
       if has(s("abstract")){s("abstract");parbreak()}
-      for (label,key) in first{pair(label,if key=="abstract-background"{[#s(key) #s("abstract-objective")]}else{s(key)})}
-      if has(s("abstract-conclusions")) and not has(s("abstract-conclusion")){pair(l([Conclusiones],[Conclusions]),s("abstract-conclusions"))}
+      for (label,key) in first{pair(label,if key=="abstract-background"{(s(key),s("abstract-objective")).filter(has).join([ ])}else if key=="abstract-conclusion"{(s(key),s("abstract-conclusions")).filter(has).join([ ])}else{s(key)})}
       if meta.keywords_list.len()>0{pair(l([Palabras clave],[Keywords]),meta.keywords_list.join("; "))}
       pair(l([Número de palabras],[Word count]),g("abstract_word_count"))
     }else if meta.keywords_list.len()>0{pair(l([Palabras clave],[Keywords]),meta.keywords_list.join("; "))}

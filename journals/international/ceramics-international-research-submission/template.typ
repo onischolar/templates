@@ -126,21 +126,7 @@
 
     }
   }
-  if part in ("preview","main") {
-    if has(meta.title) {block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
-    if a.len()>0 {
-      block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(units(x).map(u=>numbering("a",orgs.position(v=>v.name==u.name)+1)).join(","))}]).join(", "))
-      for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
-    }
-    if not meta.is_blind{contact()}
-    sec("abstract",[Abstract])
-    let abbr=if has(s("abbreviations")){footnote(s("abbreviations"))}else{[]}
-    if has(g("keyword_categories")){block(width:100%,[#strong[Keywords:] #g("keyword_categories")#abbr])}
-    else if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")#abbr])}
-    else if has(s("abbreviations")){block([Abbreviations#abbr])}
-    {
-      show figure.where(kind:image):it=>record(it)
-      show figure.where(kind:table):it=>record(it)
+  let manuscript-art-source() = {
       s("body")
     if not meta.is_blind {sec("acknowledgements",[Acknowledgements]);sec("funding",[Funding]);sec("author-contributions",[CRediT authorship contribution statement])}
     sec("competing-interests",[Declaration of competing interest])
@@ -171,6 +157,23 @@
         }
       }
     }
+  }
+  if part in ("preview","main") {
+    if has(meta.title) {block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
+    if a.len()>0 {
+      block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(units(x).map(u=>numbering("a",orgs.position(v=>v.name==u.name)+1)).join(","))}]).join(", "))
+      for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
+    }
+    if not meta.is_blind{contact()}
+    sec("abstract",[Abstract])
+    let abbr=if has(s("abbreviations")){footnote(s("abbreviations"))}else{[]}
+    if has(g("keyword_categories")){block(width:100%,[#strong[Keywords:] #g("keyword_categories")#abbr])}
+    else if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")#abbr])}
+    else if has(s("abbreviations")){block([Abbreviations#abbr])}
+    {
+      show figure.where(kind:image):it=>record(it)
+      show figure.where(kind:table):it=>record(it)
+      manuscript-art-source()
     }
     bib([References],12pt,12pt)
     if part == "main" {
@@ -190,7 +193,27 @@
     if part=="supplement" and has(s("supplementary")) {bib([References],12pt,12pt)}
   }
   if part=="captions" {
-    if part=="preview" {pagebreak(weak:true)}
-    sec("figure-legends",[Figure captions])
+    set footnote.entry(separator:none)
+    show footnote.entry:e=>context if not query(<source-note>).any(m=>m.value==e.note.location()){e}
+    {
+      show figure:f=>if f.kind==image{record(f)}
+      show table:none
+      show selector(text).or(raw).or(quote):none
+      show heading:none
+      show ref:none
+      show math.equation:none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+      show list:none
+      show enum:none
+      show parbreak:none
+      pdf.artifact(manuscript-art-source())
+    }
+    context {
+      if query(<ceri-deferred>).any(m=>m.value.kind==image) or has(s("figure-legends")){
+        heading(numbering:none,outlined:false)[Figure captions]
+        deferred(image)
+        s("figure-legends")
+      }
+    }
   }
 }

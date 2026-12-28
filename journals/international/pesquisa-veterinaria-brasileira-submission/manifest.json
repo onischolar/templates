@@ -1,0 +1,253 @@
+{
+  "id": "pesquisa-veterinaria-brasileira-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "《巴西兽医研究》投稿",
+    "en": "Pesquisa Veterinária Brasileira Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Pesquisa Veterinária Brasileira 研究论文及分件投稿。",
+    "en": "For Pesquisa Veterinária Brasileira research articles and separate submission files."
+  },
+  "reference": {
+    "label": "Pesquisa Veterinária Brasileira — Instructions to Authors",
+    "url": "https://www.scielo.br/journal/pvb/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pesquisa-veterinaria-brasileira-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "figures": {
+          "zh": "独立图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表",
+          "en": "Tables"
+        },
+        "captions": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "interest",
+        "case"
+      ],
+      "default": "research",
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Critical review"
+        },
+        "interest": {
+          "zh": "专题",
+          "en": "Topic of general interest"
+        },
+        "case": {
+          "zh": "野生动物病例",
+          "en": "Wildlife case report"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Título em inglês."
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Title in Portuguese."
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文题名",
+        "en": "Spanish title"
+      },
+      "description": "Título en español."
+    },
+    "second_abstract": {
+      "type": "string",
+      "label": {
+        "zh": "第二摘要语言",
+        "en": "Second abstract"
+      },
+      "options": [
+        "pt",
+        "es"
+      ],
+      "default": "pt",
+      "optionLabels": {
+        "pt": {
+          "zh": "葡萄牙语",
+          "en": "Portuguese"
+        },
+        "es": {
+          "zh": "西班牙语",
+          "en": "Spanish"
+        }
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文索引词",
+        "en": "Termos de indexação"
+      },
+      "description": "Termos separados por ponto e vírgula."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文索引词",
+        "en": "Términos de indexación"
+      },
+      "description": "Términos separados por punto y coma."
+    },
+    "abstract_authors": {
+      "type": "string",
+      "label": {
+        "zh": "摘要作者简称",
+        "en": "Abbreviated authors"
+      },
+      "description": "Inverted names as required in the abstract heading, e.g. Silva MS, Pereira J."
+    },
+    "citation_year": {
+      "type": "string",
+      "label": {
+        "zh": "摘要年份",
+        "en": "Year in abstract"
+      },
+      "description": "Year used in the bibliographic abstract heading."
+    },
+    "research_address": {
+      "type": "string",
+      "label": {
+        "zh": "主要机构邮址",
+        "en": "Research address"
+      },
+      "description": "Full postal address of the institution where the research was conducted."
+    },
+    "competing_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "provided"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "provided": {
+          "zh": "另填声明",
+          "en": "Statement provided"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplementary-material",
+    "ethics-statement",
+    "anonymous-ethics-statement",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "abstract-es",
+    "abstract-en",
+    "supplementary-statement"
+  ],
+  "review": {
+    "privateFields": [
+      "abstract_authors",
+      "research_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

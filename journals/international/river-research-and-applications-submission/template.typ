@@ -1,12 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta:(:),slots:(:)) = {
   show:oni-academic-defaults
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",[],(),[ ])
   let mode=g("document_part",d:"main")
+  set footnote.entry(separator:none) if mode in ("figures","tables")
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
@@ -17,7 +17,6 @@
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:bottom+right)
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:6pt,spacing:10pt,justify:false)
-  
   set heading(numbering:"1.1")
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(above:14pt,below:8pt,sticky:true)
@@ -43,7 +42,6 @@
     })
     t
   }
-
   let section(k,title)=if has(s(k)){
     let c=s(k)
     let nd=c.at("children",default:(c,))
@@ -66,7 +64,6 @@
     if has(g("short_title")){[*Running title:* #g("short_title")];parbreak()}
     section("correspondence",[Correspondence])
     section("present-addresses",[Present addresses])
-    
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none)[References]
@@ -101,6 +98,16 @@
   let record-table(t) = context {
     pdf.artifact([#metadata((origin: t.location(), kind: table, raw: true, body: t))<submission-deferred-art>])
   }
+  let source(content,k)={
+    set footnote.entry(separator:none)
+    show figure:f=>if f.kind==k{record(f)}
+    show table:t=>if k==table{record-table(t)}
+    show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation):none
+    show selector(list).or(enum).or(parbreak):none
+    show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+    pdf.artifact(content)
+  }
+  show footnote.entry:f=>context{if not query(<source-note>).any(m=>m.value==f.note.location()){f}}
   show ref: r => context {
     let f = r.element
     if f != none and f.func() == figure and f.kind in (image, table) and query(<submission-deferred-art>).any(m => m.value.origin == f.location()) {
@@ -121,8 +128,8 @@
       }
       return
     }
-    for x in items {
-      pagebreak(weak: true)
+    for (i,x) in items.enumerate() {
+      if mode not in ("figures","tables") or i>0{pagebreak(weak:true)}
       if x.raw {
         x.body
         continue
@@ -141,8 +148,6 @@
       x.footnotes
     }
   }
-
-  
   let appendix() = if has(s("appendix")) { context {
     let saved = (counter(heading), counter(figure.where(kind: table)), counter(figure.where(kind: image)), counter(math.equation)).map(c => (c,c.get()))
     let ap = s("appendix")
@@ -168,20 +173,18 @@
     }
     for (c,n) in saved { c.update(n) }
   } }
-
     if mode=="supplement"{supplement();refs();return}
   if mode=="figures"{
     counter(figure.where(kind:image)).update(calc.max(0,g("figures_start_number",d:1) - 1))
-    section("figures",[Figures]);return
+    source({s("body");s("tables");s("figures")},image)
+    deferred(image);return
   }
   if mode=="appendix"{appendix();refs();return}
   title()
   if named{title-details()}
-  
   section("abstract",[Abstract])
   let keywords=meta.keywords_list
   if keywords.len()>0{block(width:100%,above:4pt,below:8pt,[*Keywords:* #keywords.join(", ")])}
-  
   {
     show figure.where(kind:image):record
     show figure.where(kind:table):record
@@ -201,7 +204,6 @@
   section("supporting-note",[Supporting information])
   if mode=="main" and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
   refs()
-  
   deferred(table)
   section("tables",[Tables])
   if mode=="main"{
@@ -212,7 +214,6 @@
     section("figures",[Figures])
   }
   section("figure-legends",[Figure captions])
-  
   if mode=="preview"{
     if has(s("appendix")){pagebreak(weak:true);appendix()}
     if has-si{pagebreak(weak:true);supplement()}

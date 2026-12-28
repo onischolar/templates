@@ -113,7 +113,10 @@
     show footnote.entry: none
     set footnote.entry(separator:[])
     let collect(content, appendix:false)={
-      show heading:it=>context{[#metadata(counter(heading).at(it.location()))<ceej-section>]}
+      show heading:it=>context{
+        if appendix and it.level==1{counter(figure.where(kind:image)).update(0)}
+        [#metadata(counter(heading).at(it.location()))<ceej-section>]
+      }
       show figure:it=>context{
         if it.kind==image{
           let p=oni-parts(it)

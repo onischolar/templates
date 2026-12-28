@@ -64,11 +64,15 @@
       block(width: 100%, above: lead, below: lead, align(center, [#[Insert] #f.supplement #numbering(f.numbering, n) #[here.]]))
     }
   }
+  let bare-record(t,external:false,position:none)=context {
+    pdf.artifact([#metadata((kind:table,n:none,external:external,target:none,numbering:"1",supplement:none,body:t,title:none,translated:none,note:none,footnotes:[]))<cropstudy-art>])
+    if position!=none {pdf.artifact([#metadata(position)<cropstudy-bare-position>])}
+  }
   let artwork() = context {
-    for i in query(<cropstudy-art>).map(x => x.value) {
-      pagebreak(weak: true)
+    for (index,i) in query(<cropstudy-art>).map(x => x.value).enumerate() {
+      if mode!="artwork" or index>0 {pagebreak(weak:true)}
       set par(first-line-indent: 0pt, leading: lead, spacing: lead, justify: false)
-      let cap = block(width: 100%, above: 6pt, below: 6pt, sticky: i.kind == table)[#strong[#i.supplement #numbering(i.numbering, i.n).] #if i.title != none { i.title }]
+      let cap = if i.n==none{[]}else{block(width: 100%, above: 6pt, below: 6pt, sticky: i.kind == table)[#strong[#i.supplement #numbering(i.numbering, i.n).] #if i.title != none { i.title }]}
       if i.kind == table { cap; i.body } else { i.body; cap }
       if i.translated != none { block(i.translated) }
       if i.note != none { block(i.note) }
@@ -83,15 +87,18 @@
     ()
   }
   let body-with-markers(c) = context {
-    let items = query(<cropstudy-art>).map(x => x.value).filter(x => x.external)
+    let items = query(<cropstudy-art>).map(x => x.value).filter(x => x.external and x.n!=none)
     let used = ()
     let groups = c.at("children", default: (c,)).fold(([],), (acc, el) => {
       if el.func() == parbreak { acc + ([],) } else { acc.slice(0,-1) + (acc.last() + el,) }
     }).filter(has)
     let marker(i) = block(width: 100%, above: lead, below: lead, align(center, [#[Insert] #i.supplement #numbering(i.numbering, i.n) #[here.]]))
     let result = []
-    for paragraph in groups {
-      result += paragraph + parbreak()
+    for (index,paragraph) in groups.enumerate() {
+      result += {show table:t=>bare-record(t,position:index);paragraph} + parbreak()
+      if mode!="artwork" and query(<cropstudy-bare-position>).any(m=>m.value==index) {
+        result += block(width:100%,above:lead,below:lead,align(center,[Uncaptioned table: see the illustrations after the references.]))
+      }
       let targets = references(paragraph)
       if mode != "artwork" {
         for target in targets.dedup() {
@@ -132,6 +139,7 @@
     heading([References])
     render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead,hanging-indent:0pt)
   }
+  set footnote.entry(separator:none) if mode=="artwork"
   show footnote.entry: e=>context { if not query(<cropstudy-hidden-note>).any(x=>x.value==e.note.location()) { e } }
   if mode == "cover-letter" { if named { cover(); section("cover-letter",[Cover letter]) } }
   else if mode == "contributions" { if named { block(strong(meta.title)); section("author-contributions",[Authors’ contributions]) } }
@@ -142,6 +150,7 @@
       show figure.where(kind:image): record
       show figure.where(kind:table): record
       article()
+      show table:t=>bare-record(t,external:true)
       s("tables")
       s("figures")
     }
@@ -159,6 +168,7 @@
     {
       show figure.where(kind:image): f=>record(f,external:true)
       show figure.where(kind:table): f=>record(f,external:true)
+      show table:t=>bare-record(t,external:true)
       s("tables")
       s("figures")
     }

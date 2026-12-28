@@ -111,16 +111,14 @@
     if meta.keywords_list.len() > 0 { pair([Keywords], meta.keywords_list.join("; ")) }
   }
   let method-notes(level: 2) = {
-    field([Ethical approval], s("ethics"), level: level)
-    field([Consent], s("consent"), level: level)
+    for (k,label) in (("ethics",[Ethical approval]),("consent",[Consent])) {field(label,s(k),level:level)}
   }
   let print-body() = {
     let contents = s("body")
     let titles = ([Methods], [METHODS], [Method], [Materials and Methods], [Materials and methods], [Patients and Methods], [Subjects and Methods])
     let is-method(el) = el.func() == heading and el.at("body", default: none) in titles
     let in-body = has(contents) and contents.at("children", default: (contents,)).any(is-method)
-    field([Introduction], s("introduction"))
-    field([Methods], s("methods"))
+    for (k,label) in (("introduction",[Introduction]),("methods",[Methods])) {field(label,s(k))}
     if has(s("methods")) { method-notes() }
     if has(contents) {
       if in-body and not has(s("methods")) {
@@ -139,9 +137,7 @@
       parbreak()
     }
     if not has(s("methods")) and not in-body { method-notes(level: 1) }
-    field([Results], s("results"))
-    field([Discussion], s("discussion"))
-    field([Conclusion], s("conclusions"))
+    for (k,label) in (("results",[Results]),("discussion",[Discussion]),("conclusions",[Conclusion])) {field(label,s(k))}
   }
   let appendix() = context {
     let material = s("appendix")
@@ -177,9 +173,7 @@
     for (ctr, number) in saved { ctr.update(number) }
   }
   let supplement-content() = {
-    counter(figure.where(kind: image)).update(0)
-    counter(figure.where(kind: table)).update(0)
-    counter(math.equation).update(0)
+    for target in (figure.where(kind:image),figure.where(kind:table),math.equation) {counter(target).update(0)}
     show figure.where(kind: image): set figure(numbering: "1", supplement: [Supplementary Figure])
     show figure.where(kind: table): set figure(numbering: "1", supplement: [Supplementary Table])
     set math.equation(numbering: "(S1)")
@@ -193,17 +187,34 @@
     supplement-content()
     refs()
   } else if mode == "artwork" {
-    if has(meta.title) { strong(meta.title); parbreak() }
-    for k in ("tables", "figures", "figure-legends") {
-      if has(s(k)) {
-        if k == "figure-legends" {
-          set text(top-edge: 1em, bottom-edge: 0pt)
-          set par(leading: 15.6pt, spacing: 15.6pt)
-          s(k)
-        } else { s(k) }
-        parbreak()
+    if has(meta.title) {strong(meta.title);parbreak()}
+    set footnote.entry(separator:none)
+    {
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,pagebreak): none
+      show footnote: f=>context {pdf.artifact([#metadata(f.location())<proof-hidden-note>])}
+      show figure.where(kind:image).or(figure.where(kind:table)):f=>context {
+        let p=oni-parts(f)
+        let n=if f.numbering==none {none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+        let item=(kind:f.kind,num:n,supplement:f.supplement,body:if p==none {f.body}else{p.body},title:if p!=none {p.title}else if f.caption!=none {f.caption.body},translated:if p!=none {p.translated},note:if p!=none {p.note})
+        pdf.artifact([#metadata(item)<artwork-proof>])
       }
+      show table:t=>pdf.artifact([#metadata((kind:table,num:none,supplement:none,body:t,title:none,translated:none,note:none))<artwork-proof>])
+      pdf.artifact({
+        print-body()
+      appendix()
+        s("tables")
+        s("figures")
+      })
     }
+    show footnote.entry:e=>context if not query(<proof-hidden-note>).any(m=>m.value==e.note.location()) {e}
+    context for (i,x) in query(<artwork-proof>).map(m=>m.value).enumerate() {
+      if i>0 {pagebreak(weak:true)}
+      let caption=if has(x.num) or has(x.title) {block(width:100%,sticky:x.kind==table,below:5pt)[#if has(x.supplement) {x.supplement;[ ]}#if has(x.num) {x.num;[. ]}#x.title]}
+      if x.kind==table {caption;x.body}else{align(center,x.body);caption}
+      if has(x.translated) {x.translated}
+      if has(x.note) {x.note}
+    }
+    if has(s("figure-legends")) {set text(top-edge:1em,bottom-edge:0pt);set par(leading:15.6pt,spacing:15.6pt);parbreak();s("figure-legends")}
   } else if mode == "cover" {
     field([Cover letter], s("cover-letter"))
   } else if mode == "title-page" {
@@ -215,15 +226,11 @@
     print-body()
     appendix()
     if named {
-      field([Acknowledgements], s("acknowledgements"))
-      field([Funding], s("funding"))
-      field([Conflict of interest], s("conflict-of-interest"))
-      field([Competing interests], s("competing-interests"))
+      for (k,label) in (("acknowledgements",[Acknowledgements]),("funding",[Funding]),("conflict-of-interest",[Conflict of interest]),("competing-interests",[Competing interests])) {field(label,s(k))}
     }
     field([Data availability], s("data-availability"))
     if named {
-      field([Author contributions], s("author-contributions"))
-      field([CRediT], s("credit"))
+      for (k,label) in (("author-contributions",[Author contributions]),("credit",[CRediT])) {field(label,s(k))}
     }
     field([AI disclosure], s("ai-disclosure"))
     refs()

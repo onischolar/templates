@@ -5,8 +5,8 @@
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[])
   let seq(c)=if c.has("children"){c.children}else{(c,)}
-  let body-real=seq(slots.body).any(x=>x!=none and (x.func() in (heading,figure,math.equation,list,enum) or (x.func()==text and x.text.match(regex("\\S"))!=none)))
-  let mode=g("attachment")
+  let body-real=has("body") and seq(s("body")).any(x=>x!=none and (x.func() in (heading,figure,math.equation,list,enum) or (x.func()==text and x.text.match(regex("\\S"))!=none)))
+  let mode=meta.at("attachment",default:"working")
   let working=mode=="working"
   let research=mode in ("","statement","working")
   let impact=mode in ("impact","working")
@@ -48,7 +48,7 @@
   let statement()={
     head(heading-text([Research Project Statement],[研究計劃正文]))
     if not body-real and meta.title!=""{meta.title;parbreak()}
-    if has("body"){slots.body}
+    if has("body"){s("body")}
     if has("timetable"){
       parbreak()
       head(heading-text([Project timetable / Gantt chart],[計劃時間表／甘特圖]))
@@ -61,6 +61,7 @@
     }
   }
   if working{
+    block(width:100%,align(center,emph(heading-text([Combined review draft — not for submission. Select each required attachment separately.],[完整核對稿，請勿提交。申請時請分別匯出所需附件。]))))
     if meta.title!=""{head(meta.title)}
     if not meta.is_blind and meta.authors.len()>0{
       meta.authors.map(a=>a.name).join(", ")
@@ -69,15 +70,15 @@
     if has("abstract"){head(heading-text([Project Abstract],[計劃摘要]));s("abstract")}
   }
   if research{statement()}
-  if impact{
+  if impact and (not working or has("impact")){
     if working{pagebreak(weak:true)}
     head(heading-text([Pathways to Impact Statement],[影響路徑說明]))
-    if has("impact"){s("impact")}else if not working{slots.body}
+    if has("impact"){s("impact")}else if not working{s("body")}
   }
-  if refs{
+  if refs and (not working or has("bibliography") or has("bib_manual") or bib-entries.len()>0){
     if working{pagebreak(weak:true)}
     head(heading-text([References],[參考文獻]))
-    if (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0){render-bib(slots.bibliography,size:12pt,leading:2pt,entry-spacing:4pt)}
+    if (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0){if s("bibliography") not in (none,"",[],[ ],()){render-bib(s("bibliography"),size:12pt,leading:2pt,entry-spacing:4pt)}else{s("bib_manual")}}
   }
   if mode in ("statement",) and slots.at("abstract", default: none) not in (none, "", [], [ ], ()) {
     let lang = meta.at("lang", default: "en-GB")

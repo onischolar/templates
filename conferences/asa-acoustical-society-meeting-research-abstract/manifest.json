@@ -1,0 +1,90 @@
+{
+  "id": "asa-acoustical-society-meeting-research-abstract",
+  "name": {
+    "zh": "美国声学学会（ASA）大会研究摘要",
+    "en": "Acoustical Society of America Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国声学学会大会及 Acoustics 联合会议在线研究摘要。",
+    "en": "Research abstract for the Acoustical Society of America and joint Acoustics meetings online submission."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Acoustics 2027 Abstract Submission Guidelines",
+    "url": "https://acousticalsociety.org/acoustics27/"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "会议主题",
+        "en": "Topic"
+      },
+      "description": "Topic or session title selected in the submission form."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告类型",
+        "en": "Presentation type"
+      },
+      "description": "Select invited or contributed abstract.",
+      "options": [
+        "contributed",
+        "invited"
+      ],
+      "default": "contributed",
+      "optionLabels": {
+        "contributed": {
+          "zh": "普通报告",
+          "en": "Contributed"
+        },
+        "invited": {
+          "zh": "特邀报告",
+          "en": "Invited"
+        }
+      }
+    },
+    "special_session": {
+      "type": "string",
+      "label": {
+        "zh": "特邀分场",
+        "en": "Special session"
+      },
+      "description": "Title of the invited or requested special session."
+    },
+    "preference": {
+      "type": "string",
+      "label": {
+        "zh": "报告偏好",
+        "en": "Presentation preference"
+      },
+      "description": "For example, oral, poster, or either."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "competing-interests",
+    "competing-interests-blind",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ],
+    "privateFields": []
+  }
+}

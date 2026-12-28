@@ -123,7 +123,6 @@
   }
   let collect-body() = capture-for-export({
     for k in ("introduction","methods","body","results","discussion","conclusions") {s(k)}
-    
   })
   show ref:r=>context {
     let f=r.element
@@ -157,15 +156,10 @@
   let title-page() = {
     title-authors()
     if named {
-      field([Acknowledgments],s("acknowledgements"))
-      field([Credits and disclaimers],s("disclaimer"))
-      field([AI use],s("ai-disclosure"))
-      field([Author justification],s("author-justification"))
+      for (k,label) in (("acknowledgements",[Acknowledgments]),("disclaimer",[Credits and disclaimers]),("ai-disclosure",[AI use]),("author-justification",[Author justification])) {field(label,s(k))}
       let cois=("conflict-of-interest","funding","source-of-funding").filter(k=>has(s(k))).map(s)
       if cois.len()>0 {field([Conflicts of Interest and Source of Funding],cois.join([#parbreak()]))}
-      field([Data Availability Statement],s("data-availability"))
-      field([Author contributions],s("author-contributions"))
-      field([CRediT],s("credit"))
+      for (k,label) in (("data-availability",[Data Availability Statement]),("author-contributions",[Author contributions]),("credit",[CRediT])) {field(label,s(k))}
     }
   }
   let abstract-part() = {
@@ -228,7 +222,14 @@
     collect-body()
     deferred-art(image)
     s("figures")
-  } else if mode=="legends" {field([Figure legends],s("figure-legends"))}
+  } else if mode=="legends" {
+    show footnote.entry:entry=>context {if not query(<submission-source-footnote>).any(m=>m.value==entry.note.location()) {entry}}
+    collect-body()
+    capture-for-export(s("figures"))
+    heading(numbering:none)[Figure legends]
+    deferred-legends()
+    if has(s("figure-legends")) {parbreak();s("figure-legends")}
+  }
   else if mode=="supplement" {heading-title();append();supplementary()}
   else {
     title-page()

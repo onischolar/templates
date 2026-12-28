@@ -36,17 +36,12 @@
  set heading(numbering:"1.1.1")
  show heading:h0=>context {
   let d=h0.at("depth",default:1)
-  pane(fs([#if d <= 3 {counter(heading).display(h0.numbering);h(.8em)}#h0.body],s:if d==1{12pt}else{10.5pt},f:if d<=2{zh-sans}else{zh-serif},w:if d<=2{"bold"}else{"regular"}),above:5.25pt,below:5.25pt,sticky:true)
+  pane(fs([#if d <= 3 and h0.numbering != none {counter(heading).display(h0.numbering);h(.8em)}#h0.body],s:if d==1{12pt}else{10.5pt},f:if d<=2{zh-sans}else{zh-serif},w:if d<=2{"bold"}else{"regular"}),above:5.25pt,below:5.25pt,sticky:true)
  }
- set table(stroke:none,inset:(x:3.5pt,y:2.5pt))
+ set table(stroke:(_,y)=>if y==0{(top:.75pt,bottom:.4pt)},inset:(x:3.5pt,y:2.5pt))
  show table:set text(font:zh-serif,size:9pt,top-edge:9pt)
  show table:set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt)
- show table:t=>{
-  let head=t.children.at(0,default:none)
-  if head!=none and head.func()==table.header and not t.children.any(k=>k.func()==table.hline or k.func()==table.vline) {
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.75pt),..head.children,table.hline(stroke:.4pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-  }else{t}
- }
+
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
@@ -108,6 +103,7 @@
         let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
         if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
           heading(numbering:none)[附录 A]
+          counter(heading).update(1)
         }
         appendix-content
       }

@@ -33,11 +33,8 @@
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(width:100%,sticky:true,above:lead+2.4pt,below:lead)
   show heading.where(level:1):set text(size:body-size)
-  show heading.where(level:3):set text(style:"italic")
-  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):set text(size:body-size,style:"italic")
-  
+  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)):set text(size:body-size,style:"italic")
   set math.equation(numbering:"(1)",supplement:[Eq.])
-  // A fixed equation format can be rendered directly; dynamic numbering is resolved at the target by the engine.
   show ref: r=>context{
     let e=r.element
     if e!=none and e.func()==math.equation and e.numbering=="(1)"{
@@ -55,11 +52,10 @@
   show figure.caption.where(position:top):set block(sticky:true)
   show table.cell:set par(first-line-indent:0pt,leading:6pt,spacing:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
-  // The journal accepts continuous word-processor footnotes.
   show footnote.entry: f=>context{
-    if not query(<journal-table-note>).any(item=>item.value.loc==f.note.location()){f}
+    if not query(<journal-table-note>).any(item=>item.value.loc==f.note.location()) and not query(<source-note>).any(item=>item.value==f.note.location()){f}
   }
-  show: oni-figures.with(layout: parts=>{
+  let artwork-layout(parts)={
     if parts.kind==table{
       parts.words
       if parts.above{parts.captions;v(6pt,weak:true)}
@@ -88,9 +84,9 @@
       }
     }else{
       oni-figure-layout(parts)
-
     }
-  })
+  }
+  show: oni-figures.with(layout:artwork-layout)
   let section(k,label)=if has(s(k)){heading(numbering:none,label);s(k);parbreak()}
   let bib()={
     let b=s("bibliography");let m=s("bib_manual")
@@ -127,7 +123,6 @@
     if has(g("correspondence_phone")){block(width:100%,[Telephone: #g("correspondence_phone")])}
     if has(g("correspondence_fax")){block(width:100%,[Fax: #g("correspondence_fax")])}
   }
-
   let title(show-names:false)= {
     if has(meta.title){if show-names{block(width:100%,strong(article))};block(width:100%,above:6pt,below:12pt,strong(meta.title))}
     if show-names and has(g("running_title")){block(width:100%,[Running head: #g("running_title")])}
@@ -140,7 +135,6 @@
       contact()
       if has(g("prior_presentations")){block(width:100%,[Previous presentation: #g("prior_presentations")])}
     }
-    
   }
   let private-end()=if named{
     section("acknowledgements","Acknowledgments")
@@ -149,11 +143,51 @@
     section("competing-interests","Conflicts of interest")
     section("ethics-statement","Ethics statement")
   }
-  let separate-figure(f)=context block(width:100%,above:6pt,below:6pt,align(left,[
-    #f.supplement #if f.numbering!=none{numbering(f.numbering,..counter(figure.where(kind:image)).at(f.location()))}. #if f.caption!=none{f.caption.body}
-    #parbreak()
-    Upload the original artwork separately. Use the Figures section and Separate figures export for a review copy of the image.
-  ]))
+  let art-number(f)=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
+  let art-record(f)=context {
+    let p=oni-parts(f)
+    let number=art-number(f)
+    let data=if p==none{(body:f.body,title:if f.caption==none{none}else{f.caption.body},translated:none,note:none,footnotes:none)}else{p}
+    let cap=block(width:100%,sticky:f.kind==table,{
+      if number!=none{[#f.supplement #number. ]}
+      if data.title!=none{data.title}
+      if data.translated!=none{parbreak();data.translated}
+    })
+    pdf.artifact([#metadata((kind:f.kind,body:data.body,captions:cap,above:true,words:none,note:data.note,footnotes:data.footnotes))<art-file>])
+  }
+  let raw-record(t)=pdf.artifact([#metadata((kind:table,body:t,captions:none,above:true,words:none,note:none,footnotes:none))<art-file>])
+  let mark-art(f)=context {
+    art-record(f)
+    let n=art-number(f)
+    block(width:100%,above:6pt,below:6pt,align(left,if f.kind==image{[#f.supplement #n. See Figure legends. Upload the original artwork separately; Separate figures creates a review copy.]}else{[Insert #f.supplement #n here; see tables after References.]}))
+  }
+  let mark-raw(t)=pdf.artifact([#raw-record(t) #block[Insert unnumbered table here; see tables after References.]])
+  let capture(content,kind:none)={
+    show figure:f=>if f.kind in (image,table) and (kind==none or kind==f.kind){art-record(f)}
+    show table:t=>if kind in (none,table){raw-record(t)}
+    show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation):none
+    show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+    show selector(list).or(enum).or(parbreak):none
+    pdf.artifact(content)
+  }
+  let replay(kind,legends:false,fresh:false)=context {
+    let items=query(<art-file>).map(m=>m.value).filter(p=>p.kind==kind)
+    if items.len()>0 or (legends and has(s("figure-legends"))) {
+      if fresh{pagebreak(weak:true)}
+      if legends{heading(numbering:none)[Figure legends]}
+      for (i,p) in items.enumerate(){
+        if i>0 and not legends{pagebreak(weak:true)}
+        if kind==table{artwork-layout(p)}
+        else{
+          if not legends{align(center,p.body)}
+          p.captions
+          if p.note!=none{block(width:100%,above:4pt,p.note)}
+          p.footnotes
+        }
+      }
+      if legends{s("figure-legends")}
+    }
+  }
   let full-appendix()=if has(s("appendix")){
     context{
       let image-count=counter(figure.where(kind:image)).get()
@@ -164,6 +198,16 @@
       counter(figure.where(kind:table)).update(table-count)
       counter(math.equation).update(equation-count)
     }
+  }
+  let manuscript-content()={
+    if has(s("body")){
+      if mode in ("main","complete"){pagebreak(weak:true)}
+      show heading:h=>if type-name=="letter"{block(width:100%,h.body)}else{h}
+      s("body");parbreak()
+    }
+    section("consent","Consent")
+    section("data-availability","Data availability")
+    full-appendix()
   }
   if mode=="title"{set page(numbering:none);title(show-names:false)}
   if mode=="author-info"{set page(numbering:none);title(show-names:true);private-end()}
@@ -177,33 +221,21 @@
       if type-name=="letter" and mode=="main"{block(width:100%,[Letters do not require keywords. Select Complete review copy to inspect them.])}
       else{block(width:100%,[#strong[Keywords: ] #terms.join(", ")])}
     }
-    if has(s("body")){
-      pagebreak(weak:true)
-      show heading:h=>if type-name=="letter"{block(width:100%,h.body)}else{h}
-      show figure.where(kind:image):f=>if mode=="main"{separate-figure(f)}else{f}
-      show figure.where(kind:table):f=>if mode=="main"{pagebreak(weak:true);f;pagebreak(weak:true)}else{f}
-      s("body");parbreak()
-    }
-    
-    section("consent","Consent")
-    section("data-availability","Data availability")
-    full-appendix()
+    if mode=="main" {
+      show figure.where(kind:image):mark-art
+      show figure.where(kind:table):mark-art
+      show table:mark-raw
+      manuscript-content()
+    }else{manuscript-content()}
     if has(s("bibliography")) or has(s("bib_manual")){pagebreak(weak:true);bib()}
-    
-    if has(s("tables")){
-      if mode=="complete" or true{pagebreak(weak:true);show figure.where(kind:table): f=>{pagebreak(weak:true);f};s("tables")}
-      else{block(width:100%,oni-export-notice("Tables: Submit this separately. Select “Separate tables” under Export file to create it.", "表格需另交。请在“导出文件”中选择“独立表格”生成文件。", "表格須另行提交。請在「匯出檔案」中選擇「獨立表格」產生檔案。"))}
-    }
-    if has(s("figure-legends")){
-      if mode=="complete" or true{pagebreak(weak:true);section("figure-legends","Figure legends")}
-      else{block(width:100%,oni-export-notice("Figure legends: Submit this separately. Select “Figure legends” under Export file to create it.", "图注需另交。请在“导出文件”中选择“独立图注”生成文件。", "圖說須另行提交。請在「匯出檔案」中選擇「獨立圖注」產生檔案。"))}
-    }
-    if has(s("figures")){
-      pagebreak(weak:true)
-      if mode=="complete"{section("figures","Figures")}
-      else{
-        show figure.where(kind:image): f=>separate-figure(f);section("figures","Figure legends for separate artwork")
-      }
+    if mode=="main" {
+      capture({s("tables");s("figures")})
+      replay(table,fresh:true)
+      replay(image,legends:true,fresh:true)
+    }else{
+      if has(s("tables")){pagebreak(weak:true);show figure.where(kind:table):f=>{pagebreak(weak:true);f};s("tables")}
+      if has(s("figure-legends")){pagebreak(weak:true);section("figure-legends","Figure legends")}
+      if has(s("figures")){pagebreak(weak:true);section("figures","Figures")}
     }
     if has(s("supporting-information")){
       if mode=="complete"{section("supporting-information","Supplementary material")}
@@ -214,10 +246,14 @@
       else{oni-export-notice("Cover letter: Submit this separately. Select “Cover letter” under Export file to create it.", "投稿信需另交。请在“导出文件”中选择“投稿信”生成文件。", "投稿信須另行提交。請在「匯出檔案」中選擇「投稿信」產生檔案。")}
     }
   }
-  if mode=="figures"{set page(numbering:none,header:none);show figure:f=>{pagebreak(weak:true);f.body};s("figures")}
-  if mode=="tables"{if has(s("tables")){show figure.where(kind:table):f=>{pagebreak(weak:true);f};s("tables");bib()}}
-  if mode=="legends"{if has(s("figure-legends")){section("figure-legends","Figure legends");bib()}}
+  if mode in ("figures","tables","legends"){
+    set page(numbering:none,header:none) if mode=="figures"
+    set footnote.entry(separator:none)
+    let kind=if mode=="tables"{table}else{image}
+    capture({manuscript-content();s("tables");s("figures")},kind:kind)
+    replay(kind,legends:mode=="legends")
+    if mode!="figures"{bib()}
+  }
   if mode=="supplement"{if has(meta.title){block(width:100%,strong(meta.title))};section("supporting-information","Supplementary material");if has(s("supporting-information")){bib()}}
   if mode=="cover" and named{if has(s("cover-letter")){block(width:100%,strong(article));section("cover-letter","Cover letter");section("ethics-statement","Ethics statement");section("competing-interests","Conflicts of interest");contact();bib()}}
-  
 }

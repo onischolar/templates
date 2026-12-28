@@ -16,8 +16,8 @@
   let teal=rgb("#648895")
   let es-title=if lang=="es"{title}else{m("title_es")}
   let en-title=if lang=="en"{title}else{m("title_en")}
-  let es-abstract=if lang=="es"{s("abstract")}else{s("abstract-es")}
-  let en-abstract=if lang=="en"{s("abstract")}else{s("abstract-en")}
+  let es-abstract=if lang=="es"{(s("abstract"),s("abstract-es")).filter(has).join([ ])}else{s("abstract-es")}
+  let en-abstract=if lang=="en"{(s("abstract"),s("abstract-en")).filter(has).join([ ])}else{s("abstract-en")}
   let es-keys=if lang=="es"{m("keywords_list",default:()).join("; ")}else{m("keywords_es")}
   let en-keys=if lang=="en"{m("keywords_list",default:()).join("; ")}else{m("keywords_en_list",default:()).join("; ")}
   set document(title:title,author:people.map(a=>a.name))
@@ -119,7 +119,7 @@
   if not blind and mode=="main"{details()}
   front("",es-abstract,es-keys,"es")
   front("",en-abstract,en-keys,"en")
-  if lang=="pt" and has(s("abstract")){field([Resumo],s("abstract"))}
+  if lang=="pt"{field([Resumo],(s("abstract"),s("abstract-pt")).filter(has).join([ ]))}
   if lang!="pt" and has(s("abstract-pt")){field([Resumo],s("abstract-pt"))}
   let body-with-ethics(body)={
     let inserted=false

@@ -71,7 +71,7 @@
 
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
   let part=g("document_part",d:"preview")
-  if part in ("preview","main") {
+  let main-content() = {
     if has(meta.title) {block(width:100%,below:10pt,text(weight:"bold",size:14pt,meta.title))}
     if a.len()>0 {
       block(width:100%,below:8pt,text(size:8pt,a.map(x=>[#x.name#if has(marks(x)){super(units(x).map(u=>numbering("a",orgs.position(v=>v.name==u.name)+1)).join(","))} ]).join(", ")))
@@ -121,6 +121,7 @@
     bib([References],10pt,pitch - 10pt)
     if not meta.is_blind {sec("author-biographies",[Author biographies])}
   }
+  if part in ("preview","main") { main-content() }
   if part == "main" {
     if has(s("highlights")) {
       block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: Not included in this submission — export Document output → Highlights.]))
@@ -151,12 +152,65 @@
     sec("supplementary",[Supplementary material])
     if part=="supplement" and has(s("supplementary")) {bib([References],10pt,pitch - 10pt)}
   }
-  if part=="figure-captions" or (part=="preview" and has(s("figure-legends"))) {
-    if part=="preview" {pagebreak(weak:true)}
-    sec("figure-legends",[Figure captions])
+  let art-record(f) = context {
+    let p = oni-parts(f)
+    let number = if f.numbering == none { none } else { numbering(f.numbering, f.counter.at(f.location()).first()) }
+    let body = if p == none { f.body } else { p.body }
+    let title = if p == none { if f.caption!=none{f.caption.body}else{none} } else { p.title }
+    let translation = if p == none { none } else { p.translated }
+    let note = if p == none { none } else { p.note }
+    let notes = if p == none { none } else { p.footnotes }
+    pdf.artifact([#metadata((number:number,supplement:f.supplement,body:body,title:title,translation:translation,note:note,notes:notes))<separate-art>])
   }
-  if part=="figures" or (part=="preview" and has(s("figures"))) {
-    if part=="preview" {pagebreak(weak:true)}
-    s("figures")
+  if part in ("figure-captions","figures") {
+    set footnote.entry(separator:none)
+    show footnote.entry:e=>context if not query(<source-note>).any(m=>m.value==e.note.location()){e}
+    {
+      show figure:f=>if f.kind==image{art-record(f)}
+      show table:none
+      show selector(text).or(raw).or(quote):none
+      show heading:none
+      show ref:none
+      show math.equation:none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+      show list:none
+      show enum:none
+      show parbreak:none
+      pdf.artifact({
+        main-content()
+        s("figures")
+      })
+    }
+    context {
+      let items = query(<separate-art>).map(m=>m.value)
+      if part=="figure-captions" and (items.len()>0 or has(s("figure-legends"))) {
+        heading(numbering:none,outlined:false)[Figure captions]
+      }
+      for (i,item) in items.enumerate() {
+        if part=="figures"{
+          if i>0 { pagebreak(weak:true) }
+          align(center,item.body)
+        }
+        block(width:100%,above:6pt,below:6pt,{
+          set text(size:8pt)
+          set par(leading:3pt,spacing:3pt)
+          if item.number!=none { [#item.supplement #item.number. ] }
+          if item.title!=none { item.title }
+          if item.translation!=none { parbreak(); item.translation }
+          if item.note!=none { parbreak(); item.note }
+          if item.notes!=none { item.notes }
+        })
+      }
+      if part=="figure-captions"{s("figure-legends")}
+    }
+  } else if part=="preview" {
+    if has(s("figure-legends")){
+      pagebreak(weak:true)
+      sec("figure-legends",[Figure captions])
+    }
+    if has(s("figures")){
+      pagebreak(weak:true)
+      s("figures")
+    }
   }
 }

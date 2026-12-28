@@ -10,7 +10,7 @@
     if x==none{default}else{x}
   }
   let part=m("document_part",default:"Complete manuscript")
-  let article=m("article_type",default:"Original Article")
+  set footnote.entry(separator:none) if part=="Separate figures"
   let blind=m("is_blind",default:false) or part in ("Graphical abstract", "Highlights","Separate figures","Supplementary material")
   let authors=if blind{()}else{m("authors",default:())}
   let units=authors.map(a=>{
@@ -29,6 +29,7 @@
   show heading:set block(sticky:true,above:15.6pt,below:15.6pt)
   set figure(gap:8pt)
   show figure.where(kind:image):set figure(supplement:[Fig.],numbering:"1")
+  show figure.where(kind:image):set figure(alt:"Figure in separate artwork file.") if part=="Blinded main manuscript"
   show figure.where(kind:table):set figure(supplement:[Table],numbering:"1")
   set figure.caption(separator:[. ])
   show figure.caption:set block(width:100%)
@@ -38,7 +39,7 @@
   set math.equation(numbering:"(1)")
   set footnote(numbering:"1")
   show footnote.entry: f=>context{
-    if not query(<dmj-table-note>).any(item=>item.value.loc==f.note.location()){f}
+    if not query(<dmj-table-note>).any(item=>item.value.loc==f.note.location()) and not query(<source-note>).any(m=>m.value==f.note.location()){f}
   }
   show: oni-figures.with(layout:parts=>{
     if parts.kind==table{
@@ -76,12 +77,33 @@
       if has(b){render-bib(b,size:12pt,leading:15.6pt,entry-spacing:15.6pt)}else{manual}
     }
   }
-  let figure-notice(f,in-slot:false)=context block(width:100%,above:6pt,below:6pt,align(left,[
-    #f.supplement #if f.numbering!=none{numbering(f.numbering,..counter(figure.where(kind:image)).at(f.location()))}. #if f.caption!=none{f.caption.body}
-    #parbreak()
-    #if in-slot{[Select Separate figures in Document part or upload the original artwork.]}else{[Move the image to Figures before exporting Separate figures, or upload the original artwork.]}
-    Complete manuscript retains the image.
+  let figure-notice(f)=context block(width:100%,above:6pt,below:6pt,align(left,[
+    Insert #f.supplement #if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))} here. See Figure Legends.
+    Select Separate figures in Document part or upload the original artwork.
   ]))
+  let art-record(f)=context {
+    let p=oni-parts(f)
+    let n=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
+    let title=if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title}
+    let body=if p==none{f.body}else{p.body}
+    pdf.artifact([#metadata((body:body,n:n,title:title,translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes}))<art-file>])
+  }
+  let appendix()=if has(s("appendix")){
+      if part!="Separate figures"{pagebreak(weak:true)}
+      let a=s("appendix")
+      let children=a.fields().at("children",default:(a,))
+      if not children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1){heading(numbering:none)[Appendix]}
+      for c in (counter(heading),counter(figure.where(kind:image)),counter(figure.where(kind:table)),counter(math.equation)){c.update(0)}
+      set heading(numbering:"A.1",supplement:[Appendix])
+      show figure:set figure(numbering:n=>[#numbering("A",calc.max(1,counter(heading).get().first())).#n])
+      set math.equation(numbering:n=>[(#numbering("A",calc.max(1,counter(heading).get().first())).#n)])
+      show heading.where(level:1):h=>{
+        for c in (counter(figure.where(kind:image)),counter(figure.where(kind:table)),counter(math.equation)){c.update(0)}
+        h
+      }
+      show figure.where(kind:image):f=>if part=="Separate figures"{art-record(f)}else if part=="Blinded main manuscript"{figure-notice(f)}else{f}
+      a
+    }
   if part in ("Complete manuscript","Title page") or (part=="Blinded main manuscript" and not blind){
     if has(m("title")){block(strong(m("title")))}
     if not blind{
@@ -116,7 +138,7 @@
     let als=("Background","Methods","Results","Conclusion")
     let abs=has(s("abstract")) or aks.any(k=>has(s(k)))
     let kw=(m("keywords_list",default:())+m("keywords_en_list",default:())).dedup()
-    let needs-abstract=article not in ("Editorial","Letter to the Editor")
+    let needs-abstract=m("article_type",default:"Original Article") not in ("Editorial","Letter to the Editor")
     if (part=="Complete manuscript" or (part=="Blinded main manuscript" and not blind)) and (has(m("title")) or authors.len()>0) and (abs or kw.len()>0 or has(s("body"))){pagebreak(weak:true)}
     if part=="Blinded main manuscript" and blind and has(m("title")){block(strong(m("title")))}
     set par.line(numbering:"1",numbering-scope:"document",number-clearance:8pt) if m("line_numbers",default:false)
@@ -146,8 +168,7 @@
     for (k,label) in (("consent","Consent"),("data-availability","Data availability"),("ai-declaration","AI disclosure")){
       if has(s(k)){heading(numbering:none,label);s(k)}
     }
-    if not blind and has(s("ethics-statement")){heading(numbering:none,[Ethics statement]);s("ethics-statement")}
-    if not blind and has(s("declaration")){heading(numbering:none,[Declaration]);s("declaration")}
+    for (k,label) in (("ethics-statement","Ethics statement"),("declaration","Declaration")){if not blind and has(s(k)){heading(numbering:none,label);s(k)}}
     if has(s("bibliography")) or has(s("bib_manual")){pagebreak(weak:true);bib()}
     if has(s("tables")){
       pagebreak(weak:true)
@@ -159,45 +180,20 @@
       if fs.len()>0 or has(s("figure-legends")){
         pagebreak(weak:true)
         block(sticky:true,strong([Figure Legends]))
-        if has(s("figure-legends")){s("figure-legends")}else{
-          for f in fs{
-            let c=f.caption
-            let n=if f.numbering=="1"{
-              numbering(f.numbering,..c.counter.at(f.location()))
-            }else{
-              numbering("A.1",calc.max(1,counter(heading).at(f.location()).first()),c.counter.at(f.location()).first())
-            }
-            block(width:100%,link(f.location(),[#c.supplement #n. #c.body]))
-          }
+        for f in fs{
+          let p=oni-parts(f)
+          let n=numbering(f.numbering,..f.counter.at(f.location()))
+          block(width:100%,[#f.supplement #n. #if p==none{f.caption.body}else{p.title}])
+          if p!=none{p.translated;p.note;p.footnotes}
         }
+        s("figure-legends")
       }
     }
     if has(s("figures")){
       pagebreak(weak:true)
-      if part=="Complete manuscript"{s("figures")}else{show figure.where(kind:image): f=>figure-notice(f,in-slot:true);s("figures")}
+      if part=="Complete manuscript"{s("figures")}else{show figure.where(kind:image): f=>figure-notice(f);s("figures")}
     }
-    if has(s("appendix")){
-      pagebreak(weak:true)
-      let a=s("appendix")
-      let children=a.fields().at("children",default:(a,))
-      if not children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1){heading(numbering:none)[Appendix]}
-      counter(heading).update(0)
-      counter(figure.where(kind:image)).update(0)
-      counter(figure.where(kind:table)).update(0)
-      counter(math.equation).update(0)
-      set heading(numbering:"A.1",supplement:[Appendix])
-      show figure.where(kind:image):set figure(numbering:n=>[#numbering("A",calc.max(1,counter(heading).get().first())).#n])
-      show figure.where(kind:table):set figure(numbering:n=>[#numbering("A",calc.max(1,counter(heading).get().first())).#n])
-      set math.equation(numbering:n=>[(#numbering("A",calc.max(1,counter(heading).get().first())).#n)])
-      show heading.where(level:1):h=>{
-        counter(figure.where(kind:image)).update(0)
-        counter(figure.where(kind:table)).update(0)
-        counter(math.equation).update(0)
-        h
-      }
-      show figure.where(kind:image):f=>if part=="Blinded main manuscript"{figure-notice(f)}else{f}
-      a
-    }
+    appendix()
     if has(s("supplementary")){
       if part=="Complete manuscript"{
         pagebreak(weak:true)
@@ -216,8 +212,23 @@
   }
   if part=="Separate figures"{
     set page(numbering:none)
-    show figure.where(kind:image):f=>{pagebreak(weak:true);f.body}
-    s("figures")
+    {
+      show figure:f=>if f.kind==image{art-record(f)}
+      show selector(text).or(raw).or(quote).or(heading).or(ref).or(table).or(math.equation):none
+      show selector(list).or(enum).or(parbreak):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+      pdf.artifact({s("body");s("tables");s("figures");appendix()})
+    }
+    context{
+      for (i,p) in query(<art-file>).map(m=>m.value).enumerate(){
+        if i>0{pagebreak(weak:true)}
+        align(center,p.body)
+        block(width:100%,above:6pt,[Fig. #p.n. #p.title])
+        if p.translated!=none{p.translated;parbreak()}
+        if p.note!=none{p.note;parbreak()}
+        p.footnotes
+      }
+    }
   }
   if part=="Supplementary material"{
     if has(m("title")){block(strong(m("title")))}

@@ -93,10 +93,15 @@
       block(width: 100%, above: lead, below: lead, align(center, [#[Insert] #f.supplement #numbering(f.numbering, n) #[here.]]))
     }
   }
+  let record-raw(t,external:false)=context{
+    pdf.artifact([#metadata((kind:table,raw:true,body:t,external:external,target:none))<botany-art>])
+    if mode=="main" and not external{pdf.artifact(block(width:100%,above:lead,below:lead,align(center,[Insert unnumbered table here. See Separate tables.])))}
+  }
   let artwork() = context {
     for (index,i) in query(<botany-art>).map(x => x.value).filter(x=>mode=="complete" or mode=="tables" and x.kind==table or mode=="figures" and x.kind==image).enumerate() {
       if index>0 or mode=="complete" { pagebreak(weak: true) }
       set par(first-line-indent: 0pt, leading: lead, spacing: lead, justify: false)
+      if i.at("raw",default:false){i.body;continue}
       let cap = block(width: 100%, above: 6pt, below: 6pt, sticky: i.kind == table)[#strong[#i.supplement #numbering(i.numbering, i.n).] #if i.title != none { i.title }]
       if i.kind == table { cap; i.body } else { i.body; cap }
       if i.translated != none { block(i.translated) }
@@ -117,7 +122,7 @@
     let groups = c.at("children", default: (c,)).fold(([],), (acc, el) => {
       if el.func() == parbreak { acc + ([],) } else { acc.slice(0,-1) + (acc.last() + el,) }
     }).filter(has)
-    let marker(i) = block(width: 100%, above: lead, below: lead, align(center, [#[Insert] #i.supplement #numbering(i.numbering, i.n) #[here.]]))
+    let marker(i) = block(width: 100%, above: lead, below: lead, align(center, if i.at("raw",default:false){[Insert unnumbered table here. See Separate tables.]}else{[#[Insert] #i.supplement #numbering(i.numbering, i.n) #[here.]]}))
     let result = []
     for paragraph in groups {
       result += paragraph + parbreak()
@@ -142,6 +147,7 @@
   let capture-files()={
     show figure.where(kind:image):f=>record(f,external:true)
     show figure.where(kind:table):f=>record(f,external:true)
+    show table:t=>record-raw(t,external:true)
     s("tables")
     s("figures")
   }
@@ -150,6 +156,7 @@
     if items.len()>0 {
       heading([Table and Figure Captions])
       for i in items {
+        if i.at("raw",default:false){continue}
         block(width:100%,above:lead,below:lead)[#strong[#i.supplement #numbering(i.numbering,i.n):] #if i.title!=none { i.title }]
         if i.translated!=none { block(i.translated) }
         if i.note!=none { block(i.note) }
@@ -168,9 +175,10 @@
       show footnote:f=>context { pdf.artifact([#metadata(f.location())<botany-hidden-note>]) }
       show figure.where(kind:image):record
       show figure.where(kind:table):record
-      narrative()
-      capture-files()
+      show table:record-raw
+      pdf.artifact([#s("body") #s("tables") #s("figures")])
     }
+    counter(footnote).update(0)
     artwork()
   } else {
     title-page()
@@ -179,6 +187,7 @@
     {
       show figure.where(kind:image):record
       show figure.where(kind:table):record
+      show table:record-raw
       narrative()
     }
     declarations()

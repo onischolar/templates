@@ -37,6 +37,7 @@
   show table.cell: set par(first-line-indent: 0pt, leading: 6pt, spacing: 6pt)
   set math.equation(numbering: "(1)")
   show footnote.entry: set text(size: 10pt)
+  set footnote.entry(separator:none) if mode in ("figures-file","tables-file","legend-file")
   show footnote.entry: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
   let section(k, title, fresh: false) = {
     if has(s(k)) {
@@ -120,78 +121,106 @@
     section("supplementary", [Supporting information])
     section("supplementary-references", [Supplementary references])
   }
-  let image-legend(f) = context {
-    let p = oni-parts(f)
-    if p == none { [Image supplied separately. Choose Export mode → Full preview to view it.] }
-    else {
-      block(width: 100%, above: 8pt, below: 8pt, {
-        set align(left)
-        if p.number != none { p.number; [. ] }
-        if p.title != none { p.title } else { [Image supplied separately] }
-        if p.note != none { parbreak(); p.note }
-        
-        parbreak()
-        text(style: "italic", [Original image is supplied separately. Choose Export mode → Full preview to view it.])
-      })
+
+  let combined()={print-body();s("tables");s("figures")}
+  let mark-art(f)=context{
+    let p=oni-parts(f)
+    if p==none{return f}
+    let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+    pdf.artifact([#metadata((kind:f.kind,number:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<journal-artwork>])
+    if mode in ("manuscript","complete"){
+      block(width:100%,above:8pt,below:8pt,align(left,if f.kind==image{[Figure #n is supplied separately. Choose Figure proof and Figure captions file.]}else{[Table #n is supplied separately. Choose Tables file.]}))
     }
   }
-  if mode == "supplement" {
-    title-line()
-    if supplied { supplement-content() }
-    else {
-      if has(s("body")) { s("body"); parbreak() }
-      section("tables", [Tables])
-      section("figures", [Figures])
-    }
-    refs(header: not has(s("supplementary-references")))
-  } else if mode == "figures-file" {
-    section("figures", [Figures])
-  } else if mode == "tables-file" {
-    section("tables", [Tables])
-  } else if mode == "highlights-file" {
-    section("highlights", [Highlights])
-  } else if mode == "graphical-abstract-file" {
-    show figure.where(kind: image): set figure(numbering: none)
-    section("graphical-abstract", [Graphical abstract])
-  } else if mode == "legend-file" {
-    section("figure-legends", [Figure legends])
-  } else {
-    title-page()
-    if ("abstract", "abstract-objective", "abstract-methods", "abstract-results", "abstract-conclusions").any(k => has(s(k))) or meta.keywords_list.len() > 0 {
-      parbreak()
-      print-abstract()
-    }
-    if ("body", "introduction", "methods", "results", "discussion", "conclusions", "acknowledgements", "funding", "ethics", "competing-interests", "data-availability", "author-contributions", "ai-disclosure").any(k => has(s(k))) {
-      parbreak()
-      if mode == "manuscript" {
-        show figure.where(kind: image): set figure(alt: "Caption for image supplied separately.")
-        show figure.where(kind: image): f => image-legend(f)
-        show table: t => [#metadata("body")<ijid-bare-table>]
-        show figure.where(kind: table): t => [Table not included in the main manuscript. Move it into the Tables slot and choose Export mode → Tables file, or choose Full preview to review the original table.]
-        print-body()
-      } else { print-body() }
-    }
-    if mode == "manuscript" {
-      context {
-        let n = query(<ijid-bare-table>).len()
-        if n > 0 { block(width: 100%, above: 8pt, [#n untitled #if n == 1 [table is] else [tables are] not included. Move to Tables slot and export Tables file, or use Full preview.]) }
+  let capture(content,source-only:false)={
+    show figure.where(kind:image).or(figure.where(kind:table)): f=>mark-art(f)
+    show table:t=>pdf.artifact([
+      #metadata((kind:table,number:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<journal-artwork>
+      #if not source-only{block(width:100%,above:8pt,align(left,[Unnumbered table is supplied separately. Choose Tables file.]))}
+    ])
+    if source-only{
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<journal-source-note>])}
+      pdf.artifact(content)
+    }else{content}
+  }
+  show footnote.entry:e=>context if not query(<journal-table-note>).any(m=>m.value.loc==e.note.location()) and not query(<journal-inline-note>).any(m=>m.value==e.note.location()) and not query(<journal-source-note>).any(m=>m.value==e.note.location()){e}
+  let replay(kind,legend:false,proof:false)=context{
+    let items=query(<journal-artwork>).map(m=>m.value).filter(x=>x.kind==kind)
+    for (i,item) in items.enumerate(){
+      if not legend and (kind==table or proof) and (i>0 or mode in ("manuscript","complete")){pagebreak(weak:true)}
+      let label=if item.number==none{none}else{[#item.supplement #item.number. ]}
+      let cap=block(width:100%,sticky:kind==table,above:8pt,below:5pt,align(left,[#label#if item.title!=none{item.title}]))
+      if kind==table{
+        cap
+        if item.translated!=none{block(width:100%,sticky:true,below:4pt,item.translated)}
+        counter("journal-table-note").update(0)
+        context{
+          {show footnote:f=>{
+            counter("journal-table-note").step()
+            context{let mark=numbering("a",counter("journal-table-note").get().first())
+              [#super(mark)#metadata((table:i,mark:mark,loc:f.location(),body:f.body))<journal-table-note>]}
+          };item.body}
+          if item.note!=none{block(width:100%,above:5pt,item.note)}
+          context for entry in query(<journal-table-note>).filter(m=>m.value.table==i){
+            block(width:100%,above:4pt,[#super(entry.value.mark) #entry.value.body])
+          }
+        }
+        item.footnotes
+      }else if legend{
+        cap
+        if item.translated!=none{parbreak();item.translated}
+        if item.note!=none{parbreak();item.note}
+        
+        item.footnotes;parbreak()
+      }else{
+        if proof and label!=none{block(width:100%,sticky:true,below:5pt,label)}
+        align(center,item.body)
       }
     }
-    refs(fresh: true)
-    if mode == "manuscript" {
-      if has(s("tables")) { block(width: 100%, above: 8pt, [Tables are uploaded as separate source files. Choose Export mode → Tables file.]) }
-      if has(s("figure-legends")) { block(width: 100%, above: 8pt, [Figure captions are supplied separately. Choose Export mode → Figure captions file.]) }
-      if has(s("figures")) { block(width: 100%, above: 8pt, [Artwork files are supplied separately. Choose Export mode → Figure proof.]) }
-      if has(s("highlights")) { block(width: 100%, above: 8pt, [Highlights are submitted separately. Choose Export mode → Highlights file.]) }
-      if has(s("graphical-abstract")) { block(width: 100%, above: 8pt, [Graphical abstract is submitted separately. Choose Export mode → Graphical abstract.]) }
-      if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For an independently numbered reference list, create a separate supplement manuscript.]) }
-    } else {
-      section("tables", [Tables], fresh: true)
-      section("figure-legends", [Figure legends], fresh: true)
-      section("figures", [Figures], fresh: true)
-      if supplied { pagebreak(weak: true); supplement-content() }
-      section("highlights", [Highlights], fresh: true)
-      { show figure.where(kind: image): set figure(numbering: none); section("graphical-abstract", [Graphical abstract], fresh: true) }
+  }
+  let legends()=context{
+    if query(<journal-artwork>).any(m=>m.value.kind==image) or has(s("figure-legends")){
+      if mode!="legend-file"{pagebreak(weak:true)}
+      heading(numbering:none,[Figure legends])
+      replay(image,legend:true)
+      parbreak();s("figure-legends");parbreak()
+    }
+  }
+
+  if mode=="supplement"{
+    title-line()
+    if supplied{supplement-content()}
+    else{if has(s("body")){s("body");parbreak()};section("tables",[Tables]);section("figures",[Figures])}
+    refs(header:not has(s("supplementary-references")))
+  }
+  else if mode in ("figures-file","tables-file","legend-file"){
+    capture(combined(),source-only:true)
+    if mode=="figures-file"{replay(image,proof:true)}
+    else if mode=="tables-file"{replay(table,proof:true)}
+    else{legends()}
+  }
+  else if mode=="highlights-file"{section("highlights",[Highlights])}
+  else if mode=="graphical-abstract-file"{show figure.where(kind:image):set figure(numbering:none);section("graphical-abstract",[Graphical abstract])}
+  else{
+    title-page()
+    if ("abstract","abstract-objective","abstract-methods","abstract-results","abstract-conclusions").any(k=>has(s(k))) or meta.keywords_list.len()>0{parbreak();print-abstract()}
+    capture(combined())
+    refs(fresh:true)
+    if mode=="manuscript"{
+      context if query(<journal-artwork>).any(m=>m.value.kind==table){block(width:100%,above:8pt,[Tables are supplied separately. Choose Tables file.])}
+      context if query(<journal-artwork>).any(m=>m.value.kind==image) or has(s("figure-legends")){block(width:100%,above:8pt,[Figure captions and original figures are supplied separately. Choose Figure captions file and Figure proof.])}
+      if has(s("highlights")){block(width:100%,above:8pt,[Highlights are submitted separately. Choose Highlights file.])}
+      if has(s("graphical-abstract")){block(width:100%,above:8pt,[Graphical abstract is submitted separately. Choose Graphical abstract.])}
+      if supplied{block(width:100%,above:10pt,[Supporting information is submitted separately. Choose Supplementary material. For an independently numbered reference list, create a separate supplement manuscript.])}
+    }
+    else{
+      replay(table)
+      legends()
+      replay(image,proof:true)
+      if supplied{pagebreak(weak:true);supplement-content()}
+      section("highlights",[Highlights],fresh:true)
+      {show figure.where(kind:image):set figure(numbering:none);section("graphical-abstract",[Graphical abstract],fresh:true)}
     }
   }
 }

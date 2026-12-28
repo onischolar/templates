@@ -1,0 +1,55 @@
+{
+  "id": "gsa-connects-research-abstract",
+  "name": {
+    "zh": "美国地质学会（GSA Connects）研究摘要",
+    "en": "Geological Society of America (GSA Connects) Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国地质学会 Connects 年会在线研究摘要核对稿。",
+    "en": "Research abstract checking copy for the Geological Society of America Connects annual meeting."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "the-geological-society-of-america",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "GSA Today June 2026: Abstract Information",
+    "url": "https://rock.geosociety.org/net/gsatoday/archive/36/6/pdf/i1052-5173-36-6.pdf#page=12"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "会议分场",
+        "en": "Session"
+      },
+      "description": "Session code and title in the submission form."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告类型",
+        "en": "Presentation"
+      },
+      "description": "For example, oral or poster."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

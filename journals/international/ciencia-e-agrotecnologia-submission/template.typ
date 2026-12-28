@@ -101,18 +101,19 @@
   }
   let record(f, external: false) = context {
     let p = oni-parts(f)
-    if p == none { return f }
-    let n = f.counter.at(f.location()).first()
-    pdf.artifact([#metadata((kind: f.kind, n: n, external: external, target: f.at("label", default: none), numbering: f.numbering, supplement: f.supplement, body: p.body, title: p.title, translated: p.translated, note: p.note, footnotes: p.footnotes))<agrotech-art>])
+    let n = if f.numbering==none{none}else{f.counter.at(f.location()).first()}
+    pdf.artifact([#metadata((kind: f.kind, n: n, external: external, target: f.at("label", default: none), numbering: f.numbering, supplement: f.supplement, body: if p==none{f.body}else{p.body}, title: if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title}, translated: if p==none{none}else{p.translated}, note: if p==none{none}else{p.note}, footnotes: if p==none{none}else{p.footnotes}))<agrotech-art>])
     if mode != "artwork" and not external {
       block(width: 100%, above: lead, below: lead, align(center, [#[Insert] #f.supplement #numbering(f.numbering, n) #[here.]]))
     }
   }
   let artwork() = context {
-    for i in query(<agrotech-art>).map(x => x.value) {
-      pagebreak(weak: true)
+    let items=query(<agrotech-art>).map(x=>x.value)
+    if items.len()==0{ [No figures or tables are present in this manuscript.] }
+    for (j,i) in items.enumerate() {
+      if j>0 { pagebreak(weak: true) }
       set par(first-line-indent: 0pt, leading: lead, spacing: lead, justify: false)
-      let cap = block(width: 100%, above: 6pt, below: 6pt, sticky: i.kind == table)[#strong[#i.supplement #numbering(i.numbering, i.n).] #if i.title != none { i.title }]
+      let cap = if i.n!=none or i.title!=none { block(width: 100%, above: 6pt, below: 6pt, sticky: i.kind == table)[#if i.n!=none{strong([#i.supplement #numbering(i.numbering,i.n). ])}#i.title] }
       if i.kind == table { cap; i.body } else { i.body; cap }
       if i.translated != none { block(i.translated) }
       if i.note != none { block(i.note) }
@@ -124,12 +125,13 @@
     if named { title-page(); section("cover-letter",[Cover letter]); for a in authors { v(18pt); line(length:55%); block(a.name) } }
   } else if mode=="artwork" {
     {
-      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak): _=>[]
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
       show footnote:f=>context { pdf.artifact([#metadata(f.location())<agrotech-hidden-note>]) }
       show figure.where(kind:image): record
       show figure.where(kind:table): record
-      put-inline(s("body"))
-      appendix()
+      show table:t=>pdf.artifact([#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:none))<agrotech-art>])
+      show image:t=>pdf.artifact([#metadata((kind:image,n:none,body:t,title:none,translated:none,note:none,footnotes:none))<agrotech-art>])
+      pdf.artifact({ abstracts(); put-inline(s("body")); appendix() })
     }
     artwork()
   } else {

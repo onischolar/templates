@@ -1,0 +1,64 @@
+{
+  "id": "acs-national-meeting-research-abstract",
+  "name": {
+    "zh": "美国化学会（ACS）春季及秋季全国会议研究摘要",
+    "en": "ACS Spring and Fall National Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国化学会春季、秋季全国会议的 MAPS 在线投稿研究摘要核对稿。",
+    "en": "Research abstract checking copy for the ACS Spring and Fall National Meetings MAPS submission form."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/acs-national-meeting-research-abstract/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ACS Meeting Abstracts Programming System Abstract FAQ",
+    "url": "https://www.acs.org/events/programming-resources/faqs.html"
+  },
+  "params": {
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告方式",
+        "en": "Presentation type"
+      },
+      "description": "Enter the presentation type selected in MAPS."
+    },
+    "symposium": {
+      "type": "string",
+      "label": {
+        "zh": "专题会议",
+        "en": "Symposium"
+      },
+      "description": "Symposium selected in MAPS.",
+      "setup": true
+    },
+    "division": {
+      "type": "string",
+      "label": {
+        "zh": "学科分会",
+        "en": "Division"
+      },
+      "description": "Division or programme area selected in MAPS."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

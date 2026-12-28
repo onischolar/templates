@@ -1,6 +1,5 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let s(k) = slots.at(k, default: none)
@@ -8,6 +7,7 @@
   let has(v) = v not in (none, "", [], [ ], ())
   let present(k) = has(s(k))
   let mode = g("document_part", d: "manuscript")
+  set footnote.entry(separator:none) if mode=="figures"
   let named = not meta.is_blind and mode in ("manuscript", "title", "review-copy")
   let people = if named {meta.authors} else {()}
   let lead = if g("line_spacing", d: "double") == "double" {15.6pt} else {8.7pt}
@@ -35,7 +35,6 @@
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 3pt, spacing: 3pt)
   show: oni-figures
-
   let section(label, k) = if present(k) {
     heading(numbering: none, label)
     s(k)
@@ -117,9 +116,56 @@
       }
     }
   }
+  let art-record(f)=context {
+    let p=oni-parts(f)
+    let n=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
+    let cap=if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title}
+    let body=if p==none{f.body}else{p.body}
+    let label=if n==none{none}else{[#f.supplement #n]}
+    let translated=if p==none{none}else{p.translated}
+    let note=if p==none{none}else{p.note}
+    let footnotes=if p==none{none}else{p.footnotes}
+    pdf.artifact([#metadata((kind:f.kind,body:body,label:label,title:cap,translated:translated,note:note,footnotes:footnotes))<art-file>])
+  }
+  let raw-record(t)=pdf.artifact([#metadata((kind:table,body:t,label:none,title:none,translated:none,note:none,footnotes:none))<art-file>])
+  let art-source(content,both:false)={
+    show figure:f=>if f.kind==image or (both and f.kind==table){art-record(f)}
+    show table:t=>if both{raw-record(t)}
+    show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation):none
+    show selector(list).or(enum).or(parbreak):none
+    show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+    pdf.artifact(content)
+  }
+  show footnote.entry:f=>context{if not query(<source-note>).any(m=>m.value==f.note.location()){f}}
+  let art-replay()=context {
+    for (i,p) in query(<art-file>).map(m=>m.value).enumerate(){
+      if i>0{pagebreak(weak:true)}
+      let caption=block(width:100%,sticky:p.kind==table,{
+        set par(first-line-indent:0pt)
+        if p.label!=none{[#p.label. ]}
+        if p.title!=none{p.title}
+        if p.translated!=none{parbreak();p.translated}
+      })
+      if p.kind==table{
+        caption
+        p.body
+      }else{
+        align(center,p.body)
+        caption
+      }
+      if p.note!=none{block(width:100%,above:4pt,p.note)}
+      p.footnotes
+    }
+  }
   if mode == "title" {title(); if has(g("short_title")){block([Running title: #g("short_title")])}; identity(); if named{declarations()}}
   else if mode == "supplement" {title(t:[Supplementary material]); title(); s("supplement"); appendix(); if present("supplement") or present("appendix"){refs()}}
-  else if mode == "figures" {title(t:[Figures and tables]); title(); s("figures"); s("tables")}
+  else if mode == "figures" {
+    title(t:[Figures and tables])
+    title()
+    set footnote.entry(separator:none)
+    art-source({main-body();s("figures");s("tables")},both:true)
+    art-replay()
+  }
   else {
     title()
     if has(g("short_title")) {block(width:100%,[Running title: #g("short_title")])}

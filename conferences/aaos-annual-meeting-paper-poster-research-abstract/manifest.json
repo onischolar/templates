@@ -28,5 +28,30 @@
     "tables"
   ],
   "requires": "0.18.4",
-  "class": "article"
+  "class": "article",
+  "params": {
+    "reference_export": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Complete review includes the full reference list. Submission abstract retains the conference abstract format.",
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "submission"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "submission": {
+          "zh": "投稿摘要",
+          "en": "Submission abstract"
+        }
+      }
+    }
+  }
 }

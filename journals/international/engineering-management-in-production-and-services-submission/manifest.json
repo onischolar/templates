@@ -1,0 +1,130 @@
+{
+  "id": "engineering-management-in-production-and-services-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/engineering-management-in-production-and-services-submission/journal.csl",
+  "name": {
+    "zh": "《生产与服务工程管理》投稿论文",
+    "en": "Engineering Management in Production and Services — Submission"
+  },
+  "description": {
+    "zh": "适用于 Engineering Management in Production and Services（生产与服务工程管理）期刊的论文投稿。审核时使用匿名主稿，并可单独导出AI使用声明。",
+    "en": "For Engineering Management in Production and Services manuscripts. Enable anonymity for review; an AI usage declaration can be exported separately."
+  },
+  "reference": {
+    "label": "Engineering Management in Production and Services — Model Form",
+    "url": "https://reference-global.com/download/document/journal/EMJ/Model_Form.pdf"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the manuscript or separate AI usage declaration.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "ai-declaration"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "ai-declaration": {
+          "zh": "AI使用声明",
+          "en": "AI declaration"
+        }
+      }
+    },
+    "ai_language": {
+      "type": "boolean",
+      "label": {
+        "zh": "语言检查",
+        "en": "Language check"
+      },
+      "description": "Select if AI was used for this purpose.",
+      "default": false,
+      "setup": false
+    },
+    "ai_editing": {
+      "type": "boolean",
+      "label": {
+        "zh": "编辑排版",
+        "en": "Editing and formatting"
+      },
+      "description": "Select if AI was used for this purpose.",
+      "default": false,
+      "setup": false
+    },
+    "ai_figures": {
+      "type": "boolean",
+      "label": {
+        "zh": "图形生成",
+        "en": "Figure generation"
+      },
+      "description": "Select if AI was used for this purpose.",
+      "default": false,
+      "setup": false
+    },
+    "ai_other": {
+      "type": "string",
+      "label": {
+        "zh": "其他用途",
+        "en": "Other AI use"
+      },
+      "description": "Describe any other use of AI in manuscript preparation.",
+      "default": "",
+      "setup": false
+    },
+    "signature_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Date for the corresponding author’s signature.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-methodology",
+    "abstract-results",
+    "abstract-contribution",
+    "abstract-implications",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ai-declaration",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "ai_language",
+      "ai_editing",
+      "ai_figures",
+      "ai_other",
+      "signature_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ai-declaration"
+    ]
+  }
+}

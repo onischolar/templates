@@ -1,6 +1,5 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   show: oni-figures
@@ -128,29 +127,52 @@
       section("credit", [CRediT authorship contribution statement])
     }
   }
-  if mode == "title-page" {
-    title-details()
-  } else if mode == "figures-file" {
-    section("figures", [Figures])
-    section("figure-legends", [Figure legends])
-  } else {
-    if named {
-      title-details()
-      if ("abstract", "abstract-background", "abstract-objective", "abstract-methods", "abstract-results", "body", "bibliography").any(k => has(s(k))) {
-        pagebreak(weak: true)
+  let collect-image(f) = context {
+    let p = oni-parts(f)
+    let n = if f.numbering == none { none } else { numbering(f.numbering, ..f.counter.at(f.location())) }
+    pdf.artifact([#metadata((
+      n: n,
+      supplement: f.supplement,
+      body: if p == none { f.body } else { p.body },
+      title: if p == none { if f.caption == none { none } else { f.caption.body } } else { p.title },
+      translated: if p == none { none } else { p.translated },
+      note: if p == none { none } else { p.note },
+      footnotes: if p == none { none } else { p.footnotes },
+    ))<proof-image>])
+  }
+  let capture-images(content) = {
+    show figure.where(kind: image): collect-image
+    show image: it => pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-image>])
+    show figure.where(kind: table).or(table): none
+    show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+    show footnote: f => context { pdf.artifact([#metadata(f.location())<proof-source-note>]) }
+    pdf.artifact(content)
+  }
+  set footnote.entry(separator: none) if mode == "figures-file"
+  show footnote.entry: e => context if mode != "figures-file" or not query(<proof-source-note>).any(m => m.value == e.note.location()) { e }
+  let replay-images() = context {
+    let items = query(<proof-image>).map(m => m.value)
+    if items.len() > 0 { heading(numbering: none)[Figures] }
+    for item in items {
+      align(center, item.body)
+      if item.n != none or item.title != none {
+        block(width: 100%, above: 5pt, below: 5pt, [
+          #if item.n != none { [#item.supplement #item.n. ] }
+          #item.title
+        ])
       }
+      if item.translated != none { block(width: 100%, item.translated) }
+      if item.note != none { block(width: 100%, item.note) }
+      item.footnotes
+      parbreak()
     }
-    if mode != "complete" or not named or ("abstract", "abstract-background", "abstract-objective", "abstract-methods", "abstract-results", "body", "bibliography").any(k => has(s(k))) { title-line() }
-    print-abstract()
-  section("introduction", [Introduction], number: "1.1")
-  section("methods", [Methods], number: "1.1")
-  section("results", [Results], number: "1.1")
-  if has(s("body")) { s("body"); parbreak() }
-  section("discussion", [Discussion], number: "1.1")
-  section("conclusions", [Conclusions], number: "1.1")
-  section(if not meta.is_blind {"ethics"} else {"anonymous-ethics"}, [Ethics approval])
-  section("data-availability", [Data availability])
-  section("ai-disclosure", [Declaration of generative AI and AI-assisted technologies])
+    if items.len() == 0 and not has(s("figure-legends")) { [No figures are present in the manuscript. Tables remain in the manuscript.] }
+  }
+  let proof-legends() = {
+    show figure.where(kind: image).or(figure.where(kind: table),table,image): none
+    section("figure-legends", [Figure legends])
+  }
+  let print-appendix() = {
   if has(s("appendix")) { context {
     let saved-headings = counter(heading).get()
     let saved-images = counter(figure.where(kind: image)).get().first()
@@ -182,6 +204,48 @@
     counter(math.equation).update(saved-equations)
     counter(heading).update(saved-headings)
   } }
+  }
+  let figure-source() = {
+    print-abstract()
+    section("introduction", [Introduction], number: "1.1")
+    section("methods", [Methods], number: "1.1")
+    section("results", [Results], number: "1.1")
+    if has(s("body")) { s("body"); parbreak() }
+    section("discussion", [Discussion], number: "1.1")
+    section("conclusions", [Conclusions], number: "1.1")
+    section(if not meta.is_blind {"ethics"} else {"anonymous-ethics"}, [Ethics approval])
+    section("data-availability", [Data availability])
+    section("ai-disclosure", [Declaration of generative AI and AI-assisted technologies])
+    print-appendix()
+    s("tables")
+    s("figure-legends")
+    s("figures")
+  }
+  if mode == "title-page" {
+    title-details()
+  } else if mode == "figures-file" {
+    capture-images(figure-source())
+    replay-images()
+    proof-legends()
+  } else {
+    if named {
+      title-details()
+      if ("abstract", "abstract-background", "abstract-objective", "abstract-methods", "abstract-results", "body", "bibliography").any(k => has(s(k))) {
+        pagebreak(weak: true)
+      }
+    }
+    if mode != "complete" or not named or ("abstract", "abstract-background", "abstract-objective", "abstract-methods", "abstract-results", "body", "bibliography").any(k => has(s(k))) { title-line() }
+    print-abstract()
+  section("introduction", [Introduction], number: "1.1")
+  section("methods", [Methods], number: "1.1")
+  section("results", [Results], number: "1.1")
+  if has(s("body")) { s("body"); parbreak() }
+  section("discussion", [Discussion], number: "1.1")
+  section("conclusions", [Conclusions], number: "1.1")
+  section(if not meta.is_blind {"ethics"} else {"anonymous-ethics"}, [Ethics approval])
+  section("data-availability", [Data availability])
+  section("ai-disclosure", [Declaration of generative AI and AI-assisted technologies])
+  print-appendix()
   if has(s("bibliography")) or has(s("bib_manual")) {
     heading(numbering: none)[References]
     if has(s("bibliography")) {

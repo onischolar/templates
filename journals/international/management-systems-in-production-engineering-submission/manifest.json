@@ -1,0 +1,65 @@
+{
+  "id": "management-systems-in-production-engineering-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/management-systems-in-production-engineering-submission/journal.csl",
+  "name": {
+    "zh": "《生产工程管理系统》投稿论文",
+    "en": "Management Systems in Production Engineering — Submission"
+  },
+  "description": {
+    "zh": "适用于 Management Systems in Production Engineering（生产工程管理系统）期刊的研究论文投稿。",
+    "en": "For research manuscripts submitted to Management Systems in Production Engineering."
+  },
+  "reference": {
+    "label": "Management Systems in Production Engineering — Instructions for Authors",
+    "url": "https://sciendo-parsed-data-feed.s3.eu-central-1.amazonaws.com/MSPE/Instructions_for_Authors.pdf"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the manuscript or required separate alt-text submission form.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "alt-text"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "alt-text": {
+          "zh": "替代文字表",
+          "en": "Alt-text form"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

@@ -6,7 +6,7 @@
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
   let has(v)=v not in (none,"",[],[ ],())
-  let mode=meta.at("document_mode",default:"main")
+  let mode=meta.at("document_mode",default:"complete")
   let complete=mode=="complete"
   let named=not meta.is_blind and mode in ("main","complete","title-page","cover-letter","ack-file")
   let authors=if named {meta.authors} else {()}
@@ -170,19 +170,25 @@
       if i==1 {methods-notes()}
       parbreak()
     }
+    let primary-start=false
     for i in range(2) {
-      if indices.at(i)==none and has(s(defs.at(i).at(1))) {heading(level:if i>=4 {2} else {1},defs.at(i).first());content-of(i)}
+      if indices.at(i)==none and has(s(defs.at(i).at(1))) {heading(level:1,defs.at(i).first());primary-start=true;content-of(i)}
     }
     for (i,el) in parts.enumerate() {
       if el.func()==heading and el.depth==1 and i in indices {
         let n=indices.position(v=>v==i)
-        if n>=4 and not discussion-present and not discussion-added {heading[Discussion];discussion-added=true}
+        if n>=4 and not discussion-present and not discussion-added {heading[Discussion];discussion-added=true;primary-start=true}
+        if n < 4 {primary-start=true}
         let update=heading(level:if n>=4 {2}else{1},numbering:none,defs.at(n).first())
         if el.fields().at("label",default:none)!=none {[#update#el.fields().label]} else {update}
       } else if el.func()==heading and el.depth==1 {
+        if not primary-start{heading[Introduction];primary-start=true}
         let update=heading(level:2,numbering:none,el.body)
         if el.fields().at("label",default:none)!=none {[#update#el.fields().label]} else {update}
-      } else {el}
+      } else {
+        if el.func()==heading and not primary-start{heading[Introduction];primary-start=true}
+        el
+      }
       if i in indices {content-of(indices.position(v=>v==i))}
     }
     if indices.at(1)==none and not has(s("methods")) {methods-notes()}

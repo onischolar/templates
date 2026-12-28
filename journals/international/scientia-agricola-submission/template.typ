@@ -65,10 +65,15 @@
       block(width: 100%, above: lead, below: lead, align(center, [#[Insert] #f.supplement #numbering(f.numbering, n) #[here.]]))
     }
   }
+  let record-raw(t,external:false)=context{
+    pdf.artifact([#metadata((kind:table,raw:true,body:t,external:external,target:none))<cropstudy-art>])
+    if mode!="artwork" and not external{pdf.artifact(block(width:100%,above:lead,below:lead,align(center,[Insert unnumbered table here. See tables at the end.])))}
+  }
   let artwork() = context {
-    for i in query(<cropstudy-art>).map(x => x.value) {
-      pagebreak(weak: true)
+    for (j,i) in query(<cropstudy-art>).map(x => x.value).enumerate() {
+      if j>0 or mode!="artwork"{pagebreak(weak:true)}
       set par(first-line-indent: 0pt, leading: lead, spacing: lead, justify: false)
+      if i.at("raw",default:false){i.body;continue}
       let cap = block(width: 100%, above: 6pt, below: 6pt, sticky: i.kind == table)[#strong[#i.supplement #numbering(i.numbering, i.n).] #if i.title != none { i.title }]
       if i.kind == table { cap; i.body } else { i.body; cap }
       if i.translated != none { block(i.translated) }
@@ -89,7 +94,7 @@
     let groups = c.at("children", default: (c,)).fold(([],), (acc, el) => {
       if el.func() == parbreak { acc + ([],) } else { acc.slice(0,-1) + (acc.last() + el,) }
     }).filter(has)
-    let marker(i) = block(width: 100%, above: lead, below: lead, align(center, [#[Insert] #i.supplement #numbering(i.numbering, i.n) #[here.]]))
+    let marker(i) = block(width: 100%, above: lead, below: lead, align(center, if i.at("raw",default:false){[Insert unnumbered table here. See tables at the end.]}else{[#[Insert] #i.supplement #numbering(i.numbering, i.n) #[here.]]}))
     let result = []
     for paragraph in groups {
       result += paragraph + parbreak()
@@ -131,6 +136,7 @@
     heading([References])
     render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead,hanging-indent:0pt)
   }
+  set footnote.entry(separator:none) if mode=="artwork"
   show footnote.entry: e=>context { if not query(<cropstudy-hidden-note>).any(x=>x.value==e.note.location()) { e } }
   if mode == "cover-letter" { if named { cover(); section("cover-letter",[Cover letter]) } }
   else if mode == "highlights" { block(strong(meta.title)); section("highlights",[Highlights]) }
@@ -140,10 +146,10 @@
       show footnote: f=>context { pdf.artifact([#metadata(f.location())<cropstudy-hidden-note>]) }
       show figure.where(kind:image): record
       show figure.where(kind:table): record
-      article()
-      s("tables")
-      s("figures")
+      show table:record-raw
+      pdf.artifact([#s("body") #s("appendix") #s("tables") #s("figures")])
     }
+    counter(footnote).update(0)
     artwork()
   } else {
     cover()
@@ -152,6 +158,7 @@
     {
       show figure.where(kind:image): record
       show figure.where(kind:table): record
+      show table:record-raw
       article()
     }
     declarations()
@@ -159,6 +166,7 @@
     {
       show figure.where(kind:image): f=>record(f,external:true)
       show figure.where(kind:table): f=>record(f,external:true)
+      show table:t=>record-raw(t,external:true)
       s("tables")
       s("figures")
     }

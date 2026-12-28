@@ -26,6 +26,7 @@
   let filled(x) = x not in (none, "", [], [ ])
   let has(k) = filled(s(k))
   let mode = g("document_mode", d: "review-copy")
+  set footnote.entry(separator:none) if mode in ("figures-file","tables-file","legends-file")
   let supp = mode == "supplement"
   let main = mode in ("submission","anonymous-main")
   let named = not meta.is_blind and true
@@ -106,13 +107,24 @@
     if p==none{return f}
     let n=fnum(f)
     pdf.artifact([#metadata((origin:f.location(),kind:f.kind,n:n,numbering:f.numbering,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<journal-deferred>])
-    if f.kind == image {
+    if main and f.kind == image {
       block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [#f.supplement #numbering(f.numbering,n): Not included in this submission — Export file → Separate figures or upload the original image file.]))
     }
   }
+  let record-table(t)=pdf.artifact([#metadata((kind:table,body:t,n:none))<journal-deferred>])
+  let source(content,k)={
+    set footnote.entry(separator:none)
+    show figure:f=>if f.kind==k{record(f)}
+    show table:t=>if k==table{record-table(t)}
+    show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation):none
+    show selector(list).or(enum).or(parbreak):none
+    show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+    pdf.artifact(content)
+  }
+  show footnote.entry:f=>context{if not query(<source-note>).any(m=>m.value==f.note.location()){f}}
   show ref:r=>context {
     let x=r.element
-    if x!=none and x.func()==figure and x.kind in (image,table) and query(<journal-deferred>).any(m=>m.value.origin==x.location()){
+    if x!=none and x.func()==figure and x.kind in (image,table) and query(<journal-deferred>).any(m=>m.value.at("origin",default:none)==x.location()){
       let name=if r.supplement==auto{x.supplement}else{r.supplement}
       link(dest(x.kind,fnum(x)),[#if name!=none{[#name ]}#numbering(x.numbering,fnum(x))])
     }else{r}
@@ -123,8 +135,9 @@
       heading(numbering:none)[Figure legends]
       if has("figure-legends"){s("figure-legends");parbreak()}
     }
-    for x in items{
-      if k==table or images {pagebreak(weak:true)}
+    for (i,x) in items.enumerate(){
+      if (k==table or images) and (main or i>0){pagebreak(weak:true)}
+      if x.n==none{x.body;continue}
       let cap=[#strong[#x.supplement #numbering(x.numbering,x.n).] #if x.title!=none{x.title}]
       pdf.artifact([#metadata(none)#dest(k,x.n)])
       if k==table{
@@ -157,11 +170,8 @@
       }
       if named{field([Correspondence:],s("correspondence"))}
       if named{field([Correspondence address:],g("correspondence_address"))}
-
-      
       if named{field([Equal contribution:],s("equal-contribution"))}
       if named{field([Author note:],s("author-note"))}
-      
     }
     if named{field([Present address:],g("present_address"))}
     if meta.keywords_list.len()>0{field([Keywords:],meta.keywords_list.join(", "))}
@@ -169,7 +179,6 @@
   let abstract()={
     if has("abstract"){section("Abstract","abstract")}
     // Journal guidelines do not require a printed keyword line.
-    
   }
   let print-references()={
     if has("bibliography") or has("bib_manual"){
@@ -178,18 +187,23 @@
       else{s("bib_manual")}
     }
   }
+  let manuscript-body()={
+    body-section("Introduction","introduction")
+    body-section("Results","results")
+    print-body()
+    body-section("Discussion","discussion")
+    body-section("Experimental procedures","methods")
+  }
   if mode=="cover-letter"{
     if named{
       title-page()
       section("Cover letter","cover-letter")
       section("Conflict of interest","competing-interests")
     }
-  }else if mode=="figures-file"{
-    section("Figures","figures")
-  }else if mode=="tables-file"{
-    section("Tables","tables")
-  }else if mode=="legends-file"{
-    section("Figure legends","figure-legends")
+  }else if mode in ("figures-file","tables-file","legends-file"){
+    let k=if mode=="tables-file"{table}else{image}
+    source({manuscript-body();s("tables");s("figures")},k)
+    deferred(k,images:mode=="figures-file")
   }else if mode=="title-page"{
     title-page()
   }else if mode=="supplement"{
@@ -206,11 +220,8 @@
       show figure.where(kind:table):set figure(alt:"Table after the references.") if main
       show figure.where(kind:image):it=>if main{record(it)}else{it}
       show figure.where(kind:table):it=>if main{record(it)}else{it}
-      body-section("Introduction","introduction")
-      body-section("Results","results")
-      print-body()
-      body-section("Discussion","discussion")
-      body-section("Experimental procedures","methods")
+      show table:t=>if main{record-table(t)}else{t}
+      manuscript-body()
       section("Data availability","data-availability")
       section("Supporting information","supporting-statement")
       if named{section("Acknowledgments","acknowledgements");section("Funding and additional information","funding");section("Author contributions","author-contributions")}
@@ -230,8 +241,6 @@
     else if has("supporting-contents") or has("appendix") or has("supporting-information") {
       block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting Information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
     }
-
     if not main and named and has("cover-letter"){pagebreak(weak:true);section("Cover letter","cover-letter")}
-
   }
 }

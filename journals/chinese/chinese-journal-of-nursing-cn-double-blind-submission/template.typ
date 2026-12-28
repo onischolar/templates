@@ -129,36 +129,21 @@
     else{
       let index()=counter(figure.where(kind:f.kind)).at(f.location()).first()
       if t{context{
-        let seq=f.body.at("children",default:())
-        let paired=seq.len()==2 and seq.first().func()==table
-        show block.where(above:.35em):v=>if not paired or v.body.func()==align{v}
-
         let selected=rows("table_rules",index()).map(x=>x.last())
-        show table:tab=>{
-          let head=tab.children.at(0,default:none)
-          let cells=tab.children
-          if head!=none and head.func()==table.header and not cells.any(v=>v.func()==table.hline){
-            let n=head.children.len()
-            let mid=()
-            for (j,c) in cells.slice(1).enumerate(){
-              if calc.rem(j,n)==0{
-                let row-no=str(calc.floor(j/n)+1)
-                if row-no in selected{mid.push(table.hline(stroke:.45pt))}
-              }
-              mid.push(c)
-            }
-            let translated=table.cell(colspan:n,inset:0pt,context if paired and here().page()==f.location().page(){
-              show block.where(above:.35em):v=>if v.body.func()!=align{
-                context plain([Table #index() #v.body],fs:9pt,pitch:14.4pt,font:latin-serif,edge:center)
-              }
-              seq.last()
-            })
-            table(columns:tab.columns,align:tab.align,
-              table.header(translated,table.hline(stroke:.8pt),..head.children,table.hline(stroke:.45pt)),
-              ..mid,table.hline(stroke:.8pt))
-          }else{tab}
+        show table:set table(stroke:(_,y)=>{
+          if y==0{(top:.8pt,bottom:.45pt)}
+          else if str(y) in selected{(top:.45pt)}
+        })
+        let p=oni-parts(f)
+        if p==none{f}else{
+          p.caption
+          if p.translated!=none{
+            block(sticky:true,plain([Table #index() #p.translated],fs:9pt,pitch:14.4pt,font:latin-serif,edge:center))
+          }
+          p.body
+          if p.note!=none{plain(p.note,fs:9pt,pitch:14.4pt)}
+          p.footnotes
         }
-        f
       }}else{
         show figure.caption.where(position:bottom):c=>{
           show block.where(above:.35em):v=>if v.body.func()==align{v}else{

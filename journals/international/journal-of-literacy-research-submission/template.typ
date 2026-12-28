@@ -149,27 +149,26 @@
   else if mode=="supplement" {suppl();appendix();if available("supplement") or available("appendix"){refs()}}
   else if mode=="abstract" {abstract()}
   else if mode=="figures" or mode=="tables" {
+    set footnote.entry(separator:none)
+    show footnote.entry:e=>context if not query(<source-note>).any(m=>m.value==e.note.location()){e}
     let k=if mode=="figures"{image}else{table}
-    let record(f,extra:false)=context {
+    let record(f)=context {
       let p=oni-parts(f)
       if p!=none and f.kind==k{
         let n=counter(figure.where(kind:f.kind)).at(f.location()).first()
-        [#metadata((kind:f.kind,extra:extra,n:numbering(f.numbering,n),supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note))<jlr-export>]
+        [#metadata((kind:f.kind,n:numbering(f.numbering,n),supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<jlr-export>]
       }
     }
+    let bare(t)=if k==table{context{pdf.artifact([#metadata((raw:true,kind:table,body:t))<jlr-export>])}}
     {
-      set par(first-line-indent:0pt,leading:0pt,spacing:0pt)
-      show text: _=>[]
-      show heading: _=>[]
-      show math.equation: _=>[]
-      show footnote: _=>[]
-      show ref: _=>[]
+      show selector(text).or(heading,math.equation,ref):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
       show figure.where(kind:image):set figure(alt:"Figure supplied separately.")
       show figure.where(kind:table):set figure(alt:"Table supplied separately.")
       show figure.where(kind:image).or(figure.where(kind:table)):record
+      show table:bare
       s("body")
       {
-        show figure.where(kind:image).or(figure.where(kind:table)):f=>record(f,extra:true)
         if k==image {s("figures")}else{s("tables")}
       }
       let material=s("appendix")
@@ -188,6 +187,7 @@
         }
       }
     }
+    counter(footnote).update(0)
     context {
       let all=query(<jlr-export>).map(x=>x.value)
       let selected=calc.max(0,int(calc.floor(g("display_index",d:0))))
@@ -195,15 +195,15 @@
       if selected>all.len(){block([No #if k==image{[figure]}else{[table]} with index #selected.])}
       for (i,x) in items.enumerate(){
         if i>0{pagebreak(weak:true)}
+        if x.at("raw",default:false){x.body;continue}
         if x.title!=none {
           block(width:100%,sticky:true,above:12pt,below:12pt,align(left,[#strong[#x.supplement #x.n]#linebreak()#emph(x.title)]))
         }
         x.body
         if x.translated!=none{block(x.translated)}
         if x.note!=none{block(x.note)}
+        x.footnotes
       }
-      let extras=if k==image{s("figures")}else{s("tables")}
-      if selected==0 and has(extras) and not all.any(x=>x.extra){pagebreak(weak:true);extras}
     }
   }
   else {

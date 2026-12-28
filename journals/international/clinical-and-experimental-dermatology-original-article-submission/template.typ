@@ -111,17 +111,20 @@
       else { s("bib_manual") }
     }
   }
-  let defer-table(f) = context {
+  let defer-table(f, source-only: false) = context {
     let p = oni-parts(f)
-    if p == none { return f }
-    let n = f.counter.at(f.location()).first()
-    [#metadata((body: p.body, title: p.title, translated: p.translated, note: p.note, number: numbering(f.numbering, n)))<journal-deferred-table>]
-    align(left, [Table #numbering(f.numbering, n) follows the main text.])
+    if p == none and not source-only { return f }
+    let n = if f.numbering==none {none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+    let item=(body:if p==none {f.body}else{p.body}, title:if p!=none {p.title}else if f.caption!=none {f.caption.body}, translated:if p!=none {p.translated}, note:if p!=none {p.note}, number:n)
+    if source-only {pdf.artifact([#metadata(item)<journal-deferred-table>])} else {
+      [#metadata(item)<journal-deferred-table>]
+      align(left, [Table #n follows the main text.])
+    }
   }
   let deferred-tables() = context {
     let items = query(<journal-deferred-table>).map(x => x.value)
-    for item in items {
-      pagebreak(weak: true)
+    for (i,item) in items.enumerate() {
+      if i>0 or mode!="tables-file" {pagebreak(weak:true)}
       if item.number != none { block(width: 100%, sticky: true, above: 12pt, below: 5pt, [Table #item.number. #if item.title != none {item.title}]) }
       if item.at("translated", default: none) != none { block(width: 100%, sticky: true, below: 4pt, item.translated) }
       item.body
@@ -172,18 +175,20 @@
       if has(s("figure-legends")) { s("figure-legends"); parbreak() }
     }
   }
-  let figures-file()={
+  let figures-file(kind: image)={
     {
       show:oni-figures
-      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,table,figure.where(kind:table)): _=>[]
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak): _=>[]
+      show table:t=>if kind==table {pdf.artifact([#metadata((body:t,title:none,note:none,number:none))<journal-deferred-table>])}
+      show figure.where(kind:table):f=>if kind==table {defer-table(f,source-only:true)}
       show footnote:f=>context {pdf.artifact([#metadata(f.location())<alt-hidden-note>])}
       show figure.where(kind:image):set figure(alt:"Artwork collected for the separate figure file.")
-      show figure.where(kind:image):f=>mark-image(f,source-only:true)
-      pdf.artifact({for k in ("introduction","methods","results","body","discussion","conclusions","figures") {slots.at(k,default:[])}})
+      show figure.where(kind:image):f=>if kind==image {mark-image(f,source-only:true)}
+      pdf.artifact({for k in ("introduction","methods","results","body","discussion","conclusions",if kind==table {"tables"} else {"figures"}) {slots.at(k,default:[])}})
     }
-    deferred-legends(draw:true)
+    if kind==table {deferred-tables()}else{deferred-legends(draw:true)}
   }
-  show footnote.entry:e=>context if mode!="figures-file" or not query(<alt-hidden-note>).any(m=>m.value==e.note.location()) {e}
+  show footnote.entry:e=>context if mode not in ("figures-file","tables-file") or not query(<alt-hidden-note>).any(m=>m.value==e.note.location()) {e}
   if mode == "supplement" {
     title-line()
     if supplied { supplement-content() }
@@ -196,7 +201,7 @@
   } else if mode == "figures-file" {
     figures-file()
   } else if mode == "tables-file" {
-    section("tables", [Tables])
+    figures-file(kind:table)
   } else if mode == "graphical-abstract-file" {
     set page(paper: "a4", flipped: true, margin: 1in, numbering: none)
     show figure.where(kind: image): set figure(numbering: none)

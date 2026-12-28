@@ -1,0 +1,192 @@
+{
+  "id": "ciencia-ergo-sum-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "CIENCIA ergo-sum – Research article",
+    "zh": "《科学 ergo-sum》（墨西哥州自治大学）投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for CIENCIA ergo-sum, with bilingual abstracts and submission documents.",
+    "zh": "适用于《科学 ergo-sum》（墨西哥州自治大学）论文投稿，支持双语摘要及投稿分件。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – CIENCIA ergo-sum",
+    "url": "https://cienciaergosum.uaemex.mx/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ciencia-ergo-sum-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Name of corresponding author and contact details.",
+        "zh": "通信作者姓名和联系方式。"
+      }
+    },
+    "author_addresses": {
+      "type": "string",
+      "label": {
+        "en": "Author addresses",
+        "zh": "作者地址"
+      },
+      "description": {
+        "en": "Authors’ full addresses and telephone contacts.",
+        "zh": "作者详细通信地址和电话。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "outreach",
+        "essay"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "outreach": {
+          "en": "Scientific outreach",
+          "zh": "科普论文"
+        },
+        "essay": {
+          "en": "Scientific essay",
+          "zh": "科学论说"
+        }
+      },
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "declaration",
+        "ai",
+        "reviewers"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "declaration": {
+          "en": "Originality, contributions and funding",
+          "zh": "原创、作者贡献与资助声明"
+        },
+        "ai": {
+          "en": "AI use declaration",
+          "zh": "人工智能使用声明"
+        },
+        "reviewers": {
+          "en": "Reviewer suggestions",
+          "zh": "推荐审稿人"
+        }
+      },
+      "setup": true
+    },
+    "institutional_details": {
+      "type": "string",
+      "label": {
+        "en": "Institutional ROR and country",
+        "zh": "机构ROR与国家"
+      },
+      "description": {
+        "en": "Each institution’s ROR identifier and country.",
+        "zh": "各机构ROR标识与所在国家。"
+      }
+    },
+    "table_label": {
+      "type": "string",
+      "label": {
+        "en": "Table label",
+        "zh": "表格标签"
+      },
+      "default": "cuadro",
+      "options": [
+        "cuadro",
+        "tabla"
+      ],
+      "optionLabels": {
+        "cuadro": {
+          "en": "Cuadro (numeric table)",
+          "zh": "Cuadro（数据表）"
+        },
+        "tabla": {
+          "en": "Tabla (text table)",
+          "zh": "Tabla（文字表）"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "originality-declaration",
+    "author-contributions",
+    "funding",
+    "ai-disclosure",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "originality-declaration",
+      "author-contributions",
+      "funding",
+      "ai-disclosure",
+      "reviewer-suggestions"
+    ],
+    "privateFields": [
+      "correspondence",
+      "author_addresses",
+      "institutional_details"
+    ]
+  }
+}

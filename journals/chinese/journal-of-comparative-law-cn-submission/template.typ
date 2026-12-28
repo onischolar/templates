@@ -130,7 +130,13 @@
   if emit-auto { parbreak(); slots.at("bibliography", default: none) }
   else if slots.at("bib_manual", default: none) not in (none, [], [ ]) {
     parbreak()
-    [手写参考文献未列入该刊脚注式投稿正文。请选择「导出文件 → 参考文献核对稿」查看或导出全文。]
+    if meta.at("output_part", default: "complete") == "complete" {
+      [手录文献核对（不属于投稿正文；请选「投稿正文」导出正式稿）：]
+      parbreak()
+      slots.at("bib_manual", default: none)
+    } else {
+      [本刊采用脚注引文。手录文献未列入投稿正文，请选「完整核对稿」或「参考文献核对稿」查看全文。]
+    }
   }
   if has(g("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len() > 0 {
     block(width: 100%, above: 14pt, {

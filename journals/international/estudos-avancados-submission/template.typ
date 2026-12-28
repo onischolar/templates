@@ -12,6 +12,13 @@
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let lang=meta.lang_code
+  let primary-abstract = {
+    let primary = s("abstract")
+    let explicit = s("abstract-" + lang)
+    if has(primary) and has(explicit) and primary != explicit { primary; parbreak(); explicit }
+    else if has(primary) { primary }
+    else { explicit }
+  }
   let tr(pt,en,es)=if lang=="pt"{pt}else if lang=="es"{es}else{en}
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
@@ -69,7 +76,7 @@
     if has(v){block(width:100%,align(center,text(lang:code,size:16pt,weight:"bold",v)))}
   }
   if named{block(width:100%,align(center,authors.map(a=>a.name).join(", ")))}
-  abstraction(lang,s("abstract"),meta.keywords_list.join(", "))
+  abstraction(lang,primary-abstract,meta.keywords_list.join(", "))
   for code in ("pt","en","es").filter(c=>c!=lang){abstraction(code,s("abstract-"+code),g("keywords_"+code))}
   s("body")
   s("tables")

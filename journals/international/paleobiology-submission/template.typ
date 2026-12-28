@@ -73,6 +73,54 @@
   show footnote.entry: set text(size: 12pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 15.6pt, spacing: 15.6pt)
   set footnote.entry(clearance: 12pt, gap: 15.6pt)
+  // Export the artwork and legends from the original manuscript in their original order.
+  let collect-art(kind) = {
+    show figure.where(kind: image).or(figure.where(kind: table)): f => context {
+      if f.kind == kind {
+        let p = oni-parts(f)
+        let n = if f.numbering == none { none } else { numbering(f.numbering, ..f.counter.at(f.location())) }
+        let item = (
+          number: n,
+          supplement: f.supplement,
+          body: if p == none { f.body } else { p.body },
+          title: if p != none { p.title } else if f.caption != none { f.caption.body } else { none },
+          translated: if p != none { p.translated },
+          note: if p != none { p.note },
+          footnotes: if p != none { p.footnotes },
+        )
+        pdf.artifact([#metadata(item)<separate-art>])
+      }
+    }
+    show table: t => if kind == table {
+      pdf.artifact([#metadata((number: none, supplement: none, body: t, title: none, translated: none, note: none, footnotes: none))<separate-art>])
+    }
+    show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+    show footnote: f => context { pdf.artifact([#metadata(f.location())<source-art-note>]) }
+    pdf.artifact({
+      for k in ("introduction", "methods", "results", "body", "discussion", "conclusion", "appendix", "tables", "figures") { slot(k) }
+    })
+  }
+  let separate-art = mode in ("figures-file", "tables-file", "legends-file")
+  show footnote.entry: e => context if not separate-art or not query(<source-art-note>).any(x => x.value == e.note.location()) { e }
+  let artwork-proof(kind, legends: false) = {
+    set footnote.entry(separator: none)
+    context {
+      let items = query(<separate-art>).map(x => x.value)
+      if items.len() > 0 { heading(numbering: none, if legends { [Figure legends] } else if kind == table { [Tables] } else { [Figures] }) }
+      for (i, x) in items.enumerate() {
+        if i > 0 and not legends { pagebreak(weak: true) }
+        let caption = if filled(x.title) or filled(x.number) {
+          block(width: 100%, sticky: kind == table, above: 6pt, below: 6pt, [#if filled(x.supplement) { x.supplement; [ ] }#if filled(x.number) { x.number; [. ] }#x.title])
+        } else { none }
+        if legends { caption } else if kind == table { caption; x.body } else { align(center, x.body); caption }
+        if filled(x.translated) { block(width: 100%, x.translated) }
+        if filled(x.note) { block(width: 100%, x.note) }
+        if filled(x.footnotes) { x.footnotes }
+      }
+    }
+    if kind == image and has("figure-legends") { part("figure-legends", "Additional figure legends") }
+    collect-art(kind)
+  }
   if mode == "supplement" {
     if filled(meta.title) {block(below: 12pt, text(size: 12pt, weight: "bold", meta.title))}
     part("supporting-information", "Supporting information")
@@ -85,11 +133,11 @@
       slot("bib_manual")
     }
   } else if mode == "figures-file" {
-    part("figures", "Figures")
+    artwork-proof(image)
   } else if mode == "tables-file" {
-    part("tables", "Tables")
+    artwork-proof(table)
   } else if mode == "legends-file" {
-    part("figure-legends", "Figure legends")
+    artwork-proof(image, legends: true)
   } else {
     if filled(meta.title) {
       block(width: 100%, below: 12pt, sticky: authors.len() > 0, text(size: 12pt, weight: "bold", meta.title))

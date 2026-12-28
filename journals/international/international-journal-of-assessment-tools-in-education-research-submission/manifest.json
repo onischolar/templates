@@ -1,0 +1,144 @@
+{
+  "id": "international-journal-of-assessment-tools-in-education-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《国际教育测评工具学报》投稿",
+    "en": "International Journal of Assessment Tools in Education Research Submission"
+  },
+  "description": {
+    "zh": "适用于 International Journal of Assessment Tools in Education 的研究论文投稿、标题页和完整核对稿。",
+    "en": "Research manuscripts, separate title pages and combined review copies for International Journal of Assessment Tools in Education."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-assessment-tools-in-education-research-submission/references.csl",
+  "reference": {
+    "label": "IJATE Author Guidelines, Article Submission Template and Title Page (2026)",
+    "url": "https://dergipark.org.tr/en/pub/ijate/writing-rules"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "symbols",
+    "abbreviations",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts-of-interest",
+    "ethics",
+    "data-availability",
+    "consent",
+    "ai-declaration",
+    "author-contributions-blind",
+    "conflicts-of-interest-blind",
+    "ethics-blind",
+    "data-availability-blind",
+    "consent-blind",
+    "ai-declaration-blind",
+    "bibliography",
+    "bib_manual",
+    "tables",
+    "figures",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_address",
+      "corresponding_phone",
+      "previous_presentation"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts-of-interest",
+      "ethics",
+      "data-availability",
+      "consent",
+      "ai-declaration"
+    ]
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Main manuscript, separate title page, complete review copy or supplier supplement.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": "Running title, at most 50 characters.",
+      "default": ""
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address.",
+      "default": ""
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "International telephone number.",
+      "default": ""
+    },
+    "previous_presentation": {
+      "type": "string",
+      "label": {
+        "zh": "先前报告",
+        "en": "Prior presentation"
+      },
+      "description": "Conference name, place and date, if applicable.",
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Continuous manuscript line numbering.",
+      "default": true
+    }
+  }
+}

@@ -139,10 +139,64 @@
     section("supplementary", [Supporting information])
     section("supplementary-references", [Supplementary references])
   }
+  let collect-image(f) = context {
+    let p = oni-parts(f)
+    let n = if f.numbering == none { none } else { numbering(f.numbering, ..f.counter.at(f.location())) }
+    pdf.artifact([#metadata((
+      n: n,
+      supplement: f.supplement,
+      body: if p == none { f.body } else { p.body },
+      title: if p == none { if f.caption == none { none } else { f.caption.body } } else { p.title },
+      translated: if p == none { none } else { p.translated },
+      note: if p == none { none } else { p.note },
+      footnotes: if p == none { none } else { p.footnotes },
+    ))<proof-image>])
+  }
+  let capture-images(content) = {
+    show figure.where(kind: image): collect-image
+    show image: it => pdf.artifact([#metadata((n: none, supplement: none, body: it, title: none, translated: none, note: none, footnotes: none))<proof-image>])
+    show figure.where(kind: table).or(table): none
+    show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
+    show footnote: f => context { pdf.artifact([#metadata(f.location())<proof-source-note>]) }
+    pdf.artifact(content)
+  }
+  set footnote.entry(separator: none) if mode == "figures-file"
+  show footnote.entry: e => context if mode != "figures-file" or not query(<proof-source-note>).any(m => m.value == e.note.location()) { e }
+  let replay-images() = context {
+    let items = query(<proof-image>).map(m => m.value)
+    if items.len() > 0 { heading(numbering: none)[Figures] }
+    for item in items {
+      align(center, item.body)
+      if item.n != none or item.title != none {
+        block(width: 100%, above: 5pt, below: 5pt, [
+          #if item.n != none { [#item.supplement #item.n. ] }
+          #item.title
+        ])
+      }
+      if item.translated != none { block(width: 100%, item.translated) }
+      if item.note != none { block(width: 100%, item.note) }
+      item.footnotes
+      parbreak()
+    }
+    if items.len() == 0 and not has(s("figure-legends")) { [No figures are present in the manuscript. Tables remain in the manuscript.] }
+  }
+  let proof-legends() = {
+    show figure.where(kind: image).or(figure.where(kind: table),table,image): none
+    section("figure-legends", [Figure legends])
+  }
+  let figure-source() = {
+    print-abstract()
+    print-body()
+    s("figure-legends")
+    s("figures")
+    s("tables")
+  }
   let supplement-present = ("appendix", "supplementary", "supplementary-references").any(k => has(s(k)))
   if mode == "figures-file" {
-    section("figures", [Figures])
-    section("figure-legends", [Figure legends])
+    capture-images(figure-source())
+    replay-images()
+    proof-legends()
+    if supplement-present { [Supporting information is included in the separate Supplementary material export.] }
   } else if mode == "supplement" {
     title-line()
     if supplement-present { print-supplement() }

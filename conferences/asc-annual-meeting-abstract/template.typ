@@ -8,7 +8,7 @@
   let slot(k) = slots.at(k, default: none)
   let has(x) = x not in (none, "", [], [ ])
   let title = meta.title
-  let mode = get("output_part", default: "abstract")
+  let mode = get("output_part", default: "proof")
   let kind = get("submission_type", default: "paper")
   let named = not meta.is_blind
   let lead = 5pt
@@ -48,7 +48,7 @@
     }
   }
   let print-bib() = if has(slot("bibliography")) or has(slot("bib_manual")) {
-    heading(numbering: none)[References]
+    heading(numbering: none)[References (complete checking copy)]
     if has(slot("bibliography")) { render-bib(slot("bibliography"), size: 12pt, leading: lead, entry-spacing: lead, hanging-indent: .5in) }
     else { slot("bib_manual") }
   }

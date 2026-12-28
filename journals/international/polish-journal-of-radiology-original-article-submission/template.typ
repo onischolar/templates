@@ -72,12 +72,12 @@
     }
   }
   let abstracts()={
+    let conclusion = (s("abstract-conclusion"),s("abstract-conclusions")).filter(has).join([ ])
     let groups=(([Purpose],"abstract-background"), ([Material and methods],"abstract-methods"), ([Results],"abstract-results"), ([Conclusions],"abstract-conclusion"),)
-    if has(s("abstract")) or groups.any(x=>has(s(x.last()))) {
+    if has(s("abstract")) or groups.any(x=>has(s(x.last()))) or has(conclusion) {
       heading[Abstract]
       if has(s("abstract")) {s("abstract");parbreak()}
-      for (label,key) in groups {let value=if key=="abstract-background"{(s(key),s("abstract-objective")).filter(has).join([ ])}else{s(key)};pair(label,value)}
-      if not has(s("abstract-conclusion")){pair([Conclusions],s("abstract-conclusions"))}
+      for (label,key) in groups {let value=if key=="abstract-background"{(s(key),s("abstract-objective")).filter(has).join([ ])}else if key=="abstract-conclusion"{conclusion}else{s(key)};pair(label,value)}
     }
     if meta.keywords_list.len()>0 {pair([Keywords],meta.keywords_list.join("; "))}
   }

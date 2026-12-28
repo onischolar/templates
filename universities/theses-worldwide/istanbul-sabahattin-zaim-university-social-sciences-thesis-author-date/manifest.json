@@ -1,0 +1,196 @@
+{
+  "id": "istanbul-sabahattin-zaim-university-social-sciences-thesis-author-date",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "伊斯坦布尔萨巴哈丁扎伊姆大学社会科学硕博学位论文（著者-出版年）",
+    "en": "Istanbul Sabahattin Zaim University Social Sciences Thesis (Author–Date)"
+  },
+  "description": {
+    "zh": "适用于伊斯坦布尔萨巴哈丁扎伊姆大学社会科学土耳其语硕士、博士学位论文（著者-出版年制）。OniScholar 社区模板。",
+    "en": "Turkish-language master’s and doctoral social sciences theses at Istanbul Sabahattin Zaim University in the author–date style. A community template by OniScholar."
+  },
+  "lang": "tr-TR",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/istanbul-sabahattin-zaim-university-social-sciences-thesis-author-date/references.csl",
+  "reference": {
+    "label": "Lisansüstü Tez Yazım Kılavuzu (Sosyal Bilimler, 2020)",
+    "url": "https://www.izu.edu.tr/sites/default/files/2026-07/sosyal-bilimler-alani-tez-yazim-kilavuzu.pdf"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "preface",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "cv"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Tez türü.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Anabilim dalının tam adı.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Programın tam adı.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Unvan, ad ve soyad.",
+      "default": "",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Month and year"
+      },
+      "description": "Savunma ayı ve yılı; ör. Eylül 2026.",
+      "default": "",
+      "setup": true
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评委",
+        "en": "Jury members"
+      },
+      "description": "Jüri üyelerinin unvan, ad ve soyadları; noktalı virgülle ayırın.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Tezin savunma tarihi.",
+      "default": ""
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出版本",
+        "en": "Output"
+      },
+      "description": "Dış kapak ve baskı sayfaları basılı sürüme eklenir.",
+      "default": "electronic",
+      "setup": true,
+      "options": [
+        "print",
+        "electronic"
+      ],
+      "optionLabels": {
+        "print": {
+          "zh": "印刷完整稿",
+          "en": "Print copy"
+        },
+        "electronic": {
+          "zh": "电子稿",
+          "en": "Electronic copy"
+        }
+      }
+    },
+    "decision": {
+      "type": "string",
+      "label": {
+        "zh": "表决方式",
+        "en": "Decision"
+      },
+      "default": "",
+      "description": "Oy birliği veya oy çokluğu."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "研究所主任",
+        "en": "Institute director"
+      },
+      "default": "",
+      "description": "Enstitü müdürünün unvanı, adı ve soyadı."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      },
+      "default": "",
+      "description": "Destek kuruluşu ve proje numarası."
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "页数",
+        "en": "Page count"
+      },
+      "default": "",
+      "description": "Özet sayfasına yazılacak sayfa sayısı."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "jury",
+      "defense_date",
+      "director",
+      "decision",
+      "funding"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "preface",
+      "acknowledgements",
+      "cv"
+    ]
+  }
+}

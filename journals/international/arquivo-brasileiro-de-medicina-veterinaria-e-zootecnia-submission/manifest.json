@@ -1,0 +1,248 @@
+{
+  "id": "arquivo-brasileiro-de-medicina-veterinaria-e-zootecnia-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "《巴西兽医学与动物科学档案》投稿",
+    "en": "Arquivo Brasileiro de Medicina Veterinária e Zootecnia Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Arquivo Brasileiro de Medicina Veterinária e Zootecnia 研究论文及分件投稿。",
+    "en": "For Arquivo Brasileiro de Medicina Veterinária e Zootecnia research articles and separate submission files."
+  },
+  "reference": {
+    "label": "Arquivo Brasileiro de Medicina Veterinária e Zootecnia — Instructions to Authors",
+    "url": "https://www.scielo.br/journal/abmvz/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/arquivo-brasileiro-de-medicina-veterinaria-e-zootecnia-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "supplement",
+        "cover-letter",
+        "complete",
+        "declarations"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "declarations": {
+          "zh": "作者声明",
+          "en": "Author declarations"
+        }
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "preprint",
+        "case",
+        "communication"
+      ],
+      "default": "research",
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Scientific article"
+        },
+        "preprint": {
+          "zh": "预印本",
+          "en": "Preprint"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        },
+        "communication": {
+          "zh": "短通信",
+          "en": "Communication"
+        }
+      },
+      "setup": true
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Title in Portuguese."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Palavras-chave"
+      },
+      "description": "De duas a cinco palavras, separadas por ponto e vírgula."
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性",
+        "en": "Data availability"
+      },
+      "options": [
+        "unspecified",
+        "repository",
+        "request",
+        "article",
+        "unavailable",
+        "no-data"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "repository": {
+          "zh": "数据仓库",
+          "en": "Repository"
+        },
+        "request": {
+          "zh": "应申请提供",
+          "en": "Available upon request"
+        },
+        "article": {
+          "zh": "在本文中",
+          "en": "Within the article"
+        },
+        "unavailable": {
+          "zh": "不可用",
+          "en": "Not available"
+        },
+        "no-data": {
+          "zh": "未产生数据",
+          "en": "No data generated"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethical aspects"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "provided"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "未提交伦理委员会",
+          "en": "Not submitted to ethics committee"
+        },
+        "provided": {
+          "zh": "另填声明",
+          "en": "Statement provided"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "provided"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        },
+        "provided": {
+          "zh": "另填声明",
+          "en": "Statement provided"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplementary-material",
+    "highlights",
+    "ethics-statement",
+    "anonymous-ethics-statement",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "supplementary-statement"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

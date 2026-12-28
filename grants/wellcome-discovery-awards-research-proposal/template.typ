@@ -6,7 +6,7 @@
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ],())
-  let mode=m("document_part",d:"vision")
+  let mode=m("document_part",d:"working")
   set document(title:if has(m("title")){m("title")}else{[Wellcome Research Proposal]})
   set page(paper:"a4",margin:20mm,numbering:if mode in ("references","summary","outputs"){none}else{"1"},number-align:center+bottom)
   set text(font:("Arial",)+latin-sans,size:11pt,lang:"en",region:"GB",fill:black,top-edge:1em,bottom-edge:0pt)
@@ -30,19 +30,14 @@
     set par(spacing:10pt)
     b
   }
-  if mode=="vision"{
-    title()
-    for (key,label) in (("aims",[Aims and research questions]),("outcomes",[Expected outcomes]),("background",[Background]),("approach",[Approach and challenges]),("workplan",[Workplan and milestones])){
-      if has(s(key)){heading(label);narrative(s(key))}
-    }
-    if has(s("body")){narrative(s("body"))}
-  }else if mode=="additional"{
-    title()
-    if has(s("additional-information")){narrative(s("additional-information"))}else if has(s("body")){narrative(s("body"))}
-  }else if mode=="references"{
-    if (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0){render-bib(s("bibliography"),size:11pt,leading:3pt,entry-spacing:3pt,hanging-indent:10mm)}else{title()}
-  }else if mode=="outputs"{
-    title()
+  let review-note=if meta.at("lang",default:"en") in ("zh-TW","zh-HK","zh-Hant"){[完整核對稿，請勿提交。申請時請分別匯出所需附件。]}
+    else if meta.at("lang_code",default:"en")=="zh"{[完整核对稿，请勿提交。申请时请分别导出所需附件。]}
+    else if meta.at("lang_code",default:"en")=="fr"{[Brouillon de vérification — ne pas soumettre. Exportez séparément les pièces requises pour la demande.]}
+    else{[Combined review draft — not for submission. Select the appropriate separate attachment when applying.]}
+  let print-refs()=if has(s("bibliography")) or has(s("bib_manual")){
+    if has(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:3pt,entry-spacing:3pt,hanging-indent:10mm)}else{s("bib_manual")}
+  }
+  let output-plan()={
     if ("output-types","output-metadata","output-timing","output-repository","output-access","output-limits",).any(k=>has(s(k))){
       heading("Data and software outputs")
       if has(s("output-types")){heading(level:2,"Data and software outputs");narrative(s("output-types"))}
@@ -69,8 +64,30 @@
       if has(s("output-protection")){heading(level:2,"Protection of IP");narrative(s("output-protection"))}
       if has(s("output-health")){heading(level:2,"Health benefits and use of IP");narrative(s("output-health"))}
     }
+  }
+  if mode in ("vision","working"){
+    if mode=="working"{block(width:100%,align(center,emph(review-note)))}
+    title()
+    for (key,label) in (("aims",[Aims and research questions]),("outcomes",[Expected outcomes]),("background",[Background]),("approach",[Approach and challenges]),("workplan",[Workplan and milestones])){
+      if has(s(key)){heading(label);narrative(s(key))}
+    }
     if has(s("body")){narrative(s("body"))}
-    if has(s("bibliography")){heading("Draft references");render-bib(s("bibliography"),size:11pt,leading:3pt,entry-spacing:3pt,hanging-indent:8mm)}
+    if mode=="working"{
+      if has(s("abstract")){heading("Research summary");narrative(s("abstract"))}
+      if has(s("additional-information")){heading("Additional information");narrative(s("additional-information"))}
+      output-plan()
+      if has(s("bibliography")) or has(s("bib_manual")){heading("References");print-refs()}
+    }
+  }else if mode=="additional"{
+    title()
+    if has(s("additional-information")){narrative(s("additional-information"))}else if has(s("body")){narrative(s("body"))}
+  }else if mode=="references"{
+    if has(s("bibliography")) or has(s("bib_manual")){print-refs()}else{title()}
+  }else if mode=="outputs"{
+    title()
+    output-plan()
+    if has(s("body")){narrative(s("body"))}
+    if has(s("bibliography")) or has(s("bib_manual")){heading("Draft references");print-refs()}
   }else if mode=="summary"{
     if has(s("abstract")){narrative(s("abstract"))}else if has(s("body")){narrative(s("body"))}else{title()}
   }

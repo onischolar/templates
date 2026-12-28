@@ -43,4 +43,42 @@
       </group>
     </layout>
   </citation>
+  <bibliography hanging-indent="true">
+    <layout suffix=".">
+      <group delimiter=", ">
+        <text macro="authors"/>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
+            <group delimiter=", ">
+              <text variable="title" quotes="true"/>
+              <text variable="container-title" font-style="italic"/>
+              <text variable="volume" prefix="vol. "/>
+              <text variable="issue" prefix="issue "/>
+              <text variable="page" prefix="pp. "/>
+              <text macro="date"/>
+            </group>
+          </if>
+          <else-if type="paper-conference chapter" match="any">
+            <group delimiter=", ">
+              <text variable="title" quotes="true"/>
+              <text variable="container-title" font-style="italic"/>
+              <text variable="publisher"/>
+              <text variable="publisher-place"/>
+              <text macro="date"/>
+              <text variable="page" prefix="pp. "/>
+            </group>
+          </else-if>
+          <else>
+            <group delimiter=", ">
+              <text variable="title" font-style="italic"/>
+              <text variable="publisher"/>
+              <text variable="publisher-place"/>
+              <text macro="date"/>
+            </group>
+          </else>
+        </choose>
+        <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose>
+      </group>
+    </layout>
+  </bibliography>
 </style>

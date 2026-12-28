@@ -39,18 +39,18 @@
     }
     let star = named and not trans and has(info)
     let note = named and not trans and has(m("title_note"))
-    row(local([#t#if note{footnote(numbering:"†",m("title_note"))}]),f:f,size:22pt,weight:"bold",pos:center,above:45pt,below:30pt,sticky:true)
+    row(local([#t#if note{footnote(numbering:_=>"†",m("title_note"))}]),f:f,size:22pt,weight:"bold",pos:center,above:45pt,below:30pt,sticky:true)
     for (i,a) in authors.enumerate() {
       let n = if trans and not en {a.at("name_en",default:"")}else{a.name}
       let display-name = if has(n){n}else{a.name}
       let is-corr = a.name == m("corresponding") or (not has(m("corresponding")) and i == 0)
-      row(local([#display-name#if star and is-corr {footnote(numbering:"*",info)}]),f:f,size:15pt,pos:center,above:10pt,below:3pt,sticky:true)
+      row(local([#display-name#if star and is-corr {footnote(numbering:_=>"*",info)}]),f:f,size:15pt,pos:center,above:10pt,below:3pt,sticky:true)
       for u in a.at("affiliation_list",default:()) {
         let v = if trans and not en {u.at("name_en",default:"")} else {u.name}
         if has(v) {row(local(v),f:f,size:12pt,pos:center,above:0pt,below:3pt)}
       }
     }
-    if star and has(m("corresponding")) and not authors.any(a=>a.name==m("corresponding")) {row(footnote(numbering:"*",info),f:f)}
+    if star and has(m("corresponding")) and not authors.any(a=>a.name==m("corresponding")) {row(footnote(numbering:_=>"*",info),f:f)}
     if has(kw) {row(local([#strong(if foreign{[Keywords: ]}else{[關鍵詞：]})#kw]),f:f,above:24pt)}
     if has(m("jel")) {row(local([#strong(if foreign{[JEL Classification No.: ]}else{[JEL 分類代號：]})#m("jel")]),f:f)}
   }

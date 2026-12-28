@@ -61,8 +61,12 @@
       parbreak()
     }
   }
+  let title-note = (
+    s("acknowledgements"),
+    if has(s("author-contributions")) {[*Author contributions:* #s("author-contributions")]},
+  ).filter(has).join(parbreak())
   let front-title(t:title)=if has(t){
-    block(width:100%,above:0pt,below:leading,sticky:true,align(center,[#strong(t)#if named and has(s("acknowledgements")){footnote(s("acknowledgements"))}]))
+    block(width:100%,above:0pt,below:leading,sticky:true,align(center,[#strong(t)#if named and has(title-note){footnote(title-note)}]))
   }
   let authors-block()={
     set par(first-line-indent:0pt)

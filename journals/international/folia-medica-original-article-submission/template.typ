@@ -65,12 +65,12 @@
     }
   }
   let abstracts()={
+    let conclusion=("abstract-conclusion","abstract-conclusions").map(s).filter(has).join([ ])
     let groups=(([Introduction],"abstract-background"),([Aim],"abstract-objective"),([Materials and methods],"abstract-methods"),([Results],"abstract-results"),([Conclusions],"abstract-conclusion"))
-    if has(s("abstract")) or groups.any(v=>has(s(v.last()))){
+    if has(s("abstract")) or groups.any(v=>has(s(v.last()))) or has(conclusion){
       heading(numbering:none,[Abstract])
       if has(s("abstract")){s("abstract");parbreak()}
-      for (label,key) in groups{pair(label,s(key))}
-      if has(s("abstract-conclusions")) and not has(s("abstract-conclusion")){pair([Conclusion],s("abstract-conclusions"))}
+      for (label,key) in groups{pair(label,if key=="abstract-conclusion"{conclusion}else{s(key)})}
     }
     if meta.keywords_list.len()>0{pair([Keywords],meta.keywords_list.sorted(key:lower).join(", "))}
   }

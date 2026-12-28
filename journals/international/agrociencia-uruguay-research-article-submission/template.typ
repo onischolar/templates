@@ -77,8 +77,8 @@
       block(width:100%)[#text(weight:"bold",fill:primary,kw-label): #kw]
     }
   }
-  front("Abstract",if spanish{s("abstract-en")}else{s("abstract")},if spanish{m("keywords_en_list",default:()).join(", ")}else{m("keywords_list",default:()).join(", ")},"Keywords","en")
-  front("Resumen",if spanish{s("abstract")}else{s("abstract-es")},if spanish{m("keywords_list",default:()).join(", ")}else{m("keywords_es")},"Palabras clave","es",title:title-es)
+  front("Abstract",if spanish{s("abstract-en")}else{(s("abstract"),s("abstract-en")).filter(has).join([ ])},if spanish{m("keywords_en_list",default:()).join(", ")}else{m("keywords_list",default:()).join(", ")},"Keywords","en")
+  front("Resumen",if spanish{(s("abstract"),s("abstract-es")).filter(has).join([ ])}else{s("abstract-es")},if spanish{m("keywords_list",default:()).join(", ")}else{m("keywords_es")},"Palabras clave","es",title:title-es)
   front("Resumo",s("abstract-pt"),m("keywords_pt"),"Palavras-chave","pt",title:m("title_pt"))
   s("body")
   if has(s("appendix")){

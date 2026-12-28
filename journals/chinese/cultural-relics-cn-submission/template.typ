@@ -195,8 +195,11 @@
     parbreak()
     slots.at("bibliography", default: none)
   } else if not other-style and slots.at("bib_manual", default: none) not in (none, [], [ ]) {
-    block(width: 100%, above: 6pt, below: 6pt, [
-      本刊采用注释体；文末手录参考文献不单独列出。请将这些文献移入正文对应的脚注或尾注。
-    ])
+    let bib-lang = meta.at("lang", default: "zh-CN")
+    let review-note = if bib-lang in ("zh-TW", "zh-HK", "zh-Hant") { [手錄文獻只在完整核對稿中顯示，不屬於正式投稿正文；該刊依注釋體例排引文。] }
+      else if bib-lang.starts-with("zh") { [手录文献只在完整核对稿中显示，不属于正式投稿正文；该刊依注释体例排引文。] }
+      else { [Handwritten references are shown only in the complete checking copy, not in the note-style submission.] }
+    block(width: 100%, above: 6pt, below: 6pt, review-note)
+    if meta.at("output_part", default: "complete") == "complete" { slots.at("bib_manual", default: none) }
   }
 }

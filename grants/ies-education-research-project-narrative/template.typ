@@ -6,7 +6,7 @@
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ],())
-  let mode=m("document_part",d:"narrative")
+  let mode=m("document_part",d:"working")
   set document(title:if has(m("title")){m("title")}else{"IES Education Research Project Narrative"})
   set page(paper:"us-letter",margin:1in,numbering:"1",number-align:right+bottom)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
@@ -22,9 +22,10 @@
   show figure.where(kind:image):set figure.caption(position:bottom)
   show table.cell:set par(leading:2pt,spacing:3pt,justify:false)
   let sec(k,l)={if has(s(k)){if l!=""{heading(level:1,l)};s(k);parbreak()}}
-  let refs(l)={if (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0){if l!=""{heading(level:1,l)};render-bib(s("bibliography"),size:12pt,leading:4pt,entry-spacing:3pt,hanging-indent:8mm)}}
+  let refs(l)={if (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0){if l!=""{heading(level:1,l)};if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:4pt,entry-spacing:3pt,hanging-indent:8mm)}else{s("bib_manual")}}}
   let title()=if has(m("title")){heading(level:1,m("title"))}
 
+  if mode=="working"{block(width:100%,align(center,emph[Combined review draft — not for submission. Select the appropriate separate attachment when applying.]))}
   if mode=="working" or not (("background", "research-plan", "methods", "personnel", "resources", "appendix", "abstract", "participants", "consent", "risk", "knowledge", "sites", "body", "bibliography").any(k=>has(s(k)))) {title()}
   if mode=="narrative" {
     sec("background","Significance")

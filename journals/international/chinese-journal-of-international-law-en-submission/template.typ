@@ -12,6 +12,7 @@
   }
   let get(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in ("",none,(),[])
+  let checking=get("output_part",d:"complete")=="complete"
   let blind=get("is_blind")==true
   let authors=if blind {()} else {get("authors",d:())}
   let nm(a)=if has(a.at("name_en",default:"")) {a.name_en} else {a.name}
@@ -107,10 +108,15 @@
     parbreak()
     slots.at("bibliography", default:none)
   } else if not other-style and manual-bib not in (none, [], [ ], "") {
-    let lang = meta.at("lang", default:"zh-CN")
-    let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { [本刊採隨文註釋，不列文末參考文獻表。手錄書目仍保留於原稿，請將相關條目移入相應註釋。] }
-      else if meta.at("lang_code",default:"zh")=="zh" { [本刊采用随文注释，不列文末参考文献表。手录书目仍保留在原稿，请将相关条目移入相应注释。] }
-      else { [This journal uses notes rather than an end-of-text reference list. Your manually entered references remain in the manuscript; move the relevant entries into the corresponding notes before submission.] }
-    block(width:100%,above:5pt,below:5pt,text(notice))
+    let lang = meta.at("lang", default:"en-GB")
+    let notice = if lang in ("zh-TW","zh-HK","zh-Hant") {
+      if checking{[手錄參考文獻（僅供核對，不屬於投稿稿）]}else{[本刊採隨文註釋，不列文末參考文獻表。選擇「核對稿」查看手錄書目，將引用放入相應註釋。]}
+    }else if meta.at("lang_code",default:"en")=="zh"{
+      if checking{[手录参考文献（仅供核对，不属于投稿稿）]}else{[本刊采用随文注释，不列文末参考文献表。选择「核对稿」查看手录书目，将引用放入相应注释。]}
+    }else{
+      if checking{[Manual references — checking copy only; not part of the submission]}else{[This journal uses notes, not an end-of-text reference list. Select Checking copy to view manually entered references and cite the relevant sources in their notes.]}
+    }
+    block(width:100%,above:5pt,below:5pt,text(style:"italic",notice))
+    if checking{manual-bib}
   }
 }

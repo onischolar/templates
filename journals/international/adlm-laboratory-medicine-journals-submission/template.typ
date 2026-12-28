@@ -79,7 +79,7 @@
   }
   let replay-figures(legends:false)=context {
     let items=query(<alt-art>).map(m=>m.value)
-    if items.len()>0 {
+    if items.len()>0 or (legends and has("figure-legends")) {
       if legends {pagebreak(weak:true)}
       heading(numbering:none,if legends {[Figure legends]} else {[Figures]})
       for (i,p) in items.enumerate() {
@@ -93,6 +93,7 @@
         if p.note!=none {p.note}
         p.footnotes
       }
+      if legends and has("figure-legends") {parbreak();slot("figure-legends");parbreak()}
     }
   }
   let figures-file()={
@@ -102,15 +103,46 @@
       show footnote:f=>context {pdf.artifact([#metadata(f.location())<alt-hidden-note>])}
       show figure.where(kind:image):set figure(alt:"Artwork collected for the separate figure file.")
       show figure.where(kind:image):f=>capture-figure(f,source-only:true)
-      pdf.artifact({for k in ("introduction","methods","results","body","discussion","figures","appendix") {slots.at(k,default:[])}})
+      pdf.artifact({for k in ("introduction","methods","results","body","discussion","figures") {slots.at(k,default:[])}})
     }
     replay-figures()
   }
-  show footnote.entry:e=>context if mode!="figures-file" or not query(<alt-hidden-note>).any(m=>m.value==e.note.location()) {e}
+  let store-table(f, source-only:false)=context {
+    let p=oni-parts(f)
+    let n=if f.numbering==none {none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+    let item=(body:if p==none {f.body}else{p.body}, title:if p!=none {p.title}else if f.caption!=none {f.caption.body}, translated:if p!=none {p.translated}, note:if p!=none {p.note}, number:n)
+    pdf.artifact([#metadata(item)<adlm-table>])
+    if not source-only {pdf.artifact(block(above:6pt,below:6pt)[Table #n follows the references.])}
+  }
+  let store-bare(t,source-only:false)= {
+    pdf.artifact([#metadata((body:t,title:none,translated:none,note:none,number:none))<adlm-table>])
+    if not source-only {pdf.artifact(block(above:6pt,below:6pt)[Table follows the references.])}
+  }
+  let replay-tables()=context {
+    for (i,p) in query(<adlm-table>).map(m=>m.value).enumerate() {
+      if i>0 or mode!="tables-file" {pagebreak(weak:true)}
+      if p.number!=none {block(width:100%,sticky:true,below:5pt)[Table #p.number. #p.title]}
+      if p.translated!=none {p.translated}
+      p.body
+      if p.note!=none {p.note}
+    }
+  }
+  let table-proof()= {
+    set footnote.entry(separator:none)
+    {
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,figure.where(kind:image)): none
+      show footnote:f=>context {pdf.artifact([#metadata(f.location())<alt-hidden-note>])}
+      show figure.where(kind:table):f=>store-table(f,source-only:true)
+      show table:t=>store-bare(t,source-only:true)
+      pdf.artifact({for k in ("introduction","methods","results","body","discussion","tables") {slot(k)}})
+    }
+    replay-tables()
+  }
+  show footnote.entry:e=>context if mode not in ("figures-file","tables-file") or not query(<alt-hidden-note>).any(m=>m.value==e.note.location()) {e}
   show figure.where(kind:image):set figure(alt:"Legend for an independently supplied figure.") if is-main
   show figure.where(kind:image):f=>if is-main {capture-figure(f)} else {f}
   if mode=="figures-file" {figures-file()} else if mode == "tables-file" {
-    part("tables","Tables")
+    table-proof()
   } else if mode == "supplement" {
     if meta.title != "" { block(below:12pt,text(size:14pt,weight:"bold",meta.title)) }
     part("appendix","Supplementary material")
@@ -171,11 +203,16 @@
   }
   if meta.keywords_list.len()>0 { [*Keywords:* #meta.keywords_list.join(", ")]; parbreak() }
   if has-abstract and has-body { pagebreak(weak:true) }
+  {
+    show figure.where(kind:table):f=>if is-main {store-table(f)}else{f}
+    show table:t=>if is-main {store-bare(t)}else{t}
   part("introduction","Introduction")
   part("methods","Methods")
   part("results","Results")
   if has("body") { slot("body"); parbreak() }
   part("discussion","Discussion")
+    if is-main {slot("tables");slot("figures")}
+  }
   part("author-contributions","Author contributions",allow:named)
   part("funding","Funding",allow:named)
   part("competing-interests","Competing interests",allow:named)
@@ -188,11 +225,15 @@
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
   }
-  if has("tables") { pagebreak(weak:true); part("tables","Tables") }
-  if has("figure-legends") { pagebreak(weak:true); part("figure-legends","Figure legends") }
-  if has("figures") { pagebreak(weak:true); part("figures","Figures") }
-  if has("appendix") { pagebreak(weak:true); part("appendix","Supplementary material") }
+  if is-main {replay-tables()} else if has("tables") { pagebreak(weak:true); part("tables","Tables") }
+  if is-main {
+    replay-figures(legends:true)
+    if has("appendix") {block(above:8pt)[Supplemental material is submitted separately. Choose Manuscript mode → Separate supplementary material.]}
+  } else {
+    if has("figure-legends") {pagebreak(weak:true);part("figure-legends","Figure legends")}
+    if has("figures") {pagebreak(weak:true);part("figures","Figures")}
+    if has("appendix") {pagebreak(weak:true);part("appendix","Supplementary material")}
   }
   }
-  if is-main {replay-figures(legends:true)}
+  }
 }

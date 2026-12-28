@@ -124,8 +124,8 @@
   }
   let fore(t)={centerline(strong(t));v(8pt)}
   let has-body=has(s("body")) or has(s("appendix")) or has(s("bibliography"))
-  let es-ab=if en{s("abstract-es")}else{s("abstract")}
-  let en-ab=if en{s("abstract")}else{s("abstract-en")}
+  let es-ab=if en{s("abstract-es")}else{(s("abstract"),s("abstract-es")).filter(has).dedup().join([ ])}
+  let en-ab=if en{(s("abstract"),s("abstract-en")).filter(has).dedup().join([ ])}else{s("abstract-en")}
   let es-keys=if en{m("keywords_es")}else{m("keywords_list",default:()).join(", ")}
   let en-keys=if en{m("keywords_list",default:())}else{m("keywords_en_list",default:())}
   if has-body or has(s("abbreviations")) or has(es-ab) or has(es-keys) or has(en-ab) or has(en-keys){

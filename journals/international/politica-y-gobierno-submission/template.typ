@@ -63,7 +63,7 @@
   }
   let abstracts()={
     set par(first-line-indent:0pt)
-    field(tr([Abstract],[Resumen]),s("abstract"))
+    field(tr([Abstract],[Resumen]),(s("abstract"),tr(s("abstract-en"),s("abstract-es"))).filter(has).join([ ]))
     if m("keywords_list",default:()).len()>0{block(width:100%)[#strong(tr([Keywords:],[Palabras clave:])) #m("keywords_list").join(", ")]}
     field(tr([Resumen],[Abstract]),tr(s("abstract-es"),s("abstract-en")))
     let ks=tr(m("keywords_es"),m("keywords_en_list",default:()).join(", "))

@@ -17,7 +17,7 @@
   let slot(k) = slots.at(k, default: none)
   let has(x) = x not in (none, "", [], [ ])
   let title = meta.title
-  let mode = get("output_part", default: "manuscript")
+  let mode = get("output_part", default: "complete")
   let named = mode in ("title", "complete", "manuscript",) and not meta.is_blind
   let lead = 12pt
   let authors = if named { meta.authors } else { () }
@@ -78,11 +78,16 @@
     } else if not other-style and has(manual) {
       let lang = meta.at("lang", default: "en-GB")
       let code = meta.at("lang_code", default: "en")
-      block(width:100%,above:8pt,below:8pt,text(style:"italic",
-        if lang in ("zh-TW","zh-HK","zh-Hant") { [本刊採用註釋，不列文末參考文獻表。手錄書目仍保留於原稿，請將相關條目移入相應註釋。] }
-        else if code == "zh" { [本刊采用注释，不列文末参考文献表。手录书目仍保留在原稿，请将相关条目移入相应注释。] }
-        else { [This journal uses footnotes for citations rather than a reference list. Your entered bibliography remains in the manuscript; move the relevant entries into the corresponding notes.] }
-      ))
+      let checking=mode=="complete"
+      let notice=if lang in ("zh-TW","zh-HK","zh-Hant") {
+        if checking{[手錄參考文獻（僅供核對，不屬於投稿稿）]}else{[本刊採用註釋，不列文末參考文獻表。選擇「核對稿」查看手錄書目，將引用放在相應註釋中。]}
+      }else if code=="zh"{
+        if checking{[手录参考文献（仅供核对，不属于投稿稿）]}else{[本刊采用注释，不列文末参考文献表。选择「核对稿」查看手录书目，将引用放在相应注释中。]}
+      }else{
+        if checking{[Manual references — checking copy only; not part of the submission]}else{[This journal uses footnotes, not a reference list. Select Checking copy to view manually entered references and cite the relevant sources in their notes.]}
+      }
+      block(width:100%,above:8pt,below:8pt,text(style:"italic",notice))
+      if checking{manual}
     }
   }
   let appendix() = if has(slot("appendix")) {

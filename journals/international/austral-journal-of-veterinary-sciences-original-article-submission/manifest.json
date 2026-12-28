@@ -1,0 +1,118 @@
+{
+  "id": "austral-journal-of-veterinary-sciences-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Austral Journal of Veterinary Sciences – Original article",
+    "zh": "《南方兽医科学杂志》原创研究投稿"
+  },
+  "description": {
+    "en": "Original research articles for Austral Journal of Veterinary Sciences, with manuscript, cover letter and figure and table exports.",
+    "zh": "适用于《南方兽医科学杂志》原创研究投稿，支持主稿、投稿信及图表分件。"
+  },
+  "reference": {
+    "label": "Submission Guidelines – Austral Journal of Veterinary Sciences",
+    "url": "https://ajvs.cl/index.php/ajvs/submission-guidelines"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": {
+        "en": "Continuous line numbering for the submission manuscript.",
+        "zh": "投稿稿使用连续行号。"
+      },
+      "default": true,
+      "setup": true
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Name of the corresponding author, as in the author list.",
+        "zh": "通信作者姓名，与作者列表一致。"
+      }
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding email",
+        "zh": "通信作者邮箱"
+      },
+      "description": {
+        "en": "Email address of the corresponding author.",
+        "zh": "通信作者电子邮件。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "tables",
+        "figures",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "表件"
+        },
+        "figures": {
+          "en": "Figure proof",
+          "zh": "图件核对稿"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "competing-interests",
+    "data-availability",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "ai-disclosure",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ]
+}

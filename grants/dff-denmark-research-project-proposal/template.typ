@@ -5,7 +5,8 @@
   let da=meta.at("lang_code", default: "en") == "da"
   let title=meta.title
   let names=if not meta.is_blind {meta.authors.map(a=>a.name).filter(a=>a not in (none,""))} else {()}
-  let references=meta.at("export_part",default:"proposal")=="references"
+  let mode=meta.at("export_part",default:"working")
+  let references=mode=="references"
   show:oni-academic-defaults
   show:oni-figures.with(layout:p=>{
     if p.above {p.words;p.captions;v(4pt);p.body} else {p.body;p.captions}
@@ -31,11 +32,16 @@
   show table.cell:set par(leading:2pt,justify:false)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:2pt)
-  if references {
+  let has(x)=x not in (none,"",[],[ ],())
+  let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none,if da {[Referencer]}else{[References]})
-    if s("bibliography")!=none {
-      render-bib(s("bibliography"),size:12pt,leading:8.7pt,entry-spacing:8.7pt,hanging-indent:14pt)
-    }
+    if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:8.7pt,entry-spacing:8.7pt,hanging-indent:14pt)}else{s("bib_manual")}
+  }
+  if mode=="working" {
+    block(width:100%,align(center,emph(if da{[Samlet kladde – må ikke indsendes. Vælg det enkelte bilag til ansøgningen.]}else{[Combined review draft — not for submission. Select the appropriate separate attachment when applying.]})))
+  }
+  if references {
+    refs()
   } else {
     if title not in (none,[],"") {
       block(width:100%,inset:(left:10mm),align(center,text(weight:"bold",title)))
@@ -63,7 +69,8 @@
       }
     }
   }
-  if meta.at("export_part", default: "proposal") in ("proposal",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+  if mode=="working"{refs()}
+  if mode=="proposal" and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
     let lang = meta.at("lang", default: "en")
     let code = meta.at("lang_code", default: "en")
     let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "文獻表不列在此匯出稿中。請在匯出選項中選擇「參考文獻附件」產生。" }

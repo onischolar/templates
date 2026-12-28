@@ -6,7 +6,7 @@
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ],())
-  let mode=m("document_part",d:"description")
+  let mode=m("document_part",d:"working")
   set document(title:m("title"),author:())
   set page(paper:"us-letter",margin:1in,numbering:none,number-align:right+bottom)
   set text(font:("Times New Roman",)+latin-serif,size:11pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
@@ -29,7 +29,7 @@
     c
   }
   let sec(k,l)={if has(s(k)){if l!=""{heading(level:1,l)};answer(s(k));parbreak()}}
-  let refs(l)={if has(s("bibliography")) or s("bib_manual")!=none or slots.at("bib_entries",default:()).len()>0{if l!=""{heading(level:1,l)};render-bib(s("bibliography"),size:11pt,leading:3pt,entry-spacing:3pt,hanging-indent:8mm)}}
+  let refs(l)={if has(s("bibliography")) or s("bib_manual")!=none or slots.at("bib_entries",default:()).len()>0{if l!=""{heading(level:1,l)};if has(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:3pt,entry-spacing:3pt,hanging-indent:8mm)}else{s("bib_manual")}}}
   let project-details()={
     if has(s("project-details")){
       heading(level:1,[Project Details])
@@ -46,6 +46,7 @@
   }
   let title()=if has(m("title")){heading(level:1,m("title"))}
 
+  if mode=="working"{block(width:100%,align(center,emph[Combined review draft — not for submission. Select the appropriate separate attachment when applying.]))}
   if mode=="working" {title()} else if has(m("title")) and not (mode=="details" and ("institution_name","scholar_count","annual_amount","support_years","degree_names").any(k=>has(m(k)))) and not ("significance","scholar-pool","infrastructure","student-support","prior-support","management","knowledge-generation","evaluation","dissemination","broader-impacts","overview","intellectual-merit","planning-activities","timeline","team","project-details","scholar-data","logic-model","financial-commitment","body","bibliography",).any(k=>has(s(k))) {title()}
   if mode=="description" {
     sec("significance","Project Significance, Objectives and Rationale")
@@ -114,7 +115,7 @@
     sec("financial-commitment","Financial Aid Office commitments")
     refs("References")
   }
-  if meta.at("document_part", default: "description") in ("description", "summary", "planning", "details", "pool", "logic", "financial",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+  if mode in ("description", "summary", "planning", "details", "pool", "logic", "financial",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
     let lang = meta.at("lang", default: "en-US")
     let code = meta.at("lang_code", default: "en")
     let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "文獻表不列在此匯出稿中。請在匯出選項中選擇「參考文獻」產生。" }

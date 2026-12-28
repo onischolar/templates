@@ -101,12 +101,17 @@
   }
 
   if slots.at("bibliography", default: none) not in (none, [], [ ]) or slots.at("bib_manual", default: none) not in (none, [], [ ]) or slots.at("bib_entries", default: ()).len() > 0 {
-    if research {
+    if research or meta.at("reference_export",default:"review-copy") == "review-copy" {
+      if not research { block(width:100%,above:9pt,[*Complete review copy — references are not part of the short submission abstract.*]) }
       heading(numbering: none, outlined: false, [References])
-      slots.at("bibliography", default: none)
-      if slots.at("bib_entries", default: ()).len() > 2 {block(width: 100%, inset: 5pt, stroke: 0.5pt, [*Draft only — research paper and doctoral report abstracts permit at most two references.*])}
+      if slots.at("bibliography",default:none) not in (none,[],[ ]) {
+        render-bib(slots.bibliography,size:10pt,leading:3pt,entry-spacing:3pt)
+      } else {
+        slots.at("bib_manual",default:none)
+      }
+      if research and slots.at("bib_entries", default: ()).len() > 2 {block(width: 100%, inset: 5pt, stroke: 0.5pt, [*Draft only — research paper and doctoral report abstracts permit at most two references.*])}
     } else {
-    block(width: 100%, above: 9pt, inset: 5pt, stroke: 0.5pt, [*Reference note (not part of submission text).* This abstract export does not include a separate reference list. The reference data remain in your manuscript. Follow the meeting instructions and include essential citations in the abstract text where permitted.])
+    block(width: 100%, above: 9pt, inset: 5pt, stroke: 0.5pt, [*Reference note (not part of submission text).* This abstract export does not include a separate reference list. Select Complete review copy to view the full list. Follow the meeting instructions and include essential citations in the abstract text where permitted.])
     }
   }
 

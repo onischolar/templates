@@ -103,11 +103,15 @@
     pdf.artifact([#metadata((kind: f.kind, n: n, numbering: f.numbering, supplement: f.supplement, body: p.body, title: p.title, translated: p.translated, note: p.note, footnotes: p.footnotes))<estpsi-art>])
     if mode != "artwork" and not external { block(width: 100%, above: 6pt, below: 6pt)[#f.supplement #numbering(f.numbering, n) #tr([ao final do manuscrito.], [at the end of the manuscript.], [al final del manuscrito.])] }
   }
+  let record-bare(t,external:false) = pdf.artifact([
+    #metadata((kind:table,n:none,numbering:none,supplement:tr([Tabela],[Table],[Tabla]),body:t,title:none,translated:none,note:none,footnotes:none))<estpsi-art>
+    #if mode!="artwork" and not external {block(width:100%,above:6pt,below:6pt,tr([Tabela ao final do manuscrito.],[Table at the end of the manuscript.],[Tabla al final del manuscrito.]))}
+  ])
   let artwork() = context {
-    for i in query(<estpsi-art>).map(x => x.value) {
-      pagebreak(weak: true)
+    for (index,i) in query(<estpsi-art>).map(x => x.value).enumerate() {
+      if mode!="artwork" or index>0 {pagebreak(weak: true)}
       set par(first-line-indent: 0pt, leading: single, spacing: single, justify: false)
-      let cap = block(width: 100%, sticky: i.kind == table, above: 5pt, below: 5pt)[#strong[#i.supplement #numbering(i.numbering, i.n).] #if i.title != none { i.title }]
+      let cap = if i.n!=none {block(width: 100%, sticky: i.kind == table, above: 5pt, below: 5pt)[#strong[#i.supplement #numbering(i.numbering, i.n).] #if i.title != none { i.title }]}
       if i.kind == table { cap; i.body } else { i.body; cap }
       if i.translated != none { block(i.translated) }
       if i.note != none { block(text(size: 7.5pt, i.note)) }
@@ -147,9 +151,8 @@
       show footnote: f => context { pdf.artifact([#metadata(f.location())<estpsi-hidden-note>]) }
       show figure.where(kind: image): record
       show figure.where(kind: table): record
-      article()
-      s("tables")
-      s("figures")
+      show table:t=>record-bare(t,external:true)
+      pdf.artifact({article();s("tables");s("figures")})
     }
     artwork()
   } else {
@@ -160,6 +163,7 @@
       {
         show figure.where(kind: image): record
         show figure.where(kind: table): record
+        show table:t=>record-bare(t)
         article()
       }
       refs-list()
@@ -170,6 +174,7 @@
       {
         show figure.where(kind: image): f => record(f, external: true)
         show figure.where(kind: table): f => record(f, external: true)
+        show table:t=>record-bare(t,external:true)
         s("tables")
         s("figures")
       }

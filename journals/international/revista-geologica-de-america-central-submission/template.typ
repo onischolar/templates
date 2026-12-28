@@ -16,9 +16,9 @@
   let keylabels=(es:[Palabras clave:],en:[Keywords:],pt:[Palavras-chave:])
   let title=m("title")
   let ts=(es:if l=="es"{title}else{m("title_es")},en:if l=="en"{title}else{m("title_en")},pt:if l=="pt"{title}else{m("title_pt")})
-  let other=if l=="en"{if has(ts.es){"es"}else{"pt"}}else{"en"}
+  let other=if l=="en"{if has(ts.es) or has(s("abstract-es")) or has(m("keywords_es")) or not has(ts.pt){"es"}else{"pt"}}else{"en"}
   let keys(k)=if k==l{m("keywords_list",default:()).join(", ")}else if k=="en"{m("keywords_en_list",default:()).join(", ")}else{m("keywords_"+k)}
-  let abs(k)=if k==l{s("abstract")}else{s("abstract-"+k)}
+  let abs(k)=if k==l{(s("abstract"),s("abstract-"+k)).filter(has).dedup().join([ ])}else{s("abstract-"+k)}
   set document(title:title,author:people.map(a=>a.name))
   set page(paper:"us-letter",margin:25mm,numbering:"1",number-align:bottom+right)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:l,top-edge:1em,bottom-edge:0pt,hyphenate:false)

@@ -16,8 +16,8 @@
   set par(leading:lead,spacing:lead,justify:false,first-line-indent:0pt)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
-  show heading.where(level:1):h=>context block(width:100%,above:lead+6pt,below:lead,sticky:true,align(left,[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()));[ ]}#h.body]))
-  show heading.where(level:2).or(heading.where(level:3),heading.where(level:4),heading.where(level:5),heading.where(level:6)):h=>context block(width:100%,above:lead+6pt,below:lead,sticky:true,align(left,[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()));[ ]}#if h.level==2{emph(h.body)}else if h.level==3{underline(text(weight:"regular",h.body))}else{text(weight:"regular",style:"italic",h.body)}]))
+  show heading.where(level:1):h=>context if h.body not in ([Introduction],[INTRODUCTION],[introduction]){block(width:100%,above:lead+6pt,below:lead,sticky:true,align(left,[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()));[ ]}#upper(h.body)]))}
+  show heading.where(level:2).or(heading.where(level:3),heading.where(level:4),heading.where(level:5),heading.where(level:6)):h=>context block(width:100%,above:lead+6pt,below:lead,sticky:true,align(left,[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()));[ ]}#if h.level==2{h.body}else if h.level==3{text(weight:"regular",style:"italic",h.body)}else{text(weight:"regular",style:"italic",h.body)}]))
   set figure(gap:6pt)
   show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.where(kind:table):set figure(supplement:[Table],numbering:"1")
@@ -163,7 +163,7 @@
     let body=s("body")
     let nodes=if has(body){body.at("children",default:(body,))}else{()}
     let heads=([Introduction],[Materials and Methods],[Results],[Discussion],[Conclusion])
-    let aliases=(([Introduction],),([Methods],[Materials and Methods],[Materials and methods],[Subjects and Methods],[Subjects and methods]),([Results],),([Discussion],),([Conclusion],[Conclusions]))
+    let aliases=(([Introduction],[INTRODUCTION],[introduction]),([Methods],[Materials and Methods],[Materials and methods],[Subjects and Methods],[Subjects and methods]),([Results],),([Discussion],),([Conclusion],[Conclusions]))
     let keys=("introduction","methods","results","discussion","conclusion")
     let eth=s(if named{"ethics"}else{"ethics-blind"})
     let cons=s(if named{"consent"}else{"consent-blind"})

@@ -40,6 +40,7 @@
   show table.cell: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
   set math.equation(numbering: "(1)")
   show footnote.entry: set text(size: 10pt)
+  set footnote.entry(separator:none) if mode!="supplement"
   show footnote.entry: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
   let section(k, title, fresh: false, level: 1) = {
     if has(s(k)) {
@@ -93,7 +94,6 @@
     section("ai-disclosure", [AI disclosure], level: level)
   }
   let print-body() = {
-    show footnote: f => [#metadata(true)<body-footnote>#f]
     let body = s("body")
     let method-titles = ([Methods], [METHODS], [Materials and Methods], [Materials and methods], [Material and Methods], [Patients and Methods], [Patients and methods])
     let is-method(el) = el.func() == heading and el.at("body", default: none) in method-titles
@@ -160,75 +160,89 @@
     }
     refs(header: not has(s("supplementary-references")))
   }
-  let defer-table(f) = context {
-    let p = oni-parts(f)
-    if p == none { return f }
-    let n = f.counter.at(f.location()).first()
-    [#metadata((body: p.body, title: p.title, translated: p.translated, note: p.note, number: numbering(f.numbering, n)))<journal-deferred-table>]
-    align(left, [Table #numbering(f.numbering, n) follows the main text.])
-  }
-  let deferred-tables() = context {
-    let items = query(<journal-deferred-table>).map(x => x.value)
-    for item in items {
-      pagebreak(weak: true)
-      if item.number != none { block(width: 100%, sticky: true, above: 12pt, below: 5pt, [Table #item.number. #if item.title != none {item.title}]) }
-      if item.at("translated", default: none) != none { block(width: 100%, sticky: true, below: 4pt, item.translated) }
-      {
-        set footnote(numbering: "a")
-        counter(footnote).update(0)
-        item.body
-      }
-      if item.note != none { block(width: 100%, above: 5pt, item.note) }
+
+  let combined()={print-body();s("tables");s("figures")}
+  let mark-art(f)=context{
+    let p=oni-parts(f)
+    if p==none{return f}
+    let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+    pdf.artifact([#metadata((kind:f.kind,number:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<journal-artwork>])
+    if mode in ("manuscript","complete"){
+      block(width:100%,above:8pt,below:8pt,align(left,if f.kind==image{[Insert figure #n here.]}else{[Insert table #n here.]}))
     }
   }
-  let mark-image(f) = context {
-    let p = oni-parts(f)
-    if p == none { return [Image supplied separately. Choose Export mode → Full preview to view it.] }
-    let n = f.counter.at(f.location()).first()
-    [#metadata((number: numbering(f.numbering, n), title: p.title, note: p.note, translated: p.translated, alt: p.body.at("alt", default: none)))<deferred-legend>]
-    block(width: 100%, above: 8pt, below: 8pt, align(left, [Figure #numbering(f.numbering, n) is supplied separately. Find its caption in Figure legends. Move artwork to the Figures slot for a separate figure proof, or choose Full preview.]))
+  let capture(content,source-only:false)={
+    show figure.where(kind:image).or(figure.where(kind:table)): f=>mark-art(f)
+    show table:t=>pdf.artifact([
+      #metadata((kind:table,number:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<journal-artwork>
+      #if not source-only{block(width:100%,above:8pt,align(left,[Insert unnumbered table here (see Tables after References).]))}
+    ])
+    if source-only{
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<journal-source-note>])}
+      pdf.artifact(content)
+    }else{content}
   }
-  let deferred-legends() = context {
-    let items = query(<deferred-legend>).map(x => x.value)
-    if items.len() > 0 or has(s("figure-legends")) or has(s("figures")) {
-      pagebreak(weak: true)
-      heading(numbering: none)[Figure legends]
-      for item in items {
-        block(width: 100%, above: 8pt, below: 8pt, align(left, {
-          [Figure #item.number. #if item.title != none {item.title}]
-          if item.translated != none { parbreak(); item.translated }
-          if item.note != none { parbreak(); item.note }
-          if valid-alt(item.alt,item.title) { parbreak(); [Alt text: #item.alt] }
-        }))
+  show footnote.entry:e=>context if not query(<journal-table-note>).any(m=>m.value.loc==e.note.location()) and not query(<journal-inline-note>).any(m=>m.value==e.note.location()) and not query(<journal-source-note>).any(m=>m.value==e.note.location()){e}
+  let replay(kind,legend:false,proof:false)=context{
+    let items=query(<journal-artwork>).map(m=>m.value).filter(x=>x.kind==kind)
+    for (i,item) in items.enumerate(){
+      if not legend and (kind==table or proof) and (i>0 or mode in ("manuscript","complete")){pagebreak(weak:true)}
+      let label=if item.number==none{none}else{[#item.supplement #item.number. ]}
+      let cap=block(width:100%,sticky:kind==table,above:8pt,below:5pt,align(left,[#label#if item.title!=none{item.title}]))
+      if kind==table{
+        cap
+        if item.translated!=none{block(width:100%,sticky:true,below:4pt,item.translated)}
+        counter("journal-table-note").update(0)
+        context{
+          {show footnote:f=>{
+            counter("journal-table-note").step()
+            context{let mark=numbering("a",counter("journal-table-note").get().first())
+              [#super(mark)#metadata((table:i,mark:mark,loc:f.location(),body:f.body))<journal-table-note>]}
+          };item.body}
+          if item.note!=none{block(width:100%,above:5pt,item.note)}
+          context for entry in query(<journal-table-note>).filter(m=>m.value.table==i){
+            block(width:100%,above:4pt,[#super(entry.value.mark) #entry.value.body])
+          }
+        }
+        item.footnotes
+      }else if legend{
+        cap
+        if item.translated!=none{parbreak();item.translated}
+        if item.note!=none{parbreak();item.note}
+        let alt=item.body.at("alt",default:none);if valid-alt(alt,item.title){parbreak();[Alt text: #alt]}
+        item.footnotes;parbreak()
+      }else{
+        if proof and label!=none{block(width:100%,sticky:true,below:5pt,label)}
+        align(center,item.body)
       }
-      if has(s("figure-legends")) { s("figure-legends"); parbreak() }
     }
   }
-  if mode == "supplement" { supplement-file() }
-  else if mode == "figures-file" { section("figures", [Figures]) }
-  else {
+  let legends()=context{
+    if query(<journal-artwork>).any(m=>m.value.kind==image) or has(s("figure-legends")){
+      if mode!="legend-file"{pagebreak(weak:true)}
+      heading(numbering:none,[Figure legends])
+      replay(image,legend:true)
+      parbreak();s("figure-legends");parbreak()
+    }
+  }
+
+  if mode=="supplement"{supplement-file()}
+  else if mode=="figures-file"{
+    capture(combined(),source-only:true)
+    replay(image,proof:true)
+  }
+  else{
     title-page()
     print-abstract()
-    {
-      show figure.where(kind: table): set figure(alt: "Table follows the main text.")
-      show figure.where(kind: table): f => defer-table(f)
-      show table: t => [#metadata((body: t, title: none, note: none, number: none))<journal-deferred-table>]
-      if mode == "manuscript" {
-        show figure.where(kind: image): set figure(alt: "Caption for image supplied separately.")
-        show figure.where(kind: image): f => mark-image(f)
-        print-body()
-        if has(s("figures")) { s("figures") }
-      } else { print-body() }
-      if has(s("tables")) { s("tables") }
-    }
-    context { if query(<body-footnote>).len() > 0 { [Footnotes are permitted only in tables and figure notes. Move text footnotes into the main text before submission.] } }
+    capture({show footnote:f=>context{pdf.artifact([#metadata(f.location())<journal-inline-note> ]);[ (#f.body)]};combined()})
     refs()
-    deferred-tables()
-    if mode == "manuscript" { deferred-legends() }
-    else { section("figure-legends", [Figure legends], fresh: true); section("figures", [Figures], fresh: true) }
-    if supplied {
-      if mode == "complete" { pagebreak(weak: true); supplement-content() }
-      else { [Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a new supplement manuscript.] }
+    replay(table)
+    legends()
+    if mode=="complete"{replay(image,proof:true)}
+    if supplied{
+      if mode=="complete"{pagebreak(weak:true);supplement-content()}
+      else{[Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a new supplement manuscript.]}
     }
   }
 }

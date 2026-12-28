@@ -105,7 +105,7 @@
   }
   if mode!="declaration"{title-lines();people-info()}
   if mode=="main"{
-    front-abstract(tr([Abstract:],[Resumen:]),s("abstract"),tr([Keywords:],[Palabras clave:]),keywords(m("keywords_list",default:())))
+    front-abstract(tr([Abstract:],[Resumen:]),(s("abstract"),s(if es{"abstract-es"}else{"abstract-en"})).filter(has).join([ ]),tr([Keywords:],[Palabras clave:]),keywords(m("keywords_list",default:())))
     front-abstract(tr([Resumen:],[Abstract:]),tr(s("abstract-es"),s("abstract-en")),tr([Palabras clave:],[Keywords:]),tr(keywords(m("keywords_es").split(regex("[,;] *"))),keywords(m("keywords_en_list",default:()))))
     s("body")
     s("figures")

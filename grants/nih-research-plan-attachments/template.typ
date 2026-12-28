@@ -8,7 +8,7 @@
   let present(k)=has(src(k))
   let seq(c)=if c.has("children"){c.children}else{(c,)}
   let major(c)=c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1))
-  let attachment=meta.at("attachment",default:"strategy")
+  let attachment=meta.at("attachment",default:"working")
   let title=meta.at("title",default:"")
   let bib=present("bibliography") or slots.at("bib_manual",default:none)!=none or slots.at("bib_entries",default:()).len()>0
   set document(title:if has(title){title}else{"NIH Research Plan Attachments"},author:())
@@ -38,11 +38,12 @@
     src(k)
   }
   let heading-line(c)=heading(level:1,numbering:none,c)
+  let refs()=if bib{
+    heading-line([Bibliography & References Cited])
+    if present("bibliography"){render-bib(src("bibliography"),size:12pt,leading:3pt,entry-spacing:6pt)}else{src("bib_manual")}
+  }
   if attachment=="references"{
-    if bib{
-      heading-line([Bibliography & References Cited])
-      render-bib(src("bibliography"),size:12pt,leading:3pt,entry-spacing:6pt)
-    }else if has(title){strong(title)}
+    if bib{refs()}else if has(title){strong(title)}
   }else if attachment=="r15-resources"{
     if has(title){block(width:100%,sticky:true,below:8pt,strong(title))}
     heading-line([Facilities & Other Resources])
@@ -63,13 +64,15 @@
       if present("body"){src("body")}
     }else if has(title){strong(title)}
   }else{
+    if attachment=="working"{block(width:100%,align(center,emph[Combined review draft — not for submission. Select the appropriate separate attachment when applying.]))}
     if has(title){block(width:100%,sticky:true,below:8pt,strong(title))}
+    if attachment=="working"{section("specific-aims",[Specific Aims])}
     if present("abstract"){src("abstract")}
     if present("introduction"){src("introduction")}
     section("significance",[Significance])
     section("innovation",[Innovation])
     section("approach",[Approach])
-    if attachment=="r15-strategy"{
+    if attachment in ("r15-strategy","working"){
       section("student-participation",[Student participation in research])
       section("supervision",[Research supervision])
       section("safety",[Laboratory safety])
@@ -77,8 +80,17 @@
     if present("body"){src("body")}
     if present("conclusion"){src("conclusion")}
     if present("appendix"){src("appendix")}
+    if attachment=="working" {
+      section("student-profile",[Student profile and outcomes])
+      section("research-opportunities",[Student research opportunities])
+      section("institution-characteristics",[Institutional characteristics])
+      section("environment-impact",[Impact on the institutional research environment])
+      section("institution-resources",[Available resources])
+      section("other-sites",[Other performance sites and access])
+      refs()
+    }
   }
-  if meta.at("attachment", default: "strategy") in ("strategy", "aims", "r15-strategy", "r15-resources",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+  if attachment in ("strategy", "aims", "r15-strategy", "r15-resources",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
     let lang = meta.at("lang", default: "en-US")
     let code = meta.at("lang_code", default: "en")
     let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "文獻表不列在此匯出稿中。請在匯出選項中選擇「參考文獻」產生。" }

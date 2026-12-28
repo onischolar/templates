@@ -1,0 +1,185 @@
+{
+  "id": "journal-of-the-faculty-of-engineering-and-architecture-of-gazi-university-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《加齐大学工程与建筑学院学报》投稿",
+    "en": "Journal of the Faculty of Engineering and Architecture of Gazi University Submission"
+  },
+  "description": {
+    "zh": "适用于 Gazi University 工程与建筑学院学报的土耳其语研究论文、封面及英文扩展摘要。",
+    "en": "Turkish research manuscripts, cover page and extended English abstract for the Journal of the Faculty of Engineering and Architecture of Gazi University."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "tr-TR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-faculty-of-engineering-and-architecture-of-gazi-university-submission/references.csl",
+  "reference": {
+    "label": "Gazi Engineering and Architecture Journal Author Guide",
+    "url": "https://dergipark.org.tr/tr/pub/gazimmfd/page/1851"
+  },
+  "slotOrder": [
+    "highlights",
+    "highlights-en",
+    "abstract",
+    "abstract-en",
+    "abstract-tr",
+    "graphical-abstract",
+    "abstract-objective",
+    "abstract-method",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-extended",
+    "symbols",
+    "abbreviations",
+    "contribution",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts-of-interest",
+    "ethics",
+    "author-contributions",
+    "ai-disclosure",
+    "data-availability",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts-of-interest",
+      "ethics",
+      "author-contributions",
+      "ai-disclosure",
+      "data-availability"
+    ],
+    "privateFields": [
+      "corresponding_phone",
+      "affiliations_other"
+    ]
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Article manuscript, separate author cover, or English extended abstract.",
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "extended"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Article manuscript"
+        },
+        "title": {
+          "zh": "署名封面",
+          "en": "Author cover"
+        },
+        "extended": {
+          "zh": "英文扩展摘要",
+          "en": "English extended abstract"
+        }
+      },
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation of the Turkish title.",
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English counterparts of the Turkish keywords.",
+      "default": ""
+    },
+    "affiliations_other": {
+      "type": "string",
+      "label": {
+        "zh": "英文单位",
+        "en": "English affiliations"
+      },
+      "description": "English institutional addresses in the same order, separated by semicolons.",
+      "default": ""
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": "Contact author’s telephone number.",
+      "default": ""
+    },
+    "blind_funding_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名资助声明",
+        "en": "Anonymous funding"
+      },
+      "description": "Funding without identifying information.",
+      "default": ""
+    },
+    "blind_conflict_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突声明",
+        "en": "Anonymous conflicts of interest"
+      },
+      "description": "Conflicts of interest without identifying information.",
+      "default": ""
+    },
+    "blind_ethics_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethical approval"
+      },
+      "description": "Ethical approval without identifying information.",
+      "default": ""
+    },
+    "blind_contribution_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名作者贡献声明",
+        "en": "Anonymous author contributions"
+      },
+      "description": "Author contributions without identifying information.",
+      "default": ""
+    },
+    "blind_ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名AI使用声明",
+        "en": "Anonymous ai disclosure"
+      },
+      "description": "AI disclosure without identifying information.",
+      "default": ""
+    },
+    "blind_data_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性声明",
+        "en": "Anonymous data availability"
+      },
+      "description": "Data availability without identifying information.",
+      "default": ""
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "sot-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国毒理学会（SOT）年会研究摘要",
+    "en": "Society of Toxicology Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国毒理学会年会在线分段研究摘要及核对稿。",
+    "en": "Structured research abstract for the Society of Toxicology Annual Meeting online submission."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "SOT 2027 Abstract Submission Guidelines",
+    "url": "https://www.toxicology.org/events/am/AM2027/abstract-submissions.asp"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "会议主题",
+        "en": "Topic"
+      },
+      "description": "Topic or session title selected in the submission form."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告类型",
+        "en": "Presentation format"
+      },
+      "description": "For example, oral or poster."
+    },
+    "sponsor": {
+      "type": "string",
+      "label": {
+        "zh": "推荐会员",
+        "en": "Sponsor"
+      },
+      "description": "Name of the eligible SOT member or sponsoring organisation."
+    },
+    "category_second": {
+      "type": "string",
+      "label": {
+        "zh": "第二类别",
+        "en": "Second category"
+      },
+      "description": "Additional selected abstract category."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "conclusion",
+    "competing-interests",
+    "competing-interests-blind",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "sponsor"
+    ]
+  }
+}

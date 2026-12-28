@@ -6,7 +6,7 @@
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ],())
-  let mode=m("document_part",d:"description")
+  let mode=m("document_part",d:"working")
   set document(title:if has(m("title")){m("title")}else{"NSF National I-Corps Teams Proposal"},author:())
   set page(paper:"us-letter",margin:1in,numbering:none,number-align:right+bottom)
   set text(font:("Times New Roman",)+latin-serif,size:11pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
@@ -23,9 +23,10 @@
   show figure.where(kind:image):set figure.caption(position:bottom)
   show table.cell:set par(leading:2pt,spacing:3pt,justify:false)
   let sec(k,l)={if has(s(k)){if l!=""{heading(level:1,l)};s(k);parbreak()}}
-  let refs(l)={if has(s("bibliography")) or s("bib_manual")!=none or slots.at("bib_entries",default:()).len()>0{if l!=""{heading(level:1,l)};render-bib(s("bibliography"),size:11pt,leading:3pt,entry-spacing:3pt,hanging-indent:8mm)}}
+  let refs(l)={if has(s("bibliography")) or s("bib_manual")!=none or slots.at("bib_entries",default:()).len()>0{if l!=""{heading(level:1,l)};if has(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:3pt,entry-spacing:3pt,hanging-indent:8mm)}else{s("bib_manual")}}}
   let title()=if has(m("title")){heading(level:1,m("title"))}
 
+  if mode=="working"{block(width:100%,align(center,emph[Combined review draft — not for submission. Select the appropriate separate attachment when applying.]))}
   if mode=="working" {title()} else if has(m("title")) and not ("team","lineage","commercial-impact","plan","broader-impacts","overview","intellectual-merit","technology","market","body","bibliography",).any(k=>has(s(k))) {title()}
   if mode=="description" {
     sec("team","1. NSF National I-Corps Team")
@@ -65,7 +66,7 @@
     sec("market","Application / Market")
     refs("References")
   }
-  if meta.at("document_part", default: "description") in ("description", "summary", "executive",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+  if mode in ("description", "summary", "executive",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
     let lang = meta.at("lang", default: "en-US")
     let code = meta.at("lang_code", default: "en")
     let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "文獻表不列在此匯出稿中。請在匯出選項中選擇「參考文獻」產生。" }

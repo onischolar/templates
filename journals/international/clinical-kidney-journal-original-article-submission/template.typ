@@ -173,28 +173,43 @@
       })
     }
   }
-  let figures-file()={
-    {
-      show:oni-figures
-      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,table,figure.where(kind:table)): _=>[]
-      show footnote:f=>context {pdf.artifact([#metadata(f.location())<alt-hidden-note>])}
-      show figure.where(kind:image):f=>context {
-        let p=oni-parts(f)
-        if p!=none {pdf.artifact([#metadata((body:p.body,title:p.title,number:p.number,translated:p.translated,note:p.note,footnotes:p.footnotes))<alt-art>])}
-      }
-      for k in ("introduction","methods","results","body","discussion","conclusions","figures") {slots.at(k,default:[])}
-    }
-    context for (i,p) in query(<alt-art>).map(x=>x.value).enumerate() {
-      if i>0 {pagebreak(weak:true)}
+  let capture-table(f,notice:false)=context {
+    let p=oni-parts(f)
+    if p!=none {pdf.artifact([#metadata((body:p.body,title:p.title,number:p.number,translated:p.translated,note:p.note,footnotes:p.footnotes))<alt-art>])}
+    if notice {pdf.artifact([#f.supplement #f.counter.display(f.numbering) follows the references.])}
+  }
+  let capture-bare(t,notice:false)={
+    pdf.artifact([#metadata((body:t,title:none,number:none,translated:none,note:none,footnotes:none))<alt-art>])
+    if notice {pdf.artifact([Table follows the references.])}
+  }
+  let replay-art(kind)=context for (i,p) in query(<alt-art>).map(x=>x.value).enumerate() {
+    if i>0 or mode=="manuscript" {pagebreak(weak:true)}
+    if kind==table {if p.number!=none {block(width:100%,sticky:true,below:5pt)[#p.number. #p.title]};p.body}else{
       align(center,p.body)
       block(width:100%,[#p.number. #p.title])
       alt-line(meaningful-alt(p.body,p.title))
-      if p.translated!=none {p.translated}
-      if p.note!=none {p.note}
-      p.footnotes
     }
+    if p.translated!=none {p.translated}
+    if p.note!=none {p.note}
+    p.footnotes
   }
-  show footnote.entry:e=>context if mode!="figures-file" or not query(<alt-hidden-note>).any(m=>m.value==e.note.location()) {e}
+  let figures-file(kind:image)={
+    {
+      show:oni-figures
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak): none
+      show table:t=>if kind==table {capture-bare(t)}
+      show figure.where(kind:table):f=>if kind==table {capture-table(f)}
+      show footnote:f=>context {pdf.artifact([#metadata(f.location())<alt-hidden-note>])}
+      show figure.where(kind:image):set figure(alt:"Artwork collected for the separate file.")
+      show figure.where(kind:image):f=>context if kind==image {
+        let p=oni-parts(f)
+        if p!=none {pdf.artifact([#metadata((body:p.body,title:p.title,number:p.number,translated:p.translated,note:p.note,footnotes:p.footnotes))<alt-art>])}
+      }
+      pdf.artifact({for k in ("introduction","methods","results","body","discussion","conclusions",if kind==table {"tables"}else{"figures"}) {slots.at(k,default:[])}})
+    }
+    replay-art(kind)
+  }
+  show footnote.entry:e=>context if mode not in ("figures-file","tables-file") or not query(<alt-hidden-note>).any(m=>m.value==e.note.location()) {e}
   if mode == "supplement" {
     title-line()
     if supplied { supplement-content() }
@@ -207,27 +222,27 @@
   } else if mode == "figures-file" {
     figures-file()
   } else if mode == "tables-file" {
-    section("tables", [Tables])
-  
+    figures-file(kind:table)
   } else {
     title-page()
     if ("abstract", "abstract-background", "abstract-methods", "abstract-results", "abstract-conclusions", "key-learning-known", "key-learning-adds", "key-learning-impact").any(k => has(s(k))) or meta.keywords_list.len() > 0 {
       pagebreak(weak: true)
       print-abstract()
     }
-    if ("body", "introduction", "methods", "results", "discussion", "conclusions", "acknowledgements", "funding", "ethics", "competing-interests", "data-availability", "author-contributions", "ai-disclosure").any(k => has(s(k))) {
+    if ("body", "introduction", "methods", "results", "discussion", "conclusions", "acknowledgements", "funding", "ethics", "competing-interests", "data-availability", "author-contributions", "ai-disclosure", "tables").any(k => has(s(k))) {
       pagebreak(weak: true)
       if mode == "manuscript" {
         show figure.where(kind: image): set figure(alt: "Caption for image supplied separately.")
         show figure.where(kind: image): f => image-legend(f)
-        
+        show figure.where(kind:table):f=>capture-table(f,notice:true)
+        show table:t=>capture-bare(t,notice:true)
         print-body()
+        s("tables")
       } else { print-body() }
     }
-    
     refs(fresh: true)
     if mode == "manuscript" {
-      section("tables", [Tables], fresh: true)
+      replay-art(table)
       section("figure-legends", [Figure legends], fresh: true)
       if has(s("figures")) {
         pagebreak(weak: true)
@@ -237,11 +252,8 @@
       }
       if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For an independently numbered reference list, create a separate supplement manuscript.]) }
     } else {
-      section("tables", [Tables], fresh: true)
-      section("figure-legends", [Figure legends], fresh: true)
-      section("figures", [Figures], fresh: true)
+      for (k,label) in (("tables",[Tables]),("figure-legends",[Figure legends]),("figures",[Figures])) {section(k,label,fresh:true)}
       if supplied { pagebreak(weak: true); supplement-content() }
-      
     }
   }
 }

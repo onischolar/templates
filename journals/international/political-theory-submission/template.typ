@@ -6,7 +6,7 @@
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",[],[ ],())
   let present(k)=has(s(k))
-  let mode=g("document_part",d:"manuscript")
+  let mode=g("document_part",d:"review-copy")
   let named=not meta.is_blind and mode in ("manuscript","title","review-copy")
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))

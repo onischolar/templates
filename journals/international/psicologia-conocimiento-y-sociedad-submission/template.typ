@@ -14,7 +14,7 @@
   let title=m("title")
   let titles=(es:if l=="es"{title}else{m("title_es")},en:if l=="en"{title}else{m("title_en")},pt:if l=="pt"{title}else{m("title_pt")})
   let keys(k)=if k==l{m("keywords_list",default:()).join(", ")}else if k=="en"{m("keywords_en_list",default:()).join(", ")}else{m("keywords_"+k)}
-  let abs(k)=if k==l{s("abstract")}else{s("abstract-"+k)}
+  let abs(k)=if k==l{(s("abstract"),s("abstract-"+k)).filter(has).join([ ])}else{s("abstract-"+k)}
   let absnames=(es:[Resumen],en:[Abstract],pt:[Resumo])
   let keynames=(es:[Palabras clave:],en:[Keywords:],pt:[Palavras-chave:])
   set document(title:title,author:authors.map(a=>a.name))

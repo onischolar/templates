@@ -1,0 +1,60 @@
+{
+  "id": "radioengineering-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/radioengineering-submission/journal.csl",
+  "name": {
+    "en": "Radioengineering — Submission",
+    "zh": "《无线电工程》投稿论文"
+  },
+  "description": {
+    "en": "For research manuscripts submitted to Radioengineering.",
+    "zh": "适用于 Radioengineering（无线电工程）的研究论文投稿。"
+  },
+  "reference": {
+    "label": "Radioengineering — Instructions for Authors",
+    "url": "https://www.radioeng.cz/info/10-guidelines-for-authors.htm"
+  },
+  "params": {
+    "category": {
+      "type": "string",
+      "label": {
+        "en": "Category",
+        "zh": "学科类别"
+      },
+      "description": "Paper category, e.g. Circuits, Antennas, Signal Processing.",
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "description": "Concise running title for even-page headers.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "bibliography",
+    "author-biography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-biography"
+    ]
+  }
+}

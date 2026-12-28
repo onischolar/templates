@@ -181,11 +181,35 @@
     }
     refs(header: not has(s("supplementary-references")))
   }
+  let figures-file() = {
+    {
+      show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): _ => []
+      show footnote: f => context { pdf.artifact([#metadata(f.location())<pm-hidden-note>]) }
+      show figure.where(kind: table): _ => []
+      show table: _ => []
+      show figure.where(kind: image): f => context {
+        let p = oni-parts(f)
+        let body = if p == none { f.body } else { p.body }
+        pdf.artifact([#metadata(body)<pm-image-file>])
+      }
+      for key in ("abstract", "abstract-background", "abstract-objectives", "abstract-design", "abstract-setting", "abstract-subjects", "abstract-methods", "abstract-results", "abstract-conclusions", "introduction", "methods", "results", "body", "discussion", "conclusions", "figures", "figure-legends") {
+        if has(s(key)) { s(key) }
+      }
+    }
+    context for (i, body) in query(<pm-image-file>).map(m => m.value).enumerate() {
+      if i > 0 { pagebreak(weak: true) }
+      align(center, body)
+    }
+  }
+  set footnote.entry(separator: none) if mode == "figures-file"
+  show footnote.entry: e => context {
+    if not query(<pm-hidden-note>).any(m => m.value == e.note.location()) { e }
+  }
   let cover-file() = if named { title-line(); section("cover-letter", [Cover letter]) }
   if mode == "title-page" { title-page() }
   else if mode == "cover-letter" { cover-file() }
   else if mode == "supplement" { supplement-file() }
-  else if mode == "figures-file" { section("figures", [Figures]) }
+  else if mode == "figures-file" { figures-file() }
   else if mode == "infographic-file" {
     show figure.where(kind: image): set figure(numbering: none)
     section("infographic", [Infographic])
