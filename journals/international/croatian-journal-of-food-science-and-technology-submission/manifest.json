@@ -1,0 +1,121 @@
+{
+  "id": "croatian-journal-of-food-science-and-technology-submission",
+  "name": {
+    "zh": "《克罗地亚食品科学与技术杂志》投稿稿",
+    "en": "Croatian Journal of Food Science and Technology manuscript"
+  },
+  "description": {
+    "zh": "适用于 Croatian Journal of Food Science and Technology 的原创研究及其他学术稿件。",
+    "en": "For research and other scholarly manuscripts submitted to Croatian Journal of Food Science and Technology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/croatian-journal-of-food-science-and-technology-submission/journal.csl",
+  "reference": {
+    "label": "Croatian Journal of Food Science and Technology — Instructions for Authors (2026)",
+    "url": "https://www.ptfos.unios.hr/novicjfst/wp-content/uploads/2026/07/Author-information-pack.pdf"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose manuscript or accompanying letter.",
+      "options": [
+        "Manuscript",
+        "Cover letter"
+      ],
+      "default": "Manuscript",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the manuscript category.",
+      "options": [
+        "Original scientific paper",
+        "Scientific note",
+        "Review"
+      ],
+      "default": "Original scientific paper",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address, telephone and fax of the corresponding author.",
+      "setup": false
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "options": [
+        "Unspecified",
+        "None"
+      ],
+      "default": "Unspecified",
+      "setup": false,
+      "description": "Select None only if there is no funding."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "Unspecified",
+        "None"
+      ],
+      "default": "Unspecified",
+      "setup": false,
+      "description": "Select None only if there is no competing interest."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "ethics-statement",
+    "competing-interests",
+    "author-contributions",
+    "author-note",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "data-availability",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

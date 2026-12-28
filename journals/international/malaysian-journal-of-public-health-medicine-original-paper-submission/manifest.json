@@ -1,0 +1,215 @@
+{
+  "id": "malaysian-journal-of-public-health-medicine-original-paper-submission",
+  "name": {
+    "zh": "《马来西亚公共卫生医学杂志》原创研究投稿稿",
+    "en": "Malaysian Journal of Public Health Medicine Original Research"
+  },
+  "description": {
+    "zh": "适用于《马来西亚公共卫生医学杂志》英语及马来语原创研究投稿稿。",
+    "en": "Original research manuscript for Malaysian Journal of Public Health Medicine in English or Bahasa Malaysia."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/malaysian-journal-of-public-health-medicine-original-paper-submission/references.csl",
+  "reference": {
+    "label": "Authors Guidelines",
+    "url": "https://www.mjphm.org/index.php/mjphm/AutGuide2"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author's postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author's telephone number.",
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author's email address.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose No competing interests only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose No funding only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用",
+        "en": "AI use"
+      },
+      "description": "Select whether AI or LLM tools were used. Describe any use in the relevant manuscript field.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "used": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose a complete manuscript or a submission component.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "statistics",
+    "ai-methods",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "ai-methods-blind",
+    "ai-declaration-blind",
+    "author-contacts",
+    "data-availability",
+    "data-availability-blind",
+    "abstract-en",
+    "abstract-en-background",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusion"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_email"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "ai-methods",
+      "ai-declaration",
+      "author-contacts",
+      "data-availability"
+    ]
+  }
+}

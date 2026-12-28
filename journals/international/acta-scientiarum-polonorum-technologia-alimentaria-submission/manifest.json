@@ -1,0 +1,105 @@
+{
+  "id": "acta-scientiarum-polonorum-technologia-alimentaria-submission",
+  "name": {
+    "zh": "《波兰食品技术学报》投稿稿",
+    "en": "Acta Scientiarum Polonorum Technologia Alimentaria manuscript"
+  },
+  "description": {
+    "zh": "适用于 Acta Scientiarum Polonorum Technologia Alimentaria 研究论文及短篇通讯。",
+    "en": "For research articles and short communications in Acta Scientiarum Polonorum Technologia Alimentaria."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-scientiarum-polonorum-technologia-alimentaria-submission/journal.csl",
+  "reference": {
+    "label": "Acta Scientiarum Polonorum Technologia Alimentaria — Instructions for Authors",
+    "url": "https://www.food.actapol.net/en/manuscript_preparation_guide"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose manuscript, separate author and funding information or cover letter.",
+      "options": [
+        "Manuscript",
+        "Author information",
+        "Cover letter"
+      ],
+      "default": "Manuscript",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the manuscript category.",
+      "options": [
+        "Original paper",
+        "Research note",
+        "Review"
+      ],
+      "default": "Original paper",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Continuous lines for submission; turn off for an accessible preview.",
+      "default": true,
+      "setup": false
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Street, postal code, city, country, telephone and fax.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "body",
+    "conclusion",
+    "funding",
+    "competing-interests",
+    "ai-declaration",
+    "author-contributions",
+    "acknowledgements",
+    "author-note",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

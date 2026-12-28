@@ -1,0 +1,125 @@
+{
+  "id": "journal-of-applied-oral-science-submission",
+  "name": {
+    "zh": "《应用口腔科学杂志》投稿稿",
+    "en": "Journal of Applied Oral Science Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊口腔科学研究投稿，包括独立标题页、图件和图形摘要导出。",
+    "en": "For JAOS original research and invited reviews, with separate title page, figures and graphic abstract exports."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Applied Oral Science — Instructions to Authors",
+    "url": "https://revistas.usp.br/jaos/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-applied-oral-science-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Select the part to export.",
+      "options": [
+        "main",
+        "title-page",
+        "artwork",
+        "complete",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Name and email address for correspondence."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Manuscript category.",
+      "options": [
+        "Original article",
+        "Invited review",
+        "Invited systematic review"
+      ],
+      "default": "Original article",
+      "setup": true
+    },
+    "thesis_origin": {
+      "type": "string",
+      "label": {
+        "zh": "学位论文来源",
+        "en": "Thesis origin"
+      },
+      "description": "Whether the work derives from a thesis or dissertation and its access link, if available."
+    },
+    "preprint": {
+      "type": "string",
+      "label": {
+        "zh": "预印本信息",
+        "en": "Preprint"
+      },
+      "description": "Preprint repository address and DOI."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ethics",
+    "anonymous-ethics",
+    "figures",
+    "tables",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "graphical-abstract",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "thesis_origin",
+      "preprint"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics"
+    ]
+  },
+  "class": "article"
+}

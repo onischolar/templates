@@ -1,0 +1,99 @@
+{
+  "id": "journal-of-plant-protection-research-submission",
+  "name": {
+    "zh": "《植物保护研究杂志》（波兰）投稿稿",
+    "en": "Journal of Plant Protection Research manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Plant Protection Research 的原创研究及综述稿件。",
+    "en": "For original research and reviews in Journal of Plant Protection Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-plant-protection-research-submission/journal.csl",
+  "reference": {
+    "label": "Journal of Plant Protection Research — Instructions for Authors (2026)",
+    "url": "https://wydawnictwo.pan.pl/index.php/jppr/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose manuscript, separate tables and figures, complete preview, graphical abstract, highlights or cover letter.",
+      "options": [
+        "Manuscript",
+        "Tables and figures",
+        "Complete",
+        "Graphical abstract",
+        "Highlights",
+        "Cover letter"
+      ],
+      "default": "Manuscript",
+      "setup": true
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "options": [
+        "Unspecified",
+        "None"
+      ],
+      "default": "Unspecified",
+      "setup": false,
+      "description": "Select None only if there is no funding."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "Unspecified",
+        "None"
+      ],
+      "default": "Unspecified",
+      "setup": false,
+      "description": "Select None only if there is no competing interest."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "author-note",
+    "ethics-statement",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "cover-letter",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

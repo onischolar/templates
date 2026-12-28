@@ -1,0 +1,323 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" delimiter-precedes-last="never" page-range-format="expanded" demote-non-dropping-particle="sort-only" default-locale="en-GB">
+  <info>
+    <title>Plant Protection Science</title>
+    <title-short>Plant Protection Science</title-short>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/plant-protection-science-submission/journal.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/plant-protection-science-submission/journal.csl" rel="self" />
+    <link href="http://www.zotero.org/styles/imperial-college-london-author-date" rel="template" />
+    <link href="https://pps.agriculturejournals.cz/incfiles/inf-990000-3200_002.pdf" rel="documentation" />
+    <author>
+      <name>Peter L Jones</name>
+      <email>10101833@ex.uwl.ac.uk</email>
+    </author>
+    <category citation-format="author-date" />
+    <summary>Plant Protection Science author-date rules, adapted from the CAAS author-date style.</summary>
+    <updated>2023-09-04T12:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name font-style="normal" initialize-with=". " name-as-sort-order="all" />
+      <et-al font-style="normal" font-variant="normal" font-weight="normal" text-decoration="none" />
+      <label form="short" font-style="normal" prefix=" " suffix=" " />
+      <substitute>
+        <names variable="translator" font-style="normal" />
+        <text macro="editor" />
+        <text variable="publisher" />
+      </substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <name initialize-with=". " name-as-sort-order="all" />
+      <label form="short" text-case="capitalize-first" strip-periods="true" prefix=" (" suffix=")" />
+    </names>
+  </macro>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" font-style="normal" />
+      <et-al font-style="normal" />
+      <substitute>
+        <names variable="translator" />
+        <text macro="editor-short" />
+        <text variable="publisher" form="short" />
+        <text macro="anon" />
+      </substitute>
+    </names>
+  </macro>
+  <macro name="editor-short">
+    <names variable="editor">
+      <name form="short" />
+      <et-al font-style="italic" />
+      <label form="short" text-case="capitalize-first" strip-periods="true" prefix=" (" suffix=")" />
+    </names>
+  </macro>
+  <macro name="anon">
+    <text term="anonymous" form="short" text-case="capitalize-first" strip-periods="true" />
+  </macro>
+  <macro name="title">
+    <choose>
+      <if type="book graphic" match="any">
+        <text variable="title" font-style="italic" font-weight="normal" text-decoration="none" />
+      </if>
+      <else-if type="article-newspaper interview" match="any">
+        <text variable="title" />
+      </else-if>
+      <else-if type="webpage" match="any">
+        <text variable="title" font-style="italic" />
+      </else-if>
+      <else-if variable="container-title" match="none">
+        <text variable="title" font-style="italic" text-decoration="none" />
+      </else-if>
+      <else>
+        <text variable="title" text-decoration="none" />
+      </else>
+    </choose>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal" />
+          <text value="Ed." />
+        </group>
+      </if>
+      <else>
+        <text variable="edition" />
+      </else>
+    </choose>
+  </macro>
+  <macro name="vol_iss">
+    <group delimiter=" ">
+      <text variable="volume" />
+      <text variable="issue" prefix="(" suffix=")" />
+    </group>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=": ">
+      <text variable="publisher-place" />
+      <choose>
+        <if type="article-newspaper interview" match="any">
+          <text variable="container-title" font-style="italic" />
+        </if>
+        <else-if type="webpage" match="any">
+          <text variable="container-title" suffix="." />
+        </else-if>
+        <else>
+          <text variable="publisher" suffix="." />
+        </else>
+      </choose>
+    </group>
+  </macro>
+  <macro name="access">
+    <group delimiter=" ">
+      <text variable="archive" font-style="italic" />
+      <text macro="location" />
+      <group prefix="[" suffix="]">
+        <text term="accessed" text-case="capitalize-first" suffix=" " />
+        <date variable="accessed">
+          <date-part name="day" suffix=" " />
+          <date-part name="month" suffix=" " />
+          <date-part name="year" />
+        </date>
+      </group>
+    </group>
+  </macro>
+  <macro name="location">
+    <choose>
+      <if match="any" variable="DOI URL">
+        <choose>
+          <if type="article-newspaper" match="any">
+            <text term="online" text-case="capitalize-first" prefix="[" suffix="]. " />
+            <text macro="issued" suffix="." />
+            <group>
+              <text term="available at" text-case="capitalize-first" strip-periods="true" prefix=" " suffix=": " />
+            </group>
+          </if>
+          <else-if type="webpage figure graphic" match="any">
+            <text term="online" text-case="capitalize-first" prefix="[" suffix="]. " />
+            <text macro="publisher" />
+            <text term="available at" text-case="capitalize-first" prefix=" " suffix=": " />
+          </else-if>
+          <else>
+            <text term="online" text-case="capitalize-first" prefix="[" suffix="]. " />
+            <text term="available at" text-case="capitalize-first" suffix=": " />
+          </else>
+        </choose>
+        <choose>
+          <if variable="DOI">
+            <text variable="DOI" prefix="doi:" />
+          </if>
+          <else-if variable="URL">
+            <text variable="URL" />
+          </else-if>
+        </choose>
+      </if>
+    </choose>
+  </macro>
+  <macro name="issued">
+    <group delimiter=" ">
+      <choose>
+        <if type="paper-conference broadcast article-newspaper" match="any">
+          <date variable="issued" delimiter=" ">
+            <date-part name="day" />
+            <date-part name="month" />
+          </date>
+        </if>
+        <else-if type="interview" match="any">
+          <date form="text" date-parts="year-month-day" variable="issued" />
+        </else-if>
+      </choose>
+      <choose>
+        <if type="paper-conference" match="any">
+          <date variable="issued">
+            <date-part name="year" />
+          </date>
+        </if>
+      </choose>
+    </group>
+  </macro>
+  <macro name="pages">
+    <group>
+      <label variable="page" form="short" />
+      <text variable="page" form="short" />
+    </group>
+  </macro>
+  <macro name="collection">
+    <group delimiter=" ">
+      <text variable="collection-title" />
+      <text variable="collection-number" />
+    </group>
+  </macro>
+  <macro name="year-date">
+    <choose>
+      <if match="none" is-uncertain-date="issued">
+        <date date-parts="year" form="text" variable="issued" />
+      </if>
+      <else>
+        <text term="no date" form="short" />
+      </else>
+    </choose>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" and="symbol">
+    <sort>
+      <key variable="issued" />
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=" ">
+        <text macro="author-short" />
+        <group delimiter=", ">
+          <text macro="year-date" />
+          <group delimiter=" ">
+            <label variable="locator" form="short" />
+            <text variable="locator" />
+          </group>
+        </group>
+      </group>
+    </layout>
+  </citation>
+  <macro name="agri-author">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="." delimiter=", " />
+      <substitute>
+        <names variable="editor" />
+        <text variable="title" />
+      </substitute>
+    </names>
+  </macro>
+  <macro name="agri-editor">
+    <names variable="editor">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="." delimiter=", " />
+      <label form="short" prefix=" (" suffix=")" text-case="lowercase" strip-periods="true" />
+    </names>
+  </macro>
+  <bibliography>
+    <sort>
+      <key macro="author" />
+      <key macro="year-date" />
+      <key variable="title" />
+    </sort>
+    <layout>
+      <group delimiter=" ">
+        <text macro="agri-author" />
+        <date variable="issued" prefix="(" suffix="):">
+          <date-part name="year" />
+        </date>
+        <choose>
+          <if type="article-journal article-magazine" match="any">
+            <group delimiter=". " suffix=".">
+              <text variable="title" />
+              <group delimiter=", ">
+                <text variable="container-title" />
+                <group delimiter=": ">
+                  <text variable="volume" />
+                  <text variable="page" />
+                </group>
+              </group>
+            </group>
+          </if>
+          <else-if type="book" match="any">
+            <group delimiter=". " suffix=".">
+              <text variable="title" />
+              <text macro="edition" />
+              <group delimiter=", ">
+                <text variable="publisher-place" />
+                <text variable="publisher" />
+              </group>
+            </group>
+          </else-if>
+          <else-if type="chapter paper-conference" match="any">
+            <group delimiter=". " suffix=".">
+              <text variable="title" />
+              <group delimiter=", " prefix="In: ">
+                <group delimiter=": ">
+                  <text macro="agri-editor" />
+                  <text variable="container-title" />
+                </group>
+                <text variable="event-place" />
+                <text variable="publisher-place" />
+                <group delimiter=": ">
+                  <text variable="publisher" />
+                  <text variable="page" />
+                </group>
+              </group>
+            </group>
+          </else-if>
+          <else-if type="thesis">
+            <group delimiter=". " suffix=".">
+              <text variable="title" />
+              <text variable="genre" prefix="[" suffix="]" />
+              <group delimiter=", ">
+                <text variable="publisher-place" />
+                <text variable="publisher" />
+              </group>
+            </group>
+          </else-if>
+          <else>
+            <group delimiter=". " suffix=".">
+              <text variable="title" />
+              <text variable="genre" />
+              <group delimiter=", ">
+                <text variable="publisher-place" />
+                <text variable="publisher" />
+              </group>
+            </group>
+          </else>
+        </choose>
+        <choose>
+          <if variable="URL">
+            <group delimiter=" " prefix="Available at: " suffix=".">
+              <text variable="URL" />
+              <date variable="accessed" prefix="(accessed " suffix=")" delimiter=" ">
+                <date-part name="month" form="short" strip-periods="true" />
+                <date-part name="day" suffix="," />
+                <date-part name="year" />
+              </date>
+            </group>
+          </if>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>

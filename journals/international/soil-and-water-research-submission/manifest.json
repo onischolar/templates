@@ -1,0 +1,115 @@
+{
+  "id": "soil-and-water-research-submission",
+  "name": {
+    "zh": "《土壤与水研究》投稿稿",
+    "en": "Soil and Water Research manuscript"
+  },
+  "description": {
+    "zh": "适用于捷克农业科学院 Soil and Water Research 原创研究、综述和短篇通讯。",
+    "en": "For original papers, reviews and short communications in Soil and Water Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/soil-and-water-research-submission/journal.csl",
+  "reference": {
+    "label": "Soil and Water Research — Instructions for Authors (2026)",
+    "url": "https://swr.agriculturejournals.cz/incfiles/inf-990000-3500_002.pdf"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose manuscript, title page, supplement, visual abstract or accompanying letter.",
+      "options": [
+        "Manuscript",
+        "Title page",
+        "Supplement",
+        "Visual abstract",
+        "Cover letter"
+      ],
+      "default": "Manuscript",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the published manuscript category.",
+      "options": [
+        "Original paper",
+        "Review",
+        "Short communication"
+      ],
+      "default": "Original paper",
+      "setup": true
+    },
+    "character_count": {
+      "type": "string",
+      "label": {
+        "zh": "字符数",
+        "en": "Character count"
+      },
+      "description": "Number of characters including spaces.",
+      "setup": false
+    },
+    "citation_line": {
+      "type": "string",
+      "label": {
+        "zh": "正式引文",
+        "en": "Citation"
+      },
+      "description": "Citation supplied by the journal, if assigned.",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Continuous lines for submission; turn off for an accessible preview.",
+      "default": true,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "author-note",
+    "data-availability",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary-material",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "citation_line"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

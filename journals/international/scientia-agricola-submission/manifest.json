@@ -1,0 +1,130 @@
+{
+  "id": "scientia-agricola-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "《Scientia Agricola》农业科学投稿",
+    "en": "Scientia Agricola Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Scientia Agricola 研究、综述稿及独立图表和投稿信。",
+    "en": "For Scientia Agricola manuscripts, illustrations and cover letter."
+  },
+  "reference": {
+    "label": "Scientia Agricola — Instructions for authors",
+    "url": "https://www.scielo.br/journal/sa/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/scientia-agricola-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Select the manuscript or separate submission file.",
+      "options": [
+        "main",
+        "cover-letter",
+        "artwork",
+        "complete",
+        "highlights"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "图表"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "研究亮点"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Continuous line numbers for submission.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "default": "yes",
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Abbreviated title of at most 40 characters.",
+      "setup": true
+    },
+    "manuscript_category": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Manuscript category"
+      },
+      "description": "Subject area, e.g. Crop Science.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "highlights"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

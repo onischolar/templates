@@ -1,0 +1,106 @@
+{
+  "id": "folia-horticulturae-submission",
+  "name": {
+    "zh": "《园艺学报》（波兰）投稿稿",
+    "en": "Folia Horticulturae manuscript"
+  },
+  "description": {
+    "zh": "适用于 Folia Horticulturae 的原创研究及综述稿件。",
+    "en": "For original research and reviews in Folia Horticulturae."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/folia-horticulturae-submission/journal.csl",
+  "reference": {
+    "label": "Folia Horticulturae — Instructions for Authors (2026)",
+    "url": "https://sciendo-parsed-data-feed.s3.eu-central-1.amazonaws.com/FHORT/Instructions_for_Authors.pdf"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the manuscript, separate figure file, complete preview or cover letter.",
+      "options": [
+        "Manuscript",
+        "Figures",
+        "Complete",
+        "Cover letter"
+      ],
+      "default": "Manuscript",
+      "setup": true
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "options": [
+        "Unspecified",
+        "None"
+      ],
+      "default": "Unspecified",
+      "setup": false,
+      "description": "Select None only if there is no funding."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "Unspecified",
+        "None"
+      ],
+      "default": "Unspecified",
+      "setup": false,
+      "description": "Select None only if there is no competing interest."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": "Abbreviated title (up to 100 characters).",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "author-note",
+    "ethics-statement",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "cover-letter",
+    "abbreviations",
+    "supplementary-material"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

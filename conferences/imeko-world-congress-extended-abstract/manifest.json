@@ -1,0 +1,108 @@
+{
+  "id": "imeko-world-congress-extended-abstract",
+  "name": {
+    "zh": "国际计量联合会 IMEKO 世界大会扩展摘要",
+    "en": "IMEKO World Congress Extended Abstract"
+  },
+  "description": {
+    "zh": "适用于 IMEKO 世界大会4–5页扩展摘要及同一版式的终稿。",
+    "en": "Four- to five-page extended abstracts and final papers in the IMEKO World Congress manuscript format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "IMEKO 2027 Initial Author Instructions and Official Templates",
+    "url": "https://imeko2027.org/initial-author-instructions/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/imeko-world-congress-extended-abstract/references.csl",
+  "params": {
+    "author_addresses": {
+      "type": "string",
+      "label": {
+        "zh": "作者通讯地址",
+        "en": "Author postal addresses"
+      },
+      "description": "Postal addresses in author order, separated by semicolons."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "description": "Submission abstracts omit formulas and footnotes with a notice. Complete manuscript shows them for review. Avoid references in the abstract.",
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿稿",
+          "en": "Submission paper"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    },
+    "conference_info": {
+      "type": "string",
+      "label": {
+        "zh": "会议信息",
+        "en": "Conference information"
+      },
+      "description": "Congress name, theme, dates and venue; enter on separate lines.",
+      "default": "IMEKO World Congress"
+    },
+    "corresponding_author_number": {
+      "type": "number",
+      "label": {
+        "zh": "通信作者序号",
+        "en": "Corresponding author number"
+      },
+      "description": "Position in the author list, starting at 1.",
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "author_addresses"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  }
+}

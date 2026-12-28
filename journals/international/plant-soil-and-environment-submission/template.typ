@@ -25,11 +25,11 @@
   set document(title:meta.title,author:au.map(a=>a.name))
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:bottom+left)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,top-edge:1em,bottom-edge:0pt,lang:meta.lang_code)
-  set par(justify:true,first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
+  set par(justify:true,first-line-indent:0pt,leading:15.6pt,spacing:21.6pt)
   set par.line(numbering:"1",numbering-scope:"document") if mode=="Manuscript" and meta.at("line_numbers",default:true)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set block(sticky:true,above:15pt,below:15.6pt)
+  show heading:set block(sticky:true,above:25pt,below:15.6pt)
   show heading.where(level:1):h=>upper(h)
   show heading.where(level:3):set text(style:"italic")
   show heading.where(level:4):set text(weight:"regular",style:"italic")
@@ -105,7 +105,7 @@
   let appendices()=if has(s("appendix")){
     counter(heading).update(0)
     set heading(numbering:"A.1",supplement:[Appendix])
-    show heading.where(level:1):h=>block(width:100%,sticky:true,above:15pt,below:15.6pt,upper([
+    show heading.where(level:1):h=>block(width:100%,sticky:true,above:25pt,below:15.6pt,upper([
       #h.supplement #context numbering(h.numbering,..counter(heading).at(h.location())): #h.body
     ]))
     s("appendix")

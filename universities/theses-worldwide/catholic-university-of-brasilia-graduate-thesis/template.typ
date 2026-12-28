@@ -32,7 +32,6 @@
   let city = val("city", default: "Brasília")
   let lead = 8.7pt
   let single = 1.8pt
-  let first-indent = 1.25cm
   let duplex = val("print_mode") == "anverso-verso"
   let next() = pagebreak(weak: true)
   let recto() = if duplex { pagebreak(weak: true, to: "odd") } else { next() }
@@ -45,7 +44,7 @@
   let nature = [#kind apresentada #if programme != "" { [ao Programa de Pós-Graduação Stricto Sensu em #programme da] } else { [à] } Universidade Católica de Brasília (UCB), como requisito parcial para obtenção do título de #degree#if val("degree_field") != "" { [ em #val("degree_field")] }.]
   set document(title: meta.title, author: authors)
   set text(font: if val("family", default: "Arial") == "Arial" { ("Arial",) + latin-sans } else { ("Times New Roman",) + latin-serif }, size: 12pt, lang: "pt", region: "BR", fill: black, top-edge: 1em, bottom-edge: 0pt)
-  set par(first-line-indent: (amount: first-indent, all: true), justify: true, leading: lead, spacing: lead)
+  set par(first-line-indent: (amount: 1.25cm, all: true), justify: true, leading: lead, spacing: lead)
   show link: set text(fill: black)
   set page(paper: "a4", margin: 0pt, numbering: none, background: image("cover-frame.svg", width: 100%, height: 100%, alt: "Moldura geométrica azul da capa"))
   let cover-text(c, color: rgb("#000080"), align-at: center) = block(width: 100%, {

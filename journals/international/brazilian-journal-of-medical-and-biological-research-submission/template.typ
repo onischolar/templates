@@ -74,32 +74,46 @@
       safe("data-availability",[Data availability])
     }
     let method-done=false
-    for (k,hd) in (("introduction",[Introduction]),("methods",[Material and Methods]),("body",none),("results",[Results]),("discussion",[Discussion]),("conclusions",[Conclusion])) {
+    let conclusion-done=false
+    let conclusion=s("conclusions")
+    let conclusion-content()=if has(conclusion) {
+      parbreak()
+      oni-run-in-headings(conclusion,levels:(3,))
+    }
+    for (k,hd) in (("introduction",[Introduction]),("methods",[Material and Methods]),("body",none),("results",[Results]),("discussion",[Discussion])) {
       if has(s(k)) {
         let c=s(k)
         if hd!=none and not c.at("children",default:(c,)).any(x=>x.func()==heading and x.depth==1) {heading(hd)}
-        if k=="body" and not method-done {
+        if k=="body" {
           let els=c.at("children",default:(c,))
-          let start=els.position(e=>e.func()==heading and e.depth==1 and lower(repr(e.body)).contains("method"))
-          if start!=none {
-            let rest=els.slice(start+1)
-            let next=rest.position(e=>e.func()==heading and e.depth==1)
-            let cut=if next==none {els.len()} else {start+1+next}
-            let c=els.slice(0,cut).join()
-            oni-run-in-headings(c,levels:(3,))
-            method-details()
-            let c=els.slice(cut).join()
-            oni-run-in-headings(c,levels:(3,))
-            method-done=true
-          } else {
-            oni-run-in-headings(c,levels:(3,))
+          let discussion=if not has(s("discussion")) and has(conclusion) {
+            let found=els.enumerate().filter(((i,e))=>e.func()==heading and e.depth==1 and lower(repr(e.body)).contains("discussion")).map(x=>x.first())
+            if found.len()>0{found.last()}
           }
+          let start=if not method-done {els.position(e=>e.func()==heading and e.depth==1 and lower(repr(e.body)).contains("method"))} else {none}
+          let section-end(i)=if i==none {none} else {
+            let next=els.slice(i+1).position(e=>e.func()==heading and e.depth==1)
+            if next==none {els.len()} else {i+1+next}
+          }
+          let cut-method=section-end(start)
+          let cut-discussion=section-end(discussion)
+          let cuts=(cut-method,cut-discussion).filter(x=>x!=none).dedup().sorted()
+          let offset=0
+          for cut in cuts {
+            oni-run-in-headings(els.slice(offset,cut).join(),levels:(3,))
+            if cut==cut-method {method-details();method-done=true}
+            if cut==cut-discussion {conclusion-content();conclusion-done=true}
+            offset=cut
+          }
+          if offset < els.len(){oni-run-in-headings(els.slice(offset).join(),levels:(3,))}
         } else {
           oni-run-in-headings(c,levels:(3,))
         }
         if k=="methods" {method-details();method-done=true}
+        if k=="discussion" and has(conclusion) {conclusion-content();conclusion-done=true}
       }
     }
+    if has(conclusion) and not conclusion-done {heading[Discussion];conclusion-content()}
     if not method-done {method-details()}
   }
   let refs-list()=if has(s("bibliography")) or has(s("bib_manual")) {

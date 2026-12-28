@@ -1,0 +1,251 @@
+{
+  "id": "interface-comunicacao-saude-educacao-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "name": {
+    "zh": "《界面：传播、健康与教育》投稿稿",
+    "en": "Interface – Comunicação, Saúde, Educação Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊研究及综述投稿，提供独立标题页、独立图表和完整稿导出。",
+    "en": "For research and review manuscripts, with separate title page, illustration file and complete preview."
+  },
+  "reference": {
+    "label": "Interface — Instruções aos autores",
+    "url": "https://interface.org.br/submissao/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/interface-comunicacao-saude-educacao-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Selecione o documento a exportar.",
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "artwork",
+        "tables"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "artwork": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Categoria do artigo.",
+      "options": [
+        "Artigo original",
+        "Revisão",
+        "Relato de experiência"
+      ],
+      "default": "Artigo original",
+      "setup": true,
+      "optionLabels": {
+        "Artigo original": {
+          "zh": "原创研究",
+          "en": "Original article"
+        },
+        "Revisão": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Relato de experiência": {
+          "zh": "实践报告",
+          "en": "Experience report"
+        }
+      }
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯信息",
+        "en": "Correspondence"
+      },
+      "description": "Nome, endereço institucional, CEP, telefone e e-mail."
+    },
+    "preprint": {
+      "type": "string",
+      "label": {
+        "zh": "预印本",
+        "en": "Preprint"
+      },
+      "description": "Repositório e DOI do preprint, se aplicável."
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "研究注册",
+        "en": "Study registration"
+      },
+      "description": "Número de registro do ensaio clínico ou revisão."
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语题名",
+        "en": "Portuguese title"
+      },
+      "description": "Título em português."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语题名",
+        "en": "English title"
+      },
+      "description": "Título em inglês."
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": "Título em espanhol."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Três a cinco palavras-chave, separadas por ponto."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语关键词",
+        "en": "English keywords"
+      },
+      "description": "Three to five keywords, separated by periods."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "Tres a cinco palabras clave, separadas por punto."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "无资助声明",
+        "en": "No-funding declaration"
+      },
+      "description": "Selecione apenas se a pesquisa não recebeu financiamento.",
+      "default": "unknown",
+      "options": [
+        "unknown",
+        "none"
+      ],
+      "optionLabels": {
+        "unknown": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "zh": "无冲突声明",
+        "en": "No-conflict declaration"
+      },
+      "description": "Selecione apenas quando não houver conflitos de interesse.",
+      "default": "unknown",
+      "options": [
+        "unknown",
+        "none"
+      ],
+      "optionLabels": {
+        "unknown": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "No conflict"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-es",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "annex",
+    "ethics",
+    "anonymous-ethics",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "acknowledgements",
+    "funding",
+    "cover-letter",
+    "data-availability",
+    "anonymous-data-availability",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "preprint",
+      "trial_registration"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

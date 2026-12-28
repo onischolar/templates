@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" delimiter-precedes-last="always" demote-non-dropping-particle="sort-only" initialize-with="" initialize-with-hyphen="false" name-as-sort-order="all" name-delimiter=", " names-delimiter=", " page-range-format="expanded" sort-separator=" " version="1.0">
+  <info>
+    <title>Acta Veterinaria Belgrade</title>
+    <title-short>Acta Veterinaria Belgrade</title-short>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-veterinaria-belgrade-submission/journal.csl</id>
+    <author>
+      <name>Michael Berkowitz</name>
+      <email>mberkowi@gmu.edu</email>
+    </author>
+    <author>
+      <name>Andrew Dunning</name>
+      <uri>https://orcid.org/0000-0003-0464-5036</uri>
+    </author>
+    <contributor>
+      <name>Petr Hlustik</name>
+      <uri>https://orcid.org/0000-0002-1951-0671</uri>
+    </contributor>
+    <contributor>
+      <name>Sebastian Karcher</name>
+      <uri>https://orcid.org/0000-0001-8249-7388</uri>
+    </contributor>
+    <contributor>
+      <name>Charles Parnot</name>
+      <uri>https://orcid.org/0000-0002-7346-5883</uri>
+    </contributor>
+    <contributor>
+      <name>Sean Takats</name>
+      <uri>https://orcid.org/0000-0002-7851-5069</uri>
+    </contributor>
+    <category citation-format="numeric" />
+    <category field="generic-base" />
+    <category field="medicine" />
+    <category field="science" />
+    <summary>Citing Medicine: The NLM Style Guide for Authors, Editors, and Publishers, 2nd edition (2015), based on ANSI/NISO Z39.29-2005 (R2010); citation-sequence system.</summary>
+    <updated>2026-03-29T15:20:09+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-veterinaria-belgrade-submission/journal.csl" rel="self" />
+    <link href="https://www.actaveterinaria.rs/page/5" rel="documentation" />
+    <link href="http://www.zotero.org/styles/nlm-citation-sequence" rel="template" />
+  </info>
+  <macro name="authors">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", " />
+      <substitute>
+        <names variable="editor" />
+        <text variable="title" />
+      </substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year" />
+    </date>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number" />
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <group delimiter=", ">
+        <text variable="citation-number" />
+        <group delimiter=" ">
+          <label variable="locator" form="short" />
+          <text variable="locator" />
+        </group>
+      </group>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush">
+    <layout>
+      <text variable="citation-number" suffix="." />
+      <group delimiter=": ">
+        <text macro="authors" />
+        <group delimiter=". " suffix=".">
+          <text variable="title" />
+          <choose>
+            <if type="article-journal article-magazine" match="any">
+              <group delimiter=" ">
+                <text variable="container-title" form="short" strip-periods="true" />
+                <group delimiter=", ">
+                  <text macro="year" />
+                  <group delimiter=":">
+                    <text variable="volume" />
+                    <text variable="page" />
+                  </group>
+                </group>
+              </group>
+            </if>
+            <else-if type="chapter paper-conference" match="any">
+              <group delimiter=". ">
+                <text variable="container-title" prefix="In: " />
+                <group delimiter="; ">
+                  <group delimiter=": ">
+                    <text variable="publisher-place" />
+                    <text variable="publisher" />
+                  </group>
+                  <group delimiter=", ">
+                    <text macro="year" />
+                    <text variable="page" />
+                  </group>
+                </group>
+              </group>
+            </else-if>
+            <else-if type="webpage" match="any">
+              <text variable="URL" prefix="[" suffix="]" />
+            </else-if>
+            <else>
+              <group delimiter="; ">
+                <group delimiter=": ">
+                  <text variable="publisher-place" />
+                  <text variable="publisher" />
+                </group>
+                <text macro="year" />
+              </group>
+            </else>
+          </choose>
+        </group>
+      </group>
+    </layout>
+  </bibliography>
+</style>

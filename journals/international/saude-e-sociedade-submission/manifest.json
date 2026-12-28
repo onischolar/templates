@@ -1,0 +1,200 @@
+{
+  "id": "saude-e-sociedade-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "name": {
+    "zh": "《健康与社会》投稿稿",
+    "en": "Saúde e Sociedade Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊研究及综述投稿，提供独立标题页、图表和完整稿导出。",
+    "en": "For research manuscripts, with a title page, illustrations and complete preview."
+  },
+  "reference": {
+    "label": "Saúde e Sociedade — Informação para Autores",
+    "url": "https://revistas.usp.br/sausoc/pt_BR/information/authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/saude-e-sociedade-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Selecione o documento a exportar.",
+      "options": [
+        "main",
+        "title-page",
+        "artwork",
+        "tables",
+        "complete",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "artwork": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "supplement": {
+          "zh": "附加材料",
+          "en": "Additional material"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Título do artigo em inglês."
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语题名",
+        "en": "Portuguese title"
+      },
+      "description": "Título do artigo em português."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语关键词",
+        "en": "English keywords"
+      },
+      "description": "Up to five keywords, separated by semicolons."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Três a cinco palavras-chave, separadas por ponto e vírgula."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯信息",
+        "en": "Correspondence"
+      },
+      "description": "Nome e endereço institucional completo, e-mail e CEP."
+    },
+    "preprint": {
+      "type": "string",
+      "label": {
+        "zh": "预印本",
+        "en": "Preprint"
+      },
+      "description": "URL e DOI do preprint, se aplicável."
+    },
+    "thesis_origin": {
+      "type": "string",
+      "label": {
+        "zh": "论文来源",
+        "en": "Thesis origin"
+      },
+      "description": "Origem do estudo em tese ou dissertação, quando aplicável."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Categoria do manuscrito.",
+      "default": "article",
+      "options": [
+        "article",
+        "essay",
+        "review",
+        "opinion",
+        "interview"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "essay": {
+          "zh": "论文",
+          "en": "Essay"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "opinion": {
+          "zh": "评论",
+          "en": "Opinion"
+        },
+        "interview": {
+          "zh": "访谈",
+          "en": "Interview"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ethics",
+    "anonymous-ethics",
+    "data-availability",
+    "anonymous-data-availability",
+    "author-contributions",
+    "bibliography",
+    "notes",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "preprint",
+      "thesis_origin"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics",
+      "data-availability",
+      "author-contributions"
+    ]
+  }
+}

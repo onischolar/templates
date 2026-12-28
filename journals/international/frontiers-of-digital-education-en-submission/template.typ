@@ -29,6 +29,18 @@
     if has(abs){band("Abstract");abs;parbreak()}
     if keys.len()>0{[#strong[Keywords:] #keys.join("; ")];parbreak()}
   }
+  let comments=counter("author-comments")
+  set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
+  show footnote.entry:e=>context {
+    if not query(<cwe-comment>).any(x=>x.value.origin==e.note.location()){e}
+  }
+  let collect-note(n)=context {
+    comments.step()
+    context {
+      let i=comments.get().first()
+      [#metadata((index:i,body:n.body,origin:n.location())) <cwe-comment>#link(label("cwe-note-"+str(i)),super(str(i)))]
+    }
+  }
   if has-cover{
     title()
     let st=get("short_title")
@@ -60,17 +72,7 @@
   }
   if part=="title-page" and not has-cover{title();abstract-data()}
   if part!="title-page"{
-    let comments=counter("author-comments")
     set footnote(numbering:"1")
-    set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
-    show footnote.entry: e=>{}
-    show footnote:n=>context{
-      comments.step()
-      context{
-        let i=comments.get().first()
-        [#metadata((index:i, body:n.body)) <cwe-comment>#link(label("cwe-note-"+str(i)),super(str(i)))]
-      }
-    }
     if not has-cover or part=="preview"{title();abstract-data()}
     set heading(numbering:none)
     show heading:k=>block(width:100%,above:lead+6pt,below:lead,sticky:true,strong([#if k.numbering!=none{counter(heading).display(k.numbering);h(.5em)}#k.body]))
@@ -83,6 +85,7 @@
     set math.equation(numbering:"(1)",number-align:right)
     let is-art(x)=(x.func()==figure and x.kind in (image,table)) or repr(x).starts-with("styled(child: context()")
     {
+    show footnote:collect-note
     set par(first-line-indent:(amount:14.2pt,all:true))
     show heading:set par(first-line-indent:0pt)
     let rest=slots.body
@@ -122,11 +125,21 @@
     }
     let rest=slots.body
     let tail=(if rest.has("children"){rest.children}else{(rest,)}).filter(is-art)
-    if tail.len()>0{pagebreak(weak:true);for x in tail{x}}
+    if tail.len()>0{
+      pagebreak(weak:true)
+      for x in tail{
+        counter(footnote).update(0)
+        set footnote(numbering:"a")
+        x
+      }
+    }
     if has(slots.at("appendix",default:none)){
       set par(first-line-indent:(amount:14.2pt,all:true))
       show heading:set par(first-line-indent:0pt)
-      slots.appendix
+      let app=slots.appendix
+      for x in (if app.has("children"){app.children}else{(app,)}){
+        if is-art(x){x}else{show footnote:collect-note;x}
+      }
     }
     let dai=get("ai_declaration")
     if has(dai){band("Declaration on the Use of Artificial Intelligence");dai;parbreak()}

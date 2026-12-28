@@ -1,0 +1,128 @@
+{
+  "id": "investigacion-bibliotecologica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Investigación Bibliotecológica – Research article",
+    "zh": "《图书情报学研究》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Investigación Bibliotecológica (UNAM), including bilingual abstracts, separate author information and acknowledgements.",
+    "zh": "适用于墨西哥国立自治大学《图书情报学研究》科研论文投稿，支持双语摘要、独立作者信息及致谢。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – Investigación Bibliotecológica",
+    "url": "https://rev-ib.unam.mx/index.php/ib/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/investigacion-bibliotecologica-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "academic_details": {
+      "type": "string",
+      "label": {
+        "en": "Author details",
+        "zh": "作者信息"
+      },
+      "description": {
+        "en": "Academic degree, citation form, telephone and postal address as applicable.",
+        "zh": "作者学位、引注姓名形式、电话及通信地址等。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Corresponding author’s name and contact details.",
+        "zh": "通信作者姓名及联系信息。"
+      }
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "en": "AI use declaration",
+        "zh": "人工智能使用声明"
+      },
+      "description": {
+        "en": "Indicate the section and purpose of AI use, if applicable.",
+        "zh": "如适用，注明使用人工智能的章节和目的。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "authors",
+        "acknowledgements"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "authors": {
+          "en": "Author information",
+          "zh": "作者信息"
+        },
+        "acknowledgements": {
+          "en": "Acknowledgements",
+          "zh": "致谢"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ],
+    "privateFields": [
+      "academic_details",
+      "correspondence"
+    ]
+  }
+}

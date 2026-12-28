@@ -16,7 +16,7 @@
     <date variable="issued" delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date>
   </macro>
   <macro name="pages">
-    <group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group>
+    <choose><if variable="page"><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></if><else><text variable="number"/></else></choose>
   </macro>
   <macro name="access">
     <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose>

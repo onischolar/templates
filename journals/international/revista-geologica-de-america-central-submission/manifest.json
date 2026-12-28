@@ -1,0 +1,114 @@
+{
+  "id": "revista-geologica-de-america-central-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Geológica de América Central – Research article",
+    "zh": "《中美洲地质学杂志》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Revista Geológica de América Central, with bilingual abstracts, end-of-manuscript tables and figures, and an originality declaration.",
+    "zh": "适用于《中美洲地质学杂志》科研论文投稿，支持双语摘要、文末图表及独立原创性声明。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – RGAC",
+    "url": "https://revistas.ucr.ac.cr/index.php/rgeologica/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-geologica-de-america-central-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Name, email and postal contact of the corresponding author.",
+        "zh": "姓名、电子邮件及通信地址。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "declaration"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "declaration": {
+          "en": "Originality declaration",
+          "zh": "原创性声明"
+        }
+      },
+      "setup": true
+    },
+    "place_date": {
+      "type": "string",
+      "label": {
+        "en": "Place and date",
+        "zh": "地点与日期"
+      },
+      "description": {
+        "en": "City, country and date of signature.",
+        "zh": "签署城市、国家及日期。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "tables",
+    "figures",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "originality-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "originality-declaration"
+    ],
+    "privateFields": [
+      "correspondence",
+      "place_date"
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "revista-internacional-de-contaminacion-ambiental-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Internacional de Contaminación Ambiental – Research article",
+    "zh": "《国际环境污染杂志》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Revista Internacional de Contaminación Ambiental, with bilingual abstracts, end-of-manuscript artwork, and an authorship letter.",
+    "zh": "适用于墨西哥《国际环境污染杂志》科研论文投稿，支持双语摘要、文末图表及作者贡献函。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – RICA",
+    "url": "https://www.revistascca.unam.mx/rica/index.php/rica/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-internacional-de-contaminacion-ambiental-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Name, institution, postal address, telephone and email.",
+        "zh": "姓名、单位、通信地址、电话及邮箱。"
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese title",
+        "zh": "葡语题名"
+      },
+      "description": {
+        "en": "Portuguese translated title.",
+        "zh": "葡语译题。"
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡语关键词"
+      },
+      "description": {
+        "en": "Portuguese keywords separated by commas.",
+        "zh": "葡语关键词，用逗号分隔。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "declaration"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "declaration": {
+          "en": "Authorship letter",
+          "zh": "作者贡献函"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Abbreviated title for the running head.",
+        "zh": "用于页眉的短题名。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true
+    },
+    "place_date": {
+      "type": "string",
+      "label": {
+        "en": "Place and date",
+        "zh": "地点与日期"
+      },
+      "description": {
+        "en": "City, country and date of signature.",
+        "zh": "签署城市、国家及日期。"
+      }
+    },
+    "author_role": {
+      "type": "string",
+      "label": {
+        "en": "Position",
+        "zh": "职务"
+      },
+      "description": {
+        "en": "Corresponding author’s position.",
+        "zh": "通信作者职务。"
+      }
+    },
+    "signatory_id": {
+      "type": "string",
+      "label": {
+        "en": "Submission contact",
+        "zh": "投稿联系人"
+      },
+      "description": {
+        "en": "Name of the person responsible for submission.",
+        "zh": "负责投稿的联系人。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-pt",
+    "body",
+    "tables",
+    "figures",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "author-contributions",
+    "conflict-of-interest",
+    "ai-disclosure"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ai-disclosure",
+      "conflict-of-interest"
+    ],
+    "privateFields": [
+      "correspondence",
+      "place_date",
+      "author_role",
+      "signatory_id"
+    ]
+  }
+}

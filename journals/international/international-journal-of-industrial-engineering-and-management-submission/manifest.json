@@ -1,0 +1,93 @@
+{
+  "id": "international-journal-of-industrial-engineering-and-management-submission",
+  "name": {
+    "zh": "《国际工业工程与管理杂志》投稿稿",
+    "en": "International Journal of Industrial Engineering and Management manuscript"
+  },
+  "description": {
+    "zh": "适用于 International Journal of Industrial Engineering and Management 的工业工程及生产管理研究论文。",
+    "en": "For research articles in the International Journal of Industrial Engineering and Management."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "International Journal of Industrial Engineering and Management — Information for Authors",
+    "url": "https://ijiemjournal.uns.ac.rs/index.php/ijiem/information/authors"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the complete article, separate title page or main manuscript. Use anonymity for blinded review.",
+      "options": [
+        "complete",
+        "title",
+        "manuscript"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete article"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": "Choose No funding only if no grant was received. Otherwise enter the funding statement.",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写资助声明",
+          "en": "Funding statement"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "default": "unspecified",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note"
+    ]
+  }
+}

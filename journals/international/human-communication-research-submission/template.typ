@@ -99,8 +99,12 @@
     note-counter.step()
     context {
       let i=note-counter.get().first()
-      [#metadata((index:i,body:it.body))<manuscript-note>#link(label("note-"+str(i)),super(str(i)))]
+      [#metadata((index:i,body:it.body,origin:it.location()))<manuscript-note>#link(label("note-"+str(i)),super(str(i)))]
     }
+  }
+  set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
+  show footnote.entry:e=>context {
+    if not query(<manuscript-note>).any(x=>x.value.origin==e.note.location()){e}
   }
   let endnotes(include-manual:true)=context {
     let entries=query(<manuscript-note>).map(e=>e.value)
@@ -146,6 +150,8 @@
         block(width:100%,below:7pt,sticky:true,align(left,emph(x.title)))
       }
       if k==image{alt-required(x.alt,x.title)}
+      counter(footnote).update(0)
+      set footnote(numbering:"a")
       x.body
       if x.translated!=none{block(x.translated)}
       if x.note!=none{block(above:5pt,x.note)}
@@ -182,6 +188,7 @@
           set math.equation(numbering:n=>[(#letter#n)])
           set heading(supplement:[Appendix],numbering:(..nums)=>if nums.pos().len()==1{letter}else{letter+"."+nums.pos().slice(1).map(str).join(".")})
           show heading.where(level:1):h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,align(center,[#strong[Appendix#if cuts.len()>1{[ #letter]}]#if cuts.len()>0 and has(h.body){linebreak();strong(h.body)}]))
+          show footnote:collect-note
           show figure.where(kind:image):set figure(alt:"Figure supplied in the appendix.")
           show figure.where(kind:table):set figure(alt:"Table supplied in the appendix.")
           show figure.where(kind:image):f=>mark(f,group:letter)
@@ -203,11 +210,9 @@
     if available("body"){pagebreak(weak:true)}
   }
   {
-    set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
-    show footnote.entry:_=>[]
-    show footnote:collect-note
     if available("body") or (not available("abstract") and meta.keywords_list.len()==0 and not available("public-significance")){title();if named and mode!="review-copy"{for a in authors{block(a.name);block(a.affiliation_list.map(u=>u.at("name",default:"")).filter(has).join("; "))}}}
     {
+      show footnote:collect-note
       show figure.where(kind:image):set figure(alt:"Figure supplied after the references.")
       show figure.where(kind:table):set figure(alt:"Table supplied after the references.")
       show figure.where(kind:image):mark

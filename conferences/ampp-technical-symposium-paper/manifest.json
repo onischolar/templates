@@ -1,0 +1,90 @@
+{
+  "id": "ampp-technical-symposium-paper",
+  "name": {
+    "zh": "美国材料保护与性能协会 AMPP 技术专题会议论文",
+    "en": "AMPP Technical Symposium Paper"
+  },
+  "description": {
+    "zh": "适用于 AMPP 年度大会技术专题论文及使用同一官规的 AMPP 会议全文。",
+    "en": "Technical papers for AMPP Annual Conference + Expo technical symposia."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "AMPP Style Guidelines for Symposium Papers and Technical Paper Templates",
+    "url": "https://www.ampp.org/expo/technical-papers"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ampp-technical-symposium-paper/references.csl",
+  "params": {
+    "author_addresses": {
+      "type": "string",
+      "label": {
+        "zh": "作者通讯地址",
+        "en": "Author postal addresses"
+      },
+      "description": "Postal addresses in author order, separated by semicolons."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "description": "Submission follows the abstract content rules. The complete manuscript retains all entered material for review.",
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿稿",
+          "en": "Submission paper"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "author_addresses"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  }
+}

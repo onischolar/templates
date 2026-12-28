@@ -18,7 +18,7 @@
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:bottom+right)
   set text(font:("Arial",)+latin-sans,size:11pt,lang:"es",top-edge:1em,bottom-edge:0pt)
   set par(justify:true,first-line-indent:(amount:1.27cm,all:true),leading:8pt,spacing:8pt)
-  set heading(numbering:none)
+  set heading(numbering:(..n)=>numbering("1.a.i.1",..n.pos()))
   show heading:set text(size:11pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(width:100%,sticky:true,above:20pt,below:8pt)
@@ -76,7 +76,7 @@
       [#metadata((index:i,body:n.body))<document-endnote>#link(label("document-endnote-"+str(i)),super(str(i)))]
     }
   }
-  let field(t,v)=if has(v){heading(t);v;parbreak()}
+  let field(t,v)=if has(v){heading(numbering:none,t);v;parbreak()}
   let first-page()={
     set par(first-line-indent:0pt,justify:false)
     for l in order{
@@ -101,10 +101,11 @@
     }
   }
   first-page()
+  if has(s("introduction")){heading([Introducción]);s("introduction")}
   s("body")
   s("figures")
   s("tables")
-  field([Conclusiones],s("conclusions"))
+  if has(s("conclusions")){heading([Conclusiones]);s("conclusions");parbreak()}
   if not blind{
     field([Declaración de autoría o roles de colaboración],s("author-contributions"))
     field([Agradecimientos],s("acknowledgements"))
@@ -116,7 +117,7 @@
   context{
     let entries=query(<document-endnote>).map(e=>e.value)
     if entries.len()>0 or has(s("notes")){
-      heading([Notas])
+      heading(numbering:none,[Notas])
       set text(size:11pt)
       set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
       for i in entries.map(e=>e.index).dedup(){
@@ -127,7 +128,7 @@
     }
   }
   if has(s("bibliography")){
-    heading([Referencias bibliográficas])
+    heading(numbering:none,[Referencias bibliográficas])
     render-bib(s("bibliography"),size:11pt,leading:8pt,entry-spacing:8pt,hanging-indent:1.27cm)
   }
   if has(s("appendix")){

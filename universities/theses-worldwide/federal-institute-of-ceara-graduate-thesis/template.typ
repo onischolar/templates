@@ -145,7 +145,7 @@
   }
   if named and (has("acknowledgements") or has("funding")) {
     page-title([AGRADECIMENTOS])
-    set par(first-line-indent: 0pt, justify: true, leading: lead, spacing: 29.4pt)
+    set par(first-line-indent: (amount: 1.25cm, all: true), justify: true, leading: lead, spacing: lead)
     if has("acknowledgements") { s("acknowledgements") }
     if has("funding") { parbreak(); s("funding") }
     recto()

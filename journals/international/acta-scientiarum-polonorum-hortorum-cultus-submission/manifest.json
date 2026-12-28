@@ -1,0 +1,78 @@
+{
+  "id": "acta-scientiarum-polonorum-hortorum-cultus-submission",
+  "name": {
+    "zh": "《波兰园艺科学学报》投稿稿",
+    "en": "Acta Scientiarum Polonorum Hortorum Cultus manuscript"
+  },
+  "description": {
+    "zh": "适用于 Acta Scientiarum Polonorum Hortorum Cultus 研究论文及短篇通讯。",
+    "en": "For research articles and short communications in Acta Scientiarum Polonorum Hortorum Cultus."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-scientiarum-polonorum-hortorum-cultus-submission/journal.csl",
+  "reference": {
+    "label": "Acta Scientiarum Polonorum Hortorum Cultus — Instructions for Authors",
+    "url": "https://czasopisma.up.lublin.pl/asphc/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose manuscript or cover letter.",
+      "options": [
+        "Manuscript",
+        "Cover letter"
+      ],
+      "default": "Manuscript",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the manuscript category.",
+      "options": [
+        "Original paper",
+        "Short communication"
+      ],
+      "default": "Original paper",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "funding",
+    "competing-interests",
+    "ai-declaration",
+    "author-contributions",
+    "acknowledgements",
+    "author-note",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

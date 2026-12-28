@@ -1,0 +1,105 @@
+{
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics",
+      "author-bio"
+    ]
+  },
+  "id": "numge-conference-paper",
+  "name": {
+    "zh": "欧洲岩土工程数值方法大会（NUMGE）论文",
+    "en": "NUMGE Conference Paper"
+  },
+  "description": {
+    "zh": "适用于欧洲岩土工程数值方法大会研究全文；正式投稿须具名，不接收附录。",
+    "en": "Full papers for the European Conference on Numerical Methods in Geotechnical Engineering. Submission requires named authors and excludes appendices."
+  },
+  "reference": {
+    "label": "NUMGE 2027 — Full Paper Submission Instructions and Word Template",
+    "url": "https://www.tugraz.at/events/numge2027/submission"
+  },
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/numge-conference-paper/references.csl",
+  "params": {
+    "conference_info": {
+      "type": "string",
+      "label": {
+        "zh": "会议信息",
+        "en": "Conference information"
+      },
+      "description": "Current conference name, dates and location.",
+      "default": "European Conference on Numerical Methods in Geotechnical Engineering"
+    },
+    "doi_url": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Assigned paper DOI, if provided by the organisers."
+    },
+    "corresponding_author_number": {
+      "type": "number",
+      "label": {
+        "zh": "通信作者序号",
+        "en": "Corresponding author number"
+      },
+      "description": "Position in the author list, starting at 1.",
+      "default": 1
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "description": "Submission paper excludes appendices. The complete manuscript retains all material for review.",
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿稿",
+          "en": "Submission paper"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "supplementary"
+  ]
+}

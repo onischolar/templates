@@ -1,0 +1,195 @@
+{
+  "id": "estudos-de-psicologia-campinas-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "name": {
+    "zh": "《心理学研究（坎皮纳斯）》投稿",
+    "en": "Estudos de Psicologia (Campinas) Submission"
+  },
+  "description": {
+    "zh": "适用于该刊研究论文、综述等稿件及图表导出。",
+    "en": "For research and review manuscripts, with journal-specific title pages and illustration exports."
+  },
+  "reference": {
+    "label": "Estudos de Psicologia (Campinas) — Instruções para os autores",
+    "url": "https://periodicos.puc-campinas.edu.br/estpsi/submissoes"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Selecione o documento a exportar.",
+      "options": [
+        "main",
+        "title-page",
+        "artwork",
+        "complete",
+        "cover-letter"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Identified title page"
+        },
+        "artwork": {
+          "zh": "独立图表",
+          "en": "Illustrations"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Título do artigo em inglês."
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语题名",
+        "en": "Portuguese title"
+      },
+      "description": "Título do artigo em português."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语关键词",
+        "en": "English keywords"
+      },
+      "description": "Três a cinco palavras-chave, separadas por ponto e vírgula."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Três a cinco palavras-chave, separadas por ponto e vírgula."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Título abreviado, até cinco palavras."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Correspondence"
+      },
+      "description": "Nome, endereço postal e e-mail."
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者信息",
+        "en": "Author details"
+      },
+      "description": "Um autor por linha: posição acadêmica, e-mail e telefone."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Article category"
+      },
+      "description": "Categoria do artigo.",
+      "options": [
+        "Relato de pesquisa",
+        "Artigo de revisão",
+        "Comunicação breve",
+        "Carta",
+        "Resenha crítica",
+        "Editorial",
+        "Entrevista"
+      ],
+      "default": "Relato de pesquisa",
+      "setup": true
+    },
+    "theme": {
+      "type": "string",
+      "label": {
+        "zh": "主题",
+        "en": "Subject"
+      },
+      "description": "Área temática do manuscrito."
+    },
+    "preprint": {
+      "type": "string",
+      "label": {
+        "zh": "预印本",
+        "en": "Preprint"
+      },
+      "description": "Repositório e DOI, se aplicável."
+    },
+    "thesis_origin": {
+      "type": "string",
+      "label": {
+        "zh": "论文来源",
+        "en": "Thesis origin"
+      },
+      "description": "Autor, título original, universidade e ano, se aplicável."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "notes",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ethics",
+    "anonymous-ethics",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "author_details",
+      "preprint",
+      "thesis_origin"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

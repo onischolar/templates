@@ -1,0 +1,111 @@
+{
+  "id": "bragantia-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "《Bragantia》农业科学投稿",
+    "en": "Bragantia Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Bragantia 研究、综述稿及独立图表和投稿信。",
+    "en": "For Bragantia manuscripts, illustrations and cover letter."
+  },
+  "reference": {
+    "label": "Bragantia — Instructions for authors",
+    "url": "https://www.scielo.br/journal/brag/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bragantia-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Select the manuscript or separate submission file.",
+      "options": [
+        "main",
+        "cover-letter",
+        "artwork",
+        "complete",
+        "contributions"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "图表"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "contributions": {
+          "zh": "作者贡献",
+          "en": "Author contributions"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Continuous line numbers for submission.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "default": "yes",
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

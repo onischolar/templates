@@ -1,0 +1,128 @@
+{
+  "id": "andean-geology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Andean Geology – Research article",
+    "zh": "《安第斯地质学》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Andean Geology, with bilingual abstracts and separate figure, table and cover letter exports.",
+    "zh": "适用于智利《安第斯地质学》科研论文投稿，支持双语摘要及独立图表、投稿函。"
+  },
+  "reference": {
+    "label": "Instructions to the Authors – Andean Geology",
+    "url": "https://www.andeangeology.cl/index.php/revista1/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/andean-geology-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Name, email and telephone of the corresponding author.",
+        "zh": "通信作者姓名、邮箱、电话。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表件"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿函"
+        }
+      },
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "description": {
+        "en": "Subtitle if the title exceeds eight words.",
+        "zh": "长题名可填副标题。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

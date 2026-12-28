@@ -13,6 +13,7 @@
   let field(title, key) = if has(s(key)) { heading(numbering: none, title); s(key) }
   set page(paper: "a4", margin: (x: 20mm, y: 25mm))
   set text(font: ("Times New Roman",) + latin-serif, size: 10pt, top-edge: 1em, bottom-edge: 0pt, lang: meta.lang_code)
+  set list(marker: [–])
   set par(justify: true, leading: 1.5pt, spacing: 3pt, first-line-indent: 0pt)
   let special(h) = h.level == 1 and lower(number-text(h.body)) in ("introduction", "conclusion", "conclusions", "references", "notations", "appendix")
   let chapter-number(h) = {

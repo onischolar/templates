@@ -1,0 +1,138 @@
+{
+  "id": "acta-veterinaria-belgrade-submission",
+  "name": {
+    "zh": "《兽医学报》（贝尔格莱德）投稿稿",
+    "en": "Acta Veterinaria Belgrade manuscript"
+  },
+  "description": {
+    "zh": "适用于贝尔格莱德大学兽医学期刊 Acta Veterinaria 的原创研究、方法学、病例报告与短篇通讯。",
+    "en": "For original research, methodology articles, case reports and short communications in Acta Veterinaria Belgrade."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-veterinaria-belgrade-submission/journal.csl",
+  "reference": {
+    "label": "Acta Veterinaria Belgrade — Instructions for Authors",
+    "url": "https://www.actaveterinaria.rs/page/5"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose manuscript with captions, separate tables and figures, complete preview or cover letter.",
+      "setup": true,
+      "options": [
+        "Manuscript",
+        "Tables and figures",
+        "Complete",
+        "Cover letter"
+      ],
+      "default": "Manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Continuous lines for submission; turn off for an accessible preview.",
+      "default": true,
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": "Telephone or fax number of the corresponding author.",
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict status"
+      },
+      "description": "Select No competing interests only when none exist.",
+      "setup": false,
+      "options": [
+        "Unspecified",
+        "No competing interests"
+      ],
+      "default": "Unspecified"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "Original research",
+        "Methodology article",
+        "Case report",
+        "Short communication"
+      ],
+      "default": "Original research",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Mailing address of the corresponding author.",
+      "setup": false
+    },
+    "keywords_sr": {
+      "type": "string",
+      "label": {
+        "zh": "塞语关键词",
+        "en": "Serbian key words"
+      },
+      "description": "Four to six Serbian key words, separated by semicolons.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "body",
+    "conclusion",
+    "ethics-statement",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "acknowledgements",
+    "author-note",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "cover-letter",
+    "abstract-sr",
+    "consent"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_phone",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

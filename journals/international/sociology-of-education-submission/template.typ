@@ -81,8 +81,12 @@
     endnote-counter.step()
     context {
       let i=endnote-counter.get().first()
-      [#metadata((index:i,body:it.body))<manuscript-note>#link(label("note-"+str(i)),super(str(i)))]
+      [#metadata((index:i,body:it.body,origin:it.location()))<manuscript-note>#link(label("note-"+str(i)),super(str(i)))]
     }
+  }
+  set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
+  show footnote.entry:e=>context {
+    if not query(<manuscript-note>).any(x=>x.value.origin==e.note.location()){e}
   }
   let endnotes()=context {
     let entries=query(<manuscript-note>).map(e=>e.value)
@@ -118,6 +122,8 @@
       [#metadata(none)#dest(k,x.n)]
       let cap()=if x.title!=none{block(width:100%,below:7pt,sticky:k==table,[#strong[#x.supplement #x.n.] #x.title])}
       if k==table{cap()}
+      counter(footnote).update(0)
+      set footnote(numbering:"a")
       x.body
       if k==image{v(7pt);cap()}
       if x.translated!=none{block(x.translated)}
@@ -149,6 +155,7 @@
         counter(figure.where(kind:table)).update(0)
         counter(math.equation).update(0)
         {
+          show footnote:collect-note
           set figure(numbering:n=>[#letter#n])
           set math.equation(numbering:n=>[(#letter#n)])
           set heading(supplement:[Appendix],numbering:(..nums)=>if nums.pos().len()==1{letter}else{letter+"."+nums.pos().slice(1).map(str).join(".")})
@@ -174,11 +181,10 @@
     if named{title-page();pagebreak(weak:true)}
     if mode=="review-copy" and (available("abstract") or keyword-values.len()>0){abstract();pagebreak(weak:true)}
     {
-      set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
-      show footnote.entry:_=>[]
-      show footnote:collect-note
+
       title()
       {
+        show footnote:collect-note
         show figure.where(kind:image):set figure(alt:"Figure supplied at the end.")
         show figure.where(kind:table):set figure(alt:"Table supplied at the end.")
         show figure.where(kind:image):mark

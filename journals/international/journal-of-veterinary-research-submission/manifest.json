@@ -1,0 +1,110 @@
+{
+  "id": "journal-of-veterinary-research-submission",
+  "name": {
+    "zh": "《兽医研究杂志》（波兰）投稿稿",
+    "en": "Journal of Veterinary Research (Poland) manuscript"
+  },
+  "description": {
+    "zh": "适用于波兰国家兽医研究所 Journal of Veterinary Research 原创研究及应邀综述投稿。",
+    "en": "For original research and invited reviews in the Journal of Veterinary Research, Poland."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-veterinary-research-submission/jvr.csl",
+  "reference": {
+    "label": "Journal of Veterinary Research — Instructions for Authors (2026)",
+    "url": "https://jvetres.piwet.pulawy.pl/files/Instructions%20for%20Authors%202_.pdf"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select manuscript or separate cover letter.",
+      "options": [
+        "Manuscript",
+        "Cover letter"
+      ],
+      "default": "Manuscript",
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict status"
+      },
+      "description": "Select No competing interests only if no conflict exists.",
+      "options": [
+        "Unspecified",
+        "No competing interests"
+      ],
+      "default": "Unspecified",
+      "setup": false
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": "Select No funding only if no financial support was received.",
+      "options": [
+        "Unspecified",
+        "No funding"
+      ],
+      "default": "Unspecified",
+      "setup": false
+    },
+    "animal_status": {
+      "type": "string",
+      "label": {
+        "zh": "动物伦理",
+        "en": "Animal ethics"
+      },
+      "description": "Choose Not applicable only if the research does not involve animals.",
+      "options": [
+        "Unspecified",
+        "Not applicable"
+      ],
+      "default": "Unspecified",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "body",
+    "conclusion",
+    "competing-interests",
+    "funding",
+    "ethics-statement",
+    "informed-consent",
+    "acknowledgements",
+    "author-contributions",
+    "author-note",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

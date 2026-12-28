@@ -1,0 +1,101 @@
+{
+  "id": "veterinarski-arhiv-submission",
+  "name": {
+    "zh": "《兽医学档案》（克罗地亚）投稿稿",
+    "en": "Veterinarski arhiv manuscript"
+  },
+  "description": {
+    "zh": "适用于萨格勒布大学兽医学院 Veterinarski arhiv 的兽医学研究、病例报告、短篇通讯和综述。",
+    "en": "For research articles, case reports, short communications and reviews submitted to Veterinarski arhiv."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/veterinarski-arhiv-submission/veterinarski-arhiv.csl",
+  "reference": {
+    "label": "Veterinarski arhiv — Instructions and manuscript template",
+    "url": "https://vetarhiv.vef.unizg.hr/references/"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose manuscript with captions, separate tables and figures, complete preview or cover letter.",
+      "setup": true,
+      "options": [
+        "Manuscript",
+        "Tables and figures",
+        "Complete",
+        "Cover letter"
+      ],
+      "default": "Manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Continuous lines for submission; turn off for an accessible preview.",
+      "default": true,
+      "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence telephone"
+      },
+      "description": "Telephone or fax number of the corresponding author.",
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict status"
+      },
+      "description": "Select No competing interests only when none exist.",
+      "setup": false,
+      "options": [
+        "Unspecified",
+        "No competing interests"
+      ],
+      "default": "Unspecified"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "ethics-statement",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "acknowledgements",
+    "author-note",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

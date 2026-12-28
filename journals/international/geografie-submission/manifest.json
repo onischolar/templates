@@ -1,0 +1,92 @@
+{
+  "id": "geografie-submission",
+  "name": {
+    "zh": "《地理学》（捷克）投稿稿",
+    "en": "Geografie manuscript"
+  },
+  "description": {
+    "zh": "《地理学》（捷克）投稿稿，地理学研究论文。",
+    "en": "Geografie manuscript for geographical research articles."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "cs-CZ",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geografie-submission/geografie-author-date.csl",
+  "reference": {
+    "label": "Geografie — Pokyny pro autory / Instructions for Authors",
+    "url": "https://geografie.cz/for-authors.html"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, title page, or complete manuscript.",
+      "options": [
+        "main",
+        "title",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title of a Czech or Slovak manuscript."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Five to six keywords in English."
+    },
+    "keywords_cs": {
+      "type": "string",
+      "label": {
+        "zh": "捷克语关键词",
+        "en": "Czech keywords"
+      },
+      "description": "Five to six keywords in Czech."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-cs",
+    "introduction",
+    "body",
+    "conclusion",
+    "ai-declaration",
+    "bibliography",
+    "statistical-sources",
+    "summary-en",
+    "summary-cs",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "figure-legends"
+  ]
+}

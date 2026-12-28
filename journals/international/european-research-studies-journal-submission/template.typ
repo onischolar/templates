@@ -46,6 +46,7 @@
     if has(s("abstract")) or fields.any(p => has(s(p.first()))) {
       heading(numbering: none)[Abstract]
       let draw() = {
+        set text(size: 10pt, style: "italic")
         if has(s("abstract")) { s("abstract") }
         for (k, label) in fields {
           if has(s(k)) { [#strong(label): #s(k)]; parbreak() }

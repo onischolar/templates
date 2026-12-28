@@ -62,7 +62,7 @@
   let sec(k,l)=if has(s(k)){heading(numbering:none,l);s(k)}
   if has(s("abstract")){
     heading(numbering:none)[Abstract]
-    s("abstract")
+    block(width:100%,{set par(justify:false,first-line-indent:0pt);align(center,s("abstract"))})
   }
   if meta.keywords_list.len()>0{
     block(width:100%,above:11.5pt,below:6pt,align(center,[Keywords: #meta.keywords_list.join(", ")]))

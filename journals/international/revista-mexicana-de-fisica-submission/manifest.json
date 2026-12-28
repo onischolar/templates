@@ -1,0 +1,153 @@
+{
+  "id": "revista-mexicana-de-fisica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Mexicana de Física – Research article",
+    "zh": "《墨西哥物理学杂志》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Revista Mexicana de Física, with the journal’s two-column layout and separate graphical abstract export.",
+    "zh": "适用于《墨西哥物理学杂志》科研论文投稿，支持官方双栏版式及独立图文摘要。"
+  },
+  "reference": {
+    "label": "Guidelines for Authors – Revista Mexicana de Física",
+    "url": "https://rmf.smf.mx/ojs/index.php/rmf/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-mexicana-de-fisica-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Name, email and postal contact of the corresponding author.",
+        "zh": "姓名、电子邮件及通信地址。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿函"
+        }
+      },
+      "setup": true
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "en": "Subject area",
+        "zh": "学科方向"
+      },
+      "description": {
+        "en": "For example, Medical Physics or Instrumentation.",
+        "zh": "例如 Medical Physics 或 Instrumentation。"
+      }
+    },
+    "journal_name": {
+      "type": "string",
+      "label": {
+        "en": "Journal",
+        "zh": "期刊"
+      },
+      "default": "Revista Mexicana de Física",
+      "options": [
+        "Revista Mexicana de Física",
+        "Revista Mexicana de Física E",
+        "Suplemento de la Revista Mexicana de Física"
+      ],
+      "optionLabels": {
+        "Revista Mexicana de Física": {
+          "en": "Revista Mexicana de Física",
+          "zh": "Revista Mexicana de Física"
+        },
+        "Revista Mexicana de Física E": {
+          "en": "Revista Mexicana de Física E",
+          "zh": "Revista Mexicana de Física E"
+        },
+        "Suplemento de la Revista Mexicana de Física": {
+          "en": "Suplemento de la Revista Mexicana de Física",
+          "zh": "Suplemento de la Revista Mexicana de Física"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "tables",
+    "figures",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "conflict-of-interest",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "cover-letter",
+      "ai-disclosure",
+      "conflict-of-interest",
+      "data-availability"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

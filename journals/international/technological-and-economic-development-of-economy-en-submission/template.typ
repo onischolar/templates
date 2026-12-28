@@ -14,6 +14,7 @@
  set document(title:title,author:aa.map(a=>a.name))
  set page(width:481.95pt,height:680.4pt,margin:56.7pt)
  set text(font:latin-serif,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en")
+ set list(marker:[–])
  set par(justify:true,leading:1.55pt,spacing:1.55pt,first-line-indent:14.2pt)
  let tx=align(center,[#set par(leading:1.8pt,spacing:1.8pt,first-line-indent:0pt);#text(size:12pt,top-edge:12pt,weight:"bold",upper(title))])
  if main {v(54.4pt)}
@@ -107,7 +108,8 @@
   if slots.bibliography not in (none,[],[ ]) {
    head([References])
    set text(size:9pt,top-edge:9pt)
-   set par(leading:1.4pt,spacing:1.4pt,first-line-indent:0pt)
+   set list(marker: [–])
+  set par(leading:1.4pt,spacing:1.4pt,first-line-indent:0pt)
    {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",hanging-indent:14.4pt,entries:slots.bib_entries)}}
   }
   if filled(get("appendix")) {

@@ -19,8 +19,8 @@
     "en": "American Nuclear Society Transactions Conference Summary"
   },
   "description": {
-    "zh": "适用于美国核学会年会与冬季会议 Transactions 一至四页研究简报。",
-    "en": "One- to four-page Transactions research summaries for the ANS Annual and Winter Conferences."
+    "zh": "适用于美国核学会年会与冬季会议 Transactions 一至四页研究简报。 投稿稿不设关键词栏；完整核对稿可显示已填关键词。",
+    "en": "One- to four-page Transactions research summaries for the ANS Annual and Winter Conferences. The submission summary has no keyword section; the complete manuscript displays any entered keywords for review."
   },
   "reference": {
     "label": "Guidelines for TRANSACTIONS Summary Preparation",
@@ -28,7 +28,32 @@
   },
   "lang": "en-US",
   "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ans-transactions-conference-summary/references.csl",
-  "params": {},
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "description": "The submission summary has no printed keywords. Choose the complete manuscript to review the entered keywords.",
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿稿",
+          "en": "Submission summary"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    }
+  },
   "slotOrder": [
     "abstract",
     "body",

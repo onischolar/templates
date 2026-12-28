@@ -1,0 +1,281 @@
+{
+  "id": "tekirdag-namik-kemal-university-natural-applied-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "泰基尔达纳默克凯末尔大学自然科学研究生学位论文",
+    "en": "Tekirdağ Namık Kemal University Institute of Science Thesis"
+  },
+  "description": {
+    "zh": "适用于泰基尔达纳默克凯末尔大学自然科学研究生院硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses at the Tekirdağ Namık Kemal University Institute of Science. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/tekirdag-namik-kemal-university-natural-applied-sciences-thesis/tnku-apa-6-author-date.csl",
+  "reference": {
+    "label": "Fen Bilimleri Enstitüsü Tez Yazım Kuralları Kılavuzu (2021)",
+    "url": "https://fbe.nku.edu.tr/15_Yaz%C4%B1mK%C4%B1lavuzlar%C4%B1/0/s/16946/22697"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "preface",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "ethics-decision",
+    "publications",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "jury",
+      "director",
+      "defense_date",
+      "orcid",
+      "funding",
+      "funding_number",
+      "decision",
+      "reference_count",
+      "appendix_count",
+      "page_count",
+      "advisor_affiliation"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "preface",
+      "acknowledgements",
+      "publications",
+      "vita"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree programme",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select complete binding copy or inner title page onward.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "deposit"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete thesis"
+        },
+        "deposit": {
+          "zh": "内封起",
+          "en": "Inner title page onward"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Anabilim dalı adı; e.g. Kimya.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Date"
+      },
+      "description": "Ay ve yıl; e.g. Aralık 2026.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Unvan, ad ve soyad; e.g. Prof. Dr. Ayşe YILMAZ.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Varsa ikinci danışmanın unvanı, adı ve soyadı.",
+      "default": ""
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Jury members"
+      },
+      "description": "Separate jury members with semicolons; include titles and affiliations.",
+      "default": ""
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Institute director"
+      },
+      "description": "Enstitü müdürünün unvanı, adı ve soyadı.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Savunma tarihi; e.g. 20.12.2026.",
+      "default": ""
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the other language.",
+      "default": ""
+    },
+    "department_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言学科",
+        "en": "Translated department"
+      },
+      "description": "Department name in the other language.",
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Comma-separated keywords in the other language.",
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助单位",
+        "en": "Funding organisation"
+      },
+      "description": "Name of the funding organisation, if applicable.",
+      "default": ""
+    },
+    "funding_number": {
+      "type": "string",
+      "label": {
+        "zh": "项目编号",
+        "en": "Project number"
+      },
+      "description": "Funding project identifier, if applicable.",
+      "default": ""
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "ORCID iD.",
+      "default": ""
+    },
+    "decision": {
+      "type": "string",
+      "label": {
+        "zh": "表决结果",
+        "en": "Jury decision"
+      },
+      "description": "Oy birliği veya oy çokluğu.",
+      "default": ""
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "文献数量",
+        "en": "Reference count"
+      },
+      "description": "Kaynak sayısı.",
+      "default": ""
+    },
+    "appendix_count": {
+      "type": "string",
+      "label": {
+        "zh": "附录数量",
+        "en": "Appendix count"
+      },
+      "description": "Ek sayısı.",
+      "default": ""
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "总页数",
+        "en": "Page count"
+      },
+      "description": "Tezin toplam sayfa sayısı.",
+      "default": ""
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor affiliation"
+      },
+      "description": "Danışmanın anabilim dalı ve üniversitesi.",
+      "default": ""
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "computacion-y-sistemas-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Computación y Sistemas – Research article",
+    "zh": "《计算与系统》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Computación y Sistemas (CIC-IPN), following the journal’s two-column manuscript layout.",
+    "zh": "适用于墨西哥国立理工学院《计算与系统》科研论文投稿，采用期刊双栏稿件版式。"
+  },
+  "reference": {
+    "label": "Author Guidelines – Computación y Sistemas",
+    "url": "https://www.cys.cic.ipn.mx/index.php/CyS/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/computacion-y-sistemas-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Name, email and telephone of the corresponding author.",
+        "zh": "通信作者姓名、邮箱、电话。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "editor-suggestion"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "editor-suggestion": {
+          "en": "Editor suggestion",
+          "zh": "编辑推荐"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "editor-suggestion"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "editor-suggestion"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

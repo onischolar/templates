@@ -1,180 +1,259 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
-  let oni-export-notice(en, cn, tw) = {
-    let lang = meta.at("lang", default: "en")
-    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
-    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
-    else { text(en) }
-  }
   show: oni-academic-defaults
-  let get(k, default: none) = meta.at(k, default: default)
-  let slot(k) = slots.at(k, default: none)
-  let has(k) = slot(k) not in (none, [], [ ])
-  let mode = get("document_mode", default: "review-copy")
-  let is-main = mode == "manuscript"
-  let named = not meta.is_blind
-  let author-list = if named { meta.authors } else { () }
-  let affname(u) = if u.at("name_en", default: "") != "" { u.name_en } else { u.at("name", default: "") }
-  let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
-  let all-units = author-list.map(units).flatten().dedup()
-  let degrees = str(get("author_degrees", default: "")).split(";")
-  let aff-mark(n) = str(n)
-  let part(k, title, level: 1, fresh: false, allow: true) = {
-    if allow and has(k) {
-      if fresh { pagebreak(weak: true) }
-      let item = slot(k)
-      let children = item.fields().at("children", default: (item,))
-      if not children.any(el => el.func() == heading and el.fields().at("depth", default: 0) == 1) {
-        heading(level: level, numbering: none, title)
-      }
-      item
-      parbreak()
-    }
+  show: oni-figures
+  let s(k)=slots.at(k,default:none)
+  let g(k)=meta.at(k,default:"")
+  let has(v)=v not in (none,"",[],[ ],())
+  let mode=("review-copy":"complete","manuscript":"main","message-file":"highlights","tables-file":"tables","figures-file":"figures").at(g("document_mode"),default:g("document_mode"))
+  let named=not meta.is_blind
+  let authors=if named{meta.authors}else{()}
+  let lead=15.6pt
+  set document(title:meta.title,author:authors.map(a=>a.name))
+  set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
+  set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt,hyphenate:false)
+  set par(leading:lead,spacing:15.6pt,justify:false,first-line-indent:0pt)
+  set heading(numbering:none)
+  show heading:set text(size:12pt,weight:"bold")
+  show heading.where(level:1):h=>context block(width:100%,above:25.6pt,below:lead,sticky:true,align(left,[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()));[ ]}#h.body]))
+  show heading.where(level:2).or(heading.where(level:3),heading.where(level:4),heading.where(level:5),heading.where(level:6)):h=>context block(width:100%,above:25.6pt,below:lead,sticky:true,align(left,[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()));[ ]}#if h.level>=3{emph(h.body)}else{h.body}]))
+  set figure(gap:6pt)
+  show figure.where(kind:image):set figure(supplement:[Figure])
+  show figure.where(kind:table):set figure(supplement:[Table],numbering:"1")
+  show figure.caption:set block(width:100%)
+  show figure.caption:set align(left)
+  show figure.caption.where(position:top):set block(sticky:true,below:5pt)
+  set table(align:(x,y)=>if y==0 or x>0{center+top}else{left+top},inset:(x:5pt,y:5pt))
+  show table.cell:set text(size:12pt)
+  show table.cell:set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
+  set footnote.entry(separator:none)
+  show footnote.entry:set text(size:12pt)
+  show footnote.entry:set par(leading:lead,spacing:lead,first-line-indent:0pt)
+  let field(label,value,level:1)=if has(value){heading(level:level,numbering:none,label);value;parbreak()}
+  let pair(label,value)=if has(value){[*#label:* #value];parbreak()}
+  let title(value:meta.title)=if has(value){block(width:100%,below:lead,sticky:true,align(left,text(size:14pt,weight:"bold",value)))}
+  let units(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(has).dedup()
+  let orgs=authors.map(units).flatten().dedup()
+  let conflict=if meta.is_blind{s("competing-interests-blind")}else{s("competing-interests")}
+  let conflict-value=if has(conflict){conflict}else if g("conflict_status")=="none"{[The authors declare no competing interests.]}
+  let fund=if has(s("funding")){s("funding")}else if g("funding_status")=="none"{[This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.]}
+  let refs()=if has(s("bibliography")) or has(s("bib_manual")){
+    heading(numbering:none,[References])
+    if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead)}else{s("bib_manual")}
   }
-  let field(k, title) = {
-    let val = get(k, default: "")
-    if val not in ("", none, []) {
-      [#strong(title) #val]
-      parbreak()
-    }
+  let ai-note=if not named{s("ai-declaration-blind")}else{s("declaration-of-generative-ai")}
+  let ai-value=if has(ai-note){ai-note}else if g("ai_status")=="none"{[No AI or LLM tools were used in preparing this manuscript.]}
+  let decls()={
+    if named{field([Author contributions],s("author-contributions"))}
+    heading(numbering:none,[Funding])
+    let funding=if named{fund}else if has(s("funding-blind")){s("funding-blind")}else if g("funding_status")=="none"{fund}
+    if has(funding){funding;parbreak()}
+    heading(numbering:none,[Declaration of competing interests])
+    if has(conflict-value){conflict-value;parbreak()}
   }
-  let title-parts = ()
-  let abstract-parts = (("abstract-objectives", "Objectives"), ("abstract-methods", "Methods"), ("abstract-results", "Results"), ("abstract-conclusions", "Conclusions"),)
-  let has-abstract = has("abstract") or abstract-parts.any(x => has(x.first()))
-  let has-main = ("body","introduction","methods","results","discussion","bibliography","figures","tables","appendix").any(has)
-  set document(title: meta.title, author: author-list.map(a => a.name))
-  set page(paper: "a4", margin: 1in, numbering: "1", number-align: bottom+right)
-  set text(font: latin-serif, size: 12pt, lang: "en", region: "GB", top-edge: 1em, bottom-edge: 0pt)
-  set par(first-line-indent: 0pt, justify: false, leading: 15.6pt, spacing: 18.6pt)
-  set heading(numbering: none)
-  show heading: set text(size: 12pt, weight: "bold")
-  show heading: set block(above: 22.6pt, below: 15.6pt, sticky: true)
-  show heading.where(level: 2): set text(style: "italic")
-  show heading.where(level: 3): set text(weight: "regular", style: "italic")
-  show heading.where(level: 4): set text(weight: "regular")
-  show heading.where(level: 5): set text(weight: "regular", style: "italic")
-  show heading.where(level: 6): set text(weight: "regular")
-  set figure(numbering: "1", gap: 5pt)
-  set figure.caption(separator: [. ])
-  show figure.where(kind: table): set figure.caption(position: top)
-  show figure.where(kind: image): set figure.caption(position: bottom)
-  show figure.caption: it => block(width: 100%, sticky: it.position == top, align(left, it))
-  show figure: set block(above: 18pt, below: 18pt)
-  set table(align: left + top, inset: (x: 4pt, y: 5pt))
-  show table.cell: set par(first-line-indent: 0pt, leading: 5pt, spacing: 7pt, justify: false)
-  set math.equation(numbering: "(1)")
-  show math.equation.where(block: true): set block(above: 16pt, below: 16pt)
-  show footnote.entry: set text(size: 10pt)
-  show footnote.entry: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
-  set footnote.entry(clearance: 18pt, gap: 5pt)
-  let print-title(details: true) = {
-    if meta.title != "" {
-      block(width: 100%, below: 12pt, sticky: details and author-list.len() > 0,
-        text(size: 14pt, weight: "bold", meta.title))
-    }
-    if details and author-list.len() > 0 {
-      block(width: 100%, below: 12pt, {
-        for (i,a) in author-list.enumerate() {
-          if i > 0 { [, ] }
-          a.name
-          let marks = units(a).map(u => aff-mark(all-units.position(x => x == u) + 1))
-          if marks.len() > 0 { super(marks.join(",")) }
-        }
-      })
-      for (i,u) in all-units.enumerate() { [#super(aff-mark(i + 1)) #u]; parbreak() }
-      let contacts = author-list.filter(a => a.at("corresponding", default: false))
-      if contacts.len() == 0 {
-        let eligible = author-list.filter(a => a.at("email", default: "") not in ("", none))
-        if eligible.len() > 0 { contacts = (eligible.first(),) }
-      }
-      for a in contacts {
-        [*Corresponding author:* #a.name]
-        let email = a.at("email", default: "")
-        if email not in ("", none) { [, #link("mailto:" + email, email)] }
+  let title-page()={
+    title()
+    if named{
+      let degrees=if has(g("author_degrees")){g("author_degrees").split(regex(";\s*"))}else{()}
+      if authors.len()>0{
+        authors.enumerate().map(((i,a))=>[#a.name#if degrees.len()==authors.len() and has(degrees.at(i)){[, #degrees.at(i)]}#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}]).join([; ])
         parbreak()
       }
+      if degrees.len()!=authors.len(){pair([Academic degrees],g("author_degrees"))}
+      for (i,u) in orgs.enumerate(){[#super(numbering("a",i+1)) #u];parbreak()}
+      for a in authors.filter(a=>a.at("corresponding",default:false)){pair([Corresponding author],a.name);pair([Email],a.at("email",default:""));pair([ORCID],a.at("orcid",default:""))}
+      pair([Address],g("correspondence_address"))
+      pair([Telephone],g("correspondence_phone"))
+      if has(g("correspondence_email")) and not authors.filter(a=>a.at("corresponding",default:false)).any(a=>a.at("email",default:"")==g("correspondence_email")){pair([Email],g("correspondence_email"))}
+      for a in authors.filter(a=>not a.at("corresponding",default:false) and has(a.at("orcid",default:""))){pair([ORCID — #a.name],a.at("orcid",default:""))}
+      field([Additional author contacts],s("author-contacts"))
+      if has(s("correspondence")){s("correspondence");parbreak()}
     }
-    if details and named {
-      field("correspondence_address", [Correspondence address:])
-      if has("correspondence") { slot("correspondence"); parbreak() }
-      field("short_title", [Short title:])
-      field("word_count", [Main text word count:])
-      field("abstract_word_count", [Abstract word count:])
-      for (k,title) in title-parts { part(k, title) }
+    pair([Word count],g("word_count"))
+    pair([Abstract word count],g("abstract_word_count"))
+    pair([Clinical trial registration],g("trial_registration"))
+    if named{field([Present address],s("present-address"));field([Previous presentations],s("presentation"))}
+    pair([Running title],g("short_title"))
+    field([Group authorship],s(if named{"group-authorship"}else{"group-authorship-blind"}))
+  }
+  let abstracts()={
+    let objectives=if has(s("abstract-background")) and has(s("abstract-objectives")){[#s("abstract-background") #s("abstract-objectives")]}else if has(s("abstract-background")){s("abstract-background")}else{s("abstract-objectives")}
+    let groups=(([Methods],"abstract-methods"),([Results],"abstract-results"),([Conclusions],"abstract-conclusions"))
+    if has(objectives) or has(s("abstract")) or groups.any(v=>has(s(v.last()))){
+      heading(numbering:none,[Summary])
+      if has(s("abstract")){s("abstract");parbreak()}
+      pair([Objectives],objectives)
+      for (lab,k) in groups{pair(lab,s(k))}
+      pair([Clinical trial registration],g("trial_registration"))
+    }
+    if meta.keywords_list.len()>0{pair([Key words],meta.keywords_list.join(", "))}
+  }
+  let sections()={
+    set par(first-line-indent:0pt,spacing:15.6pt)
+    let body=s("body")
+    let nodes=if has(body){body.at("children",default:(body,))}else{()}
+    let groups=(([Introduction],"introduction",([Introduction],)),([Materials and Methods],"methods",([Patients and Methods],[Materials and Methods],[Material and Methods],[Methods],[Method])),([Results],"results",([Results],)),([Discussion],"discussion",([Discussion],)),([Limitations of the Study],"limitations",([Limitations of the Study],[Study Limitations],[Limitations])),([Conclusion],"conclusion",([Conclusion],[Conclusions])))
+    let idx=groups.map(d=>nodes.position(e=>e.func()==heading and e.at("depth",default:e.at("level",default:1))==1 and e.body in d.at(2)))
+    let disclosures()={
+      field([Ethical approval],s(if meta.is_blind{"ethics-blind"}else{"ethics"}),level:2)
+      field([Informed consent],s(if meta.is_blind{"consent-blind"}else{"consent"}),level:2)
+      field([Statistics],s("statistics"),level:2)
+      field([AI in the research],s(if meta.is_blind{"ai-methods-blind"}else{"ai-methods"}),level:2)
+      pair([Trial registration],g("trial_registration"))
+    }
+    let method-end=if idx.at(1)!=none {
+      range(idx.at(1)+1,nodes.len()).find(j=>nodes.at(j).func()==heading and nodes.at(j).at("depth",default:nodes.at(j).at("level",default:1))==1)
+    }else{none}
+    for i in range(2){
+      if idx.at(i)==none and has(s(groups.at(i).at(1))){
+        field(groups.at(i).first(),s(groups.at(i).at(1)))
+        if i==1{disclosures()}
+      }
+    }
+    let emitted=()
+    for (i,e) in nodes.enumerate(){
+      if method-end==i{disclosures()}
+      let group=idx.position(v=>v==i)
+      if group!=none and group>2{
+        for n in range(2,group){if idx.at(n)==none and n not in emitted{field(groups.at(n).first(),s(groups.at(n).at(1)));emitted.push(n)}}
+      }
+      e
+      if i in idx {s(groups.at(idx.position(v=>v==i)).at(1));parbreak()}
+    }
+    parbreak()
+    if (idx.at(1)!=none and method-end==none) or (idx.at(1)==none and not has(s("methods"))){disclosures()}
+    for i in range(2,groups.len()){
+      if idx.at(i)==none and i not in emitted{field(groups.at(i).first(),s(groups.at(i).at(1)))}
     }
   }
-  let print-keywords() = {
-    if meta.keywords_list.len() > 0 {
-      [*Keywords:* #meta.keywords_list.join("; ")]
-      parbreak()
-    }
+  let art-data(f)=context{
+    let p=oni-parts(f)
+    if p==none{return}
+    let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+    pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let print-abstract() = {
-    if has-abstract {
-      heading(numbering: none)[Summary]
-      if has("abstract") { slot("abstract"); parbreak() }
-      for (k,title) in abstract-parts {
-        if has(k) { [#strong(title + ":") #slot(k)]; parbreak() }
+  let destination(kind)=if kind==table{[is presented after the reference list.]}else{[is supplied separately. Choose Separate figures.]}
+  let capture(content,source-only:false,notices:true)={
+    show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
+      art-data(f)
+      let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+      if not source-only and notices{block(width:100%,above:6pt,below:6pt,[#f.supplement #n #destination(f.kind)])}
+    }
+    show table:t=>pdf.artifact([
+      #metadata((kind:table,n:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<art-item>
+      #if not source-only and notices{block(above:6pt,[#[Unnumbered table] #destination(table)])}
+    ])
+    if source-only{
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+      pdf.artifact(content)
+    }else{content}
+  }
+  show footnote.entry:e=>context if not query(<local-table-note>).any(m=>m.value.loc==e.note.location()) and not query(<inline-note>).any(m=>m.value==e.note.location()) and (mode not in ("tables","figures","legends") or not query(<source-note>).any(m=>m.value==e.note.location())){e}
+  let replay(kind,legend:false,caption-only:false)=context{
+    set par(leading:lead,spacing:lead,first-line-indent:0pt)
+    for (i,p) in query(<art-item>).map(m=>m.value).filter(x=>x.kind==kind).enumerate(){
+      if (mode in ("tables","figures") and i>0 or kind in (table,image) and mode in ("main","complete")) and not legend{pagebreak(weak:true)}
+      let cap=if p.n==none{p.title}else{block(width:100%,above:6pt,below:5pt,sticky:kind==table,[*#p.supplement #p.n.* #if not caption-only{p.title}])}
+      if kind==table{
+        cap
+        if not legend{
+          counter("local-table-notes").update(0)
+          context {
+            let start=here()
+            {show footnote:f=>{
+              counter("local-table-notes").step()
+              context {let mark=numbering("a",counter("local-table-notes").get().first())
+                [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<local-table-note>]}
+            };p.body}
+            if p.note!=none{block(p.note)}
+            context for item in query(selector(<local-table-note>).after(start).before(here())){block(width:100%,above:4pt,[#super(item.value.mark) #item.value.body])}
+          }
+        }
+      }
+      else{if not legend{align(center,p.body)};cap}
+      if p.translated!=none and not caption-only{block(p.translated)}
+      if (not legend and (not caption-only or kind==table or mode=="figures")) or (legend and kind==image){
+        if kind!=table and p.note!=none{block(p.note)}
+        p.footnotes
       }
     }
   }
-  let print-references(fresh: false) = {
-    if has("bibliography") or has("bib_manual") {
-      if fresh { pagebreak(weak: true) }
-      heading(numbering: none)[References]
-      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt) }
-      else { slot("bib_manual") }
+  let supplement(appendix-only:false)={
+    let doc=s("appendix")
+    if has(doc){
+      set heading(numbering:(..ns)=>if ns.pos().len()==1{[ #[Appendix] #numbering("A",ns.pos().first()).]}else{numbering("A.1",..ns.pos())},supplement:[Appendix])
+      counter(heading).update(0)
+      let nodes=doc.at("children",default:(doc,))
+      let part=0
+      if not nodes.any(e=>e.func()==heading and e.at("depth",default:e.at("level",default:1))==1){heading[#[Appendix]]}
+      for e in nodes{
+        if e.func()==heading and e.at("depth",default:e.at("level",default:1))==1{
+          part+=1
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          e
+        }else{
+          let letter=calc.max(1,part)
+          set figure(numbering:n=>numbering("A.1",letter,n))
+          show figure.where(kind:table):set figure(numbering:n=>numbering("A.1",letter,n))
+          set math.equation(numbering:n=>[(#numbering("A.1",letter,n))])
+          e
+        }
+      }
+    }
+    if not appendix-only{field([Supplementary material],s("supplementary"))}
+  }
+  if mode=="title-page"{title-page()}
+  else if mode=="cover"{
+    title(value:[Cover letter])
+    title()
+    if named{
+      field([Cover letter],s("cover-letter"))
+      field([Conflicts of interest],conflict-value)
+      for a in authors.filter(a=>a.at("corresponding",default:false)){pair([Corresponding author],a.name);pair([Email],a.at("email",default:""))}
+      pair([Address],g("correspondence_address"))
+      pair([Telephone],g("correspondence_phone"))
+      pair([Correspondence email],g("correspondence_email"))
+      field([AI use in research],s("ai-methods"))
+      field([AI writing assistance],s("declaration-of-generative-ai"))
     }
   }
-  let print-supplement() = {
-    if has("appendix") {
-      part("appendix", "Supplementary material")
-    }
+  else if mode=="highlights"{title();field([Highlights],s("highlights"))}
+  else if mode=="graphical"{title();field([Graphical abstract],s("graphical-abstract"))}
+  else if mode=="supplement"{set page(numbering:none);title();supplement();refs()}
+  else if mode in ("tables","figures","legends"){
+    capture({sections();s("tables");s("figures")},source-only:true)
+    replay(if mode=="tables"{table}else{image},legend:mode=="legends",caption-only:false)
+    if mode=="legends"{field([Figure legends],s("figure-legends"))}
   }
-  if mode == "figures-file" {
-    part("figures", "Figures")
-  } else if mode == "tables-file" {
-    part("tables", "Tables")
-  } else if mode == "supplement" {
-    if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
-    if has("appendix") { print-supplement() }
-    else {
-      part("introduction", "Introduction")
-      part("methods", "Methods")
-      part("results", "Results")
-      if has("body") { slot("body"); parbreak() }
-      part("discussion", "Discussion")
-      part("tables", "Tables")
-      part("figure-legends", "Figure legends")
-      part("figures", "Figures")
-    }
-    print-references()
-  } else if mode == "message-file" {
-    part("highlights", "Highlights")
-  } else if mode == "title-page" {
-    print-title()
-  } else {
-    print-title()
-    print-abstract()
-    print-keywords()
-    part("introduction", "Introduction")
-    part("methods", "Materials and Methods")
-    part("results", "Results")
-    if has("body") { slot("body"); parbreak() }
-    part("discussion", "Discussion")
-    part("acknowledgements", "Acknowledgements", allow: named)
-    part("competing-interests", "Competing interests", allow: named)
-    part("funding", "Funding", allow: named)
-    part("declaration-of-generative-ai", "Declaration of generative AI")
-    print-references(fresh: false)
-    part("tables", "Tables", fresh: false)
-    part("figure-legends", "Figure legends", fresh: false)
-    part("figures", if is-main and false { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: false)
-    if not is-main { part("highlights", "Highlights") }
-    if not is-main { print-supplement() } else if has("appendix") {
-      oni-export-notice("Appendix material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")
+  else{
+    if mode in ("complete","main"){title-page()}
+    else{title();if named and authors.len()>0{authors.map(a=>a.name).join([; ]);parbreak();for u in orgs{u;parbreak()}}}
+    let abstract-present=("abstract","abstract-background","abstract-objectives","abstract-methods","abstract-results" ,"abstract-conclusions").any(k=>has(s(k)))
+    if abstract-present{pagebreak(weak:true);abstracts()}
+    else if meta.keywords_list.len()>0{abstracts()}
+    if has(s("body")) or has(s("introduction")) or has(s("methods")) or has(s("results")) or has(s("discussion")) or has(s("conclusion")){pagebreak(weak:true)}
+    capture({sections();s("tables");s("figures")})
+    decls()
+    field([AI disclosure],ai-value)
+    field([Data availability],s(if named{"data-availability"}else{"data-availability-blind"}))
+    if named{field([Acknowledgements],s("acknowledgements"))}
+    refs()
+    replay(table)
+    context if has(s("figure-legends")) or query(<art-item>).any(m=>m.value.kind==image){pagebreak(weak:true);heading(numbering:none,[Figure legends])}
+    if has(s("figure-legends")){s("figure-legends");parbreak()}
+    replay(image,legend:true)
+    if mode=="complete"{replay(image,caption-only:true)}
+    supplement(appendix-only:true)
+    if mode=="complete"{field([Supplementary material],s("supplementary"));field([Highlights],s("highlights"));field([Graphical abstract],s("graphical-abstract"));if named{field([Cover letter],s("cover-letter"))}}
+    else if has(s("supplementary")){[Supporting files are submitted separately. Choose Supplementary material.];parbreak()}
+    if mode=="main" {
+      if named and has(s("cover-letter")){[Cover letter information is supplied in the Cover letter export.];parbreak()}
+      if has(s("highlights")){[Choose Highlights to export the separate highlights.];parbreak()}
+      if has(s("graphical-abstract")){[Choose Graphical abstract to export the separate graphical abstract.];parbreak()}
     }
   }
 }

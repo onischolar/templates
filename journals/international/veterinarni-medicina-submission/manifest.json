@@ -1,0 +1,147 @@
+{
+  "id": "veterinarni-medicina-submission",
+  "name": {
+    "zh": "《兽医学》（捷克农业科学院）投稿稿",
+    "en": "Veterinární medicína manuscript"
+  },
+  "description": {
+    "zh": "适用于捷克农业科学院 Veterinární medicína 原创研究、综述、短篇通讯和病例报告。",
+    "en": "For original papers, reviews, short communications and case reports submitted to Veterinární medicína."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/veterinarni-medicina-submission/journal.csl",
+  "reference": {
+    "label": "Veterinární medicína — Instructions for Authors",
+    "url": "https://vetmed.agriculturejournals.cz/artkey/inf-990000-3600_Instructions-for-authors-VETMED.php"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select manuscript, title page, supplement or accompanying letter.",
+      "setup": true,
+      "options": [
+        "Manuscript",
+        "Title page",
+        "Supplement",
+        "Cover letter"
+      ],
+      "default": "Manuscript"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Choose the journal article category.",
+      "setup": true,
+      "options": [
+        "Original paper",
+        "Review",
+        "Short communication",
+        "Case report"
+      ],
+      "default": "Original paper"
+    },
+    "character_count": {
+      "type": "string",
+      "label": {
+        "zh": "字符数",
+        "en": "Character count"
+      },
+      "description": "Number of characters including spaces.",
+      "setup": false
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表格数",
+        "en": "Number of tables"
+      },
+      "description": "Number of tables in the manuscript.",
+      "setup": false
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "插图数",
+        "en": "Number of figures"
+      },
+      "description": "Number of figures in the manuscript.",
+      "setup": false
+    },
+    "citation_line": {
+      "type": "string",
+      "label": {
+        "zh": "正式引文",
+        "en": "Citation"
+      },
+      "description": "Journal citation if assigned; leave blank before assignment.",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Continuous lines for submission; turn off for an accessible preview.",
+      "default": true,
+      "setup": false
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict status"
+      },
+      "description": "Select No competing interests only when none exist.",
+      "setup": false,
+      "options": [
+        "Unspecified",
+        "No competing interests"
+      ],
+      "default": "Unspecified"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "ethics-statement",
+    "competing-interests",
+    "data-availability",
+    "ai-declaration",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "author-note",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-material",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "citation_line"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "cover-letter"
+    ]
+  }
+}

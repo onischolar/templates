@@ -1,0 +1,270 @@
+{
+  "id": "revista-espanola-de-salud-publica-original-research-submission",
+  "name": {
+    "zh": "《西班牙公共卫生杂志》原创研究投稿稿",
+    "en": "Revista Española de Salud Pública Original Research"
+  },
+  "description": {
+    "zh": "适用于《西班牙公共卫生杂志》西班牙语或英语原创研究投稿稿，包括独立交稿文件。",
+    "en": "Original research manuscript and submission components for Revista Española de Salud Pública in Spanish or English."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "es-ES",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-espanola-de-salud-publica-original-research-submission/references.csl",
+  "reference": {
+    "label": "Normas de publicación (marzo de 2025)",
+    "url": "https://www.sanidad.gob.es/biblioPublic/publicaciones/recursos_propios/resp/pdf/NORMAS_PUBLICACION_MARZO2025.pdf"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author's postal address.",
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author's email address.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose No competing interests only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose No funding only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "funded"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "funded": {
+          "zh": "有资助",
+          "en": "Funding received"
+        }
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose a complete manuscript or a submission component.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover",
+        "tables",
+        "figures",
+        "supplement",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript (Manuscrito)"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page (Primera página)"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter (Carta de presentación)"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables (Tablas)"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures (Figuras)"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material (Material suplementario)"
+        },
+        "bibliography": {
+          "zh": "独立参考文献",
+          "en": "References (Bibliografía)"
+        }
+      },
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": "Title translated into English or Spanish, as appropriate.",
+      "default": ""
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Translated MeSH or DeCS terms, separated by semicolons.",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "注册号或链接",
+        "en": "Trial registration"
+      },
+      "description": "Registry identifier or link, if applicable.",
+      "default": ""
+    },
+    "social_profile": {
+      "type": "string",
+      "label": {
+        "zh": "社交账号",
+        "en": "Social profile"
+      },
+      "description": "Corresponding author’s social-media profile, if supplied.",
+      "default": ""
+    },
+    "methods_type": {
+      "type": "string",
+      "label": {
+        "zh": "方法栏目",
+        "en": "Methods heading"
+      },
+      "description": "Sets the heading of the Methods field; headings written in the manuscript remain as entered.",
+      "default": "materials",
+      "options": [
+        "materials",
+        "subjects"
+      ],
+      "optionLabels": {
+        "materials": {
+          "zh": "材料与方法",
+          "en": "Materials and methods"
+        },
+        "subjects": {
+          "zh": "对象与方法",
+          "en": "Subjects and methods"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-translation",
+    "abstract-translation-background",
+    "abstract-translation-objective",
+    "abstract-translation-methods",
+    "abstract-translation-results",
+    "abstract-translation-conclusion",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "gender-analysis",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "transparency",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-contacts",
+    "cover-letter",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "social_profile"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "transparency",
+      "data-availability",
+      "author-contacts",
+      "cover-letter",
+      "suggested-reviewers"
+    ]
+  }
+}

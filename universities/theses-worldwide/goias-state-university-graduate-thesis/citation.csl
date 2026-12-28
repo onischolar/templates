@@ -145,11 +145,30 @@ aparecera a expess o 'et. al.'. Na regra da ABNT 2023 essa expressao deve aparec
       </substitute>
     </names>
   </macro>
-  <!--A macro 'author-short' e responsavel por mostrar os nomes dos autores na citacao (no meio do texto). Nela aparecera apenas o ultimo nome
-  do autor. Na atualizacao de 2023 da regra da ABNT, o nome nao aparece mais em caixa alta na citacao, apenas na bibliografia-->
+  <!-- UEG Manual 2022 §7.1 applies NBR 10520:2002: uppercase parenthetical surnames. -->
   <macro name="author-short">
     <names variable="author">
       <name form="short" name-as-sort-order="all" sort-separator=", " initialize="false" initialize-with=". " delimiter="; " delimiter-precedes-last="never">
+        <name-part name="family" text-case="uppercase"/>
+        <name-part name="given"/>
+      </name>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <choose>
+          <if type="book">
+            <text variable="title" form="short"/>
+          </if>
+          <else>
+            <text variable="title" form="short" quotes="true"/>
+          </else>
+        </choose>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author-narrative">
+    <names variable="author">
+      <name et-al-min="4" et-al-use-first="1" form="short" name-as-sort-order="all" sort-separator=", " initialize="false" initialize-with=". " delimiter="; " delimiter-precedes-last="never">
         <name-part name="family" text-case="capitalize-first"/>
         <name-part name="given"/>
       </name>
@@ -404,6 +423,9 @@ em caixa alta. Utiliza-se antes do nome da conferencia a expressao "In". Segundo
   <macro name="archive">
     <text variable="archive" prefix=" "/>
   </macro>
+  <intext et-al-min="4" et-al-use-first="1">
+    <layout><text macro="author-narrative"/></layout>
+  </intext>
   <citation et-al-min="4" et-al-use-first="1" collapse="year" disambiguate-add-year-suffix="true">
     <sort>
       <key macro="author"/>

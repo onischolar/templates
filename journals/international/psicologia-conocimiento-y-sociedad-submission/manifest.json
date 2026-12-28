@@ -1,0 +1,150 @@
+{
+  "id": "psicologia-conocimiento-y-sociedad-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-UY",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Psicología, Conocimiento y Sociedad – Research article",
+    "zh": "《心理学、知识与社会》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Psicología, Conocimiento y Sociedad, including trilingual abstracts and the separate contribution and data-availability declaration.",
+    "zh": "适用于乌拉圭《心理学、知识与社会》科研论文投稿，支持三语摘要及独立贡献和数据声明。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – Psicología, Conocimiento y Sociedad",
+    "url": "https://revista.psico.edu.uy/revpsicologia/about/submissions"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，用逗号分隔。"
+      }
+    },
+    "academic_details": {
+      "type": "string",
+      "label": {
+        "en": "Author details",
+        "zh": "作者信息"
+      },
+      "description": {
+        "en": "Academic degree, citation form, telephone and postal address as applicable.",
+        "zh": "作者学位、引注姓名形式、电话及通信地址等。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Corresponding author’s name and contact details.",
+        "zh": "通信作者姓名及联系信息。"
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese title",
+        "zh": "葡语题名"
+      },
+      "description": {
+        "en": "Portuguese translated title.",
+        "zh": "葡语译题。"
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡语关键词"
+      },
+      "description": {
+        "en": "Portuguese keywords separated by commas.",
+        "zh": "葡语关键词，用逗号分隔。"
+      }
+    },
+    "blind_data_availability": {
+      "type": "string",
+      "label": {
+        "en": "Anonymous data statement",
+        "zh": "匿名数据声明"
+      },
+      "description": {
+        "en": "Data availability statement with no identifying details.",
+        "zh": "不含可识别作者信息的数据可用性声明。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "declaration"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "declaration": {
+          "en": "Contribution and data declaration",
+          "zh": "贡献与数据声明"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-pt",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "author-contributions",
+    "data-availability"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability"
+    ],
+    "privateFields": [
+      "academic_details",
+      "correspondence"
+    ]
+  }
+}

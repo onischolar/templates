@@ -118,8 +118,8 @@
       set page(columns: 1, margin: (top: 20mm, bottom: 17.5mm, x: 18mm))
       if has(s("bibliography")) {
         heading(numbering: none)[References]
-        set par(first-line-indent: 0pt, leading: 1.5pt, spacing: 3pt)
-        render-bib(s("bibliography"))
+        set par(first-line-indent: 0pt, leading: 1.5pt, spacing: 3mm)
+        render-bib(s("bibliography"), entry-spacing: 3mm)
       }
       appendix()
     }

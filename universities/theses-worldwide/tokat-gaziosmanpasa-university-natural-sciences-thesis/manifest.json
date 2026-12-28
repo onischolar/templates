@@ -1,0 +1,281 @@
+{
+  "id": "tokat-gaziosmanpasa-university-natural-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "托卡特加齐奥斯曼帕夏大学理工农硕博论文",
+    "en": "Tokat Gaziosmanpaşa University Science, Engineering and Agriculture Thesis"
+  },
+  "description": {
+    "zh": "适用于托卡特加齐奥斯曼帕夏大学研究生院理学、工学、农学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses in science, engineering and agriculture at Tokat Gaziosmanpaşa University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/tokat-gaziosmanpasa-university-natural-sciences-thesis/togu-fbe-author-date.csl",
+  "reference": {
+    "label": "TOGÜ.FRM.050 Tez Yazım Kılavuzu Fen Bilimleri (2025, RV01)",
+    "url": "https://lisansustu.gop.edu.tr/DinamikFormlar.aspx?d=tr-TR&m=formlar_ve_belgeler_v2&mk=44022"
+  },
+  "slotOrder": [
+    "declaration",
+    "approval",
+    "preface",
+    "acknowledgements",
+    "dedication",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "ethics-decision",
+    "publications",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "cover_author",
+      "advisor",
+      "coadvisor",
+      "jury",
+      "jury_chair",
+      "director",
+      "defense_date",
+      "decision",
+      "funding",
+      "funding_number"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "preface",
+      "acknowledgements",
+      "publications",
+      "vita",
+      "dedication",
+      "ethics-decision"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Tez türü.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Inner-title-page thesis or separate outer cover.",
+      "default": "deposit",
+      "options": [
+        "deposit",
+        "outer-cover"
+      ],
+      "optionLabels": {
+        "deposit": {
+          "zh": "正文论文稿",
+          "en": "Thesis from inner cover"
+        },
+        "outer-cover": {
+          "zh": "单独外封",
+          "en": "Outer cover only"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Anabilim dalı adı; e.g. Kimya.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Date"
+      },
+      "description": "Ay ve yıl; e.g. Aralık 2026.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Unvan, ad ve soyad.",
+      "default": "",
+      "setup": true
+    },
+    "cover_author": {
+      "type": "string",
+      "label": {
+        "zh": "封面姓名",
+        "en": "Cover author name"
+      },
+      "description": "Ad ve SOYAD, kapakta görüneceği şekilde.",
+      "default": ""
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Varsa ikinci danışmanın unvanı, adı ve soyadı.",
+      "default": ""
+    },
+    "jury_chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Jury chair"
+      },
+      "description": "Jüri başkanı, unvan, ad, soyad ve kurum.",
+      "default": ""
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Jury members"
+      },
+      "description": "Separate other members with semicolons; include academic titles and affiliations.",
+      "default": ""
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Institute director"
+      },
+      "description": "Enstitü müdürünün unvanı, adı ve soyadı.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Savunma tarihi; e.g. 20.12.2026.",
+      "default": ""
+    },
+    "decision": {
+      "type": "string",
+      "label": {
+        "zh": "表决结果",
+        "en": "Jury decision"
+      },
+      "description": "Oybirliği veya oy çokluğu.",
+      "default": ""
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the other language.",
+      "default": ""
+    },
+    "date_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言年月",
+        "en": "Translated date"
+      },
+      "description": "Month and year in the other language.",
+      "default": ""
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "论文页数",
+        "en": "Page count"
+      },
+      "description": "Tezin sayfa sayısı; e.g. xiv + 126.",
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Comma-separated keywords in the other language.",
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助单位",
+        "en": "Funding organisation"
+      },
+      "description": "Name of the funding organisation, if applicable.",
+      "default": ""
+    },
+    "funding_number": {
+      "type": "string",
+      "label": {
+        "zh": "项目编号",
+        "en": "Project number"
+      },
+      "description": "Funding project identifier, if applicable.",
+      "default": ""
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Programme"
+      },
+      "description": "Lisansüstü program adı.",
+      "default": ""
+    },
+    "department_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言学科",
+        "en": "Translated department"
+      },
+      "description": "Department in the other language.",
+      "default": ""
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "acta-paulista-de-enfermagem-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "name": {
+    "zh": "《圣保罗护理学报》投稿稿",
+    "en": "Acta Paulista de Enfermagem Manuscript"
+  },
+  "description": {
+    "zh": "适用于该刊研究及综述投稿，提供独立标题页、正文及完整稿导出。",
+    "en": "For research and review manuscripts, with separate title page and complete manuscript output."
+  },
+  "reference": {
+    "label": "Acta Paulista de Enfermagem — Instruções aos autores",
+    "url": "https://www.scielo.br/journal/ape/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-paulista-de-enfermagem-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Selecione o documento a exportar.",
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "supplement": {
+          "zh": "附加材料",
+          "en": "Additional material"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Categoria do artigo.",
+      "options": [
+        "Artigo original",
+        "Revisão"
+      ],
+      "default": "Artigo original",
+      "setup": true,
+      "optionLabels": {
+        "Artigo original": {
+          "zh": "原创研究",
+          "en": "Original article"
+        },
+        "Revisão": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      }
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯信息",
+        "en": "Correspondence"
+      },
+      "description": "Nome, endereço institucional, CEP, telefone e e-mail."
+    },
+    "preprint": {
+      "type": "string",
+      "label": {
+        "zh": "预印本",
+        "en": "Preprint"
+      },
+      "description": "Repositório e DOI do preprint, se aplicável."
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "研究注册",
+        "en": "Study registration"
+      },
+      "description": "Número de registro do ensaio clínico ou revisão."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "无资助声明",
+        "en": "No-funding declaration"
+      },
+      "description": "Selecione apenas se a pesquisa não recebeu financiamento.",
+      "default": "unknown",
+      "options": [
+        "unknown",
+        "none"
+      ],
+      "optionLabels": {
+        "unknown": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      }
+    },
+    "coi_status": {
+      "type": "string",
+      "label": {
+        "zh": "无冲突声明",
+        "en": "No-conflict declaration"
+      },
+      "description": "Selecione apenas quando não houver conflitos de interesse.",
+      "default": "unknown",
+      "options": [
+        "unknown",
+        "none"
+      ],
+      "optionLabels": {
+        "unknown": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "No conflict"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "tables",
+    "figures",
+    "ethics",
+    "anonymous-ethics",
+    "ai-use",
+    "ai-limitations",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "author-contributions",
+    "data-availability",
+    "anonymous-data-availability",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "preprint",
+      "trial_registration"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics",
+      "data-availability"
+    ]
+  }
+}

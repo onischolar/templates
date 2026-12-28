@@ -97,7 +97,7 @@
       s("abstract")
     }
   }else{body}
-  if meta.keywords_list.len()>0{
+  if meta.at("document_part",default:"submission")=="complete" and meta.keywords_list.len()>0{
     block(width:100%,above:6pt,below:6pt,[Keywords: #meta.keywords_list.join(", ")])
   }
   s("tables");s("figures")

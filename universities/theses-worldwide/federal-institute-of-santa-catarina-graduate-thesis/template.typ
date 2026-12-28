@@ -281,7 +281,8 @@
   show figure.caption: set par(first-line-indent: 0pt, leading: 1.8pt, justify: true)
   show figure: set block(above: lead, below: lead)
   set table(align: left + top)
-  show table.cell: set par(first-line-indent: 0pt, leading: 2pt, justify: false)
+  show table.cell: set text(size: 10pt)
+  show table.cell: set par(first-line-indent: 0pt, leading: 1.5pt, spacing: 1.5pt, justify: false)
   set math.equation(numbering: "(1)", supplement: [Equação])
   let top-title(x) = x.fields().at("children", default: (x,)).any(h => h.func() == heading and h.depth == 1)
   if has("introduction") {

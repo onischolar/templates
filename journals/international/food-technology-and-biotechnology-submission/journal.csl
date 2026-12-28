@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" delimiter-precedes-last="always" demote-non-dropping-particle="sort-only" initialize-with="" initialize-with-hyphen="false" name-as-sort-order="all" name-delimiter=", " names-delimiter=", " page-range-format="minimal" sort-separator=" " version="1.0">
+  <info>
+    <title>Food Technology and Biotechnology</title>
+    <title-short>Food Technology and Biotechnology</title-short>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/food-technology-and-biotechnology-submission/journal.csl</id>
+    <author>
+      <name>Michael Berkowitz</name>
+      <email>mberkowi@gmu.edu</email>
+    </author>
+    <author>
+      <name>Andrew Dunning</name>
+      <uri>https://orcid.org/0000-0003-0464-5036</uri>
+    </author>
+    <contributor>
+      <name>Petr Hlustik</name>
+      <uri>https://orcid.org/0000-0002-1951-0671</uri>
+    </contributor>
+    <contributor>
+      <name>Sebastian Karcher</name>
+      <uri>https://orcid.org/0000-0001-8249-7388</uri>
+    </contributor>
+    <contributor>
+      <name>Charles Parnot</name>
+      <uri>https://orcid.org/0000-0002-7346-5883</uri>
+    </contributor>
+    <contributor>
+      <name>Sean Takats</name>
+      <uri>https://orcid.org/0000-0002-7851-5069</uri>
+    </contributor>
+    <category citation-format="numeric" />
+    <category field="generic-base" />
+    <category field="medicine" />
+    <category field="science" />
+    <summary>Citing Medicine: The NLM Style Guide for Authors, Editors, and Publishers, 2nd edition (2015), based on ANSI/NISO Z39.29-2005 (R2010); citation-sequence system.</summary>
+    <updated>2026-03-29T15:20:09+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+    <link href="http://www.zotero.org/styles/nlm-citation-sequence" rel="template" />
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/food-technology-and-biotechnology-submission/journal.csl" rel="self" />
+    <link href="https://ftb.com.hr/info-for-authors/references-guidelines" rel="documentation" />
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", " />
+      <substitute>
+        <names variable="editor" />
+        <text variable="title" />
+      </substitute>
+    </names>
+  </macro>
+  <macro name="title">
+    <group delimiter=" ">
+      <text variable="title" />
+      <text variable="original-title" prefix="(" suffix=")" />
+    </group>
+  </macro>
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year" />
+    </date>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number" />
+    </sort>
+    <layout delimiter="," prefix="[" suffix="]">
+      <group delimiter=", ">
+        <text variable="citation-number" font-style="italic" />
+        <group delimiter=" ">
+          <label variable="locator" form="short" />
+          <text variable="locator" />
+        </group>
+      </group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="8" et-al-use-first="6" second-field-align="flush">
+    <layout>
+      <text variable="citation-number" font-style="italic" suffix="." />
+      <group>
+        <group delimiter=". " suffix=".">
+          <text macro="author" />
+          <text macro="title" />
+          <choose>
+            <if type="article-journal article-magazine" match="any">
+              <group delimiter=". ">
+                <text variable="container-title" form="short" />
+                <group delimiter=";">
+                  <text macro="year" />
+                  <group delimiter=":">
+                    <group>
+                      <text variable="volume" />
+                      <text variable="issue" prefix="(" suffix=")" />
+                    </group>
+                    <text variable="page" />
+                  </group>
+                </group>
+              </group>
+            </if>
+            <else-if type="chapter paper-conference" match="any">
+              <group delimiter=". ">
+                <text variable="container-title" prefix="In: " />
+                <group delimiter="; ">
+                  <group delimiter=": ">
+                    <text variable="publisher-place" />
+                    <text variable="publisher" />
+                  </group>
+                  <text macro="year" />
+                </group>
+                <group delimiter=" ">
+                  <label variable="page" form="short" />
+                  <text variable="page" />
+                </group>
+              </group>
+            </else-if>
+            <else>
+              <group delimiter="; ">
+                <group delimiter=": ">
+                  <text variable="publisher-place" />
+                  <text variable="publisher" />
+                </group>
+                <text macro="year" />
+              </group>
+            </else>
+          </choose>
+        </group>
+        <choose>
+          <if variable="DOI">
+            <text variable="DOI" prefix=" https://doi.org/" display="block" />
+          </if>
+          <else-if variable="URL">
+            <text variable="URL" prefix=" Available from: " />
+          </else-if>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>
