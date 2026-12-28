@@ -149,7 +149,7 @@
   let replay()=context{
     for item in query(<rica-art>).map(x=>x.value){
       pagebreak(weak:true)
-      let cap=if has(item.num) or has(item.title){block(width:100%,above:6pt,below:6pt,sticky:item.kind==table,[#strong(if item.kind==table{upper(item.num)}else{item.num}). #item.title])}else{none}
+      let cap=if has(item.num) or has(item.title){block(width:100%,above:6pt,below:6pt,sticky:item.kind==table,[#strong(if item.kind==table{upper(item.num)}else{item.num}). #if item.kind==table{upper(item.title)}else{item.title}])}else{none}
       if item.kind==table{cap;item.body}else{align(center,item.body);cap}
       if has(item.translated){block(width:100%,item.translated)}
       if has(item.note){block(width:100%,item.note)}

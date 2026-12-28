@@ -1,0 +1,83 @@
+{
+  "id": "acta-chimica-slovenica-submission",
+  "name": {
+    "zh": "《斯洛文尼亚化学学报》投稿稿",
+    "en": "Acta Chimica Slovenica manuscript"
+  },
+  "description": {
+    "zh": "适用于 Acta Chimica Slovenica 的原创论文、短文及综述。",
+    "en": "For scientific articles, short communications and reviews in Acta Chimica Slovenica."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-chimica-slovenica-submission/journal.csl",
+  "reference": {
+    "label": "Acta Chimica Slovenica — Author Guidelines (2026)",
+    "url": "https://acta.chem-soc.si/author-guidelines/"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose main manuscript, complete preview or separate submission file.",
+      "default": "Manuscript",
+      "setup": true,
+      "options": [
+        "Manuscript",
+        "Complete",
+        "Supplementary material",
+        "Graphical abstract",
+        "Statement of novelty",
+        "Suggested reviewers"
+      ]
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Required in the submitted main manuscript; disable for an accessible preview.",
+      "default": true,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "author-note",
+    "ethics-statement",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "novelty",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "cover-letter",
+      "suggested-reviewers",
+      "novelty"
+    ]
+  }
+}

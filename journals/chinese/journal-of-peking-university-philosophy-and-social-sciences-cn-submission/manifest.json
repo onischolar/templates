@@ -76,6 +76,29 @@
         "en": "Funding"
       },
       "description": "仅填写一项正式项目名称和编号。"
+    },
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "正文按该刊要求使用脚注；参考文献核对稿保留手录和自动文献。",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "reference-list"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Manuscript"
+        },
+        "reference-list": {
+          "zh": "参考文献核对稿",
+          "en": "Reference-list review copy"
+        }
+      }
     }
   },
   "review": {
@@ -92,7 +115,8 @@
     "body",
     "appendix",
     "acknowledgements",
-    "abstract-en"
+    "abstract-en",
+    "bibliography"
   ],
   "requires": "0.18.17"
 }

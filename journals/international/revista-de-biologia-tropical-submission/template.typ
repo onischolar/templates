@@ -2,7 +2,6 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
-  show: oni-academic-defaults
   show: oni-figures
   let has(x)=x not in (none,"",[],(),[ ])
   let m(k,default:"")=meta.at(k,default:default)
@@ -59,6 +58,15 @@
     block(width:100%,align(left,[#strong[#it.supplement #it.counter.display(it.numbering).] #it.body]))
   }
   set table(stroke:none,align:left+top,inset:(x:3pt,y:3pt))
+  show table:t=>align(center,t)
+  show table:set par(leading:0.45em,first-line-indent:0pt)
+  show raw:set text(font:mono-stack,size:0.9em)
+  show raw.where(block:true):set par(justify:false,leading:0.45em)
+  show raw.where(block:true):oni-raw-block
+  show quote.where(block:true):q=>block(inset:(x:2em),{
+    q.body
+    if q.attribution!=none{align(right,[— #q.attribution])}
+  })
   show table.cell:set text(size:8pt,weight:"regular")
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:1.2pt,spacing:2pt)
   let title()=if has(m("title")){block(width:100%,sticky:true,align(center,strong(m("title"))))}

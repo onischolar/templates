@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA.csl")
-  let emit-auto = other-style and slots.bib_entries.len() > 0
+  let emit-auto = other-style and (slots.bib_entries.len() > 0 or slots.at("bib_manual", default: none) not in (none, [], [ ]))
   show:oni-academic-defaults
   set footnote(numbering: page-footnotes("①"))
   let named=not meta.is_blind
@@ -43,6 +43,15 @@
   // The current editor's rules put citations in page footnotes, not a second bibliography.
   let targets=slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
   show link:it=>if not other-style and it.dest in targets{it.body}else{it}
+  if meta.at("output_part", default: "manuscript") == "reference-list" {
+    set par(first-line-indent: 0pt)
+    align(center, strong[参考文献核对稿])
+    [本稿用于参考文献核对，不属于该刊脚注式投稿正文。自动引注仍按所选样式在正文中排印；如样式提供文末书目，此处一并列出。]
+    parbreak()
+    if slots.at("bibliography", default: none) not in (none, [], [ ]) { slots.at("bibliography", default: none) }
+    else { [本稿未录入独立书目；请在正文查看自动引注。] }
+    return
+  }
   let star(_)=text("*")
   let blank(_)=text("")
   let circ(n)=if n<=20{str.from-unicode(9311+n)}else if n<=35{str.from-unicode(12860+n)}else if n<=50{str.from-unicode(12941+n)}else{str(n)}
@@ -132,6 +141,10 @@
     app
   }
   if emit-auto{parbreak();slots.at("bibliography",default:none)}
+  else if slots.at("bib_manual", default: none) not in (none, [], [ ]) {
+    parbreak()
+    [手写参考文献未列入该刊脚注式投稿正文。请选择「导出文件 → 参考文献核对稿」查看或导出全文。]
+  }
   if named and has(s("acknowledgements")){row([致谢：#s("acknowledgements")],above:pitch/2)}
   if has(g("title_en")){row(g("title_en"),size:14pt,p:19pt,font:latin-serif,weight:"bold",pos:center,above:pitch/2,below:pitch/2,sticky:true)}
   if authors.len()>0 and has(names(en:true)){row(names(en:true),size:12pt,p:16pt,font:latin-serif,pos:center,below:4pt,sticky:true)}

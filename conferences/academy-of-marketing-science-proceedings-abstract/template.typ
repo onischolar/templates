@@ -36,6 +36,12 @@
   set page(paper:"us-letter",margin:1in,numbering:none)
   set par(first-line-indent:0pt,leading:1.8pt,spacing:13.8pt,justify:true)
   show heading:set block(width:100%,above:13.8pt,below:6pt,sticky:true)
+  if g("output_part", d:"manuscript") == "reference-list" {
+    align(center, strong(title))
+    [References review copy — not part of the one-page proceedings abstract.]
+    refs()
+    return
+  }
   if has(title){block(width:100%,below:13.8pt,sticky:true,align(center,strong(title)))}
   if authors.len()>0{
     block(width:100%,below:13.8pt,{
@@ -49,5 +55,6 @@
     if has(s("body")){s("body")}
     if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join("; ")])}
     block([References Available Upon Request])
+    if has(s("bibliography")) or has(s("bib_manual")) { [Export the References review copy for the full list; it is not included in the one-page proceedings abstract.] }
   }
 }

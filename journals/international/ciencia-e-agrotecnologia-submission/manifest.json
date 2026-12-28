@@ -1,0 +1,94 @@
+{
+  "id": "ciencia-e-agrotecnologia-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "《Ciência e Agrotecnologia》农业科学投稿",
+    "en": "Ciência e Agrotecnologia Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Ciência e Agrotecnologia 农业研究、综述及独立投稿文件。",
+    "en": "For Ciência e Agrotecnologia agricultural manuscripts and separate submission documents."
+  },
+  "reference": {
+    "label": "Ciência e Agrotecnologia — Instructions for authors",
+    "url": "https://www.scielo.br/journal/cagro/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ciencia-e-agrotecnologia-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "cover-letter",
+        "artwork"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "artwork": {
+          "en": "Illustrations",
+          "zh": "图表"
+        }
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语题名",
+        "en": "Portuguese title"
+      },
+      "description": "Título em português.",
+      "setup": true
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语关键词",
+        "en": "Portuguese index terms"
+      },
+      "description": "Três a cinco termos, separados por ponto e vírgula."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "abstract-pt",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "cover-letter"
+    ]
+  }
+}

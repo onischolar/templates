@@ -16,10 +16,35 @@
     "label": "Proceedings of the Academy of Marketing Science – Author Guidelines",
     "url": "https://www.ams-web.org/s/Author-Proceedings-Guidelines-2024-2sck.pdf"
   },
-  "params": {},
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The proceedings abstract uses “References Available Upon Request”. Choose the review copy to export the complete bibliography separately.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "reference-list"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿摘要",
+          "en": "Proceedings abstract"
+        },
+        "reference-list": {
+          "zh": "参考文献核对稿",
+          "en": "References review copy"
+        }
+      }
+    }
+  },
   "slotOrder": [
     "abstract",
-    "body"
+    "body",
+    "bibliography"
   ],
   "review": {
     "privateSlots": []

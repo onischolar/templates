@@ -1,0 +1,181 @@
+{
+  "id": "acta-amazonica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "《Acta Amazonica》投稿",
+    "en": "Acta Amazonica Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Acta Amazonica 研究论文和综述、题名页与独立投稿文件。",
+    "en": "For Acta Amazonica research and review manuscripts, title pages and separate submissions."
+  },
+  "reference": {
+    "label": "Acta Amazonica — Instructions for authors",
+    "url": "https://www.scielo.br/journal/aa/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-amazonica-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "review",
+        "short"
+      ],
+      "default": "article",
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "短通信",
+          "en": "Short communication"
+        }
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "default": "yes",
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    },
+    "translation_language": {
+      "type": "string",
+      "label": {
+        "zh": "摘要译语",
+        "en": "Translation language"
+      },
+      "options": [
+        "pt",
+        "es"
+      ],
+      "default": "pt",
+      "optionLabels": {
+        "pt": {
+          "zh": "葡语",
+          "en": "Portuguese"
+        },
+        "es": {
+          "zh": "西语",
+          "en": "Spanish"
+        }
+      },
+      "setup": true
+    },
+    "title_translation": {
+      "type": "string",
+      "label": {
+        "zh": "翻译题名",
+        "en": "Translated title"
+      },
+      "description": "Title in Portuguese or Spanish."
+    },
+    "keywords_translation": {
+      "type": "string",
+      "label": {
+        "zh": "翻译关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the selected language, separated by semicolons."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplementary-material",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "cover-letter",
+    "abstract-translation"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

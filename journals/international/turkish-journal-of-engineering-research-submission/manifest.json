@@ -1,0 +1,216 @@
+{
+  "id": "turkish-journal-of-engineering-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《土耳其工程学报》研究论文投稿",
+    "en": "Turkish Journal of Engineering Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Turkish Journal of Engineering 的研究论文和综述投稿。",
+    "en": "Research and review manuscripts for Turkish Journal of Engineering."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/turkish-journal-of-engineering-research-submission/references.csl",
+  "reference": {
+    "label": "Turkish Journal of Engineering Author Guidelines and 2027 Full Paper Template",
+    "url": "https://dergipark.org.tr/en/pub/tuje/writing-rules"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "contribution",
+    "highlights",
+    "symbols",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts-of-interest",
+    "ethics",
+    "data-availability",
+    "author-contributions",
+    "ai-disclosure",
+    "consent",
+    "permissions",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "publication_info",
+      "article_doi",
+      "received",
+      "accepted",
+      "corresponding_phone",
+      "revised"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts-of-interest",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "ai-disclosure",
+      "consent",
+      "permissions"
+    ]
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Research or review article.",
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      }
+    },
+    "publication_info": {
+      "type": "string",
+      "label": {
+        "zh": "刊期页码",
+        "en": "Publication details"
+      },
+      "description": "Journal-assigned volume, issue, page range.",
+      "default": ""
+    },
+    "article_doi": {
+      "type": "string",
+      "label": {
+        "zh": "文章 DOI",
+        "en": "Article DOI"
+      },
+      "description": "Journal-assigned DOI.",
+      "default": ""
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Journal-assigned date.",
+      "default": ""
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": "Journal-assigned date.",
+      "default": ""
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": "Corresponding author telephone.",
+      "default": ""
+    },
+    "blind_conflict_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": "Non-identifying conflict disclosure.",
+      "default": ""
+    },
+    "blind_ethics_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": "Non-identifying ethics status or exemption.",
+      "default": ""
+    },
+    "blind_data_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据声明",
+        "en": "Anonymous data statement"
+      },
+      "description": "Non-identifying data availability.",
+      "default": ""
+    },
+    "blind_contribution_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名作者贡献",
+        "en": "Anonymous contribution"
+      },
+      "description": "Anonymous roles without author names.",
+      "default": ""
+    },
+    "blind_ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名 AI 声明",
+        "en": "Anonymous AI statement"
+      },
+      "description": "Non-identifying AI disclosure.",
+      "default": ""
+    },
+    "blind_funding_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名资助声明",
+        "en": "Anonymous funding"
+      },
+      "description": "Non-identifying funding statement.",
+      "default": ""
+    },
+    "blind_consent_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名同意声明",
+        "en": "Anonymous consent"
+      },
+      "description": "Non-identifying consent disclosure.",
+      "default": ""
+    },
+    "blind_permissions_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名许可声明",
+        "en": "Anonymous permissions"
+      },
+      "description": "Non-identifying permissions disclosure.",
+      "default": ""
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "Journal-assigned date.",
+      "default": ""
+    }
+  }
+}

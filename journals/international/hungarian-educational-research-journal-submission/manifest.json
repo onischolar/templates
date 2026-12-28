@@ -1,0 +1,162 @@
+{
+  "id": "hungarian-educational-research-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "《匈牙利教育研究期刊》投稿论文",
+    "en": "Hungarian Educational Research Journal — Submission"
+  },
+  "description": {
+    "zh": "适用于 Hungarian Educational Research Journal（匈牙利教育研究期刊）的研究论文、主题论文和书评投稿。",
+    "en": "For research articles, thematic papers and book reviews submitted to Hungarian Educational Research Journal."
+  },
+  "reference": {
+    "label": "Hungarian Educational Research Journal — Instructions for Authors",
+    "url": "https://akjournals.com/fileasset/author-guidelines/herj-ifa.pdf"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the manuscript, title page with declarations, or complete preview. Enable anonymity separately for review.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title-page",
+        "complete"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "description": "Choose research/thematic article or book review.",
+      "setup": true,
+      "options": [
+        "research",
+        "book-review"
+      ],
+      "default": "research",
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "book-review": {
+          "zh": "书评",
+          "en": "Book review"
+        }
+      }
+    },
+    "reviewed_book": {
+      "type": "string",
+      "label": {
+        "zh": "被评书目",
+        "en": "Reviewed book"
+      },
+      "description": "APA 7 reference of the reviewed book."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author’s postal address, postcode and country."
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "description": "Date of submission, e.g. 15 January 2027."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "description": "Choose No conflicts only if all authors have nothing to disclose. Otherwise add the disclosure under Conflict of interest.",
+      "default": "not-specified",
+      "options": [
+        "not-specified",
+        "none"
+      ],
+      "optionLabels": {
+        "not-specified": {
+          "zh": "未选择／另填声明",
+          "en": "Not specified / statement provided"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflicts"
+        }
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "ethics-statement",
+    "funding",
+    "acknowledgements",
+    "competing-interests",
+    "author-biographies",
+    "author-contributions",
+    "data-availability",
+    "ai-declaration",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-biographies",
+      "ai-declaration",
+      "ethics-statement",
+      "competing-interests",
+      "author-contributions"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "phone"
+    ]
+  }
+}

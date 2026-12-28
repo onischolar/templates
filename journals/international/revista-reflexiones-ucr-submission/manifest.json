@@ -1,0 +1,95 @@
+{
+  "id": "revista-reflexiones-ucr-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Reflexiones (UCR) – Research article",
+    "zh": "《反思》（哥斯达黎加大学）投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Revista Reflexiones (UCR), with bilingual abstracts and separate author documents.",
+    "zh": "适用于《反思》（哥斯达黎加大学）科研论文投稿，支持双语摘要与作者分件。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – Revista Reflexiones (UCR)",
+    "url": "https://revistas.ucr.ac.cr/index.php/rreflexiones/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-reflexiones-ucr-submission/citation.csl",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "bio",
+        "declaration"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "bio": {
+          "en": "Author CV",
+          "zh": "作者简介"
+        },
+        "declaration": {
+          "en": "Originality letter",
+          "zh": "原创声明"
+        }
+      },
+      "setup": true
+    },
+    "thesis_origin": {
+      "type": "string",
+      "label": {
+        "en": "Thesis origin",
+        "zh": "学位论文来源"
+      },
+      "description": {
+        "en": "Degree, university and repository if this paper derives from a thesis.",
+        "zh": "若源自学位论文，写学位、学校与存档链接。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Corresponding author and contact details.",
+        "zh": "通信作者与联系方式。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-bio",
+    "originality-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-bio",
+      "originality-declaration"
+    ],
+    "privateFields": [
+      "thesis_origin",
+      "correspondence"
+    ]
+  }
+}

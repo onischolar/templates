@@ -1,0 +1,176 @@
+{
+  "id": "brazilian-journal-of-food-technology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "《Brazilian Journal of Food Technology》食品科技投稿",
+    "en": "Brazilian Journal of Food Technology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Brazilian Journal of Food Technology 食品科学研究及综述稿、题名页和投稿文件。",
+    "en": "For Brazilian Journal of Food Technology research and review manuscripts, title pages and submission documents."
+  },
+  "reference": {
+    "label": "Brazilian Journal of Food Technology — Instructions for authors",
+    "url": "https://www.scielo.br/journal/bjft/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/brazilian-journal-of-food-technology-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font"
+      },
+      "options": [
+        "Times New Roman",
+        "Arial"
+      ],
+      "default": "Times New Roman"
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "default": "yes",
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Abbreviated title, up to 50 characters.",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address and postal code."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Telephone number with country code."
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "cover-letter",
+    "highlights",
+    "supplementary-material"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

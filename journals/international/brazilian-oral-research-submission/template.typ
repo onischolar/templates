@@ -174,6 +174,16 @@
   else if mode=="declarations" {title();statements()}
   else if mode=="graphical-abstract" {
     set page(width:91.4mm,height:114.3mm,margin:0pt,numbering:none)
+    show figure.where(kind:image): f=>context {
+      let p=oni-parts(f)
+      if p==none {return f}
+      let caption-text=if p.title!=none {p.title.at("text",default:"")}else{""}
+      let alt-text=p.body.at("alt",default:"")
+      let caption=if p.title!=none and not(has(caption-text) and caption-text==alt-text){p.title}
+      let extra={if has(caption){caption};if has(p.translated){parbreak();p.translated};if has(p.note){parbreak();p.note};p.footnotes}
+      if has(extra){grid(rows:(1fr,auto),columns:1,align:center,p.body,extra)}
+      else{align(center+horizon,p.body)}
+    }
     s("graphical-abstract")
   }
   else {

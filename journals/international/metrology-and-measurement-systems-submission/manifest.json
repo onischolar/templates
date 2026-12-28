@@ -1,0 +1,80 @@
+{
+  "id": "metrology-and-measurement-systems-submission",
+  "name": {
+    "zh": "《计量与测量系统》投稿稿",
+    "en": "Metrology and Measurement Systems manuscript"
+  },
+  "description": {
+    "zh": "适用于 Metrology and Measurement Systems 的研究论文、短文及综述。",
+    "en": "For research manuscripts, short communications and reviews in Metrology and Measurement Systems."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/metrology-and-measurement-systems-submission/journal.csl",
+  "reference": {
+    "label": "Metrology and Measurement Systems — Author Guidelines",
+    "url": "https://wydawnictwo.pan.pl/index.php/mms/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Full manuscript, separate figures and tables, or cover letter.",
+      "options": [
+        "Manuscript",
+        "Tables and figures",
+        "Cover letter"
+      ],
+      "default": "Manuscript",
+      "setup": true
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "description": "Corresponding author telephone with international code.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "author-note",
+    "ethics-statement",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-biography",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "author-biography",
+      "cover-letter"
+    ]
+  }
+}

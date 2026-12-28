@@ -22,10 +22,7 @@
   set text(font:latin-serif,size:12pt,lang:"en",region:"GB",top-edge:1em,bottom-edge:0pt,hyphenate:false)
   set par(first-line-indent:(amount:1.25cm,all:true),justify:false,leading:15.6pt,spacing:15.6pt)
   set par.line(numbering:n=>text(size:8pt,str(n)),numbering-scope:"page",number-margin:left,number-align:right,number-clearance:10pt) if meta.at("line_numbers",default:true) and mode in ("main","complete")
-  show figure:set par.line(numbering:none)
-  show table:set par.line(numbering:none)
-  show raw:set par.line(numbering:none)
-  show footnote.entry:set par.line(numbering:none)
+  show selector(figure).or(table,raw,footnote.entry):set par.line(numbering:none)
   set heading(numbering:(..ns)=>if ns.pos().len()==1 {[#ns.pos().first().]}else{ns.pos().map(str).join(".")})
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(above:27.6pt,below:15.6pt,sticky:true)
@@ -132,8 +129,7 @@
   show footnote.entry:e=>context if not query(<text-note>).any(m=>m.value==e.note.location()) and (mode not in ("figures-file","tables-file") or not query(<art-source-note>).any(m=>m.value==e.note.location())) {e}
   let record(f)=context {
     art-data(f)
-    let number=if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} else {[]}
-    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {[is supplied separately; see Figure Legends after the references. Export Separate figures to view the original.]}else{[follows the references in this manuscript.]}]))
+    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} #if f.kind==image {[is supplied separately; see Figure Legends after the references. Export Separate figures to view the original.]}else{[follows the references in this manuscript.]}]))
   }
   let raw-record(t)=pdf.artifact({raw-data(t);block(above:6pt)[Unnumbered table follows the references.]})
   let body-art(kind,legend:false)=context {
@@ -190,7 +186,6 @@
       if indices.at(i)==none and has(s(defs.at(i).at(1))) {heading(level:if i>=4{2}else{1},defs.at(i).first());content-of(i)}
     }
   }
-  let has-supp=("appendix","supplementary","supplementary-references",).any(k=>has(s(k)))
   let supplements()=context {
     let saved=(counter(figure.where(kind:image)),counter(figure.where(kind:table)),counter(math.equation)).map(c=>(c,c.get()))
     for (c,n) in saved {c.update(0)}
@@ -207,10 +202,10 @@
   else if mode=="tables-file" {separate-art(table)}
   else if mode=="abstract-file" {set par(first-line-indent:0pt);abstract-block()}
   else if mode=="graphical-abstract-file" {
-    set page(width:18cm,height:11cm,margin:5mm,numbering:none)
+    set page(width:18cm,height:11cm,margin:0pt,numbering:none)
     set text(font:latin-sans,size:11pt)
     set par(first-line-indent:0pt)
-    show figure.where(kind:image):set figure(numbering:none)
+    show figure.where(kind:image):f=>f.body
     s("graphical-abstract")
   }
   else if mode=="supplement" {title-top();supplements();refs()}
@@ -244,10 +239,15 @@
     field([Consent for publication],s("consent-publication"))
     refs()
     body-art(table)
+    if not complete {
+      show figure.where(kind:image):set figure(numbering:none)
+      show figure.where(kind:image):art-data
+      s("graphical-abstract")
+    }
     body-art(image,legend:not complete)
     if complete and has(s("graphical-abstract")) {pagebreak(weak:true);show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}
-    else if has(s("graphical-abstract")) {block(above:8pt)[Graphical abstract is supplied separately. Select Export mode → Graphical abstract.]}
-    if has-supp {
+    else if has(s("graphical-abstract")) {block(above:8pt)[The graphical abstract image is supplied separately from the Graphical abstract export; its caption and Alt text are in Figure Legends.]}
+    if ("appendix","supplementary","supplementary-references",).any(k=>has(s(k))) {
       if complete {pagebreak(weak:true);supplements()}
       else {pdf.artifact({show selector(text).or(heading,raw,table,parbreak,math.equation):none;show figure:none;show footnote:f=>context{pdf.artifact([#metadata(f.location())<text-note>])};supplements()});block(above:8pt)[Supplementary material is submitted separately. Select Export mode → Supplementary material.]}
     }

@@ -1,0 +1,62 @@
+{
+  "id": "periodica-polytechnica-transportation-engineering-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/periodica-polytechnica-transportation-engineering-submission/journal.csl",
+  "name": {
+    "zh": "《理工学报：交通工程》投稿论文",
+    "en": "Periodica Polytechnica Transportation Engineering — Research Article"
+  },
+  "description": {
+    "zh": "适用于 Periodica Polytechnica Transportation Engineering（交通工程理工学报）的研究与综述投稿。",
+    "en": "For research and review articles submitted to Periodica Polytechnica Transportation Engineering."
+  },
+  "reference": {
+    "label": "Periodica Polytechnica Transportation Engineering — Author Guidelines",
+    "url": "https://pp.bme.hu/tr/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the manuscript or supplementary material for separate submission.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "supplement"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "abbreviations",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

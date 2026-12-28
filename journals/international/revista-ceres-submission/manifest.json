@@ -1,0 +1,125 @@
+{
+  "id": "revista-ceres-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "《Revista Ceres》农业科学投稿",
+    "en": "Revista Ceres Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Revista Ceres 农业研究、综述及独立投稿文件。",
+    "en": "For Revista Ceres agricultural manuscripts and separate submission documents."
+  },
+  "reference": {
+    "label": "Revista Ceres — Instructions for authors",
+    "url": "https://www.scielo.br/journal/rceres/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-ceres-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "author-contributions",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "author-contributions": {
+          "en": "Author contributions",
+          "zh": "作者贡献"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图文摘要"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "default": "yes",
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    },
+    "supplement_doi": {
+      "type": "string",
+      "label": {
+        "zh": "补材链接",
+        "en": "Supplement DOI"
+      },
+      "description": "Persistent DOI or repository URL."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "highlights",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "work-origin",
+    "graphical-abstract",
+    "supplementary-material"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "work-origin"
+    ]
+  }
+}

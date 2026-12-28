@@ -1,0 +1,97 @@
+{
+  "id": "ist-electronic-imaging-conference-paper",
+  "name": {
+    "zh": "IS&T 电子成像大会论文",
+    "en": "IS&T Electronic Imaging Symposium Paper"
+  },
+  "description": {
+    "zh": "适用于 IS&T Electronic Imaging Symposium 的会议全文和千词结构化摘要。",
+    "en": "Full proceedings papers and structured abstracts for the IS&T Electronic Imaging Symposium."
+  },
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "lang": "en-US",
+  "reference": {
+    "label": "Electronic Imaging 2027 Author Information and Official Manuscript Templates",
+    "url": "https://www.imaging.org/IST/IST/Conferences/EI/EI2027/Pages/Author_Information.aspx"
+  },
+  "citationStyle": "ieee",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "description": "Full proceedings paper or the 1,000-word structured abstract. Author biography is printed in the full paper.",
+      "default": "full",
+      "options": [
+        "full",
+        "structured"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "会议全文",
+          "en": "Full paper"
+        },
+        "structured": {
+          "zh": "结构化摘要",
+          "en": "Structured abstract"
+        }
+      },
+      "setup": true
+    },
+    "author_phones": {
+      "type": "string",
+      "label": {
+        "zh": "作者电话",
+        "en": "Author phone numbers"
+      },
+      "description": "Author mobile numbers for the structured abstract, in author order, separated by semicolons."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "context",
+    "objectives",
+    "method",
+    "results",
+    "novelty",
+    "body",
+    "tables",
+    "figures",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "appendix",
+    "supplementary",
+    "bibliography",
+    "author-bio"
+  ],
+  "review": {
+    "privateFields": [
+      "author_phones"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics",
+      "author-bio"
+    ]
+  }
+}

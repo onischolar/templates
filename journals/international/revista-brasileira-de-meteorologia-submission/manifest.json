@@ -1,0 +1,137 @@
+{
+  "id": "revista-brasileira-de-meteorologia-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "name": {
+    "zh": "《Revista Brasileira de Meteorologia》投稿",
+    "en": "Revista Brasileira de Meteorologia Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Revista Brasileira de Meteorologia 研究论文和综述、题名页与独立投稿文件。",
+    "en": "For Revista Brasileira de Meteorologia research and review manuscripts, title pages and separate submissions."
+  },
+  "reference": {
+    "label": "Revista Brasileira de Meteorologia — Instructions for authors",
+    "url": "https://www.scielo.br/journal/rbmet/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-brasileira-de-meteorologia-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Title in English."
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语题名",
+        "en": "Portuguese title"
+      },
+      "description": "Título em português."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Palavras-chave em português."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Professional postal address."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplementary-material",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "cover-letter",
+    "abstract-pt",
+    "abstract-en",
+    "ai-declaration",
+    "anonymous-ai-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

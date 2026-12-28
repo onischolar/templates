@@ -1,0 +1,66 @@
+{
+  "id": "green-sciences-submission",
+  "name": {
+    "zh": "《绿色科学》投稿稿",
+    "en": "Green Sciences manuscript"
+  },
+  "description": {
+    "zh": "适用于 Green Sciences（原 Polish Journal of Chemical Technology）的研究论文、短文和综述。",
+    "en": "For research articles, short communications and reviews in Green Sciences (formerly Polish Journal of Chemical Technology)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/green-sciences-submission/journal.csl",
+  "reference": {
+    "label": "Green Sciences — Author Guidelines",
+    "url": "https://sciendo-parsed-data-feed.s3.eu-central-1.amazonaws.com/PJCT/Guide_for_Authors.pdf"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose main manuscript, complete manuscript or separate objects.",
+      "options": [
+        "Manuscript",
+        "Complete",
+        "Tables and figures"
+      ],
+      "default": "Manuscript",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "author-note",
+    "ethics-statement",
+    "ai-declaration",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "nomenclature",
+    "safety"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note"
+    ]
+  }
+}

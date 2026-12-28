@@ -1,0 +1,222 @@
+{
+  "id": "polish-journal-of-public-health-original-research-submission",
+  "name": {
+    "zh": "《波兰公共卫生杂志》原创研究投稿稿",
+    "en": "Polish Journal of Public Health Original Research"
+  },
+  "description": {
+    "zh": "适用于《波兰公共卫生杂志》英语原创研究投稿稿及投稿分件。",
+    "en": "Original research manuscript and submission components for Polish Journal of Public Health."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/polish-journal-of-public-health-original-research-submission/references.csl",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://czasopisma.umlub.pl/pjph/about/submissions"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author's postal address.",
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author's email address.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose No competing interests only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose No funding only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose a main manuscript, author statement, separate illustrations or complete review copy.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript (Manuscrito)"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page (Primera página)"
+        },
+        "cover": {
+          "zh": "作者声明",
+          "en": "Author statement"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate illustrations"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material (Material suplementario)"
+        }
+      },
+      "setup": true
+    },
+    "image_position": {
+      "type": "string",
+      "label": {
+        "zh": "图件位置",
+        "en": "Illustrations"
+      },
+      "description": "Place illustrations inline or supply them as a separate file.",
+      "default": "separate",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "原位",
+          "en": "Inline"
+        },
+        "separate": {
+          "zh": "单独提交",
+          "en": "Separate file"
+        }
+      }
+    },
+    "reviewer_contacts": {
+      "type": "string",
+      "label": {
+        "zh": "建议审稿人",
+        "en": "Suggested reviewers"
+      },
+      "description": "Two reviewers’ names and email addresses.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "aim",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-contacts",
+    "cover-letter",
+    "originality-declaration",
+    "reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "reviewer_contacts"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "author-contacts",
+      "cover-letter",
+      "originality-declaration",
+      "reviewers"
+    ]
+  }
+}

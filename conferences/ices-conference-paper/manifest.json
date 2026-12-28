@@ -1,0 +1,139 @@
+{
+  "id": "ices-conference-paper",
+  "name": {
+    "zh": "国际环境系统会议 ICES 论文",
+    "en": "International Conference on Environmental Systems (ICES) Paper"
+  },
+  "description": {
+    "zh": "适用于 ICES 会议研究全文，包括带水印和行号的审稿稿与无水印的终稿。",
+    "en": "Full papers for the International Conference on Environmental Systems, in draft or final layout."
+  },
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "lang": "en-US",
+  "reference": {
+    "label": "ICES 2027 Template Guidance and Official Paper Template",
+    "url": "https://ices.space/template-guidance/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ices-conference-paper/references.csl",
+  "params": {
+    "conference_year": {
+      "type": "string",
+      "label": {
+        "zh": "会议年份",
+        "en": "Conference year"
+      },
+      "description": "Four-digit meeting year.",
+      "default": "2027"
+    },
+    "conference_details": {
+      "type": "string",
+      "label": {
+        "zh": "会议日期及地点",
+        "en": "Conference dates and venue"
+      },
+      "description": "Dates and location, for example 18–22 July, St. Louis."
+    },
+    "conference_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Conference name"
+      },
+      "description": "Current full conference name as shown in the official header.",
+      "default": "International Conference on Environmental Systems"
+    },
+    "paper_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper number"
+      },
+      "description": "Submission number assigned by EasyChair."
+    },
+    "author_notes": {
+      "type": "string",
+      "label": {
+        "zh": "作者脚注",
+        "en": "Author footnotes"
+      },
+      "description": "Job title, department, street address or mail stop in author order, separated by semicolons."
+    },
+    "copyright_notice": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright notice"
+      },
+      "description": "Organization’s required notice, if applicable."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版本",
+        "en": "Manuscript version"
+      },
+      "description": "Draft shows line numbers and watermark; final removes them. Complete manuscript also displays entered keywords for review.",
+      "default": "draft",
+      "options": [
+        "draft",
+        "final",
+        "complete"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "审稿稿",
+          "en": "Draft manuscript"
+        },
+        "final": {
+          "zh": "终稿",
+          "en": "Final manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "tables",
+    "figures",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "author_notes",
+      "copyright_notice"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  }
+}

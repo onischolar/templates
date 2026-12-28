@@ -1,0 +1,160 @@
+{
+  "id": "politica-y-gobierno-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Política y gobierno – Research article",
+    "zh": "《政治与政府》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Política y gobierno, with bilingual abstracts and separate submission documents.",
+    "zh": "适用于墨西哥《政治与政府》科研论文投稿，支持双语摘要、投稿分件。"
+  },
+  "reference": {
+    "label": "Guías para autores – Política y gobierno",
+    "url": "https://www.politicaygobierno.cide.edu/index.php/pyg/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/politica-y-gobierno-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by semicolons.",
+        "zh": "西语关键词，用分号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Corresponding author, postal address, fixed and mobile telephone, and email.",
+        "zh": "通信作者、通信地址、固定电话、手机及邮箱。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "figures",
+        "tables",
+        "cover-letter",
+        "title-page",
+        "declaration",
+        "rights"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表件"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿函"
+        },
+        "title-page": {
+          "en": "Author information",
+          "zh": "作者信息页"
+        },
+        "declaration": {
+          "en": "Authorship declaration",
+          "zh": "作者声明"
+        },
+        "rights": {
+          "en": "Rights transfer",
+          "zh": "版权转让书"
+        }
+      },
+      "setup": true
+    },
+    "academic_details": {
+      "type": "string",
+      "label": {
+        "en": "Author contacts",
+        "zh": "作者联系方式"
+      },
+      "description": {
+        "en": "Postal addresses, country, fixed/mobile telephone and responsibility for each author.",
+        "zh": "各作者地址、国家、电话和责任分工。"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "en": "Signing date",
+        "zh": "签署日期"
+      },
+      "description": {
+        "en": "Date of signing the declaration.",
+        "zh": "声明签署日期。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "cover-letter",
+    "originality-declaration",
+    "rights-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "cover-letter",
+      "originality-declaration",
+      "rights-declaration"
+    ],
+    "privateFields": [
+      "correspondence",
+      "academic_details",
+      "date"
+    ]
+  }
+}

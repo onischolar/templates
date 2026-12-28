@@ -26,7 +26,7 @@
   let row(v)=if has(v){v;parbreak()}
   let foot(style)=context align(center,counter(page).display(style))
   set document(title:meta.title,author:if has(a){(a,)}else{()})
-  show: oni-academic-defaults.with(continued:(none,l("(devam)","(continued)"),l("(devam)","(continued)")),repeat-caption:true)
+  show: oni-academic-defaults.with(continued:(none,l("(devam)","(continued)"),l("(devam)","(continued)")),repeat-caption:true,table-align:left)
   show: oni-figures
   set page(paper:"a4",margin:(left:40mm,right:25mm,y:30mm),numbering:none)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,hyphenate:false)
@@ -147,8 +147,8 @@
   let listing(t,target)=context if query(target).len()>0{front(t,left:true);align(right,strong(l([Sayfa],[Page])));outline(title:none,target:target);next()}
   listing(l([ŞEKİLLER LİSTESİ],[LIST OF FIGURES]),figure.where(kind:image))
   listing(l([TABLOLAR LİSTESİ],[LIST OF TABLES]),figure.where(kind:table))
-  if has(s("abbreviations")){front(l([KISALTMALAR DİZİNİ],[LIST OF ABBREVIATIONS]));s("abbreviations");next()}
-  if has(s("symbols")){front(l([SİMGELER DİZİNİ],[LIST OF SYMBOLS]));s("symbols");next()}
+  if has(s("abbreviations")){front(l([KISALTMALAR],[ABBREVIATIONS]),left:true);s("abbreviations");next()}
+  if has(s("symbols")){front(l([SEMBOLLER LİSTESİ],[LIST OF SYMBOLS]),left:true);s("symbols");next()}
   counter(page).update(1)
   set page(numbering:"1",footer:foot("1"))
   set par(first-line-indent:(amount:5mm,all:true),leading:lead,spacing:29.4pt,justify:true)
@@ -172,8 +172,11 @@
   show figure.where(kind:image):set figure(supplement:l([Şekil],[Figure]))
   show figure:set block(above:12pt,below:12pt)
   show figure.caption:set text(size:10pt,top-edge:10pt)
-  show figure.caption:set par(leading:7.25pt,spacing:7.25pt,first-line-indent:0pt,justify:false)
-  show figure.caption:it=>context block(width:100%,sticky:it.kind==table,align(left,[#it.supplement #it.counter.display(it.numbering) #it.body]))
+  show figure.caption:set par(leading:7.25pt,spacing:7.25pt,first-line-indent:0pt,justify:true)
+  show figure.caption:it=>context block(width:100%,sticky:it.kind==table,{
+    let cap=[#it.supplement #it.counter.display(it.numbering) #it.body]
+    if it.kind==table{align(left,cap)}else{align(center,grid(columns:(auto,),align:left,{set par(justify:true);cap}))}
+  })
   set table(inset:(x:3pt,y:4pt),align:left+top)
   show table.cell:set text(size:12pt,top-edge:12pt)
   show table.cell:set par(leading:single,spacing:single,first-line-indent:0pt,justify:false)

@@ -1,0 +1,149 @@
+{
+  "id": "revista-de-ciencia-politica-uc-chile-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CL",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista de Ciencia Política (Chile) – Research article",
+    "zh": "《政治科学杂志》（智利天主教大学）投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Revista de Ciencia Política (Chile), with bilingual abstracts and separate author information.",
+    "zh": "适用于智利《政治科学杂志》（智利天主教大学）科研论文投稿，支持双语摘要和独立作者信息。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – Revista de Ciencia Política (Chile)",
+    "url": "https://revistacienciapolitica.uc.cl/index.php/rcp/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-ciencia-politica-uc-chile-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by semicolons.",
+        "zh": "西语关键词，用分号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Corresponding author, postal address, fixed and mobile telephone, and email.",
+        "zh": "通信作者、通信地址、固定电话、手机及邮箱。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "appendix"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "title-page": {
+          "en": "Author information",
+          "zh": "作者信息页"
+        },
+        "appendix": {
+          "en": "Online appendix",
+          "zh": "在线附录"
+        }
+      },
+      "setup": true
+    },
+    "academic_details": {
+      "type": "string",
+      "label": {
+        "en": "Author contacts",
+        "zh": "作者联系方式"
+      },
+      "description": {
+        "en": "Postal addresses, country, fixed/mobile telephone and responsibility for each author.",
+        "zh": "各作者地址、国家、电话和责任分工。"
+      }
+    },
+    "blind_funding": {
+      "type": "string",
+      "label": {
+        "en": "Funding (anonymous)",
+        "zh": "资助（匿名）"
+      },
+      "description": {
+        "en": "Funding statement without identifying details, for blind review.",
+        "zh": "匿名审稿用的不含身份信息的资助说明。"
+      }
+    },
+    "blind_conflict": {
+      "type": "string",
+      "label": {
+        "en": "Interests (anonymous)",
+        "zh": "利益（匿名）"
+      },
+      "description": {
+        "en": "Conflict of interest statement without identifying details.",
+        "zh": "不含身份信息的利益冲突声明。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "author-biographies",
+    "ai-disclosure",
+    "conflict-of-interest"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-biographies",
+      "conflict-of-interest"
+    ],
+    "privateFields": [
+      "correspondence",
+      "academic_details"
+    ]
+  }
+}

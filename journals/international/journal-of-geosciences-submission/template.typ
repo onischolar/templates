@@ -19,7 +19,7 @@
   show heading.where(level: 1): set text(size: 14pt, weight: "bold")
   show heading.where(level: 1): set block(above: 12pt, below: 12pt)
   show heading.where(level: 2): set text(size: 12pt, style: "italic")
-  show heading.where(level: 4): h => text(font: ("Times New Roman",) + latin-serif, size: 12pt, style: "italic", weight: "regular", h.body)
+  show heading.where(level: 4): it => [#h(5mm)#text(font: ("Times New Roman",) + latin-serif, size: 12pt, style: "italic", weight: "regular", it.body)]
   show heading.where(level: 5): h => text(size: 11pt, h.body)
   show heading.where(level: 6): h => text(size: 11pt, h.body)
   show figure.where(kind: table): set block(breakable: true)

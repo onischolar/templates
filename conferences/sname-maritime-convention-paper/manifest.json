@@ -1,0 +1,102 @@
+{
+  "id": "sname-maritime-convention-paper",
+  "name": {
+    "zh": "美国船舶工程师学会 SNAME 海事大会论文",
+    "en": "SNAME Maritime Convention Paper"
+  },
+  "description": {
+    "zh": "适用于 SNAME Maritime Convention 海事大会研究全文。",
+    "en": "Full technical papers for the SNAME Maritime Convention."
+  },
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "lang": "en-US",
+  "reference": {
+    "label": "SNAME Maritime Convention Paper Template (2026, latest linked on author resources)",
+    "url": "https://sname.org/author-opportunities"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/sname-maritime-convention-paper/references.csl",
+  "params": {
+    "conference_year": {
+      "type": "string",
+      "label": {
+        "zh": "会议年份",
+        "en": "Conference year"
+      },
+      "description": "Four-digit meeting year.",
+      "default": ""
+    },
+    "conference_details": {
+      "type": "string",
+      "label": {
+        "zh": "会议日期及地点",
+        "en": "Conference dates and venue"
+      },
+      "description": "Dates and location, for example 18–22 July, St. Louis."
+    },
+    "member_statuses": {
+      "type": "string",
+      "label": {
+        "zh": "作者会籍",
+        "en": "Author membership"
+      },
+      "description": "M, SM or V in author order, separated by semicolons."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页脚短题名",
+        "en": "Short title"
+      },
+      "description": "Short title for the running footer, if the full title is long."
+    },
+    "corresponding_author_number": {
+      "type": "number",
+      "label": {
+        "zh": "通信作者序号",
+        "en": "Corresponding author number"
+      },
+      "description": "Position in the author list, starting at 1.",
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "frontispiece",
+    "abstract",
+    "nomenclature",
+    "body",
+    "tables",
+    "figures",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "member_statuses"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  }
+}

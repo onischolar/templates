@@ -1,0 +1,287 @@
+{
+  "id": "pamukkale-university-journal-of-engineering-sciences-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《帕穆卡莱大学工程科学学报》投稿",
+    "en": "Pamukkale University Journal of Engineering Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于 Pamukkale University Journal of Engineering Sciences 的研究论文、综述和录用稿。",
+    "en": "Initial and accepted research and review manuscripts for Pamukkale University Journal of Engineering Sciences."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pamukkale-university-journal-of-engineering-sciences-research-submission/references.csl",
+  "reference": {
+    "label": "PAJES Author Guidelines and Initial/Accepted Templates (2026)",
+    "url": "https://dergipark.org.tr/en/pub/pajes/writing-rules"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-tr",
+    "abstract-context",
+    "abstract-objective",
+    "abstract-method",
+    "abstract-results",
+    "abstract-conclusion",
+    "graphical-abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts-of-interest",
+    "ethics",
+    "data-availability",
+    "author-contributions",
+    "ai-disclosure",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "publication_info",
+      "article_doi",
+      "received",
+      "accepted",
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts-of-interest",
+      "ethics",
+      "data-availability",
+      "author-contributions",
+      "ai-disclosure"
+    ]
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Research or review article.",
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      }
+    },
+    "publication_info": {
+      "type": "string",
+      "label": {
+        "zh": "刊期页码",
+        "en": "Publication details"
+      },
+      "description": "Journal-assigned volume, issue, page range.",
+      "default": ""
+    },
+    "article_doi": {
+      "type": "string",
+      "label": {
+        "zh": "文章 DOI",
+        "en": "Article DOI"
+      },
+      "description": "Journal-assigned DOI.",
+      "default": ""
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Journal-assigned date.",
+      "default": ""
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": "Journal-assigned date.",
+      "default": ""
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": "Corresponding author telephone.",
+      "default": ""
+    },
+    "blind_conflict_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": "Non-identifying conflict disclosure.",
+      "default": ""
+    },
+    "blind_ethics_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": "Non-identifying ethics status or exemption.",
+      "default": ""
+    },
+    "blind_data_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据声明",
+        "en": "Anonymous data statement"
+      },
+      "description": "Non-identifying data availability.",
+      "default": ""
+    },
+    "blind_contribution_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名作者贡献",
+        "en": "Anonymous contribution"
+      },
+      "description": "Anonymous roles without author names.",
+      "default": ""
+    },
+    "blind_ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名 AI 声明",
+        "en": "Anonymous AI statement"
+      },
+      "description": "Non-identifying AI disclosure.",
+      "default": ""
+    },
+    "blind_funding_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名资助声明",
+        "en": "Anonymous funding"
+      },
+      "description": "Non-identifying funding statement.",
+      "default": ""
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Initial manuscript, accepted article, or separate cover page.",
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "accepted",
+        "title-page"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初审稿",
+          "en": "Initial manuscript"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted article"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Cover page"
+        }
+      }
+    },
+    "submission_history": {
+      "type": "string",
+      "label": {
+        "zh": "投稿状态",
+        "en": "Submission history"
+      },
+      "description": "Choose the appropriate statement for the cover page.",
+      "default": "none",
+      "setup": true,
+      "options": [
+        "none",
+        "new",
+        "resubmission"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "new": {
+          "zh": "首次投稿",
+          "en": "First submission"
+        },
+        "resubmission": {
+          "zh": "修回后重新投稿",
+          "en": "Resubmission"
+        }
+      }
+    },
+    "exclusive_submission": {
+      "type": "string",
+      "label": {
+        "zh": "独家投稿",
+        "en": "Exclusive submission"
+      },
+      "description": "Confirm exclusive submission on the cover page.",
+      "default": "none",
+      "setup": true,
+      "options": [
+        "none",
+        "yes"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "确认",
+          "en": "Confirmed"
+        }
+      }
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": "Title in English, for Turkish submissions.",
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "English keywords for a Turkish article.",
+      "default": ""
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "id": "sakarya-university-journal-of-science-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《萨卡里亚大学科学学报》投稿",
+    "en": "Sakarya University Journal of Science Submission"
+  },
+  "description": {
+    "zh": "适用于 Sakarya University Journal of Science 的研究论文与综述投稿。",
+    "en": "Research and review submissions for Sakarya University Journal of Science."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sakarya-university-journal-of-science-submission/references.csl",
+  "reference": {
+    "label": "Sakarya University Journal of Science Author Guidelines and Manuscript Template",
+    "url": "https://dergipark.org.tr/en/pub/saufenbilder/writing-rules"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-tr",
+    "body",
+    "highlights",
+    "contribution",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflicts-of-interest",
+    "ethics",
+    "author-contributions",
+    "ai-disclosure",
+    "data-availability",
+    "bibliography",
+    "bib_manual"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_phone",
+      "publication_ethics"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts-of-interest",
+      "ethics",
+      "author-contributions",
+      "ai-disclosure",
+      "data-availability"
+    ]
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Manuscript or separate named title page.",
+      "default": "main",
+      "options": [
+        "main",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        }
+      },
+      "setup": true
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": "Telephone of the corresponding author.",
+      "default": ""
+    },
+    "publication_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "研究出版伦理声明",
+        "en": "Research and publication ethics"
+      },
+      "description": "Statement on research and publication ethics.",
+      "default": ""
+    },
+    "blind_funding_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名资助声明",
+        "en": "Anonymous funding"
+      },
+      "description": "Funding statement with no identifying information.",
+      "default": ""
+    },
+    "blind_conflict_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突声明",
+        "en": "Anonymous competing interests"
+      },
+      "description": "Competing interests statement with no identifying information.",
+      "default": ""
+    },
+    "blind_ethics_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics approval"
+      },
+      "description": "Ethics approval statement with no identifying information.",
+      "default": ""
+    },
+    "blind_contribution_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名作者贡献声明",
+        "en": "Anonymous author contributions"
+      },
+      "description": "Author contributions statement with no identifying information.",
+      "default": ""
+    },
+    "blind_ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名AI使用声明",
+        "en": "Anonymous ai disclosure"
+      },
+      "description": "AI disclosure statement with no identifying information.",
+      "default": ""
+    },
+    "blind_data_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性声明",
+        "en": "Anonymous data availability"
+      },
+      "description": "Data availability statement with no identifying information.",
+      "default": ""
+    },
+    "blind_publication_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名研究伦理声明",
+        "en": "Anonymous research ethics"
+      },
+      "description": "Research and publication ethics without identifying information.",
+      "default": ""
+    }
+  }
+}

@@ -142,9 +142,9 @@
     })
     v(12pt)
     set par(justify:true,leading:single,spacing:single,first-line-indent:0pt)
-    c
+    {set par(spacing:13.8pt);c}
     let k=if ist==tr{g("keywords_list",d:()).join(", ")}else{g("keywords_other")}
-    if has(k){parbreak();[#strong(if ist{[Anahtar Kelimeler:]}else{[Keywords:]}) #k]}
+    if has(k){parbreak();[#strong(if ist{[ANAHTAR KELİMELER:]}else{[KEYWORDS:]}) #k]}
     if has(g("science_codes")){parbreak();[#if ist{[Bilim Kod / Kodları:]}else{[Science Code / Codes:]} #g("science_codes")]}
     if has(g("page_count")){parbreak();[#if ist{[Sayfa Sayısı:]}else{[Page Number:]} #g("page_count")]}
     next()
@@ -204,6 +204,12 @@
   show table.cell:set text(size:12pt,top-edge:12pt)
   show table.cell:set par(leading:single,spacing:single,first-line-indent:0pt,justify:false)
   set math.equation(numbering:n=>[(#numbering("1.1",calc.max(counter(heading).get().first(),1),n))])
+  set quote(quotes:true)
+  show quote:set text(font:("Arial",)+latin-sans,size:10pt,top-edge:10pt)
+  show quote.where(block:true):it=>block(inset:(x:2em),{
+    [“#it.body”]
+    if it.attribution!=none{align(right,[— #it.attribution])}
+  })
   show footnote.entry:set text(size:10pt,top-edge:10pt)
   show footnote.entry:set par(leading:1.5pt,spacing:1.5pt,first-line-indent:0pt,justify:true)
   if has(s("introduction")){heading(level:1,[GİRİŞ]);s("introduction")}

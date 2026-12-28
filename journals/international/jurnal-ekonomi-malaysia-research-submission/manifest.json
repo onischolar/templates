@@ -1,0 +1,157 @@
+{
+  "id": "jurnal-ekonomi-malaysia-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《马来西亚经济学期刊》研究论文投稿",
+    "en": "Jurnal Ekonomi Malaysia Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Jurnal Ekonomi Malaysia 的研究论文与研究札记投稿。",
+    "en": "Research articles and research notes for Jurnal Ekonomi Malaysia."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/jurnal-ekonomi-malaysia-research-submission/references.csl",
+  "reference": {
+    "label": "Jurnal Ekonomi Malaysia Author Guidelines and Format and Style Guidelines (2023)",
+    "url": "https://www.ukm.my/jem/author-guidelines/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "conflicts-of-interest",
+    "notes",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_email",
+      "corresponding_address",
+      "corresponding_phone",
+      "permanent_address",
+      "conflict_statement"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts-of-interest"
+    ]
+  },
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Main manuscript or separate title page.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        }
+      }
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": "Title in English for a Malay-language article.",
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Up to five keywords in the other language, separated by semicolons.",
+      "default": ""
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL codes"
+      },
+      "description": "Up to six JEL codes, for example E52; G21.",
+      "default": "",
+      "setup": true
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Corresponding email"
+      },
+      "description": "Corresponding author email.",
+      "default": ""
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Corresponding address"
+      },
+      "description": "Complete mailing address.",
+      "default": ""
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Corresponding phone"
+      },
+      "description": "Corresponding author phone number.",
+      "default": ""
+    },
+    "permanent_address": {
+      "type": "string",
+      "label": {
+        "zh": "现地址",
+        "en": "Permanent address"
+      },
+      "description": "Current address of the author(s).",
+      "default": ""
+    },
+    "conflict_statement": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict statement"
+      },
+      "description": "Competing interest statement if relevant.",
+      "default": ""
+    },
+    "blind_conflict_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": "Non-identifying competing interest statement, if applicable.",
+      "default": ""
+    }
+  }
+}

@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>Journal of Dental Education — 2026 Wiley Chicago Note (numbered)</title>
+    <id>https://www.zotero.org/styles/journal-of-dental-education-original-research-submission</id>
+    <link href="https://www.zotero.org/styles/journal-of-dental-education-original-research-submission" rel="self"/>
+    <link href="http://www.zotero.org/styles/elsevier-with-titles" rel="template"/>
+    <link href="https://authors.wiley.com/asset/Reference-Sheet-Unified-Style-Guide.pdf" rel="documentation"/>
+    <author>
+      <name>Richard Karnesky</name>
+      <email>karnesky+zotero@gmail.com</email>
+      <uri>http://arc.nucapt.northwestern.edu/Richard_Karnesky</uri>
+    </author>
+    <contributor>
+      <name>Rintze Zelle</name>
+      <uri>http://twitter.com/rintzezelle</uri>
+    </contributor>
+    <category citation-format="numeric"/>
+    <summary>Wiley Advanced Portfolio revised manuscripts; adapted from Elsevier with titles, CC BY-SA</summary>
+    <updated>2026-12-27T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  <link rel="documentation" href="https://onlinelibrary.wiley.com/page/journal/19307837/homepage/author-guidelines"/></info>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="contextual"/>
+      <label form="short" prefix=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="contextual"/>
+      <label form="short" prefix=" (" text-case="capitalize-first" suffix=")"/>
+    </names>
+  </macro>
+  <macro name="year-date">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="publisher">
+    <text variable="publisher" suffix=", "/>
+    <text macro="year-date"/>
+  </macro>
+  <macro name="edition">
+    <!--TODO: CSL should have low numeric be text (e.g. '3'->'third')-->
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="URL">
+        <text variable="URL"/>
+        <group prefix=" (" suffix=")" delimiter=" ">
+          <text term="accessed"/>
+          <date variable="accessed" form="text"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="7" et-al-use-first="3" entry-spacing="0" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix="."/>
+      <text macro="author" suffix=", "/>
+      <choose>
+        <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+          <group delimiter=" ">
+            <group delimiter=", ">
+              <text variable="title" font-style="italic" text-case="title"/>
+              <text macro="edition"/>
+              <text variable="collection-title"/>
+            </group>
+            <group prefix="(" suffix=")" delimiter=": ">
+              <group delimiter=", "><text variable="publisher"/><text macro="year-date"/></group>
+            </group>
+          </group>
+        </if>
+        <else-if type="chapter paper-conference" match="any">
+          <group delimiter=", "><text variable="title" quotes="true" text-case="title"/><group delimiter=" "><group delimiter=", "><text variable="container-title" prefix="in " font-style="italic"/><names variable="editor" prefix="ed. "><name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="contextual"/></names></group><group prefix="(" suffix=")" delimiter=", "><text variable="publisher"/><text macro="year-date"/></group></group><text variable="page"/></group></else-if>
+        <else-if type="patent">
+          <group delimiter=", ">
+            <text variable="title"/>
+            <text variable="number"/>
+            <text macro="year-date"/>
+          </group>
+        </else-if>
+        <else-if type="thesis">
+          <group delimiter=", ">
+            <text variable="title"/>
+            <text variable="genre"/>
+            <text variable="publisher"/>
+            <text macro="year-date"/>
+          </group>
+        </else-if>
+        <else-if type="webpage post-weblog post" match="any"><group delimiter=", "><text variable="title" quotes="true" text-case="title"/><text variable="container-title"/><date variable="issued" form="text"/></group></else-if><else>
+          <group delimiter=" ">
+            <text variable="title" quotes="true" text-case="title" suffix=","/>
+            <group delimiter=" ">
+              <text variable="container-title" font-style="italic"/>
+              <group delimiter=", ">
+                <text variable="volume"/>
+                <text variable="issue" prefix="no. "/>
+              </group>
+            </group>
+            <group delimiter=": ">
+              <text macro="year-date" prefix="(" suffix=")"/>
+              <choose>
+                <if variable="page"><text variable="page"/></if>
+                <else><text variable="article-number"/></else>
+              </choose>
+            </group>
+          </group>
+        </else>
+      </choose>
+      <choose>
+        <if variable="DOI">
+          <text variable="DOI" prefix=", https://doi.org/"/>
+        </if>
+        <else>
+          <text macro="access" prefix=", "/>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

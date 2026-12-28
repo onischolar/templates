@@ -1,0 +1,121 @@
+{
+  "id": "wcte-conference-paper",
+  "name": {
+    "zh": "世界木结构工程大会 WCTE 论文",
+    "en": "World Conference on Timber Engineering (WCTE) Paper"
+  },
+  "description": {
+    "zh": "适用于 WCTE 大会的扩展摘要与研究全文。",
+    "en": "Extended abstracts and full papers for the World Conference on Timber Engineering."
+  },
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "lang": "en-US",
+  "reference": {
+    "label": "WCTE 2027 Extended Abstract and Full Paper Templates",
+    "url": "https://wcte2027.swoogo.com/wcte2027/callforabstracts"
+  },
+  "citationStyle": "ieee",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "description": "Extended: 2 pages; full: 6–10 pages. Abstract must be plain prose; Complete retains all abstract objects for review.",
+      "default": "full",
+      "options": [
+        "full",
+        "extended",
+        "complete"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全文",
+          "en": "Full paper"
+        },
+        "extended": {
+          "zh": "扩展摘要",
+          "en": "Extended abstract"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    },
+    "conference_year": {
+      "type": "string",
+      "label": {
+        "zh": "会议年份",
+        "en": "Conference year"
+      },
+      "description": "Four-digit meeting year.",
+      "default": "2027"
+    },
+    "corresponding_author_number": {
+      "type": "number",
+      "label": {
+        "zh": "通信作者序号",
+        "en": "Corresponding author number"
+      },
+      "description": "Position in the author list, starting at 1.",
+      "default": 1
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Corresponding address"
+      },
+      "description": "Postal address of the corresponding author."
+    },
+    "research_theme": {
+      "type": "string",
+      "label": {
+        "zh": "会议主题",
+        "en": "Research theme"
+      },
+      "description": "Primary conference theme, for example Sustainability, Resilience and Environmental Impact."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "appendix",
+    "supplementary",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  }
+}

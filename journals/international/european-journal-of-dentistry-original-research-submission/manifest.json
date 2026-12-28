@@ -1,0 +1,225 @@
+{
+  "id": "european-journal-of-dentistry-original-research-submission",
+  "name": {
+    "zh": "《欧洲牙科学杂志》原创研究投稿稿",
+    "en": "European Journal of Dentistry Original Research"
+  },
+  "description": {
+    "zh": "适用于《欧洲牙科学杂志》原创研究投稿稿及独立图件、题名页。",
+    "en": "Original research manuscript and submission files for European Journal of Dentistry."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-dentistry-original-research-submission/references.csl",
+  "reference": {
+    "label": "Author Instructions (2026)",
+    "url": "https://www.thieme.com/media/ita/ejd_authorinstructions.pdf"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author's postal address.",
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author's email address.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose No competing interests only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose No funding only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the main manuscript or a separate submission component.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover",
+        "tables",
+        "figures",
+        "supplement",
+        "legends"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "投稿封面",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        }
+      },
+      "setup": true
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学历",
+        "en": "Author qualifications"
+      },
+      "description": "Academic degree, position and department for each author.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number.",
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author’s fax number, if provided.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-statistics",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-contacts",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "author-contacts",
+      "cover-letter"
+    ]
+  }
+}

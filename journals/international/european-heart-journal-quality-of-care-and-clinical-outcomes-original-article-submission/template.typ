@@ -158,11 +158,11 @@
     show figure.where(kind: table): set figure(supplement: [Supplementary Table], numbering: "1")
     for (key,label) in (("appendix",[Supplementary material]), ("supplementary",[Supporting information]), ("supplementary-references",[Supplementary references])) {section(key,label)}
   }
-  let mark-image(f,source-only:false) = context {
+  let mark-image(f,source-only:false,graphical:false) = context {
     let p = oni-parts(f)
     if p == none { return [Image supplied separately. Choose Export mode → Full preview to view it.] }
     let n = f.counter.at(f.location()).first()
-    pdf.artifact([#metadata((number: numbering(f.numbering, n), title: p.title, note: p.note, translated: p.translated, alt: meaningful-alt(p.body,p.title), body:p.body))<deferred-legend>])
+    pdf.artifact([#metadata((number: if graphical {[Graphical abstract]}else{[Figure #numbering(f.numbering,n).]}, title: p.title, note: p.note, translated: p.translated, alt: meaningful-alt(p.body,p.title), body:p.body))<deferred-legend>])
     if not source-only {block(width: 100%, above: 8pt, below: 8pt, align(left, [Figure #numbering(f.numbering, n) is supplied separately. Find its caption in Figure legends. Choose Full preview or Separate figures to view the original.]))}
   }
   let deferred-legends(draw:false) = context {
@@ -174,7 +174,7 @@
         if draw and i>0 {pagebreak(weak:true)}
         if draw {align(center,item.body)}
         block(width: 100%, above: 8pt, below: 8pt, align(left, {
-          [Figure #item.number. #if item.title != none {item.title}]
+          [#item.number #if item.title != none {item.title}]
           parbreak()
           alt-line(item.alt)
           if item.translated != none { parbreak(); item.translated }
@@ -211,10 +211,10 @@
   } else if mode == "abstract-file" {
     print-abstract()
   } else if mode == "graphical-abstract-file" {
-    set page(width: 180mm, height: 125mm, margin: 5mm, numbering: none)
+    set page(width: 180mm, height: 125mm, margin: 0pt, numbering: none)
     set text(font: ("Gill Sans",) + latin-sans, size: 11pt)
     set par(first-line-indent: 0pt)
-    show figure.where(kind: image): set figure(numbering: none)
+    show figure.where(kind:image):f=>f.body
     if has(s("graphical-abstract")) { s("graphical-abstract") }
   } else {
     title-page()
@@ -235,9 +235,11 @@
     }
     refs(fresh: true)
     if mode == "manuscript" {
+      show figure.where(kind:image):f=>mark-image(f,source-only:true,graphical:true)
+      s("graphical-abstract")
       deferred-legends()
       deferred-tables()
-      if (has(s("graphical-abstract")) ) { block(width: 100%, above: 8pt, [Graphical abstract is submitted separately. Choose Export mode → Graphical abstract.]) }
+      if has(s("graphical-abstract")) { block(width: 100%, above: 8pt, [The graphical abstract image is submitted separately from the Graphical abstract export; its legend and Alt text are in Legends.]) }
       if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For an independently numbered reference list, create a separate supplement manuscript.]) }
     } else {
       section("figure-legends", [Legends], fresh: true)

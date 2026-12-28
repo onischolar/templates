@@ -1,0 +1,182 @@
+{
+  "id": "ingenieria-ucr-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Ingeniería. Revista de la Universidad de Costa Rica – Research article",
+    "zh": "《工程学》（哥斯达黎加大学）投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Ingeniería. Revista de la Universidad de Costa Rica, with bilingual abstracts and separate author documents.",
+    "zh": "适用于《工程学》（哥斯达黎加大学）科研论文投稿，支持双语摘要与作者分件。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – Ingeniería. Revista de la Universidad de Costa Rica",
+    "url": "https://revistas.ucr.ac.cr/index.php/ringenieria/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ingenieria-ucr-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish translation separated by commas.",
+        "zh": "西语译词，用逗号分隔。"
+      }
+    },
+    "author_roles": {
+      "type": "string",
+      "label": {
+        "en": "Author occupations",
+        "zh": "作者职务"
+      },
+      "description": {
+        "en": "Each author’s job title and institutional role.",
+        "zh": "各作者职务或工作内容。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Corresponding author and contact details.",
+        "zh": "通信作者与联系方式。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "credit",
+        "reviewers",
+        "declaration"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "credit": {
+          "en": "CRediT contributions",
+          "zh": "作者贡献"
+        },
+        "reviewers": {
+          "en": "Reviewer suggestions",
+          "zh": "推荐审稿人"
+        },
+        "declaration": {
+          "en": "Publication authorization",
+          "zh": "发表授权"
+        }
+      },
+      "setup": true
+    },
+    "authorization_signer": {
+      "type": "string",
+      "label": {
+        "en": "Authorized signer",
+        "zh": "授权签署人"
+      },
+      "description": {
+        "en": "Full name of the author or authorized representative who will sign.",
+        "zh": "签署许可的作者或授权代表姓名。"
+      }
+    },
+    "authorization_id": {
+      "type": "string",
+      "label": {
+        "en": "Identification",
+        "zh": "证件号码"
+      },
+      "description": {
+        "en": "Identification number for the signer.",
+        "zh": "签署人的证件号码。"
+      }
+    },
+    "authorization_profession": {
+      "type": "string",
+      "label": {
+        "en": "Profession",
+        "zh": "职业"
+      },
+      "description": {
+        "en": "Occupation of the authorized signer.",
+        "zh": "签署人的职业。"
+      }
+    },
+    "authorization_date": {
+      "type": "string",
+      "label": {
+        "en": "Signing date",
+        "zh": "签署日期"
+      },
+      "description": {
+        "en": "Date of signing.",
+        "zh": "签署日期。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-contributions",
+    "reviewer-suggestions",
+    "originality-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "reviewer-suggestions",
+      "originality-declaration"
+    ],
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "authorization_signer",
+      "authorization_id",
+      "authorization_profession",
+      "authorization_date"
+    ]
+  }
+}

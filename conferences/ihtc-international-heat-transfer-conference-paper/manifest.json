@@ -1,0 +1,91 @@
+{
+  "id": "ihtc-international-heat-transfer-conference-paper",
+  "name": {
+    "zh": "国际传热大会 IHTC 论文",
+    "en": "International Heat Transfer Conference (IHTC) Paper"
+  },
+  "description": {
+    "zh": "适用于 International Heat Transfer Conference (IHTC) 研究论文。",
+    "en": "Research papers for the International Heat Transfer Conference (IHTC)."
+  },
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "lang": "en-US",
+  "reference": {
+    "label": "IHTC-18 Official Paper Format and Word Template",
+    "url": "https://ihtc18.org/publication/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ihtc-international-heat-transfer-conference-paper/references.csl",
+  "params": {
+    "conference_edition": {
+      "type": "string",
+      "label": {
+        "zh": "会议届数",
+        "en": "Conference edition"
+      },
+      "description": "Conference edition number, for example 18.",
+      "default": "18"
+    },
+    "conference_details": {
+      "type": "string",
+      "label": {
+        "zh": "会议日期及地点",
+        "en": "Conference dates and venue"
+      },
+      "description": "Dates and location, for example August 2–7, 2026, Rio de Janeiro, Brazil."
+    },
+    "paper_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper number"
+      },
+      "description": "Number assigned by the conference submission system."
+    },
+    "corresponding_author_number": {
+      "type": "number",
+      "label": {
+        "zh": "通信作者序号",
+        "en": "Corresponding author number"
+      },
+      "description": "Position in author list, starting at 1.",
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "appendix",
+    "supplementary",
+    "nomenclature",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  }
+}

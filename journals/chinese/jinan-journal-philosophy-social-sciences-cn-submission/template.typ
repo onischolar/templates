@@ -39,8 +39,8 @@
   let is-list=val("output_part")=="reference-list"
   if is-list{
     row([参考文献],face:zh-strong,fs:16pt,where:center,weight:"bold")
-    if present(sect("bib_manual")){sect("bib_manual")}
-    else if present(sect("bibliography")){render-bib(sect("bibliography"),size:12pt,leading:6pt,entry-spacing:6pt)}
+    if present(sect("bibliography")){render-bib(sect("bibliography"),size:12pt,leading:6pt,entry-spacing:6pt)}
+    else if present(sect("bib_manual")){sect("bib_manual")}
   }else{
   row(meta.title,face:zh-strong,fs:20pt,weight:"bold",where:center,gap:12pt,sticky:true)
   if present(val("subtitle")){row([——#val("subtitle")],fs:14pt,where:center,sticky:true)}

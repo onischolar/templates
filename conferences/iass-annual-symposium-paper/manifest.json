@@ -1,0 +1,130 @@
+{
+  "id": "iass-annual-symposium-paper",
+  "name": {
+    "zh": "国际壳体与空间结构协会 IASS 年会论文",
+    "en": "IASS Annual Symposium Paper"
+  },
+  "description": {
+    "zh": "适用于 IASS 国际壳体与空间结构年会的普通摘要、扩展摘要和全文。",
+    "en": "Regular abstracts, extended abstracts and full papers for the IASS Annual Symposium."
+  },
+  "class": "article",
+  "category": "journal",
+  "requires": "0.19.0",
+  "lang": "en-US",
+  "reference": {
+    "label": "IASS 2027 Abstract and Full Paper Templates",
+    "url": "https://iass2027.org/paper-submission"
+  },
+  "citationStyle": "ieee",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "description": "Regular abstract: up to 350 words. Full / extended paper; Complete retains all abstract content for review.",
+      "default": "full",
+      "options": [
+        "full",
+        "abstract",
+        "complete"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全文或扩展摘要",
+          "en": "Full / extended paper"
+        },
+        "abstract": {
+          "zh": "普通摘要",
+          "en": "Regular abstract"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    },
+    "conference_year": {
+      "type": "string",
+      "label": {
+        "zh": "会议年份",
+        "en": "Conference year"
+      },
+      "description": "Four-digit meeting year.",
+      "default": "2027"
+    },
+    "conference_details": {
+      "type": "string",
+      "label": {
+        "zh": "会议主题及地点",
+        "en": "Conference theme and location"
+      },
+      "description": "Symposium theme, dates and city; used when the conference year changes."
+    },
+    "corresponding_author_number": {
+      "type": "number",
+      "label": {
+        "zh": "通信作者序号",
+        "en": "Corresponding author number"
+      },
+      "description": "Position in author list, starting at 1.",
+      "default": 1
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Corresponding address"
+      },
+      "description": "Postal address of the corresponding author."
+    },
+    "author_display_names": {
+      "type": "string",
+      "label": {
+        "zh": "作者署名格式",
+        "en": "Author display names"
+      },
+      "description": "Optional full names with surnames in capitals, separated by semicolons in author order."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "anonymous-ai-declaration",
+    "ethics",
+    "anonymous-ethics",
+    "appendix",
+    "supplementary",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_address",
+      "author_display_names"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-use",
+      "ethics"
+    ]
+  }
+}

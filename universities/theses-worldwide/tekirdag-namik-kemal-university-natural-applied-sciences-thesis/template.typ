@@ -191,7 +191,7 @@
   show figure.where(kind:image):set figure(supplement:[Şekil])
   show figure:set block(above:12pt,below:12pt)
   show figure.caption:set text(size:12pt,top-edge:12pt)
-  show figure.caption:set par(leading:single,spacing:single,first-line-indent:0pt,justify:false)
+  show figure.caption:set par(leading:single,spacing:single,first-line-indent:0pt,justify:true)
   show figure.caption:it=>context block(width:100%,sticky:it.kind==table,align(left,[#it.supplement #it.counter.display(it.numbering). #it.body]))
   set table(inset:(x:3pt,y:4pt),align:left+top)
   show table.cell:set text(size:12pt,top-edge:12pt)
@@ -207,8 +207,8 @@
   if has(s("bibliography")) or has(s("bib_manual")){
     next()
     {show heading:set text(size:12pt,weight:"bold");show heading.where(level:1):it=>it.body;heading(level:1,numbering:none,[KAYNAKLAR])}
-    set par(first-line-indent:0pt,leading:lead,spacing:lead)
-    if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead,hanging-indent:10mm)}else{s("bib_manual")}
+    set par(first-line-indent:0pt,leading:single,spacing:13.8pt,hanging-indent:5mm)
+    if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:single,entry-spacing:13.8pt,hanging-indent:5mm)}else{s("bib_manual")}
   }
   if has(s("appendix")){
     next()

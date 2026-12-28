@@ -49,7 +49,7 @@
   set math.equation(numbering:"(1)",supplement:[Eq.])
   show:oni-figures.with(layout:p=>{
     let cap()={
-      set text(size:if p.kind==table{10pt}else{9pt})
+      set text(size:10pt)
       if p.kind==table{show figure.caption:set text(size:10pt);show figure.caption:set align(center);p.captions}
       else{p.captions}
     }
@@ -59,7 +59,7 @@
   })
   show figure.where(kind:image):set figure(supplement:[Fig.])
   set figure.caption(separator:[. ])
-  show figure.caption:set text(size:9pt,weight:"regular")
+  show figure.caption:set text(size:10pt,weight:"regular")
   show figure.caption:set block(width:100%,sticky:true,above:0pt,below:5pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
   show figure.caption:set align(left)

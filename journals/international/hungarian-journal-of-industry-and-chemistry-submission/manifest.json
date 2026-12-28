@@ -1,0 +1,78 @@
+{
+  "id": "hungarian-journal-of-industry-and-chemistry-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/hungarian-journal-of-industry-and-chemistry-submission/journal.csl",
+  "name": {
+    "zh": "《匈牙利工业与化学期刊》投稿论文",
+    "en": "Hungarian Journal of Industry and Chemistry — Submission"
+  },
+  "description": {
+    "zh": "适用于 Hungarian Journal of Industry and Chemistry（匈牙利工业与化学期刊）的化学、化工与相关研究及综述投稿。",
+    "en": "For research and review articles submitted to Hungarian Journal of Industry and Chemistry."
+  },
+  "reference": {
+    "label": "Hungarian Journal of Industry and Chemistry — Author Guidelines and Manuscript Template",
+    "url": "https://hjic.mk.uni-pannon.hu/index.php/hjic/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the main manuscript or separate supplementary information.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        }
+      }
+    },
+    "correspondence_details": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence details"
+      },
+      "description": "Corresponding author’s current postal address, telephone and professional website.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "abbreviations",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_details"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

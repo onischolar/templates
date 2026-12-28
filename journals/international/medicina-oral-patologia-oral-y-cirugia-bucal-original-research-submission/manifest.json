@@ -1,0 +1,266 @@
+{
+  "id": "medicina-oral-patologia-oral-y-cirugia-bucal-original-research-submission",
+  "name": {
+    "zh": "《口腔医学、口腔病理与口腔外科》原创研究投稿稿",
+    "en": "Medicina Oral Patología Oral y Cirugía Bucal Original Research"
+  },
+  "description": {
+    "zh": "适用于《口腔医学、口腔病理与口腔外科》原创研究稿及投稿分件。",
+    "en": "Original research manuscript and submission files for Medicina Oral Patología Oral y Cirugía Bucal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/medicina-oral-patologia-oral-y-cirugia-bucal-original-research-submission/references.csl",
+  "reference": {
+    "label": "Instructions for authors",
+    "url": "https://medicinaoral.com/04b.pdf"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author's postal address.",
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author's email address.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose No competing interests only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose No funding only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select the body-only manuscript, submission Details, complete review copy or separate files.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover",
+        "tables",
+        "figures",
+        "supplement",
+        "details"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "投稿封面",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        },
+        "details": {
+          "zh": "在线投稿信息",
+          "en": "Submission Details"
+        }
+      },
+      "setup": true
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学历",
+        "en": "Author qualifications"
+      },
+      "description": "Academic degree, position and department for each author.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number.",
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author’s fax number, if provided.",
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Short article title.",
+      "default": ""
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "目标期刊",
+        "en": "Target journal"
+      },
+      "description": "Target journal shown in the submission Details export.",
+      "default": "medoral",
+      "options": [
+        "medoral",
+        "jced"
+      ],
+      "optionLabels": {
+        "medoral": {
+          "zh": "口腔医学、口腔病理与口腔外科",
+          "en": "Medicina Oral Patología Oral y Cirugía Bucal"
+        },
+        "jced": {
+          "zh": "临床与实验牙科学杂志",
+          "en": "Journal of Clinical and Experimental Dentistry"
+        }
+      },
+      "setup": true
+    },
+    "section": {
+      "type": "string",
+      "label": {
+        "zh": "期刊栏目",
+        "en": "Journal section"
+      },
+      "description": "Journal topic area, e.g. Digital dentistry or Restorative Dentistry.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-contacts",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "author-contacts",
+      "cover-letter"
+    ]
+  }
+}

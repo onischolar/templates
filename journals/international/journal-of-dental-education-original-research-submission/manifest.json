@@ -1,0 +1,239 @@
+{
+  "id": "journal-of-dental-education-original-research-submission",
+  "name": {
+    "zh": "《牙科教育杂志》原创研究投稿稿",
+    "en": "Journal of Dental Education Original Research"
+  },
+  "description": {
+    "zh": "适用于《牙科教育杂志》原创研究投稿稿、具名与匿名主稿及独立题名页。",
+    "en": "Original research manuscript and submission components for Journal of Dental Education."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-dental-education-original-research-submission/references.csl",
+  "reference": {
+    "label": "Information for Authors",
+    "url": "https://onlinelibrary.wiley.com/page/journal/19307837/homepage/author-guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author's postal address.",
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author's email address.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose No competing interests only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose No funding only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select the main, title page, or separate components; supply the institutional IRB approval or exemption letter independently.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover",
+        "tables",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "投稿封面",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学历",
+        "en": "Author qualifications"
+      },
+      "description": "Academic degree, position and department for each author.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number.",
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author’s fax number, if provided.",
+      "default": ""
+    },
+    "irb_protocol": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审查编号",
+        "en": "IRB protocol number"
+      },
+      "description": "Institutional Review Board identifier; submit the official approval or exemption letter separately.",
+      "default": ""
+    },
+    "irb_protocol_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理编号",
+        "en": "Blinded IRB identifier"
+      },
+      "description": "Protocol identifier with any identifying institution information masked.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-contacts",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "author_degrees",
+      "correspondence_phone",
+      "correspondence_fax",
+      "irb_protocol"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "data-availability",
+      "competing-interests",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-contacts",
+      "cover-letter"
+    ]
+  }
+}

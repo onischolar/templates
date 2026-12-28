@@ -202,9 +202,26 @@
             <date variable="issued" prefix="(" suffix=")"><date-part name="year"/></date>
             <text variable="title" suffix="."/>
             <text variable="container-title" font-style="italic" suffix=";"/>
-            <group delimiter=": "><text variable="volume"/><text variable="page"/></group>
+            <group delimiter=": "><text variable="volume" font-weight="bold"/><text variable="page"/></group>
           </group>
         </if>
+        <else-if type="book">
+          <group delimiter=" " suffix=".">
+            <text macro="author" font-weight="bold" suffix="."/>
+            <date variable="issued" prefix="(" suffix=")"><date-part name="year"/></date>
+            <group delimiter=", " suffix="."><text variable="title" font-style="italic"/><text macro="edition"/></group>
+            <group delimiter=", "><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group><group delimiter=" "><label variable="page" form="short" plural="always"/><text variable="page"/></group></group>
+          </group>
+        </else-if>
+        <else-if type="chapter paper-conference" match="any">
+          <group delimiter=" " suffix=".">
+            <text macro="author" font-weight="bold" suffix="."/>
+            <date variable="issued" prefix="(" suffix=")"><date-part name="year"/></date>
+            <text variable="title" suffix="."/>
+            <group delimiter=" "><text macro="editor"/><text variable="container-title" font-style="italic" suffix="."/></group>
+            <group delimiter=", "><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group><group delimiter=" "><label variable="page" form="short" plural="always"/><text variable="page"/></group></group>
+          </group>
+        </else-if>
         <else>
       <group delimiter=". " suffix=". ">
         <text macro="author" font-weight="bold"/>

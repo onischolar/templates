@@ -1,0 +1,288 @@
+{
+  "id": "suleyman-demirel-university-natural-applied-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "苏莱曼德米雷尔大学自然与应用科学硕博论文",
+    "en": "Süleyman Demirel University Natural and Applied Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于苏莱曼德米雷尔大学自然与应用科学研究生院硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses for the Graduate School of Natural and Applied Sciences at Süleyman Demirel University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/suleyman-demirel-university-natural-applied-sciences-thesis/references.csl",
+  "reference": {
+    "label": "SDÜ FEB Lisansüstü Tez Yazım Kılavuzu and 2024 Thesis Template",
+    "url": "https://fenbilimleri.sdu.edu.tr/tr/tez/tez-yazim-sablonlari-15991s.html"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "abstract-tr",
+    "preface",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "ethics-decision",
+    "vita",
+    "publications"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "advisor_affiliation",
+      "jury",
+      "director",
+      "defense_date",
+      "cover_author",
+      "funding"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "vita",
+      "acknowledgements",
+      "preface",
+      "ethics-decision",
+      "publications"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Master’s or doctoral thesis.",
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Department"
+      },
+      "description": "Department in the manuscript language.",
+      "default": "",
+      "setup": true
+    },
+    "department_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种专业",
+        "en": "Translated department"
+      },
+      "description": "Department in the other language.",
+      "default": ""
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the other language.",
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the other language.",
+      "default": ""
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Choose one school-approved typeface.",
+      "default": "times",
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      },
+      "setup": true
+    },
+    "printing": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Printing"
+      },
+      "description": "Single- or double-sided layout.",
+      "default": "single",
+      "options": [
+        "single",
+        "duplex"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single-sided"
+        },
+        "duplex": {
+          "zh": "双面",
+          "en": "Double-sided"
+        }
+      },
+      "setup": true
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出封面",
+        "en": "Cover pages"
+      },
+      "description": "Include external and internal covers, or internal cover only.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "deposit"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "外封和内封",
+          "en": "Outer and inner covers"
+        },
+        "deposit": {
+          "zh": "仅内封",
+          "en": "Inner cover only"
+        }
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor’s title and name.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Second supervisor if applicable.",
+      "default": ""
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor affiliation"
+      },
+      "description": "Institution of the supervisor.",
+      "default": ""
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评委",
+        "en": "Committee members"
+      },
+      "description": "Title, name and institution for each member, separated by semicolons.",
+      "default": ""
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "所长",
+        "en": "Director"
+      },
+      "description": "Graduate school director’s name and title.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Defense date, for example 20.12.2026.",
+      "default": ""
+    },
+    "cover_author": {
+      "type": "string",
+      "label": {
+        "zh": "封面姓名",
+        "en": "Cover author"
+      },
+      "description": "Name as printed on cover.",
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "科研资助",
+        "en": "Funding"
+      },
+      "description": "Funding acknowledgment.",
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Publication year, for example 2026.",
+      "default": "",
+      "setup": true
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "页数",
+        "en": "Page count"
+      },
+      "description": "Total page count.",
+      "default": ""
+    }
+  }
+}

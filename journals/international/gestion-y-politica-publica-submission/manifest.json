@@ -1,0 +1,178 @@
+{
+  "id": "gestion-y-politica-publica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Gestión y Política Pública – Research article",
+    "zh": "《管理与公共政策》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Gestión y Política Pública, with bilingual abstracts and separate author information.",
+    "zh": "适用于墨西哥《管理与公共政策》科研论文投稿，支持双语摘要和独立作者信息。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – Gestión y Política Pública",
+    "url": "https://www.gestionypoliticapublica.cide.edu/ojscide/index.php/gypp/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/gestion-y-politica-publica-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish translated title.",
+        "zh": "西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by semicolons.",
+        "zh": "西语关键词，用分号分隔。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Corresponding author, postal address, fixed and mobile telephone, and email.",
+        "zh": "通信作者、通信地址、固定电话、手机及邮箱。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "figures",
+        "tables",
+        "title-page",
+        "declaration",
+        "credit"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "figures": {
+          "en": "Figures",
+          "zh": "图件"
+        },
+        "tables": {
+          "en": "Tables",
+          "zh": "表件"
+        },
+        "title-page": {
+          "en": "Author information",
+          "zh": "作者信息页"
+        },
+        "declaration": {
+          "en": "Originality letter",
+          "zh": "原创性声明"
+        },
+        "credit": {
+          "en": "CRediT declaration",
+          "zh": "贡献声明"
+        }
+      },
+      "setup": true
+    },
+    "academic_details": {
+      "type": "string",
+      "label": {
+        "en": "Author contacts",
+        "zh": "作者联系方式"
+      },
+      "description": {
+        "en": "Each author’s nationality, activity, postal address, telephone/fax.",
+        "zh": "各作者国籍、职业、通信地址、电话或传真。"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "en": "Signing date",
+        "zh": "签署日期"
+      },
+      "description": {
+        "en": "City and date of signing, e.g. Ciudad de México, 29 de diciembre de 2026.",
+        "zh": "签署地点和日期。"
+      }
+    },
+    "academic_details_en": {
+      "type": "string",
+      "label": {
+        "en": "Author contacts in English",
+        "zh": "英文作者信息"
+      },
+      "description": {
+        "en": "Translated nationality, activity and contact details.",
+        "zh": "国籍、职业及联系方式英译。"
+      }
+    },
+    "principal_author": {
+      "type": "string",
+      "label": {
+        "en": "Signing author",
+        "zh": "签署作者"
+      },
+      "description": {
+        "en": "Name of the sole or principal author who signs the originality letter.",
+        "zh": "签署原创性声明的独著或主要作者姓名。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "originality-declaration",
+    "author-biographies",
+    "author-biographies-en",
+    "author-contributions",
+    "reviewer-suggestions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "originality-declaration",
+      "author-biographies",
+      "author-biographies-en",
+      "author-contributions",
+      "reviewer-suggestions"
+    ],
+    "privateFields": [
+      "correspondence",
+      "academic_details",
+      "date",
+      "academic_details_en",
+      "principal_author"
+    ]
+  }
+}

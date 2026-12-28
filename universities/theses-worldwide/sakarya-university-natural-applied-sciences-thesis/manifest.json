@@ -1,0 +1,266 @@
+{
+  "id": "sakarya-university-natural-applied-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "萨卡里亚大学自然及应用科学硕博论文",
+    "en": "Sakarya University Graduate School of Natural and Applied Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于萨卡里亚大学自然及应用科学研究生院硕士和博士论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses at Sakarya University Graduate School of Natural and Applied Sciences. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/sakarya-university-natural-applied-sciences-thesis/sakarya-fbe-apa7.csl",
+  "reference": {
+    "label": "FBE Lisansüstü Tez Yazım Kılavuzu (2022, 621-9)",
+    "url": "https://fbe.sakarya.edu.tr/sites/fbe.sakarya.edu.tr/file/SAUFenBilimleriEnstitusu-lisansustu-tez-yazim-kilavuzu.pdf"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "dedication",
+    "preface",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "introduction",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "ethics-decision",
+    "publications",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "cover_author",
+      "student_id",
+      "advisor",
+      "coadvisor",
+      "jury",
+      "jury_chair",
+      "advisor_affiliation",
+      "coadvisor_affiliation",
+      "decision",
+      "defense_date",
+      "ethics_approval"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "dedication",
+      "preface",
+      "acknowledgements",
+      "ethics-decision",
+      "publications",
+      "vita"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Tez türü.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "论文版本",
+        "en": "Thesis version"
+      },
+      "description": "Electronic thesis omits jury names; bound copy includes signature spaces.",
+      "default": "electronic",
+      "setup": true,
+      "options": [
+        "electronic",
+        "bound"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子稿",
+          "en": "Electronic thesis"
+        },
+        "bound": {
+          "zh": "装订稿",
+          "en": "Bound thesis"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Anabilim dalı adı.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Date"
+      },
+      "description": "Ay ve yıl; e.g. Aralık 2026.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Unvan, ad ve SOYAD.",
+      "default": "",
+      "setup": true
+    },
+    "cover_author": {
+      "type": "string",
+      "label": {
+        "zh": "封面姓名",
+        "en": "Cover author name"
+      },
+      "description": "Ad ve SOYAD, kapakta görüneceği şekilde.",
+      "default": ""
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Varsa ikinci danışmanın unvanı, adı ve soyadı.",
+      "default": ""
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Jury members"
+      },
+      "description": "Committee members: name | university; name | university.",
+      "default": ""
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the other language.",
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Comma-separated keywords in the other language.",
+      "default": ""
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Programme"
+      },
+      "description": "Program adı (varsa).",
+      "default": ""
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Student number, e.g. Y205001001.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Date of thesis defence.",
+      "default": ""
+    },
+    "decision": {
+      "type": "string",
+      "label": {
+        "zh": "表决结果",
+        "en": "Jury decision"
+      },
+      "description": "Unanimous or majority vote.",
+      "default": ""
+    },
+    "jury_chair": {
+      "type": "string",
+      "label": {
+        "zh": "评委主席",
+        "en": "Jury chair"
+      },
+      "description": "Name and university separated by |.",
+      "default": ""
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor institution"
+      },
+      "description": "University of the supervisor.",
+      "default": ""
+    },
+    "coadvisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师单位",
+        "en": "Co-supervisor institution"
+      },
+      "description": "University of the co-supervisor.",
+      "default": ""
+    },
+    "ethics_approval": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "description": "Ethics approval details, if required.",
+      "default": ""
+    }
+  }
+}

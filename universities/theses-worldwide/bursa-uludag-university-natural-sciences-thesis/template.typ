@@ -242,6 +242,8 @@
       context [#l([EK],[APPENDIX]) #counter(heading).display("1"): #it.body]
     }
     set figure(numbering:n=>numbering("1.1",calc.max(counter(heading).get().first(),1),n))
+    show figure.where(kind:table):set figure(supplement:l([Ek Çizelge],[Appendix Table]))
+    show figure.where(kind:image):set figure(supplement:l([Ek Şekil],[Appendix Figure]))
     set math.equation(numbering:n=>[(#numbering("1.1",calc.max(counter(heading).get().first(),1),n))])
     s("appendix")
   }

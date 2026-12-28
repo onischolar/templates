@@ -7,6 +7,7 @@
   let s(k) = slots.at(k,default:none)
   let g(k,d:"") = meta.at(k,default:d)
   let mode=g("document_part",d:"main")
+  let line-gap=11pt * (1.15 * 1.5 - 1)
   let named=not meta.is_blind
   let authors=if named {meta.authors} else {()}
   let units(a)=a.at("affiliation_list",default:()).map(x=>x.name).filter(has).dedup()
@@ -14,15 +15,15 @@
   let abstract-present=keys.any(k=>has(s(k)))
   let main-keys=("introduction","methods","results","discussion","conclusions","body","figures","tables")
   set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
-  set page(paper:"a4",margin:2.5cm,numbering:"1",number-align:top+right)
-  set text(font:latin-serif,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:0pt,justify:false,leading:1.8pt,spacing:1.8pt)
+  set page(paper:"a4",margin:3cm,numbering:"1",number-align:top+right)
+  set text(font:("Arial",)+latin-sans,size:11pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
+  set par(first-line-indent:0pt,justify:false,leading:line-gap,spacing:line-gap)
   set heading(numbering:none)
-  show heading: set text(size:12pt,weight:"bold")
+  show heading: set text(size:11pt,weight:"bold")
   show heading: set block(width:100%,above:12pt,below:6pt,sticky:true)
-  show heading.where(level:2):set text(size:12pt,weight:"bold",style:"italic")
-  show heading.where(level:3):set text(size:12pt,weight:"regular",style:"italic")
-  show heading.where(level:4).or(heading.where(level:5)):set text(size:12pt,weight:"regular",style:"italic")
+  show heading.where(level:2):set text(size:11pt,weight:"bold",style:"italic")
+  show heading.where(level:3):set text(size:11pt,weight:"regular",style:"italic")
+  show heading.where(level:4).or(heading.where(level:5)):set text(size:11pt,weight:"regular",style:"italic")
   set figure(numbering:"1",gap:5pt)
   set figure.caption(separator:[. ])
   show figure.caption:set block(width:100%,sticky:true)
@@ -31,7 +32,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
   set table(align:left+top,inset:4pt)
-  show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
+  show table.cell:set par(first-line-indent:0pt,leading:line-gap,spacing:line-gap)
   show table.header:set text(weight:"bold")
   set math.equation(numbering:"(1)")
   let title()=if has(meta.title) {block(width:100%,below:12pt,sticky:true,strong(meta.title))}
@@ -101,7 +102,7 @@
   }
   let refs-list()=if has(s("bibliography")) or has(s("bib_manual")) {
     heading[References]
-    render-bib(slots.bibliography,leading:1.8pt,entry-spacing:1.8pt,hanging-indent:0pt)
+    render-bib(slots.bibliography,size:11pt,leading:line-gap,entry-spacing:line-gap,hanging-indent:0pt)
   }
   let appendix()={
     if has(s("appendix")) {
@@ -187,7 +188,17 @@
   else if mode=="artwork" {standalone-art()}
   else if mode=="supplement" {title();appendix();field([Supplementary material],s("supplementary"))}
   else if mode=="graphical-abstract" {
-    set page(width:91.44mm,height:91.44mm,margin:0pt,numbering:none)
+    set page(width:1328 / 300 * 1in,height:531 / 300 * 1in,margin:0pt,numbering:none)
+    show figure.where(kind:image): f=>context {
+      let p=oni-parts(f)
+      if p==none { return f }
+      let caption-text=if p.title!=none { p.title.at("text",default:"") } else { "" }
+      let alt-text=p.body.at("alt",default:"")
+      let caption=if p.title!=none and not (has(caption-text) and caption-text==alt-text) { p.title }
+      let extra={ if has(caption){caption};if has(p.translated){parbreak();p.translated};if has(p.note){parbreak();p.note} }
+      if has(extra) { grid(rows:(1fr,auto),columns:1,align:center,p.body,extra) }
+      else { align(center+horizon,p.body) }
+    }
     s("graphical-abstract")
   }
   else {

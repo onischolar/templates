@@ -126,7 +126,7 @@
       block(width:100%,text(size:11pt,weight:"bold",meta.title))
       author-info()
       pair("Abstract",s("abstract"))
-      if meta.keywords_list.len()>0 {pair("Keywords",meta.keywords_list.join("; "))}
+      if meta.keywords_list.len()>0 {pair("Keywords",meta.keywords_list.sorted().join(", "))}
       field("Abbreviations",s("abbreviations"))
       capture(flow())
       if named {

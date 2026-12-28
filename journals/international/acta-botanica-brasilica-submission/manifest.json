@@ -1,0 +1,136 @@
+{
+  "id": "acta-botanica-brasilica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "《Acta Botanica Brasilica》投稿",
+    "en": "Acta Botanica Brasilica Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Acta Botanica Brasilica 研究论文、综述及独立投稿文件。",
+    "en": "For Acta Botanica Brasilica research manuscripts, reviews and separate submission documents."
+  },
+  "reference": {
+    "label": "Acta Botanica Brasilica — Instructions for authors",
+    "url": "https://www.scielo.br/journal/abb/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-botanica-brasilica-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "tables",
+        "figures",
+        "supplement",
+        "cover-letter",
+        "ethics",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "ethics": {
+          "zh": "伦理批准",
+          "en": "Ethics approval"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "Original Article",
+        "Review Article",
+        "Viewpoint",
+        "Methods",
+        "Scientific Note"
+      ],
+      "default": "Original Article",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "default": "yes",
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary-material",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "cover-letter",
+    "ethics-approval"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter",
+      "ethics-approval"
+    ]
+  }
+}

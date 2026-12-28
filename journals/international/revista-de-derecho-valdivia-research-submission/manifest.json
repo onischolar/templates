@@ -1,0 +1,115 @@
+{
+  "id": "revista-de-derecho-valdivia-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CL",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista de Derecho (Valdivia) – Research article",
+    "zh": "《瓦尔迪维亚法学杂志》投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Revista de Derecho (Valdivia), with numbered legal headings, footnote citations, classified references, and a separate authorship commitment.",
+    "zh": "适用于智利《瓦尔迪维亚法学杂志》研究论文投稿，支持法学标题层级、脚注引文、分类书目及独立作者承诺书。"
+  },
+  "reference": {
+    "label": "Instrucciones para autores/as – Revista de Derecho (Valdivia)",
+    "url": "https://revistaderechovaldivia.cl/index.php/revde/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-derecho-valdivia-research-submission/citation.csl",
+  "params": {
+    "academic_details": {
+      "type": "string",
+      "label": {
+        "en": "Author details",
+        "zh": "作者信息"
+      },
+      "description": {
+        "en": "Academic degree, citation form, telephone and postal address as applicable.",
+        "zh": "作者学位、引注姓名形式、电话及通信地址等。"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence",
+        "zh": "通信作者"
+      },
+      "description": {
+        "en": "Corresponding author’s name and contact details.",
+        "zh": "通信作者姓名及联系信息。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "declaration"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "declaration": {
+          "en": "Authorship commitment",
+          "zh": "作者承诺书"
+        }
+      },
+      "setup": true
+    },
+    "thesis_origin": {
+      "type": "string",
+      "label": {
+        "en": "Prior thesis",
+        "zh": "来源学位论文"
+      },
+      "description": {
+        "en": "If the work derives from a master’s or doctoral thesis, state that relation.",
+        "zh": "如源于硕士或博士论文，请说明关系。"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "en": "Signature date",
+        "zh": "签署日期"
+      },
+      "description": {
+        "en": "Date of signing the authorship commitment.",
+        "zh": "签署承诺书的日期。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "originality-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "originality-declaration"
+    ],
+    "privateFields": [
+      "correspondence",
+      "academic_details",
+      "thesis_origin",
+      "date"
+    ]
+  }
+}

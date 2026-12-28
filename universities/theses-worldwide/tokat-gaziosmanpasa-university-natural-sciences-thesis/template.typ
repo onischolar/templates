@@ -185,6 +185,9 @@
   show table.cell:set text(size:12pt,top-edge:12pt)
   show table.cell:set par(leading:single,spacing:single,first-line-indent:0pt,justify:false)
   set math.equation(numbering:n=>[(#numbering("1.1",calc.max(counter(heading).get().first(),1),n))])
+  show math.equation.where(block:true):set align(left)
+  show math.equation.where(block:true):set block(above:20.7pt,below:20.7pt)
+  set math.equation(number-align:right+horizon)
   show footnote.entry:set text(size:10pt,top-edge:10pt)
   show footnote.entry:set par(leading:1.5pt,spacing:1.5pt,first-line-indent:0pt,justify:true)
   if has(s("introduction")){heading(level:1,[GİRİŞ]);s("introduction")}
@@ -204,11 +207,12 @@
     set heading(numbering:"1.1",supplement:[Ek])
     show heading.where(level:1):it=>{
       context if counter(heading).get().first()>1{next()}
-      counter(figure.where(kind:table)).update(0);counter(figure.where(kind:image)).update(0);counter(math.equation).update(0)
+      counter(figure.where(kind:table)).update(0);counter(figure.where(kind:image)).update(0)
       context [Ek #counter(heading).display("1"). #it.body]
     }
     set figure(numbering:n=>numbering("1.1",calc.max(counter(heading).get().first(),1),n))
-    set math.equation(numbering:n=>[(#numbering("1.1",calc.max(counter(heading).get().first(),1),n))])
+    counter(math.equation).update(0)
+    set math.equation(numbering:n=>[(E.#n)])
     s("appendix")
   }
   if named and has(s("ethics-decision")){next();front([ETİK KURUL ONAYI]);s("ethics-decision")}

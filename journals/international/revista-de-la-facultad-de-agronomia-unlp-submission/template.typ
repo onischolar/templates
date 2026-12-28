@@ -1,7 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
-  show: oni-academic-defaults
   let rica=false
   let m(k,default:"")=meta.at(k,default:default)
   let s(k)=slots.at(k,default:none)
@@ -38,6 +37,15 @@
   show footnote.entry:set par.line(numbering:none)
   set table(align:left+top,inset:(x:4pt,y:4pt))
   set table(stroke:none)
+  show table: t=>align(center,t)
+  show table:set par(leading:5pt,first-line-indent:0pt)
+  show raw:set text(font:mono-stack,size:0.9em)
+  show raw.where(block:true):set par(justify:false,leading:0.45em)
+  show raw.where(block:true):oni-raw-block
+  show quote.where(block:true):q=>block(inset:(x:2em),{
+    q.body
+    if q.attribution!=none{align(right,[— #q.attribution])}
+  })
   show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   show figure.where(kind:image):set figure(supplement:tr([Figura],[Figure],[Figura]))
   show figure.where(kind:table):set figure(supplement:tr([Tabla],[Table],[Tabela]),numbering:"1")

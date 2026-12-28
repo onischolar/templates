@@ -1,0 +1,108 @@
+{
+  "id": "polish-journal-of-microbiology-submission",
+  "name": {
+    "zh": "《波兰微生物学杂志》投稿稿",
+    "en": "Polish Journal of Microbiology manuscript"
+  },
+  "description": {
+    "zh": "适用于 Polish Journal of Microbiology 的原创论文、短文及综述。",
+    "en": "For scientific articles, short communications and reviews in Polish Journal of Microbiology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/polish-journal-of-microbiology-submission/journal.csl",
+  "reference": {
+    "label": "Polish Journal of Microbiology — Author Guidelines (2026)",
+    "url": "https://sciendo-parsed-data-feed.s3.eu-central-1.amazonaws.com/PJM/Instructions_for_Authors.pdf"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose main manuscript, complete preview or separate submission file.",
+      "default": "Manuscript",
+      "setup": true,
+      "options": [
+        "Manuscript",
+        "Tables and figures",
+        "Complete",
+        "Graphical abstract",
+        "Cover letter"
+      ]
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Short communications have no numbered or named sections in the body.",
+      "default": "Original paper",
+      "setup": true,
+      "options": [
+        "Original paper",
+        "Minireview",
+        "Short communication"
+      ]
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": "Proposed running title, up to 50 characters.",
+      "default": "",
+      "setup": false
+    },
+    "contact_details": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址及电话",
+        "en": "Correspondence details"
+      },
+      "description": "Corresponding author’s full postal address and telephone, optionally fax.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "author-note",
+    "ethics-statement",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "contact_details"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "cover-letter",
+      "suggested-reviewers",
+      "novelty"
+    ]
+  }
+}

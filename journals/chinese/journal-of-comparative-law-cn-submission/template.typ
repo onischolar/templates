@@ -37,7 +37,7 @@
     part(run)
   }
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%8C%E6%A0%87%E6%B3%A8%E9%A1%B5%E7%A0%81%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%8C%E6%A0%87%E6%B3%A8%E9%A1%B5%E7%A0%81%EF%BC%89.csl")
-  let emit-auto = other-style and slots.bib_entries.len() > 0
+  let emit-auto = other-style and (slots.bib_entries.len() > 0 or slots.at("bib_manual", default: none) not in (none, [], [ ]))
   show: oni-academic-defaults
   let named = not meta.is_blind
   let aa = if named { meta.authors } else { () }
@@ -100,6 +100,15 @@
       align(center, text(font: font, size: size, weight: weight, top-edge: size, bottom-edge: 0pt, body))
     })
   }
+  if meta.at("output_part", default: "manuscript") == "reference-list" {
+    set par(first-line-indent: 0pt)
+    align(center, strong[参考文献核对稿])
+    [本稿用于参考文献核对，不属于该刊脚注式投稿正文。自动引注仍按所选样式在正文中排印；如样式提供文末书目，此处一并列出。]
+    parbreak()
+    if slots.at("bibliography", default: none) not in (none, [], [ ]) { slots.at("bibliography", default: none) }
+    else { [本稿未录入独立书目；请在正文查看自动引注。] }
+    return
+  }
   if has(g("column_name")) {
     block(width: 100%, below: 13pt, sticky: true, {
       set par(first-line-indent: 0pt)
@@ -119,6 +128,10 @@
   s("body")
   if has(s("appendix")) { render-appendix(s("appendix")) }
   if emit-auto { parbreak(); slots.at("bibliography", default: none) }
+  else if slots.at("bib_manual", default: none) not in (none, [], [ ]) {
+    parbreak()
+    [手写参考文献未列入该刊脚注式投稿正文。请选择「导出文件 → 参考文献核对稿」查看或导出全文。]
+  }
   if has(g("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len() > 0 {
     block(width: 100%, above: 14pt, {
       set text(font: latin-serif, lang: "en", size: 11pt, top-edge: 11pt, bottom-edge: 0pt)

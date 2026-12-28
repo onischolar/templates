@@ -196,7 +196,18 @@
     }
   }
   if mode=="main"{
-    if has(s("graphical-abstract")){notice([Graphical abstract: Not included in this submission — export Document output → Graphical abstract.])}
+    if has(s("graphical-abstract")){
+      notice([The graphical abstract image is available in Document output → Graphical abstract. Its accompanying caption and notes are below.])
+      show figure.where(kind:image):f=>context {
+        let p=oni-parts(f)
+        if p==none {return f}
+        if p.title!=none {block(width:100%)[Graphical abstract caption: #p.title]}
+        if p.translated!=none {p.translated}
+        if p.note!=none {p.note}
+        p.footnotes
+      }
+      s("graphical-abstract")
+    }
     if has(s("supplementary")){notice([Supplementary material: Not included in this submission — export Document output → Supplementary material.])}
   }else{
     if has(s("graphical-abstract")){pagebreak(weak:true);section("graphical-abstract",[Graphical Abstract])}

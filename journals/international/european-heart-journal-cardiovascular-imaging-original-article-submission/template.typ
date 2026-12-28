@@ -41,11 +41,11 @@
     if p.note!=none {block(above:4pt,p.note)}
     p.footnotes
   })
-  let record-legend(f)=context {
+  let record-legend(f, graphical:false)=context {
     let p=oni-parts(f)
     if p==none { return f }
-    pdf.artifact([#metadata((captions:p.captions,alt:meaningful-alt(p.body,p.title),note:p.note,footnotes:p.footnotes))<deferred-legend>])
-    block(width:100%,above:6pt)[Original image is supplied separately. Find its caption in Legends; choose Separate artwork for figures or Complete review copy to view all images.]
+    pdf.artifact([#metadata((captions:if graphical {[Graphical abstract: #p.title]}else{p.captions},alt:meaningful-alt(p.body,p.title),note:p.note,footnotes:p.footnotes))<deferred-legend>])
+    block(width:100%,above:6pt,if graphical {[The graphical abstract image is available in the Graphical abstract export; its legend and Alt text are in Legends.]}else{[Original image is supplied separately. Find its caption in Legends; choose Separate artwork for figures or Complete review copy to view all images.]})
   }
   let legends()=context {
     let items=query(<deferred-legend>).map(m=>m.value)
@@ -74,10 +74,9 @@
   }
   let title-page() = {
     if has(meta.title) { block(width: 100%, below: 10pt, sticky: true, text(size: 16pt, weight: "bold", meta.title)) }
-    let degree-list = meta.at("author_degrees", default: "").split(";")
     if authors.len() > 0 {
       authors.enumerate().map(((i, a)) => {
-        let degree = degree-list.at(i, default: "")
+        let degree = meta.at("author_degrees",default:"").split(";").at(i,default:"")
         let tags = units(a).map(u => str(orgs.position(v => v == u) + 1) ).join(",")
         [#a.name#if has(degree) { [, #degree] }#if has(tags) { super(tags) }]
       }).join([, ])
@@ -215,8 +214,8 @@
   } else if mode == "title-page" {
     title-page()
   } else if mode == "graphic" {
-    show figure.where(kind:image):set figure(numbering:none)
-    for value in ("graphical-abstract","graphical-abstract-text").map(s).filter(has) {value}
+    show figure.where(kind:image):f=>f.body
+    if has(s("graphical-abstract")){s("graphical-abstract")}else{s("graphical-abstract-text")}
   } else {
     title-page()
     let has-abstract = ("abstract", "abstract-background", "abstract-objective", "abstract-methods", "abstract-results", "abstract-conclusion", "abstract-conclusions").any(k => has(s(k))) or meta.keywords_list.len() > 0
@@ -242,13 +241,15 @@
       s("tables")
       parbreak()
     }
+    if not complete and has(s("graphical-abstract")) {
+      show figure.where(kind:image):f=>record-legend(f,graphical:true)
+      s("graphical-abstract")
+    }
     legends()
     if complete {
       field([Graphical abstract], s("graphical-abstract"))
       field([Graphical abstract text], s("graphical-abstract-text"))
-    } else if has(s("graphical-abstract")) or has(s("graphical-abstract-text")) {
-      block(above: 8pt)[Graphical abstract is uploaded separately. Select Export mode → Graphical abstract.]
-    }
+    } else {field([Graphical abstract text],s("graphical-abstract-text"))}
     if named and has(s("cover-letter")) {block(above:8pt)[Select Export mode → Cover letter to export the separate submission letter.]}
     if supplement-present {
       if complete { heading(numbering: none, outlined: false)[Supplementary material]; supplement-content() }

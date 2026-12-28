@@ -1,0 +1,260 @@
+{
+  "id": "revista-argentina-de-salud-publica-original-research-submission",
+  "name": {
+    "zh": "《阿根廷公共卫生杂志》原创研究投稿稿",
+    "en": "Revista Argentina de Salud Pública Original Research"
+  },
+  "description": {
+    "zh": "适用于《阿根廷公共卫生杂志》西班牙语原创研究稿及投稿分件。",
+    "en": "Original research manuscript and submission components for Revista Argentina de Salud Pública."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "es-ES",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-argentina-de-salud-publica-original-research-submission/references.csl",
+  "reference": {
+    "label": "Normas editoriales (17/09/2024)",
+    "url": "https://rasp.msal.gov.ar/index.php/rasp/instrucciones_autores"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author's postal address.",
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author's email address.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Choose No competing interests only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Choose No funding only if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose a file. For anonymous review, mark identifying prose for editorial redaction.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover",
+        "tables",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript (Manuscrito)"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "投稿封面",
+          "en": "Portada (Title page)"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Carta al Editor (Cover letter)"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables (Tablas)"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures (Figuras)"
+        },
+        "supplement": {
+          "zh": "补材",
+          "en": "Supplementary material (Material suplementario)"
+        }
+      },
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": "English translation of the Spanish title (up to 135 characters).",
+      "default": ""
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Three to five English keywords, separated by semicolons.",
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Continuous line numbers in submission main manuscript; disable for review copy if needed.",
+      "default": true
+    },
+    "research_registry": {
+      "type": "string",
+      "label": {
+        "zh": "研究登记号",
+        "en": "Research registry"
+      },
+      "description": "RENIS research registration identifier.",
+      "default": ""
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "description": "Date the manuscript is submitted.",
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学历",
+        "en": "Author qualifications"
+      },
+      "description": "Latest degree and specialty for each author.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-translation",
+    "abstract-translation-background",
+    "abstract-translation-objective",
+    "abstract-translation-methods",
+    "abstract-translation-results",
+    "abstract-translation-conclusion",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "relevance-policy",
+    "relevance-training",
+    "relevance-research",
+    "abbreviations",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "author-contacts",
+    "cover-letter",
+    "prior-publication",
+    "ethics-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "research_registry",
+      "author_degrees",
+      "submission_date"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "author-contacts",
+      "cover-letter",
+      "prior-publication",
+      "ethics-letter"
+    ]
+  }
+}

@@ -144,7 +144,12 @@
     c
     let k=if ist==tr{g("keywords_list",d:()).join(", ")}else{g("keywords_other")}
     if has(k){parbreak();[#strong(if ist{[Anahtar Kelimeler:]}else{[Keywords:]}) #k]}
-    if has(date) or has(g("page_count")){parbreak();align(left,strong([#if ist==tr{date}else{g("date_other")} #if has(g("page_count")){[, #g("page_count") #if ist{[sayfa]}else{[pages]}]}]))}
+    let completed=if ist==tr{date}else{g("date_other")}
+    let pages=g("page_count")
+    if has(completed) or has(pages){
+      parbreak()
+      align(center,strong([#completed#if has(pages){if has(completed){[, ]};[#pages #if ist{[sayfa]}else{[pages]}]}]))
+    }
     next()
   }
   abstract(abs-tr,true)

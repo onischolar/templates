@@ -38,7 +38,7 @@
   <bibliography hanging-indent="true">
     <sort><key variable="author" names-min="3" names-use-first="1"/><key variable="issued"/></sort>
     <layout>
-      <group delimiter=" "><text macro="author"/><text macro="year" suffix=":"/><text variable="title" suffix="."/></group>
+      <group delimiter=" "><text macro="author"/><text macro="year" suffix=":"/><choose><if type="book"><text variable="title" font-style="italic" suffix="."/></if><else><text variable="title" suffix="."/></else></choose></group>
       <choose>
         <if type="article-journal article-magazine article-newspaper" match="any">
           <group prefix=" " delimiter=", "><group delimiter=" "><text variable="container-title" font-style="italic"/><text variable="volume"/></group><text variable="page"/></group>
