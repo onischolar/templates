@@ -37,7 +37,9 @@
    align(center,para(ls.join(linebreak()),leading:step - 12pt)))
  let b(x)=strong(x)
  let cons=if conc!=""{b([( #conc )])}else{[]}
- set document(title:title,author:names,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:names,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:margins,numbering:none,header:none,footer:none)
  set text(font:latin-serif,lang:"en",region:"US",size:12pt,fill:black,hyphenate:false,top-edge:1em,bottom-edge:0pt)
  set par(justify:false,leading:leading,spacing:leading,first-line-indent:(amount:36pt,all:true))
@@ -100,6 +102,7 @@
  v(19.7pt,weak:false)
  para(if has("abstract-en"){s("abstract-en")}else{s("abstract")},leading:leading)
  if has("abstract-en") and has("abstract"){v(leading,weak:true);s("abstract")}
+ keyword-note
  if not blind and m("dedication")!=""{flip();head([Dedication],listed:false);para(m("dedication"),leading:leading)}
  if has("frontispiece"){flip();head([Frontispiece],listed:false);s("frontispiece")}
  let row(c,loc,inset:0pt)=context{

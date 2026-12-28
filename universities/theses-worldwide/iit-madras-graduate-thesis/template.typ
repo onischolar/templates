@@ -232,6 +232,7 @@
       }
     })
   }
+  if named and not approved and (has(s("vita")) or has(s("committee"))){block(width:100%,above:6pt,below:6pt,[The curriculum vitae and committee record are included in the approved thesis. Choose the approved stage after approval.])}
   if named and approved and has(s("vita")) {front([CURRICULUM VITAE], s("vita"))}
   if named and approved and has(s("committee")) {
     front(if masters {[GENERAL TEST COMMITTEE]} else {[DOCTORAL COMMITTEE]}, s("committee"))

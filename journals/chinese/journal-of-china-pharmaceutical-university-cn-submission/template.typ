@@ -21,8 +21,8 @@
   set document(title:meta.title,author:au.map(a=>a.name))
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:center+bottom)
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
-  let line(c,size:12pt,font:zh-serif,weight:"regular",at:left,pitch:18pt,after:6pt)=block(width:100%,above:0pt,below:after,{
+  set par(first-line-indent:(amount:2em,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
+  let line(c,size:12pt,font:zh-serif,weight:"regular",at:left,pitch:20.7pt,after:6pt)=block(width:100%,above:0pt,below:after,{
     set text(font:font,size:size,weight:weight,top-edge:1em,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:pitch - size,spacing:pitch - size,justify:at==left)
     align(at,c)
@@ -32,11 +32,11 @@
     let notes=()
     if has(p("corresponding_info")){notes.push([\*通信作者 E-mail：#p("corresponding_info")])}
     if has(p("funding")){notes.push([基金项目：#p("funding")])}
-    line([#au.map(a=>author-label(a)).join("，")#if notes.len()>0{footnote(numbering:_=>[],notes.join(linebreak()))}],size:12pt,at:center,pitch:18pt,after:6pt)
+    line([#au.map(a=>author-label(a)).join("，")#if notes.len()>0{footnote(numbering:_=>[],notes.join(linebreak()))}],size:12pt,at:center,pitch:20.7pt,after:6pt)
   }
   for (i,u) in units.enumerate(){line([#if units.len()>1{[#(i+1). ]}#u],size:10.5pt,at:center,pitch:15pt)}
   v(6pt)
-  if has(s("abstract")){line([#strong[摘要：]#s("abstract")],pitch:18pt)}
+  if has(s("abstract")){line([#strong[摘要：]#s("abstract")],pitch:20.7pt)}
   if meta.keywords_list.len()>0{line([#strong[关键词：]#meta.keywords_list.join("；")])}
   
   if has(p("title_en")){v(8pt);line(p("title_en"),size:14pt,font:latin-sans,at:left,pitch:19pt,after:4pt)}
@@ -50,7 +50,7 @@
   set heading(numbering:"1.1.1")
   show heading:set text(font:zh-strong,size:12pt,weight:"bold")
   show heading.where(level:1):set text(size:13pt)
-  show heading:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show heading:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   show heading:set block(above:6pt,below:6pt,sticky:true)
   set figure(numbering:"1")
   show figure:set block(above:5.5pt,below:5.5pt)
@@ -77,10 +77,37 @@
   show footnote.entry:set par(leading:4pt,spacing:4pt,first-line-indent:0pt)
   s("body")
   if named and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
-  if has(s("appendix")){
-    heading(numbering:none)[附录]
-    s("appendix")
+  let render-appendix(doc) = {
+    counter(heading).update(0)
+    set heading(supplement: [附录], numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      content
+    }
+    if cuts.len() == 0 {
+      heading(numbering: none)[附录 A]
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        nodes.at(start)
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
   }
+  if has(s("appendix")){ render-appendix(s("appendix")) }
   if has(s("bibliography")){
     heading(numbering:none)[参考文献]
     render-bib(s("bibliography"),size:10.5pt,leading:5pt,entry-spacing:5pt)

@@ -1,0 +1,71 @@
+{
+  "id": "ias-hiv-conferences-research-abstract",
+  "name": {
+    "zh": "国际艾滋病学会 IAS 大会研究摘要",
+    "en": "International AIDS Society (IAS) HIV Conferences Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 IAS Conference on HIV Science、International AIDS Conference 及 HIVR4P 研究摘要。正文≤350词、题名≤30词、图表共≤2个；投稿不含参考文献。HIVR4P 仅用研究型。",
+    "en": "Research abstracts for IAS Conference on HIV Science, International AIDS Conference and HIVR4P. Body ≤350 words, title ≤30 words, ≤2 graphics combined; no literature references. HIVR4P uses the Research option only."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "HIV Science Geneva 2027 Abstract Submission Guidelines",
+    "url": "https://www.iasociety.org/conferences/hivscience2027/take-part/abstract-submission"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "ethics",
+    "anonymous-ethics",
+    "conflict-of-interest",
+    "funding",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "conflict-of-interest",
+      "ai-disclosure",
+      "sponsor",
+      "ethics"
+    ]
+  },
+  "params": {
+    "abstract_type": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类型",
+        "en": "Abstract type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "programme"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究型",
+          "en": "Research"
+        },
+        "programme": {
+          "zh": "项目与政策",
+          "en": "Programme/policy"
+        }
+      },
+      "description": "Select Research for HIVR4P; programme/policy is available for IAS and International AIDS Conference.",
+      "setup": true
+    }
+  }
+}

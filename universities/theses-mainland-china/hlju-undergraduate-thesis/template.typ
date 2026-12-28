@@ -225,11 +225,13 @@
       counter(heading).update(0)
       set heading(numbering: (..ns) => {
         let n = ns.pos()
-        if n.len() == 1 { [附录 #n.first()] } else { numbering("1.1", ..n) }
-      }, supplement: [附录])
+        if n.len() == 1 { [附录 #numbering("A",n.first()) ] } else { numbering("A.1", ..n) }
+      }, supplement: [节])
       show heading.where(level: 1): set align(left)
-      show figure.where(kind: image): set figure(numbering: chap-num)
-      show figure.where(kind: table): set figure(numbering: chap-num)
+      let app-num(n)=numbering("A-1",calc.max(1,counter(heading).get().first()),n)
+      show figure.where(kind: image): set figure(numbering: app-num)
+      show figure.where(kind: table): set figure(numbering: app-num)
+      set math.equation(numbering:n=>[(#app-num(n))])
       reset()
       let initial = true
       for el in seq(s("appendix")) {

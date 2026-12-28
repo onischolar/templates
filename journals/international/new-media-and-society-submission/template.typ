@@ -1,13 +1,22 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let decl-empty(k)={
+    if k=="ethics" {
+      if meta.at("ethics_status",default:"unspecified")=="not-required"{[Ethical approval was not required for this study.]} else{[Not applicable]}
+    }else if k in ("conflicts","conflict-of-interest","competing-interests"){
+      if meta.at("conflict_status",default:"unspecified")=="none"{[The author(s) declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article.]} else{[Not applicable]}
+    }else if k=="funding"{
+      if meta.at("funding_status",default:"unspecified")=="none"{[The author(s) received no financial support for the research, authorship, and/or publication of this article.]} else{[Not applicable]}
+    }else{[Not applicable]}
+  }
   show: oni-academic-defaults
   let g(k,d:"") = meta.at(k,default:d)
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover")
+  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -71,16 +80,21 @@
   let private() = {
     section("Acknowledgments","acknowledgements")
     section("Author contributions","author-contributions")
-    if true and (available("ethics") or available("consent-participate") or available("consent-publication") or available("conflicts") or available("funding") or available("data-availability")) {
-      heading(numbering:none)[Statements and Declarations]
+    heading(numbering:none)[Statements and Declarations]
+    for (label,k) in (("Ethical considerations","ethics"),("Consent to participate","consent-participate"),("Consent for publication","consent-publication"),("Declaration of conflicting interest","conflicts"),("Funding statement","funding"),("Data availability","data-availability")) {
+      let value=if available(k){s(k)}else{decl-empty(k)}
+      if value not in (none,[],[ ],""){heading(level:2,numbering:none,label);value;parbreak()}
     }
-    section("Ethical considerations","ethics")
-    section("Consent to participate","consent-participate")
-    section("Consent for publication","consent-publication")
-    section("Declaration of conflicting interest","conflicts")
-    section("Funding","funding")
-    section("Data availability","data-availability")
     section("AI use statement","ai-declaration")
+  }
+  let anonymous-declarations()={
+    let items=(("anonymous-ethics",[Ethical considerations]),("anonymous-consent",[Consent to participate]),("anonymous-consent-publication",[Consent for publication]),("anonymous-data-availability",[Data availability]),("anonymous-ai-declaration",[AI use declaration]))
+    if items.any(x=>has(s(x.first()))) {
+      heading(level:1,numbering:none)[Statements and Declarations]
+      for (key,label) in items {
+        if has(s(key)){heading(level:2,numbering:none,label);s(key);parbreak()}
+      }
+    }
   }
   let suppl() = {
     first-title(t:[Supplementary material])
@@ -92,16 +106,23 @@
   let appendix() = {if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}}
 
   if mode=="title" {first-title(); if named {ident();private()}}
-  else if mode=="supplement" {suppl()}
+  else if mode=="supplement" {suppl();if available("supplement") or available("appendix"){refs()}}
   else if mode=="cover" {first-title(t:[Cover letter]);first-title();if named{ident()};section("Fit with the journal","cover-fit");section("AI use at each research stage","cover-ai");s("cover-letter")}
   else {
     first-title()
     if named{ident()}
     abstract()
       flow(s("body"))
-    if named{private()}
+    if named{private()}else{anonymous-declarations()}
     refs()
     appendix()
     if mode=="review-copy" {section("Supplementary material","supplement");section("Cover letter","cover-letter");section("Cover fit","cover-fit");section("Cover ai","cover-ai")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
   }
 }

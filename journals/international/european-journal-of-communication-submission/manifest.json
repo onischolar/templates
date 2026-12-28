@@ -1,0 +1,181 @@
+{
+  "id": "european-journal-of-communication-submission",
+  "name": {
+    "zh": "《欧洲传播学期刊》投稿",
+    "en": "European Journal of Communication Submission"
+  },
+  "description": {
+    "zh": "适用于《欧洲传播学期刊》匿名研究论文、独立具名题名及声明页、投稿信和图件。",
+    "en": "For European Journal of Communication anonymous manuscripts, with separate named title and declarations page, cover letter, and artwork."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "sage-harvard",
+  "reference": {
+    "label": "European Journal of Communication Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/EJC"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "title",
+        "review-copy",
+        "displays",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "具名题名与声明页",
+          "en": "Named title and declarations"
+        },
+        "review-copy": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "displays": {
+          "zh": "独立图件（可选单件）",
+          "en": "Separate figures (individual index)"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        }
+      },
+      "description": "Export manuscript and named title page separately. For each title-page de. Use the software anonymous review switch for anonymous submission",
+      "setup": true
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "zh": "图件序号",
+        "en": "Figure index"
+      },
+      "default": 0,
+      "description": "Separate figures: 0 for all or 1-based index for one figure."
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Enter statement"
+        },
+        "not-required": {
+          "zh": "无需审批",
+          "en": "Not required"
+        }
+      },
+      "description": "Select Not required if applicable; otherwise enter the ethics approval statement in the Ethical considerations section."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Enter statement"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflict"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "研究资助",
+        "en": "Funding"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Enter statement"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": "Select No funding if applicable; otherwise enter the support details in Funding statement."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "supplement",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

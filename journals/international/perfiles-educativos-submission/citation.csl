@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="es-ES" page-range-format="expanded">
+  <info>
+    <title>Perfiles Educativos</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/perfiles-educativos-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/perfiles-educativos-submission/citation.csl" rel="self"/>
+    <link href="https://perfileseducativos.unam.mx/iisue_pe/index.php/perfiles/about/submissions" rel="documentation"/>
+    <category citation-format="author-date"/>
+    <category field="education"/>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights>
+  </info>
+  <locale xml:lang="es">
+    <terms>
+      <term name="et-al">et al.</term>
+      <term name="open-quote">“</term>
+      <term name="close-quote">”</term>
+      <term name="page-range-delimiter">-</term>
+      <term name="volume" form="short">vol.</term>
+      <term name="issue" form="short">núm.</term>
+    </terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="first" sort-separator=", " initialize="false" and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <name initialize="false" and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <label form="short" prefix=" (" suffix=")"/>
+    </names>
+  </macro>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <substitute><names variable="editor"/><text variable="title" form="short"/></substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <choose><if variable="issued"><date variable="issued"><date-part name="year"/></date></if><else><text term="no date" form="short"/></else></choose>
+  </macro>
+  <macro name="date">
+    <choose>
+      <if type="article-newspaper legislation" match="any">
+        <group delimiter=", "><text macro="year"/><date variable="issued"><date-part name="day" suffix=" de "/><date-part name="month"/></date></group>
+      </if>
+      <else><text macro="year"/></else>
+    </choose>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="URL">
+        <group delimiter=" ">
+          <text variable="URL" prefix="en: "/>
+          <choose><if variable="accessed"><date variable="accessed" form="text" prefix="(consulta: " suffix=")"/></if></choose>
+        </group>
+      </if>
+      <else-if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></else-if>
+    </choose>
+  </macro>
+  <macro name="volume"><group delimiter=" "><label variable="volume" form="short"/><text variable="volume"/></group></macro>
+  <macro name="issue"><group delimiter=" "><label variable="issue" form="short"/><text variable="issue"/></group></macro>
+  <macro name="pages"><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></macro>
+  <macro name="publication">
+    <group delimiter=", ">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <text variable="title" quotes="true"/>
+        <text variable="container-title" font-style="italic"/>
+        <text macro="volume"/>
+        <text macro="issue"/>
+        <text macro="pages"/>
+      </if>
+      <else-if type="chapter entry-encyclopedia entry-dictionary" match="any">
+        <text variable="title" quotes="true"/>
+        <text macro="editor" prefix="en "/>
+        <text variable="container-title" font-style="italic"/>
+        <text variable="publisher-place"/>
+        <text variable="publisher"/>
+        <text macro="volume"/>
+        <text macro="pages"/>
+      </else-if>
+      <else-if type="paper-conference">
+        <text variable="title" quotes="true"/>
+        <text variable="event-title" quotes="true" prefix="ponencia presentada en "/>
+        <text variable="event-place"/>
+        <text variable="publisher"/>
+      </else-if>
+      <else-if type="thesis">
+        <text variable="title" font-style="italic"/>
+        <text variable="genre"/>
+        <text variable="publisher-place"/>
+        <text variable="publisher"/>
+      </else-if>
+      <else-if type="webpage post-weblog legislation" match="any">
+        <text variable="title" quotes="true"/>
+        <text variable="container-title" font-style="italic"/>
+        <text variable="publisher-place"/>
+        <text variable="publisher"/>
+      </else-if>
+      <else>
+        <text variable="title" font-style="italic"/>
+        <text variable="publisher-place"/>
+        <text variable="publisher"/>
+        <text macro="volume"/>
+        <text macro="pages"/>
+      </else>
+    </choose>
+    </group>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <sort><key macro="author-short"/><key macro="year"/></sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=": ">
+        <group delimiter=", "><text macro="author-short"/><text macro="year"/></group>
+        <group delimiter=" ">
+          <choose><if locator="page"/><else><label variable="locator" form="short"/></else></choose>
+          <text variable="locator"/>
+        </group>
+      </group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true" entry-spacing="0" line-spacing="1">
+    <sort><key macro="author"/><key macro="year"/><key variable="title"/></sort>
+    <layout suffix=".">
+      <group delimiter=" ">
+        <text macro="author"/>
+        <text macro="date" prefix="(" suffix="),"/>
+      </group>
+      <group prefix=" " delimiter=", ">
+        <text macro="publication"/>
+        <text macro="access"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

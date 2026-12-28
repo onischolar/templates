@@ -36,10 +36,10 @@
     let n=if hd.numbering==none{[]}else{
       let counts=counter(heading).at(hd.location())
       let heads=query(heading.where(level:1)).filter(h=>h.numbering!=none)
-      if counts.len()>0 and heads.len()>0 and heads.first().body in ([引言],[引 言],[引　言]){
+      if hd.numbering=="1.1" and counts.len()>0 and heads.len()>0 and heads.first().body in ([引言],[引 言],[引　言]){
         counts.at(0)=calc.max(0,counts.first()-1)
       }
-      numbering("1.1",..counts)
+      numbering(hd.numbering,..counts)
     }
     block(width:100%,sticky:true,above:if hd.level==1{pitch}else{lead},below:lead,{
       set par(first-line-indent:0pt,leading:lead,spacing:lead)
@@ -100,7 +100,49 @@
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   s("body")
-  if has("appendix"){heading(numbering:none)[附录];s("appendix")}
+  if has("appendix"){{
+      let ap-content=s("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
   if not meta.is_blind and has("acknowledgements"){full([致谢：#s("acknowledgements")],where:left)}
   if has("bibliography"){
     block(width:100%,sticky:true,above:pitch,below:lead,text(font:zh-sans,size:8.83pt)[参考文献：])

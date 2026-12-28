@@ -112,6 +112,30 @@
         "en": "Ethics statement"
       },
       "description": "涉及伦理审批或知情同意时填写。"
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": {
+        "zh": "匿名稿使用的伦理审批及知情同意说明，不含作者识别信息。",
+        "en": "Ethics and consent for masked review, without author-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -129,7 +153,9 @@
       "corresponding",
       "funding_en",
       "corresponding_index",
-      "contributions"
+      "contributions",
+      "conflict",
+      "ethics"
     ],
     "privateSlots": [
       "acknowledgements"

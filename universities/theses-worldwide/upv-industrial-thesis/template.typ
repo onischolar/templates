@@ -254,4 +254,5 @@
     }
     s("appendix")
   }
+  if doctoral and ("executive-summary","budget","drawings","specification").any(has){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",[El resumen ejecutivo, el presupuesto, los planos y el pliego de condiciones no se incluyen en este formato de tesis doctoral. Seleccione el trabajo de grado o máster correspondiente para exportarlos.]))}
 }

@@ -273,6 +273,7 @@
       ns.slice(i+1).join()
     }else{heading(level:1)[Ek];a}
   }
+  if named and g("paper_approval",d:"false")!="true" and has("biography"){block(width:100%,above:6pt,below:6pt,[Öz geçmiş basılı/onaylı nüsha seçildiğinde yer alır. Bu nüsha için ilgili onay seçeneğini etkinleştirin.])}
   if named and g("paper_approval",d:"false")=="true" and has("biography"){
     next()
     align(center,special([ÖZGEÇMİŞ]))

@@ -164,14 +164,53 @@
     }
   }
   if use("appendix") != [] {
-    let num=calc.max(1,int(meta.at("appendix_number",default:1)))
-    back([附录#num]);clear()
-    let ann(n)=numbering("A-1",num,n)
-    set math.equation(numbering:n=>[(#ann(n))])
-    show figure.where(kind:image):set figure(numbering:ann)
-    show figure.where(kind:table):set figure(numbering:ann)
-    show heading:hd=>block(width:100%,above:7.5pt,below:7.5pt,sticky:true,text(font:zh-sans,size:14pt,hd.body))
-    use("appendix")
+    let first=calc.max(1,int(meta.at("appendix_number",default:1)))
+    let doc=use("appendix")
+    let nodes=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let group(n,head,marks,items,target:none)={
+      clear();marks.join()
+      {
+        show heading: hd=>{
+          next();[#metadata([附录 #n])<shiep-running>]
+          v(45pt);title([附录 #n])
+          if head!=none {v(15pt);title(head)}
+          v(30pt)
+        }
+        if head!=none{counter(heading).update(n - 1)}
+        let h=heading(level:1,numbering:if head==none{none}else{n=>[附录 #n]},supplement:[附录],outlined:true,if head==none{[附录 #n]}else{head})
+        if target==none{h}else{[#h#target]}
+      }
+      counter(heading).update((n,0))
+      set heading(numbering:(..xs)=>numbering("1.1",..xs.pos()),supplement:[节])
+      let ann(k)=numbering("A-1",n,k)
+      set math.equation(numbering:k=>[(#ann(k))])
+      show figure.where(kind:image):set figure(numbering:ann)
+      show figure.where(kind:table):set figure(numbering:ann)
+      show heading:hd=>context {
+        let l=hd.level
+        let prefix=if hd.numbering==none{[]}else{[#numbering(hd.numbering,..counter(heading).at(hd.location()))#h(1em)]}
+        block(width:100%,above:if l==2{15pt}else{7.5pt},below:if l==2{7.5pt}else{0pt},sticky:true,
+          pad(left:if l < 3{0pt}else{24pt},text(font:zh-sans,size:if l==2{15pt}else if l==3{14pt}else{12pt},weight:"bold",prefix+hd.body)))
+      }
+      items.join()
+    }
+    let head=none
+    let target=none
+    let marks=()
+    let items=()
+    let index=first
+    let separator(x)=x==[] or x==[ ] or repr(x.func()) in ("context","space","parbreak")
+    for e in nodes {
+      if e.func()==heading and e.at("depth",default:1)==1 {
+        let split=items.len()
+        while split>0 and separator(items.at(split - 1)) {split -= 1}
+        let tail=items.slice(split)
+        let data=items.slice(0,split)
+        if head!=none {group(index,head,marks,data,target:target);index += 1;items=()}else{items=data}
+        head=e.body;marks=tail;target=e.at("label",default:none)
+      }else{items.push(e)}
+    }
+    group(index,head,marks,items,target:target)
   }
   if not blind and use("acknowledgements") != [] {back([致谢]);use("acknowledgements")}
   if not blind and use("publications") != [] {back([攻读硕士学位期间取得的研究成果]);use("publications")}

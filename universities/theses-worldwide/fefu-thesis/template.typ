@@ -282,6 +282,7 @@
     if has(s("bib_manual")) and slots.at("bib_entries",default:()).len()==0{section(title,s("bib_manual"))}
     else if has(s("bibliography")){section(title,render-bib(s("bibliography"),size:14pt,leading:gap,hanging-indent:12.5mm))}
   }
+  if named and not referat and (has(s("abstract-cover-verso")) or has(s("publications"))){block(width:100%,above:6pt,below:6pt,[Оборот титульного листа и список работ относятся к автореферату кандидатской или докторской диссертации. Выберите режим автореферата.])}
   if referat{
     set heading(numbering:none)
     if named and has(s("abstract-cover-verso")){

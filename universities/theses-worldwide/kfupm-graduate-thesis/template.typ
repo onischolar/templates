@@ -12,7 +12,13 @@
   let title=meta.title
   let major=get("major")
   let month=get("degree_date")
-  let has-main=filled(s("body")) or filled(s("abstract")) or filled(s("abstract-ar")) or filled(s("bibliography")) or filled(s("appendix"))
+  let has-main= (
+    filled(s("body")) or filled(s("abstract")) or filled(s("abstract-ar")) or filled(s("bibliography")) or filled(s("appendix"))
+    or filled(s("funding"))
+    or filled(s("abbreviations"))
+    or filled(s("nomenclature"))
+    or (not meta.is_blind and (filled(s("dedication")) or filled(s("acknowledgements")) or filled(s("vita"))))
+  )
   let top-gap=27.6pt
   show:oni-academic-defaults.with(continued:(i,last)=>if i>0{block(width:100%,{align(end,[Continued]);v(4pt)})},repeat-caption:true)
   set document(title:if filled(title){title}else{"Graduate thesis"},author:if filled(candidate){(candidate,)}else{()})

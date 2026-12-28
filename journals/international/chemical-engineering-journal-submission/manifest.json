@@ -1,0 +1,115 @@
+{
+  "id": "chemical-engineering-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Chemical Engineering Journal 投稿稿",
+    "en": "Chemical Engineering Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《Chemical Engineering Journal》的研究论文投稿，默认连续行号和页码，并可独立导出亮点与补充材料。",
+    "en": "For Chemical Engineering Journal research manuscripts, with continuous line and page numbering and separate highlights and supplementary material exports."
+  },
+  "reference": {
+    "label": "Chemical Engineering Journal current Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/chemical-engineering-journal/publish/guide-for-authors"
+  },
+  "citationStyle": "chemical-engineering-journal",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Choose the main manuscript or a separate upload. Highlights: 3–5 bullets, each at most 85 characters.",
+      "options": [
+        "main",
+        "preview",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "captions"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author and full postal contact details."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": "Required for review; turn off only for a clean accessible reading copy."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

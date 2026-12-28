@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   show: oni-figures.with(translated:(image:[Figure],table:[Table]))
   let p(k)=meta.at(k,default:"")
@@ -26,10 +62,10 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:(top:22mm,bottom:20mm,left:25mm,right:23mm))
   set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:5.25pt,spacing:5.25pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:7.6pt,spacing:7.6pt,justify:true)
   let row(c,size:10.5pt,font:zh-serif,weight:"regular",style:"normal",where:left,above:0pt,below:0pt,indent:0pt,inset:0pt,leading:auto)=block(width:100%,above:above,below:below,inset:(left:inset,right:inset),{
     set text(font:font,size:size,weight:weight,style:style)
-    let gap=if leading==auto {size/2}else{leading}
+    let gap=if leading==auto {size*.725}else{leading}
     set par(first-line-indent:indent,leading:gap,spacing:gap,justify:where==left)
     align(where,c)
   })
@@ -64,7 +100,7 @@
   if signed and notes-fields.any(((key,title))=>has(p(key))) {
     let info=block(width:100%,{
       for (key,title) in notes-fields {
-        if has(p(key)) {row([\[#title\] #p(key)],size:7.5pt,leading:3.75pt)}
+        if has(p(key)) {row([\[#title\] #p(key)],size:7.5pt,leading:5.4pt)}
       }
     })
     context {
@@ -92,7 +128,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   set figure.caption(separator:h(2em))
   show figure.caption:set text(font:zh-serif,size:9pt)
-  show figure.caption:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
+  show figure.caption:set par(first-line-indent:0pt,leading:6.5pt,spacing:6.5pt)
   show figure.caption:set align(center)
   show figure.caption:it=>{
     show regex("(图|表|Table|Figure) [0-9]+"):set text(font:zh-strong,weight:"bold")
@@ -101,10 +137,10 @@
   show figure:set block(above:7.5pt,below:7.5pt)
   set table(stroke:(_,y)=>if y==0 {(top:1.5pt,bottom:0.75pt)},align:left+top)
   show table:set text(font:zh-serif,size:7.5pt)
-  show table:set par(first-line-indent:0pt,leading:3.75pt,justify:false)
+  show table:set par(first-line-indent:0pt,leading:4.5pt,justify:false)
   show table: it => align(center, block(breakable: true, stroke: (bottom: 1.5pt), it))
   show footnote.entry:set text(font:zh-serif,size:7.5pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:3.75pt,spacing:3.75pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:5.4pt,spacing:5.4pt)
   {
     show heading.where(level:1,numbering:"1.1.1"):h=>if h.body in ([引言],[Introduction],[绪论]) {
       heading(level:1,numbering:none,h.body)
@@ -117,13 +153,12 @@
     slot("acknowledgements")
   }
   if has(slot("appendix")) {
-    heading(numbering:none)[附录]
-    oni-run-in-headings(slot("appendix"),levels:(3,))
+    render-appendix(oni-run-in-headings(slot("appendix"),levels:(3,)))
   }
   if signed and has(p("contribution")) {row([作者贡献　#p("contribution")],font:zh-kai,above:15.75pt)}
   if signed and has(p("conflict")) {row([利益冲突　#p("conflict")],font:zh-kai,above:15.75pt)}
   if has(slot("bibliography")) or has(slot("bib_manual")) {
     row([\[参考文献\]],size:9pt,font:zh-strong,weight:"bold",above:13.5pt,below:13.5pt)
-    render-bib(slot("bibliography"),size:7.5pt,leading:3.75pt,hanging-indent:2em)
+    render-bib(slot("bibliography"),size:7.5pt,leading:5.4pt,hanging-indent:2em)
   }
 }

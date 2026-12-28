@@ -13,7 +13,7 @@
   "lang": "zh-CN",
   "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B0%B4%E7%A7%91%E5%AD%A6%E8%BF%9B%E5%B1%95/%E6%B0%B4%E7%A7%91%E5%AD%A6%E8%BF%9B%E5%B1%95.csl",
   "reference": {
-    "label": "编辑部现行论文排版Word（2026-03-02）及新版撰稿要求，2026年第2期原刊核对",
+    "label": "编辑部现行论文排版Word（2026-03-02）及新版撰稿要求",
     "url": "http://www.rmcjzz.cjw.cn/writing-requirement"
   },
   "slotOrder": [
@@ -41,7 +41,7 @@
         "zh": "基金项目",
         "en": "Funding"
       },
-      "description": "填写真实省部级及以上基金项目正式名称及编号。"
+      "description": "填写省部级及以上基金项目正式名称及编号。"
     },
     "author_bio": {
       "type": "string",
@@ -81,7 +81,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "分别填写各作者真实的研究、撰写或修改贡献。"
+      "description": "分别填写各作者研究、撰写或修改贡献。"
     },
     "contact": {
       "type": "string",
@@ -89,7 +89,7 @@
         "zh": "联系方式",
         "en": "Contact information"
       },
-      "description": "填写实际通信地址、电话、邮编和电子邮箱。"
+      "description": "填写通信地址、电话、邮编和电子邮箱。"
     },
     "clc": {
       "type": "string",
@@ -97,7 +97,7 @@
         "zh": "中图分类号",
         "en": "CLC number"
       },
-      "description": "填写论文适用的真实中图分类号。",
+      "description": "填写论文适用的中图分类号。",
       "setup": false
     },
     "received": {
@@ -106,7 +106,7 @@
         "zh": "收稿日期",
         "en": "Received date"
       },
-      "description": "编辑部确认后填写真实收稿日期。"
+      "description": "编辑部确认后填写收稿日期。"
     },
     "revised": {
       "type": "string",
@@ -114,7 +114,7 @@
         "zh": "修订日期",
         "en": "Revised date"
       },
-      "description": "编辑部确认后填写真实修订日期。"
+      "description": "编辑部确认后填写修订日期。"
     },
     "doi": {
       "type": "string",
@@ -130,7 +130,7 @@
         "zh": "利益冲突",
         "en": "Competing interests"
       },
-      "description": "填写论文真实利益冲突声明；未要求随稿印出时留空。"
+      "description": "填写论文利益冲突声明；未要求随稿印出时留空。"
     },
     "accepted": {
       "type": "string",
@@ -138,7 +138,7 @@
         "zh": "接受日期",
         "en": "Acceptance date"
       },
-      "description": "由编辑部确认后填写真实接受日期。"
+      "description": "由编辑部确认后填写接受日期。"
     },
     "document_code": {
       "type": "string",
@@ -147,6 +147,18 @@
         "en": "Document code"
       },
       "description": "如已确定，填写文献标识码。"
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
     }
   },
   "review": {
@@ -158,7 +170,8 @@
       "contact",
       "received",
       "revised",
-      "accepted"
+      "accepted",
+      "conflict"
     ]
   }
 }

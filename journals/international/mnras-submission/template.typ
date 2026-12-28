@@ -1,7 +1,26 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("data-availability", "data-availability-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
+  let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=number-text(title)).dedup()
+  let alt-line(values)=block(width:100%,above:4pt,align(left,[*Alt text:* #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
+  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+    oni-figure-layout((..p,note:none,footnotes:none))
+    alt-line(meaningful-alt(p.body,p.title))
+    if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+    p.footnotes
+  }
   show: oni-academic-defaults
+  show: oni-figures.with(layout:alt-layout)
   let s(k) = slots.at(k,default:[])
   let g(k,d:"") = meta.at(k,default:d)
   let has(x) = x not in (none,"",[],[ ])

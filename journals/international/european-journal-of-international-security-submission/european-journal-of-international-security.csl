@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" and="text" page-range-format="minimal" demote-non-dropping-particle="sort-only" default-locale="en-GB">
+  <info>
+    <title>European Journal of International Security (OniScholar current author guidelines)</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-international-security-submission/european-journal-of-international-security.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-international-security-submission/european-journal-of-international-security.csl" rel="self"/>
+    <link href="http://www.zotero.org/styles/urban-studies" rel="template"/>
+    <author>
+      <name>Patrick O'Brien</name>
+      <email>obrienpat86@gmail.com</email>
+    </author>
+    <category citation-format="note"/>
+    <category field="political_science"/>
+    <issn>0260-2105</issn>
+    <eissn>1469-9044</eissn>
+    <updated>2022-10-24T16:26:57+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  <link href="https://www.cambridge.org/core/journals/european-journal-of-international-security/information/author-instructions/preparing-your-materials" rel="documentation"/></info>
+  <locale>
+    <terms>
+      <term name="editor" form="short">
+        <single>ed.</single>
+        <multiple>eds</multiple>
+      </term>
+      <term name="chapter" form="short">ch.</term>
+    </terms>
+  </locale>
+  <macro name="editor-translator">
+    <choose>
+      <if type="chapter paper-conference" match="any">
+        <text term="in" suffix=" "/>
+        <names variable="editor translator" delimiter=", ">
+          <name and="text"/>
+          <label form="short" prefix=" (" suffix=")"/>
+        </names>
+      </if>
+      <else>
+        <names variable="editor translator" delimiter=", ">
+          <label form="short" suffix=" "/>
+          <name and="text"/>
+        </names>
+      </else>
+    </choose>
+  </macro>
+  <macro name="author">
+    <names variable="author">
+      <name form="long" and="text"/>
+      <label form="short" prefix=" (" suffix=")"/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper broadcast interview manuscript map patent personal_communication song speech thesis webpage" match="any">
+            <text variable="container-title"/>
+          </if>
+        </choose>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <choose>
+          <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+            <text variable="title" form="short"/>
+          </if>
+          <else>
+            <text variable="title" form="short" quotes="true"/>
+          </else>
+        </choose>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="access">
+    <group>
+      <text term="accessed" suffix=" "/>
+      <date variable="accessed">
+        <date-part name="day" suffix=" "/>
+        <date-part name="month" suffix=" "/>
+        <date-part name="year"/>
+      </date>
+    </group>
+  </macro>
+  <macro name="title">
+    <choose>
+      <if type="book" match="any">
+        <text variable="title" strip-periods="false" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="title" quotes="true"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=", " prefix="(" suffix=")">
+      <group delimiter=": ">
+        <text variable="publisher-place"/><text variable="publisher"/>
+      </group>
+      <date variable="issued">
+        <date-part name="year"/>
+      </date>
+    </group>
+  </macro>
+  <macro name="locator-or-page">
+    <choose>
+      <if variable="locator" match="any">
+        <group delimiter=" ">
+          <label variable="locator" form="short"/>
+          <text variable="locator"/>
+        </group>
+      </if>
+      <else>
+        <group delimiter=" ">
+          <label variable="page" form="short"/>
+          <text variable="page"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <citation et-al-min="6" et-al-use-first="1" et-al-subsequent-min="3" et-al-subsequent-use-first="1" disambiguate-add-year-suffix="true" disambiguate-add-names="true" disambiguate-add-givenname="true" collapse="year">
+    <sort>
+      <key macro="author"/>
+      <key variable="issued"/>
+    </sort>
+    <layout delimiter="; " suffix=".">
+      <choose>
+        <if match="any" position="subsequent">
+          <group delimiter=", ">
+            <group delimiter=", ">
+              <text macro="author-short"/>
+              <choose><if type="book"><text variable="title" form="short" font-style="italic"/></if><else><text variable="title" form="short" quotes="true"/></else></choose></group>
+            <group delimiter=" ">
+              <label variable="locator" form="short"/>
+              <text variable="locator"/>
+            </group>
+          </group>
+        </if>
+        <else>
+          <text macro="author" suffix=", "/>
+          <choose>
+            <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+              <group>
+                <text macro="title" prefix=" "/>
+                <text macro="editor-translator" prefix=" "/>
+              </group>
+              <text macro="publisher" prefix=" "/>
+              <text macro="locator-or-page" prefix=", "/>
+            </if>
+            <else-if type="chapter paper-conference" match="any">
+              <group delimiter=", ">
+                <group delimiter=" ">
+                  <group delimiter=", " prefix=" ">
+                    <text macro="title" quotes="true"/>
+                    <text macro="editor-translator"/>
+                    <text variable="container-title" font-style="italic"/>
+                  </group>
+                  <text macro="publisher"/>
+                </group>
+                <text macro="locator-or-page"/>
+              </group>
+            </else-if>
+            <else-if type="webpage post-weblog" match="any">
+              <group delimiter=", ">
+                <text variable="title" quotes="true"/>
+                <text variable="publisher"/>
+                <group delimiter=" ">
+                  <group delimiter=": ">
+                    <text term="available at"/>
+                    <text variable="URL" prefix="{" suffix="}"/>
+                  </group>
+                  <text prefix=" " macro="access"/>
+                </group>
+              </group>
+            </else-if>
+            <else>
+              <group delimiter=" ">
+                <group suffix=",">
+                  <text macro="title" prefix=" "/>
+                  <text macro="editor-translator" prefix=" "/>
+                </group>
+                <group delimiter=", ">
+                  <group delimiter=" "><text variable="container-title" font-style="italic"/>
+                  <group delimiter=" ">
+                    <group delimiter=":">
+                      <text variable="volume"/>
+                      <text variable="issue"/>
+                    </group>
+                    <date date-parts="year" form="text" variable="issued" prefix=" (" suffix=")"/>
+                  </group>
+                  </group><group delimiter=" "><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group><group prefix="(" suffix=")" delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></group>
+              </group>
+            </else>
+          </choose>
+        </else>
+      </choose>
+    </layout>
+  </citation>
+</style>

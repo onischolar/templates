@@ -30,8 +30,8 @@
       ],
       "optionLabels": {
         "manuscript": {
-          "zh": "匿名正文",
-          "en": "Anonymous main document"
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         },
         "title": {
           "zh": "具名标题页",
@@ -42,7 +42,10 @@
           "en": "Separate Web Appendix"
         }
       },
-      "description": "Write the Web Appendix in a separate manuscript and choose Web Appendix.",
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
       "setup": true
     },
     "policy_contribution": {
@@ -68,6 +71,14 @@
         "en": "Accepted web appendix"
       },
       "default": false
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "If applicable: registry name, URL and registration number."
     }
   },
   "slotOrder": [
@@ -81,7 +92,9 @@
     "data-availability",
     "body",
     "bibliography",
-    "appendix"
+    "appendix",
+    "author-contributions",
+    "consent-publication"
   ],
   "review": {
     "privateSlots": [
@@ -91,7 +104,9 @@
       "consent",
       "conflicts",
       "funding",
-      "data-availability"
+      "data-availability",
+      "author-contributions",
+      "consent-publication"
     ]
   },
   "requires": "0.18.4",

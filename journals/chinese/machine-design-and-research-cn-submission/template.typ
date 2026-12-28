@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults.with(continued:(i,last)=>if i==0 {none}else{block({[（续）];v(4pt)})},repeat-caption:true)
   let has(v)=v not in (none,"",[])
   let m(k)=meta.at(k,default:"")
@@ -50,11 +86,15 @@
     if has(s("abstract")){front-row([#text(font:zh-sans)[摘　要：]#s("abstract")],face:zh-fangsong)}
     if meta.keywords_list.len()>0{front-row([关键词：#meta.keywords_list.join("；")],face:zh-sans)}
     if has(m("clc")) or has(m("document_code")){front-row([#if has(m("clc")){[中图分类号：#m("clc")];h(2em)}#if has(m("document_code")){[文献标识码：#m("document_code")] }])}
-    if has(m("title_en")){front-row(m("title_en"),face:latin-serif,size:14pt,pos:center,space:5pt)}
-    if has(person(en:true)){front-row(person(en:true),face:latin-serif,pos:center)}
-    if has(address(en:true)){front-row([(#address(en:true))],face:latin-serif,pos:center)}
-    if has(s("abstract-en")){front-row([#strong[Abstract:] #s("abstract-en")],face:latin-serif)}
-    if meta.keywords_en_list.len()>0{front-row([#strong[Key words:] #meta.keywords_en_list.join("; ")],face:latin-serif)}
+    let has-english-content = (has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0
+      or meta.authors.any(a => has(a.at("name_en", default: "")) or a.affiliation_list.any(u => has(u.at("name_en", default: "")))))
+    if has-english-content {
+      if has(m("title_en")){front-row(m("title_en"),face:latin-serif,size:14pt,pos:center,space:5pt)}
+      if has(person(en:true)){front-row(person(en:true),face:latin-serif,pos:center)}
+      if has(address(en:true)){front-row([(#address(en:true))],face:latin-serif,pos:center)}
+      if has(s("abstract-en")){front-row([#strong[Abstract:] #s("abstract-en")],face:latin-serif)}
+      if meta.keywords_en_list.len()>0{front-row([#strong[Key words:] #meta.keywords_en_list.join("; ")],face:latin-serif)}
+    }
   })
   context {
     if measure(front,width:172mm).height < 190mm {place(top,scope:"parent",float:true,clearance:8pt,front)}
@@ -111,7 +151,7 @@
   show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
   set math.equation(numbering:"(1)",supplement:[式])
   body
-  if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if has(s("appendix")){render-appendix(s("appendix"))}
   if people.len()>0 and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
   let refs=if has(s("bibliography")){s("bibliography")}else{s("bib_manual")}
   if has(refs){

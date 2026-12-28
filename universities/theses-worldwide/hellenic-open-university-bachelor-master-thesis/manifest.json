@@ -1,0 +1,142 @@
+{
+  "id": "hellenic-open-university-bachelor-master-thesis",
+  "lang": "el-GR",
+  "requires": "0.19.0",
+  "class": "thesis",
+  "category": "thesis",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "希腊开放大学学士与硕士学位论文",
+    "en": "Hellenic Open University Undergraduate Thesis / Master’s Dissertation"
+  },
+  "description": {
+    "zh": "适用于希腊开放大学本科与硕士学位论文（希腊文、英文）。OniScholar 社区模板。",
+    "en": "For undergraduate and master’s theses at the Hellenic Open University in Greek or English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Thesis formatting specifications, May 2019",
+    "url": "https://eeyem.eap.gr/services/guides/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Επιλέξτε πτυχιακή ή διπλωματική εργασία.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "default": "master"
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Σχολή, π.χ. Σχολή Θετικών Επιστημών και Τεχνολογίας.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Τίτλος προγράμματος σπουδών.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Όνομα και επώνυμο επιβλέποντα.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会",
+        "en": "Committee"
+      },
+      "description": "Ονόματα και ιδρύματα μελών της επιτροπής, ένα ανά γραμμή.",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English author name"
+      },
+      "description": "Name in English for the second abstract.",
+      "setup": false
+    },
+    "author_el": {
+      "type": "string",
+      "label": {
+        "zh": "希腊文姓名",
+        "en": "Greek author name"
+      },
+      "description": "Όνομα στα ελληνικά για τη δεύτερη περίληψη.",
+      "setup": false
+    },
+    "title_el": {
+      "type": "string",
+      "label": {
+        "zh": "希腊文题名",
+        "en": "Greek title"
+      },
+      "description": "Τίτλος της εργασίας στα ελληνικά.",
+      "setup": false
+    },
+    "keywords_el": {
+      "type": "string",
+      "label": {
+        "zh": "希腊文关键词",
+        "en": "Greek keywords"
+      },
+      "description": "Λέξεις-κλειδιά στα ελληνικά, χωρισμένες με κόμμα.",
+      "setup": false
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Μήνας και έτος, π.χ. Ιούνιος 2026.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abstract-el",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "committee",
+      "author_en",
+      "author_el"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

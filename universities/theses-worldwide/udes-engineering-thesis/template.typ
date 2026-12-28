@@ -157,6 +157,7 @@
     if has("ai-documentation") { part([Erklärung zur Verwendung von KI-Tools], s("ai-documentation")) }
     else if g("ai_use") == "none" { part([Erklärung zur Verwendung von KI-Tools], [Bei der Anfertigung der vorliegenden Arbeit wurden keine KI-Tools verwendet.]) }
   }
+  if not doctoral and named and (has("publications") or has("contribution") or has("biography")){block(width:100%,above:6pt,below:6pt,[Publikationsverzeichnis, Eigenanteilserklärung und Lebenslauf gehören zur Promotionsfassung. Wählen Sie die Dissertation, falls zutreffend.])}
   if doctoral and named {
     if has("ai-documentation") { part([Dokumentation verwendeter KI-Hilfsmittel],s("ai-documentation")) }
     if has("publications") { part([Publikationsverzeichnis], s("publications")) }

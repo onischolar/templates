@@ -1,0 +1,156 @@
+{
+  "id": "precision-engineering-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《精密工程》学术论文投稿稿",
+    "en": "Precision Engineering Manuscript"
+  },
+  "description": {
+    "zh": "适用于国际精密工程与纳米技术学会联合期刊 Precision Engineering 的论文投稿稿。",
+    "en": "Manuscript format for research and review articles submitted to Precision Engineering."
+  },
+  "reference": {
+    "label": "Precision Engineering Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/precision-engineering/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/precision-engineering-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Use Tables and Figure captions sections for end matter; select separate files for highlights, graphical abstract and supplement.",
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Name, full postal address, telephone, fax and email of the corresponding author."
+    },
+    "corresponding_mark": {
+      "type": "boolean",
+      "label": {
+        "zh": "通讯作者星号",
+        "en": "Corresponding author asterisk"
+      },
+      "description": "Mark the corresponding author with an asterisk.",
+      "default": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "简短题名",
+        "en": "Short title"
+      },
+      "description": "Abbreviated article title, fewer than 40 characters.",
+      "default": "",
+      "setup": false
+    },
+    "body_font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "options": [
+        "12",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        },
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        }
+      },
+      "default": "12",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "nomenclature"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

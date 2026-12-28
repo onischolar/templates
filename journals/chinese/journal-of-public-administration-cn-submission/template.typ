@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   set footnote(numbering: page-footnotes("①"))
   let has(x) = x not in (none, "", [], [ ])
@@ -112,8 +148,7 @@
   set math.equation(numbering: "(1)", supplement: [式], number-align: right)
   if has(slot("body")) { oni-run-in-headings(slot("body"), levels: (4, 5)) }
   if has(slot("appendix")) {
-    heading(numbering: none)[附录]
-    oni-run-in-headings(slot("appendix"), levels: (4, 5))
+    render-appendix(oni-run-in-headings(slot("appendix"), levels: (4, 5)))
   }
   if named and has(slot("acknowledgements")) { field([致谢：], slot("acknowledgements")) }
   let refs = slots.at("bib_entries", default: ())

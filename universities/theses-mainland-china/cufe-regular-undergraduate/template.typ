@@ -141,8 +141,15 @@
   }
   if "appendix" in slots{
     new();let n=0
+    counter(heading).update(0)
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    set heading(numbering:"A.1")
+    set figure(numbering:k=>numbering("A1",calc.max(1,counter(heading).get().first()),k))
+    set math.equation(numbering:k=>[(#numbering("A1",calc.max(1,counter(heading).get().first()),k))])
     let xs=nodes(slots.appendix)
-    if not xs.any(root){heading([附录一],numbering:none)}
+    if not xs.any(root){heading([附录 A],numbering:none);counter(heading).update(1)}
     let first=xs.position(root)
     for (idx,x) in xs.enumerate(){
       if first!=none and idx < first{continue}
@@ -150,9 +157,15 @@
         if n>0{new()}
         let prefix=if idx==first{xs.slice(0,idx)}else{()}
 
-        n+=1;let h=heading([附录#numbering("一",n)：#x.body],numbering:none)
+        n+=1
+        counter(heading).update(n - 1)
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let h=heading(x.body,numbering:k=>[附录 #numbering("A",k)：],supplement:[节])
         let tag=x.at("label",default:none)
-        if tag==none{h}else{[#h#tag]};prefix.join()
+        if tag==none{h}else{[#h#tag]}
+        counter(heading).update((n,0));prefix.join()
       }else{x}
     }
   }

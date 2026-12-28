@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="minimal">
+  <info>
+    <title>Clinical and Experimental Otorhinolaryngology</title>
+    <id>https://onischolar.com/styles/clinical-and-experimental-otorhinolaryngology-submission</id>
+    <link href="https://onischolar.com/styles/clinical-and-experimental-otorhinolaryngology-submission" rel="self"/>
+    <link href="https://www.e-ceo.org/file/CEO_Information_for_Authors.pdf#page=1" rel="documentation"/>
+    <author><name>OniScholar Community</name></author>
+    <category citation-format="numeric"/><category field="medicine"/>
+    <updated>2026-12-27T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0</rights>
+  </info>
+  <locale><terms><term name="page-range-delimiter">-</term><term name="month-01" form="short">Jan</term><term name="month-02" form="short">Feb</term><term name="month-03" form="short">Mar</term><term name="month-04" form="short">Apr</term><term name="month-05" form="short">May</term><term name="month-06" form="short">Jun</term><term name="month-07" form="short">Jul</term><term name="month-08" form="short">Aug</term><term name="month-09" form="short">Sep</term><term name="month-10" form="short">Oct</term><term name="month-11" form="short">Nov</term><term name="month-12" form="short">Dec</term></terms></locale>
+  <macro name="author"><names variable="author"><name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", " delimiter-precedes-et-al="always"/><substitute><names variable="editor"/></substitute></names></macro>
+  <macro name="editor"><names variable="editor"><name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", "/><label prefix=", " suffix="."/></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="edition"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></if><else><text variable="edition"/></else></choose></macro>
+  <macro name="publication"><group delimiter="; "><text variable="publisher"/><text macro="year"/></group></macro>
+  <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=","><text variable="citation-number"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></layout></citation>
+  <bibliography et-al-min="7" et-al-use-first="6" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". "/>
+      <group delimiter=". ">
+        <text macro="author"/>
+        <group><text variable="title"/><choose><if type="webpage post post-weblog" match="any"><text value=" [Internet]"/></if></choose></group>
+        <choose>
+          <if type="article-journal">
+            <group><text variable="container-title" form="short"/><group prefix=". " delimiter=";"><date variable="issued" delimiter=" "><date-part name="year"/><date-part name="month" form="short" strip-periods="true"/></date><group delimiter=":"><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group></group></group>
+            <choose><if variable="status"><group prefix=". " delimiter=". "><text variable="status"/><text variable="DOI" prefix="https://doi.org/"/></group></if></choose>
+          </if>
+          <else-if type="chapter paper-conference" match="any">
+            <group delimiter=". ">
+              <group prefix="In: " delimiter=" "><text macro="editor"/><text variable="container-title"/></group>
+              <text macro="edition"/><group delimiter=". "><text macro="publication"/><text variable="page" prefix="p. "/></group>
+            </group>
+          </else-if>
+          <else-if type="webpage post post-weblog" match="any">
+            <group delimiter=". "><group delimiter=" "><text macro="publication"/><group prefix="[" suffix="]" delimiter=" "><text value="cited"/><date variable="accessed" delimiter=" "><date-part name="year"/><date-part name="month" form="short" strip-periods="true"/><date-part name="day"/></date></group></group><text variable="URL" prefix="Available from: "/></group>
+          </else-if>
+          <else><group delimiter=". "><text macro="edition"/><text macro="publication"/></group></else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>

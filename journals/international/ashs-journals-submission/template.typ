@@ -65,6 +65,13 @@
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
     part("supporting-information", "Supporting information")
     part("appendix", "Appendix")
+    if (has("supporting-information") or has("appendix")) and has("bibliography") {
+      heading(numbering: none)[References Cited]
+      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
+    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
+      heading(numbering: none)[References Cited]
+      slot("bib_manual")
+    }
   } else if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {

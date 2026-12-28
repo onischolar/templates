@@ -106,8 +106,15 @@
   show heading.where(level: 2): set block(sticky: true, above: lead, below: lead)
   show heading.where(level: 3): set block(sticky: true, above: lead, below: lead)
   let h0(t) = heading(level: 1, numbering: none, t)
-  let zh-abs = if en { s("abstract-zh") } else { s("abstract") }
-  let en-abs = if en { s("abstract") } else { s("abstract-en") }
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zh-abs = if en { s("abstract-zh") } else { merge-primary("abstract-zh") }
+  let en-abs = if en { merge-primary("abstract-en") } else { s("abstract-en") }
   if zh-abs not in (none, []) {
     h0(zh([中文摘要]))
     { set par(first-line-indent: 0pt); zh(zh-abs) }

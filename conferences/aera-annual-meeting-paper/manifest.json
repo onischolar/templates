@@ -1,18 +1,19 @@
 {
   "id": "aera-annual-meeting-paper",
   "name": {
-    "zh": "AERA 年会论文",
-    "en": "AERA Annual Meeting Paper"
+    "zh": "美国教育研究协会 AERA 年会论文",
+    "en": "American Educational Research Association (AERA) Annual Meeting Paper"
   },
   "description": {
-    "zh": "适用于 AERA 年会匿名叙述式投稿稿和独立短摘要。",
-    "en": "For the AERA Annual Meeting anonymous narrative paper and separate short abstract."
+    "zh": "适用于美国教育研究协会 AERA 年会匿名叙事论文及录用全文。",
+    "en": "For AERA Annual Meeting anonymous narrative papers and accepted final papers."
   },
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "apa",
+  "requires": "0.18.20",
   "reference": {
-    "label": "AERA 2027 Annual Meeting Call for Submissions, updated July 9 2026",
+    "label": "2027 AERA Annual Meeting Call for Submissions",
     "url": "https://www.aera.net/Portals/38/2027%20AM%20Call%20for%20Submissions_updated_7_9.pdf"
   },
   "params": {
@@ -22,34 +23,68 @@
         "zh": "导出部分",
         "en": "Export part"
       },
+      "description": "Review paper: up to 2,000 words; abstract: up to 120 words. Session summaries: 500 words each. No fixed citation style.",
+      "setup": true,
       "default": "manuscript",
       "options": [
         "manuscript",
-        "abstract"
+        "abstract",
+        "complete",
+        "final",
+        "session"
       ],
       "optionLabels": {
-        "manuscript": {
-          "zh": "匿名论文",
-          "en": "Anonymous paper"
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
         },
         "abstract": {
-          "zh": "独立摘要",
-          "en": "Separate abstract"
+          "zh": "独立摘要（系统填写）",
+          "en": "Abstract for submission portal"
+        },
+        "final": {
+          "zh": "录用全文",
+          "en": "Accepted full paper"
+        },
+        "session": {
+          "zh": "专题会议汇总稿",
+          "en": "Session summaries"
+        },
+        "manuscript": {
+          "zh": "评审论文（摘要另填）",
+          "en": "Review paper"
         }
-      },
-      "description": "Paper upload: 2,000 words; separate abstract field: 120 words.",
-      "setup": true
+      }
     }
   },
   "slotOrder": [
     "abstract",
     "body",
     "appendix",
-    "bibliography"
+    "bibliography",
+    "objectives",
+    "framework",
+    "methods",
+    "evidence",
+    "results",
+    "significance",
+    "tables",
+    "figures",
+    "session-overview",
+    "session-structure",
+    "presentation-summaries",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions"
   ],
   "review": {
-    "privateSlots": []
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts"
+    ]
   },
-  "requires": "0.18.20",
   "class": "article"
 }

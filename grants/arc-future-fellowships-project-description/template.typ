@@ -40,4 +40,32 @@
     let part=if mode=="support"{"support-letter"}else if mode=="rope"{"rope"}else if mode=="budget"{"budget"}else{"contributions"}
     if has(s(part)){s(part)}else if has(s("body")){s("body")}else if has(m("title")){m("title")}
   }
+  if (mode!="support" and not meta.at("is_blind",default:false)) and ("support-letter",).any(k=>slots.at(k,default:none) not in (none, "", [], [ ], ())) {
+    let lang=meta.at("lang",default:"en")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant") { "機構支援信須獨立提交C2，請選擇“機構支援信 C2”匯出。" }
+      else if meta.at("lang_code",default:"en")=="zh" { "机构支持信须独立提交C2，请选择“机构支持信 C2”导出。" }
+      else { "The support letter is a separate C2 attachment. Select “Support letter draft (C2)” to export it." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (mode!="rope" and not meta.at("is_blind",default:false)) and ("rope",).any(k=>slots.at(k,default:none) not in (none, "", [], [ ], ())) {
+    let lang=meta.at("lang",default:"en")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant") { "研究影響陳述屬於B8獨立部分，請選擇“研究影響 B8”匯出。" }
+      else if meta.at("lang_code",default:"en")=="zh" { "研究影响陈述属于B8独立部分，请选择“研究影响 B8”导出。" }
+      else { "The ROPE statement is a separate B8 component. Select “ROPE statement (B8)” to export it." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (mode!="budget") and ("budget",).any(k=>slots.at(k,default:none) not in (none, "", [], [ ], ())) {
+    let lang=meta.at("lang",default:"en")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant") { "經費說明屬於D2獨立部分，請選擇“經費說明 D2”匯出。" }
+      else if meta.at("lang_code",default:"en")=="zh" { "经费说明属于D2独立部分，请选择“经费说明 D2”导出。" }
+      else { "The budget justification is a separate D2 component. Select “Budget Justification (D2)” to export it." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (mode!="contributions") and ("contributions",).any(k=>slots.at(k,default:none) not in (none, "", [], [ ], ())) {
+    let lang=meta.at("lang",default:"en")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant") { "其他投入屬於D3獨立部分，請選擇“其他投入 D3”匯出。" }
+      else if meta.at("lang_code",default:"en")=="zh" { "其他投入属于D3独立部分，请选择“其他投入 D3”导出。" }
+      else { "Non-ARC contributions are a separate D3 component. Select “Non-ARC Contributions (D3)” to export them." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

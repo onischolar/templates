@@ -16,7 +16,12 @@
   let body=seq(slots.body)
   let real=body.any(x=>x!=none and (x.func() in (heading,figure,math.equation,list,enum) or (x.func()==text and x.text.match(regex("\\S"))!=none)))
   let heads=body.any(x=>x!=none and x.func()==heading)
-  let full=real or has("abstract") or has("abstract-en") or has("abstract-zh")
+  let full= (
+    real or has("abstract") or has("abstract-en") or has("abstract-zh")
+    or has("bibliography")
+    or has("appendix")
+    or (not meta.is_blind and (has("acknowledgements")))
+  )
   let face=if en{latin-serif}else if g("main_font")=="kai"{zh-kai}else{zh-serif}
   let wm=if has("watermark"){
     align(center+horizon,{
@@ -97,8 +102,15 @@
       [#metadata(none)<ntpu-front-tail>]
       pagebreak(weak:true)
     }
-    let zh-abs=if en{s("abstract-zh")}else{s("abstract")}
-    let en-abs=if en{s("abstract")}else{s("abstract-en")}
+    let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zh-abs=if en{s("abstract-zh")}else{merge-primary("abstract-zh")}
+    let en-abs=if en{merge-primary("abstract-en")}else{s("abstract-en")}
     if zh-abs not in (none,[]){
       set page(margin:(x:12mm,top:18mm,bottom:25mm))
       {

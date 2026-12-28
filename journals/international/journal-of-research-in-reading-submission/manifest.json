@@ -1,0 +1,150 @@
+{
+  "id": "journal-of-research-in-reading-submission",
+  "name": {
+    "zh": "阅读研究期刊投稿稿",
+    "en": "Journal of Research in Reading Submission"
+  },
+  "description": {
+    "zh": "适用于《阅读研究期刊》研究论文的匿名投稿稿、具名题名页及独立补充文件。",
+    "en": "For Journal of Research in Reading anonymised research manuscripts, named title pages and separate supplementary files."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Research in Reading Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14679817/homepage/forauthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "选择投稿主稿或单独提交文件。匿名审稿由软件开关控制。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "formatted"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "formatted": {
+          "zh": "图表后置投稿稿",
+          "en": "Manuscript with deferred illustrations"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": "Short title for the running head."
+    },
+    "abstract_background": {
+      "type": "string",
+      "label": {
+        "zh": "背景",
+        "en": "Background"
+      },
+      "default": "",
+      "description": "Background for the structured abstract."
+    },
+    "abstract_methods": {
+      "type": "string",
+      "label": {
+        "zh": "方法",
+        "en": "Methods"
+      },
+      "default": "",
+      "description": "Methods for the structured abstract."
+    },
+    "abstract_results": {
+      "type": "string",
+      "label": {
+        "zh": "结果",
+        "en": "Results"
+      },
+      "default": "",
+      "description": "Results for the structured abstract."
+    },
+    "abstract_conclusions": {
+      "type": "string",
+      "label": {
+        "zh": "结论",
+        "en": "Conclusions"
+      },
+      "default": "",
+      "description": "Conclusions for the structured abstract."
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "缩略语",
+        "en": "Abbreviations"
+      },
+      "default": "",
+      "description": "Abbreviations for the structured abstract."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "implications-known",
+    "implications-adds",
+    "implications-practice",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "acknowledgements",
+    "author-note",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions"
+    ]
+  }
+}

@@ -107,13 +107,13 @@
   if has(s("abstract")){
     heading(level:1,numbering:none,[RESUMEN])
     s("abstract")
-    if has(meta.at("keywords",default:())){[ *Palabras clave:* #meta.keywords]}
+    if has(meta.at("keywords",default:())){parbreak();[*Palabras clave:* #meta.keywords]}
   }
   if has(s("abstract-en")){
     section([ABSTRACT],{
       s("abstract-en")
       let kw=meta.at("keywords_en",default:())
-      if has(kw){[*Keywords:* #kw]}
+      if has(kw){parbreak();[*Keywords:* #kw]}
     })
   }
   next()

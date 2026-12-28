@@ -40,6 +40,7 @@
   let field(label,value)=if has(value){block(width:100%,[#strong(label) #value])}
   if has(m("title")) or authors.len()>0{
     if has(m("title")){block(width:100%,below:15.6pt,strong(m("title")))}
+    field("Article type:",m("article_type"))
     if not blind{
       if authors.len()>0{
         block(width:100%,below:15.6pt,authors.enumerate().map(((i,a))=>{

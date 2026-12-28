@@ -36,6 +36,16 @@
   ]
 }
 
+// A bare appendix still needs a semantic title. Its visible label is already the numbering.
+#let oni-bare-app-cn = [附录#metadata("oni-bare-appendix")]
+#let oni-bare-app-en = [Appendix#metadata("oni-bare-appendix")]
+#let oni-is-bare-app(body) = body == oni-bare-app-cn or body == oni-bare-app-en
+#let oni-app-visible(body) = if oni-is-bare-app(body) { [] } else { body }
+#let oni-app-outline(it) = if it.element.func() == heading and oni-is-bare-app(it.element.body) {
+  show link: set text(fill: black)
+  link(it.element.location(), it.indented(it.prefix(), [#text(" ")#box(width:1fr,it.fill) #text("\u{2060}")#it.page()]))
+} else { it }
+#let oni-app-label(it, gap: 0pt) = { context numbering(it.numbering, ..counter(heading).at(it.location())); if gap > 0pt { v(gap) } }
 #let oni-template(meta: (:), slots: (:)) = {
   let title = meta.at("title", default: "")
   let title-en = meta.at("title_en", default: "")
@@ -144,12 +154,13 @@
   show heading.where(level: 1): set text(font: zh-sans, size: h1-size, weight: "regular")
   show heading.where(level: 1): set block(above: 0.6 * pitch, below: 1.4 * pitch)
   show outline.entry.where(level: 1): set text(font: zh-sans)
+  show outline.entry: oni-app-outline
 
   let cover-margin = 32mm
   let cover-measure = 210mm - 2 * cover-margin
   set page(paper: "a4")
   if not blind and meta.at("cover_pdf", default: "") != "" {
-    oni-embed-pdf-pages(meta.cover_pdf, pages: meta.at("cover_pages", default: (1,)))
+    oni-embed-pdf-pages(meta.cover_pdf, pages: range(1,calc.max(1,calc.floor(meta.at("cover_pages", default: 1)))+1))
   } else {
     page(margin: (x: cover-margin, top: 3cm, bottom: 3cm), numbering: none, header: none, footer: none)[
       #set par(first-line-indent: 0pt, justify: false, leading: 0.55em, linebreaks: "optimized")
@@ -185,7 +196,7 @@
     ]
   }
   if not blind and meta.at("statement_pdf", default: "") != "" {
-    oni-embed-pdf-pages(meta.statement_pdf, pages: meta.at("statement_pages", default: (1,)))
+    oni-embed-pdf-pages(meta.statement_pdf, pages: range(1,calc.max(1,calc.floor(meta.at("statement_pages", default: 1)))+1))
   }
 
   let blank-page(p)=twoside and query(<gb-thesis-tail>).any(q=>q.location().page()==p - 1) and query(<gb-thesis-start>).any(q=>q.location().page()==p + 1) and not query(<gb-thesis-start>).any(q=>q.location().page()==p)
@@ -258,7 +269,7 @@
     let p = here().page()
     if blank-page(p) {return}
     let chapters = query(heading.where(level: 1, outlined: true)).filter(h => h.location().page() <= p)
-    if chapters.len() > 0 { align(center, text(size: small-size, chapters.last().body)) }
+    if chapters.len() > 0 { align(center, text(size: small-size, oni-app-visible(chapters.last().body))) }
   })
   counter(page).update(1)
   oni-chapter-numbering(chapter-break: chapter-break, slots.at("body", default: []))
@@ -273,11 +284,12 @@
   if "appendix" in slots {
     chapter-break()
     show heading.where(level:1):set heading(numbering:n=>[附录 #numbering("A",n)])
+    show heading.where(level:1):it=>if oni-is-bare-app(it.body){oni-app-label(it,gap:17.6pt)}else{it}
     let ap = slots.appendix
     let seq = if ap.func() == [].func() { ap.children } else { (ap,) }
     let first = seq.position(x => x.func() == heading and x.at("depth", default: 1) == 1 and x.at("outlined", default:true))
     if first == none {
-      oni-chapter-numbering(appendix:true, chapter-break:chapter-break, heading(depth:1,[]) + ap)
+      oni-chapter-numbering(appendix:true, chapter-break:chapter-break, heading(depth:1,oni-bare-app-cn) + ap)
     } else {
       let prefix = seq.slice(0,first)
       if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}

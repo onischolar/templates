@@ -30,7 +30,9 @@
  let in-appendix=state("siue-appendix",false)
  let flip()=pagebreak(weak:true)
  let gap=15.6pt
- set document(title:title,author:names,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:names,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:1in,numbering:none,header:none,footer:none)
  set text(font:latin-serif,size:12pt,lang:"en",region:"US",hyphenate:false,top-edge:1em,bottom-edge:0pt,fill:black)
  set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false)
@@ -82,6 +84,7 @@
    if advisors.len()>0{v(15.6pt,weak:false);lines(([Chairperson: #if m("chair-title")!=""{[#m("chair-title") ]}#advisors.join(", ")],))}
    v(43.2pt,weak:false)
    if has("abstract-en"){s("abstract-en")}else{s("abstract")}
+   keyword-note
  }
  if not blind and has("acknowledgements"){flip();head([ACKNOWLEDGEMENTS]);v(27.6pt,weak:false);s("acknowledgements")}
  let row(c,l,depth:0)=context{
@@ -181,6 +184,7 @@
    }
    (if anchor {c.slice(1)}else{c}).join()
    }
+   if not has("abstract") and not has("abstract-en") {keyword-note}
  }
  if slots.at("bib_entries",default:()).len()>0 or has("bibliography"){
    flip();head(upper(m("references-title",d:"References")))

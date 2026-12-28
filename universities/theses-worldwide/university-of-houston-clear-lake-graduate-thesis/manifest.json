@@ -1,0 +1,168 @@
+{
+  "id": "university-of-houston-clear-lake-graduate-thesis",
+  "name": {
+    "zh": "休斯敦大学清湖分校学位论文",
+    "en": "University of Houston-Clear Lake Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于休斯敦大学清湖分校硕士论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For the University of Houston-Clear Lake master’s thesis and doctoral dissertation. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Format & Submission Guidelines for Dissertations; Thesis & Project Guidelines",
+    "url": "https://uhcl.libguides.com/dissertation/submission"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ]
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree, e.g. Master of Science or Doctor of Education.",
+      "setup": true,
+      "default": "Master of Science"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Academic field, e.g. Environmental Science.",
+      "setup": true,
+      "default": ""
+    },
+    "prior_degree": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Prior degree"
+      },
+      "description": "Degree abbreviation appended to your name on the cover, e.g. BS or MS.",
+      "setup": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Month and year of graduation, e.g. May, 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Graduation year used on abstract and copyright, e.g. 2027.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Choose whether to include the optional copyright page.",
+      "setup": true,
+      "default": "no",
+      "options": [
+        "yes",
+        "no"
+      ]
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Chair"
+      },
+      "description": "Full name and highest degree of chair, e.g. Ada Example, PhD.",
+      "setup": false,
+      "default": ""
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席",
+        "en": "Co-chair"
+      },
+      "description": "Enter co-chair.",
+      "setup": false,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Other member names with highest degree; separate members by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "College name used on the signature page, e.g. College of Education.",
+      "setup": false,
+      "default": ""
+    },
+    "associate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "副院长",
+        "en": "Associate dean"
+      },
+      "description": "Enter associate dean.",
+      "setup": false,
+      "default": ""
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Enter dean.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "epigraph",
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "class": "thesis"
+}

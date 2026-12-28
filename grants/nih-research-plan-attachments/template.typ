@@ -20,7 +20,6 @@
   show heading:set block(above:15pt,below:6pt,sticky:true)
   show heading.where(level:2):set text(style:"italic")
   show link:set text(fill:black)
-  show link:it=>if type(it.dest)==str{it.body}else{it}
   set table(align:left+top)
   show table.cell:set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
   set figure(gap:7pt)
@@ -78,5 +77,15 @@
     if present("body"){src("body")}
     if present("conclusion"){src("conclusion")}
     if present("appendix"){src("appendix")}
+  }
+  if meta.at("attachment", default: "strategy") in ("strategy", "aims", "r15-strategy", "r15-resources",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "文獻表不列在此匯出稿中。請在匯出選項中選擇「參考文獻」產生。" }
+      else if code == "zh" { "文献表不列在此导出件中。请在导出选项中选择“参考文献”生成。" }
+      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « Bibliography & References Cited » dans les options d’export." }
+      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「Bibliography & References Cited」を選択してください。" }
+      else { "The reference list belongs in a separate export. Select “Bibliography & References Cited” in the export options to create it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
   }
 }

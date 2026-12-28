@@ -12,28 +12,54 @@
     "en": "For NSF PAPPG Project Description and References Cited attachments, including CAREER proposals."
   },
   "reference": {
-    "label": "NSF PAPPG 24-1, Chapter II.C and II.D.2.d–e, current with Supplements NSF 26-200 and 26-202; CAREER NSF 22-586",
+    "label": "NSF PAPPG 24-1, Chapter II.C and II.D.2.d–e, current with Supplements NSF 26-200 and 26-202",
     "url": "https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation"
   },
   "requires": "0.18.4",
   "citationStyle": "american-sociological-association",
-  "slotOrder": ["abstract", "introduction", "body", "intellectual-merit", "broader-impacts", "prior-support", "conclusion", "appendix", "bibliography"],
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "intellectual-merit",
+    "broader-impacts",
+    "prior-support",
+    "conclusion",
+    "appendix",
+    "bibliography"
+  ],
   "params": {
     "attachment": {
       "type": "string",
-      "label": {"zh": "附件类型", "en": "Attachment"},
+      "label": {
+        "zh": "附件类型",
+        "en": "Attachment"
+      },
       "description": "Description: 15 pages, prior support ≤5; include Broader Impacts heading and no URLs. Upload References Cited separately.",
       "default": "description",
       "setup": true,
-      "options": ["description", "references"],
+      "options": [
+        "description",
+        "references"
+      ],
       "optionLabels": {
-        "description": {"zh": "项目说明", "en": "Project Description"},
-        "references": {"zh": "参考文献", "en": "References Cited"}
+        "description": {
+          "zh": "项目说明",
+          "en": "Project Description"
+        },
+        "references": {
+          "zh": "参考文献",
+          "en": "References Cited"
+        }
       }
     }
   },
   "review": {
-    "privateFields": ["authors"],
-    "privateSlots": ["acknowledgements"]
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
   }
 }

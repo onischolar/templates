@@ -11,7 +11,7 @@
   let part=m("document_part",default:"Complete manuscript")
   let article=m("article_type",default:"Original Article")
   let short=article in ("Clinical Note","Letter to the Editor")
-  let blind=m("is_blind",default:false) or part=="Blinded main manuscript"
+  let blind=m("is_blind",default:false)
   let authors=if blind{()}else{m("authors",default:())}
   let units=authors.map(a=>{
     let us=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has)
@@ -41,7 +41,7 @@
   set par.line(numbering:"1",numbering-scope:"document",number-clearance:8pt)
   show table:set par.line(numbering:none)
   show footnote.entry:set par.line(numbering:none)
-  if part in ("Complete manuscript","Title page"){
+  if part in ("Complete manuscript","Title page") or (part=="Blinded main manuscript" and not blind){
     if has(m("title")){block(strong(m("title")))}
     if not blind and (part=="Title page" or not short){
       if has(m("running_title")){block(above:27.6pt,[#strong([Running Title:]) #m("running_title")])}
@@ -78,7 +78,8 @@
     let als=("Background","Purpose","Methods","Results","Conclusion")
     let abs=has(s("abstract")) or aks.any(k=>has(s(k)))
     let kw=m("keywords_list",default:())
-    if part=="Complete manuscript" and (has(m("title")) or authors.len()>0) and (abs or kw.len()>0 or has(s("body"))){pagebreak(weak:true)}
+    if part=="Blinded main manuscript" and blind and has(m("title")){block(strong(m("title")))}
+    if (part=="Complete manuscript" or (part=="Blinded main manuscript" and not blind)) and (has(m("title")) or authors.len()>0) and (abs or kw.len()>0 or has(s("body"))){pagebreak(weak:true)}
     if abs or kw.len()>0{
       if abs{
         heading(numbering:none,[Abstract])
@@ -163,7 +164,7 @@
     if has(s("appendix")){
       heading(numbering:none,[Appendix])
       counter(heading).update(0)
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [Appendix])
       s("appendix")
     }
     if has(s("tables")){

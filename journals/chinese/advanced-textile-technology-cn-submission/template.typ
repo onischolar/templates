@@ -65,7 +65,7 @@
   let first=heads.at(0,default:none)
   let intro=first!=none and first.depth==1 and first.body in ([引言],[前言],[绪论],[Introduction]) and (heads.len()==1 or heads.at(1).depth==1)
   set heading(numbering:if intro{(..ns)=>ns.pos().enumerate().map(((i,n))=>str(if i==0{n - 1}else{n})).join(".")}else{"1.1"})
-  show heading.where(level:1):h=>context{if intro and h.numbering!=none and counter(heading).get().first()==1{[]}else{h}}
+  show heading.where(level:1):h=>context{if intro and h.numbering!=none and counter(heading).at(h.location()).first()==1 and h.body in ([引言],[前言],[绪论],[Introduction]) and not number-text(numbering(h.numbering,..counter(heading).at(h.location()))).contains("附录"){[]}else{h}}
   show heading:set text(font:zh-strong,size:12pt,weight:"regular")
   show heading.where(level:2):set text(size:10.5pt)
   show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(font:zh-strong,size:10.5pt)
@@ -121,7 +121,43 @@
   }
   let main={
     sl("body")
-    if ok(sl("appendix")){heading(numbering:none)[附录];sl("appendix")}
+    let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+    if ok(sl("appendix")){render-appendix(sl("appendix"), bare:{heading(numbering:none)[附录]})}
     if not blind and ok(sl("acknowledgements")){row([#strong[致谢：]#sl("acknowledgements")])}
     if slots.bib_entries.len()>0 or ok(sl("bibliography")){
       block(sticky:true,row([参 考 文 献],fs:9pt,pitch:12pt,font:zh-strong,at:center,above:7.8pt))

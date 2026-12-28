@@ -172,7 +172,4 @@
     if not xs.any(root){heading([附录],numbering:none)}
     series(xs,app:true)
   }
-  if not anonymous and not ce and p("process_pdf")!=""{
-    new();oni-embed-pdf-pages(p("process_pdf"),pages:range(1,calc.max(1,meta.at("process_pages",default:1))+1))
-  }
 }

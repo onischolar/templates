@@ -1,0 +1,77 @@
+{
+  "id": "ecnp-congress-research-abstract",
+  "name": {
+    "zh": "欧洲神经精神药理学会 ECNP 大会研究摘要",
+    "en": "European College of Neuropsychopharmacology (ECNP) Congress Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 ECNP 大会研究摘要。英文采用英式拼写，题名≤20词，正文450—500词（不含参考文献）；最多一张表、五条按出现次序编号的文献，不含图像。",
+    "en": "Research abstract for ECNP Congress. British English, title ≤20 words, body 450–500 words excluding references. One table at most, up to five numbered references in order of citation, no pictures or graphs."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ecnp-congress-research-abstract/citation.csl",
+  "reference": {
+    "label": "39th ECNP Congress Abstract Submission Guidelines",
+    "url": "https://www.ecnp.eu/congress2026/abstract/guidelines/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "funding",
+    "conflict-of-interest",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "conflict-of-interest",
+      "ai-disclosure"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete-draft"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿摘要（无图像）",
+          "en": "Submission proof (no pictures)"
+        },
+        "complete-draft": {
+          "zh": "完整草稿（含图像）",
+          "en": "Complete draft (with pictures)"
+        }
+      },
+      "description": "Submission proof flags prohibited pictures; complete draft includes them for review.",
+      "setup": true
+    },
+    "author_initials": {
+      "type": "string",
+      "label": {
+        "zh": "作者缩写",
+        "en": "Author initials and surname"
+      },
+      "description": "Names in author-list order, separated by semicolons, e.g. J.S. Smith; M.L. Jones.",
+      "default": ""
+    }
+  }
+}

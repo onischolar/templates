@@ -36,6 +36,13 @@
  let group(a)=a.join(linebreak())
  let txt(x,lead:gap)={set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false);x}
  let cl(x,lead:gap)=block(width:100%,above:0pt,below:0pt,breakable:false,align(center,txt(x,lead:lead)))
+
+ let keyword-notice() = if m("keywords_list",d:()).len()>0 {
+   block(width:100%,above:6pt,below:0pt,inset:5pt,stroke:.5pt,{
+     set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
+     text(size:10pt, [#if meta.lang_code == "zh" { [关键词已保存在 PDF 文档属性中，不在论文正文排印。若提交系统要求，请在相应栏目填写。] } else { [Keywords are saved in PDF document properties, not printed in the thesis. Enter them in the Vireo submission form when requested.] }])
+   })
+ }
  set document(title:title,author:names,keywords:m("keywords_list",d:()))
  set page(paper:"us-letter",margin:(left:108pt,right:72pt,top:72pt,bottom:if phd{108pt}else{72pt}),numbering:none,header:none,footer:none)
  set text(font:latin-serif,lang:"en",region:"US",size:12pt,top-edge:1em,bottom-edge:0pt,hyphenate:false,fill:black)
@@ -81,6 +88,7 @@
    deep([ABSTRACT],listed:false)
    block(above:gap,below:gap,{set par(first-line-indent:0pt);s("abstract")})
  }
+ keyword-notice()
  if not blind and (has("acknowledgements") or m("acknowledgements")!=""){
    flip();deep([ACKNOWLEDGEMENTS]);
    if has("acknowledgements"){s("acknowledgements")}else{writing(m("acknowledgements"))}

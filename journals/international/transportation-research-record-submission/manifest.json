@@ -15,8 +15,8 @@
     "label": "TRR For Authors, 14 December 2026, and TRB 2027 Instructions for Authors",
     "url": "https://trb.secure-platform.com/a/page/trrjournal/forauthors"
   },
-  "citationStyle": "chicago-author-date",
-  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/transportation-research-record-submission/trr-trb-author-date.csl",
+  "requires": "0.19.0",
   "params": {
     "paper_mode": {
       "type": "string",
@@ -24,7 +24,7 @@
         "zh": "稿件模式",
         "en": "Manuscript mode"
       },
-      "description": "TRR accepts an appendix; TRB does not. TRB programme format includes only title and abstract.",
+      "description": "TRB paper: 20 pages, no appendix. Programme abstract: title page and abstract only. Working draft retains appendices.",
       "options": [
         "trr",
         "trb",
@@ -67,7 +67,7 @@
         "zh": "作者职务",
         "en": "Author job titles"
       },
-      "description": "One line per author, in author order; leave blank if not supplied."
+      "description": "Job titles in author order, one per line."
     }
   },
   "slotOrder": [
@@ -81,8 +81,10 @@
     "author-contributions",
     "competing-interests",
     "funding",
+    "ai-use",
     "acknowledgements",
     "data-availability",
+    "data-availability-blind",
     "bibliography",
     "appendix",
     "supplementary-material"
@@ -91,13 +93,15 @@
     "privateFields": [
       "correspondence",
       "repository_url",
-      "archive_url"
+      "archive_url",
+      "job_titles"
     ],
     "privateSlots": [
       "acknowledgements",
       "author-contributions",
       "author-contact",
-      "funding"
+      "funding",
+      "data-availability"
     ]
   }
 }

@@ -184,10 +184,6 @@
   set table(inset:4pt,align:center+horizon)
   set math.equation(supplement:[式],numbering:eq-num,number-align:right)
   let numstyle=g("style") in (none,"","china-national-standard-gb-t-7714-2015-numeric","china-national-standard-gb-t-7714-2025-numeric")
-  show link:it=>{
-    show regex("\\[[0-9, –-]+\\]"):x=>if numstyle{super(x)}else{x}
-    it
-  }
   let reset()={
     counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0)

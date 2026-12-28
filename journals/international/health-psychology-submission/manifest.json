@@ -1,0 +1,185 @@
+{
+  "id": "health-psychology-submission",
+  "name": {
+    "zh": "《健康心理学》投稿稿",
+    "en": "Health Psychology Submission"
+  },
+  "description": {
+    "zh": "适用于《健康心理学》的具名研究论文、荟萃分析、简报和综述；含结构摘要及公共卫生意义声明。",
+    "en": "For named Health Psychology submissions, including empirical reports, meta-analyses, brief reports and reviews."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Health Psychology Submission Guidelines",
+    "url": "https://www.apa.org/pubs/journals/hea/submit"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "具名正文",
+          "en": "Named manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Named review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        }
+      },
+      "description": "Health Psychology requires named review. Use Supplementary material or Separate abstract when submitting additional files.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "A running head of up to 50 characters, e.g. MEMORY AND LEARNING."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the submission date if the journal requires it, e.g. December 27, 2026.",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "default": "empirical",
+      "options": [
+        "empirical",
+        "other"
+      ],
+      "optionLabels": {
+        "empirical": {
+          "zh": "实证研究",
+          "en": "Empirical report"
+        },
+        "other": {
+          "zh": "其他论文",
+          "en": "Other article"
+        }
+      },
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Empirical reports require Objective, Methods, Results and Conclusions. Narrative reviews and commentaries can use a regular abstract.",
+      "setup": true
+    },
+    "body_font": {
+      "type": "string",
+      "default": "times",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "options": [
+        "times",
+        "calibri",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman 12pt",
+          "en": "Times New Roman 12pt"
+        },
+        "calibri": {
+          "zh": "Calibri 11pt",
+          "en": "Calibri 11pt"
+        },
+        "arial": {
+          "zh": "Arial 11pt",
+          "en": "Arial 11pt"
+        }
+      },
+      "description": "Select one of the three fonts permitted by the journal.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "public-significance",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "cover-letter",
+    "transparency-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

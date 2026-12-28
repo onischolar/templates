@@ -58,6 +58,7 @@
   set math.equation(numbering:"(1)")
   slot("body")
   if has(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
+  if not meta.is_blind and has(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}
   for a in authors{
     let units=a.affiliation_list.map(u=>u.name).filter(has)
     row([#a.name#if units.len()>0{[　#units.join("；")]}],where:right,fs:11pt)

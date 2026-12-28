@@ -1,0 +1,77 @@
+{
+  "id": "turkish-journal-of-zoology-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《土耳其动物学杂志》研究论文投稿",
+    "en": "Turkish Journal of Zoology Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Turkish Journal of Zoology 原创及综述投稿。",
+    "en": "Research and review manuscripts for Turkish Journal of Zoology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/turkish-journal-of-zoology-research-submission/references.csl",
+  "reference": {
+    "label": "Information for Authors and Manuscript Template",
+    "url": "https://journals.tubitak.gov.tr/zoology/styleguide.html"
+  },
+  "params": {
+    "author_surnames": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓氏",
+        "en": "Author surnames"
+      },
+      "description": "Family names in author order, separated by semicolons. Use the required capital letters, e.g. YILMAZ; ÖZDEMİR."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Restart line numbers on each page, as required for submission.",
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "nomenclatural-acts",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "preprint",
+    "ai-disclosure",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_surnames"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "preprint",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "ethics"
+    ]
+  }
+}

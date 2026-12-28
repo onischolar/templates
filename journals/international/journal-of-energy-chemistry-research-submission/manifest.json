@@ -1,0 +1,109 @@
+{
+  "id": "journal-of-energy-chemistry-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《能源化学》（Journal of Energy Chemistry）研究论文投稿稿",
+    "en": "Journal of Energy Chemistry Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Energy Chemistry 研究论文和综述投稿，支持独立研究亮点、图形摘要及补充材料。",
+    "en": "Research and review manuscripts for Journal of Energy Chemistry, including separate highlights, graphical abstract and supplementary material."
+  },
+  "reference": {
+    "label": "Journal of Energy Chemistry Guide for Authors and figure/table examples",
+    "url": "https://www.sciencedirect.com/journal/journal-of-energy-chemistry/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-energy-chemistry-research-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Submit highlights and graphical abstract separately. Use Complete proof to review all manuscript content.",
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": "Name, postal address and contact e-mail of the corresponding author."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现地址",
+        "en": "Present address"
+      },
+      "description": "Current address if an author has moved; include the author name."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "graphical-abstract-description",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "present_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

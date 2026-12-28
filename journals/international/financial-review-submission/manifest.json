@@ -1,0 +1,141 @@
+{
+  "id": "financial-review-submission",
+  "name": {
+    "zh": "金融评论（EFA）投稿稿",
+    "en": "The Financial Review Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《The Financial Review》投稿稿和独立材料。",
+    "en": "For The Financial Review submission manuscripts and separate files."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date-17th-edition",
+  "reference": {
+    "label": "The Financial Review Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15406288/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "12pt double spacing; 40 text/reference pages suggested, 60 total. Submit title page and individual anonymous referee replies separately.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover",
+        "review-response"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "review-response": {
+          "zh": "返修答复",
+          "en": "Response to one reviewer"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Optional short title, for example Market Liquidity."
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL codes",
+        "zh": "JEL 分类号"
+      },
+      "description": "Optional JEL classification, for example G12, G21."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "anonymous-consent-publication",
+    "anonymous-data-availability",
+    "contact-details",
+    "present-address",
+    "author-biography",
+    "cover-letter",
+    "ai-declaration",
+    "figure-legends",
+    "review-response"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "contact-details",
+      "present-address",
+      "author-biography",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

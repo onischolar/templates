@@ -182,7 +182,8 @@
       if root(a){
         new();reset();n+=1
         if appendix{
-          let h=linked(if a.body==[]{[附录]}else{[附录　#a.body]})
+          counter(heading).update(n - 1)
+          let h=if a.body==[]{heading([附录 #numbering("A",n)],numbering:none)}else{heading(a.body,numbering:k=>[附录 #numbering("A",k)],supplement:[节])}
           let lbl=a.at("label",default:none)
           if lbl==none{h}else{[#h#lbl]}
           counter(heading).update((n,0))
@@ -192,7 +193,7 @@
         let i=calc.max(1,n)
         set figure(numbering:k=>numbering(if appendix{"A-1"}else{"1-1"},i,k))
         set math.equation(numbering:k=>[（#numbering(if appendix{"A-1"}else{"1-1"},i,k)）])
-        a
+        if appendix{set heading(numbering:"A.1",supplement:[节]);a}else{a}
       }
     }
   }

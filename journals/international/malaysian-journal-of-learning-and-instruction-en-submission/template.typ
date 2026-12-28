@@ -73,8 +73,9 @@
       }
     }))
   } else {cap}
-  set table(stroke:none,inset:(x:5pt,y:3pt))
-  show table: it=>{
+  set table(stroke:(_,y)=>(top:if y==0 {.5pt}),inset:(x:5pt,y:3pt))
+  show table:set par(first-line-indent:0pt)
+  let ruled-table(it)={
     set par(first-line-indent:0pt)
     let cs=it.children
     let n=it.columns.len()
@@ -85,10 +86,27 @@
     else {
       let a=it.fields()
       let _=a.remove("children")
+      a.insert("stroke",none)
       if headed {table(..a,table.hline(y:0,stroke:.5pt),..cs,table.hline(stroke:.5pt))}
       else if simple and cs.len()>=n {table(..a,table.hline(y:0,stroke:.5pt),table.header(..cs.slice(0,n)),table.hline(y:1,stroke:.5pt),..cs.slice(n),table.hline(stroke:.5pt))}
       else {table(..a,table.hline(y:0,stroke:.5pt),..cs,table.hline(stroke:.5pt))}
     }
+  }
+  show table:t=>{
+    if t.children.any(x=>x.func()==table.hline or x.func()==table.vline or x.func()==table.footer or (x.func()==table.header and x.children.any(y=>y.func()==table.hline or y.func()==table.vline))) {t}else{align(center,block(breakable:true,stroke:(bottom:.5pt),t))}
+  }
+  show figure.where(kind:table): f => {
+    let parts=oni-parts(f)
+    if parts==none or parts.body.func()!=table {return f}
+    let whole=block({
+      set par(first-line-indent:0pt,hanging-indent:0pt)
+      if parts.above and parts.caption!=none {parts.captions;v(figure.gap,weak:true)}
+      align(center,ruled-table(parts.body))
+      if not parts.above and parts.caption!=none {v(figure.gap,weak:true);parts.captions}
+      if parts.note!=none {block(above:.35em,align(left,text(size:.85em,parts.note)))}
+      parts.footnotes
+    })
+    if f.placement==none {whole}else{place(f.placement,scope:f.scope,float:true,whole)}
   }
   set footnote(numbering:"1")
   show footnote.entry: set text(size:10pt,top-edge:9.35pt)

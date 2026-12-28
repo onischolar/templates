@@ -100,11 +100,16 @@
     v(11.5pt)
   }
   slots.body
+  let back-heading(title,ack:false)={
+    show heading.where(level:1):set text(size:10pt)
+    show heading.where(level:1):set block(above:if ack {8pt}else{10pt},below:if ack {4pt}else{5pt})
+    heading(level:1,numbering:none,title)
+  }
   let disclosure=slots.at("ai-declaration",default:none)
-  if disclosure!=none {heading(level:2,numbering:none)[AI use statement];disclosure}
-  if "ethics-statement" in slots {heading(level:2,numbering:none)[Ethics statement];slots.at("ethics-statement")}
-  if "reproducibility-statement" in slots {heading(level:2,numbering:none)[Reproducibility statement];slots.at("reproducibility-statement")}
-  if not blind and "acknowledgements" in slots {heading(level:3,numbering:none)[Acknowledgments];slots.acknowledgements}
+  if disclosure!=none {back-heading([AI use statement]);disclosure}
+  if "ethics-statement" in slots {back-heading([Ethics statement]);slots.at("ethics-statement")}
+  if "reproducibility-statement" in slots {back-heading([Reproducibility statement]);slots.at("reproducibility-statement")}
+  if not blind and "acknowledgements" in slots {back-heading([Acknowledgments],ack:true);slots.acknowledgements}
   if slots.bibliography!=none {
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:10pt,leading:3pt,entry-spacing:6pt,hanging-indent:10pt)

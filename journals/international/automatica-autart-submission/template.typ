@@ -85,13 +85,12 @@
     ([Data availability],if meta.is_blind{"anonymous_data_availability"}else{"data_availability"})) {
     if get(k)!=""{heading(numbering:none,title);get(k);parbreak()}
   }
-  if not meta.is_blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgements];slots.acknowledgements}
   if "appendix" in slots{
     counter(heading).update(0)
     counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0)
     counter(math.equation).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendix])
     let n(n)=numbering("A",calc.max(1,counter(heading).get().at(0,default:1)))+"."+str(n)
     set figure(numbering:n)
     set math.equation(numbering:k=>[(#n(k))])
@@ -104,6 +103,9 @@
     }
     slots.appendix
   }
+  let ai=slots.at("ai-declaration",default:none)
+  if ai not in (none,[],[ ]){heading(numbering:none)[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process];ai;parbreak()}
+  if not meta.is_blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgements];slots.acknowledgements}
   if slots.bibliography!=none and slots.bibliography!=[]{
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:3pt,hanging-indent:9pt)

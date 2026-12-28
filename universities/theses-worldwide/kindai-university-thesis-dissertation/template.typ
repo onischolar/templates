@@ -112,6 +112,14 @@
   } else {
     if doctoral { doctoral-cover() } else { master-cover() }
     next()
+    let omitted-section-notice={
+      if has("abstract") or has("abstract-en") or has("abstract-ja") {
+        block(width:100%,above:8pt,below:8pt,tr(
+        [この提出用本文PDFには論文要旨が含まれません。出力形式から「要旨」または「英文要旨」を選択して別ファイルを作成してください。],
+        [The abstract is not included in this thesis PDF. Select Separate abstract or English summary in the export options to create the separate file.]
+        ))
+      }
+    }
     if doctoral { doctoral-cover(inner: true) } else { master-cover(inner: true) }
     next()
     counter(page).update(1)
@@ -126,9 +134,9 @@
     show heading.where(level: 2): set block(above: baseline - 14pt, below: lead)
     context {
       if query(heading.where(outlined: true)).len() > 0 {
-        outline(title: tr([目次], [Table of Contents]), depth: 3, indent: 16pt)
+        {outline(title: tr([目次], [Table of Contents]), depth: 3, indent: 16pt);omitted-section-notice}
         next()
-      }
+      }else{omitted-section-notice}
     }
     if has("symbols") { h0(tr([記号一覧], [List of Symbols])); s("symbols"); next() }
     counter(page).update(1)

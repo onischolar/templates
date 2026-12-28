@@ -1,0 +1,109 @@
+{
+  "id": "ecer-annual-conference-paper",
+  "name": {
+    "zh": "欧洲教育研究会议（ECER）论文与研究摘要",
+    "en": "European Conference on Educational Research (ECER) Paper and Research Proposal"
+  },
+  "description": {
+    "zh": "适用于欧洲教育研究会议长篇论文与普通论文、海报等投稿的正文和扩展摘要整理稿；普通研究摘要版式也适用于新兴研究者会议。",
+    "en": "For ECER long papers and drafting narrative proposal fields for papers, posters and other presentations; standard research proposal fields also serve ERC."
+  },
+  "category": "general",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ECER 2027 Formats of Presentation and Length of Presentations",
+    "url": "https://eera-ecer.de/conferences/ecer-2027-debrecen/submission/formats-of-presentation-and-length-of-presentations"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export part"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "long-paper",
+        "proposal",
+        "panel",
+        "symposium"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整整理稿",
+          "en": "Complete drafting copy"
+        },
+        "long-paper": {
+          "zh": "长篇论文（指定专题）",
+          "en": "Long paper (eligible networks)"
+        },
+        "proposal": {
+          "zh": "普通研究提案（共同格式）",
+          "en": "Standard research proposal"
+        },
+        "panel": {
+          "zh": "小组讨论提案（ECER）",
+          "en": "Panel proposal (ECER)"
+        },
+        "symposium": {
+          "zh": "专题会议总述（ECER）",
+          "en": "Symposium proposal (ECER)"
+        }
+      },
+      "description": "Long Paper only for eligible ECER networks; ERC accepts standard research proposals.",
+      "setup": true
+    },
+    "network_first": {
+      "type": "string",
+      "label": {
+        "zh": "首选专题",
+        "en": "First choice network"
+      },
+      "default": "",
+      "description": "EERA network number and name, e.g. NW 10."
+    },
+    "network_second": {
+      "type": "string",
+      "label": {
+        "zh": "次选专题",
+        "en": "Second choice network"
+      },
+      "default": "",
+      "description": "Second EERA network choice."
+    },
+    "subtheme": {
+      "type": "string",
+      "label": {
+        "zh": "子专题",
+        "en": "Sub-theme"
+      },
+      "default": ""
+    },
+    "publication_intent": {
+      "type": "string",
+      "label": {
+        "zh": "发表意向",
+        "en": "Publication intent"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "methods",
+    "conclusions",
+    "body",
+    "supporting-summary",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": []
+  }
+}

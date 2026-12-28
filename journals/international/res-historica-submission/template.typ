@@ -8,7 +8,7 @@
   let blind=m("is_blind",default:false)
   let authors=if blind{()}else{m("authors",default:())}
   let face=("Times New Roman",)+latin-serif
-  let row(body,size:12pt,al:left,weight:"regular",style:"normal",gap:6pt,hold:false,just:false,lead:6pt)=block(width:100%,below:gap,sticky:hold,{
+  let row(body,size:12pt,al:left,weight:"regular",style:"normal",gap:6pt,hold:false,just:false,lead:8.7pt)=block(width:100%,below:gap,sticky:hold,{
     set text(size:size,weight:weight,style:style)
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:just)
     align(al,body)
@@ -16,11 +16,11 @@
   set document(title:m("title"),author:authors.map(a=>a.at("name",default:"")))
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:center+bottom)
   set text(font:face,size:12pt,lang:"pl",region:"PL",fill:black,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:12pt,all:true),leading:6pt,spacing:6pt,justify:true)
+  set par(first-line-indent:(amount:12pt,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
   set footnote(numbering:"1")
   set footnote.entry(indent:12pt,separator:line(length:32mm,stroke:.45pt),clearance:10pt,gap:4pt)
   show footnote.entry:set text(size:10pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:true)
+  show footnote.entry:set par(first-line-indent:0pt,leading:7.25pt,spacing:7.25pt,justify:true)
   if authors.len()>0 {
     row(authors.map(a=>a.at("name",default:"")).join(", "),al:center,gap:12pt)
     let units=authors.map(a=>a.at("affiliation_list",default:())).flatten().map(u=>u.at("name",default:"")).filter(has).dedup()
@@ -47,7 +47,7 @@
   if enkw.len()>0 {row(text(lang:"en",[#strong[Key words:] #enkw.join("; ")]),gap:12pt)}
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"regular")
-  show heading:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show heading:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   show heading:set block(above:12pt,below:6pt,sticky:true)
   show heading.where(level:1):set align(center)
   show heading.where(level:2):set align(center)
@@ -84,7 +84,7 @@
     if has(s("printed-sources")){heading(level:2)[Źródła drukowane];s("printed-sources")}
     if has(s("bibliography")){
       if has(s("archival-sources")) or has(s("printed-sources")) {heading(level:2)[Opracowania]}
-      {set par(justify:false);render-bib(s("bibliography"),size:12pt,leading:6pt,entry-spacing:6pt,hanging-indent:18pt)}
+      {set par(justify:false);render-bib(s("bibliography"),size:12pt,leading:8.7pt,entry-spacing:8.7pt,hanging-indent:18pt)}
     }
   }
 }

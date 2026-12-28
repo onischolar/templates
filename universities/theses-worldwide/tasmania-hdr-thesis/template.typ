@@ -10,7 +10,7 @@
   let names=if named{m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)}else{()}
   let degree=if m("degree",d:"Doctor of Philosophy")=="Other research degree" and has(m("degree_title")){m("degree_title")}else{m("degree",d:"Doctor of Philosophy")}
   let sz=int(m("body_size",d:"11"))*1pt
-  let lineheight=if m("spacing",d:"1.5")=="1.15"{sz*1.15}else{sz*1.5}
+  let lineheight=if m("spacing",d:"1.5")=="1.15"{sz*1.3225}else{sz*1.725}
   let lead=lineheight - sz
   let bodyfont=if m("font_family",d:"serif")=="sans"{latin-sans}else{latin-serif}
   set document(title:m("title"),author:names)

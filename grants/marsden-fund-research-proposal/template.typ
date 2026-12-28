@@ -62,4 +62,58 @@
     bib([3c. References])
     if not (has(body) or has(s("benefit")) or has(s("bibliography"))) and m("draft_title",d:"no")=="no" and has(m("title")){m("title")}
   }
+
+  // Filled fields belonging to another official form or attachment remain in the manuscript.
+  let omitted-field-notice(keys, en, zh, tw, ko, ar, private:false) = {
+    if (not private or not meta.is_blind) and keys.any(k => slots.at(k,default:none) not in (none,"",[],[ ],())) {
+      let lang = meta.at("lang", default:"en")
+      let code = meta.at("lang_code", default:"en")
+      let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { "目前匯出稿未包含已填寫的其他欄目。" + tw }
+      else if code == "zh" { "当前导出件不包含已填写的其他栏目。" + zh }
+      else if code == "ko" and ko != en { "현재 내보내기에 다른 양식의 입력 내용이 포함되어 있지 않습니다. " + ko }
+      else if code == "ar" and ar != en { "هذا التصدير لا يتضمن محتوى النموذج الآخر. " + ar }
+      else { "Content entered for another form is not included in this export. " + en }
+      block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,breakable:true,text(notice))
+    }
+  }
+  if not full or part != "research" {
+    omitted-field-notice(
+      (
+      "background",
+      "overall-aim",
+      "proposed-research",
+      "vision-matauranga",
+    ),
+      "Choose Full Proposal + Main research to review the additional research sections.",
+      "请切换“完整申请＋主体研究模板”查看研究栏目。",
+      "請切換“完整申請＋主體研究模板”查看研究欄目。",
+      "Choose Full Proposal + Main research to review the additional research sections.",
+      "Choose Full Proposal + Main research to review the additional research sections.",
+    )
+  }
+  if part != "roles" {
+    omitted-field-notice(
+      (
+      "roles-resources",
+    ),
+      "Choose Roles/resources to review the roles and resources section.",
+      "请切换“团队与资源”查看。",
+      "請切換“團隊與資源”查看。",
+      "Choose Roles/resources to review the roles and resources section.",
+      "Choose Roles/resources to review the roles and resources section.",
+    )
+  }
+  if part != "roles" or not full {
+    omitted-field-notice(
+      (
+      "timetable",
+      "ethical-obligations",
+    ),
+      "Choose Full Proposal + Roles/resources to review timetable and ethical obligations.",
+      "请切换“完整申请＋团队与资源”查看进度和伦理栏目。",
+      "請切換“完整申請＋團隊與資源”查看進度和伦理欄目。",
+      "Choose Full Proposal + Roles/resources to review timetable and ethical obligations.",
+      "Choose Full Proposal + Roles/resources to review timetable and ethical obligations.",
+    )
+  }
 }

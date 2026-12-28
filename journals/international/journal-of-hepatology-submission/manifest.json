@@ -11,9 +11,9 @@
   "class": "article",
   "category": "journal",
   "lang": "en-GB",
-  "citationStyle": "journal-of-hepatology",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-hepatology-submission/citation.csl",
   "reference": {
-    "label": "Journal of Hepatology – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "Guide for Authors",
     "url": "https://www.journal-of-hepatology.eu/content/authorinfo"
   },
   "params": {
@@ -87,7 +87,7 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose complete review copy, main manuscript or separate attachments. Put figures and tables in their named slots as required.",
+      "description": "For independently numbered references, create a separate supplement manuscript with only its own content and references.",
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -95,7 +95,8 @@
         "manuscript",
         "figures-file",
         "supplement",
-        "message-file"
+        "message-file",
+        "graphical-abstract-file"
       ],
       "optionLabels": {
         "review-copy": {
@@ -117,8 +118,21 @@
         "message-file": {
           "en": "Highlights",
           "zh": "要点独立文件"
+        },
+        "graphical-abstract-file": {
+          "en": "Separate graphical abstract",
+          "zh": "独立图形摘要"
         }
       }
+    },
+    "co_first_references": {
+      "type": "boolean",
+      "label": {
+        "en": "Shared first authors",
+        "zh": "共同第一作者"
+      },
+      "description": "Enable if manually formatted references mark shared first authors in bold.",
+      "default": false
     }
   },
   "slotOrder": [
@@ -147,12 +161,21 @@
     "figure-legends",
     "figures",
     "appendix",
-    "highlights"
+    "highlights",
+    "supplementary-investigators",
+    "graphical-abstract",
+    "supplementary-references"
   ],
   "review": {
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "funding"
     ]
   },
   "requires": "0.18.4"

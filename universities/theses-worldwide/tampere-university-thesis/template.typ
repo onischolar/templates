@@ -73,7 +73,7 @@
       if meta.keywords_list.len()>0 {block(above:18pt,[#loc([Avainsanat:],[Keywords:]) #meta.keywords_list.join(", ")])}
       if val("turnitin")=="confirmed" {block(above:18pt,loc([Tämän julkaisun alkuperäisyys on tarkastettu Turnitin Originality Check -ohjelmalla.],[The originality of this thesis has been checked using the Turnitin Originality Check service.]))}
     }
-    abstract-page("abstract",fi)
+    abstract-page(if not has("abstract") and has(if fi{"abstract-fi"}else{"abstract-en"}){if fi{"abstract-fi"}else{"abstract-en"}}else{"abstract"},fi)
     if fi {abstract-page("abstract-en",false,translated:true)}else{abstract-page("abstract-fi",true,translated:true)}
     if val("ai_used") in ("yes","no") or has("ai-disclosure") {
       pagebreak(weak:true)

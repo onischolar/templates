@@ -1,0 +1,73 @@
+{
+  "id": "metallurgical-materials-transactions-submission",
+  "name": {
+    "zh": "冶金与材料学报 A/B",
+    "en": "Metallurgical and Materials Transactions A and B"
+  },
+  "description": {
+    "zh": "适用于冶金与材料学报 A/B的英文投稿稿件。",
+    "en": "For submissions to Metallurgical and Materials Transactions A and B."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "metallurgical-and-materials-transactions-a",
+  "reference": {
+    "label": "Metallurgical and Materials Transactions Instructions for Authors (May 2024)",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/11661_MMT%20Instructions%20for%20Authors_May%202024.pdf"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整草稿",
+          "en": "Complete draft"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": "Choose the manuscript or a separately submitted supplementary file."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": "Use continuous line numbering for review."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "appendix",
+    "bibliography",
+    "supplementary"
+  ]
+}

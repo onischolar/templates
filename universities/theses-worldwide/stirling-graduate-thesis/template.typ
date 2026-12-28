@@ -16,7 +16,7 @@
   if degree == "Other" { degree = m("other_degree") }
   let sz = if m("body_size",d:"12") == "11" { 11pt } else { 12pt }
   let font = if m("font_family",d:"serif") == "sans" { ("Arial",) + latin-sans } else { latin-serif }
-  let lead = sz / 2
+  let lead = sz*.725
   let gap = lead + 4pt
   let flip() = pagebreak(weak:true)
   set document(title:if has(m("title")) { m("title") } else { "University of Stirling Thesis" },author:names)

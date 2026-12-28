@@ -161,6 +161,7 @@
       signature()
     })
   }
+  if named and not doctoral and (has("ai-documentation") or has("biography")) {block(width:100%,above:6pt,below:6pt,[Die gesonderten Formulare zur KI-Dokumentation und zum Lebenslauf gehören zur Dissertation. Wählen Sie die Promotionsarbeit; für andere Abschlüsse nutzen Sie gegebenenfalls den Anhang.])}
   if named and doctoral {
     part([Erklärungen (gem. § 6 der Promotionsordnung)], {
       set text(size: 11pt)

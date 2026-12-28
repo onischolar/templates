@@ -37,7 +37,7 @@
  set heading(numbering:"1.1.1")
  show heading:h0=>context {
   let d=h0.at("depth",default:1)
-  if d==1 and h0.body==[引言] and counter(heading).get()==(1,) {counter(heading).update(0)} else {pane(fs([#if d <= 3 {counter(heading).display(h0.numbering);h(1em)}#h0.body],s:if d==1{12pt}else{10.5pt},f:if d<=2{zh-sans}else{zh-serif},w:if d<=2{"bold"}else{"regular"}),above:5.25pt,below:5.25pt,sticky:true)}
+  if d==1 and h0.body==[引言] and counter(heading).get()==(1,) {counter(heading).update(0)} else {pane(fs([#if d <= 3 and h0.numbering != none {counter(heading).display(h0.numbering);h(1em)}#h0.body],s:if d==1{12pt}else{10.5pt},f:if d<=2{zh-sans}else{zh-serif},w:if d<=2{"bold"}else{"regular"}),above:5.25pt,below:5.25pt,sticky:true)}
  }
  set table(stroke:none,inset:(x:3.5pt,y:2.5pt))
  show table:set text(font:zh-serif,size:7.5pt,top-edge:7.5pt)
@@ -102,5 +102,33 @@
   pane(fs([参考文献],s:10.5pt,f:zh-sans,w:"bold"),above:8pt,below:4pt,sticky:true)
   { {set par(first-line-indent:0pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}
  }
- if "appendix" in slots {pane(strong[附录],above:8pt,below:3pt,sticky:true);slots.appendix}
+ if "appendix" in slots {
+   let app-label = [附录]
+   let app = slots.appendix
+   let app-number(..args) = {
+     let ns = args.pos()
+     if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+   }
+   let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+   set heading(numbering: app-number, supplement: app-label)
+   counter(heading).update(0)
+   counter(figure.where(kind: image)).update(0)
+   counter(figure.where(kind: table)).update(0)
+   counter(math.equation).update(0)
+   show heading.where(level: 1): h => {
+     counter(figure.where(kind: image)).update(0)
+     counter(figure.where(kind: table)).update(0)
+     counter(math.equation).update(0)
+     h
+   }
+   show figure.where(kind: image): set figure(numbering: app-item-number)
+   show figure.where(kind: table): set figure(numbering: app-item-number)
+   show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+   let children = app.at("children", default: (app,))
+   if not children.any(h => h.func() == heading and h.depth == 1) {
+     heading(numbering: none, [#app-label A])
+     counter(heading).update(1)
+   }
+   app
+ }
 }

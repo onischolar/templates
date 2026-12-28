@@ -7,7 +7,7 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover")
+  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover", "manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -138,7 +138,7 @@
   let appendix() = {if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}}
 
   if mode=="title" {first-title(); if named {ident();if has(g("article_type")){block([Article type: #g("article_type")])};private()}}
-  else if mode=="supplement" {suppl()}
+  else if mode=="supplement" {suppl();if available("supplement") or available("appendix"){refs()}}
   else if mode=="data-sheet" {first-title(t:[Data description sheet]);first-title();if named{ident()};section("Data-handling and analysis responsibilities","data-responsibility");section("Raw-data source and acquisition","data-origin");section("Verification contact","data-sharing-contact");section("Restrictions on data sharing","proprietary-restrictions");s("data-description")}
   else {
     first-title()
@@ -155,5 +155,12 @@
     deferred(table)
     deferred(image)
     if mode=="review-copy" {section("Supplementary material","supplement");section("Data description","data-description");section("Data responsibility","data-responsibility");section("Data origin","data-origin");section("Data sharing contact","data-sharing-contact");section("Proprietary restrictions","proprietary-restrictions")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
   }
 }

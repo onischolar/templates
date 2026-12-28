@@ -97,7 +97,35 @@
     flow({field("作者简介：",val("first_bio"));field("基金项目：",val("funding"))},sz:9pt,baseline:16.55pt)
   }
   flow(slots.body, indent:2em,justify:true)
-  if "appendix" in slots{block(sticky:true,above:6pt,below:5pt,strong[附录]);flow(slots.appendix,indent:2em,justify:true)}
+  if "appendix" in slots{
+    let app-label = [附录]
+    let app = slots.appendix
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    flow(app,indent:2em,justify:true)
+  }
   if not meta.is_blind and "acknowledgements" in slots{flow(field("致谢：",slots.acknowledgements),indent:2em,justify:true)}
   if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     flow({

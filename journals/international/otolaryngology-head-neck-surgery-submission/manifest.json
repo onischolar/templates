@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "otolaryngology-head-and-neck-surgery",
   "reference": {
-    "label": "Otolaryngology–Head and Neck Surgery and OTO Open – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "Otolaryngology–Head and Neck Surgery and OTO Open – official instructions",
     "url": "https://aao-hnsfjournals.onlinelibrary.wiley.com/hub/journal/10976817/author-guidelines"
   },
   "params": {
@@ -63,7 +63,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose complete review copy, main manuscript or separate attachments. Put figures and tables in their named slots as required.",
+      "description": {
+        "zh": "补材专属文献不得进入主稿书目。请另建仅含补材及其文献的稿件。",
+        "en": "Supplement-only references belong in a separate supplement manuscript, not the main manuscript reference list."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -112,6 +115,7 @@
     "discussion",
     "acknowledgements",
     "data-availability",
+    "anonymous-data-availability",
     "bibliography",
     "tables",
     "figure-legends",
@@ -122,6 +126,12 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "funding"
     ]
   },
   "requires": "0.18.4"

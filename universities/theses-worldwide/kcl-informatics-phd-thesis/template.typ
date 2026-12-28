@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let bare-app=[Appendix#metadata("oni-bare-appendix")]
   show: oni-academic-defaults
   let named = not meta.is_blind
   let authors = if named { meta.authors.map(a => a.name) } else { () }
@@ -50,7 +51,7 @@
     v(29mm)
     align(center, {
       block(text(weight: "regular", [#h.supplement #context counter(heading).display(h.numbering)]))
-      if h.body!=[]{v(12mm);block(text(size:25pt,weight:"regular",h.body))}
+      if h.body!=[] and h.body!=bare-app{v(12mm);block(text(size:25pt,weight:"regular",h.body))}
     })
     v(17mm)
   }
@@ -65,6 +66,8 @@
     let f = it.element
     if f.func() == figure and f.kind in (image, table) {
       link(f.location(), it.indented(target-number(f), [#it.body() #box(width: 1fr, it.fill) #it.page()]))
+    } else if f.func()==heading and f.body==bare-app {
+      link(f.location(), it.indented(it.prefix(), [#text(" ")#box(width:1fr,it.fill) #text("\u{2060}")#it.page()]))
     } else { it }
   }
   show ref: r => context {
@@ -155,7 +158,7 @@
     let app=use("appendix")
     let xs=if app.func()==[].func(){app.children}else{(app,)}
     let first=xs.position(x=>x.func()==heading and x.depth==1)
-    if first==none{heading(level:1,[]);app}
+    if first==none{heading(level:1,bare-app);app}
     else if first==0{app}
     else{
       let prefix=xs.slice(0,first)

@@ -41,15 +41,15 @@ To change a template first, put its folder in the `Templates` folder inside your
 
 ## Template categories
 
-4869 templates. Each category lists the citation style of every template and the guidelines it is based on.
+5966 templates. Each category lists the citation style of every template and the guidelines it is based on.
 
 | Category | Templates |
 |---|---:|
 | [Chinese journals](journals/chinese) | 1972 |
-| [International journals](journals/international) | 690 |
-| [Conferences](conferences) | 78 |
-| [Theses, mainland China](universities/theses-mainland-china) | 558 |
-| [Theses, other regions](universities/theses-worldwide) | 1084 |
+| [International journals](journals/international) | 1440 |
+| [Conferences](conferences) | 288 |
+| [Theses, mainland China](universities/theses-mainland-china) | 568 |
+| [Theses, other regions](universities/theses-worldwide) | 1211 |
 | [Proposals, internship and course reports](universities/reports) | 85 |
 | [Grant applications and reports](grants) | 386 |
 | [General](general) | 16 |
@@ -128,7 +128,7 @@ Fields declared in `params` in `manifest.json` also appear in `meta`, with their
 | `citationStyle` | CSL id of the default citation style, e.g. `ieee`, `gb-t-7714-2025-numeric`; leave blank to follow the manuscript settings |
 | `lang` | Default language of the template, e.g. `zh-CN`, `en-US` |
 | `version`, `updatedAt` | Template version and update date |
-| `requires` | The first OniScholar version the template works in, such as `0.18.4`; needed when it uses a newer typesetting feature |
+| `requires` | The first OniScholar version the template works in, such as `0.18.4`. The catalog works it out from the typesetting features the template uses; write it only to ask for a later version |
 | `reference` | The formatting guide it follows: `{ "label": "...", "url": "..." }` |
 | `params` | Settings fields the template reads; OniScholar shows them as a form in the manuscript settings |
 | `slotOrder` | The order of blocks in the finished paper; must include `body`. Footnotes and the like are numbered in this order |

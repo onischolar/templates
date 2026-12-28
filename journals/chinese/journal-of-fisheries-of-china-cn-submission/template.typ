@@ -1,6 +1,13 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let meta = {
+    let out = meta
+    if meta.is_blind {
+      for (key, safe) in (("author_consent","anonymous_author_consent"), ("ethics","anonymous_ethics"),) { out.insert(key, meta.at(safe, default: "")) }
+    }
+    out
+  }
   show:oni-academic-defaults
   let p(x)=x not in (none,[],[ ],"")
   let get(k)=meta.at(k,default:none)
@@ -143,7 +150,49 @@
   show heading.where(level:3):it=>text(font:zh-kai,weight:"regular",it.body) + h(2em)
   oni-run-in-headings(rawbody,levels:(3,))
   if p(get("ethics")){full([#strong[动物伦理：]#get("ethics")],pitch:15.75pt,above:6pt)}
-  if p(slot("appendix")){heading(numbering:none)[附录];oni-run-in-headings(slot("appendix"),levels:(3,))}
+  if p(slot("appendix")){{
+      let ap-content=slot("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        oni-run-in-headings(run.join(),levels:(3,))
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
   if named and p(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}
   let manual=(slots.at("bib_manual", default: none))
   if p(manual) or slots.bib_entries.len()>0{

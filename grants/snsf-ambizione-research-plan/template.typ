@@ -10,7 +10,7 @@
   set document(title:if has(m("title")){m("title")}else{"SNSF Ambizione Research Plan"})
   set page(paper:"a4",margin:25mm,numbering:none,number-align:right+bottom)
   set text(font:("Times New Roman",)+latin-serif,size:10pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
-  set par(leading:5pt,spacing:7pt,first-line-indent:0pt,justify:false)
+  set par(leading:7.25pt,spacing:7.25pt,first-line-indent:0pt,justify:false)
 
   set heading(numbering:none)
   show heading:set text(weight:"bold",size:10pt)
@@ -21,7 +21,7 @@
   show figure.where(kind:image):set figure.caption(position:bottom)
   show table.cell:set par(leading:2pt,spacing:3pt,justify:false)
   let sec(k,l)={if has(s(k)){if l!=""{heading(level:1,l)};s(k);parbreak()}}
-  let refs(l)={if has(s("bibliography")){if l!=""{heading(level:1,l)};render-bib(s("bibliography"),size:10pt,leading:3pt,entry-spacing:3pt,hanging-indent:8mm)}}
+  let refs(l)={if has(s("bibliography")){if l!=""{heading(level:1,l)};render-bib(s("bibliography"),size:10pt,leading:7.25pt,entry-spacing:7.25pt,hanging-indent:8mm)}}
   let title()=if has(m("title")){heading(level:1,m("title"))}
 
   if mode=="working" {title()}

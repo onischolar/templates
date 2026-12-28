@@ -1,0 +1,142 @@
+{
+  "id": "journal-of-public-health-fph-original-paper-submission",
+  "name": {
+    "zh": "《公共卫生杂志》（英国公共卫生学院）原创研究投稿稿",
+    "en": "Journal of Public Health Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于英国公共卫生学院 Journal of Public Health 的原创研究投稿稿。",
+    "en": "Original research submission manuscript for Journal of Public Health (Faculty of Public Health)."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-public-health-fph-original-paper-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Public Health Author Guidelines",
+    "url": "https://academic.oup.com/jpubhealth/pages/author-guidelines"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "按投稿须知分件导出；独立文献编号另建补材稿。",
+        "en": "Export submission parts separately. Create a separate supplement manuscript for independent reference numbering."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "cover-letter",
+        "figures-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正式主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "author_designations": {
+      "type": "string",
+      "label": {
+        "zh": "作者职称",
+        "en": "Author designations"
+      },
+      "description": {
+        "zh": "按作者顺序用分号分隔职称，如 Professor; Research fellow。",
+        "en": "Professional positions in author order, separated by semicolons (e.g. Professor; Research fellow)."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "main-finding",
+    "already-known",
+    "study-addition",
+    "limitations",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "funding",
+    "data-availability",
+    "ethics",
+    "consent",
+    "ai-disclosure",
+    "correspondence",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "author_designations"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter",
+      "competing-interests"
+    ]
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "id": "polish-archives-of-internal-medicine-original-article-submission",
+  "name": {
+    "zh": "《波兰内科医学纪要》原创论文投稿",
+    "en": "Polish Archives of Internal Medicine Original Article Submission"
+  },
+  "description": {
+    "zh": "《波兰内科医学纪要》原创论文，含结构摘要、图表及独立投稿文件。",
+    "en": "Polish Archives of Internal Medicine Original Article Submission with structured abstract, tables and separate submission files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "polish-archives-of-internal-medicine",
+  "reference": {
+    "label": "Polish Archives of Internal Medicine Author Guidelines",
+    "url": "https://www.mp.pl/paim/for-authors/"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the manuscript or separate file. The anonymity switch controls author identity.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "graphical"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "artwork": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": "Degrees in author order, separated with semicolons.",
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address of the corresponding author.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Short article title.",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry name and registration identifier.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Confirm none or supply an explicit statement.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirm none"
+        }
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用",
+        "en": "AI use"
+      },
+      "description": "Confirm no AI use or enter your disclosure.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认未使用",
+          "en": "Confirm no AI use"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "graphical-abstract",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "author_surnames",
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "index_names"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

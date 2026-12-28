@@ -56,7 +56,11 @@
   show heading.where(level:2):set text(weight:"regular",style:"italic")
   show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)):set text(weight:"regular",style:"italic")
   show table:set text(size:8pt)
-  show figure.caption:set align(center)
+  show figure.caption: cap=>block(width:100%,layout(size=>{
+    if cap.kind==table{align(left,cap)}
+    else if measure(cap,width:size.width).height<=measure([X],width:size.width).height+0.5pt{align(center,cap)}
+    else{align(left,cap)}
+  }))
 
   block(width:100%,below:10pt,align(center,text(font:("Arial",)+latin-sans,size:9pt)[Available online at www.sciencedirect.com]))
   block(width:100%,below:7pt,align(center,text(size:16.5pt,font:("Calibri",)+latin-sans)[ScienceDirect]))
@@ -82,9 +86,25 @@
   if meta.keywords_list.len()>0{block(width:100%,above:8pt,below:12pt,text(size:8pt,[#emph([Keywords:]) #meta.keywords_list.join("; ")]))}
   line(length:100%,stroke:0.5pt)
   for a in authors.filter(a=>contact(a)!=""){block(text(size:8pt,[#a.name: #contact(a)]))}
-  slots.body
+  let body=slots.body
+  if has(s("nomenclature")){
+    let box-content=block(width:100%,stroke:.5pt,inset:6pt,above:8pt,below:8pt,{
+      set par(first-line-indent:0pt)
+      strong([Nomenclature]);parbreak()
+      s("nomenclature")
+    })
+    let pieces=if body.func()==[].func(){body.children}else{(body,)}
+    let first=pieces.position(x=>x.func()==heading and x.at("depth",default:1)==1)
+    let start=if first==none{0}else{calc.min(first+1,pieces.len())}
+    let content-start=range(start,pieces.len()).find(i=>{
+      let p=pieces.at(i)
+      p.func()==text and p.text not in (""," ")
+    })
+    let cut=if content-start==none{none}else{range(content-start+1,pieces.len()).find(i=>pieces.at(i).func()==parbreak)}
+    if cut==none{box-content;body}
+    else{pieces.slice(0,cut+1).join();box-content;pieces.slice(cut+1).join()}
+  }else{body}
   if not meta.is_blind{sec([Acknowledgements],s("acknowledgements"))}
-  sec([Nomenclature],s("nomenclature"))
   if has(s("appendix")) {
     counter(heading).update(0)
     set heading(numbering:"A.1")

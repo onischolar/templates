@@ -91,5 +91,6 @@
     sec("competing-interests",[Declaration of competing interest])
   }
   sec("appendix",[Supplementary material])
+  sec("ai-declaration",[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process])
   bib(size:10pt,lead:3pt)
 }

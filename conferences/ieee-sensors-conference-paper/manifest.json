@@ -1,0 +1,93 @@
+{
+  "id": "ieee-sensors-conference-paper",
+  "name": {
+    "zh": "IEEE SENSORS 国际传感器会议论文",
+    "en": "IEEE SENSORS Conference Paper"
+  },
+  "description": {
+    "zh": "适用于 IEEE SENSORS 会议论文。支持三页含参考文献，或末页仅参考文献的四页模式。",
+    "en": "For IEEE SENSORS conference proceedings papers, with references on the text pages or a separate reference-only final page."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "IEEE SENSORS 2026 Author Instructions",
+    "url": "https://2026.ieee-sensorsconference.org/authors/initial-author-instructions"
+  },
+  "params": {
+    "paper-size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Choose the A4 or US Letter option.",
+      "default": "a4",
+      "options": [
+        "a4",
+        "letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "letter": {
+          "zh": "美国信纸",
+          "en": "US Letter"
+        }
+      },
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Funding acknowledgement for the first-page footnote, including grant number."
+    },
+    "reference-page": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献位置",
+        "en": "Reference placement"
+      },
+      "description": "Use a separate final page if taking the four-page submission option.",
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "正文后",
+          "en": "After text"
+        },
+        "separate": {
+          "zh": "新页",
+          "en": "Separate page"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

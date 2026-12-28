@@ -1,0 +1,132 @@
+{
+  "id": "canadian-journal-of-linguistics-submission",
+  "name": {
+    "zh": "《加拿大语言学杂志》投稿稿",
+    "en": "Canadian Journal of Linguistics / Revue canadienne de linguistique Manuscript"
+  },
+  "description": {
+    "zh": "《加拿大语言学杂志》研究论文投稿、题页及独立补充材料。",
+    "en": "Research manuscript, title page and supplementary material for Canadian Journal of Linguistics / Revue canadienne de linguistique."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-CA",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/canadian-journal-of-linguistics-submission/style.csl",
+  "reference": {
+    "label": "Canadian Journal of Linguistics / Revue canadienne de linguistique Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/canadian-journal-of-linguistics-revue-canadienne-de-linguistique/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select the anonymous submission, accompanying title page, complete review copy, or supplementary material. Use the review switch.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "US Letter or A4.",
+      "default": "us-letter",
+      "options": [
+        "us-letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "us-letter": {
+          "zh": "美式信纸",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Select none only when the authors have declared no competing interests. Otherwise supply the declaration.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "literary-works",
+    "tables",
+    "figures",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "data-availability-blind",
+    "author-bio",
+    "originality",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-bio",
+      "originality",
+      "data-availability"
+    ]
+  }
+}

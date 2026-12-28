@@ -137,7 +137,7 @@
       }
     }
   }
-  let ai=get("ai_declaration")
+  let ai=get(if meta.is_blind{"ai_declaration_blind"}else{"ai_declaration"})
   if filled(ai) {
     head([Declaration of Generative AI and AI-Assisted Technologies in Manuscript Preparation])
     block(width:100%,ai)

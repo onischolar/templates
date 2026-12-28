@@ -48,9 +48,10 @@
     }).filter(x=>x!=none)
     let data=if a.len()>0{a.join([　])}else{s(if en{"abstract-en"}else{"abstract"})}
     if data!=[]{
-      show figure:none
-      show table:none
-      show image:none
+      show figure.where(kind: image): _ => if en{[ (Figure omitted from abstract; move to the main text.) ]}else{[（摘要中的图未排入，请移至正文。）]}
+      show figure.where(kind: table): _ => if en{[ (Table omitted from abstract; move to the main text.) ]}else{[（摘要中的表未排入，请移至正文。）]}
+      show table: _ => if en{[ (Table omitted from abstract; move to the main text.) ]}else{[（摘要中的表未排入，请移至正文。）]}
+      show image: _ => if en{[ (Image omitted from abstract; move to the main text.) ]}else{[（摘要中的图片未排入，请移至正文。）]}
       plain([#strong(if en{[【Abstract】]}else{[【摘要】]}) #data],font:if en{latin-serif+zh-serif}else{cn})
     }
   }
@@ -114,7 +115,48 @@
   show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   note([伦理审批：],"ethics",private:true)
   body
-  if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
+  if s("appendix")!=[]{
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   note([利益冲突　],"conflict",private:true)
   if not blind and s("acknowledgements")!=[]{plain([#strong[志谢　]#s("acknowledgements")])}
   note([作者贡献声明　],"contributions",private:true)

@@ -113,7 +113,7 @@
     {
       set text(font:z,lang:"zh")
       sn("abstract")
-      if kws.len()>0 {[#t([关键词：],font:sans,weight:"bold")#kws.join("；")] }
+      if kws.len()>0 {parbreak();[#t([关键词：],font:sans,weight:"bold")#kws.join("；")] }
     }
     br()
   }
@@ -121,7 +121,7 @@
   if seen(english-abstract) {
     mark(ea);pagetitle([Abstract]);english-abstract
     let en-kws=if bilingual or kse.len()>0 {kse}else{kws}
-    if en-kws.len()>0 {[#strong[Key Words:] #en-kws.join("; ")]}
+    if en-kws.len()>0 {parbreak();[#strong[Key Words:] #en-kws.join("; ")]}
     br()
   }
   let chap(..n)={

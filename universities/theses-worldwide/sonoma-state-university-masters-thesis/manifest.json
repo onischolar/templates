@@ -1,0 +1,125 @@
+{
+  "id": "sonoma-state-university-masters-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "美国索诺马州立大学硕士学位论文",
+    "en": "Sonoma State University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于索诺马州立大学硕士学位论文，按学校的数字提交格式。 OniScholar 社区模板。",
+    "en": "For Sonoma State University master’s theses using the university’s digital submission guidelines. A community template by OniScholar."
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "SSU Guidelines for Digitally Submitted Master’s Theses and Projects",
+    "url": "https://graduatestudies.sonoma.edu/sites/default/files/2023-10/SSU%20Thesis%20Guidelines%202023-02.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "e.g. Master of Science.",
+      "default": "Master of Science",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "e.g. Biology.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "e.g. October 1, 2027.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee Members"
+      },
+      "description": "Type all names separated by semicolons; include the chair.",
+      "default": "",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright Year"
+      },
+      "description": "e.g. 2027.",
+      "default": "",
+      "setup": false
+    },
+    "permission": {
+      "type": "string",
+      "label": {
+        "zh": "复制授权",
+        "en": "Reproduction Permission"
+      },
+      "description": "Choose your permission option before final submission.",
+      "default": "Not selected",
+      "setup": true,
+      "options": [
+        "Not selected",
+        "Entire thesis",
+        "Parts only",
+        "Entire thesis requires permission",
+        "Parts require permission",
+        "No reproduction"
+      ]
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Font Size"
+      },
+      "description": "Choose 10 or 12 points; 12 is preferred.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "12",
+        "10"
+      ]
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font"
+      },
+      "description": "Choose a common font; use it consistently.",
+      "default": "Times New Roman",
+      "setup": true,
+      "options": [
+        "Times New Roman",
+        "Helvetica",
+        "Geneva"
+      ]
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography"
+  ]
+}

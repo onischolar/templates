@@ -1,0 +1,192 @@
+{
+  "id": "colorado-mesa-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "美国科罗拉多梅萨大学硕士与博士学位论文",
+    "en": "Colorado Mesa University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于科罗拉多梅萨大学硕士与博士学位论文共同前置页规范，正文默认 APA。 OniScholar 社区模板。",
+    "en": "For Colorado Mesa University master’s theses and doctoral dissertations using the common required front matter and APA body layout by default. A community template by OniScholar."
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Culminating Activities for Graduate Degrees: General Writing Guidelines",
+    "url": "https://www.coloradomesa.edu/graduate/documents/official-culminating-activity.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类别",
+        "en": "Document Type"
+      },
+      "description": "Choose thesis or dissertation.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ]
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "e.g. Master of Science.",
+      "default": "Master of Science",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "e.g. Biological Sciences.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业时间",
+        "en": "Graduation Term"
+      },
+      "description": "e.g. Spring 2027.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee Chair"
+      },
+      "description": "Name and department; do not include academic titles.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee Members"
+      },
+      "description": "Each name and department separated by a semicolon.",
+      "default": "",
+      "setup": false
+    },
+    "program_director": {
+      "type": "string",
+      "label": {
+        "zh": "项目主任",
+        "en": "Program Director"
+      },
+      "description": "Name and department.",
+      "default": "",
+      "setup": false
+    },
+    "department_head": {
+      "type": "string",
+      "label": {
+        "zh": "院系主任",
+        "en": "Department Head"
+      },
+      "description": "Name and title.",
+      "default": "",
+      "setup": false
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院主任",
+        "en": "Graduate Studies Director"
+      },
+      "description": "Name and title.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright Year"
+      },
+      "description": "e.g. 2027.",
+      "default": "",
+      "setup": false
+    },
+    "affirmation": {
+      "type": "string",
+      "label": {
+        "zh": "原创性声明",
+        "en": "Non-Plagiarism Affirmation"
+      },
+      "description": "Include the affirmation page if submitting this version.",
+      "default": "Include",
+      "setup": true,
+      "options": [
+        "Include",
+        "Omit"
+      ]
+    },
+    "permission": {
+      "type": "string",
+      "label": {
+        "zh": "复制权限",
+        "en": "Reproduction Permission"
+      },
+      "description": "Choose permission before final submission; blank means no decision.",
+      "default": "Not selected",
+      "setup": true,
+      "options": [
+        "Not selected",
+        "Granted",
+        "Denied"
+      ]
+    },
+    "heading_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading Numbers"
+      },
+      "description": "APA normally uses unnumbered headings.",
+      "default": "Unnumbered",
+      "setup": false,
+      "options": [
+        "Unnumbered",
+        "Numbered"
+      ]
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Choose a common 12-point font.",
+      "default": "Times New Roman",
+      "setup": false,
+      "options": [
+        "Times New Roman",
+        "Arial"
+      ]
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "abstract",
+    "clearance",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

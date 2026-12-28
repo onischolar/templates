@@ -72,19 +72,65 @@
   show figure.caption:set text(font:latin-serif,size:9pt)
   show figure.caption:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   show figure.caption.where(position:top):set block(sticky:true)
-  set table(stroke:none,inset:(x:3pt,y:3pt),align:center)
+  set table(stroke:(_,y)=>(top:if y==0 {1pt},bottom:if y==0 {.5pt}),inset:(x:3pt,y:3pt),align:center)
   show table:set text(size:9pt)
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
+  // Rebuild the ruled table outside its own show rule, preserving PDF/UA table semantics.
+  let ruled(t)={
+    let h=t.children.at(0,default:none)
+    if h!=none and h.func()==table.header and not t.children.any(k=>k.func()==table.hline){
+      let fields=t.fields()
+      let children=fields.remove("children")
+      fields.insert("stroke",none)
+      table(..fields,table.header(table.hline(stroke:1pt),..h.children,table.hline(stroke:.5pt)),..children.slice(1),table.hline(stroke:1pt))
+    }else{t}
+  }
+  // A Markdown table without a caption is a bare table, not a figure.
+  // Keep its native table and add the last rule outside the table semantics.
   show table:t=>{
     let h=t.children.at(0,default:none)
     if h!=none and h.func()==table.header and not t.children.any(k=>k.func()==table.hline){
-      table(columns:t.columns,table.header(table.hline(stroke:1pt),..h.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
+      align(center,block(breakable:true,stroke:(bottom:1pt),t))
     }else{t}
+  }
+  show figure.where(kind:table): f=>{
+    let parts=oni-parts(f)
+    if parts==none or parts.body.func()!=table {return f}
+    let content=block(width:100%,breakable:true,{
+      if parts.captions!=none {parts.captions}
+      v(figure.gap,weak:true)
+      align(center,ruled(parts.body))
+      if parts.note!=none {parts.note}
+      parts.footnotes
+    })
+    if f.placement==none {content}
+    else {place(f.placement,scope:f.scope,float:true,content)}
   }
   set math.equation(numbering:"(1)",number-align:right)
   slots.body
-  if "appendix" in slots{heading(numbering:none)[Appendix];slots.appendix}
+  if "appendix" in slots{
+    let ap=slots.appendix
+    let nodes=if ap.has("children"){ap.children}else{(ap,)}
+    let titled=nodes.any(x=>x.func()==heading and x.at("depth",default:1)==1)
+    counter(heading).update(0)
+    set heading(numbering:(..ns)=>{
+      let n=ns.pos()
+      if n.len()==1 {[Appendix #numbering("A",n.first()):]}
+      else {numbering("A.1",..n)}
+    },supplement:[Appendix])
+    show heading.where(level:1): h=>{
+      counter(math.equation).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      h
+    }
+    let app-number(n)=numbering("A1",calc.max(1,counter(heading).get().first()),n)
+    show figure.where(kind:image):set figure(numbering:app-number)
+    show figure.where(kind:table):set figure(numbering:app-number)
+    set math.equation(numbering:n=>[(#app-number(n))],supplement:[Eq.])
+    if not titled{heading(level:1,numbering:none)[Appendix A]}
+    ap
+  }
   let note(label,body)=block(width:100%,above:7pt,{
     set text(size:9pt)
     set par(first-line-indent:0pt,leading:2pt,spacing:2pt)

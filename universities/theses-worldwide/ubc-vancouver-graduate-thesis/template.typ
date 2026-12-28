@@ -102,10 +102,16 @@
     }
   }
   front("Abstract", {
-    show figure: none
-    show table: none
-    show image: none
+    show figure.where(kind: image): set figure(alt:"Figure omitted from the abstract.")
+    show figure.where(kind: table): set figure(alt:"Table omitted from the abstract.")
+    show figure.where(kind: image): _ => block(width:100%, above:4pt, below:4pt, [Figure omitted from the abstract in this format. Move it to the main text.]); show figure.where(kind: table): _ => block(width:100%, above:4pt, below:4pt, [Table omitted from the abstract in this format. Move it to the main text.])
+    let omitted-raw-table=label("oni-abstract-raw-table-0")
+    show table: _ => [#metadata(none)#omitted-raw-table]
+    show image: _ => block(width:100%, above:4pt, below:4pt, [Figure omitted from the abstract in this format. Move it to the main text.])
     slots.at("abstract", default: [])
+    context if query(omitted-raw-table).len()>0 {
+      block(width:100%, above:4pt, below:4pt, [Uncaptioned table omitted from the abstract in this format. Move it to the main text.])
+    }
   })
   front("Lay Summary", slots.at("lay-summary", default: []))
   front("Preface", {

@@ -20,7 +20,7 @@
   }else{str(n)}
   show: oni-academic-defaults.with(continued:(p,last)=>if p>0{block(width:100%,inset:(bottom:4pt),align(left,[(table cont’d.)]))})
   show: oni-figures
-  let lead=if m("spacing",d:"2")=="1"{0pt}else{12pt}
+  let lead=if m("spacing",d:"2")=="1"{1.8pt}else{15.6pt}
   let body-font=if m("font_family",d:"serif")=="sans"{latin-sans}else{latin-serif}
   set document(title:m("title"),author:names)
   set text(font:body-font,size:12pt,lang:"en",region:"US",fill:black,top-edge:1em,bottom-edge:0pt)

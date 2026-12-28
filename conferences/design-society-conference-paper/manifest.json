@@ -1,0 +1,105 @@
+{
+  "id": "design-society-conference-paper",
+  "name": {
+    "zh": "设计学会 ICED 与 DESIGN 会议论文",
+    "en": "Design Society ICED / DESIGN Conference Paper"
+  },
+  "description": {
+    "zh": "适用于设计学会国际工程设计会议（ICED）及国际设计会议（DESIGN）论文，另可导出ConfTool投稿信息。",
+    "en": "For ICED and DESIGN papers and a separate ConfTool metadata sheet."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ICED27 Instructions for Authors and Word Template",
+    "url": "https://iced.designsociety.org/participate"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "meeting": {
+      "type": "string",
+      "label": {
+        "zh": "会议",
+        "en": "Conference"
+      },
+      "default": "iced",
+      "options": [
+        "iced",
+        "design"
+      ],
+      "optionLabels": {
+        "iced": {
+          "zh": "ICED",
+          "en": "ICED"
+        },
+        "design": {
+          "zh": "DESIGN",
+          "en": "DESIGN"
+        }
+      },
+      "setup": true
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Output"
+      },
+      "default": "paper",
+      "options": [
+        "paper",
+        "metadata",
+        "camera-ready"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "投稿论文",
+          "en": "Submission paper"
+        },
+        "metadata": {
+          "zh": "投稿信息",
+          "en": "Submission metadata"
+        },
+        "camera-ready": {
+          "zh": "录用终稿",
+          "en": "Camera-ready paper"
+        }
+      },
+      "description": "Review paper omits identities; camera-ready retains acknowledgements. Export author, abstract and keywords as metadata.",
+      "setup": true
+    },
+    "conference_year": {
+      "type": "string",
+      "label": {
+        "zh": "会议年份",
+        "en": "Conference year"
+      },
+      "description": "Enter the applicable meeting year, e.g. 2027 or 2028."
+    },
+    "proceedings_volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Proceedings volume"
+      },
+      "description": "Enter the volume assigned by the conference, if known."
+    },
+    "publication_doi": {
+      "type": "string",
+      "label": {
+        "zh": "出版 DOI",
+        "en": "Publication DOI"
+      },
+      "description": "Enter the assigned publication DOI, or leave blank before publication."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

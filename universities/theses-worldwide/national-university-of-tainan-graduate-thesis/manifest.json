@@ -1,0 +1,284 @@
+{
+  "id": "national-university-of-tainan-graduate-thesis",
+  "name": {
+    "zh": "國立臺南大學碩博士學位論文",
+    "en": "National University of Tainan Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於國立臺南大學碩博士學位論文。OniScholar 社群範本",
+    "en": "For master’s theses and doctoral dissertations at National University of Tainan. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國立臺南大學學位論文格式規範",
+    "url": "https://academic.nutn.edu.tw/upload/cht/154/204_file_1.pdf"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "本文語言",
+        "en": "Manuscript language"
+      },
+      "description": "正文語言；中文與英文封面均保留。",
+      "setup": true,
+      "default": "zh",
+      "options": [
+        "zh",
+        "en"
+      ],
+      "optionLabels": {
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "選擇學位論文類型。",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "中文系所",
+        "en": "Department"
+      },
+      "description": "例如：機械工程系精密機電工程碩士班。",
+      "setup": true,
+      "default": ""
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系所",
+        "en": "Department in English"
+      },
+      "description": "例：Department of Mechanical Engineering。",
+      "setup": true,
+      "default": ""
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿的中文題名。",
+      "setup": false,
+      "default": ""
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "另一語言姓名",
+        "en": "Name in other language"
+      },
+      "description": "中文稿填英文姓名，英文稿填中文姓名。",
+      "setup": false,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "中文姓名及職稱，如林明教授。",
+      "setup": true,
+      "default": ""
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文名",
+        "en": "Advisor in English"
+      },
+      "description": "例：Professor Ming Lin。",
+      "setup": true,
+      "default": ""
+    },
+    "publication_date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Date"
+      },
+      "description": "西元YYYY-MM，例如2026-07。",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee"
+      },
+      "description": "審定書簽章後放入審定書區；委員姓名用分號分隔。",
+      "setup": false,
+      "default": ""
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "系所主任",
+        "en": "Department chair"
+      },
+      "description": "系所主任姓名。",
+      "setup": false,
+      "default": ""
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "審定日期",
+        "en": "Approval date"
+      },
+      "description": "例：中華民國 115 年 6 月 20 日。",
+      "setup": false,
+      "default": ""
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿的中文關鍵詞，用頓號分隔。",
+      "setup": false,
+      "default": ""
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "輸出版本",
+        "en": "Output edition"
+      },
+      "description": "電子稿不放授權書；紙本稿於審定書前放入已簽署的授權書。",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "paper"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子稿",
+          "en": "Electronic"
+        },
+        "paper": {
+          "zh": "紙本稿",
+          "en": "Print"
+        }
+      }
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文學院",
+        "en": "College in English"
+      },
+      "description": "例：College of Science and Engineering。",
+      "setup": false,
+      "default": ""
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文學位",
+        "en": "Degree in English"
+      },
+      "description": "例：Master of Education。",
+      "setup": false,
+      "default": ""
+    },
+    "duplex": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Print sides"
+      },
+      "description": "紙本單面或雙面；雙面採鏡像邊界。",
+      "setup": false,
+      "default": "single",
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "單面",
+          "en": "Single-sided"
+        },
+        "double": {
+          "zh": "雙面",
+          "en": "Double-sided"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "英文行距",
+        "en": "English line spacing"
+      },
+      "description": "英文正文1.5倍或雙倍行距。",
+      "setup": true,
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "雙倍",
+          "en": "Double"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "authorization",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ]
+}

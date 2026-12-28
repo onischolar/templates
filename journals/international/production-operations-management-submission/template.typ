@@ -31,7 +31,7 @@
   }
   set text(font:latin-serif,size:11pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set page(paper:"us-letter",margin:1in,numbering:"1")
-  set par(first-line-indent:(amount:.5in,all:true),leading:5.5pt,spacing:8pt,justify:false)
+  set par(first-line-indent:(amount:.5in,all:true),leading:8pt,spacing:8pt,justify:false)
   set heading(numbering:"1.1")
   show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
   show heading:set block(width:100%,above:18pt,below:6pt,sticky:true)
@@ -72,6 +72,6 @@
   }
   if available("bibliography"){
     heading(numbering:none)[References]
-    render-bib(slots.bibliography,size:11pt,leading:5.5pt,entry-spacing:5.5pt)
+    render-bib(slots.bibliography,size:11pt,leading:8pt,entry-spacing:8pt)
   }
 }

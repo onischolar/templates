@@ -1,0 +1,141 @@
+{
+  "id": "ieee-transactions-network-science-engineering-submission",
+  "name": {
+    "zh": "IEEE 网络科学与工程汇刊投稿稿",
+    "en": "IEEE Transactions on Network Science and Engineering Manuscript"
+  },
+  "description": {
+    "zh": "适用于IEEE 网络科学与工程汇刊的研究论文投稿。",
+    "en": "For research submissions to IEEE Transactions on Network Science and Engineering."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ieee-transactions-network-science-engineering-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "TNSE Policies and Guidelines / official Word template",
+    "url": "https://www.comsoc.org/publications/journals/ieee-tnse/policies-guidelines"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "en": "Appendices and supplementary material",
+          "zh": "附录与补充材料"
+        }
+      },
+      "setup": true,
+      "description": "Main paper (up to 18 pages), complete proof, separate appendix/supporting material, or graphical abstract."
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    },
+    "journal_name": {
+      "type": "string",
+      "label": {
+        "en": "Journal running head",
+        "zh": "期刊页眉"
+      },
+      "description": "Optional periodical name for the running header, e.g. IEEE TRANSACTIONS ON SOFTWARE ENGINEERING."
+    },
+    "appendix_placement": {
+      "type": "string",
+      "label": {
+        "zh": "附录位置",
+        "en": "Appendix placement"
+      },
+      "description": "Appendices may be included in the main paper or submitted as supplementary material.",
+      "options": [
+        "main",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿内",
+          "en": "In main paper"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability"
+    ]
+  }
+}

@@ -11,7 +11,7 @@
   let doctoral=m("degree",d:"doctoral")=="doctoral"
   let fr=m("lang_code",d:"en")=="fr"
   let degree=if has(m("degree_title")){m("degree_title")}else if doctoral{if fr{[Doctorat]}else{[Doctor of Philosophy]}}else{if fr{[Maîtrise]}else{[Master’s degree]}}
-  let lineheight=if m("spacing",d:"2")=="1.5"{18pt}else{24pt}
+  let lineheight=if m("spacing",d:"2")=="1.5"{20.7pt}else{27.6pt}
   let lead=lineheight - 12pt
   let family=if m("font_family",d:"serif")=="sans"{latin-sans}else{latin-serif}
   let manuscript=m("thesis_kind",d:"traditional")=="publication"

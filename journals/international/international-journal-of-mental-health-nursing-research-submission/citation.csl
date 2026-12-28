@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB">
+  <info>
+    <title>International Journal of Mental Health Nursing submission citation style</title>
+    <title-short>Publication Manual of the American Psychological Association, with Bluebook</title-short>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-mental-health-nursing-research-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-mental-health-nursing-research-submission/citation.csl" rel="self"/>
+    <link href="http://www.zotero.org/styles/apa-6th-edition" rel="template"/>
+    <link href="https://apastyle.apa.org/style-grammar-guidelines/references" rel="documentation"/>
+    <link href="https://zotero.org/groups/2205533/collections/MR2N872S" rel="documentation"/>
+    <author>
+      <name>Brenton M. Wiernik</name>
+      <email>zotero@wiernik.org</email>
+      <uri>https://orcid.org/0000-0001-9560-6336</uri>
+    </author>
+    <author>
+      <name>Andrew Dunning</name>
+      <uri>https://orcid.org/0000-0003-0464-5036</uri>
+    </author>
+    <contributor>
+      <name>Jay Pfaffman</name>
+      <email>jay@literatecomputing.com</email>
+    </contributor>
+    <category citation-format="author-date"/>
+    <category field="anthropology"/>
+    <category field="communications"/>
+    <category field="generic-base"/>
+    <category field="law"/>
+    <category field="medicine"/>
+    <category field="psychology"/>
+    <category field="social_science"/>
+    <category field="sociology"/>
+    <summary>Author-date system of the Publication Manual of the American Psychological Association (2020)</summary>
+    <updated>2026-02-07T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  <link href="https://onlinelibrary.wiley.com/page/journal/14470349/homepage/forauthors.html" rel="documentation"/></info>
+  <macro name="author-short"><names variable="author"><name form="short" and="symbol" delimiter=", "/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="author"><names variable="author"><name and="symbol" name-as-sort-order="all" sort-separator=", " initialize-with=". " delimiter=", " delimiter-precedes-last="contextual"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="publisher"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><group delimiter=" "><text macro="author-short"/><text macro="year"/></group><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+  </citation>
+  <bibliography et-al-min="7" et-al-use-first="3" hanging-indent="true">
+    <sort><key macro="author"/><key macro="year"/><key variable="title"/></sort>
+    <layout>
+      <group delimiter=". " suffix=".">
+        <group delimiter=" "><text macro="author"/><text macro="year" prefix="(" suffix=")"/></group>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=". "><text variable="title"/><group delimiter=", "><text variable="container-title" font-style="italic"/><text variable="volume" font-style="italic"/><text variable="page"/></group></group></if>
+          <else-if type="chapter paper-conference" match="any"><group delimiter=". "><text variable="title"/><group delimiter=", "><group delimiter=" "><text term="in" text-case="capitalize-first" suffix=":"/><names variable="editor"><name initialize-with=". " and="symbol"/><label form="short" prefix=" (" suffix=")" text-case="capitalize-first" strip-periods="true"/></names></group><group delimiter=" "><text variable="container-title" font-style="italic"/><group prefix="(" suffix=")" delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></group></group><text macro="publisher"/></group></else-if>
+          <else-if type="webpage post-weblog" match="any"><group delimiter=". "><text variable="title" font-style="italic"/><text variable="URL"/><group delimiter=" "><text value="Accessed:"/><date variable="accessed" form="text"/></group></group></else-if>
+          <else><group delimiter=". "><text variable="title" font-style="italic"/><text macro="publisher"/></group></else>
+        </choose>
+      </group>
+      <text variable="DOI" prefix=" https://doi.org/"/>
+    </layout>
+  </bibliography>
+</style>

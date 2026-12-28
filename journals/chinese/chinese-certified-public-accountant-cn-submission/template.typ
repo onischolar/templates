@@ -13,7 +13,7 @@
     let em = a.at("email", default: "")
     [#a.name#if u.len() > 0 { [，#u.join("；")] }#if has(em) { [，#em] }]
   })
-  let lead = 6pt
+  let lead = 8.7pt
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 25.4mm, numbering: "1", number-align: center + bottom)
   set text(font: zh-serif, size: 12pt, lang: "zh", fill: black, top-edge: 1em, bottom-edge: 0pt)
@@ -61,9 +61,9 @@
   show heading.where(level: 2): set block(above: lead, below: lead, sticky: true)
   show heading.where(level: 2): it => pad(left: 24pt, it)
   show heading.where(level: 3): set text(font: zh-serif, weight: "regular")
-  show heading.where(level: 3): it => [#counter(heading).display(hnum) #it.body。]
+  show heading.where(level: 3): it => [#if it.numbering!=none{counter(heading).display(it.numbering)} #it.body。]
   show heading.where(level: 4): set text(font: zh-serif, weight: "regular")
-  show heading.where(level: 4): it => [#counter(heading).display(hnum)#it.body。]
+  show heading.where(level: 4): it => [#if it.numbering!=none{counter(heading).display(it.numbering)}#it.body。]
   set footnote(numbering: "1")
   set footnote.entry(separator: line(length: 33%, stroke: 0.4pt), clearance: 6pt, gap: 3pt)
   show footnote.entry: set text(font: zh-serif, size: 10.5pt)
@@ -86,8 +86,49 @@
   set math.equation(numbering: "(1)", supplement: [式], number-align: right)
   if has(slot("body")) { oni-run-in-headings(slot("body"), levels: (3, 4)) }
   if has(slot("appendix")) {
-    heading(numbering: none)[附录]
-    oni-run-in-headings(slot("appendix"), levels: (3, 4))
+    {
+      let ap-content=slot("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        oni-run-in-headings(run.join(), levels: (3, 4))
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }
   }
   if named and has(slot("acknowledgements")) { field([致谢：], slot("acknowledgements")) }
   if named { field([基金项目：], get("funding")) }

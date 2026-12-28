@@ -6,9 +6,10 @@
  let get(k)=slots.at(k,default:none)
  let field(k)=meta.at(k,default:"")
  let title=meta.at("title",default:"")
- let mode=field("document")
- let cover=not blind and mode!="manuscript"
- let main=blind or mode!="title-page"
+ let selected-file=field("document")
+  let mode=selected-file
+ let cover=not blind
+ let main=mode!="title-page"
  let aa=if cover {meta.authors}else{()}
  set document(title:title,author:aa.map(a=>a.name))
  set page(width:481.95pt,height:680.4pt,margin:56.7pt)
@@ -76,6 +77,7 @@
   if filled(field("current_affiliation_note")) {footnote(field("current_affiliation_note"))}
   if not main {abstract-and-keywords();declarations()}
  }
+ if not main and not cover {block(below:12pt,tx);abstract-and-keywords()}
  if main {
   if not cover {block(below:12pt,tx)}
   abstract-and-keywords()

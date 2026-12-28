@@ -1,0 +1,135 @@
+{
+  "id": "social-development-submission",
+  "name": {
+    "en": "Social Development Submission",
+    "zh": "社会发展投稿稿"
+  },
+  "description": {
+    "en": "For Social Development manuscripts, revision files, title pages, appendices and supporting information.",
+    "zh": "适用于《社会发展》研究论文投稿、修订主稿、题名页和独立附件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Social Development Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14679507/homepage/forauthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": "Initial manuscripts retain figures and tables; revisions use separate figures and tables. Export individual files as needed.",
+      "options": [
+        "manuscript",
+        "revision",
+        "title",
+        "named",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "revision": {
+          "en": "Revision manuscript",
+          "zh": "修订主稿"
+        },
+        "named": {
+          "en": "Full manuscript",
+          "zh": "稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        }
+      },
+      "setup": true
+    },
+    "figure_index": {
+      "type": "number",
+      "label": {
+        "zh": "图序号",
+        "en": "Figure index"
+      },
+      "default": 0,
+      "description": "0 exports all; enter a positive figure number for one artwork file."
+    },
+    "table_index": {
+      "type": "number",
+      "label": {
+        "zh": "表序号",
+        "en": "Table index"
+      },
+      "default": 0,
+      "description": "0 exports all tables; enter a positive index to export one table."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "notes",
+    "ai-disclosure"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-disclosure"
+    ]
+  }
+}

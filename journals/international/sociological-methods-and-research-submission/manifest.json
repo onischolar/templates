@@ -1,0 +1,161 @@
+{
+  "id": "sociological-methods-and-research-submission",
+  "name": {
+    "zh": "社会学方法与研究投稿稿",
+    "en": "Sociological Methods & Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Sociological Methods & Research 匿名投稿主稿、独立题名页、图件及补充材料。",
+    "en": "For Sociological Methods & Research anonymous articles, separate title page, artwork and supplementary materials."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-sociological-association",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Sociological Methods & Research Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/SMR"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "revised",
+        "title",
+        "review-copy",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "合并图表文件",
+          "en": "Separate figures and tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "revised": {
+          "zh": "修订稿",
+          "en": "Revised manuscript"
+        }
+      },
+      "description": {
+        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
+        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Manuscript word count, for example 7500."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Enter statement"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "No conflict"
+        }
+      },
+      "description": "Select no conflict only when all authors confirm; otherwise enter the statement."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "anonymous-data-availability",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "preregistration",
+    "anonymous-preregistration",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "anonymous-acknowledgements",
+    "anonymous-conflicts",
+    "cover-approval",
+    "cover-originality",
+    "cover-fit",
+    "recommended-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "preregistration",
+      "cover-approval",
+      "cover-originality",
+      "cover-fit",
+      "recommended-reviewers"
+    ]
+  },
+  "class": "article"
+}

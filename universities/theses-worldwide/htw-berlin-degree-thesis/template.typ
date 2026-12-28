@@ -127,7 +127,7 @@
       pagebreak(weak:true)
       heading(numbering:none,tr([Anhang],[Appendices]))
       counter(heading).update(0)
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [Anhang])
       s("appendix")
     }
     if has(s("declaration")) and named{

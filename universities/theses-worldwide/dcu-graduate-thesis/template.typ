@@ -15,7 +15,7 @@
   let named=not m("is_blind",d:false)
   let names=if named{m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)}else{()}
   let size=int(m("body_size",d:"12"))*1pt
-  let lead=if m("spacing",d:"1.5")=="2"{size}else{size*.5}
+  let lead=if m("spacing",d:"1.5")=="2"{size*1.3}else{size*.725}
   let vol=m("volume_number")
   let vol-total=m("volume_total")
   let prefix=if has(vol) and has(vol-total){str(vol)+"-"}else{""}

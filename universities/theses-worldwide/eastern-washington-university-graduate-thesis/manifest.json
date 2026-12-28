@@ -1,0 +1,164 @@
+{
+  "id": "eastern-washington-university-graduate-thesis",
+  "name": {
+    "zh": "东华盛顿大学硕士与博士学位论文",
+    "en": "Eastern Washington University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于东华盛顿大学硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Eastern Washington University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis or Dissertation Formatting Requirements",
+    "url": "https://www.ewu.edu/grad/thesis/"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose the degree manuscript type.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系或专业",
+        "en": "Department/program"
+      },
+      "description": "Official program or department name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业时间",
+        "en": "Graduation"
+      },
+      "description": "Award month and year, or term and year as required.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Committee chair"
+      },
+      "description": "Committee chair or major advisor’s full name.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Other committee member names, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "contents": {
+      "type": "string",
+      "label": {
+        "zh": "目录",
+        "en": "Table of contents"
+      },
+      "description": "Include the optional table of contents.",
+      "setup": false,
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "包含",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "省略",
+          "en": "Omit"
+        }
+      }
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Lists of figures/tables"
+      },
+      "description": "Automatic: required when more than two items; select include to show shorter lists.",
+      "setup": false,
+      "default": "auto",
+      "options": [
+        "auto",
+        "yes"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Automatic"
+        },
+        "yes": {
+          "zh": "包含",
+          "en": "Include"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateParams": [
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "vita",
+      "committee-members"
+    ]
+  }
+}

@@ -81,7 +81,7 @@
         block(above:20pt,s(k))
       }
     }
-    abstract-page("abstract",fi)
+    abstract-page(if not has("abstract") and has(if fi{"abstract-fi"}else{"abstract-en"}){if fi{"abstract-fi"}else{"abstract-en"}}else{"abstract"},fi)
     if fi{abstract-page("abstract-en",false,translated:true)}else{abstract-page("abstract-fi",true,translated:true)}
     if named and has("acknowledgements"){pagebreak(weak:true);heading(outlined:false,tr([KIITOKSET],[ACKNOWLEDGEMENTS]));s("acknowledgements")}
     if has("abbreviations"){pagebreak(weak:true);heading(outlined:false,tr([SYMBOLI- JA LYHENNELUETTELO],[SYMBOLS AND ABBREVIATIONS]));s("abbreviations")}
@@ -102,8 +102,8 @@
     context if query(heading.where(supplement:chap,outlined:true)).len()>0{
       heading(outlined:false,strong(tr([Sisällysluettelo],[Table of contents])))
       if has("abstract"){block(tr([Tiivistelmä],[Abstract]))}
-      if has("abstract-en"){block([Abstract])}
-      if has("abstract-fi"){block([Tiivistelmä])}
+      if fi and has("abstract-en"){block([Abstract])} else if not fi and not has("abstract") and has("abstract-en"){block([Abstract])}
+      if not fi and has("abstract-fi"){block([Tiivistelmä])} else if fi and not has("abstract") and has("abstract-fi"){block([Tiivistelmä])}
       if named and has("acknowledgements"){block(tr([Kiitokset],[Acknowledgements]))}
       if has("abbreviations"){block(tr([Symboli- ja lyhenneluettelo],[Symbols and abbreviations]))}
       if declared{block(tr([Ilmoitukset],[Declarations]))}

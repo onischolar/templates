@@ -1,0 +1,206 @@
+{
+  "id": "eskisehir-technical-university-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "埃斯基谢希尔技术大学硕博士学位论文",
+    "en": "Eskişehir Technical University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于埃斯基谢希尔技术大学土耳其语及英语硕博士学位论文。OniScholar 社区模板。",
+    "en": "For Turkish and English master’s and doctoral theses at Eskişehir Technical University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Lisansüstü Tez Yazım Kılavuzu (2018) ve Tez Yazım Şablonu (2026 V1.5)",
+    "url": "https://lee.eskisehir.edu.tr/tr/Icerik/Detay/kilavuzlar-ve-sablonlar"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree type.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Month and year"
+      },
+      "description": "Month and year.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Department.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Programme.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Co-supervisor."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Defense date."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Institute director"
+      },
+      "description": "Institute director."
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Translated title."
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Translated keywords."
+    },
+    "jury1": {
+      "type": "string",
+      "label": {
+        "zh": "委员1",
+        "en": "Jury member 1"
+      },
+      "description": "Jury member 1."
+    },
+    "jury2": {
+      "type": "string",
+      "label": {
+        "zh": "委员2",
+        "en": "Jury member 2"
+      },
+      "description": "Jury member 2."
+    },
+    "jury3": {
+      "type": "string",
+      "label": {
+        "zh": "委员3",
+        "en": "Jury member 3"
+      },
+      "description": "Jury member 3."
+    },
+    "jury4": {
+      "type": "string",
+      "label": {
+        "zh": "委员4",
+        "en": "Jury member 4"
+      },
+      "description": "Jury member 4."
+    },
+    "discipline_translated": {
+      "type": "string",
+      "label": {
+        "zh": "译文学科",
+        "en": "Translated department"
+      },
+      "description": "Translated department for the second abstract."
+    },
+    "programme_translated": {
+      "type": "string",
+      "label": {
+        "zh": "译文专业",
+        "en": "Translated programme"
+      },
+      "description": "Translated programme for the second abstract."
+    }
+  },
+  "slotOrder": [
+    "funding",
+    "approval",
+    "supervisor-approval",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "acknowledgements",
+    "declaration",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "approval",
+      "supervisor-approval",
+      "acknowledgements",
+      "declaration",
+      "biography"
+    ],
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "jury1",
+      "jury2",
+      "jury3",
+      "jury4",
+      "director"
+    ]
+  }
+}

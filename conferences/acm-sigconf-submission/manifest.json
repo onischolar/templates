@@ -5,15 +5,15 @@
     "en": "ACM SIGCONF Two-Column Conference Submission"
   },
   "description": {
-    "zh": "适用于使用 ACM SIGCONF 双栏格式的 KDD、ACM Web（WWW）、SIGIR、ACM Multimedia、CCS、SIGMOD、ISCA、WSDM、CIKM、RecSys 和 MobiCom 论文投稿。",
-    "en": "For ACM SIGCONF two-column submissions to KDD, ACM Web (WWW), SIGIR, ACM Multimedia, CCS, SIGMOD, ISCA, WSDM, CIKM, RecSys, and MobiCom."
+    "zh": "适用于采用 ACM SIGCONF 双栏格式的会议研究论文，含 GECCO、MobiCom 和 MobiSys 版式。",
+    "en": "Research papers using ACM SIGCONF two-column layout, including GECCO, MobiCom and MobiSys."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "acm-sig-proceedings-long-author-list",
+  "citationStyle": "association-for-computing-machinery",
   "reference": {
-    "label": "ACM proceedings template and KDD 2027 research-track format",
+    "label": "ACM SIGCONF Primary Article Template",
     "url": "https://kdd2027.kdd.org/research-track-call-for-papers/"
   },
   "params": {
@@ -22,7 +22,8 @@
       "label": {
         "zh": "副标题",
         "en": "Subtitle"
-      }
+      },
+      "description": "For SoCC, enter the paper type. For SACMAT special tracks, enter [BlueSky Paper], [Dataset/Tool Paper], or the required track name."
     },
     "running_authors": {
       "type": "string",
@@ -34,8 +35,8 @@
     "running_title": {
       "type": "string",
       "label": {
-        "zh": "页眉短标题（选填）",
-        "en": "Short running title (optional)"
+        "zh": "页眉短标题",
+        "en": "Short running title"
       }
     },
     "meeting_line": {
@@ -44,7 +45,7 @@
         "zh": "会议信息",
         "en": "Meeting line"
       },
-      "description": "Conference running text supplied by the organizers"
+      "description": "Organizer’s running meeting text, e.g. ISCA ’27, June 5–9, 2027, Atlanta, Georgia, USA."
     },
     "ccs_concepts": {
       "type": "string",
@@ -52,7 +53,7 @@
         "zh": "ACM CCS分类",
         "en": "ACM CCS concepts"
       },
-      "description": "use terms supplied by the ACM generator"
+      "description": "Enter ACM CCS generator terms; ASIACCS and EWSN require this classification."
     },
     "reference_format": {
       "type": "string",
@@ -68,15 +69,16 @@
         "zh": "出版页脚",
         "en": "Publication footer"
       },
-      "description": "Named copy only: organizer-approved copyright, ISBN and DOI footer text"
+      "description": "Named copy: paste organizer-approved copyright, ISBN and DOI footer. CIDR final requires its current copyright notice."
     },
     "review_copy": {
       "type": "boolean",
       "label": {
-        "zh": "为具名审校稿也印行号和页码",
-        "en": "Show line numbers and folios in a named review proof"
+        "zh": "具名审稿行号",
+        "en": "Named review line numbers"
       },
-      "default": false
+      "default": false,
+      "description": "Show lines and folios for named review; enable for DocEng submissions, disable for the camera-ready copy."
     },
     "isca_paper_id": {
       "type": "string",
@@ -84,7 +86,7 @@
         "zh": "ISCA论文编号",
         "en": "ISCA paper ID"
       },
-      "description": "ISCA 2027 anonymous submissions only: assigned paper number for the required confidentiality banner"
+      "description": "ISCA review submission number, e.g. 123. Select ISCA and enter the assigned ID."
     },
     "no_review_lines": {
       "type": "boolean",
@@ -102,16 +104,479 @@
         "en": "10-point body text"
       },
       "default": false,
-      "description": "Use 10-point body text for SIGCONF venues that require it (e.g., MobiCom)"
+      "description": "Select for DEBS (10-point body text). SIGMOBILE sets its full type sizes separately."
+    },
+    "venue": {
+      "type": "string",
+      "label": {
+        "en": "Meeting",
+        "zh": "会议"
+      },
+      "description": "Choose a meeting format; ICTIR includes appendices in blind review only; select Complete reading copy to inspect all material.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "gecco",
+        "sigmobile",
+        "sigcse",
+        "sac",
+        "sigmod",
+        "multimedia",
+        "ics",
+        "hpdc",
+        "icmr",
+        "icpe",
+        "asiaccs",
+        "isca",
+        "hri",
+        "pact",
+        "hotnets",
+        "nime",
+        "codaspy",
+        "secdev",
+        "spaa",
+        "hscc",
+        "ictir",
+        "pads",
+        "icdcn",
+        "cf",
+        "websci",
+        "ewsn",
+        "cidr",
+        "icail",
+        "hotos",
+        "iswc",
+        "iva",
+        "mmasia"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Standard SIGCONF",
+          "zh": "标准 SIGCONF"
+        },
+        "gecco": {
+          "en": "GECCO",
+          "zh": "GECCO"
+        },
+        "sigmobile": {
+          "en": "SIGMOBILE (MobiCom / MobiSys)",
+          "zh": "SIGMOBILE（MobiCom／MobiSys）"
+        },
+        "sigcse": {
+          "en": "SIGCSE Technical Symposium",
+          "zh": "SIGCSE 技术研讨会"
+        },
+        "sac": {
+          "en": "ACM SAC",
+          "zh": "ACM SAC"
+        },
+        "sigmod": {
+          "en": "SIGMOD research",
+          "zh": "SIGMOD 研究论文"
+        },
+        "multimedia": {
+          "en": "ACM Multimedia (main technical papers)",
+          "zh": "ACM Multimedia 技术论文"
+        },
+        "ics": {
+          "en": "ACM ICS (supercomputing)",
+          "zh": "ACM ICS 超级计算"
+        },
+        "hpdc": {
+          "en": "ACM HPDC",
+          "zh": "ACM HPDC"
+        },
+        "icmr": {
+          "en": "ACM ICMR",
+          "zh": "ACM ICMR"
+        },
+        "icpe": {
+          "en": "ACM/SPEC ICPE (research)",
+          "zh": "ACM/SPEC ICPE 研究论文"
+        },
+        "asiaccs": {
+          "en": "ACM ASIACCS",
+          "zh": "ACM ASIACCS 亚洲计算机与通信安全"
+        },
+        "isca": {
+          "en": "ISCA (ACM SIGCONF 2027)",
+          "zh": "ISCA 计算机体系结构（ACM SIGCONF）"
+        },
+        "hri": {
+          "zh": "HRI 人机交互",
+          "en": "HRI (Human-Robot Interaction)"
+        },
+        "pact": {
+          "zh": "PACT 并行架构与编译",
+          "en": "PACT (Parallel Architectures and Compilation)"
+        },
+        "hotnets": {
+          "en": "ACM HotNets (10 pt, no appendix)",
+          "zh": "ACM HotNets（10 磅，不收附录）"
+        },
+        "nime": {
+          "en": "NIME (A4 research papers)",
+          "zh": "NIME（A4 研究论文）"
+        },
+        "codaspy": {
+          "en": "ACM CODASPY",
+          "zh": "ACM CODASPY 数据与应用安全"
+        },
+        "secdev": {
+          "en": "ACM SecDev",
+          "zh": "ACM SecDev 安全开发"
+        },
+        "spaa": {
+          "en": "ACM SPAA (regular title page or brief)",
+          "zh": "ACM SPAA（常规独立标题页／简报）"
+        },
+        "hscc": {
+          "en": "HSCC+ICCPS (appendix on new page)",
+          "zh": "HSCC＋ICCPS（另起附录页）"
+        },
+        "ictir": {
+          "zh": "ICTIR（附录仅供评审）",
+          "en": "ICTIR (review-only appendix)"
+        },
+        "pads": {
+          "en": "SIGSIM-PADS (no review acknowledgments)",
+          "zh": "SIGSIM-PADS（匿名稿不印致谢）"
+        },
+        "icdcn": {
+          "zh": "ICDCN（分布式计算）",
+          "en": "ICDCN"
+        },
+        "cf": {
+          "zh": "CF（计算前沿）",
+          "en": "Computing Frontiers"
+        },
+        "websci": {
+          "en": "WebSci",
+          "zh": "WebSci（网络科学）"
+        },
+        "ewsn": {
+          "en": "EWSN (10pt review / 9pt final)",
+          "zh": "EWSN（10pt审稿／9pt终稿）"
+        },
+        "cidr": {
+          "en": "CIDR (named review / final)",
+          "zh": "CIDR（具名审稿／终稿）"
+        },
+        "icail": {
+          "en": "ICAIL (anonymous paper ID)",
+          "zh": "ICAIL（匿名稿编号）"
+        },
+        "hotos": {
+          "en": "HotOS (10 pt, numbered pages)",
+          "zh": "HotOS（10pt，有页码）"
+        },
+        "iswc": {
+          "zh": "ISWC 可穿戴（不收附录）",
+          "en": "ISWC Wearable Notes / Briefs (no appendices)"
+        },
+        "iva": {
+          "zh": "IVA 虚拟智能体（双栏）",
+          "en": "IVA Intelligent Virtual Agents (double-column)"
+        },
+        "mmasia": {
+          "zh": "ACM Multimedia Asia 常规论文",
+          "en": "ACM Multimedia Asia regular papers (6+2)"
+        }
+      }
+    },
+    "anonymous_author_count": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "匿名作者人数",
+        "en": "Anonymous author count"
+      },
+      "description": "SIGCSE review only: enter the number of authors, so every four-line block is reserved."
+    },
+    "acknowledgment_lines": {
+      "type": "number",
+      "default": 0,
+      "label": {
+        "zh": "致谢预留行数",
+        "en": "Acknowledgment lines"
+      },
+      "description": "SIGCSE review only: reserve the number of lines needed for the final acknowledgments."
+    },
+    "sigmod_type": {
+      "type": "string",
+      "label": {
+        "zh": "SIGMOD 论文类型",
+        "en": "SIGMOD paper type"
+      },
+      "description": "For SIGMOD, the selected research category adds its required title suffix.",
+      "options": [
+        "regular",
+        "experiments",
+        "applications"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "常规研究",
+          "en": "Regular research"
+        },
+        "experiments": {
+          "zh": "实验与分析",
+          "en": "Experiments & Analysis"
+        },
+        "applications": {
+          "zh": "数据科学应用",
+          "en": "Data-intensive & data science application"
+        }
+      },
+      "default": "regular",
+      "setup": false
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Venue submission follows its appendix rule; export separate appendix where allowed or complete reading copy for checking.",
+      "options": [
+        "standard",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "按会议要求",
+          "en": "Venue submission"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "supplement": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        }
+      },
+      "default": "standard",
+      "setup": true
+    },
+    "hpdc_paper_type": {
+      "type": "string",
+      "label": {
+        "en": "HPDC paper type",
+        "zh": "HPDC 论文类型"
+      },
+      "options": [
+        "regular",
+        "tools"
+      ],
+      "optionLabels": {
+        "regular": {
+          "en": "Regular",
+          "zh": "研究论文"
+        },
+        "tools": {
+          "en": "Tools, Data, and Operational Experience Paper",
+          "zh": "工具、数据和运行经验论文"
+        }
+      },
+      "default": "regular"
+    },
+    "hpdc_paper_id": {
+      "type": "string",
+      "label": {
+        "en": "HPDC paper ID",
+        "zh": "HPDC 稿件编号"
+      },
+      "description": "Anonymous submission number, e.g. 42."
+    },
+    "isca_year": {
+      "type": "string",
+      "label": {
+        "en": "ISCA year",
+        "zh": "ISCA 年份"
+      },
+      "description": "Edition year for the ISCA review banner, e.g. 2027."
+    },
+    "asiaccs_sok": {
+      "type": "boolean",
+      "label": {
+        "zh": "SoK 论文",
+        "en": "SoK paper"
+      },
+      "description": "For ASIACCS Systematisation of Knowledge paper, adds the required SoK: title prefix.",
+      "default": false
+    },
+    "pact_tpe": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "工具与实践论文",
+        "en": "PACT TPE paper"
+      },
+      "description": "For PACT Tools and Practical Experience papers; adds the required TPE: title prefix."
+    },
+    "nime_separate_appendix": {
+      "type": "boolean",
+      "label": {
+        "en": "NIME separate appendix",
+        "zh": "NIME 附录另交"
+      },
+      "default": false,
+      "description": "For NIME, enable when submitting supplemental material separately; then choose Separate appendix to export it."
+    },
+    "codaspy_type": {
+      "type": "string",
+      "label": {
+        "zh": "CODASPY 轨道",
+        "en": "CODASPY track"
+      },
+      "description": "Required subtitle for data/toolset, invited BlueSky or invited SoK papers.",
+      "options": [
+        "research",
+        "dataset",
+        "bluesky",
+        "sok"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research",
+          "zh": "研究论文"
+        },
+        "dataset": {
+          "en": "Data/Toolset",
+          "zh": "数据／工具"
+        },
+        "bluesky": {
+          "en": "BlueSky",
+          "zh": "BlueSky"
+        },
+        "sok": {
+          "en": "SoK",
+          "zh": "知识体系化"
+        }
+      },
+      "default": "research"
+    },
+    "secdev_sok": {
+      "type": "boolean",
+      "label": {
+        "zh": "SecDev SoK",
+        "en": "SecDev SoK"
+      },
+      "description": "Prefix the title with SoK: for a systematization-of-knowledge paper.",
+      "default": false
+    },
+    "spaa_kind": {
+      "type": "string",
+      "label": {
+        "en": "SPAA paper type",
+        "zh": "SPAA稿件类型"
+      },
+      "description": "Regular paper with title page, full-paper-only submission, or brief announcement without an appendix.",
+      "options": [
+        "regular",
+        "full-only",
+        "brief"
+      ],
+      "default": "regular",
+      "optionLabels": {
+        "regular": {
+          "en": "Regular paper",
+          "zh": "常规论文"
+        },
+        "full-only": {
+          "en": "Full paper only",
+          "zh": "仅长文"
+        },
+        "brief": {
+          "en": "Brief Announcement",
+          "zh": "简报"
+        }
+      }
+    },
+    "ewsn_track": {
+      "type": "string",
+      "label": {
+        "en": "EWSN paper type",
+        "zh": "EWSN 稿件类型"
+      },
+      "description": "EWSN short paper titles begin with the selected track prefix. Full papers have no prefix.",
+      "options": [
+        "full",
+        "vision",
+        "position",
+        "wip"
+      ],
+      "optionLabels": {
+        "full": {
+          "en": "Full paper",
+          "zh": "全文"
+        },
+        "vision": {
+          "en": "Vision paper",
+          "zh": "愿景论文"
+        },
+        "position": {
+          "en": "Position paper",
+          "zh": "观点论文"
+        },
+        "wip": {
+          "en": "Work in progress",
+          "zh": "在研论文"
+        }
+      },
+      "default": "full"
+    },
+    "cidr_stage": {
+      "type": "string",
+      "label": {
+        "en": "CIDR stage",
+        "zh": "CIDR 稿件阶段"
+      },
+      "description": "Initial papers and demos: at most 6 pages including references and appendix. Final papers: no page limit; enter the official copyright text.",
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Named initial submission",
+          "zh": "具名初稿"
+        },
+        "final": {
+          "en": "Named final paper",
+          "zh": "具名终稿"
+        }
+      }
+    },
+    "submission_id": {
+      "type": "string",
+      "label": {
+        "en": "Submission ID",
+        "zh": "投稿编号"
+      },
+      "description": "ICAIL: paper identifier replacing author names and affiliations in the anonymous manuscript.",
+      "default": ""
     }
   },
   "slotOrder": [
     "teaser",
     "teaser-blind",
     "abstract",
+    "self-assessment",
     "body",
     "acknowledgements",
+    "anonymous-acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-considerations",
+    "ethics-considerations-blind",
+    "ai-use",
     "bibliography",
+    "open-science",
     "appendix"
   ],
   "review": {
@@ -123,7 +588,9 @@
     "privateSlots": [
       "teaser",
       "acknowledgements",
-      "author-contact"
+      "author-contact",
+      "data-availability",
+      "ethics-considerations"
     ]
   }
 }

@@ -2,6 +2,16 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let meta=if meta.is_blind{
+    let result=meta
+    for (field,anonymous) in (
+      ("conflict","anonymous_conflict"),
+      ("ethics","anonymous_ethics"),
+    ){
+      result.insert(field,meta.at(anonymous,default:""))
+    }
+    result
+  }else{meta}
   show: oni-academic-defaults
   show: oni-figures.with(translated:(image:[Figure],table:[Table]))
   let p(k,default:"")=meta.at(k,default:default)
@@ -24,13 +34,13 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center+bottom)
   set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:5.25pt,spacing:5.25pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:7.6pt,spacing:7.6pt,justify:true)
   set footnote(numbering:"1)")
   show footnote.entry:set text(font:zh-serif,size:10.5pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt,justify:false)
+  show footnote.entry:set par(first-line-indent:0pt,leading:7.6pt,spacing:7.6pt,justify:false)
   let row(c,font:zh-serif,weight:"regular",where:left,above:0pt,below:5.25pt,sticky:false)=block(width:100%,above:above,below:below,sticky:sticky,{
     set text(font:font,weight:weight)
-    set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt,justify:where==left)
+    set par(first-line-indent:0pt,leading:7.6pt,spacing:7.6pt,justify:where==left)
     align(where,c)
   })
   let notes=()
@@ -70,15 +80,56 @@
   show figure.where(kind:table):set figure.caption(position:top)
   set figure.caption(separator:h(1em))
   show figure.caption:set text(font:zh-serif,size:10.5pt)
-  show figure.caption:set par(first-line-indent:0pt,leading:5.25pt)
+  show figure.caption:set par(first-line-indent:0pt,leading:7.6pt)
   show figure.caption:set align(center)
   show figure:set block(above:5.25pt,below:5.25pt)
   set table(align:left+top)
   show table:set text(size:10.5pt)
-  show table:set par(first-line-indent:0pt,leading:5.25pt,justify:false)
+  show table:set par(first-line-indent:0pt,leading:7.6pt,justify:false)
   s("body")
   if named and has(s("acknowledgements")){heading(numbering:none)[致谢（Acknowledgements）];s("acknowledgements")}
-  if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if has(s("appendix")){
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   if named and has(p("contribution")){heading(numbering:none)[作者贡献（Authors Contribution）];p("contribution")}
   if has(p("conflict")){heading(numbering:none)[利益冲突声明（Conflict of Interests）];p("conflict")}
   if has(p("ethics")){
@@ -90,7 +141,7 @@
   if has(p("ai_disclosure")){heading(numbering:none)[AI辅助技术声明（AI Disclosure）];p("ai_disclosure")}
   if has(s("bibliography")) or has(s("bib_manual")){
     row([参考文献],weight:"bold",where:center,above:5.25pt,sticky:true)
-    render-bib(s("bibliography"),size:10.5pt,leading:5.25pt,hanging-indent:2em)
+    render-bib(s("bibliography"),size:10.5pt,leading:7.6pt,hanging-indent:2em)
   }
   // Native custom slots keep labels and cross-references intact while grouping the submitted illustrations after references.
   s("tables")

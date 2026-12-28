@@ -137,5 +137,16 @@
   if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     final([Bibliography],noindent(render-bib(s("bibliography"),leading:1.8pt,entry-spacing:15.6pt)))
   }
-  if s("appendix")!=[] {final([Appendix],s("appendix"))}
+  if s("appendix")!=[] {
+    flip()
+    counter(heading).update(0)
+    let app-num(..n)={
+          let ns=n.pos()
+          if ns.len()==1 {[Appendix #numbering("A",ns.first())]} else {numbering("A.1",..ns)}
+        }
+        set heading(numbering:app-num,supplement:[Appendix])
+    let appendix=s("appendix")
+    if not appendix.fields().at("children",default:(appendix,)).any(x=>x.func()==heading and x.depth==1) {centered(h1([Appendix],listed:true))}
+    appendix
+  }
 }

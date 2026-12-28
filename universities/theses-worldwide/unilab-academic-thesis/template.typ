@@ -171,6 +171,7 @@
       show heading:set block(above:0pt,below:29.4pt)
       heading(numbering:none,outlined:false,if pt{[RESUMO]}else{foreign-title})
       s(k)
+      if pt and not en and has(s("abstract")) and has(s("abstract-pt")){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",tr([O resumo em português já usa o campo Resumo. Reúna o texto adicional em um único resumo.],[The Portuguese abstract already uses the primary Abstract field. Combine the additional text into one abstract.])))}
       if has(kws){v(20.7pt);[#strong(if pt{[Palavras-chave:]}else{foreign-kw}) #kws]}
     }
     next()
@@ -180,7 +181,7 @@
     abs("abstract-pt",true,p("other_keywords_pt"))
     abs("abstract",false,keywords)
   }else{
-    abs("abstract",true,keywords)
+    abs(if has(s("abstract")){"abstract"}else{"abstract-pt"},true,keywords)
     abs("abstract-en",false,p("other_keywords"))
   }
   if has(s("abstract-extra")){

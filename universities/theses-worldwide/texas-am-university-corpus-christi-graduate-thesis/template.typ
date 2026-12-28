@@ -11,7 +11,10 @@
   let numbered=not chapters or get("subheading_numbers",d:"no")=="yes"
   let lead=15.6pt
   let single=1.8pt
-  let full=has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography"))
+    or (not meta.is_blind and (has(at("dedication")) or has(at("acknowledgements"))))
+  )
   let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}
   let is-top(c)=c.func()==heading and {let l=c.fields().at("level",default:auto);if l==auto{c.fields().at("depth",default:1)==1}else{l==1}}
   let app-nodes=if has(at("appendix")){seq(at("appendix"))}else{()}
@@ -191,6 +194,7 @@
     set table(inset:(x:4pt,y:4pt),align:left+top)
     show table:set par(first-line-indent:0pt,leading:lead,spacing:single)
     show footnote.entry:set text(size:12pt)
+    show footnote.entry:set par(first-line-indent:0pt,leading:lead,spacing:lead)
     counter(heading).update(0)
     if has(at("body")){
       for node in seq(at("body")){

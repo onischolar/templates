@@ -47,7 +47,7 @@
   }
   set heading(numbering:hnum)
   show heading:h=>context{
-    let n=if h.numbering==none{[]}else{hnum(..counter(heading).at(h.location()))}
+    let n=if h.numbering==none{[]}else{numbering(h.numbering,..counter(heading).at(h.location()))}
     block(width:100%,above:if h.level==1{30pt}else{lead},below:if h.level==1{28pt}else{lead},sticky:true,{
       set par(first-line-indent:0pt,leading:lead,spacing:lead)
       align(if h.level==1{center}else{left},pad(left:if h.level==1{0pt}else{2em},text(font:zh-serif,weight:"bold",size:if h.level==1{17pt}else{size},[#n#h.body])))
@@ -177,18 +177,58 @@
     }
   }
   notes(s("body"))
+  let render-appendix(doc, lab: "附录", formula-label: [式], flow: x => x, heading-style: none) = {
+    counter(heading).update(0)
+    set heading(supplement: lab, numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { lab + " " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    show heading.where(level: 1): h => if heading-style == none { h } else { context {
+      let n = if h.numbering == none { [] } else { numbering(h.numbering, ..counter(heading).at(h.location())) }
+      heading-style(if n == [] { h.body } else { [#n #h.body] })
+    }}
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      show math.equation.where(block: true): set math.equation(numbering: n => "(" + num(n) + ")", supplement: formula-label)
+      flow(content)
+    }
+    if cuts.len() == 0 {
+      heading(numbering: none)[#lab A]
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        nodes.at(start)
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
+  }
   if has("appendix"){
-    heading(numbering:none)[附录]
-    notes(s("appendix"))
+    render-appendix(s("appendix"),flow:notes)
   }
   if not blind{
     if units not in (none,[], ""){row([［作者单位：#units］],font:zh-fangsong,where:right,gap:pitch)}
     if g("author_bio")!=""{row(g("author_bio"),font:zh-fangsong,where:right,gap:lead)}
     if has("acknowledgements"){notes(s("acknowledgements"))}
   }
-  if other-style and slots.bib_entries.len() > 0 {
+  let manual-bib = slots.at("bib_manual", default:none)
+  if other-style and (slots.bib_entries.len() > 0 or manual-bib not in (none, [], [ ], "")) {
     parbreak()
     slots.at("bibliography", default: none)
+  } else if not other-style and manual-bib not in (none, [], [ ], "") {
+    block(width:100%,above:5pt,below:5pt,text(style:"italic",
+      if meta.at("lang",default:"zh-CN") in ("zh-TW","zh-HK","zh-Hant") { [本刊採用隨文註釋，不列文末參考文獻表。手錄書目仍保留在原稿，請將相關條目移入相應註釋。] }
+      else if meta.at("lang_code",default:"zh")=="zh" { [本刊采用随文注释，不列文末参考文献表。手录书目仍保留在原稿，请将相关条目移入相应注释。] }
+      else { [This journal uses notes rather than an end-of-text reference list. Your manually entered references remain in the manuscript; move the relevant entries into the corresponding notes before submission.] }
+    ))
   }
   if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
     if g("title_en")!=""{row(g("title_en"),fs:14pt,font:latin-serif,weight:"bold",where:center,gap:pitch)}

@@ -1,0 +1,85 @@
+{
+  "id": "aaaai-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国过敏哮喘免疫学会 AAAAI 年会科研摘要",
+    "en": "American Academy of Allergy, Asthma & Immunology (AAAAI) Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 AAAAI 年会科研摘要，题名少于250字符，采用研究依据、方法、结果、结论四栏，无图表；单选关键词，另填资金和AI使用声明。",
+    "en": "Scientific research abstract for AAAAI Annual Meeting; title under 250 characters, four sections, no graphics. One selected keyword, separate funding and generative AI disclosures."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "AAAAI 2027 Annual Meeting Abstract Submission Guide",
+    "url": "https://annualmeeting.aaaai.org/UserFiles/file/AbstractSubmissionGuide.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "funding",
+    "ai-disclosure",
+    "conflict-of-interest",
+    "ethics",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "conflict-of-interest",
+      "ai-disclosure",
+      "acknowledgements",
+      "ethics"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete-draft"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿摘要（无图表）",
+          "en": "Submission proof (no graphics)"
+        },
+        "complete-draft": {
+          "zh": "完整草稿（含图表）",
+          "en": "Complete draft (with graphics)"
+        }
+      },
+      "description": "Submission proof flags prohibited figures/tables; complete draft includes them for review.",
+      "setup": true
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    }
+  }
+}

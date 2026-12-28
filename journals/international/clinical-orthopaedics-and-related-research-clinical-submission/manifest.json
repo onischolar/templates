@@ -1,0 +1,169 @@
+{
+  "id": "clinical-orthopaedics-and-related-research-clinical-submission",
+  "name": {
+    "zh": "《临床骨科及相关研究》临床研究论文",
+    "en": "Clinical Orthopaedics and Related Research Clinical Research Article"
+  },
+  "description": {
+    "zh": "适用于《临床骨科及相关研究》临床研究论文，支持完整核对稿与独立投稿文件。",
+    "en": "Clinical research articles for Clinical Orthopaedics and Related Research; masked manuscript, separate title sheet and artwork."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "clinical-orthopaedics-and-related-research",
+  "reference": {
+    "label": "CORR Clinical Research Author Instructions",
+    "url": "https://journals.lww.com/clinorthop/Pages/CORR_IFA.aspx"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "匿名由软件的匿名审稿开关控制。选择主稿、完整核对稿或独立文件。",
+        "en": "The anonymous review switch controls names. Choose manuscript, full review copy or a separate submission file."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement",
+        "artwork"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "artwork": {
+          "zh": "独立图表",
+          "en": "Separate artwork"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的邮寄地址。",
+        "en": "Corresponding author’s mailing address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "zh": "含国际区号。",
+        "en": "Telephone including country code."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序用分号分隔。",
+        "en": "Degrees in author order separated by semicolons."
+      },
+      "default": ""
+    },
+    "level_of_evidence": {
+      "type": "string",
+      "label": {
+        "zh": "证据等级",
+        "en": "Level of evidence"
+      },
+      "description": {
+        "zh": "例如 Level II。",
+        "en": "E.g. Level II."
+      },
+      "default": ""
+    },
+    "study_location": {
+      "type": "string",
+      "label": {
+        "zh": "研究地点",
+        "en": "Location of work"
+      },
+      "description": {
+        "zh": "多机构研究说明实际地点。",
+        "en": "Location of the work for multi-institutional studies."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "consent",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "consent",
+      "data-availability",
+      "correspondence"
+    ]
+  }
+}

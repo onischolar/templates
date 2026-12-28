@@ -119,7 +119,7 @@
     if has(keys){parbreak();[#strong(if english{[Keywords:]}else{[Palavras-chave:]}) #keys]}
     next()
   }
-  summary(if en{s("abstract-pt")}else{s("abstract")},false,if en{g("keywords_pt")}else{meta.keywords_list.join("; ")})
+  summary(if en{s("abstract-pt")}else if has(s("abstract")){s("abstract")}else{s("abstract-pt")},false,if en{g("keywords_pt")}else{meta.keywords_list.join("; ")})
   summary(if en{s("abstract")}else{s("abstract-en")},true,if en{meta.keywords_list.join("; ")}else{g("keywords_en")})
   if has(s("abstract-extended")){used;front-h([Resumo alargado],listed:false);s("abstract-extended");next()}
   context if query(heading.where(outlined:true)).len()>0{

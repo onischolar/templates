@@ -33,7 +33,15 @@
     set par(leading:5pt,spacing:5pt,justify:false,first-line-indent:0pt)
     content
   })
-  let full=has(s("body")) or has(s("abstract")) or has(s("abstract-ko")) or has(s("abstract-en"))
+  let full= (
+    has(s("body")) or has(s("abstract")) or has(s("abstract-ko")) or has(s("abstract-en"))
+    or has(s("glossary"))
+    or has(s("bibliography"))
+    or has(s("appendix"))
+    or has(s("index"))
+    or has(s("bib_manual"))
+    or (not meta.is_blind and (has(s("acknowledgements"))))
+  )
   let committee(sign:true)={
     grid(columns:(auto,1fr,auto),column-gutter:8pt,row-gutter:12mm,align:left+top,
       ..range(if phd{5}else{3}).map(i=>(

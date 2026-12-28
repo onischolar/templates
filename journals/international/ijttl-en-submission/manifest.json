@@ -19,6 +19,7 @@
   "slotOrder": [
     "abstract",
     "body",
+    "acknowledgements",
     "bibliography",
     "appendix",
     "declaration"
@@ -43,8 +44,8 @@
           "en": "Local preview"
         },
         "manuscript": {
-          "zh": "匿名正文",
-          "en": "Anonymous manuscript"
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         },
         "title-page": {
           "zh": "署名页",
@@ -56,7 +57,10 @@
         }
       },
       "setup": true,
-      "description": "Prepare separate files. PDF preview does not replace the required editable Word file."
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      }
     },
     "author_emails": {
       "type": "string",
@@ -83,7 +87,8 @@
       "author_orcids"
     ],
     "privateSlots": [
-      "declaration"
+      "declaration",
+      "acknowledgements"
     ]
   },
   "requires": "0.18.4"

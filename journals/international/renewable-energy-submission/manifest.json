@@ -8,15 +8,15 @@
     "en": "Elsevier Numbered Engineering Manuscript"
   },
   "description": {
-    "zh": "适用于 Renewable Energy、Building and Environment、Construction and Building Materials、Mechanical Systems and Signal Processing、Applied Thermal Engineering、International Journal of Heat and Mass Transfer、Computer Methods in Applied Mechanics and Engineering、Composite Structures、Composites Part B: Engineering、Knowledge-Based Systems、Journal of Alloys and Compounds、Corrosion Science、Applied Surface Science、Chemical Engineering Journal、Information Sciences、Applied Soft Computing、Neurocomputing、Materials Letters、Cement and Concrete Research、Biomaterials、Materials Science and Engineering: A、Materials Characterization、Surface and Coatings Technology、Additive Manufacturing、Separation and Purification Technology、Journal of Membrane Science、Nano Energy、Chemical Engineering Science、Journal of Power Sources、Electrochimica Acta、Applied Catalysis B: Environment and Energy、Colloids and Surfaces A: Physicochemical and Engineering Aspects、Colloids and Surfaces B: Biointerfaces、Powder Technology、Composites Science and Technology、Polymer、Journal of Catalysis、European Economic Review、Journal of International Economics 的具名研究稿（Materials Letters 短通讯）。",
-    "en": "For research manuscripts in Renewable Energy, Building and Environment, Construction and Building Materials, Mechanical Systems and Signal Processing, Applied Thermal Engineering, International Journal of Heat and Mass Transfer, Computer Methods in Applied Mechanics and Engineering, Composite Structures, Composites Part B: Engineering, Knowledge-Based Systems, Journal of Alloys and Compounds, Corrosion Science, Applied Surface Science, Chemical Engineering Journal, Information Sciences, Applied Soft Computing, Neurocomputing, Materials Letters, Cement and Concrete Research, Biomaterials, Materials Science and Engineering: A, Materials Characterization, Surface and Coatings Technology, Additive Manufacturing, Separation and Purification Technology, Journal of Membrane Science, Nano Energy, Chemical Engineering Science, Journal of Power Sources, Electrochimica Acta, Applied Catalysis B: Environment and Energy, Colloids and Surfaces A: Physicochemical and Engineering Aspects, Colloids and Surfaces B: Biointerfaces, Powder Technology, Composites Science and Technology, Polymer, Journal of Catalysis, European Economic Review and Journal of International Economics."
+    "zh": "适用于采用 Renewable Energy 等期刊相同顺序编码格式的研究论文和综述投稿；支持独立题名页、研究亮点与补充材料。",
+    "en": "For research and review submissions using the shared Elsevier numbered reference format, with separate title page, highlights and supplementary material."
   },
   "reference": {
-    "label": "Elsevier Renewable Energy Guide for Authors (December 2026); Building and Environment current official Guide for Authors (double spacing); current journal Guide for Authors for the listed numbered engineering journals (Dec 2026); natural-science lane checked JAC, Corrosion Science, Applied Surface Science, Chemical Engineering Journal; Dec 2026 official writing, review and reference rules for all listed titles; Materials Letters short communications; Dec 2026 Chemical Engineering Science and all added titles, numeric bracketed reference examples",
+    "label": "Elsevier Renewable Energy Guide for Authors (December 2026)",
     "url": "https://www.sciencedirect.com/journal/renewable-energy/publish/guide-for-authors"
   },
-  "citationStyle": "renewable-energy",
-  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/renewable-energy-submission/citation-locator.csl",
+  "requires": "0.19.0",
   "params": {
     "document_part": {
       "type": "string",
@@ -24,7 +24,7 @@
         "zh": "输出文件",
         "en": "Document output"
       },
-      "description": "Main or separate uploads. EA: figure captions; Powder Technology, CMAME, Information Sciences, Neurocomputing: bios ≤100 words.",
+      "description": "Double-anonymous: named title page and anonymous main/supplement. IJMTM: graphical abstract required separately (13 × 5 cm).",
       "options": [
         "preview",
         "main",
@@ -32,7 +32,10 @@
         "graphical-abstract",
         "supplement",
         "biographies",
-        "captions"
+        "captions",
+        "title-page",
+        "figures",
+        "tables"
       ],
       "optionLabels": {
         "preview": {
@@ -62,6 +65,18 @@
         "captions": {
           "zh": "独立图说明",
           "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
         }
       },
       "default": "preview",
@@ -73,7 +88,7 @@
         "zh": "通信信息",
         "en": "Corresponding author"
       },
-      "description": "Enter the corresponding author and full postal contact details."
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
     },
     "word_count": {
       "type": "string",
@@ -81,7 +96,7 @@
         "zh": "字数",
         "en": "Word count"
       },
-      "description": "Enter actual total words if requested. Materials Letters: ≤2,000 words, ≤4 figures/tables and ≤8 review pages."
+      "description": "Materials Letters ≤2,000 words. IJMTM research ≤10,000 words; review ≤20,000; short ≤5,000, excluding stated front/end matter."
     },
     "double_spacing": {
       "type": "boolean",
@@ -91,7 +106,7 @@
       },
       "default": false,
       "setup": true,
-      "description": "Enable for Building and Environment, Knowledge-Based Systems or Information Sciences. Leave 1.5 line spacing off."
+      "description": "Use double spacing for JBV and other journals requiring it."
     },
     "review_spacing": {
       "type": "boolean",
@@ -145,12 +160,14 @@
     "abstract-methods",
     "abstract-key-results",
     "abstract-conclusions",
+    "notation",
     "body",
     "acknowledgements",
     "funding",
     "author-contributions",
     "competing-interests",
     "data-availability",
+    "data-availability-blind",
     "ai-declaration",
     "appendix",
     "bibliography",
@@ -159,7 +176,9 @@
     "supplementary",
     "contact-details",
     "author-biographies",
-    "figure-legends"
+    "figure-legends",
+    "tables",
+    "figures"
   ],
   "review": {
     "privateFields": [
@@ -180,7 +199,8 @@
       "funding",
       "contact-details",
       "author-note",
-      "competing-interests"
+      "competing-interests",
+      "data-availability"
     ]
   }
 }

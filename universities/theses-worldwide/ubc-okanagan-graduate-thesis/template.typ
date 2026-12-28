@@ -38,7 +38,7 @@
   set page(paper: "us-letter", margin: (left: if f("binding") { 1.25in } else { 1in }, right: 1in, top: 1in, bottom: 1in),
     numbering: none, footer-descent: 0pt)
   set text(font: latin-serif + zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
-  set par(leading: if f("double_spacing") { 12pt } else { 6pt }, spacing: 15pt)
+  set par(leading: if f("double_spacing") { 15.6pt } else { 8.7pt }, spacing: 15pt)
   show quote.where(block: true): set par(leading: 2pt)
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 0pt)
@@ -96,10 +96,16 @@
     }
   }
   front("Abstract", {
-    show figure: none
-    show table: none
-    show image: none
+    show figure.where(kind: image): set figure(alt:"Figure omitted from the abstract.")
+    show figure.where(kind: table): set figure(alt:"Table omitted from the abstract.")
+    show figure.where(kind: image): _ => block(width:100%, above:4pt, below:4pt, [Figure omitted from the abstract in this format. Move it to the main text.]); show figure.where(kind: table): _ => block(width:100%, above:4pt, below:4pt, [Table omitted from the abstract in this format. Move it to the main text.])
+    let omitted-raw-table=label("oni-abstract-raw-table-0")
+    show table: _ => [#metadata(none)#omitted-raw-table]
+    show image: _ => block(width:100%, above:4pt, below:4pt, [Figure omitted from the abstract in this format. Move it to the main text.])
     slots.at("abstract", default: [])
+    context if query(omitted-raw-table).len()>0 {
+      block(width:100%, above:4pt, below:4pt, [Uncaptioned table omitted from the abstract in this format. Move it to the main text.])
+    }
   })
   front("Lay Summary", slots.at("lay-summary", default: []))
   front("Preface", {

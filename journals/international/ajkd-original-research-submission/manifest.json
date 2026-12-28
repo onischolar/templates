@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "american-journal-of-kidney-diseases",
   "reference": {
-    "label": "American Journal of Kidney Diseases – official author instructions (accessed 2026-12-27)",
+    "label": "American Journal of Kidney Diseases – official author instructions",
     "url": "https://legacyfileshare.elsevier.com/promis_misc/YAJKD_InformationforAuthorsandJournalPolicies.pdf"
   },
   "params": {
@@ -56,6 +56,30 @@
         "en": "Correspondence address"
       },
       "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "review-copy",
+        "manuscript"
+      ],
+      "default": "review-copy",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "Select the submission manuscript, a complete checking copy, or a separate attachment as available.",
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -77,11 +101,13 @@
     "body",
     "discussion",
     "ethics",
+    "ethics-blind",
     "author-contributions",
     "funding",
     "competing-interests",
     "acknowledgements",
     "data-availability",
+    "data-availability-blind",
     "bibliography",
     "tables",
     "figure-legends",
@@ -92,6 +118,13 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "ethics",
+      "author-contributions",
+      "competing-interests",
+      "funding"
     ]
   },
   "requires": "0.18.4"

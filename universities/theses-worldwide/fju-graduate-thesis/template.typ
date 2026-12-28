@@ -80,7 +80,14 @@
     let last=query(<fju-last>).first(default:none)
     if last!=none{counter(page).at(last.location()).first()}
   }
-  let zabs=if en{s("abstract-zh")}else{s("abstract")}
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zabs=if en{s("abstract-zh")}else{merge-primary("abstract-zh")}
   if has(zabs){
     zh({
       title-heading(zh([中文摘要],kind:"emph"),listed:true)
@@ -95,7 +102,7 @@
     },kind:"emph")
     next()
   }
-  let eabs=if en{s("abstract")}else{s("abstract-en")}
+  let eabs=if en{merge-primary("abstract-en")}else{s("abstract-en")}
   if has(eabs){
     text-en({
       title-heading([Abstract],listed:true)
@@ -212,7 +219,7 @@
   if has(s("appendix")){
     next()
     counter(heading).update(0)
-    set heading(numbering:(..ns)=>if ns.pos().len()==1{if en{[Appendix #numbering("A",ns.pos().first()) ]}else{[附錄#numbering("一",ns.pos().first())　]}}else{numbering("A.1",..ns.pos())},supplement:if en{[Appendix]}else{[附錄]})
+    set heading(numbering:(..ns)=>if ns.pos().len()==1{if en{[Appendix #numbering("A",ns.pos().first()) ]}else{[附錄 #numbering("A",ns.pos().first())　]}}else{numbering("A.1",..ns.pos())},supplement:if en{[Appendix]}else{[附錄]})
     set figure(numbering:n=>[#numbering("A",counter(heading).get().first()).#n])
     set math.equation(numbering:n=>[(#numbering("A",counter(heading).get().first()).#n)])
     show heading.where(level:1):set text(size:12pt,weight:"bold")
@@ -236,6 +243,7 @@
       cs.slice(i+1).join()
     }else{heading(level:1,if en{[Supplementary Data]}else{[補充資料]});a}
   }
+  if not doctor and named and has(s("vita")){block(width:100%,above:6pt,below:6pt,[個人簡歷列於博士論文版式；如為博士論文，請選擇博士學位。])}
   if doctor and named and has(s("vita")){
     next()
     title-heading(if en{[Vita]}else{zh([作者簡歷])})

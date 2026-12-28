@@ -81,7 +81,35 @@
       after=false
     }
   }
-  if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
+  if s("appendix")!=[]{
+    let app = s("appendix")
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { [附录#ns.first()] }
+      else {
+        [附录#ns.first()#numbering("（一）", ns.at(1))#if ns.len() > 2 { numbering("1.1", ..ns.slice(2)) }]
+      }
+    }, supplement: [附录])
+    // The published appendix uses local Chinese subsection marks; keep the complete semantic number for references.
+    show heading.where(level: 2).or(heading.where(level: 3)).or(heading.where(level: 4)): h => context {
+      let n = counter(heading).at(h.location()).last()
+      let shown = if h.depth == 2 { numbering("（一）", n) } else if h.depth == 3 { numbering("1.", n) } else { numbering("(1)", n) }
+      block(width: 100%, sticky: true, above: 10pt, below: 8pt, [#shown #h.body])
+    }
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show figure.where(kind: image): set figure(supplement: [附图], numbering: "1")
+    show figure.where(kind: table): set figure(supplement: [附表], numbering: "1")
+    show math.equation.where(block: true): set math.equation(numbering: "（1）", supplement: [附录式])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none)[附录1]
+      counter(heading).update(1)
+    }
+    app
+  }
   if not meta.is_blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
   let refs=slots.at("bib_entries",default:())
   let manual=slots.at("bib_manual",default:none)

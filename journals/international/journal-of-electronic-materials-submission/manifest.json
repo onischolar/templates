@@ -1,0 +1,79 @@
+{
+  "id": "journal-of-electronic-materials-submission",
+  "name": {
+    "zh": "电子材料学报（JEM）",
+    "en": "Journal of Electronic Materials"
+  },
+  "description": {
+    "zh": "适用于电子材料学报（JEM）的英文投稿稿件。",
+    "en": "For submissions to Journal of Electronic Materials."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-electronic-materials-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Electronic Materials Instructions for Authors (April 2024)",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/11664_JEM%20Instructions%20for%20Authors_April%202024.pdf"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整草稿",
+          "en": "Complete draft"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": "Choose the manuscript or a separately submitted supplementary file."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": false,
+      "setup": true,
+      "description": "Use continuous line numbering for review."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "graphical-abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "appendix",
+    "bibliography",
+    "supplementary"
+  ]
+}

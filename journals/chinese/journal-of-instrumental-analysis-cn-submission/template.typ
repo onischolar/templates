@@ -1,6 +1,13 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let meta = {
+    let out = meta
+    if meta.is_blind {
+      for (key, safe) in (("ethics","anonymous_ethics"),) { out.insert(key, meta.at(safe, default: "")) }
+    }
+    out
+  }
   show: oni-academic-defaults
   show: oni-caption-en-above
   let g(k)=meta.at(k,default:"")
@@ -29,10 +36,10 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:(x:72pt,top:72pt,bottom:72pt),numbering:"1",number-align:center+bottom)
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
   set heading(numbering:"1.1")
   show heading:set text(font:zh-strong,size:12pt,weight:"bold")
-  show heading:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show heading:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   show heading:set block(sticky:true,above:6pt,below:6pt)
   show heading.where(level:3):set text(font:zh-serif,weight:"regular")
   show heading.where(level:4):set text(weight:"regular")
@@ -76,7 +83,37 @@
   show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   s("body")
-  if ok(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  let render-appendix(doc) = {
+    counter(heading).update(0)
+    set heading(supplement: [附录], numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      content
+    }
+    if cuts.len() == 0 {
+      heading(numbering: none)[附录 A]
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        nodes.at(start)
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
+  }
+  if ok(s("appendix")){ render-appendix(s("appendix")) }
   if ok(g("ethics")){row([#strong[伦理声明：]#g("ethics")])}
   if named and ok(s("acknowledgements")){row([#strong[致谢：]#s("acknowledgements")])}
   if ok(s("bibliography")) or slots.bib_entries.len()>0{

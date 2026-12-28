@@ -11,9 +11,9 @@
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "apa",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/personality-and-individual-differences-submission/apa7-website-access.csl",
   "reference": {
-    "label": "Personality and Individual Differences author guidelines (accessed 2026-12-27)",
+    "label": "Personality and Individual Differences author guidelines",
     "url": "https://www.sciencedirect.com/journal/personality-and-individual-differences/publish/guide-for-authors"
   },
   "params": {
@@ -23,7 +23,7 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "default": "manuscript",
+      "default": "anonymous-complete",
       "options": [
         "manuscript",
         "title",
@@ -40,16 +40,16 @@
       ],
       "optionLabels": {
         "manuscript": {
-          "zh": "匿名主稿",
-          "en": "Anonymous manuscript"
+          "zh": "投稿主稿（附录另交）",
+          "en": "Submission (appendix separate)"
         },
         "title": {
-          "zh": "具名题名页",
-          "en": "Named title page"
+          "zh": "题名页",
+          "en": "Title page"
         },
         "review-copy": {
-          "zh": "完整具名核对稿",
-          "en": "Complete named review copy"
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
         },
         "supplement": {
           "zh": "独立补充材料",
@@ -60,8 +60,8 @@
           "en": "Separate abstract"
         },
         "appendix": {
-          "zh": "独立附录",
-          "en": "Separate appendix"
+          "zh": "独立附录（投稿）",
+          "en": "Separate appendix for submission"
         },
         "figures": {
           "zh": "独立图件",
@@ -84,11 +84,11 @@
           "en": "Graphical abstract"
         },
         "anonymous-complete": {
-          "zh": "匿名完整稿",
-          "en": "Complete anonymous copy"
+          "zh": "完整核对稿（含附录）",
+          "en": "Complete checking copy"
         }
       },
-      "description": "Put submission artwork in Figures/Tables slots; main marks inline displays. Complete copy keeps embedded artwork; export files separately.",
+      "description": "Complete checking copy includes appendices. For submission, export the main manuscript and separate appendix independently.",
       "setup": true
     },
     "short_title": {
@@ -105,7 +105,7 @@
         "zh": "字数",
         "en": "Word count"
       },
-      "description": "Enter the actual manuscript word count if required."
+      "description": "Enter the manuscript word count if required."
     }
   },
   "slotOrder": [
@@ -138,8 +138,7 @@
       "conflicts",
       "author-contributions",
       "ethics",
-      "data-availability",
-      "ai-declaration"
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

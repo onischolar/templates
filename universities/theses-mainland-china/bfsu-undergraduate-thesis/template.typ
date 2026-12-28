@@ -81,8 +81,43 @@
   }
   if not blind and "acknowledgements" in slots{new();heading(if cn{[致谢]}else{[Acknowledgements]},numbering:none);slots.acknowledgements}
   if "appendix" in slots{
-    new();heading(if cn{[附录]}else{[Appendix]},numbering:none)
-    slots.appendix
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { (if cn{"附录 "}else{"Appendix "}) + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:if cn{[节]}else{[Section]})
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:if cn{[式]}else{[Equation]})
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none,if cn{[附录]}else{[Appendix]})}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+    new();render-appendix(slots.appendix)
   }
   if "abstract-long-zh" in slots{ab([中文长摘要],slots.at("abstract-long-zh"),[],(),"zh")}
   if not blind and g("back_pdf")!=""{oni-embed-pdf-pages(g("back_pdf"),pages:(1,))}

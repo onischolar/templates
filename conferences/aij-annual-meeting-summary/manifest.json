@@ -1,0 +1,62 @@
+{
+  "id": "aij-annual-meeting-summary",
+  "name": {
+    "zh": "日本建筑学会大会学术讲演梗概",
+    "en": "Architectural Institute of Japan Annual Meeting Technical Paper Summary"
+  },
+  "description": {
+    "zh": "适用于日本建筑学会全国大会学术讲演梗概的2页或4页原稿。",
+    "en": "For the Architectural Institute of Japan annual meeting technical paper summaries (two or four pages)."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "ja-JP",
+  "citationStyle": "nlm-citation-sequence-superscript",
+  "reference": {
+    "label": "大会学術講演会テンプレート（Word 2024）",
+    "url": "https://www.gakkai-web.net/gakkai/aij/ippan/template/"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題目",
+        "en": "English title"
+      },
+      "description": "English paper title."
+    },
+    "presenter_index": {
+      "type": "number",
+      "label": {
+        "zh": "発表者",
+        "en": "Presenting author"
+      },
+      "default": 1,
+      "description": "Position in the author list, e.g. 1."
+    },
+    "member_types": {
+      "type": "string",
+      "label": {
+        "zh": "会員種別",
+        "en": "Membership types"
+      },
+      "description": "Membership designations in author order, separated by commas."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "member_types"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

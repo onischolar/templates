@@ -114,8 +114,15 @@
   show heading.where(level: 3): set block(above: 6.7pt)
   let h0(t) = heading(level: 1, numbering: none, t)
   if named and has("acknowledgements") { h0(zh([誌謝])); s("acknowledgements"); next() }
-  let zh-abs = if en { s("abstract-zh") } else { s("abstract") }
-  let en-abs = if en { s("abstract") } else { s("abstract-en") }
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zh-abs = if en { s("abstract-zh") } else { merge-primary("abstract-zh") }
+  let en-abs = if en { merge-primary("abstract-en") } else { s("abstract-en") }
   if zh-abs not in (none, []) {
     h0(zh([中文摘要]))
     zh(zh-abs)

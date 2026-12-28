@@ -5,15 +5,15 @@
     "en": "Royal Society of Chemistry Article Manuscript"
   },
   "description": {
-    "zh": "适用于英国皇家化学会期刊采用 Article 版式的研究论文和综述投稿。",
-    "en": "For RSC journal submissions using the Article manuscript layout."
+    "zh": "适用于 Journal of Materials Chemistry A（J. Mater. Chem. A）、Chemical Science（Chem. Sci.）、Green Chemistry（Green Chem.）等英国皇家化学会 Article 研究论文及综述投稿。",
+    "en": "For Journal of Materials Chemistry A (J. Mater. Chem. A), Chemical Science (Chem. Sci.), Green Chemistry (Green Chem.) and other RSC journal Article and review submissions."
   },
   "category": "journal",
   "lang": "en-GB",
-  "citationStyle": "royal-society-of-chemistry",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rsc-article-submission/citation.csl",
   "class": "article",
   "reference": {
-    "label": "Royal Society of Chemistry Article templates",
+    "label": "Article Templates",
     "url": "https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/article-templates"
   },
   "params": {
@@ -44,14 +44,16 @@
       "label": {
         "zh": "数据可用性声明（具名）",
         "en": "Data availability (named)"
-      }
+      },
+      "description": "Describe data access. If SI references are in the main list, note this here."
     },
     "anonymous_data": {
       "type": "string",
       "label": {
         "zh": "数据可用性声明（匿名，不填身份）",
         "en": "Anonymous data availability"
-      }
+      },
+      "description": "Data availability without author identity; note if SI references are in the main list."
     },
     "conflicts": {
       "type": "string",
@@ -66,6 +68,35 @@
         "zh": "利益冲突声明（匿名，不填身份）",
         "en": "Anonymous conflicts of interest"
       }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Export main manuscript, complete proof or separate supplementary information. SI references may be listed in the main reference list.",
+      "options": [
+        "main",
+        "preview",
+        "supporting"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立补充材料",
+          "en": "Supplementary information"
+        }
+      },
+      "default": "main",
+      "setup": true
     }
   },
   "review": {
@@ -84,6 +115,8 @@
     "body",
     "acknowledgements",
     "bibliography",
-    "appendix"
-  ]
+    "appendix",
+    "supplementary-information"
+  ],
+  "requires": "0.19.0"
 }

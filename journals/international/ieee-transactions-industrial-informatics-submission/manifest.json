@@ -1,0 +1,138 @@
+{
+  "id": "ieee-transactions-industrial-informatics-submission",
+  "name": {
+    "zh": "IEEE 工业信息学汇刊投稿稿",
+    "en": "IEEE Transactions on Industrial Informatics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE 工业信息学汇刊双匿名审稿及录用稿，支持首页作者脚注与文末简介。",
+    "en": "For IEEE Transactions on Industrial Informatics double-anonymous review and accepted manuscripts."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "TII Checklist for Manuscript Submissions and Final Submission",
+    "url": "https://www.ieee-ies.org/pubs/transactions-on-industrial-informatics/new-submission?view=article&id=423:tii-checklist-for-manuscript-submissions&catid=17"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "accepted",
+        "preview",
+        "graphical-abstract"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true,
+      "description": "Anonymous review hides identities. Accepted manuscript includes author names, affiliations, notes, funding and biographies when disabled."
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    },
+    "article_type": {
+      "type": "string",
+      "default": "regular",
+      "options": [
+        "regular",
+        "review",
+        "letter"
+      ],
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "optionLabels": {
+        "regular": {
+          "en": "Research manuscript",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review/state of the art",
+          "zh": "综述论文"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "通信短文"
+        }
+      },
+      "description": "Review limits: research 10 pages; approved review 12; letters 4. Accepted regular papers may include biographies."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability"
+    ]
+  }
+}

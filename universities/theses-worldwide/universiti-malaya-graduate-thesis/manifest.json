@@ -1,0 +1,137 @@
+{
+  "id": "universiti-malaya-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-MY",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "马来亚大学硕博士学位论文",
+    "en": "Universiti Malaya Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于马来亚大学硕士与博士的英文和马来语学位论文。OniScholar 社区模板。",
+    "en": "For English and Malay master’s and doctoral theses at Universiti Malaya. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Guidelines for the Preparation of Research Project, Dissertation and Thesis (Senate 28 August 2025)",
+    "url": "https://engine.um.edu.my/PG/2025/update/Lampiran%2023_Final%20-%2028.08.25%20-%20GP%20for%20the%20Preparation%20of%20RR%2C%20D%20and%20Thesis.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the degree and study mode.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "master-mixed",
+        "doctoral",
+        "doctoral-mixed"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "研究型硕士",
+          "en": "Master by research"
+        },
+        "master-mixed": {
+          "zh": "混合型硕士",
+          "en": "Master by mixed mode"
+        },
+        "doctoral": {
+          "zh": "研究型博士",
+          "en": "Doctorate by research"
+        },
+        "doctoral-mixed": {
+          "zh": "混合型博士",
+          "en": "Doctorate by mixed mode"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Full degree designation, e.g. Master of Science.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Faculty, academy or institute name.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Year of submission, e.g. 2026.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Matriculation number"
+      },
+      "description": "Student registration number for the Original Literary Work Declaration."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "见证人",
+        "en": "Witness"
+      },
+      "description": "Name of the supervisor, head of department or postgraduate deputy dean witnessing the declaration."
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the language of the second abstract."
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the language of the second abstract."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Date of the student declaration."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-ms",
+    "abstract-en",
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "publications"
+  ]
+}

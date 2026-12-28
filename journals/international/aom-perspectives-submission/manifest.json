@@ -1,0 +1,78 @@
+{
+  "id": "aom-perspectives-submission",
+  "name": {
+    "zh": "管理学会展望期刊投稿稿",
+    "en": "Academy of Management Perspectives Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Academy of Management Perspectives 研究论文投稿，含末注、独立补充材料与具名录用稿。",
+    "en": "For Academy of Management Perspectives research submissions with endnotes, separate additional materials and named accepted articles."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "academy-of-management-perspectives",
+  "reference": {
+    "label": "Academy of Management Perspectives Submission Guidelines",
+    "url": "https://www.aom.org/publications/journals/publishing-with-aom/author-and-reviewer-resources/author-resources/submitting-to-perspectives/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "accepted",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿（按匿名开关）",
+          "en": "Submission manuscript (anonymity switch)"
+        },
+        "accepted": {
+          "zh": "具名录用稿",
+          "en": "Named accepted manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Additional Materials"
+        }
+      },
+      "setup": true,
+      "description": "Up to 20 double-spaced pages and a 200-word abstract. Citations appear as endnotes; export additional materials separately."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "notes",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0",
+  "class": "article"
+}

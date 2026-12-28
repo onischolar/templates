@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let bare-app=[Appendix#metadata("oni-bare-appendix")]
   show: oni-academic-defaults
   let named = not meta.is_blind
   let names = if named { meta.authors.map(a => a.name) } else { () }
@@ -27,6 +28,7 @@
       part(t, tight(outline(title: none, target: target)))
     }
   }
+  show outline.entry: e=>if e.element.func()==heading and e.element.body==bare-app { link(e.element.location(), e.indented(e.prefix(), [#text(" ")#box(width:1fr,e.fill) #text("\u{2060}")#e.page()])) } else { e }
   let app-heading = heading.where(supplement: [Appendix]).and(heading.where(level: 1))
   let degree = if g("degree_name") == "" { "Doctor of Philosophy" } else { g("degree_name") }
   set document(title: meta.title, author: names)
@@ -115,10 +117,16 @@
   opt("List of Acronyms", "acronyms", tight-mode: true)
   opt("List of Symbols", "symbols", tight-mode: true)
   part("Abstract", {
-    show figure: none
-    show table: none
-    show image: none
+    show figure.where(kind: image): set figure(alt:"Figure omitted from the abstract.")
+    show figure.where(kind: table): set figure(alt:"Table omitted from the abstract.")
+    show figure.where(kind: image): _ => block(width:100%, above:4pt, below:4pt, [Figure omitted from the abstract in this format. Move it to the main text.]); show figure.where(kind: table): _ => block(width:100%, above:4pt, below:4pt, [Table omitted from the abstract in this format. Move it to the main text.])
+    let omitted-raw-table=label("oni-abstract-raw-table-0")
+    show table: _ => [#metadata(none)#omitted-raw-table]
+    show image: _ => block(width:100%, above:4pt, below:4pt, [Figure omitted from the abstract in this format. Move it to the main text.])
     s("abstract")
+    context if query(omitted-raw-table).len()>0 {
+      block(width:100%, above:4pt, below:4pt, [Uncaptioned table omitted from the abstract in this format. Move it to the main text.])
+    }
   })
   next()
   set page(numbering: "1")
@@ -157,11 +165,11 @@
       let n = ns.pos().filter(x => x > 0)
       if n.len() == 1 { [Appendix #numbering("A",n.first())] } else { numbering("A.1", ..n) }
     })
-    show heading.where(level: 1): h => { start(); align(center, h) }
+    show heading.where(level: 1): h => { start(); align(center, if h.body==bare-app{context counter(heading).display(h.numbering);v(1.5pt)}else{h}) }
     let app=s("appendix")
     let xs=app.at("children",default:(app,))
     let k=xs.position(x=>x.func()==heading and x.depth==1)
-    if k==none{heading(depth:1,[]);xs.join()}
+    if k==none{heading(depth:1,bare-app);xs.join()}
     else{
       let prefix=xs.slice(0,k);let anchor=prefix.last(default:none)
       let anchored=anchor!=none and anchor.func()==(context {}).func()

@@ -20,7 +20,7 @@
     numbering: "1", number-align: center + bottom,
     footer: context if counter(page).get().first() > 1 { align(center, counter(page).display("1")) })
   set text(font: latin-serif + zh-serif, lang: "en", region: "AU", size: 12pt, top-edge: 1em, bottom-edge: 0pt)
-  set par(leading: 12pt, spacing: 12pt)
+  set par(leading: 15.6pt, spacing: 15.6pt)
   set heading(numbering: "1.1", supplement: [Chapter])
   show heading: set block(above: 18pt, below: 12pt)
   show outline.entry: set par(leading: 12pt, spacing: 12pt)

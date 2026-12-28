@@ -44,6 +44,13 @@
   if meta.keywords_list.len()>0 {
     row([#h(2em)#text(font:zh-strong,weight:"bold")[〖关键词〗]#h(1em)#meta.keywords_list.join("　")],size:10.5pt,font:zh-kai,below:6pt)
   }
+  if has(get("abstract-en")) or meta.keywords_en_list.len()>0 {
+    let lang = str(meta.at("lang",default:"zh-CN"))
+    let note = if lang in ("zh-TW","zh-HK","zh-Hant") { [本刊投稿須知只列中文摘要和關鍵詞。已填的英文摘要或關鍵詞仍保存在原稿件中。] }
+    else if lang.starts-with("zh") { [本刊投稿须知只列中文摘要和关键词。已填的英文摘要或关键词仍保存在原稿件中。] }
+    else { [The submission guidelines list only a Chinese abstract and keywords. Your English abstract or keywords remain in the manuscript.] }
+    row(note,size:10.5pt,below:6pt)
+  }
   if has(param("classification")){row([〖中图分类号〗#param("classification")],below:4pt)}
   if has(param("doc_type")){row([〖文献标识码〗#param("doc_type")],below:4pt)}
   if named {
@@ -83,10 +90,37 @@
   show table:set text(size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,justify:false)
   get("body")
-  if has(get("appendix")) {
-    heading(numbering:none)[附录]
-    get("appendix")
+  let render-appendix(doc) = {
+    counter(heading).update(0)
+    set heading(supplement: [附录], numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      content
+    }
+    if cuts.len() == 0 {
+      heading(numbering: none)[附录 A]
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        nodes.at(start)
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
   }
+  if has(get("appendix")) { render-appendix(get("appendix")) }
   if named and has(get("acknowledgements")){row([致谢：#get("acknowledgements")])}
   context {
     let notes=query(footnote)

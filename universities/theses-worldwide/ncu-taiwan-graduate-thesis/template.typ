@@ -61,6 +61,9 @@
   }
   cover()
   next()
+  if not printing and named and (has(s("embargo")) or has(s("recommendation")) or has(s("publication-confirmation"))){block(width:100%,above:6pt,below:6pt,if en{[Authorization-related and publication confirmation forms are included in the print version. Select Print and the applicable thesis format.]}else{[延後公開、推薦及發表確認等表件於紙本模式輸出；請選擇紙本及適用的論文格式。]})}
+  if printing and not publication and named and has(s("publication-confirmation")){block(width:100%,above:6pt,below:6pt,if en{[Publication confirmation is printed in the publication-based thesis format.]}else{[發表確認表於發表論文格式輸出。]})}
+  if not publication and has(s("research-theme")){block(width:100%,above:6pt,below:6pt,if en{[Comprehensive research discussion is included in the publication-based thesis format. Select that format if applicable.]}else{[研究主軸綜合論述於發表論文格式輸出；適用時請選擇發表論文格式。]})}
   if printing{
     cover()
     next()
@@ -88,7 +91,14 @@
     show heading:set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
     heading(level:1,numbering:none,outlined:listed,c)
   }
-  let zabs=if en{s("abstract-zh")}else{s("abstract")}
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zabs=if en{s("abstract-zh")}else{merge-primary("abstract-zh")}
   if has(zabs){
     zh({
       center-line(zh(zh-title),size:15pt)
@@ -101,7 +111,7 @@
     },kind:"emph")
     next()
   }
-  let eabs=if en{s("abstract")}else{s("abstract-en")}
+  let eabs=if en{merge-primary("abstract-en")}else{s("abstract-en")}
   if has(eabs){
     text-en({
       center-line(en-title,size:15pt)
@@ -216,7 +226,7 @@
   if has(s("appendix")){
     next()
     counter(heading).update(0)
-    set heading(numbering:(..ns)=>if ns.pos().len()==1{if en{[Appendix #numbering("A",ns.pos().first()) ]}else{[附錄#numbering("一",ns.pos().first())　]}}else{numbering("A.1",..ns.pos())},supplement:if en{[Appendix]}else{[附錄]})
+    set heading(numbering:(..ns)=>if ns.pos().len()==1{if en{[Appendix #numbering("A",ns.pos().first()) ]}else{[附錄 #numbering("A",ns.pos().first())　]}}else{numbering("A.1",..ns.pos())},supplement:if en{[Appendix]}else{[附錄]})
     set figure(numbering:n=>[#numbering("A",counter(heading).get().first()).#n])
     set math.equation(numbering:n=>[(#numbering("A",counter(heading).get().first()).#n)])
     show heading.where(level:1):hd=>{

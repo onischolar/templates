@@ -20,7 +20,9 @@
     "abstract",
     "abstract-en",
     "body",
-    "appendix"
+    "appendix",
+    "acknowledgements",
+    "bibliography"
   ],
   "params": {
     "subtitle": {
@@ -33,22 +35,22 @@
     "title_en": {
       "type": "string",
       "label": {
-        "zh": "英文题名，请填写真实译文"
+        "zh": "英文题名，请填写译文"
       }
     },
     "bios": {
       "type": "string",
       "label": {
-        "zh": "作者真实简介"
+        "zh": "作者简介"
       },
-      "description": "作者真实简介（例如单位、身份和职称；仅署名稿）"
+      "description": "作者简介（例如单位、身份和职称；仅署名稿）"
     },
     "funding": {
       "type": "string",
       "label": {
         "zh": "基金项目"
       },
-      "description": "实际基金项目名称、编号及成果类型（仅署名稿）"
+      "description": "基金项目名称、编号及成果类型（仅署名稿）"
     },
     "phone": {
       "type": "string",
@@ -60,7 +62,7 @@
     "address": {
       "type": "string",
       "label": {
-        "zh": "作者实际通讯地址"
+        "zh": "作者通讯地址"
       },
       "description": "仅署名稿"
     },
@@ -71,5 +73,10 @@
       },
       "description": "仅署名稿"
     }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
   }
 }

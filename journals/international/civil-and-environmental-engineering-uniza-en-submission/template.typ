@@ -19,9 +19,9 @@
  let kw=meta.at("keywords_list",default:())
  set document(title:meta.title,author:aa.map(a=>a.name))
  set page(paper:"us-letter",margin:(x:42.5pt,top:76pt,bottom:42.5pt),header-ascent:20pt,header:context{
-  align(if here().page()==1{right}else{left},text(size:10pt,top-edge:10pt,bottom-edge:0pt,weight:"bold",[Civil and Environmental Engineering]))
+  align(if here().page()==1{right}else{left},text(font:("Aptos",)+latin-sans,size:10pt,top-edge:10pt,bottom-edge:0pt,weight:"bold",[Civil and Environmental Engineering]))
  })
- set text(font:latin-sans,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en",region:"GB")
+ set text(font:("Aptos",)+latin-sans,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en",region:"GB")
  set par(first-line-indent:(amount:36pt,all:true),leading:5.65pt,spacing:15.65pt,justify:true)
  let p(x,above:0pt,below:0pt,sticky:false,size:10pt,weight:"regular")=block(
   width:100%,above:above,below:below,sticky:sticky,[

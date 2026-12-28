@@ -2,6 +2,12 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -123,6 +129,14 @@
       }
     }
   }
+  let print-references(fresh: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      heading(numbering: none)[References]
+      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt) }
+      else { slot("bib_manual") }
+    }
+  }
   let print-supplement() = {
     if has("appendix") {
       part("appendix", "Supplementary material")
@@ -134,7 +148,18 @@
     part("tables", "Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
-    print-supplement()
+    if has("appendix") { print-supplement() }
+    else {
+      part("introduction", "Introduction")
+      part("methods", "Methods")
+      part("results", "Results")
+      if has("body") { slot("body"); parbreak() }
+      part("discussion", "Discussion")
+      part("tables", "Tables")
+      part("figure-legends", "Figure legends")
+      part("figures", "Figures")
+    }
+    print-references()
   } else if mode == "title-page" {
     print-title()
   } else {
@@ -166,16 +191,17 @@
     if has("body") { slot("body"); parbreak() }
     group("discussion","Discussion",(("summary-main-results", "Summary of main results"), ("limitations-evidence", "Limitations of the evidence included in the review"), ("limitations-review-processes", "Limitations of the review processes"), ("agreements-disagreements", "Agreements and disagreements with other studies or reviews"),))
     group("authors-conclusions","Authors’ conclusions",(("implications-for-practice", "Implications for practice"), ("implications-for-research", "Implications for research"),))
-    if not is-main { print-supplement() }
+    if not is-main { print-supplement() } else {
+      if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+      }
+    }
     group("declarations-and-contributions","Declarations and contributions",(("acknowledgements", "Acknowledgements"), ("author-contributions", "Contributions of authors"), ("competing-interests", "Declarations of interest"), ("sources-of-support", "Sources of support"), ("registration-and-protocol", "Registration and protocol"), ("data-code-and-other-materials", "Data, code and other materials"), ("disclosure-of-artificial-intelligence-use", "Disclosure of artificial intelligence use"), ("published-notes", "Published notes"), ("what-s-new", "What’s new"), ("history", "History"),))
     if (("references-to-included-studies", "References to studies included in this review"), ("references-to-excluded-studies", "References to studies excluded from this review"), ("references-to-studies-awaiting-assessment", "References to studies awaiting assessment"), ("references-to-ongoing-studies", "References to ongoing studies"), ("additional-references", "Additional references"), ("other-published-versions", "References to other published versions of this review"),).any(x=>has(x.first())) {
       heading(numbering:none)[References]
       for (key,name) in (("references-to-included-studies", "References to studies included in this review"), ("references-to-excluded-studies", "References to studies excluded from this review"), ("references-to-studies-awaiting-assessment", "References to studies awaiting assessment"), ("references-to-ongoing-studies", "References to ongoing studies"), ("additional-references", "Additional references"), ("other-published-versions", "References to other published versions of this review"),) { part(key,name,level:2) }
     }
-    if has("bibliography") {
-      heading(numbering: none)[Automated references]
-      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-    }
+    print-references(fresh: false)
     part("tables", "Tables", fresh: false)
     part("figure-legends", "Figure legends", fresh: false)
     part("figures", if is-main and false { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: false)

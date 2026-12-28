@@ -158,10 +158,6 @@
   set footnote(numbering:"①")
   show footnote.entry:set text(font:zh-serif,size:9pt)
   let numeric=g("style") in (none,"","chinese-gb7714-2005-numeric")
-  show link:it=>{
-    show regex("\\[[0-9, –-]+\\]"):x=>if numeric{super(x)}else{x}
-    it
-  }
   let reset()={
     counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0)

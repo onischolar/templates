@@ -17,12 +17,6 @@
     "url": "https://www.c.u-tokyo.ac.jp/eng_site/graduate/thesis/doctor/"
   },
   "slotOrder": [
-    "abstract-document",
-    "print-cover",
-    "spine-only",
-    "japanese-main-title",
-    "abridged-edition",
-    "reference-thesis",
     "body",
     "appendix",
     "acknowledgements",
@@ -32,16 +26,102 @@
     "japanese_title": {
       "type": "string",
       "label": {
-        "zh": "英文主标题的正式日语译名",
-        "en": "Approved Japanese translation of a non-Japanese title"
+        "zh": "日语译名",
+        "en": "Japanese title translation"
       },
-      "setup": true
+      "setup": true,
+      "description": "Japanese translation of the main title if the dissertation is written in another language."
     },
     "volume_label": {
       "type": "string",
       "label": {
-        "zh": "卷号，如 1/2（如适用）",
-        "en": "Volume label such as 1/2 if applicable"
+        "zh": "卷号",
+        "en": "Volume label"
+      },
+      "description": "Volume number, for example, 1/2."
+    },
+    "output_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "abstract",
+        "cover",
+        "spine"
+      ],
+      "default": "thesis",
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Dissertation"
+        },
+        "abstract": {
+          "zh": "摘要",
+          "en": "Abstract"
+        },
+        "cover": {
+          "zh": "封面",
+          "en": "Print cover"
+        },
+        "spine": {
+          "zh": "书脊",
+          "en": "Spine"
+        }
+      }
+    },
+    "title_language": {
+      "type": "string",
+      "label": {
+        "zh": "主标题语言",
+        "en": "Main title language"
+      },
+      "setup": true,
+      "options": [
+        "english",
+        "japanese"
+      ],
+      "default": "english",
+      "optionLabels": {
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        },
+        "japanese": {
+          "zh": "日文",
+          "en": "Japanese"
+        }
+      }
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Dissertation type"
+      },
+      "setup": true,
+      "options": [
+        "dissertation",
+        "abridged",
+        "reference"
+      ],
+      "default": "dissertation",
+      "optionLabels": {
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        },
+        "abridged": {
+          "zh": "摘要版论文",
+          "en": "Abridged dissertation"
+        },
+        "reference": {
+          "zh": "参考论文",
+          "en": "Reference thesis"
+        }
       }
     }
   },

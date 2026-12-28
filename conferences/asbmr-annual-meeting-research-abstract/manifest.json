@@ -1,0 +1,84 @@
+{
+  "id": "asbmr-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国骨与矿物研究学会年会研究摘要",
+    "en": "ASBMR Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国骨与矿物研究学会年会的科学研究摘要，支持完整预览和独立投稿正文。",
+    "en": "Scientific research abstracts for ASBMR Annual Meeting, with a full preview and the abstract text for entry into the submission portal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "springer-basic-brackets",
+  "reference": {
+    "label": "ASBMR 2026 Abstract Submission Instructions",
+    "url": "https://meeting.asbmr.org/Portals/0/Files/2026%20Submission%20Instructions.pdf?ver=5zwOckFfJTvBEGINfBO2COg%3D%3D#page=7"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "完整预览保留全部内容；投稿正文仅供填写摘要；独立图表 PDF 自动收集正文及图表栏目。",
+        "en": "Full preview retains all content. Figures and tables PDF automatically collects displays from the body and dedicated slots."
+      },
+      "default": "preview",
+      "setup": true,
+      "options": [
+        "preview",
+        "abstract-body",
+        "artwork"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "abstract-body": {
+          "zh": "投稿正文",
+          "en": "Abstract text"
+        },
+        "artwork": {
+          "zh": "独立图表 PDF",
+          "en": "Figures and tables PDF"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "ai-disclosure",
+    "appendix",
+    "supplementary",
+    "acknowledgements"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "credit",
+      "funding",
+      "conflict-of-interest",
+      "competing-interests",
+      "correspondence",
+      "cover-letter",
+      "author-bio"
+    ]
+  }
+}

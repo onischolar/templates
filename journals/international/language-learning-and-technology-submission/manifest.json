@@ -1,0 +1,79 @@
+{
+  "id": "language-learning-and-technology-submission",
+  "name": {
+    "zh": "《语言学习与技术》投稿稿",
+    "en": "Language Learning & Technology Manuscript"
+  },
+  "description": {
+    "zh": "适用于《语言学习与技术》的研究论文投稿及所列稿件导出格式。",
+    "en": "Research manuscripts and accompanying submission files for Language Learning & Technology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Language Learning & Technology Author Guidelines",
+    "url": "https://www.lltjournal.org/submission-guidelines/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select the manuscript or a separate submission file. Use the review switch.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短页眉",
+        "en": "Running head"
+      },
+      "description": "Short title for the running head, up to 50 characters.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "acknowledgements",
+    "author-note",
+    "funding",
+    "author-contributions",
+    "conflicts"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "funding",
+      "author-contributions",
+      "conflicts"
+    ]
+  }
+}

@@ -13,7 +13,10 @@
   let part=p("document_part",d:"full")
   let af=("Simplified Arabic",)+latin-serif
   let face=if ar{af}else{latin-serif}
-  let full=has(s("body")) or has(s("abstract")) or has(s("abstract_ar")) or has(s("abstract_en")) or has(s("bibliography")) or has(s("appendix"))
+  let full= (
+    has(s("body")) or has(s("abstract")) or has(s("abstract_ar")) or has(s("abstract_en")) or has(s("bibliography")) or has(s("appendix"))
+    or (not meta.is_blind and (has(s("acknowledgements"))))
+  )
   show:oni-academic-defaults.with(continued:(i,last)=>if i>0{block(width:100%,{align(center,tr([Continued],[تابع]));v(5pt)})},repeat-caption:true)
   set document(title:if has(meta.title){meta.title}else{tr([Graduate thesis],[الرسالة العلمية])},author:if has(candidate){(candidate,)}else{()})
   let geometry(a)=(paper:"a4",margin:(left:if a{25mm}else{35mm},right:if a{35mm}else{25mm},top:25mm,bottom:25mm))
@@ -66,7 +69,12 @@
     if has(p("hijri_year")) or has(p("submitted")){middle([#p("hijri_year") #h(1em) #p("submitted")],n:if a{16pt}else{14pt})}
     v(25mm)
   }
-  let abstract-content(a)=if a==ar{s("abstract")}else if a{s("abstract_ar")}else{s("abstract_en")}
+  let abstract-content(a)={
+    let primary=if a==ar{s("abstract")}else{none}
+    let specific=if a{s("abstract_ar")}else{s("abstract_en")}
+    if has(primary) and has(specific) and primary!=specific { [#primary#parbreak()#specific] }
+    else if has(primary){primary}else{specific}
+  }
   let abstract-keywords(a)=if a==ar{p("keywords")}else if a{p("keywords_ar")}else{p("keywords_en")}
   let has-abstract(a)=has(abstract-content(a)) or has(abstract-keywords(a))
   let abstract-page(a)={
@@ -188,5 +196,13 @@
         abstract-page(not ar)
       }
     }
+  }
+
+  if (part=="abstract_en") and (has(s("abstract_ar")) or (ar and has(s("abstract")))) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(if meta.lang_code == "ar" { "المستخلص العربي غير مدرج في ملف المستخلص الإنجليزي. اختر المستخلص العربي أو الرسالة كاملة لمراجعته." } else { "The Arabic abstract is not in the English abstract file. Choose Arabic abstract or Full thesis to review it." }))
+  }
+
+  if (part=="abstract_ar") and (has(s("abstract_en")) or (not ar and has(s("abstract")))) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(if meta.lang_code == "ar" { "المستخلص الإنجليزي غير مدرج في ملف المستخلص العربي. اختر المستخلص الإنجليزي أو الرسالة كاملة لمراجعته." } else { "The English abstract is not in the Arabic abstract file. Choose English abstract or Full thesis to review it." }))
   }
 }

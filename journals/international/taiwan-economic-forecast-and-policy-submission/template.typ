@@ -4,9 +4,10 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let en = meta.lang_code == "en"
   let m(k) = meta.at(k, default:"")
-  let s(k) = slots.at(k,default:none)
+  let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
+  let s(k)=if k=="abstract" and meta.lang_code!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:none)}else{slots.at(k,default:none)}
   let has(c) = c not in (none,"",[])
-  let named = m("document_kind") == "accepted" and not meta.is_blind
+  let named = not meta.is_blind
   let authors = if named {meta.authors} else {()}
   let face = if en {latin-serif} else {zh-serif}
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({if en{[(Continued)]}else{[（續）]};v(4pt)})},repeat-caption:true)
@@ -14,7 +15,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:30mm,numbering:none)
   set text(font:face,size:12pt,lang:if en{"en"}else{"zh"},region:if en{none}else{"TW"},top-edge:12pt,bottom-edge:0pt)
-  set par(first-line-indent:(amount:if en{.35in}else{2em},all:true),leading:6pt,spacing:6pt,justify:false)
+  set par(first-line-indent:(amount:if en{.35in}else{2em},all:true),leading:8.7pt,spacing:8.7pt,justify:false)
   set footnote.entry(separator:line(length:42%,stroke:.5pt),clearance:8pt,gap:4pt)
   show footnote.entry:set text(font:face,size:10pt,top-edge:10pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
@@ -59,6 +60,7 @@
     pagebreak(weak:true)
     row(if en{[Abstract]}else{[摘　要]},size:16pt,weight:"bold",pos:center,above:12pt,below:18pt,sticky:true)
     row(s("abstract"),indent:if en{.35in}else{2em})
+    if both-zh{row([另填的中文摘要仍保留於原稿，請合併至主摘要後提交。])}
   }
 
   let all = s("bib_entries")
@@ -95,16 +97,37 @@
     if has(s("body")) {s("body")}
     if has(s("appendix")) {
       pagebreak(weak:true)
-      heading(numbering:none)[#if en{[Appendix]}else{[附錄]}]
-      counter(heading).update(0)
-      counter(figure.where(kind:image)).update(0)
-      counter(figure.where(kind:table)).update(0)
-      counter(math.equation).update(0)
-      set heading(numbering:"1.")
-      show figure.where(kind:image):set figure(supplement:if en{[Figure]}else{[附圖]},numbering:if en{n=>[A#n]}else{"1"})
-      show figure.where(kind:table):set figure(supplement:if en{[Table]}else{[附表]},numbering:if en{n=>[A#n]}else{"1"})
-      set math.equation(numbering:n=>[(A#n)])
-      s("appendix")
+      let appendix-content=s("appendix")
+      context {
+        let h-before=counter(heading).get()
+        let i-before=counter(figure.where(kind:image)).get()
+        let t-before=counter(figure.where(kind:table)).get()
+        let e-before=counter(math.equation).get()
+        counter(heading).update(0)
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        {
+          // The journal requires numbered Appendix 1, 2; Chinese appendix figures use 附圖/附表
+          // and English uses Figure A1/Table A1, continuously across the appendix material.
+          let app-num(..ns)=if ns.pos().len()==1{
+            (if en{"Appendix "}else{"附錄 "})+str(ns.pos().first())
+          }else{numbering("1.1",..ns.pos())}
+          set heading(numbering:app-num,supplement:if en{[Appendix]}else{[附錄]})
+          show figure.where(kind:image):set figure(supplement:if en{[Figure]}else{[附圖]},numbering:if en{n=>"A"+str(n)}else{"1"})
+          show figure.where(kind:table):set figure(supplement:if en{[Table]}else{[附表]},numbering:if en{n=>"A"+str(n)}else{"1"})
+          set math.equation(numbering:n=>"(A"+str(n)+")")
+          let children=appendix-content.fields().at("children",default:(appendix-content,))
+          if not children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1){
+            heading(numbering:none,if en{[Appendix 1]}else{[附錄 1]})
+          }
+          appendix-content
+        }
+        counter(heading).update(h-before)
+        counter(figure.where(kind:image)).update(i-before)
+        counter(figure.where(kind:table)).update(t-before)
+        counter(math.equation).update(e-before)
+      }
     }
     if has(s("notes")) {s("notes")}
     if has(s("figures")) {s("figures")}
@@ -128,7 +151,7 @@
   let translated-title = if en {m("title_zh")}else{m("title_en")}
   let translated-kw = if en {m("keywords_zh")}else{meta.keywords_en_list.join(", ")}
   let translated-abstract = if en{s("abstract-zh")}else{s("abstract-en")}
-  if has(translated-title) or has(translated-kw) {
+  if has(translated-title) or has(translated-kw) or has(translated-abstract) {
     pagebreak(weak:true)
     front(translated-title,translated-kw,trans:true)
   }

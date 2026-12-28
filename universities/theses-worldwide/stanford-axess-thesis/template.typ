@@ -11,7 +11,7 @@
   let recto = meta.twoside and f("recto_sections")
   let engineer = g("degree_type")=="Engineer"
   let size = if g("type_size") in ("10","11","12"){int(g("type_size"))*1pt}else{12pt}
-  let leading = if f("double_spacing"){size}else{size / 2}
+  let leading = if f("double_spacing"){size*1.3}else{size*.725}
   let contains(k)=k in slots and slots.at(k)!=[]
   let next()=pagebreak(weak:true,to:if recto{"odd"}else{none})
   let h(c,outlined:false)=heading(c,numbering:none,outlined:outlined)

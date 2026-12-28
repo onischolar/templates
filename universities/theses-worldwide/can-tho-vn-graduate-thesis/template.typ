@@ -258,6 +258,9 @@
     }
     s("appendix")
   }
+  if named and not doctor and (has("committee_evidence") or has("revision_confirmation")){
+    block(width:100%,above:6pt,below:6pt,[Minh chứng hội đồng và bản giải trình chỉnh sửa luận án dùng cho luận án tiến sĩ. Chọn loại luận án tiến sĩ khi phù hợp.])
+  }
   if named and doctor{
     for (k,title) in (("committee_evidence",[MINH CHỨNG HỘI ĐỒNG]),("revision_confirmation",[BẢN GIẢI TRÌNH CHỈNH SỬA LUẬN ÁN]),("similarity_report",[XÁC NHẬN KIỂM TRA MỨC ĐỘ TRÙNG LẶP])){
       if has(k){fresh();heading-title(title,outlined:false);s(k)}

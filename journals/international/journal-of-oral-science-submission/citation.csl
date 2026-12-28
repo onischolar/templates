@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+ <info><title>Journal of Oral Science</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-oral-science-submission/citation.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-oral-science-submission/citation.csl" rel="self"/><link href="https://www.jstage.jst.go.jp/guide/josnusd/8/53980/-char/en/Instructions_December_2026.pdf" rel="documentation"/><author><name>OniScholar Community</name></author><category citation-format="numeric"/><category field="medicine"/><updated>2026-12-27T00:00:00+00:00</updated><rights license="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights></info>
+ <locale><terms><term name="page-range-delimiter">–</term></terms></locale>
+ <macro name="author"><names variable="author"><name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", " delimiter-precedes-et-al="never"/><substitute><names variable="editor"><name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", "/><label prefix=", "/></names></substitute></names></macro>
+ <macro name="editor"><names variable="editor"><name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", "/><label prefix=", " suffix="." form="short"/></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="edition"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></if><else><text variable="edition"/></else></choose></macro>
+ <macro name="publication"><group delimiter=", "><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group><text macro="year"/></group></macro>
+ <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout delimiter="," prefix="[" suffix="]"><text variable="citation-number"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></layout></citation>
+ <bibliography et-al-min="7" et-al-use-first="6" second-field-align="flush">
+  <layout>
+    <text variable="citation-number" prefix="" suffix=". "/>
+    <group delimiter=" ">
+    <text macro="author"/><group prefix="(" suffix=")"><text macro="year"/></group>
+    <text variable="title" suffix="."/>
+    <group delimiter=""><choose><if type="article-journal"><group delimiter=" "><text variable="container-title" form="short"/><group delimiter=", "><text variable="volume"/><text variable="page"/></group></group></if>
+    <else-if type="patent"><group delimiter=", "><text variable="number" prefix="Patent "/><date variable="issued" delimiter=" "><date-part name="month" form="short"/><date-part name="day"/></date></group></else-if>
+    <else-if type="standard"><group delimiter=", "><text variable="number"/><text variable="publisher-place"/></group></else-if>
+    <else><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/><text variable="URL"/></group></else></choose>
+    <choose><if variable="DOI"><text variable="DOI" prefix=". doi: "/></if><else><text value="."/></else></choose>
+   </group></group></layout>
+ </bibliography>
+</style>

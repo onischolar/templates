@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US">
+  <info>
+    <title>AIST Conference Proceedings</title>
+    <id>https://onischolar.com/styles/aist-conference-proceedings</id>
+    <link href="https://onischolar.com/styles/aist-conference-proceedings" rel="self"/>
+    <link href="https://www.aist.org/AIST/aist/AIST/Conferences_Exhibitions/Training_Seminars/AIST-Author-Guide.pdf" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <category field="engineering"/>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+  </info>
+  <macro name="author">
+    <names variable="author"><name initialize-with="." and="text" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/></substitute></names>
+  </macro>
+  <macro name="issued">
+    <date variable="issued" delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date>
+  </macro>
+  <macro name="pages">
+    <group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group>
+  </macro>
+  <macro name="access">
+    <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose>
+  </macro>
+  <macro name="volume">
+    <group delimiter=", "><group delimiter=" "><text term="volume" form="short" text-case="capitalize-first"/><text variable="volume"/></group><group delimiter=" "><text term="issue" form="short" text-case="capitalize-first"/><text variable="issue"/></group></group>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout delimiter="," vertical-align="sup"><text variable="citation-number"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></layout>
+  </citation>
+  <bibliography hanging-indent="true" entry-spacing="0">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". "/>
+      <choose>
+        <if type="standard">
+          <group delimiter=", "><text variable="title" font-style="italic"/><text variable="number"/><text macro="author"/><text variable="publisher-place"/><text macro="issued"/></group>
+        </if>
+        <else-if type="webpage post-weblog" match="any">
+          <group delimiter=", "><text macro="author"/><text variable="title" quotes="true"/><group delimiter=" "><text term="accessed"/><date variable="accessed" delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date></group><text macro="access"/></group>
+        </else-if>
+        <else-if type="article-journal article-magazine article-newspaper paper-conference" match="any">
+          <group delimiter=", "><text macro="author"/><text variable="title" quotes="true"/><text variable="container-title" font-style="italic"/><text macro="volume"/><text macro="issued"/><text macro="pages"/><text macro="access"/></group>
+        </else-if>
+        <else-if type="book">
+          <group delimiter=", "><text macro="author"/><text variable="title" font-style="italic"/><text macro="publisher"/><text macro="issued"/><text macro="pages"/><text macro="access"/></group>
+        </else-if>
+        <else-if type="chapter entry-encyclopedia entry-dictionary" match="any">
+          <group delimiter=", "><text macro="author"/><text variable="title" quotes="true"/><text variable="container-title" font-style="italic"/><text macro="publisher"/><text macro="issued"/><text macro="pages"/><text macro="access"/></group>
+        </else-if>
+        <else-if type="thesis">
+          <group delimiter=", "><text macro="author"/><text variable="title" quotes="true"/><text variable="genre"/><text variable="publisher"/><text macro="issued"/><text macro="pages"/><text macro="access"/></group>
+        </else-if>
+        <else-if type="patent">
+          <group delimiter=", "><text macro="author"/><text variable="title" quotes="true"/><group delimiter=" "><text variable="authority"/><text variable="genre"/><text variable="number"/></group><text macro="issued"/></group>
+        </else-if>
+        <else-if type="report">
+          <group delimiter=", "><text macro="author"/><text variable="title" quotes="true"/><text variable="publisher"/><text variable="publisher-place"/><group delimiter=" "><text variable="genre"/><text variable="number"/></group><text macro="issued"/><text macro="access"/></group>
+        </else-if>
+        <else>
+          <group delimiter=", "><text macro="author"/><text variable="title" quotes="true"/><text variable="event-title" font-style="italic"/><text variable="event-place"/><text macro="issued"/><text macro="pages"/><text macro="access"/></group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

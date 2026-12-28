@@ -13,7 +13,7 @@
   let award = m("degree", d: "PhD")
   let degree = (PhD: "Doctor of Philosophy", MPhil: "Master of Philosophy", MD: "Doctor of Medicine", "PhD by Published Work": "Doctor of Philosophy by Published Work").at(award, default: "Doctor of Philosophy")
   let sans-face = ("Arial",) + latin-sans
-  let lead = if m("spacing", d: "1.5") == "Double" { 15.6pt } else { 6pt }
+  let lead = if m("spacing", d: "1.5") == "Double" { 15.6pt } else { 8.7pt }
   let baseline = 12pt + lead
   let paragraph-gap = lead + baseline
   let next() = pagebreak(weak: true)
@@ -128,7 +128,7 @@
     if has(s("appendix")) {
       next()
       counter(heading).update(0)
-      set heading(numbering: "A.1")
+      set heading(numbering: "A.1", supplement: [Appendix])
       s("appendix")
     }
     if named { front([Published Works], s("publications")) }

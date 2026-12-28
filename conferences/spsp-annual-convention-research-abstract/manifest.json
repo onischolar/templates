@@ -1,0 +1,221 @@
+{
+  "id": "spsp-annual-convention-research-abstract",
+  "name": {
+    "zh": "人格与社会心理学会年会研究摘要",
+    "en": "Society for Personality and Social Psychology Annual Convention Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 SPSP 年会的单篇报告、数据快讲、海报和圆桌摘要投稿。",
+    "en": "For single-paper, Data Blitz, poster and roundtable abstracts at the SPSP Annual Convention."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "SPSP 2027 Single Presenter Submission Guides",
+    "url": "https://spsp.org/events/annual-convention/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Masked abstract: 1,200 characters including spaces (roundtable description: 200).",
+      "default": "abstract",
+      "options": [
+        "abstract",
+        "abstract-text",
+        "title",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "匿名摘要",
+          "en": "Masked abstract"
+        },
+        "abstract-text": {
+          "zh": "摘要文字",
+          "en": "Abstract text only"
+        },
+        "title": {
+          "zh": "具名作者信息页",
+          "en": "Named author details"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "setup": true
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告类型",
+        "en": "Presentation type"
+      },
+      "options": [
+        "Poster",
+        "Single paper",
+        "Data Blitz",
+        "Roundtable unconference"
+      ],
+      "default": "Poster",
+      "setup": true,
+      "optionLabels": {
+        "Poster": {
+          "zh": "海报",
+          "en": "Poster"
+        },
+        "Single paper": {
+          "zh": "单篇口头报告",
+          "en": "Single paper"
+        },
+        "Data Blitz": {
+          "zh": "数据快讲",
+          "en": "Data Blitz"
+        },
+        "Roundtable unconference": {
+          "zh": "圆桌讨论",
+          "en": "Roundtable unconference"
+        }
+      }
+    },
+    "keyword_1": {
+      "type": "string",
+      "label": {
+        "zh": "关键词一",
+        "en": "First keyword"
+      },
+      "description": "Choose a topic from the convention submission list."
+    },
+    "keyword_2": {
+      "type": "string",
+      "label": {
+        "zh": "关键词二",
+        "en": "Second keyword"
+      },
+      "description": "Choose a second topic from the submission list."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenter"
+      },
+      "description": "First and last name. In author affiliations list the full institution name, without department."
+    },
+    "research_type": {
+      "type": "string",
+      "label": {
+        "zh": "研究类型",
+        "en": "Research type"
+      },
+      "options": [
+        "Empirical",
+        "Theoretical/Review",
+        "Intervention/Application"
+      ]
+    },
+    "study_count": {
+      "type": "string",
+      "label": {
+        "zh": "研究数量",
+        "en": "Number of studies"
+      }
+    },
+    "sample_size": {
+      "type": "string",
+      "label": {
+        "zh": "样本总数",
+        "en": "Total sample"
+      }
+    },
+    "sample_strengths": {
+      "type": "string",
+      "label": {
+        "zh": "样本优劣",
+        "en": "Sample strengths and limitations"
+      }
+    },
+    "data_collected": {
+      "type": "string",
+      "label": {
+        "zh": "数据收集完成",
+        "en": "Data collection complete"
+      },
+      "options": [
+        "Yes",
+        "No",
+        "N/A"
+      ]
+    },
+    "analysis_ready": {
+      "type": "string",
+      "label": {
+        "zh": "会前完成分析",
+        "en": "Analysis before conference"
+      },
+      "options": [
+        "Yes",
+        "No",
+        "N/A"
+      ]
+    },
+    "recruitment_plan": {
+      "type": "string",
+      "label": {
+        "zh": "样本收集计划",
+        "en": "Recruitment plan"
+      },
+      "description": "If data collection is unfinished, state target, collected, scheduled, pending and expected completion date."
+    },
+    "publication_status": {
+      "type": "string",
+      "label": {
+        "zh": "发表状态",
+        "en": "Publication status"
+      },
+      "options": [
+        "Not being prepared",
+        "In preparation",
+        "Under review",
+        "In press",
+        "Published"
+      ]
+    },
+    "research_area": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Research area"
+      },
+      "options": [
+        "Social Psychology",
+        "Personality Psychology",
+        "Both"
+      ]
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "conflicts"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts"
+    ]
+  },
+  "requires": "0.19.0"
+}

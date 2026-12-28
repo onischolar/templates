@@ -1,0 +1,61 @@
+{
+  "id": "apsa-annual-meeting-paper",
+  "name": {
+    "zh": "美国政治学协会 APSA 年会论文",
+    "en": "American Political Science Association (APSA) Annual Meeting Paper"
+  },
+  "description": {
+    "zh": "适用于 APSA 年会作者的会议论文和个人报告投稿摘要。",
+    "en": "For APSA Annual Meeting papers and individual presentation proposal abstracts."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-political-science-association",
+  "reference": {
+    "label": "2027 APSA Annual Meeting Submission Options and Participation Rules",
+    "url": "https://connect.apsanet.org/apsa2027/submission-options/"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Up to 5,000 characters for an individual paper or iPoster proposal. Disclose permitted AI use in the proposal description.",
+      "setup": true,
+      "default": "paper",
+      "options": [
+        "paper",
+        "abstract"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "会议论文",
+          "en": "Conference paper"
+        },
+        "abstract": {
+          "zh": "投稿摘要",
+          "en": "Proposal abstract"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "ai-declaration",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

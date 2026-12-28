@@ -79,4 +79,14 @@
     if not sections.any(x=>x.at(1)=="bibliography") {print-bib()}
 
   }
+  if mode in ("narrative",) and slots.at("appendix", default: none) not in (none, "", [], [ ], ()) {
+    let lang = meta.at("lang", default: "zh-CN")
+    let code = meta.at("lang_code", default: "zh")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "此匯出件不包含附錄，提交前請切換至「附錄備稿」查看並依申請規定處理。" }
+      else if code == "zh" { "此导出件不包含附录，提交前请切换至“附录备稿”查看并按申请规定处理。" }
+      else if code == "ja" { "この出力には付録が含まれていません。提出前に「Supporting draft」へ切り替えて確認してください。" }
+      else if code == "fr" { "Annexe ne figure pas dans cet export — choisissez Supporting draft pour le vérifier avant soumission." }
+      else { "Appendix not included in this export — choose Supporting draft to review it before submission." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,breakable:true,text(weight:"bold",notice))
+  }
 }

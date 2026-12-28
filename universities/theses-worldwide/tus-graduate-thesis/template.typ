@@ -13,7 +13,7 @@
   let names=if named {m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)} else {()}
   let award=if m("degree",d:"phd")=="other" {m("degree_title")} else {(phd:"Doctor of Philosophy",masters:"Master’s by Research",other:"Other research degree",).at(m("degree",d:"phd"),default:"Doctor of Philosophy")}
   let sz=12pt
-  let lead=if m("line_spacing",d:"one-half")=="one-two"{sz*.2}else{sz/2}
+  let lead=if m("line_spacing",d:"one-half")=="one-two"{sz*.38}else{sz*.725}
   let gap=9pt
   let jump()=pagebreak(weak:true)
   set document(title:if has(m("title")){m("title")}else{"Technological University of the Shannon Thesis"},author:names)

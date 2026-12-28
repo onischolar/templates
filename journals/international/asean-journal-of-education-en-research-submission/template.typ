@@ -1,4 +1,4 @@
-#import "/__oni__/prelude.typ": latin-serif
+#import "/__oni__/prelude.typ": latin-serif, oni-parts
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
@@ -81,8 +81,9 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
   show footnote.entry: set text(size:8pt,top-edge:8pt,bottom-edge:0pt)
-  set table(stroke:none,inset:(x:4pt,y:2pt))
-  show table:it=>{
+  set table(stroke:(_,y)=>(top:if y==0 {.45pt},bottom:if y==0 {.35pt}),inset:(x:4pt,y:2pt))
+  show table:set par(first-line-indent:0pt,leading:gap,spacing:gap)
+  let ruled-table(it)={
     set par(first-line-indent:0pt,leading:gap,spacing:gap)
     let cells=it.children
     let c=it.columns.len()
@@ -94,6 +95,7 @@
     if simple{
       let opts=it.fields()
       let _=opts.remove("children")
+      opts.insert("stroke",none)
       let edge()=table.cell(colspan:c,inset:0pt,stroke:(left:none,right:none,top:.45pt,bottom:.45pt),block(height:1.6pt))
       let heads=hs.map(h=>{
         let a=h.fields()
@@ -102,6 +104,25 @@
       })
       table(..opts,table.header(edge(),..heads),table.hline(y:2,stroke:.35pt),..body,table.footer(edge()))
     }else{it}
+  }
+  show table:t=>{
+    if t.children.any(x=>x.func()==table.hline or x.func()==table.vline or x.func()==table.footer or (x.func()==table.header and x.children.any(y=>y.func()==table.hline or y.func()==table.vline))) {t}else{{
+      show table.cell: c => if c.y==0 {strong(c)} else {c}
+      align(left,block(breakable:true,stroke:(top:.45pt,bottom:.45pt),inset:(top:1.6pt,bottom:1.6pt),block(breakable:true,stroke:(bottom:.45pt),t)))
+    }}
+  }
+  show figure.where(kind:table): f => {
+    let parts=oni-parts(f)
+    if parts==none or parts.body.func()!=table {return f}
+    let whole=block({
+      set par(first-line-indent:0pt,hanging-indent:0pt)
+      if parts.above and parts.caption!=none {parts.captions;v(figure.gap,weak:true)}
+      align(center,ruled-table(parts.body))
+      if not parts.above and parts.caption!=none {v(figure.gap,weak:true);parts.captions}
+      if parts.note!=none {block(above:.35em,align(left,text(size:.85em,parts.note)))}
+      parts.footnotes
+    })
+    if f.placement==none {whole}else{place(f.placement,scope:f.scope,float:true,whole)}
   }
   slots.body
   if not blind{field("Acknowledgements",slots.at("acknowledgements",default:none))}

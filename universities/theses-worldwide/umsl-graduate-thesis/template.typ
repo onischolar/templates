@@ -39,7 +39,9 @@
  let line-gap=spacing+12pt
  let flip()=pagebreak(weak:true)
  let roman=state("umsl-prelim",true)
- set document(title:title,author:authors,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:authors,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:pg,numbering:none,header:none,footer:none)
  set text(font:latin-serif,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt,hyphenate:false,fill:black)
  set par(justify:false,leading:spacing,spacing:spacing,first-line-indent:(amount:36pt,all:true))
@@ -102,7 +104,7 @@
  }
  flip()
  set page(numbering:"i",footer:auto,footer-descent:17pt)
- if has("abstract"){listed([Abstract],entry:false);s("abstract")}
+ if has("abstract"){listed([Abstract],entry:false);s("abstract");keyword-note}
  if not blind and has("acknowledgements"){flip();listed([Acknowledgments]);s("acknowledgements")}
  flip();listed([Table of Contents],entry:false)
  let row(c,l,indent:0pt)=context{
@@ -169,6 +171,7 @@
    if h!=none{listed(h.body,source:h)}
    c.join()
  }
+ if not has("abstract") {keyword-note}
  if slots.at("bib_entries",default:()).len()>0 or has("bibliography"){
    flip();listed([References])
    render-bib(s("bibliography"),size:12pt,leading:1.8pt,entry-spacing:15.6pt,hanging-indent:36pt)

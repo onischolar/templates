@@ -1,0 +1,101 @@
+{
+  "id": "light-science-and-applications-submission",
+  "name": {
+    "en": "Light: Science & Applications Research Manuscript",
+    "zh": "《光：科学与应用》投稿稿"
+  },
+  "description": {
+    "en": "Research articles, reviews and perspectives for Light: Science & Applications, with a separate supplementary information export.",
+    "zh": "适用于《光：科学与应用》的研究论文、综述及观点文章投稿，含独立补充材料导出。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Light: Science & Applications — Guide for Authors (15 January 2026)",
+    "url": "https://www.nature.com/documents/Guide_for_Authors_LSA_updated_in_2026-1-15.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/light-science-and-applications-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Use Main manuscript for submission and Supplementary Information for a separate file.",
+      "options": [
+        "main",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary Information"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Enable continuous manuscript line numbers for review. Disable for a PDF/UA accessible copy.",
+      "default": true,
+      "setup": true
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者电话",
+        "en": "Corresponding author telephone"
+      },
+      "description": "Telephone number including the country code, e.g. +1 555 0100."
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者地址",
+        "en": "Corresponding author address"
+      },
+      "description": "Full correspondence address including postal code."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_phone",
+      "corresponding_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "methods",
+    "code-availability",
+    "data-availability",
+    "data-availability-blind",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "supplementary-information"
+  ]
+}

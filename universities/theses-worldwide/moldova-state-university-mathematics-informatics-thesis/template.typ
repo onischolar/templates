@@ -6,6 +6,7 @@
   let ro = lang != "ru" and lang != "en"
   let ru = lang == "ru"
   let tr(r, u, e) = if ru { u } else if ro { r } else { e }
+  let bare-app=[#tr("Anexa","Приложение","Appendix")#metadata("oni-bare-appendix")]
   let continued = tr("Continuarea tabelului", "Продолжение таблицы", "Continuation of the table")
   show: oni-academic-defaults.with(continued: (none, continued, continued), repeat-caption: true, mark-first: true)
   show: oni-figures.with(layout: p => {
@@ -112,10 +113,11 @@
   {
     set par(justify: false, first-line-indent: 0pt, leading: lead, spacing: lead)
     show outline.entry: set block(above: 0pt, below: lead)
+    show outline.entry: e=>if e.element.func()==heading and e.element.body==bare-app { link(e.element.location(), e.indented(e.prefix(), [#text(" ")#box(width:1fr,e.fill) #text("\u{2060}")#e.page()])) } else { e }
     outline(title: none, depth: 3, indent: 1.2em)
   }
   next()
-  let annotation(l, title, body, structure, keywords) = if has(body) {
+  let annotation(l, title, body, structure, keywords) = if has(body) or has(structure) {
     let local(r, u, e) = if l == "ro" { r } else if l == "ru" { u } else { e }
     set text(lang: l)
     front-h(local([ADNOTARE], [АННОТАЦИЯ], [ANNOTATION]))
@@ -130,7 +132,7 @@
     next()
   }
   if deg == "master" {
-    annotation("ro", if ro { meta.title } else { get("title_ro") }, if ro { s("abstract") } else { s("abstract-ro") }, if ro { s("abstract-structure") } else { s("abstract-ro-structure") }, if ro { meta.keywords_list } else { get("keywords_ro").split(",").filter(x => x != "") })
+    annotation("ro", if ro { meta.title } else { get("title_ro") }, if ro and has(s("abstract")) { s("abstract") } else { s("abstract-ro") }, if ro and has(s("abstract-structure")) { s("abstract-structure") } else { s("abstract-ro-structure") }, if ro { meta.keywords_list } else { get("keywords_ro").split(",").filter(x => x != "") })
     if ru {
       annotation("ru", meta.title, s("abstract"), s("abstract-structure"), meta.keywords_list)
     }
@@ -163,7 +165,7 @@
   show heading.where(level: 1): set text(size: 14pt, top-edge: 14pt)
   show heading.where(level: 1): h => block(width: 100%, sticky: true, above: 0pt, below: 6pt, align(center, context {
     if h.numbering != none { counter(heading).display(h.numbering); [ ] }
-    upper(h.body)
+    if h.body!=bare-app{upper(h.body)}
   }))
   show heading.where(level: 2): set block(inset: (left: 1cm), above: 12pt, below: 6pt)
   show heading.where(level: 3): set block(inset: (left: 1cm), above: 12pt, below: 6pt)
@@ -248,7 +250,7 @@
         if i > 0 { next() }
         reset()
         markers.join()
-        if h != none { h } else { heading(level: 1, []) }
+        if h != none { h } else { heading(level:1,bare-app) }
         data.join()
       }
     }

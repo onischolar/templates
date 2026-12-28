@@ -1,0 +1,15 @@
+{
+  "id":"revista-de-biologia-tropical-submission",
+  "name":{"en":"Revista de Biología Tropical Research Article","zh":"《热带生物学杂志》研究论文投稿"},
+  "description":{"en":"Research and review manuscripts for Revista de Biología Tropical, with bilingual abstracts and a separate supplementary-material export.","zh":"适用于哥斯达黎加大学《热带生物学杂志》研究论文与综述投稿，支持双语摘要及独立补充材料导出。"},
+  "class":"article","category":"journal","lang":"es","requires":"0.19.0","citationStyle":"apa",
+  "reference":{"label":"Revista de Biología Tropical – Author Guidelines and Manuscript Template","url":"https://revistas.ucr.ac.cr/index.php/rrbt/about/submissions"},
+  "params":{
+    "document_mode":{"type":"string","label":{"en":"Exportación","zh":"导出文件"},"default":"manuscript","options":["manuscript","supplement","complete"],"optionLabels":{"manuscript":{"en":"Manuscrito","zh":"投稿稿"},"supplement":{"en":"Material suplementario","zh":"补充材料"},"complete":{"en":"Documento completo","zh":"完整稿"}},"setup":true},
+    "word_total":{"type":"string","label":{"en":"Número de palabras","zh":"总字数"},"description":{"en":"Total de palabras del manuscrito, por ejemplo, 4300.","zh":"全文总字数，例如 4300。"}},
+    "title_es":{"type":"string","label":{"en":"Título en español","zh":"西班牙语题名"},"description":{"en":"Título en español para manuscritos en inglés.","zh":"英文稿件对应的西班牙语题名。"}},
+    "ethics_statement":{"type":"string","label":{"en":"Declaración ética","zh":"伦理声明"},"description":{"en":"Aprobación ética, conflictos de interés y fuentes de financiación.","zh":"填写伦理审批、利益冲突与资金来源。"}}
+  },
+  "slotOrder":["abstract","abstract-en","body","author-contributions","acknowledgements","bibliography","appendix"],
+  "review":{"privateFields":["ethics_statement"],"privateSlots":["author-contributions","acknowledgements"]}
+}

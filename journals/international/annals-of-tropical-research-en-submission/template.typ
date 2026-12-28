@@ -6,10 +6,10 @@
  let g(k)=meta.at(k,default:"")
  let s(k)=slots.at(k,default:none)
  let ok(v)=v not in ("",none,[])
- let mode=g("output")
- let cover=not meta.is_blind and mode!="manuscript"
- let article=meta.is_blind or mode!="title-page"
- let authors=if cover{meta.authors}else{()}
+ let mode = g("output")
+ let cover=mode=="title-page" or mode=="preview" and not meta.is_blind
+ let article=mode!="title-page"
+ let authors=if not meta.is_blind{meta.authors}else{()}
  let unit(u)=if ok(u.at("name_en",default:"")){u.name_en}else{u.name}
  let units=authors.map(a=>a.affiliation_list.map(unit)).flatten().filter(ok).dedup()
  let ids(a)=a.affiliation_list.map(unit).filter(x=>x in units).dedup().map(x=>str(units.position(y=>y==x)+1)).join(",")
@@ -34,6 +34,7 @@
  show heading.where(level:5):it=>row(emph(it.body),above:15.6pt,below:15.6pt,sticky:true)
  show heading.where(level:4):it=>row(emph(it.body),above:15.6pt,below:15.6pt,sticky:true)
  if cover {
+  if meta.is_blind {row(meta.title,bold:true);return}
   if ok(g("article_type")){row(upper(g("article_type")),bold:true,below:16pt)}
   row(meta.title,bold:true,below:16pt)
   if authors.len()>0{
@@ -69,12 +70,13 @@
  if article{
   if cover{pagebreak(weak:true)}
   row(meta.title,bold:true,below:12pt,sticky:true)
+  if not meta.is_blind and mode=="manuscript" and authors.len()>0 {row(authors.map(a=>a.name).join(", "),below:8pt);for u in units{row(u)}}
   if ok(s("abstract")){header([ABSTRACT]);row(s("abstract"))}
   let kw=meta.at("keywords_list",default:()).sorted()
   if kw.len()>0{row([#strong[Keywords:] #kw.join(", ")],below:12pt)}
   if ok(s("body")){capture(s("body"))}
   let statements=(
-   ([Acknowledgment],g("acknowledgement")),
+   ([Acknowledgment],{if ok(g("acknowledgement")){g("acknowledgement")};if ok(g("acknowledgement")) and ok(s("acknowledgements")){parbreak()};if ok(s("acknowledgements")){s("acknowledgements")}}),
    ([Authors Contributions],g("contributions")),
    ([Funding Source],g("funding")),
    ([Availability of Data and Materials],g("data_availability")),
@@ -84,9 +86,10 @@
   )
   for (i,pair) in statements.enumerate(){
    let (l,v)=pair
-   let value=if not meta.is_blind and mode!="manuscript"{v}else if i==3{g("blind_data")}else if i==4{g("blind_ethics")}else if i==6{g("blind_ai")}else{none}
+   let value=if not meta.is_blind{v}else if i==3{g("blind_data")}else if i==4{g("blind_ethics")}else if i==6{g("blind_ai")}else{none}
    if ok(value){row(l,bold:true,above:12pt,sticky:true);row(value)}
   }
+
   if ok(s("bibliography")){
    row([References],bold:true,above:12pt,sticky:true)
    render-bib(s("bibliography"),size:12pt,leading:15.6pt,hanging-indent:.5in)

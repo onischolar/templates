@@ -72,6 +72,9 @@
     if not intro-titled{heading(level:level,title)};intro-content}else{heading(level:level,title);slots.at(k)}}
   sec("introduction",[引言])
   if digital {sec("digital-design",[数字化设计方案])}
+  else if slots.at("digital-design",default:none) not in (none, [], [ ], "") {
+    block(above:5pt,inset:5pt,stroke:.5pt,[数字化设计方案属于数智化实验赛道，请选择“数智化实验”查看。])
+  }
   let experiment=(
     ("experiment-principle",[实验原理]),
     ("experiment-material",[试剂或材料]),
@@ -85,11 +88,53 @@
   slots.body
   if outreach {sec("outreach-plan",[科普展示和互动方案])}
   else if not digital {sec("results-and-discussion",[结果与讨论])}
+  if (digital or outreach) and slots.at("results-and-discussion",default:none) not in (none, [], [ ], "") {
+    block(above:5pt,inset:5pt,stroke:.5pt,[结果与讨论属于常规实验赛道；本赛道请将相关内容填入对应的设计方案或科普展示和互动方案。])
+  }
+  if not outreach and slots.at("outreach-plan",default:none) not in (none, [], [ ], "") {
+    block(above:5pt,inset:5pt,stroke:.5pt,[科普展示和互动方案属于科普实验赛道，请选择“科普实验”查看。])
+  }
   sec("conclusion",[结语])
   sec("innovation-statement",if outreach or digital {[特点/特色/创新性声明]} else {[创新性/特点/特色声明]})
   if slots.bibliography not in (none,[]) {
     block(above:lead,below:lead,sticky:true,text([参考文献],font:header-font,size:9pt,weight:"bold"))
     render-bib(slots.bibliography)
   }
-  if "appendix" in slots {heading(numbering:none,outlined:false)[附件];slots.appendix}
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      show math.equation.where(block:true):set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附件]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+  if "appendix" in slots{render-appendix(slots.appendix,bare:{heading(numbering:none,outlined:false)[附件]})}
 }

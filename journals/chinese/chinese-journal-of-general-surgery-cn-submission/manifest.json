@@ -48,7 +48,7 @@
         "zh": "基金项目",
         "en": "Funding"
       },
-      "description": "填写实际基金名称和编号。"
+      "description": "填写基金名称和编号。"
     },
     "ethics": {
       "type": "string",
@@ -56,7 +56,7 @@
         "zh": "伦理声明",
         "en": "Ethics statement"
       },
-      "description": "填写真实伦理审批及知情同意情况。"
+      "description": "填写伦理审批及知情同意情况。"
     },
     "conflict": {
       "type": "string",
@@ -64,7 +64,7 @@
         "zh": "利益冲突",
         "en": "Conflicts of interest"
       },
-      "description": "填写各作者实际利益冲突情况。"
+      "description": "填写各作者利益冲突情况。"
     },
     "contributions": {
       "type": "string",
@@ -72,7 +72,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "填写各作者真实贡献。"
+      "description": "填写各作者贡献。"
     },
     "collaborators": {
       "type": "string",
@@ -81,6 +81,30 @@
         "en": "Collaborators"
       },
       "description": "填写协作组成员姓名及完整单位；无则留空。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": {
+        "zh": "匿名稿使用的伦理审批及知情同意说明，不含作者识别信息。",
+        "en": "Ethics and consent for masked review, without author-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -97,7 +121,9 @@
       "correspondence_en",
       "funding",
       "contributions",
-      "collaborators"
+      "collaborators",
+      "ethics",
+      "conflict"
     ],
     "privateSlots": [
       "acknowledgements"

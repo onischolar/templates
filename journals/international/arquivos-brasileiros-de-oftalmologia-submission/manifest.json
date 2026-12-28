@@ -1,0 +1,164 @@
+{
+  "id": "arquivos-brasileiros-de-oftalmologia-submission",
+  "name": {
+    "zh": "《巴西眼科学档案》投稿稿",
+    "en": "Arquivos Brasileiros de Oftalmologia Manuscript"
+  },
+  "description": {
+    "zh": "《巴西眼科学档案》研究论文等投稿稿，标题页与图表分件，温哥华引文。",
+    "en": "Original research and other accepted article types, separate title page and displays, Vancouver citations."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Arquivos Brasileiros de Oftalmologia — Instructions for authors",
+    "url": "https://new.scielo.br/journal/abo/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/arquivos-brasileiros-de-oftalmologia-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Choose the title page, main manuscript, separate tables, figure proof, supplement or complete proof.",
+      "options": [
+        "main",
+        "title",
+        "tables",
+        "figures",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "图片核对稿",
+          "en": "Figures proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Original study, invited review, editorial, letter or eye images.",
+      "options": [
+        "original",
+        "review",
+        "editorial",
+        "letter",
+        "images"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        },
+        "images": {
+          "zh": "眼科图片",
+          "en": "Eye images"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Up to 60 characters."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address of the corresponding author."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics",
+    "clinical-trial-registration",
+    "supplementary",
+    "ai-use",
+    "data-availability",
+    "anonymous-data-availability",
+    "anonymous-competing-interests"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "author-note",
+      "author-bio",
+      "ethics",
+      "clinical-trial-registration",
+      "originality",
+      "permissions"
+    ]
+  },
+  "class": "article"
+}

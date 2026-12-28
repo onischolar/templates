@@ -4,7 +4,7 @@
   let get(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in ("",none,(),[])
   let part=get("output_part",d:"preview")
-  let blind=get("is_blind")==true or part=="anonymous"
+  let blind=meta.is_blind
   let authors=if blind{()}else{get("authors",d:())}
   let name(a)=if has(a.at("name_en",default:"")){a.name_en}else{a.name}
   let own(a)=a.at("affiliation_list",default:()).filter(u=>has(u.name))
@@ -20,7 +20,7 @@
   set document(title:meta.title,author:authors.map(name))
   set text(font:("Palatino Linotype",)+latin-serif,lang:"en",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(justify:true,leading:lead,spacing:lead,first-line-indent:0pt)
-  if not blind and part!="anonymous" and authors.len()>0{
+  if not blind and authors.len()>0{
     set par(justify:false)
     title()
     for a in authors{

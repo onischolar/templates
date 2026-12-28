@@ -81,8 +81,8 @@
   show heading.where(level:1):set block(width:100%,above:12pt,below:12pt,sticky:true)
   show heading.where(level:2):set block(width:100%,above:9pt,below:9pt,sticky:true)
   show heading.where(level:3):set block(width:100%,above:9pt,below:9pt,sticky:true)
-  show heading.where(level:4):it=>if english{strong[#counter(heading).display(hnum) #it.body. ]}else{block(width:100%,above:9pt,below:9pt,sticky:true,it)}
-  show heading.where(level:5):it=>if english{strong(emph([#counter(heading).display(hnum) #it.body. ]))}else{strong[#counter(heading).display(hnum)#it.body。 ]}
+  show heading.where(level:4):it=>if english{strong[#counter(heading).display(it.numbering) #it.body. ]}else{block(width:100%,above:9pt,below:9pt,sticky:true,it)}
+  show heading.where(level:5):it=>if english{strong(emph([#counter(heading).display(it.numbering) #it.body. ]))}else{strong[#counter(heading).display(it.numbering)#it.body。 ]}
   show quote.where(block:true):set text(font:if english{latin-serif}else{zh-kai},style:if english{"italic"}else{"normal"},size:12pt)
   show quote.where(block:true):set block(inset:(left:2em,right:2em),above:12pt,below:12pt)
   set figure(numbering:"1",gap:4pt)
@@ -120,7 +120,45 @@
     }
   }
   if has(s("appendix")){
-    heading(numbering:none)[#if english{[Appendix]}else{[附錄]}]
-    oni-run-in-headings(s("appendix"),levels:if english{(4,5)}else{(5,)})
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { (if english {"Appendix "} else {"附錄 "})+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:if english {[Appendix]} else {[附錄]})
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[#if english {[Appendix A]} else {[附錄 A]}]
+        }
+    oni-run-in-headings(appendix-content,levels:if english{(4,5)}else{(5,)})
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
   }
 }

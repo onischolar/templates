@@ -1,8 +1,136 @@
 {
-"id":"acm-tog-siggraph-journal-manuscript",
-"name":{"zh":"ACM TOG 与 SIGGRAPH 技术论文","en":"ACM TOG and SIGGRAPH Technical Paper"},
-"description":{"zh":"适用于 ACM Transactions on Graphics 和 SIGGRAPH Technical Papers 的双栏 acmtog 投稿稿件。","en":"For ACM Transactions on Graphics and SIGGRAPH Technical Papers in the two-column acmtog manuscript layout."},
-"category":"journal","class":"article","lang":"en-US","citationStyle":"acm-siggraph","requires":"0.18.4",
-"reference":{"label":"ACM acmart v2.22 (2026-11-24) acmtog samples; SIGGRAPH 2027 Technical Papers submission instructions","url":"https://www.acm.org/publications/proceedings-template"},
-"params":{"submission_id":{"type":"string","label":{"zh":"投稿编号","en":"Paper ID"},"description":"Enter the assigned paper ID for an anonymous submission."},"ccs_concepts":{"type":"string","label":{"zh":"CCS 分类","en":"CCS concepts"},"description":"Enter the ACM Computing Classification System terms."},"author_contact":{"type":"string","label":{"zh":"作者联系方式","en":"Author contact"},"description":"Enter corresponding author addresses and e-mail if needed."}}
+  "id": "acm-tog-siggraph-journal-manuscript",
+  "name": {
+    "zh": "ACM TOG 与 SIGGRAPH 技术论文",
+    "en": "ACM TOG and SIGGRAPH Technical Paper"
+  },
+  "description": {
+    "zh": "适用于 ACM Transactions on Graphics 和 SIGGRAPH Technical Papers 的双栏 acmtog 稿件。SIGGRAPH 技术论文请选择会议投稿用途，附录另交。亦适用于 SIGGRAPH Asia 技术通讯和海报摘要。",
+    "en": "For ACM Transactions on Graphics and SIGGRAPH Technical Papers in the two-column acmtog layout. Select SIGGRAPH Technical Papers for conference submission; appendices export separately. Also for SIGGRAPH Asia Technical Communications and poster abstracts."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acm-tog-siggraph-journal-manuscript/references.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "ACM SIGGRAPH Author Instructions and acmtog sample",
+    "url": "https://www.siggraph.org/preparing-your-content/author-instructions/"
+  },
+  "params": {
+    "submission_id": {
+      "type": "string",
+      "label": {
+        "zh": "投稿编号",
+        "en": "Paper ID"
+      },
+      "description": "Enter the assigned paper ID for an anonymous submission."
+    },
+    "ccs_concepts": {
+      "type": "string",
+      "label": {
+        "zh": "CCS 分类",
+        "en": "CCS concepts"
+      },
+      "description": "Enter the ACM Computing Classification System terms."
+    },
+    "author_contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Author contact"
+      },
+      "description": "Enter corresponding author addresses and e-mail if needed."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export part"
+      },
+      "description": "Automatic: TOG complete, SIGGRAPH main paper. Select Separate appendices to export supplemental material; anonymity is independent.",
+      "default": "auto",
+      "setup": true,
+      "options": [
+        "auto",
+        "complete",
+        "main",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete draft"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main paper"
+        },
+        "supplement": {
+          "zh": "独立附录",
+          "en": "Separate appendices"
+        },
+        "auto": {
+          "zh": "按用途自动选择（默认）",
+          "en": "Automatic by purpose (default)"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "审稿行号",
+        "en": "Review line numbers"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "off"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "匿名稿显示",
+          "en": "Anonymous review"
+        },
+        "off": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    },
+    "manuscript_format": {
+      "type": "string",
+      "label": {
+        "zh": "稿件用途",
+        "en": "Manuscript purpose"
+      },
+      "description": "SIGGRAPH technical papers require separate appendices; choose ordinary TOG for an integrated draft.",
+      "default": "tog",
+      "setup": true,
+      "options": [
+        "tog",
+        "siggraph"
+      ],
+      "optionLabels": {
+        "tog": {
+          "zh": "TOG 普通期刊稿",
+          "en": "Ordinary TOG journal manuscript"
+        },
+        "siggraph": {
+          "zh": "SIGGRAPH 技术论文投稿",
+          "en": "SIGGRAPH Technical Papers submission"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note"
+    ],
+    "privateFields": [
+      "author_contact"
+    ]
+  }
 }

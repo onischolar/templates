@@ -116,7 +116,7 @@
     let ns=nums.pos()
     if ns.len()==1 {[第#numbering("一",ns.first())章]}else if ns.len()==2{[#numbering("一",ns.last())、]}else if ns.len()==3{[（#numbering("一",ns.last())）]}else{ns.map(str).join(".")}
   }
-  if m("toc",default:true)!=false{
+  {
     v(15pt)
     mid(h1([目　录]))
     v(20pt)

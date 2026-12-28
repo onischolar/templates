@@ -5,7 +5,7 @@
   let g(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in (none,"",[],())
   let part=g("document_part",d:"final")
-  let anon=g("is_blind")==true or part=="blind"
+  let anon=meta.is_blind
   let au=if anon{()}else{g("authors",d:())}
   let nm(a)=if has(a.at("name_en",default:"")){a.name_en}else{a.name}
   let own(a)=a.at("affiliation_list",default:()).filter(u=>has(u.name))
@@ -39,7 +39,7 @@
   if part!="cover" or anon{
     set page(paper:"a4",margin:1in,header:none,footer:none)
     title()
-    if part=="final" and au.len()>0{
+    if part in ("final","blind") and au.len()>0{
       let all=au.map(own).flatten()
       let keys=all.map(u=>u.name).dedup()
       block(width:100%,above:12pt,below:12pt,align(center,au.map(a=>{
@@ -63,7 +63,7 @@
       ("Contributions",g("abstract_contributions")),
     )
     if has(ab) or parts.any(x=>has(x.last())){
-      block(width:100%,above:if part=="final" and au.len()>0{23pt}else{30.5pt},below:25pt,sticky:true,align(center,ft("ABSTRACT",p:11pt,w:"bold")))
+      block(width:100%,above:if part in ("final","blind") and au.len()>0{23pt}else{30.5pt},below:25pt,sticky:true,align(center,ft("ABSTRACT",p:11pt,w:"bold")))
       block(width:100%,breakable:true,{
         set text(size:11pt,top-edge:11pt,bottom-edge:0pt)
         set par(leading:1.65pt,spacing:1.65pt,first-line-indent:0pt)
@@ -95,7 +95,7 @@
     show footnote.entry:set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
     slots.body
     let ack=slots.at("acknowledgements",default:none)
-    if part=="final" and not anon and has(ack){head("Acknowledgement");ack;parbreak()}
+    if part in ("final","blind") and not anon and has(ack){head("Acknowledgement");ack;parbreak()}
     let rr=slots.at("bib_entries",default:())
     if rr.len()>0 or slots.at("bibliography",default:none) not in (none,[],[ ]){
       head("References")

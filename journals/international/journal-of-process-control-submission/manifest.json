@@ -1,0 +1,138 @@
+{
+  "id": "journal-of-process-control-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《过程控制杂志》双栏投稿稿",
+    "en": "Journal of Process Control Manuscript"
+  },
+  "description": {
+    "zh": "适用于双栏控制工程及过程控制研究论文投稿，支持独立亮点、图形摘要和补充材料。",
+    "en": "Double-column manuscript for control and process engineering papers, with separate highlights, graphical abstracts and supplements."
+  },
+  "reference": {
+    "label": "Journal of Process Control Guide for Authors and Elsevier CAS LaTeX template",
+    "url": "https://www.sciencedirect.com/journal/journal-of-process-control/publish/guide-for-authors?via=ihub"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-process-control-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "JPC: regular ≤12 pages, brief ≤6. Control Engineering Practice: research ≤20 pages. Export supporting files separately.",
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author’s full postal address, email and contact details."
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "default": false,
+      "description": "Include author ORCID identifiers."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

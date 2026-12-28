@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+  <info>
+    <title>Japan Joint Automatic Control Conference</title>
+    <id>https://www.onischolar.com/styles/japan-joint-automatic-control-conference-paper</id>
+    <link href="https://www.onischolar.com/styles/japan-joint-automatic-control-conference-paper" rel="self"/>
+    <link href="https://rengo69.sice.jp/manuscript/" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <updated>2026-12-27T00:00:00+00:00</updated>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="contextual"/>
+      <substitute><names variable="editor"/></substitute>
+    </names>
+  </macro>
+  <macro name="year"><date variable="issued" prefix="(" suffix=")"><date-part name="year"/></date></macro>
+  <citation collapse="citation-number">
+    <layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+  </citation>
+  <bibliography second-field-align="flush">
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="] "/>
+      <choose>
+        <if type="webpage post post-weblog" match="any"><text variable="URL"/></if>
+        <else-if type="article-journal article-magazine paper-conference" match="any">
+          <group delimiter=": "><text macro="author"/><group delimiter="; "><text variable="title"/><group delimiter=", "><text variable="container-title"/><text variable="volume" prefix="Vol. "/><text variable="issue" prefix="No. "/><text variable="page" prefix="pp. "/></group></group></group>
+          <text macro="year" prefix=" "/>
+        </else-if>
+        <else>
+          <group delimiter=": "><text macro="author"/><group delimiter=", "><text variable="title"/><text variable="page" prefix="pp. "/><text variable="publisher"/></group></group>
+          <text macro="year" prefix=" "/>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

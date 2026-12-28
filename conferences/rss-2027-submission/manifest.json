@@ -11,7 +11,7 @@
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "springer-lecture-notes-in-computer-science-alphabetical",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/rss-2027-submission/references.csl",
   "reference": {
     "label": "Robotics: Science and Systems 2027 official paper format and author template",
     "url": "https://roboticsconference.org/information/cfp/"
@@ -61,6 +61,15 @@
       },
       "default": "combined",
       "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助声明",
+        "en": "Funding statement"
+      },
+      "description": "Funding body and grant number, or an explicit statement of no funding.",
+      "default": ""
     }
   },
   "slotOrder": [
@@ -74,6 +83,9 @@
     "privateSlots": [
       "acknowledgements",
       "author-contact"
+    ],
+    "privateFields": [
+      "funding"
     ]
   },
   "requires": "0.18.4"

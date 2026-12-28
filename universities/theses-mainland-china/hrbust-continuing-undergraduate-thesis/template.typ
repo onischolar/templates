@@ -100,7 +100,7 @@
   show figure.where(kind:table):set figure(supplement:[表],numbering:"1")
   show figure.where(kind:table):set figure.caption(position:top)
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right,supplement:[式])
-  show cite: it=>super(it)
+
   show footnote.entry:set text(size:9pt,font:face)
   show figure.where(kind:table): f=>context{
     let idx=query(figure.where(kind:table)).position(g=>g.location()==f.location())

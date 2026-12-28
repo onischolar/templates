@@ -39,7 +39,8 @@
   let front-slot(k,title,outlined:true) = if has(at(k)) {front-heading(title,at(k),outlined:outlined)}
   let cover-title = meta.title
   let folio(n) = context align.with(center)(counter(page).display(n))
-  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()})
+  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()},keywords:keys)
+  let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
   show: oni-academic-defaults
   set page(paper:"us-letter",margin:1in,header:none,footer:none)
   set text(font:latin-serif,size:sz,top-edge:sz,bottom-edge:0pt,lang:meta.lang_code)
@@ -70,6 +71,7 @@
       {
         set par(first-line-indent:0pt,leading:single,spacing:single)
         abs
+        keyword-note
         if has(get("graduation")) {parbreak();align(center,get("graduation"))}
       }
     }
@@ -130,6 +132,7 @@
         node
       }
     }
+    if not has(abs) {keyword-note}
     if has(at("bibliography")) {
       front-heading("References",{
         set par(first-line-indent:0pt,leading:single,spacing:lead)
@@ -148,5 +151,5 @@
       if not app.any(is-top) {heading(level:1,[Supplementary Material])}
       for node in app {if is-top(node) {pagebreak(weak:true) };node}
     }
-  }
+  } else {keyword-note}
 }

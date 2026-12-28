@@ -90,8 +90,8 @@
       v(14pt)
       [Bu tezin Atatürk Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliği’nin ilgili maddelerinde belirtilen şartları yerine getirdiğini onaylarım.]
       align(right,block(width:60mm,{set par(first-line-indent:0pt);g("defense_date");v(18pt);g("director");linebreak();[Enstitü Müdürü]}))
-      if has("funding"){set par(first-line-indent:0pt);s("funding")}
     }
+    if has("funding"){set par(first-line-indent:0pt);s("funding")}
     next()
   }else{counter(page).update(2)}
   set page(footer:context align(center,counter(page).display("i")),footer-descent:0mm)

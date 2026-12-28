@@ -1,0 +1,69 @@
+{
+  "id": "japan-joint-automatic-control-conference-paper",
+  "name": {
+    "zh": "日本自动控制联合讲演会论文",
+    "en": "Japan Joint Automatic Control Conference Paper"
+  },
+  "description": {
+    "zh": "适用于日本自动控制联合讲演会的日文、英文论文。",
+    "en": "For Japanese- and English-language papers at the Japan Joint Automatic Control Conference."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "ja-JP",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/japan-joint-automatic-control-conference-paper/citation.csl",
+  "reference": {
+    "label": "自動制御連合講演会原稿作成要項・サンプル原稿（2026）",
+    "url": "https://rengo69.sice.jp/manuscript/"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題目",
+        "en": "English title"
+      }
+    },
+    "presenter_index": {
+      "type": "number",
+      "label": {
+        "zh": "登壇者",
+        "en": "Presenter"
+      },
+      "default": 1,
+      "description": "Author-list position, e.g. 1."
+    },
+    "paper_language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Paper language"
+      },
+      "default": "ja",
+      "options": [
+        "ja",
+        "en"
+      ],
+      "optionLabels": {
+        "ja": {
+          "zh": "日文",
+          "en": "Japanese"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

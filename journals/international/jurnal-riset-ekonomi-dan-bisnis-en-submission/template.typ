@@ -53,7 +53,10 @@
      for (i,u) in units.enumerate(){row([#super(str(i+1)) #u],a:center,n:10pt,below:3pt,sticky:true)}
      if ok(g("email")){row(link("mailto:"+g("email"),g("email")),a:center,n:10pt,below:6pt)}
    }
-   let en-abs=if ok(s("abstract-en")){s("abstract-en")}else{s("abstract")}
+   // Both English abstract inputs are retained for existing manuscripts.
+   let canonical=s("abstract")
+   let legacy=s("abstract-en")
+   let en-abs=if ok(canonical) and ok(legacy) and canonical!=legacy {canonical+[ ]+legacy} else if ok(canonical){canonical}else{legacy}
    let kw=meta.at("keywords_en_list",default:())
    if kw.len()==0{kw=meta.at("keywords_list",default:())}
    if ok(en-abs) or kw.len()>0 {abstract-pane([Abstract],en-abs,kw.sorted(key:lower).join("; "),info:true)}

@@ -1,47 +1,100 @@
 {
   "id": "micro-2026-research",
   "name": {
-    "zh": "MICRO 2026 论文投稿稿",
-    "en": "MICRO 2026 Research Submission"
+    "zh": "MICRO IEEE/ACM 微体系结构国际研讨会论文",
+    "en": "MICRO – IEEE/ACM International Symposium on Microarchitecture"
   },
   "description": {
-    "zh": "适用于 MICRO 2026 主会研究论文投稿的排版。",
-    "en": "For formatting research submissions to the MICRO 2026 main conference."
+    "zh": "适用于 MICRO 微体系结构国际研讨会双栏审稿论文（2026 作者指南版式）。主稿不包含附录，完整核对稿可查看附录。",
+    "en": "MICRO double-column review paper, based on the 2026 author guidelines. The submission excludes appendices; use the reading copy to inspect them."
   },
   "class": "article",
   "category": "journal",
-  "lang": "en-US",
-  "citationStyle": "acm-sig-proceedings-long-author-list",
+  "lang": "en",
+  "citationStyle": "association-for-computing-machinery",
   "reference": {
-    "label": "MICRO 2026 official formatting guidelines and sample manuscript",
-    "url": "https://microarch.org/micro59/submit/guidelines.php"
+    "label": "MICRO 2026 Submission Guidelines",
+    "url": "https://www.microarch.org/micro59/submit/guidelines.php"
   },
   "params": {
     "paper_id": {
       "type": "string",
       "label": {
-        "zh": "大会分配的匿名论文编号",
-        "en": "Assigned anonymous paper number for the required review banner"
+        "zh": "论文编号",
+        "en": "Paper ID"
       },
-      "description": "Use the conference-assigned anonymous paper number for the confidential banner."
+      "description": "Submission system paper number, e.g. 21.",
+      "setup": true
+    },
+    "conference_year": {
+      "type": "string",
+      "label": {
+        "zh": "会议年份",
+        "en": "Conference year"
+      },
+      "description": "Enter the applicable meeting year, e.g. 2026 (verified guideline edition).",
+      "setup": true
+    },
+    "meeting_line": {
+      "type": "string",
+      "label": {
+        "zh": "出版会议信息",
+        "en": "Meeting line"
+      },
+      "description": "Organizer-provided meeting dates and location for the running header."
+    },
+    "publication_footer": {
+      "type": "string",
+      "label": {
+        "zh": "出版页脚",
+        "en": "Publication footer"
+      },
+      "description": "Organizer-provided copyright, ISBN and DOI text."
+    },
+    "export_file": {
+      "type": "string",
+      "default": "submission",
+      "setup": true,
+      "options": [
+        "submission",
+        "complete"
+      ],
+      "label": {
+        "zh": "导出内容",
+        "en": "Export file"
+      },
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿主稿",
+          "en": "Submission paper"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        }
+      },
+      "description": "The submission excludes appendices as required; the reading copy includes them."
     },
     "funding": {
       "type": "string",
       "label": {
-        "zh": "仅具名：经费鸣谢",
-        "en": "Named only: funding acknowledgement"
-      }
+        "en": "Funding acknowledgment",
+        "zh": "资助信息"
+      },
+      "description": "Named working copy only: funding agency and grant number."
     }
   },
   "slotOrder": [
     "abstract",
     "body",
     "acknowledgements",
+    "anonymous-acknowledgements",
     "bibliography",
     "appendix"
   ],
   "review": {
     "privateFields": [
+      "publication_footer",
       "funding"
     ],
     "privateSlots": [

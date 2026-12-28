@@ -103,11 +103,10 @@
         if has(p("defence_date")){[#tr("Date:","التاريخ:") #p("defence_date")]}
       }
     })
-    if doctor{
-      front(tr("Publication Acceptance","قبول نشر البحث"),{
-        if has(s("publication-acceptance")){s("publication-acceptance")}else{tr([Insert the official acceptance of the research article derived from the dissertation.],[تدرج هنا وثيقة قبول نشر البحث المستل من الأطروحة.])}
-      })
+    if not doctor and has(s("publication-acceptance")) {
+      block(width:100%,above:6pt,below:6pt,tr([Publication acceptance belongs to the doctoral thesis. Select the doctoral degree when applicable.],[وثيقة قبول النشر خاصة بأطروحة الدكتوراه. اختر درجة الدكتوراه عند انطباقها.]))
     }
+    if doctor and has(s("publication-acceptance")){front(tr("Publication Acceptance","قبول نشر البحث"),s("publication-acceptance"))}
     if has(s("dedication")){front(tr("Dedication","الإهداء"),s("dedication"))}
     if has(s("acknowledgements")){front(tr("Acknowledgments","الشكر"),s("acknowledgements"))}
     front(tr("Declaration","الإقرار"),{
@@ -157,7 +156,8 @@
     let kw=if other{p("keywords_other")}else{meta.keywords_list.join(if a{"، "}else{", "})}
     if has(kw){block([#strong(if a{[الكلمات المفتاحية:]}else{[Keywords:]}) #kw])}
   }
-  if has(s("abstract")){pagebreak(weak:true);abs(s("abstract"),ar)}
+  let primary-abstract=if has(s("abstract")){s("abstract")}else{s(if ar{"abstract-ar"}else{"abstract-en"})}
+  if has(primary-abstract){pagebreak(weak:true);abs(primary-abstract,ar)}
   pagebreak(weak:true)
   set page(numbering:"1",number-align:center+bottom,footer:context align(center,text(font:latin-serif,size:11pt,counter(page).display("1"))))
   counter(page).update(1)

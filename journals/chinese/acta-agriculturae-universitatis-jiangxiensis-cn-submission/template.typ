@@ -177,21 +177,65 @@
     block(below:gap,{set par(first-line-indent:0pt);run(ids.map(((k,v))=>[#k#v]).join(h(1em)),small)})
   }
   part("body")
-  if has(part("appendix")){part("appendix")}
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+  if has(part("appendix")){render-appendix(part("appendix"))}
   if named and has(part("acknowledgements")){
     block(sticky:true,below:gap, inset:(left:2em),run([致谢],point,font:zh-sans,weight:"bold"))
     part("acknowledgements")
   }
-  let translations=if has(part("bibliography-en")){simple(part("bibliography-en")).split("\n").map(x=>x.replace(regex("^ *"),""))}else{()}
-  let refs=slots.at("bib_entries",default:()).map(e=>{
-    let stem=e.key+" = "
-    let en=if e.lang=="zh" and e.key!=""{translations.find(x=>x.starts-with(stem))}else{none}
-    if en==none or en.len()==stem.len(){e}else{(..e,body:[#e.body#linebreak()#en.slice(stem.len())])}
+  let translations=if has(part("bibliography-en")){simple(part("bibliography-en")).split("\n").filter(x=>x!="")}else{()}
+  let keyed=translations.map(t=>t.match(regex("^\\s*([^\\s]+) = (.+)$")))
+  let raw-refs=slots.at("bib_entries",default:())
+  let match-index(e)=if e.lang=="zh" and e.key!=""{keyed.position(x=>x!=none and x.captures.at(0)==e.key)}else{none}
+  let used=raw-refs.map(match-index).filter(x=>x!=none)
+  let refs=raw-refs.map(e=>{
+    let index=match-index(e)
+    if index==none{e}else{(..e,body:[#e.body#linebreak()#keyed.at(index).captures.at(1)])}
   })
-  if refs.len()>0 or has(part("bibliography")){
+  let unmatched=translations.enumerate().filter(((i,t))=>i not in used).map(((i,t))=>t)
+  if refs.len()>0 or has(part("bibliography")) or unmatched.len()>0{
     block(sticky:true,above:gap,below:gap,run([参考文献：],point,font:zh-sans,weight:"bold"))
     set text(font:zh-serif,size:small,top-edge:small,bottom-edge:0pt)
     manual-and-structured-bib(slots,mode:"hanging",entries:refs,hanging-indent:16pt,leading:4pt,entry-spacing:4pt)
+    if unmatched.len()>0{
+      block(sticky:true,above:gap,[未关联英文译文（请按「引用键 = 英文译文」填写，使译文与中文条目对应）：])
+      for t in unmatched{t;parbreak()}
+    }
   }
   if named and has(val("author_archive")){
     block(sticky:true,above:gap,below:gap,inset:(left:2em),run([文章末页作者信息（编辑部存档使用）：],point,weight:"bold"))

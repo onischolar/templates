@@ -111,7 +111,48 @@
   slot("body")
   if has(get("ethics")){row([伦理声明：#get("ethics")],fs:9.7pt,pitch:15.72pt)}
   if not meta.is_blind and has(slot("acknowledgements")){row([致谢：#slot("acknowledgements")],fs:9.7pt,pitch:15.72pt)}
-  if has(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
+  if has(slot("appendix")){
+    let appendix-content = slot("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   if has(slot("bib_manual")) or has(slot("bibliography")){
     block(width:100%,above:6pt,below:4pt,sticky:true,text(font:zh-strong,size:8.25pt)[参考文献：])
     render-bib(slot("bibliography"),size:7.28pt,leading:4.0pt,hanging-indent:1.5em)

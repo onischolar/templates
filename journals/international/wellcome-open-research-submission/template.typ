@@ -2,6 +2,15 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("consent","consent-blind"), ("data-availability","data-availability-blind"), ("ethics","ethics-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
   let author-name(a)={let en=a.at("name_en",default:"");if en in ("",none){a.name}else{en}}

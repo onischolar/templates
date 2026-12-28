@@ -118,7 +118,35 @@
   }
   set math.equation(numbering:"(1)",number-align:end)
   render-endnotes(s("body"))
-  if good(s("appendix")){heading(numbering:none)[附录];render-endnotes(s("appendix"))}
+  if good(s("appendix")){
+    let app-label = [附录]
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    render-endnotes(app)
+  }
   if not blind and good(s("acknowledgements")){row([#strong[致谢：]#s("acknowledgements")])}
   if good(m("title_en")){row(m("title_en"),font:latin-serif,weight:"bold",above:15.6pt)}
   if good(s("abstract-en")){row([#strong[[Abstract]] #render-endnotes(s("abstract-en"))],font:latin-serif,justify:true)}

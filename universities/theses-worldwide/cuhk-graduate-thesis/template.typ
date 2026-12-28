@@ -19,7 +19,7 @@
     margin: if print { (inside: 1.5in, outside: 1in, y: 1in) } else { (x: 1.25in, y: 1in) })
   set text(font: primary(zh-serif, latin-serif + zh-serif), lang: meta.lang_code,
     size: 12pt, top-edge: 1em, bottom-edge: 0pt)
-  let lead = if meta.at("double_spacing", default: false) { 12pt } else { 6pt }
+  let lead = if meta.at("double_spacing", default: false) {15.6pt}else{8.7pt}
   set par(leading: lead, spacing: lead)
   show quote.where(block: true): set par(leading: 0pt)
   show figure.caption: set par(leading: 0pt)

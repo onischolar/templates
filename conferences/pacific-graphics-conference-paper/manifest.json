@@ -1,0 +1,134 @@
+{
+  "id": "pacific-graphics-conference-paper",
+  "name": {
+    "zh": "太平洋图形学国际会议论文",
+    "en": "Pacific Graphics Conference Paper"
+  },
+  "description": {
+    "zh": "适用于 Pacific Graphics 的期刊、会议及海报论文投稿与终稿。",
+    "en": "For Pacific Graphics journal-track, conference-track and poster papers, including review and final versions."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/pacific-graphics-conference-paper/citation.csl",
+  "reference": {
+    "label": "Pacific Graphics 2026 Official Author Kit and Camera-Ready Instructions",
+    "url": "https://pacificgraphics2026.github.io/cfp.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Paper track"
+      },
+      "description": "Choose CGF journal, conference, or poster/demo paper.",
+      "setup": true,
+      "options": [
+        "journal",
+        "conference",
+        "poster",
+        "demo"
+      ],
+      "optionLabels": {
+        "journal": {
+          "zh": "期刊论文",
+          "en": "Journal paper"
+        },
+        "conference": {
+          "zh": "会议论文",
+          "en": "Conference paper"
+        },
+        "poster": {
+          "zh": "海报论文",
+          "en": "Poster paper"
+        },
+        "demo": {
+          "zh": "演示论文",
+          "en": "Demo paper"
+        }
+      },
+      "default": "conference"
+    },
+    "conference_year": {
+      "type": "string",
+      "label": {
+        "zh": "会议年份",
+        "en": "Conference year"
+      },
+      "description": "Enter the meeting year, e.g. 2026."
+    },
+    "submission_id": {
+      "type": "string",
+      "label": {
+        "zh": "稿号",
+        "en": "Submission ID"
+      },
+      "description": "Enter the paper ID assigned by the review system."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "description": "Enter a short title if the manuscript title is long."
+    },
+    "volume_issue": {
+      "type": "string",
+      "label": {
+        "zh": "卷期",
+        "en": "Volume and issue"
+      },
+      "description": "Enter the journal volume and issue if assigned."
+    },
+    "editors": {
+      "type": "string",
+      "label": {
+        "zh": "客座编辑",
+        "en": "Guest editors"
+      },
+      "description": "Enter the assigned guest editors, if supplied."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose paper or a separate textual supplementary file.",
+      "setup": true,
+      "options": [
+        "paper",
+        "supplement"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "论文",
+          "en": "Paper"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "default": "paper"
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "ccs-concepts",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "supplement"
+  ]
+}

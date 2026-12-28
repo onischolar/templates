@@ -1,0 +1,150 @@
+{
+  "id": "polymer-international-submission",
+  "name": {
+    "zh": "《国际聚合物》投稿稿",
+    "en": "Polymer International Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于国际聚合物研究论文投稿，含主稿及相关独立材料。",
+    "en": "Research manuscript submission for Polymer International, with separate document outputs where required."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Polymer International — Author Guidelines",
+    "url": "https://scijournals.onlinelibrary.wiley.com/hub/journal/10970126/homepage/forauthors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/polymer-international-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "graphical-abstract",
+        "graphical-abstract-text",
+        "revision",
+        "tables",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "独立支持材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "graphical-abstract-text": {
+          "en": "Graphical TOC text",
+          "zh": "图摘文字"
+        },
+        "revision": {
+          "en": "Revision manuscript",
+          "zh": "修订主稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": "Choose manuscript or a separate upload. Complete proof retains the supplied contents."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Running title, no more than 80 characters."
+    },
+    "figures_start_number": {
+      "type": "number",
+      "label": {
+        "en": "First figure number",
+        "zh": "首图编号"
+      },
+      "default": 1,
+      "description": "First figure number in the separate export; leave at 1 for a complete sequence."
+    },
+    "tables_start_number": {
+      "type": "number",
+      "label": {
+        "en": "First table number",
+        "zh": "首表编号"
+      },
+      "default": 1,
+      "description": "First table number in the separate export; leave at 1 for a complete sequence."
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding phone",
+        "zh": "通讯电话"
+      },
+      "description": "Telephone including country code, e.g. +1 212 555 0100."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement",
+      "equal-contribution"
+    ]
+  },
+  "slotOrder": [
+    "correspondence",
+    "present-addresses",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ethics-statement",
+    "ai-declaration",
+    "graphical-abstract-text",
+    "equal-contribution",
+    "appendix",
+    "supporting-note",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "supporting-information",
+    "supplementary"
+  ],
+  "requires": "0.18.4"
+}

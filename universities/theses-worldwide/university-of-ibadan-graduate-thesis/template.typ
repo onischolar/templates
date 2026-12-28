@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let bare-app=[Appendix#metadata("oni-bare-appendix")]
   show: oni-academic-defaults
   let get(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k)=slots.at(k,default:none)
@@ -162,7 +163,7 @@
     show outline.entry:e=>link(e.element.location(),block(width:100%,above:0pt,below:lead,inset:(left:(e.level - 1)*7mm),{
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
       grid(columns:(1fr,auto),align:(left+top,right+top),column-gutter:6pt,
-        [#e.prefix() #if e.element.func()==heading and e.level==1 and e.element.numbering!=none{strong(upper(e.body()))}else{e.body()}],e.page())
+        [#e.prefix() #if e.element.func()==heading and e.element.body==bare-app{[]}else if e.element.func()==heading and e.level==1 and e.element.numbering!=none{strong(upper(e.body()))}else{e.body()}],e.page())
     }))
     outline(title:none,depth:4)
   }
@@ -279,14 +280,14 @@
     {
       counter(heading).update(0)
       set heading(numbering:(..ns)=>if ns.pos().len()==1{[Appendix #numbering("A",ns.pos().first())]}else{numbering("A.1",..ns.pos())},supplement:none)
-      show heading.where(level:1):h=>block(width:100%,sticky:true,align(center,context [#upper(counter(heading).display(h.numbering)) #upper(h.body)]))
+      show heading.where(level:1):h=>block(width:100%,sticky:true,align(center,context [#upper(counter(heading).display(h.numbering)) #if h.body!=bare-app{upper(h.body)}]))
       set figure(numbering:n=>[#numbering("A",counter(heading).get().first()).#n])
       set math.equation(numbering:n=>[(#numbering("A",counter(heading).get().first()).#n)])
       for (i,(h,pre,b)) in groups(s("appendix")).enumerate(){
         if i>0{next()}
         reset()
         pre.join()
-        if h!=none{h}else{heading(level:1,[])}
+        if h!=none{h}else{heading(level:1,bare-app)}
         b.join()
       }
     }

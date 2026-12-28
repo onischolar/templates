@@ -2,6 +2,11 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let oni-export-notice(en, zh, tw) = {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    text(style:"italic", if code=="fr" {if en.starts-with("Training expectations") {"Les attentes en matière de formation sont une pièce jointe des IRSC. Sélectionnez CIHR et « Training expectations (CIHR) » pour les exporter."} else {"Les contributions, l’expérience et les circonstances particulières relèvent des pièces jointes du CRSH. Sélectionnez SSHRC et la pièce jointe appropriée pour les exporter."}} else if lang in ("zh-TW","zh-HK","zh-Hant") { tw } else if code=="zh" { zh } else { en })
+  }
   show: oni-academic-defaults
   show: oni-figures
   // Earlier and alternate draft section names share one official destination.
@@ -146,4 +151,18 @@
   else if selected == "eligibility" {
     eligibility
   }
+  if meta.at("attachment", default: "draft") in ("proposal", "training", "eligibility", "contributions", "inclusions",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+    let lang = meta.at("lang", default: "en-CA")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "文獻表不列在此匯出稿中。請在匯出選項中選擇「書目（NSERC、SSHRC）」產生。" }
+      else if code == "zh" { "文献表不列在此导出件中。请在导出选项中选择“书目（NSERC、SSHRC）”生成。" }
+      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « Bibliography (NSERC / SSHRC) » dans les options d’export." }
+      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「Bibliography (NSERC / SSHRC)」を選択してください。" }
+      else { "The reference list belongs in a separate export. Select “Bibliography (NSERC / SSHRC)” in the export options to create it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if selected=="draft" and not cihr and present("training-expectations") {block(width:100%,oni-export-notice("Training expectations are a CIHR attachment. Select CIHR and “Training expectations (CIHR)” to export them.","培训期望属于 CIHR 附件，请选择 CIHR 和“培训期望（CIHR）”导出。","培訓期望屬於 CIHR 附件，請選擇 CIHR 和「培訓期望（CIHR）」匯出。"))}
+
+  if selected=="draft" and not sshrc and ("research-contributions","experience","activities","inclusions").any(present) {block(width:100%,oni-export-notice("Research contributions, experience and allowable inclusions belong to SSHRC attachments. Select SSHRC and the corresponding attachment to export them.","科研成果、经历和特殊情况属于 SSHRC 附件。请选择 SSHRC 和相应附件导出。","科研成果、經歷和特殊情況屬於 SSHRC 附件。請選擇 SSHRC 和相應附件匯出。"))}
+
 }

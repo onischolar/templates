@@ -1,0 +1,76 @@
+{
+  "id": "sispad-conference-paper",
+  "name": {
+    "zh": "半导体工艺与器件模拟国际会议论文",
+    "en": "International Conference on Simulation of Semiconductor Processes and Devices Paper"
+  },
+  "description": {
+    "zh": "适用于 SISPAD 两页初审摘要和四页终稿。",
+    "en": "For SISPAD two-page review abstracts and four-page camera-ready papers."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "SISPAD 2026 review abstract template and fixed four-page final paper requirements",
+    "url": "https://www.sispad.info/fileadmin/SISPAD_cache/SISPAD2026/sispad2026.jp/abstract-submission/index.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Manuscript stage"
+      },
+      "description": "Choose the two-page review abstract or four-page camera-ready paper. Final papers under four pages include blank sheets as required.",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "初审摘要",
+          "en": "Review abstract"
+        },
+        "final": {
+          "zh": "会议终稿",
+          "en": "Camera-ready paper"
+        }
+      },
+      "default": "review"
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "终稿纸张",
+        "en": "Final paper size"
+      },
+      "description": "The review abstract is A4. Choose A4 or US Letter for the IEEE camera-ready paper.",
+      "options": [
+        "a4",
+        "letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "letter": {
+          "zh": "美国信纸",
+          "en": "US Letter"
+        }
+      },
+      "default": "a4"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ]
+}

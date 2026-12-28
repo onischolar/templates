@@ -122,8 +122,8 @@
       x
     }
   }
-  if "abstract" in slots{part([Résumé],{s("abstract");if meta.keywords.len()>0{[Mots clés : #meta.keywords]}},listed:false)}
-  if "abstract-en" in slots{part([Abstract],{set text(lang:"en",region:"GB");s("abstract-en");if g("keywords_en")!=""{[Keywords: #g("keywords_en")]}},listed:false)}
+  if "abstract" in slots{part([Résumé],{s("abstract");if meta.keywords.len()>0{parbreak();[Mots clés : #meta.keywords]}},listed:false)}
+  if "abstract-en" in slots{part([Abstract],{set text(lang:"en",region:"GB");s("abstract-en");if g("keywords_en")!=""{parbreak();[Keywords: #g("keywords_en")]}},listed:false)}
   if named and "dedication" in slots{part([Partie liminaire],align(right,emph(s("dedication"))),listed:false)}
   if named and "acknowledgements" in slots{part([Remerciements],s("acknowledgements"),listed:false)}
   context if query(heading.where(outlined:true)).len()>0{

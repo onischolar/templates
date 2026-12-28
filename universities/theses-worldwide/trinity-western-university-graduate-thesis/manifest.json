@@ -1,0 +1,155 @@
+{
+  "id": "trinity-western-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "name": {
+    "zh": "加拿大西三一大学硕士与博士学位论文",
+    "en": "Trinity Western University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于加拿大西三一大学硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Trinity Western University. A community template by OniScholar."
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "2026–27 Thesis Guidebook (Master’s) and Dissertation Guidebook (PhD)",
+    "url": "https://www.twu.ca/life-twu/student-services/graduate-student-services"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类别",
+        "en": "Document Type"
+      },
+      "description": "Master’s thesis or doctoral dissertation.",
+      "default": "Thesis",
+      "setup": true,
+      "options": [
+        "Thesis",
+        "Dissertation"
+      ]
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full degree name, e.g. Master of Arts in Biblical Studies.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Prior Degrees"
+      },
+      "description": "Degree, university and year, one per line.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Faculty name, e.g. Faculty of Graduate Studies.",
+      "default": "Faculty of Graduate Studies",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Program name, if not already included in the full degree.",
+      "default": "",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Defence Date"
+      },
+      "description": "Month and year, e.g. April 2027.",
+      "default": "",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright Year"
+      },
+      "description": "e.g. 2027.",
+      "default": "",
+      "setup": false
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题名",
+        "en": "Running Title"
+      },
+      "description": "Short title of up to 50 characters, complete words.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "学位委员会",
+        "en": "Degree Committee"
+      },
+      "description": "Name, credentials, affiliation | role, one member per line.",
+      "default": "",
+      "setup": false
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Academic typeface approved for the discipline.",
+      "default": "Times New Roman",
+      "setup": true,
+      "options": [
+        "Times New Roman",
+        "Arial",
+        "Calibri"
+      ]
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font Size"
+      },
+      "description": "Select 11 or 12 pt.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "11",
+        "12"
+      ]
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "dedication",
+    "abstract",
+    "abbreviations",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "index"
+  ]
+}

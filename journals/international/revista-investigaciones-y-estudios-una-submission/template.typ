@@ -92,7 +92,11 @@
   if has(s("body")) {s("body")}
   if not blind and has(m("conflict")) {row([#strong[Conflicto de intereses:] #m("conflict")],gap:12pt,justify:true)}
   if not blind and has(s("acknowledgements")) {heading[Agradecimientos];s("acknowledgements")}
-  if not blind and has(s("author-contributions")) {heading(level:2)[Contribución de los autores];s("author-contributions")}
+  let independent-title(title)={
+    show heading.where(level:1):set text(size:14pt)
+    heading(level:1,title)
+  }
+  if not blind and has(s("author-contributions")) {independent-title([Contribución de los autores]);s("author-contributions")}
   if not blind and has(m("funding")) {row([#strong[Fuente de Financiamiento:] #m("funding")],size:14pt,gap:12pt,justify:true)}
   else if not blind and has(s("funding")) {row([#strong[Fuente de Financiamiento:] #s("funding")],size:14pt,gap:12pt,justify:true)}
   if has(m("data_availability")) {row([#strong[Disponibilidad de datos:] #m("data_availability")],size:14pt,gap:12pt,justify:true)}

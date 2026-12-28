@@ -1,0 +1,188 @@
+{
+  "id": "orthopaedic-journal-of-sports-medicine-research-submission",
+  "name": {
+    "zh": "《骨科运动医学杂志》原创研究论文投稿",
+    "en": "Orthopaedic Journal of Sports Medicine Original Research Submission"
+  },
+  "description": {
+    "zh": "原创研究投稿，含结构摘要、审稿人专用摘要补充项和正文图表。",
+    "en": "Original research with structured abstract, reviewer-only abstract statements and embedded artwork."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association-alphabetical",
+  "reference": {
+    "label": "Orthopaedic Journal of Sports Medicine Original Research Author Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/OJS"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the manuscript or separate file. Turn the software anonymity switch on for blind review and off for the named title page.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "cover",
+        "disclosure"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "disclosure": {
+          "zh": "利益披露文字",
+          "en": "Disclosure statement text"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": "Degrees in author order, separated with semicolons.",
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address of the corresponding author.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": "Short article title.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Count words in the main text.",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry name and registration identifier.",
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Required by submission guide; disable when exporting an accessible review copy.",
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-hypothesis-purpose",
+    "abstract-study-design",
+    "abstract-clinical-relevance",
+    "key-known",
+    "key-adds",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address",
+      "correspondence_phone",
+      "trial_registration"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

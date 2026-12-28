@@ -58,7 +58,37 @@
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   if has(s("body")){s("body")}
-  if has(s("appendix")){s("appendix")}
+  let render-appendix(doc) = {
+    counter(heading).update(0)
+    set heading(supplement: [附录], numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      content
+    }
+    if cuts.len() == 0 {
+      heading(numbering: none)[附录 A]
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        nodes.at(start)
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
+  }
+  if has(s("appendix")){ render-appendix(s("appendix")) }
   let manual=slots.at("bib_manual",default:none)
   let bibliography=slots.at("bibliography",default:none)
   let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89.csl")

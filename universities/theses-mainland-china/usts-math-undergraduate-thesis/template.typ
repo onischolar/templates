@@ -100,7 +100,7 @@
   let head-no(it)=if it.numbering==none{[]}else{context {
     numbering(nf,..counter(heading).at(it.location()))+h(.7em)
   }}
-  if m("toc",d:true)!=false{
+  {
     mid(head([目　录]))
     v(43pt)
     {

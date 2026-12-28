@@ -170,6 +170,7 @@
   if has(s("introduction")){part([Введение],s("introduction"),owned-heading:true)}
   s("body")
   if has(s("conclusion")){part([Заключение],s("conclusion"))}
+  if not phd and (has(s("abbreviations")) or has(s("glossary"))){block(width:100%,above:6pt,below:6pt,[Отдельные списки сокращений и терминов выводятся в кандидатской или докторской диссертации. Для других работ поместите сведения в текст или приложение.])}
   if phd and has(s("abbreviations")){part([Список сокращений и условных обозначений],s("abbreviations"))}
   if phd and has(s("glossary")){part([Словарь терминов],s("glossary"))}
   let bib-title=if phd{[Список литературы]}else{[Библиографический список]}

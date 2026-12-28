@@ -1,0 +1,179 @@
+{
+  "id": "arthritis-care-and-research-original-article-submission",
+  "name": {
+    "zh": "《关节炎护理与研究》原创研究论文投稿",
+    "en": "Arthritis Care & Research Original Article Submission"
+  },
+  "description": {
+    "zh": "原创研究投稿，含题名页、结构摘要、创新与意义页、正文及独立图件。",
+    "en": "Original Article manuscript with title page, structured abstract, Significance and Innovations, and separate artwork."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Arthritis Care & Research Original Article Author Guidelines",
+    "url": "https://acrjournals.onlinelibrary.wiley.com/hub/journal/21514658/forauthors.html"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the manuscript or separate file. Turn the software anonymity switch on for blind review and off for the named title page.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "cover",
+        "artwork",
+        "tables"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "artwork": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表核对稿",
+          "en": "Table proof"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": "Degrees in author order, separated with semicolons.",
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address of the corresponding author.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": "Short article title.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Count words in the main text.",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry name and registration identifier.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "significance-innovations",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

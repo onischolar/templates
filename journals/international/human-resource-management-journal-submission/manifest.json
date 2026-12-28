@@ -1,0 +1,165 @@
+{
+  "id": "human-resource-management-journal-submission",
+  "name": {
+    "zh": "人力资源管理杂志投稿稿",
+    "en": "Human Resource Management Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Human Resource Management Journal 的匿名研究论文投稿、独立题名页与图表补充材料。",
+    "en": "For Human Resource Management Journal research submissions with anonymous manuscript, separate title page and artwork."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Human Resource Management Journal Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17488583/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete named manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "figures": {
+          "zh": "独立图表",
+          "en": "Figures and tables"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "setup": true,
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "double",
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Running title of fewer than 40 characters."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select no conflict only if confirmed by all authors; otherwise enter the actual declaration."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "supplement",
+    "present-addresses",
+    "permissions",
+    "figures",
+    "tables",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "practitioner-known",
+    "practitioner-adds",
+    "practitioner-implications",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "consent-publication",
+      "data-availability",
+      "present-addresses",
+      "permissions",
+      "consent-participate",
+      "ethics"
+    ]
+  },
+  "requires": "0.19.0"
+}

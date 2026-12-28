@@ -2,6 +2,23 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  // Notes in the front matter remain readable without relying on page-bottom
+  // placement inside a floating full-width block.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
+
  show: oni-academic-defaults
  let ok(x)=x!=none and x!="" and x!=[]
  let m(k)=meta.at(k,default:none)
@@ -23,7 +40,7 @@
    super([#marker#if correspondence!=none and correspondence.name==x.name{text("*")}])
   }
  }
- let p(l,x)=if ok(x){par([#l#x])}
+ let p(l,x)=if ok(x){[#l#x];parbreak()}
  let rows(x)=if ok(x){for line in x.split("\n").filter(x=>ok(x)){par(line)}}
  let face(x,z,font:zh-serif,bold:false)=text(font:font,size:z,top-edge:z,bottom-edge:0pt,weight:if bold{"bold"}else{"regular"},x)
  set text(font:zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt,lang:"zh")

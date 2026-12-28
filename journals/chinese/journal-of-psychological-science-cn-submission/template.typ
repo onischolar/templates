@@ -14,7 +14,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:25.4mm,header:none,footer:none,numbering:none)
   set text(font:serif,size:10.5pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:21pt,all:true),leading:5.25pt,spacing:5.25pt,justify:true)
+  set par(first-line-indent:(amount:21pt,all:true),leading:7.6pt,spacing:7.6pt,justify:true)
   show regex("[!-~]{56,}"):it=>it.text.clusters().chunks(11).map(s=>s.join()).join(sym.zws)
   let printed(body,font:serif,size:12pt,weight:"regular",place:left,above:0pt,below:0pt,keep:false)=block(width:100%,sticky:keep,above:above,below:below,align(place,{
     set text(font:font,size:size,weight:weight)
@@ -61,12 +61,6 @@
   set table(inset:(x:4pt,y:3pt),stroke:none)
   show table:set text(size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  show table:t=>{
-    let header=t.children.first(default:none)
-    if header!=none and header.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      block(breakable:true,table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.85pt),..header.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.85pt)))
-    }else{t}
-  }
   let units=authors.map(a=>au(a,"affiliation")).flatten().dedup()
   let affiliation-numbers(a)=if units.len() < 2{""}else{au(a,"affiliation").dedup().map(u=>str(units.position(x=>x==u)+1)).join(",")}
   let people(english:false)={
@@ -112,6 +106,42 @@
   if has("abstract-en"){printed([*Abstract:* #slots.at("abstract-en")],font:latin-serif,size:10.5pt,above:4pt)}
   if meta.keywords_en_list.len()>0{printed([*Keywords:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:10.5pt)}
 
-  if has("appendix"){printed([附录],font:sans,weight:"bold",above:6pt,keep:true);slots.appendix}
+  let render-appendix(doc, lab: "附录", formula-label: [式], flow: x => x, heading-style: none) = {
+    counter(heading).update(0)
+    set heading(supplement: lab, numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { lab + " " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    show heading.where(level: 1): h => if heading-style == none { h } else { context {
+      let n = if h.numbering == none { [] } else { numbering(h.numbering, ..counter(heading).at(h.location())) }
+      heading-style(if n == [] { h.body } else { [#n #h.body] })
+    }}
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      show math.equation.where(block: true): set math.equation(numbering: n => "(" + num(n) + ")", supplement: formula-label)
+      flow(content)
+    }
+    if cuts.len() == 0 {
+      heading(numbering: none)[#lab A]
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        nodes.at(start)
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
+  }
+  if has("appendix"){
+    render-appendix(slots.appendix,heading-style:v=>printed(v,font:sans,weight:"bold",above:6pt,keep:true))
+  }
   if has("research-materials"){printed([研究材料],font:sans,weight:"bold",above:6pt,keep:true);slots.at("research-materials")}
 }

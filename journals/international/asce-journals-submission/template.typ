@@ -5,12 +5,19 @@
   let get(k)=meta.at(k,default:"")
   let authors=if meta.is_blind{()}else{meta.authors}
   let author-units(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
-  let units=authors.map(author-units).flatten().dedup()
-  let primary=authors.find(a=>a.name==get("corresponding_author"))
-  if primary==none{primary=authors.find(a=>a.at("email",default:"")!="")}
-  let names=authors.map(a=>{
-    let ns=author-units(a).map(u=>str(units.position(x=>x==u)+1))
-    [#a.name#if ns.len()>0{super(ns.join(","))}]
+  let author-info(a)={
+    let values=(
+      a.at("role",default:""),
+      a.at("department",default:""),
+      ..author-units(a),
+      a.at("location",default:"")
+    ).filter(x=>x not in ("",none)).dedup()
+    if values.len()==0{""}else{values.join(", ")}
+  }
+  let affiliated=authors.enumerate().filter(((i,a))=>author-info(a)!="" or a.at("email",default:"") not in ("",none))
+  let names=authors.enumerate().map(((i,a))=>{
+    let n=affiliated.position(x=>x.first()==i)
+    [#a.name#if n!=none{super(str(n+1))}]
   })
   set document(title:meta.title,author:authors.map(a=>a.name))
   let tag=if meta.is_blind{""}else{get("footer_surname")}
@@ -23,7 +30,7 @@
     })
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:17.6pt,leading:11.9pt,spacing:11.9pt,justify:true)
-  set par.line(numbering:n=>text(font:latin-sans,size:6pt,str(n)),number-margin:left,number-clearance:21.6pt,number-align:right,numbering-scope:"document")
+  set par.line(numbering:if get("omit_line_numbers")==true{none}else{n=>text(font:latin-sans,size:6pt,str(n))},number-margin:left,number-clearance:21.6pt,number-align:right,numbering-scope:"document")
   let front(b,size,lead,space,bold:false)=block(width:100%,above:space,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
     align(center,text(b,size:size,weight:if bold{"bold"}else{"regular"}))
@@ -33,15 +40,14 @@
   if names.len()>0{
     let byline=if names.len()==1{names.first()}else{names.slice(0,-1).join([, ])+[ and ]+names.last()}
     front(byline,12pt,11.9pt,25pt)
-    if units.len()>0{
-      let lines=units.enumerate().map(((i,u))=>{
-        let addr=authors.filter(a=>u in author-units(a) and a.at("email",default:"")!="")
-        [#super(str(i+1))#u#if addr.len()>0{[. Email: #addr.map(a=>link("mailto:"+a.email,a.email)).join([; ])]}]
+    if affiliated.len()>0{
+      let lines=affiliated.enumerate().map(((j,entry))=>{
+        let a=entry.last()
+        let info=author-info(a)
+        let email=a.at("email",default:"")
+        [#super(str(j+1))#info#if a.name==get("corresponding_author"){if info!=""{[. ]};[Corresponding author]}#if email not in ("",none){if info!="" or a.name==get("corresponding_author"){[. ]};[Email: #link("mailto:"+email,email)]}]
       })
       front(lines.join(linebreak()),12pt,11.9pt,13pt)
-    }
-    if primary!=none and author-units(primary).len()==0 and primary.at("email",default:"")!=""{
-      front([Email: #link("mailto:"+primary.email,primary.email)],12pt,11.9pt,6pt)
     }
   }
   set heading(numbering:none)
@@ -64,12 +70,27 @@
   show figure.caption.where(position:top):set block(sticky:true)
   show table:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show table:set par.line(numbering:none)
-  set table(stroke:none,inset:4pt)
-  show table:t=>{
-    let hs=t.children.at(0,default:none)
-    if hs!=none and hs.func()==table.header and not t.children.any(k=>k.func()==table.hline){
-      table(columns:t.columns,table.header(table.hline(stroke:.8pt),..hs.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.8pt))
+  set table(stroke:(_,y)=>if y==0{(top:.8pt,bottom:.5pt)},inset:4pt)
+  let ruled-table(t)={
+    if t.func()!=table{return t}
+    let (children,..fields)=t.fields()
+    let hs=children.at(0,default:none)
+    if hs!=none and hs.func()==table.header and not children.any(k=>k.func()==table.hline or k.func()==table.footer){
+      let (children:cells,..header-fields)=hs.fields()
+      table(..fields,stroke:none,table.header(..header-fields,table.hline(stroke:.8pt),..cells,table.hline(stroke:.5pt)),..children.slice(1),table.hline(stroke:.8pt))
     }else{t}
+  }
+  show figure.where(kind:table):it=>{
+    let p=oni-parts(it)
+    if p==none{return it}
+    set par(first-line-indent:0pt)
+    set par.line(numbering:none)
+    p.words
+    p.captions
+    v(figure.gap,weak:true)
+    align(center,ruled-table(p.body))
+    if p.note!=none{block(above:.35em,align(left,text(size:.85em,p.note)))}
+    p.footnotes
   }
   show footnote.entry:set par.line(numbering:none)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)

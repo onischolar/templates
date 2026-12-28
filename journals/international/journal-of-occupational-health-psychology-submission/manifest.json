@@ -1,0 +1,116 @@
+{
+  "id": "journal-of-occupational-health-psychology-submission",
+  "name": {
+    "en": "Journal of Occupational Health Psychology Submission",
+    "zh": "职业健康心理学杂志投稿稿"
+  },
+  "description": {
+    "en": "APA 7 submissions to Journal of Occupational Health Psychology, including standard articles and Research Notes, masked copy, named title page, cover letter and supplementary files.",
+    "zh": "适用于《职业健康心理学杂志》APA 7研究论文和研究简报，支持匿名稿、具名题名页、附信及补充材料。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Occupational Health Psychology Submission Guidelines (March 2026)",
+    "url": "https://www.apa.org/pubs/journals/ocp/submit"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "accepted",
+        "complete",
+        "cover-letter",
+        "supplement",
+        "appendix"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名题名页"
+        },
+        "accepted": {
+          "en": "Named accepted manuscript",
+          "zh": "具名录用稿"
+        },
+        "complete": {
+          "en": "Complete named checking copy",
+          "zh": "具名完整核对稿"
+        },
+        "cover-letter": {
+          "en": "Separate cover letter",
+          "zh": "独立投稿附信"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      },
+      "description": {
+        "zh": "选择投稿主稿或单独提交文件。匿名审稿由软件开关控制。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短题"
+      },
+      "description": "Enter a short title of up to 50 characters."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "anonymous-data-availability",
+    "anonymous-ethics",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "data-availability",
+    "prior-dissemination",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "ai-declaration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "data-availability",
+      "prior-dissemination",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "cover-letter"
+    ]
+  }
+}

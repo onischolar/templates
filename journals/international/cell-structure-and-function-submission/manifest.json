@@ -1,0 +1,185 @@
+{
+  "id": "cell-structure-and-function-submission",
+  "name": {
+    "zh": "细胞结构与功能投稿论文",
+    "en": "Cell Structure and Function Submission"
+  },
+  "description": {
+    "zh": "适用于《细胞结构与功能》英文投稿，含主稿、独立图表与补充材料。",
+    "en": "For English-language submissions to Cell Structure and Function, with the manuscript, separate illustrations and supplementary files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cell-structure-and-function-submission/citation.csl",
+  "reference": {
+    "label": "Cell Structure and Function Instructions to Authors",
+    "url": "https://www.jscb.gr.jp/csf/en/instructions-to-authors/"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Body figures and tables are automatically included in the designated output. Choose the submission file or a complete review copy.",
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "supplement",
+        "figures",
+        "cover",
+        "tables",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "正式主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author’s full postal address."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "regular",
+        "review",
+        "mini-review",
+        "note",
+        "perspective"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "mini-review": {
+          "zh": "小综述",
+          "en": "Mini-review"
+        },
+        "note": {
+          "zh": "技术短文",
+          "en": "Technical Note"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        }
+      },
+      "default": "regular",
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": "Short running title, up to 50 characters including spaces."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现地址",
+        "en": "Present address"
+      },
+      "description": "List the author and present address if different from the research affiliation."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "data-availability",
+    "data-availability-blind",
+    "consent",
+    "consent-blind",
+    "abbreviations",
+    "cover-letter",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "present_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "cover-letter",
+      "consent",
+      "data-availability"
+    ]
+  }
+}

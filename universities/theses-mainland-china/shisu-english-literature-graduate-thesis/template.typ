@@ -28,7 +28,7 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:a)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt,fill:black)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
   show link:set text(fill:black)
   insert("cover_pdf")
   leaf({
@@ -146,7 +146,7 @@
   }
   {
     set text(lang:if cn-body{"zh"}else{"en"})
-    set par(first-line-indent:(amount:2em,all:true),leading:6pt)
+    set par(first-line-indent:(amount:2em,all:true),leading:8.7pt,spacing:8.7pt)
     show regex("\p{script=Han}+"):set text(size:10.5pt) if not cn-body
     show heading:it=>{
       let n=it.level
@@ -166,7 +166,7 @@
     let cs=g("style")
     let bib=if cs=="modern-language-association" or cs.starts-with("modern-language-association-"){[Works Cited]}else{[References]}
     sec(if g("bibliography_label")==""{if cn-body{[参考文献]}else{bib}}else{[#g("bibliography_label")]},
-      render-bib(slots.bibliography,size:12pt,entry-spacing:0pt,leading:6pt))
+      render-bib(slots.bibliography,size:12pt,entry-spacing:8.7pt,leading:8.7pt))
   }
   let paras(txt)=for x in txt.split("\n"){if x!=""{par(x)}}
   if g("additional_notes")!=""{sec(if cn-body{[注释]}else{[Notes]},paras(g("additional_notes")))}

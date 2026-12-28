@@ -96,7 +96,7 @@
   if has(s("appendix")){
     heading(numbering:none,if ja{[付録]}else{[Appendix]})
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendix])
     s("appendix")
   }
   if has(s("toc-graphic")){

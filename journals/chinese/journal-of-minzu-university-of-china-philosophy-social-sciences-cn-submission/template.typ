@@ -2,13 +2,49 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
     set footnote(numbering: page-footnotes("①"))
   let used(x) = x not in (none, "", [], [ ])
   let val(k) = meta.at(k, default: "")
   let slot(k) = slots.at(k, default: none)
   let mode = val("output_part")
-  let blind = meta.is_blind or mode == "manuscript"
+  let blind = meta.is_blind
   let authors = if blind { () } else { meta.authors }
   let affs = authors.map(a => a.at("affiliation_list", default: ())).flatten()
   let units = affs.map(a => a.name).filter(used).dedup()
@@ -40,7 +76,7 @@
     result.join(if en{"; "}else{"；"})
   }
   // The editor requests author information on a separate page for anonymous peer review.
-  if mode=="author-page" and not blind{
+  if mode=="author-page"{
     paragraph([作者信息页],font:zh-strong,size:18pt,weight:"bold",al:center,gap:15pt,sticky:true)
     paragraph([#tag("篇名") #meta.title],size:12pt)
     if used(val("title_en")) { paragraph([#tag("英文篇名") #val("title_en")],size:12pt) }
@@ -135,7 +171,7 @@
     })
     set math.equation(numbering:"(1)",number-align:end)
     if used(slot("body")){slot("body")}
-    if used(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
+    if used(slot("appendix")){render-appendix(slot("appendix"))}
     if not blind and used(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}
     if used(slot("bibliography")){
       paragraph(tag("参考文献"),sticky:true,size:12pt)

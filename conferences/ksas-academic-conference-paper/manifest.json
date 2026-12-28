@@ -1,0 +1,84 @@
+{
+  "id": "ksas-academic-conference-paper",
+  "name": {
+    "zh": "韩国航空宇宙学会学术大会论文",
+    "en": "KSAS Academic Conference Paper"
+  },
+  "description": {
+    "zh": "适用于韩国航空宇宙学会春秋学术大会的两页会议论文。可选择单独导出网站填写的摘要。",
+    "en": "For two-page KSAS academic conference papers, with a separate abstract export for online submission."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "ko-KR",
+  "reference": {
+    "label": "2026년도 추계학술대회 논문 작성 및 제출 요령",
+    "url": "https://ksas.or.kr/Conference/ConferenceView.asp?AC=0&CODE=CC20260701"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ksas-academic-conference-paper/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "presenter_index": {
+      "type": "number",
+      "label": {
+        "zh": "报告者",
+        "en": "Presenter"
+      },
+      "description": "Author-list position, e.g. 1.",
+      "default": 1
+    },
+    "meeting_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文会议名",
+        "en": "Korean conference name"
+      },
+      "default": "한국항공우주학회 학술대회 논문집"
+    },
+    "meeting_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文会议名",
+        "en": "English conference name"
+      },
+      "default": "KSAS Conference"
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Output"
+      },
+      "default": "paper",
+      "options": [
+        "paper",
+        "abstract"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "会议论文",
+          "en": "Conference paper"
+        },
+        "abstract": {
+          "zh": "网站摘要",
+          "en": "Online abstract"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

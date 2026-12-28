@@ -7,7 +7,7 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover")
+  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -92,16 +92,29 @@
   let appendix() = {if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}}
 
   if mode=="title" {first-title(); if named {ident();private()}}
-  else if mode=="supplement" {suppl()}
+  else if mode=="supplement" {suppl();if available("supplement"){refs()}}
   else {
     first-title()
     if named{ident()}
     abstract()
     if has(g("jel_codes")) {block([JEL classification: #g("jel_codes")])}
+
+    {
+      set heading(numbering:(..nums)=>numbering(("I.","A.","1.","a.","i.").at(calc.min(nums.pos().len()-1,4)), nums.pos().last()))
+      show heading.where(level:2):set text(weight:"bold")
+      show heading.where(level:3):set text(weight:"regular",style:"italic")
       flow(s("body"))
-    if named{private()}
+    }
+    if named{private()}else{section("AI use statement","ai-declaration")}
     refs()
     appendix()
     if mode=="review-copy" {section("Supplementary material","supplement")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
   }
 }

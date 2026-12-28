@@ -30,6 +30,9 @@
     "privateFields": [
       "correspondence_address",
       "current_affiliation_note"
+    ],
+    "privateSlots": [
+      "funding"
     ]
   },
   "params": {
@@ -39,7 +42,7 @@
         "zh": "稿件部分",
         "en": "Document part"
       },
-      "default": "preview",
+      "default": "manuscript",
       "options": [
         "preview",
         "manuscript",
@@ -51,16 +54,16 @@
           "en": "Identified full paper (post-review layout)"
         },
         "manuscript": {
-          "zh": "仅正文",
-          "en": "Manuscript only"
+          "zh": "主稿",
+          "en": "Main manuscript"
         },
         "title-page": {
-          "zh": "仅题名页（仅具名时显示）",
-          "en": "Title page only (identified mode only)"
+          "zh": "独立题名页",
+          "en": "Separate title page"
         }
       },
       "setup": true,
-      "description": "Output range (export the blinded manuscript and identified title page separately for submission)"
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification."
     },
     "correspondence_address": {
       "type": "string",
@@ -74,9 +77,9 @@
       "type": "string",
       "label": {
         "zh": "作者现单位说明",
-        "en": "Actual author and updated affiliation, if changed (identified output only)"
+        "en": "author and updated affiliation, if changed (identified output only)"
       },
-      "description": "Enter Actual author and updated affiliation, if changed (identified output only)."
+      "description": "Enter author and updated affiliation, if changed (identified output only)."
     }
   }
 }

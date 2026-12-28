@@ -102,9 +102,20 @@
       else {block(width:100%,sticky:true,[#line-row(g("title_en"),fs:14pt,font:latin-serif,en:true,weight:"bold",edge:center)#line-row(byline(en:true),font:latin-serif,en:true,edge:center)]);english-abstract}
     }
   }
-  if g("submission_part")=="with-references" and has(s("bib_manual")){
+  if (meta.at("submission_part",default:"auto")=="with-references" or (meta.at("submission_part",default:"auto")=="auto" and has(s("bib_manual")))) and (has(s("bib_manual")) or has(s("bibliography"))){
     pagebreak(weak:true)
     line-row([文献资料页],fs:14pt,font:zh-strong,weight:"bold",edge:center)
-    render-bib(s("bib_manual"),size:12pt,leading:8pt,entry-spacing:8pt,hanging-indent:2em)
+    let references=if has(s("bibliography")){s("bibliography")}else{s("bib_manual")}
+    render-bib(references,size:12pt,leading:8pt,entry-spacing:8pt,hanging-indent:2em)
+  }
+  if meta.at("submission_part", default: "auto") in ("submission",) and slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) {
+    let lang = meta.at("lang", default: "zh-CN")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "手錄文獻資料未列入此匯出稿，請在匯出選項中選擇「附文獻资料」查看。" }
+      else if code == "zh" { "手录文献资料不包含在本导出件中，请在导出选项中选择“附文献资料”查看。" }
+      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « With reference notes » dans les options d’export." }
+      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「With reference notes」を選択してください。" }
+      else { "The reference records are not included in this export. Select “With reference notes” in the export options to review them." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
   }
 }

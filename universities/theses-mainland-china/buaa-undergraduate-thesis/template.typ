@@ -193,10 +193,6 @@
   set math.equation(supplement:[式],numbering:n=>[(#chapter-num(n))],number-align:right)
   show math.equation.where(block:true):set block(above:6pt,below:6pt)
   let numeric=g("style") in (none,"","china-national-standard-gb-t-7714-2025-numeric","china-national-standard-gb-t-7714-2015-numeric","chinese-gb7714-2005-numeric")
-  show link:it=>{
-    show regex("\\[[0-9, –-]+\\]"):x=>if numeric{super(x)}else{x}
-    it
-  }
   let section-start()={
     counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0)

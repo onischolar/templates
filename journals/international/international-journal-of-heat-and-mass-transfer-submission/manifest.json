@@ -1,0 +1,110 @@
+{
+  "id": "international-journal-of-heat-and-mass-transfer-submission",
+  "name": {
+    "zh": "《国际传热传质学报》投稿稿",
+    "en": "International Journal of Heat and Mass Transfer Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 International Journal of Heat and Mass Transfer 的研究论文、综述及短篇投稿，正文采用十二磅和一点五倍行距，图表置于文后。",
+    "en": "For International Journal of Heat and Mass Transfer research papers, reviews, and short communications, with 12-point type, 1.5 spacing, and end-of-text figures and tables."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "International Journal of Heat and Mass Transfer — Guide for authors",
+    "url": "https://www.sciencedirect.com/journal/international-journal-of-heat-and-mass-transfer/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-heat-and-mass-transfer-submission/citation-locator.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Export the main manuscript, highlights, graphical abstract, and supplementary material separately; Complete draft contains them all.",
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "supplement",
+        "graphical-abstract",
+        "cover"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete draft"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立研究亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address of the corresponding author, including the country."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "cover-letter",
+      "data-availability"
+    ]
+  },
+  "slotOrder": [
+    "present-addresses",
+    "abstract",
+    "nomenclature",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-declaration",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "cover-letter",
+    "figure-legends"
+  ],
+  "requires": "0.18.4"
+}

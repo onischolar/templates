@@ -28,7 +28,11 @@
    let hidden=blind and k in ("acknowledgements","ethics","funding","conflicts","data-availability")
    let unused=not blind and k.ends-with("-review")
    if not hidden and not unused{
-     let (c,updated)=transform(slots.at(k,default:[]),notes)
+     let value=slots.at(k,default:[])
+     if not blind and k in ("ethics","funding","conflicts","data-availability") and value in (none,[],[ ],""){
+       value=slots.at(k+"-review",default:[])
+     }
+     let (c,updated)=transform(value,notes)
      converted.insert(k,c)
      notes=updated
    }

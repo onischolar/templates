@@ -1,0 +1,183 @@
+{
+  "id": "oral-diseases-original-research-article-submission",
+  "name": {
+    "zh": "口腔疾病原创研究论文投稿",
+    "en": "Oral Diseases Original Research Article Submission"
+  },
+  "description": {
+    "zh": "口腔疾病原创研究论文投稿，包含题名页、摘要、研究正文、声明、引文与独立补件导出。",
+    "en": "Oral Diseases Original Research Article submission with title page, abstract, research manuscript, declarations, references and independent supporting material."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oral-diseases-original-research-article-submission/citation.csl",
+  "reference": {
+    "label": "Oral Diseases Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/16010825/homepage/forauthors.html"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "按投稿须知分件导出；补材独立编号时另建仅含补材和文献的稿件。",
+        "en": "Export submission parts separately. Create a new supplement manuscript if supplemental references require independent numbering."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "initial",
+        "manuscript",
+        "complete",
+        "figures-file",
+        "tables-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "自由格式初投",
+          "en": "Initial free-format submission"
+        },
+        "manuscript": {
+          "zh": "正式主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "如 +1 555 0100。",
+        "en": "Telephone, e.g. +1 555 0100."
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题名，最多50个字符。",
+        "en": "Short running title, up to 50 characters."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Fax number of the corresponding author."
+      },
+      "default": ""
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "description": {
+        "zh": "如 2026-12-27。",
+        "en": "Submission or resubmission date, e.g. 27 December 2026."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "title-note",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "ethics",
+    "anonymous-ethics",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "permissions",
+    "trial-registration",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "consent",
+    "anonymous-consent",
+    "ai-disclosure",
+    "correspondence",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-references"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "title-note",
+      "competing-interests",
+      "consent",
+      "data-availability",
+      "ethics"
+    ]
+  }
+}

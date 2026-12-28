@@ -101,10 +101,10 @@
   if has(meta.title) {
     block(width: 100%, above: 12pt, below: 6pt, align(center, text(size: 12pt, weight: "bold")[
       Written for presentation at the#linebreak()
-      2027 ASABE Annual International Meeting#linebreak()
+      #g("meeting_year", d: "2027") ASABE Annual International Meeting#linebreak()
       Sponsored by ASABE#linebreak()
-      New Orleans, Louisiana, USA#linebreak()
-      July 18–21, 2027
+      #g("meeting_location", d: "New Orleans, Louisiana, USA")#linebreak()
+      #g("meeting_dates", d: "July 18–21, 2027")
     ]))
   }
   if has(s("prior-presentation")) and not meta.is_blind { block(above: 3pt, below: 3pt, text(size: 10pt, s("prior-presentation"))) }

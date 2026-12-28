@@ -73,6 +73,14 @@
       block(width: 100%, below: 6pt)[#strong[Keywords:] #meta.keywords_list.join(", ")]
     }
     s("body")
+    if has(s("appendix")) {
+        let lang = meta.at("lang", default: "en")
+        let code = meta.at("lang_code", default: "en")
+        let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { [附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。] }
+          else if code == "zh" { [附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。] }
+          else { [The appendix is submitted separately. Select “Separate supplement (appendix)” under Export file to create it.] }
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", notice))
+      }
     section([Data availability], g("data_availability"))
     section([Code availability], g("code_availability"))
     if has(s("bibliography")) or has(s("bib_manual")) or slots.at("bib_entries", default: ()).len() > 0 {

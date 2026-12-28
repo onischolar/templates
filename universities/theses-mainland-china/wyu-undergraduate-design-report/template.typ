@@ -1,5 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
+// A bare appendix still needs a semantic title. Its visible label is already the numbering.
+#let oni-bare-app-cn = [附录#metadata("oni-bare-appendix")]
+#let oni-bare-app-en = [Appendix#metadata("oni-bare-appendix")]
+#let oni-is-bare-app(body) = body == oni-bare-app-cn or body == oni-bare-app-en
+#let oni-app-visible(body) = if oni-is-bare-app(body) { [] } else { body }
+#let oni-app-outline(it) = if it.element.func() == heading and oni-is-bare-app(it.element.body) {
+  show link: set text(fill: black)
+  link(it.element.location(), it.indented(it.prefix(), [#text(" ")#box(width:1fr,it.fill) #text("\u{2060}")#it.page()]))
+} else { it }
+#let oni-app-label(it, gap: 0pt) = { context numbering(it.numbering, ..counter(heading).at(it.location())); if gap > 0pt { v(gap) } }
 #let oni-template(meta:(:),slots:(:))={
   let m(k)={let x=meta.at(k,default:none);if x == none{""}else{x}}
   let s(k)=slots.at(k,default:[])
@@ -26,7 +36,7 @@
     let h=query(heading.where(level:1)).filter(q=>q.location().page() <= p).at(-1,default:none)
     let b=record(main-tag)
     let safe(x)=x != none and x.location().page() <= p
-    if safe(b){if h == none{[绪论]}else{h.body}}else if safe(record(<wyu-contents>)){[目录]}else if safe(record(e-tag)){[Abstract]}else{[摘要]}
+    if safe(b){if h == none{[绪论]}else{oni-app-visible(h.body)}}else if safe(record(<wyu-contents>)){[目录]}else if safe(record(e-tag)){[Abstract]}else{[摘要]}
   }
   set document(title:m("title"),author:if student==""{()}else{(student,)})
   set page(paper:"a4",margin:(top:30mm,bottom:25mm,left:25mm,right:25mm))
@@ -76,7 +86,7 @@
   show heading:it=>context{
     let n=it.level
     let ntext=if it.numbering == none{[]}else{numbering(it.numbering,..counter(heading).at(it.location()))+h(12pt)}
-    let c=tx(if n == 1{16pt}else{12pt},if n <= 3{headfont}else{song},ntext+it.body,b:n <= 2)
+    let c=tx(if n == 1{16pt}else{12pt},if n <= 3{headfont}else{song},ntext+oni-app-visible(it.body),b:n <= 2)
     if n == 1{v(28pt);block(width:100%,above:0pt,below:19pt,sticky:true,mid(c))}
     else{block(width:100%,above:11pt,below:11pt,sticky:true,no(c))}
   }
@@ -105,7 +115,7 @@
     let n=counter(page).at(it.element.location()).first()
     let vnum=if b != none and q >= b.location().page(){str(n)}else{numbering("I",n)}
     let role=if it.level == 1{headfont}else{song}
-    no(tx(12pt,role,[#link(it.element.location(),it.indented(it.prefix(),it.element.body+h(5pt)+box(width:1fr,repeat[·])+h(5pt)+vnum))]))
+    no(tx(12pt,role,[#link(it.element.location(),it.indented(it.prefix(),oni-app-visible(it.element.body)+h(5pt)+box(width:1fr,repeat[·])+h(5pt)+vnum))]))
   }
   outline(title:none,depth:3,indent:1em)
   br()
@@ -154,7 +164,7 @@
     let ap=s("appendix")
     let nodes=if ap.func()==[].func(){ap.children}else{(ap,)}
     let first=nodes.position(x=>x.func()==heading and x.at("depth",default:1)==1)
-    if first==none{heading(depth:1,[]);ap}
+    if first==none{heading(depth:1,oni-bare-app-cn);ap}
     else{
       let prefix=nodes.slice(0,first)
       if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}

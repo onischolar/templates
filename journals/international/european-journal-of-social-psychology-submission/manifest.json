@@ -1,0 +1,130 @@
+{
+  "id": "european-journal-of-social-psychology-submission",
+  "name": {
+    "zh": "欧洲社会心理学杂志投稿稿",
+    "en": "European Journal of Social Psychology Submission"
+  },
+  "description": {
+    "zh": "适用于《欧洲社会心理学杂志》匿名主稿、具名题名页和独立补充文件。",
+    "en": "For European Journal of Social Psychology anonymous manuscripts, named title pages and separate submission files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "European Journal of Social Psychology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10990992/homepage/forauthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "appendix",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": "Short title of fewer than 40 characters."
+    },
+    "key_message": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结语",
+        "en": "Key message"
+      },
+      "default": "",
+      "description": "Concluding message of the abstract, highlighting the research contribution."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "cover-letter",
+    "research-links",
+    "conflicts-blind",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "research-links"
+    ]
+  }
+}

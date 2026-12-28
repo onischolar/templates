@@ -134,11 +134,12 @@
     show heading: set block(above: 0pt, below: lead, sticky: true)
     heading(level: 1, numbering: none, outlined: listed, c)
   }
-  let hungarian = if hu { s("abstract") } else { s("abstract-hu") }
+  let hungarian = if hu and has(s("abstract")) { s("abstract") } else { s("abstract-hu") }
   let english = if hu { s("abstract-en") } else { s("abstract") }
   if has(hungarian) {
     front-h([Magyar nyelvű összefoglaló])
     text(lang: "hu", hungarian)
+    if hu and has(s("abstract")) and has(s("abstract-hu")){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",tr([A magyar összefoglaló már az Összefoglaló mezőből jelenik meg. Egyesítse a szöveget egyetlen összefoglalóban.],[The Hungarian summary already uses the primary Abstract field. Combine both texts into one summary.])))}
     if has(english) { v(pitch) }
   }
   if has(english) {

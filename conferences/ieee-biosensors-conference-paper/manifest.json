@@ -1,0 +1,69 @@
+{
+  "id": "ieee-biosensors-conference-paper",
+  "name": {
+    "zh": "IEEE BioSensors 国际生物传感器会议论文",
+    "en": "IEEE BioSensors Conference Paper"
+  },
+  "description": {
+    "zh": "适用于 IEEE BioSensors 国际会议的 Option A 全文稿，正文不超过三页，参考文献独立一页。",
+    "en": "For Option A full proceedings papers of the IEEE BioSensors conference, with up to three text pages and one reference-only page."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "IEEE BioSensors 2027 Initial Author Instructions – Option A",
+    "url": "https://ieee-biosensors.org/2027/initial-author-instructions"
+  },
+  "params": {
+    "paper-size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Choose the A4 or US Letter option.",
+      "default": "a4",
+      "options": [
+        "a4",
+        "letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "letter": {
+          "zh": "美国信纸",
+          "en": "US Letter"
+        }
+      },
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Funding acknowledgement for the first-page footnote, including grant number."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

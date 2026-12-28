@@ -17,7 +17,7 @@
   let doctoral = code in ("PhD", "EdD")
   let doc-kind = if doctoral { "dissertation" } else if code == "EdS" { "project" } else { "thesis" }
   let year = if has(m("date")) { m("date").split(" ").last(default: "") } else { "" }
-  let lead = if m("spacing", d: "double") == "onehalf" { 6pt } else { 15.6pt }
+  let lead = if m("spacing", d: "double") == "onehalf" { 8.7pt } else { 15.6pt }
   let font = if m("face", d: "serif") == "sans" { latin-sans } else { latin-serif }
   let next() = pagebreak(weak: true)
   let folio(style) = context align(center, counter(page).display(style))

@@ -2,6 +2,11 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   let en=meta.lang_code=="en"
+  if not en and slots.at("abstract-pt",default:none) not in (none,[],[ ]){
+    let main=slots.at("abstract",default:none)
+    let portuguese=slots.at("abstract-pt")
+    slots.insert("abstract",if main in (none,[],[ ]){portuguese}else{[#main#parbreak()#portuguese]})
+  }
   let tr(pt,en-text)=if en{en-text}else{pt}
   show: oni-academic-defaults.with(continued:tr(("(continua)","(continuação)","(conclusão)"),("(continues)","(continued)","(conclusion)")),repeat-caption:true)
   show: oni-figures.with(layout:q=>{
@@ -232,11 +237,18 @@
   context if query(heading.where(outlined:true)).len()>0{
     section(tr([SUMÁRIO],[CONTENTS]),{
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
-      show outline.entry.where(level:1):set text(weight:"bold")
-      show outline.entry.where(level:1):it=>{show text:t=>upper(t);it}
-      show outline.entry.where(level:2):set text(weight:"bold")
-      show outline.entry.where(level:5):set text(style:"italic")
-      outline(title:none,depth:5,indent:1em)
+      let fmt(h,c) = if h.depth == 1 { strong(upper(c)) } else if h.depth == 2 { strong(c) } else if h.depth == 5 { emph(c) } else { c }
+      let special(h) = h.depth == 1 and h.supplement in (tr([APÊNDICE],[APPENDIX]),tr([ANEXO],[ANNEX]))
+      let numbered = query(heading.where(outlined:true)).filter(h => h.numbering != none and not special(h))
+      let widths = numbered.map(h => measure(fmt(h,numbering(h.numbering,..counter(heading).at(h.location())))).width)
+      let prefix-width = if widths.len() > 0 { calc.max(..widths) } else { 0pt }
+      show outline.entry: e => {
+        let h = e.element
+        let prefix = if h.numbering != none and not special(h) { fmt(h,e.prefix()) } else { [] }
+        let title = if special(h) { fmt(h,[#e.prefix() #e.body()]) } else { fmt(h,e.body()) }
+        link(h.location(),grid(columns:(prefix-width,1fr),column-gutter:3pt,align:left+top,prefix,[#title #box(width:1fr,e.fill) #e.page()]))
+      }
+      outline(title:none,depth:5,indent:0pt)
     })
     next()
   }

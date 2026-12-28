@@ -18,7 +18,12 @@
   let body-face=if ar{arabic-face}else{english-face}
   let degree-en=if phd{[Doctor of Philosophy]}else{[Master’s degree]}
   let degree-ar=if phd{[الدكتوراه]}else{[الماجستير]}
-  let has-body=filled(s("body")) or filled(s("abstract")) or filled(s("abstract_en")) or filled(s("abstract_ar")) or filled(s("bibliography")) or filled(s("appendix"))
+  let has-body= (
+    filled(s("body")) or filled(s("abstract")) or filled(s("abstract_en")) or filled(s("abstract_ar")) or filled(s("bibliography")) or filled(s("appendix"))
+    or filled(s("abbreviations"))
+    or filled(s("symbols"))
+    or (not meta.is_blind and (filled(s("dedication")) or filled(s("acknowledgements"))))
+  )
   let abjad(n)={
     let alphabet=("أ","ب","ج","د","هـ","و","ز","ح","ط","ي","ك","ل","م","ن","س","ع","ف","ص","ق","ر","ش","ت","ث","خ","ذ","ض","ظ","غ")
     if n>0 and n<=alphabet.len(){alphabet.at(n - 1)}else{str(n)}
@@ -132,11 +137,11 @@
     }
     if named and filled(s("dedication")){front(tr([Dedication],[الإهداء]),s("dedication"))}
     if named and filled(s("acknowledgements")){front(tr([Acknowledgments],[الشكر والتقدير]),s("acknowledgements"))}
-    if filled(if ar{s("abstract")}else{s("abstract_ar")}) {
+    if filled(if ar and filled(s("abstract")){s("abstract")}else{s("abstract_ar")}) {
       set text(font:arabic-face,lang:"ar",dir:rtl,size:16pt)
       front([المستخلص],{
-        let a=if ar{s("abstract")}else{s("abstract_ar")}
-        if filled(a){set par(leading:0pt,spacing:0pt,first-line-indent:(amount:1cm,all:true));a}
+        let a=if ar and filled(s("abstract")){s("abstract")}else{s("abstract_ar")}
+        if filled(a){set par(leading:0pt,spacing:0pt,first-line-indent:(amount:1cm,all:true));a;if ar and filled(s("abstract")) and filled(s("abstract_ar")){parbreak();s("abstract_ar")}}
       })
     }
     if filled(if ar{s("abstract_en")}else{s("abstract")}) {

@@ -108,7 +108,7 @@
     counter(heading).update(0)
     set heading(numbering:(..a)=>{
       let n=a.pos()
-      if n.len()==1{[附录#n.first()]}else{numbering("1.1",..n)}
+      if n.len()==1{[附录 #numbering("A",n.first())]}else{numbering("A.1",..n)}
     })
     show heading.where(level:1):it=>{
       counter(figure.where(kind:image)).update(0)
@@ -122,8 +122,9 @@
     }
     show heading.where(level:2):body-heading
     show heading.where(level:3):body-heading
-    set figure(numbering:n=>numbering("1.1",counter(heading).get().first(),n))
-    if not nodes(s("appendix")).any(x=>x.func()==heading and x.depth==1){heading([])}
+    set figure(numbering:n=>numbering("A1",counter(heading).get().first(),n))
+    set math.equation(numbering:n=>[(#numbering("A1",counter(heading).get().first(),n))])
+    if not nodes(s("appendix")).any(x=>x.func()==heading and x.depth==1){heading([附录 A],numbering:none);counter(heading).update(1)}
     s("appendix")
   }
   if has("acknowledgements") and not meta.is_blind{heading([致谢],numbering:none);s("acknowledgements")}

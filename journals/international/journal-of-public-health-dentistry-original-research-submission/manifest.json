@@ -1,0 +1,191 @@
+{
+  "id": "journal-of-public-health-dentistry-original-research-submission",
+  "name": {
+    "zh": "《公共卫生牙科学杂志》原创研究论文",
+    "en": "Journal of Public Health Dentistry Original Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《公共卫生牙科学杂志》原创研究的匿名投稿、完整核对稿及配套文件。",
+    "en": "Original research manuscripts and separate submission documents for Journal of Public Health Dentistry."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-public-health-dentistry-original-research-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Public Health Dentistry Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17527325/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Enable anonymous review for the masked submission including its title-only first page. With review off, the draft includes author identity.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿（随匿名开关）",
+          "en": "Submission manuscript (review setting)"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplemental material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "登记库名称、网址和登记号。",
+        "en": "Trial registry name, URL, and registration number."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "联系电话，如有。",
+        "en": "Telephone number for editorial correspondence."
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict status"
+      },
+      "description": {
+        "zh": "有冲突请填声明栏；仅确认无冲突时选无。",
+        "en": "Enter any relationships in the declaration slot. Select none only when no conflict exists."
+      },
+      "default": "unspecified",
+      "setup": false,
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "ai-disclosure",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "anonymous-acknowledgements",
+    "funding",
+    "anonymous-funding",
+    "financial-disclosure",
+    "anonymous-financial-disclosure",
+    "sponsor-role",
+    "anonymous-sponsor-role",
+    "conflict-of-interest",
+    "anonymous-conflict-of-interest",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "prior-publication",
+    "author-approval"
+  ],
+  "class": "article",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "financial-disclosure",
+      "sponsor-role",
+      "conflict-of-interest",
+      "cover-letter",
+      "prior-publication",
+      "author-approval"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  }
+}

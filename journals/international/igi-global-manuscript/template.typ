@@ -2,6 +2,11 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:),slots: (:))={
+  let oni-export-notice(en,zh,tw) = {
+    let lang=meta.at("lang",default:"en-US")
+    let code=meta.at("lang_code",default:"en")
+    text(style:"italic", if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   // Truncate the running title at a full Latin word; CJK grapheme boundaries remain valid.
   let short-word(v, n, suffix: "") = {
     let c = v.clusters()
@@ -142,4 +147,5 @@
   }
   if has("appendix"){pagebreak(weak:true);major[Appendix];oni-run-in-headings(slots.appendix)}
  }
+  if not chapter and (has("additional-reading") or has("key-terms")) {block(width:100%,oni-export-notice("Additional Reading and Key Terms belong to book chapters. Select “Book chapter (key terms)” to export these sections.","扩展阅读和术语表用于书章，请选择“书章（含术语定义）”导出。","延伸閱讀和術語表用於書章，請選擇「書章（含術語定義）」匯出。"))}
 }

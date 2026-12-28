@@ -1,0 +1,59 @@
+{
+  "id": "frontiers-vancouver-manuscript",
+  "name": {
+    "zh": "Frontiers 医学与生命科学数字引文投稿稿",
+    "en": "Frontiers Vancouver manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 Vancouver 数字引文的 Frontiers 单栏期刊投稿稿及独立补充材料。",
+    "en": "For Frontiers journal submissions using the Vancouver numeric reference style and the standard single-column layout, including separate supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/frontiers-vancouver-manuscript/citation.csl",
+  "reference": {
+    "label": "Author guidelines",
+    "url": "https://www.frontiersin.org/journals/medicine/for-authors/author-guidelines"
+  },
+  "params": {
+    "supplementary_manuscript": {
+      "type": "boolean",
+      "label": {
+        "zh": "补充材料",
+        "en": "Supplementary material"
+      },
+      "description": "Export the supplementary manuscript separately, instead of the main article.",
+      "default": false,
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for peer review. Disable for accessible PDF.",
+      "default": true
+    }
+  },
+  "requires": "0.18.4",
+  "slotOrder": [
+    "author-note",
+    "abstract",
+    "life-science-identifiers",
+    "body",
+    "competing-interests",
+    "credit",
+    "funding",
+    "acknowledgements",
+    "ethics",
+    "supplementary-information",
+    "data-availability",
+    "ai-declaration",
+    "bibliography",
+    "tables",
+    "figure-captions",
+    "appendix"
+  ]
+}

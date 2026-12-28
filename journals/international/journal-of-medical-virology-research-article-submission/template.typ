@@ -1,0 +1,175 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind { (("ethics", meta.at("anonymous_ethics", default: "")), ("consent-participate", meta.at("anonymous_consent_participate", default: "")), ("consent-publication", meta.at("anonymous_consent_publication", default: "")), ("data-availability", meta.at("anonymous_data_availability", default: ""))).filter(x => x.last() != "").fold(slots, (acc, pair) => acc + ((pair.first()): text(pair.last()))) } else { slots }
+  show: oni-academic-defaults
+  show: oni-figures
+  let s(k) = slots.at(k, default: none)
+  let has(x) = x not in (none, "", [], (), [ ])
+  let get(k, d: "") = meta.at(k, default: d)
+  let mode = get("document_mode", d: "manuscript")
+  let named = not meta.is_blind
+  let authors = if named { meta.authors } else { () }
+  let units(a) = a.affiliation_list.map(u => if has(u.at("name_en", default: "")) { u.name_en } else { u.name }).filter(has).dedup()
+  let orgs = authors.map(units).flatten().dedup()
+  set document(title: meta.title, author: authors.map(a => a.name))
+  set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: bottom + right)
+  set text(font: latin-serif, size: 12pt, lang: "en", region: "US", top-edge: 0.85em, bottom-edge: 0.15em)
+  set par(first-line-indent: 0pt, justify: false, leading: 8.7pt, spacing: 8.7pt)
+  set heading(numbering: none)
+  show heading: set text(size: 12pt, weight: "bold")
+  show heading: set block(above: 14pt, below: 8.7pt, sticky: true)
+  show heading.where(level: 2): set text(style: "italic")
+  show heading.where(level: 3): set text(style: "italic", weight: "regular")
+  show heading.where(level: 4): set text(weight: "regular")
+  set figure(numbering: "1", gap: 5pt)
+  show figure.where(kind: image): set figure(supplement: [Fig.])
+  show figure.where(kind: table): set figure(supplement: [Table], numbering: "I")
+  set figure.caption(separator: [. ])
+  show figure.caption: set block(width: 100%)
+  show figure.caption: set align(left)
+  show figure.caption: set par(first-line-indent: 0pt, leading: 4pt, justify: false)
+  show figure.caption.where(position: top): set block(sticky: true, below: 4pt)
+  show figure: set block(above: 10pt, below: 10pt)
+  set table(align: left + top, inset: (x: 4pt, y: 4pt))
+  show table.cell: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
+  set math.equation(numbering: "(1)")
+  show footnote.entry: set text(size: 10pt)
+  show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
+  let field(label, value) = {
+    if has(value) { block(width: 100%, [*#label:* #value]) }
+  }
+  let section(k, title) = {
+    if has(s(k)) {
+      let item = s(k)
+      let pieces = item.at("children", default: (item,))
+      if not pieces.any(el => el.func() == heading and el.at("depth", default: 1) == 1) {
+        heading(numbering: none, title)
+      }
+      item
+      parbreak()
+    }
+  }
+  let title-line() = {
+    if has(meta.title) { block(width: 100%, sticky: true, below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
+  }
+  let title-page() = {
+    title-line()
+    if authors.len() > 0 {
+      let titles = str(get("author_titles")).split(regex("\\s*;\\s*"))
+      block(width: 100%, below: 8pt, {
+        for (i, a) in authors.enumerate() {
+          if i > 0 { [, ] }
+          a.name
+          let title = titles.at(i, default: "")
+          if has(title) { [, #title] }
+          let marks = units(a).map(u => str(orgs.position(x => x == u) + 1))
+          if marks.len() > 0 { super(marks.join(",")) }
+        }
+      })
+      for (i, u) in orgs.enumerate() { block(width: 100%, [#super(str(i + 1)) #u]) }
+      for a in authors {
+        if has(a.at("email", default: "")) { field(a.name, link("mailto:" + a.email, a.email)) }
+        if has(a.at("orcid", default: "")) { field(a.name + " ORCID", a.orcid) }
+      }
+    }
+    if named {
+      field("Institution where the work was performed", get("work_institution"))
+      let contacts = authors.filter(a => a.at("corresponding", default: false))
+      for a in contacts { field("Corresponding author", a.name) }
+      field("Address", get("correspondence_address"))
+      field("Telephone", get("correspondence_phone"))
+      if has(s("correspondence")) { s("correspondence"); parbreak() }
+    }
+    field("Running head", get("running_head"))
+    field("Trial registration", get("trial_registration"))
+    section("data-availability", [Data availability statement])
+    section("ethics", [Ethics approval])
+    section("consent-participate", [Informed consent])
+    section("consent-publication", [Consent for publication])
+    section("permissions", [Permissions])
+    if named {
+      section("funding", [Funding])
+      section("conflict-of-interest", [Conflict of interest])
+      section("competing-interests", [Competing interests])
+    }
+  }
+  let print-abstract() = {
+    let fields = (("abstract-background", [Background]), ("abstract-objective", [Objective]), ("abstract-methods", [Methods]), ("abstract-results", [Results]), ("abstract-conclusions", [Conclusions]), ("abstract-conclusion", [Conclusion]))
+    if has(s("abstract")) or fields.any(x => has(s(x.first()))) {
+      heading(numbering: none)[Abstract]
+      if has(s("abstract")) { s("abstract"); parbreak() }
+      for (k, label) in fields { if has(s(k)) { s(k); parbreak() } }
+    }
+    if meta.keywords_list.len() > 0 {
+      block(width: 100%, above: 9pt, [*Key words:* #meta.keywords_list.join("; ")])
+    }
+  }
+  let print-body() = {
+    section("introduction", [Introduction])
+    section("methods", [Materials and Methods])
+    if has(s("methods")) {
+      section("ethics", [Ethics approval])
+      section("consent-participate", [Informed consent])
+    }
+    section("results", [Results])
+    if has(s("body")) { s("body"); parbreak() }
+    section("discussion", [Discussion])
+    section("conclusions", [Conclusions])
+    if named {
+      section("author-contributions", [Author contributions])
+      section("credit", [CRediT authorship contribution statement])
+    }
+    section("ai-disclosure", [AI disclosure])
+    if named { section("acknowledgements", [Acknowledgements]) }
+  }
+  let refs(header: true) = {
+    if has(s("bibliography")) or has(s("bib_manual")) {
+      if header { pagebreak(weak: true); heading(numbering: none)[References] }
+      if has(s("bibliography")) { render-bib(s("bibliography"), size: 12pt, leading: 8.7pt, entry-spacing: 8.7pt) }
+      else { s("bib_manual") }
+    }
+  }
+  let print-supplement() = {
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    show figure.where(kind: image): set figure(supplement: [Supplementary Fig.], numbering: "S1")
+    show figure.where(kind: table): set figure(supplement: [Supplementary Table], numbering: "S1")
+    section("appendix", [Supplementary material])
+    section("supplementary", [Supporting information])
+    section("supplementary-references", [Supplementary references])
+  }
+  let supplement-present = ("appendix", "supplementary", "supplementary-references").any(k => has(s(k)))
+  if mode == "figures-file" {
+    section("figures", [Figures])
+    section("figure-legends", [Figure legends])
+  } else if mode == "supplement" {
+    title-line()
+    if supplement-present { print-supplement() }
+    else {
+      if has(s("body")) { s("body") }
+      section("figures", [Figures])
+      section("tables", [Tables])
+      refs()
+    }
+    if supplement-present { refs(header: not has(s("supplementary-references"))) }
+  } else {
+    title-page()
+    if ("abstract", "abstract-background", "abstract-objective", "abstract-methods", "abstract-results", "abstract-conclusions", "abstract-conclusion").any(k => has(s(k))) or meta.keywords_list.len() > 0 {
+      pagebreak(weak: true)
+      print-abstract()
+    }
+    if ("body", "introduction", "methods", "results", "discussion", "conclusions", "acknowledgements").any(k => has(s(k))) {
+      pagebreak(weak: true)
+      print-body()
+    }
+    refs()
+    if has(s("figure-legends")) { pagebreak(weak: true); section("figure-legends", [Figure legends]) }
+    if has(s("figures")) { pagebreak(weak: true); section("figures", [Figures]) }
+    if has(s("tables")) { pagebreak(weak: true); section("tables", [Tables]) }
+    if supplement-present {
+      if mode == "complete" { pagebreak(weak: true); print-supplement() }
+      else { block(width: 100%, above: 8pt, [Supporting information, including appendix material, is not included in the main manuscript. Choose Export mode → Supplementary material to export it separately. For independent automatic references, create a new supplement manuscript.]) }
+    }
+  }
+}

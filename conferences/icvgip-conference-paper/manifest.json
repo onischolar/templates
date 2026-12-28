@@ -1,0 +1,166 @@
+{
+  "id": "icvgip-conference-paper",
+  "name": {
+    "zh": "印度计算机视觉、图形与图像处理会议（ICVGIP）论文",
+    "en": "Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP) Paper"
+  },
+  "description": {
+    "zh": "适用于 ICVGIP 的双匿名审稿和终稿，按会议 ACM 格式及独立补充材料要求排版。",
+    "en": "ICVGIP double-anonymous review and camera-ready papers in the conference ACM layout, with separate supplementary material."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "association-for-computing-machinery",
+  "reference": {
+    "label": "ICVGIP 2026 Call for Papers and official author template",
+    "url": "https://icvgip.in/2026/"
+  },
+  "params": {
+    "paper_stage": {
+      "type": "string",
+      "label": {
+        "en": "Paper stage",
+        "zh": "稿件阶段"
+      },
+      "description": "Review requires anonymous author information and line numbers. Main manuscript up to 8 pages, references extra.",
+      "setup": true,
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Review",
+          "zh": "审稿"
+        },
+        "final": {
+          "en": "Camera-ready",
+          "zh": "终稿"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export mode",
+        "zh": "导出模式"
+      },
+      "description": "Export supplemental files separately; choose Complete reading copy to inspect all content.",
+      "setup": true,
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main paper",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete reading copy",
+          "zh": "完整阅读稿"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补材"
+        }
+      }
+    },
+    "submission_id": {
+      "type": "string",
+      "label": {
+        "en": "Submission ID",
+        "zh": "投稿编号"
+      },
+      "description": "Enter the paper identifier assigned by the submission system.",
+      "default": ""
+    },
+    "ccs_concepts": {
+      "type": "string",
+      "label": {
+        "en": "CCS concepts",
+        "zh": "CCS概念"
+      },
+      "description": "Enter the ACM Computing Classification System concepts.",
+      "default": ""
+    },
+    "meeting_line": {
+      "type": "string",
+      "label": {
+        "en": "Meeting details",
+        "zh": "会议信息"
+      },
+      "description": "Enter the current conference name, dates, and location for the running header.",
+      "default": ""
+    },
+    "reference_format": {
+      "type": "string",
+      "label": {
+        "en": "ACM reference format",
+        "zh": "ACM引用格式"
+      },
+      "description": "Enter the publisher-provided reference block for the camera-ready paper.",
+      "default": ""
+    },
+    "copyright_notice": {
+      "type": "string",
+      "label": {
+        "en": "Copyright notice",
+        "zh": "版权声明"
+      },
+      "description": "Enter the publisher-provided rights, DOI, and ISBN text for the camera-ready paper.",
+      "default": ""
+    },
+    "anonymous_repository": {
+      "type": "string",
+      "label": {
+        "en": "Anonymous repository",
+        "zh": "匿名仓库"
+      },
+      "description": "Enter an anonymous supplementary material repository URL.",
+      "default": ""
+    },
+    "repository": {
+      "type": "string",
+      "label": {
+        "en": "Repository",
+        "zh": "仓库地址"
+      },
+      "description": "Enter the final public supplementary material repository URL.",
+      "default": ""
+    },
+    "review_lines": {
+      "type": "boolean",
+      "label": {
+        "en": "Review line numbers",
+        "zh": "审稿行号"
+      },
+      "description": "Review uses line numbers; disable only to inspect an accessible proof when required.",
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-use",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "repository",
+      "reference_format",
+      "copyright_notice"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

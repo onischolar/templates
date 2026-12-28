@@ -1,6 +1,13 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let meta = {
+    let out = meta
+    if meta.is_blind {
+      for (key, safe) in (("conflict","anonymous_conflict"),) { out.insert(key, meta.at(safe, default: "")) }
+    }
+    out
+  }
   show:oni-academic-defaults
   show:oni-figures.with(translated:(image:[Fig.],table:[Table]),layout:p=>{
     let caps=block(width:100%,sticky:p.above,above:if p.above{0pt}else{4pt},below:if p.above{4pt}else{0pt},{
@@ -97,7 +104,7 @@
       block(width:100%,above:6pt,below:6pt,sticky:true,[#if it.numbering!=none{counter(heading).display(it.numbering);h(1em)}#it.body])
     }
   }
-  show cite:it=>super(it)
+
   set figure(numbering:"1",gap:4pt)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
@@ -110,7 +117,43 @@
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   if has(s("body")){if review{oni-run-in-headings(s("body"),levels:(3,4,5))}else{s("body")}}
-  if has(s("appendix")){if review{oni-run-in-headings(s("appendix"),levels:(3,4,5))}else{s("appendix")}}
+  let render-appendix(doc, lab: "附录", formula-label: [式], flow: x => x, heading-style: none) = {
+    counter(heading).update(0)
+    set heading(supplement: lab, numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { lab + " " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    show heading.where(level: 1): h => if heading-style == none { h } else { context {
+      let n = if h.numbering == none { [] } else { numbering(h.numbering, ..counter(heading).at(h.location())) }
+      heading-style(if n == [] { h.body } else { [#n #h.body] })
+    }}
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      show math.equation.where(block: true): set math.equation(numbering: n => "(" + num(n) + ")", supplement: formula-label)
+      flow(content)
+    }
+    if cuts.len() == 0 {
+      heading(numbering: none)[#lab A]
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        nodes.at(start)
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
+  }
+  if has(s("appendix")){
+    render-appendix(s("appendix"),flow:x=>if review{oni-run-in-headings(x,levels:(3,4,5))}else{x})
+  }
   if not meta.is_blind and has(s("acknowledgements")){row([#strong[致谢：]#s("acknowledgements")],size:10.5pt)}
   if has(f("conflict")){row([#strong[利益冲突] #f("conflict")])}
   if not meta.is_blind and has(f("author_contribution")){row([#strong[作者贡献] #f("author_contribution")])}

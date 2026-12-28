@@ -108,7 +108,7 @@
       show figure.where(kind:image):set figure(numbering:n=>[#numbering("A",calc.max(1,counter(heading).get().first()))·#n])
       show figure.where(kind:table):set figure(numbering:n=>[#numbering("A",calc.max(1,counter(heading).get().first()))·#numbering("I",n)])
       set math.equation(numbering:n=>[(#numbering("A",calc.max(1,counter(heading).get().first()))·#n)])
-      if count==0{heading(level:1,[])}
+      if count==0{heading(level:1,numbering:none,[Appendix:])}
       s("appendix")
     }
     context {

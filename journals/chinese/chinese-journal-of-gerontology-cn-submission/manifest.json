@@ -65,7 +65,7 @@
         "zh": "伦理声明",
         "en": "Ethics statement"
       },
-      "description": "涉及人或动物研究时填写实际审批机构、文号和知情同意信息。"
+      "description": "涉及人或动物研究时填写审批机构、文号和知情同意信息。"
     },
     "clc": {
       "type": "string",
@@ -81,7 +81,7 @@
         "zh": "文献标识码",
         "en": "Document code"
       },
-      "description": "填写实际类别A、B、C、D或E，不适用时留空。"
+      "description": "填写类别A、B、C、D或E，不适用时留空。"
     },
     "contact": {
       "type": "string",
@@ -90,6 +90,19 @@
         "en": "Contact details"
       },
       "description": "填写通信地址、邮编、电话及电子邮箱。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymized ethics statement"
+      },
+      "description": {
+        "zh": "不含作者、机构或可识别信息的审稿声明。",
+        "en": "Review statement without author, institution or identifying details."
+      },
+      "setup": false,
+      "default": ""
     }
   },
   "review": {
@@ -97,7 +110,8 @@
       "funding",
       "author_bio",
       "correspondence",
-      "contact"
+      "contact",
+      "ethics"
     ]
   }
 }

@@ -1,0 +1,100 @@
+{
+  "id": "weather-royal-meteorological-society-submission",
+  "name": {
+    "zh": "《天气》投稿稿（英国皇家气象学会）",
+    "en": "Weather Research Manuscript (Royal Meteorological Society)"
+  },
+  "description": {
+    "zh": "适用于英国皇家气象学会相应期刊自由格式投稿，独立图形摘要和支持材料。含正文缩略语清单。",
+    "en": "For Royal Meteorological Society free-format submissions, with separate graphical abstract and supporting material. Includes the Weather acronym list."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "reference": {
+    "label": "Royal Meteorological Society — Author Guidelines",
+    "url": "https://rmets.onlinelibrary.wiley.com/hub/journal/14778696/about/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/weather-royal-meteorological-society-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "独立支持材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": "Choose the required manuscript or separate upload file. Complete proof shows all supplied sections."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Short running title under 70 characters, if provided."
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "present-addresses",
+    "abstract",
+    "body",
+    "abbreviations",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ai-declaration",
+    "appendix",
+    "supporting-note",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "supporting-information",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "short_title"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4"
+}

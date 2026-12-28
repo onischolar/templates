@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "american-medical-association",
   "reference": {
-    "label": "AJT – January 2015 original instructions; current journal issue 2026",
+    "label": "AJT – January 2015 original instructions",
     "url": "https://paperzz.com/doc/8046202/instructions-to-authors"
   },
   "params": {
@@ -63,7 +63,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose complete review copy, main manuscript or separate attachments. Put figures and tables in their named slots as required.",
+      "description": {
+        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
+        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -104,7 +107,9 @@
     "discussion",
     "acknowledgements",
     "disclosure",
+    "disclosure-blind",
     "data-availability",
+    "data-availability-blind",
     "description-of-supporting-information",
     "bibliography",
     "tables",
@@ -116,6 +121,10 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "disclosure"
     ]
   },
   "requires": "0.18.4"

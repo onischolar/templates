@@ -1,0 +1,102 @@
+{
+  "id": "mrs-meeting-abstract",
+  "name": {
+    "zh": "MRS 春季及秋季年会会议摘要稿",
+    "en": "MRS Spring and Fall Meeting Abstract Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Materials Research Society（MRS）春季及秋季年会的会议摘要稿，含题名、作者、摘要正文、分专题与报告偏好。",
+    "en": "For conference abstracts for the Materials Research Society (MRS) Spring and Fall Meetings, with title, author, abstract text, symposium and presentation preference."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "url": "https://www.mrs.org/meetings-events/annual-meetings/abstract-submission-guidelines",
+    "label": "MRS Abstract Submission Guidelines"
+  },
+  "params": {
+    "symposium": {
+      "type": "string",
+      "label": {
+        "zh": "分专题",
+        "en": "Symposium"
+      },
+      "description": "Enter the symposium name or session code.",
+      "setup": true
+    },
+    "presentation_type": {
+      "type": "string",
+      "label": {
+        "zh": "报告偏好",
+        "en": "Presentation preference"
+      },
+      "description": "Select oral or poster preference; the organizers make the final decision.",
+      "options": [
+        "unspecified",
+        "oral",
+        "poster"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选",
+          "en": "Not specified"
+        },
+        "oral": {
+          "zh": "口头",
+          "en": "Oral"
+        },
+        "poster": {
+          "zh": "海报",
+          "en": "Poster"
+        }
+      },
+      "default": "unspecified",
+      "setup": true
+    },
+    "focus": {
+      "type": "string",
+      "label": {
+        "zh": "报告重点",
+        "en": "Primary focus"
+      },
+      "description": "Enter the primary presentation focus.",
+      "setup": true
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenter"
+      },
+      "description": "Name of the presenting author, if different from the submitter.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "notes",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "presenter",
+      "sponsor",
+      "author_note",
+      "short_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-contact",
+      "competing-interests",
+      "contact-details",
+      "biography"
+    ]
+  },
+  "class": "article"
+}

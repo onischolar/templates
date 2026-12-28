@@ -24,7 +24,7 @@
   set text(font:cw,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   if g("output")=="extended-abstract" and has("extended-abstract"){
-    set page(paper:"b5",margin:28mm,header:none,footer:none,numbering:none)
+    set page(paper:"iso-b5",margin:28mm,header:none,footer:none,numbering:none)
     title(meta.title);v(12pt);title([摘　要]);v(12pt);s("extended-abstract");return
   }
   if not blind and g("cover_pdf")!=""{oni-embed-pdf-pages(g("cover_pdf"),pages:(1,))}
@@ -81,6 +81,9 @@
       title(meta.title);v(8pt);heading([摘　要],numbering:none);s("abstract")
       if meta.keywords_list.len()>0{v(14pt);[#strong[关键词：]#meta.keywords_list.join("；")]}
       pb()
+    }
+    if has("extended-abstract"){
+      block(width:100%,above:8pt,below:8pt,[详细摘要不随学位论文正文输出。请选择“答辩材料用详细摘要”单独导出。])
     }
     if has("abstract-en"){
       set text(font:latin-serif,lang:"en")

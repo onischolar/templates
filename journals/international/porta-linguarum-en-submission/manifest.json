@@ -31,16 +31,16 @@
       ],
       "optionLabels": {
         "preview": {
-          "zh": "署名页和匿名正文（校对）",
-          "en": "Title sheet and anonymous manuscript (proof)"
+          "zh": "署名页和正文（校对）",
+          "en": "Title sheet and manuscript (proof)"
         },
         "cover": {
           "zh": "仅署名页",
           "en": "Title sheet only"
         },
         "anonymous": {
-          "zh": "仅匿名正文",
-          "en": "Anonymous manuscript only"
+          "zh": "仅正文",
+          "en": "Manuscript only"
         }
       },
       "setup": true
@@ -48,22 +48,22 @@
     "title_es": {
       "type": "string",
       "label": {
-        "zh": "实际西班牙语题名",
-        "en": "Actual Spanish title"
+        "zh": "西班牙语题名",
+        "en": "Spanish title"
       }
     },
     "abstract_es": {
       "type": "string",
       "label": {
-        "zh": "实际西班牙语摘要",
-        "en": "Actual Spanish abstract"
+        "zh": "西班牙语摘要",
+        "en": "Spanish abstract"
       }
     },
     "keywords_es": {
       "type": "string",
       "label": {
-        "zh": "实际西班牙语关键词，用逗号分开",
-        "en": "Actual Spanish keywords, separated by commas"
+        "zh": "西班牙语关键词，用逗号分开",
+        "en": "Spanish keywords, separated by commas"
       }
     },
     "telephone": {
@@ -77,15 +77,15 @@
       "type": "string",
       "label": {
         "zh": "作者简介",
-        "en": "Title sheet: actual author biographies, one per line in order"
+        "en": "Title sheet: author biographies, one per line in order"
       },
-      "description": "Title sheet: actual author biographies, one per line in order"
+      "description": "Title sheet: author biographies, one per line in order"
     },
     "funding_statement": {
       "type": "string",
       "label": {
-        "zh": "署名页：实际资助",
-        "en": "Title sheet: actual funding"
+        "zh": "署名页：资助",
+        "en": "Title sheet: funding"
       }
     },
     "originality_statement": {
@@ -103,12 +103,17 @@
       "biographies",
       "funding_statement",
       "originality_statement"
+    ],
+    "privateSlots": [
+      "acknowledgements"
     ]
   },
   "slotOrder": [
     "abstract",
     "body",
+    "acknowledgements",
     "bibliography",
     "appendix"
-  ]
+  ],
+  "requires": "0.18.4"
 }

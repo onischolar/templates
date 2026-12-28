@@ -1,0 +1,101 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "id": "journal-of-african-history-submission",
+  "name": {
+    "zh": "《非洲史杂志》投稿稿",
+    "en": "The Journal of African History Manuscript"
+  },
+  "description": {
+    "zh": "适用于《非洲史杂志》研究论文投稿及相应独立文件。",
+    "en": "For research manuscripts and accompanying files for The Journal of African History."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-african-history-submission/style.csl",
+  "reference": {
+    "label": "The Journal of African History Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/journal-of-african-history/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "accepted",
+        "review-copy",
+        "supplement",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Named review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "zh": "图表序号",
+        "en": "Display index"
+      },
+      "description": "0 exports all; a positive number selects one figure or table.",
+      "default": 0,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "supplement",
+    "figures",
+    "tables",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts"
+    ]
+  }
+}

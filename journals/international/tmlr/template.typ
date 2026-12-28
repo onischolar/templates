@@ -67,12 +67,17 @@
     })
   }
   oni-run-in-headings(slots.body,levels:(4,5))
+  let back-heading(title)={
+    show heading.where(level:1):set text(size:10pt)
+    show heading.where(level:1):set block(above:8pt,below:3pt,sticky:true)
+    heading(level:1,numbering:none,title)
+  }
   let impact=meta.at("broader_impact",default:"")
-  if has(impact){heading(level:3,numbering:none)[Broader Impact Statement];impact}
+  if has(impact){back-heading([Broader Impact Statement]);impact}
   let credit=meta.at("author_contributions",default:"")
-  if not blind and has(credit){heading(level:3,numbering:none)[Author Contributions];credit}
+  if not blind and has(credit){back-heading([Author Contributions]);credit}
   if not blind and "acknowledgements" in slots{
-    heading(level:3,numbering:none)[Acknowledgments];slots.acknowledgements
+    back-heading([Acknowledgments]);slots.acknowledgements
   }
   if has(slots.at("bibliography",default:[])){
     heading(numbering:none)[References]
@@ -82,7 +87,7 @@
     let body=slots.appendix
     let entries=if body.has("children"){body.children}else{(body,)}
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendix])
     if not entries.any(x=>x.func()==heading and x.depth==1){heading(level:1)[Appendix]}
     oni-run-in-headings(body,levels:(4,5))
   }

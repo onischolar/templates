@@ -137,19 +137,42 @@
       oni-bib-default(mode:"hanging",entries:if slots.bib_entries.any(e=>e.label!=none){slots.bib_entries}else{es.enumerate().map(((i,x))=>x+(label:[\[#(i+1)\]],))},leading:9pt,entry-spacing:9pt)
     }
   }
-  if "appendix" in slots{
-    let c=slots.appendix
-    let out=if c.func()==[].func(){c.children}else{(c,)}
-    let is-h(x)=x.func()==heading and x.depth==1
-    let first=out.position(is-h)
-    if first==none{pagebreak(weak:true);sec([附录]);out.join()}
-    else{
-      let pre=out.slice(0,first)
-      pagebreak(weak:true)
-      if pre.len()>0 and repr(pre.last().func())=="context"{pre.pop()}
-      rehead(out.at(first),[附录：#out.at(first).body]);pre.join()
-      for x in out.slice(first+1){if is-h(x){pagebreak(weak:true);rehead(x,[附录：#x.body])}else{x}}
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
     }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
   }
+  if "appendix" in slots{pagebreak(weak:true);render-appendix(slots.appendix)}
   if not blind and "publications" in slots {pagebreak(weak:true);sec([攻读硕士学位期间科研成果]);slots.publications}
 }

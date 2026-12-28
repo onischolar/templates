@@ -1,0 +1,154 @@
+{
+  "id": "revista-brasileira-de-zootecnia-submission",
+  "name": {
+    "zh": "《巴西畜牧科学杂志》投稿稿",
+    "en": "Revista Brasileira de Zootecnia (RBZ) Manuscript"
+  },
+  "description": {
+    "zh": "《巴西畜牧科学杂志》英语投稿稿，按须知单独导出图、表及附信。",
+    "en": "English manuscript for Revista Brasileira de Zootecnia, with separate tables, figure proof, and cover letter exports."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Revista Brasileira de Zootecnia (RBZ) — Instructions for authors",
+    "url": "https://www.scielo.br/journal/rbz/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-brasileira-de-zootecnia-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Main text, tables, figures, cover letter, supplementary material or complete proof.",
+      "options": [
+        "main",
+        "tables",
+        "figures",
+        "cover",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "图件核对稿",
+          "en": "Figures proof"
+        },
+        "cover": {
+          "zh": "投稿附信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "description": "Choose the article category.",
+      "options": [
+        "research",
+        "short",
+        "note",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "short": {
+          "zh": "短通讯",
+          "en": "Short communication"
+        },
+        "note": {
+          "zh": "技术说明",
+          "en": "Technical note"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Required in the submission manuscript; may be disabled for a proof.",
+      "options": [
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "on": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "off": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      },
+      "default": "on",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "supplementary",
+    "data-availability",
+    "anonymous-data-availability",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "acknowledgements",
+    "funding",
+    "ai-use",
+    "ethics",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

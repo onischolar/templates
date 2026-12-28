@@ -158,11 +158,17 @@
     counter(heading).update(0)
     set heading(numbering:(..n)=>{
       let a=n.pos()
-      if a.len()==1{[附录 #a.first()]}else{numbering("1.1",..a)}
+      if a.len()==1{[附录 #numbering("A",a.first())]}else{numbering("A.1",..a)}
     })
-    set figure(numbering:n=>[#numbering("①",counter(heading).get().first())-#n])
-    set math.equation(numbering:n=>[(#numbering("①",counter(heading).get().first())-#n)])
-    if not nodes(slot("appendix")).any(x=>x.func()==heading and x.depth==1){heading([])}
+        show heading.where(level:1):it=>{
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      it
+    }
+    set figure(numbering:n=>numbering("A1",counter(heading).get().first(),n))
+    set math.equation(numbering:n=>[(#numbering("A1",counter(heading).get().first(),n))])
+    if not nodes(slot("appendix")).any(x=>x.func()==heading and x.depth==1){heading([附录 A],numbering:none);counter(heading).update(1)}
     slot("appendix")
   }
 }

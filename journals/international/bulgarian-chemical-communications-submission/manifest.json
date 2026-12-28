@@ -1,0 +1,69 @@
+{
+  "id": "bulgarian-chemical-communications-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bulgarian-chemical-communications-submission/bcc.csl",
+  "name": {
+    "zh": "《保加利亚化学通讯》投稿论文",
+    "en": "Bulgarian Chemical Communications — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《保加利亚化学通讯》原创研究和综述投稿。提供录用稿主文、书目、表格及图题导出。",
+    "en": "For original research and reviews submitted to Bulgarian Chemical Communications, including separate exports of the accepted text, references, tables and figure captions."
+  },
+  "reference": {
+    "label": "Bulgarian Chemical Communications, vol. 58 (2026) — Instructions about Preparation of Manuscripts",
+    "url": "https://www.bcc.bas.bg/BCC_Volumes/Volume_58_Number_3_2026/BCC-58-3-2026-411-412-Instructions.pdf"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select full manuscript or an individual accepted-file component.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "main-text",
+        "references",
+        "tables",
+        "figure-captions"
+      ],
+      "default": "manuscript"
+    },
+    "author_byline": {
+      "type": "string",
+      "label": {
+        "zh": "作者署名",
+        "en": "Author byline"
+      },
+      "description": "Initials and full surnames in author order, separated by semicolons (e.g., D. S. Newsome; C.-H. Lin).",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "author_byline"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

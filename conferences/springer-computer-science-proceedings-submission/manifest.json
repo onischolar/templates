@@ -5,26 +5,33 @@
     "en": "Springer Computer Science Proceedings"
   },
   "description": {
-    "zh": "适用于 Springer LNCS、LNAI、LNBI、CCIS、IFIP AICT、LNICST 与 LNBIP 会议论文。 含 MICCAI 2027 匿名审稿版。",
-    "en": "For Springer LNCS, LNAI, LNBI, CCIS, IFIP AICT, LNICST and LNBIP conference proceedings. Includes the MICCAI 2027 anonymized review layout."
+    "zh": "适用于 Springer LNCS、LNAI、LNBI、CCIS、IFIP AICT、LNICST 与 LNBIP 会议论文。 含 MICCAI 2027 匿名审稿版，亦适用于国际语义网会议（ISWC）、国际模式识别大会（ICPR）、亚洲计算机视觉会议（ACCV）、计算机辅助验证会议（CAV）。",
+    "en": "For Springer LNCS, LNAI, LNBI, CCIS, IFIP AICT, LNICST and LNBIP conference proceedings. Includes the MICCAI 2027 anonymized review layout. Also for International Semantic Web Conference (ISWC), International Conference on Pattern Recognition (ICPR), Asian Conference on Computer Vision (ACCV), and Computer-Aided Verification (CAV)."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "springer-lecture-notes-in-computer-science",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/springer-computer-science-proceedings-submission/lncs-locator.csl",
   "reference": {
-    "label": "Springer Computer Science Proceedings author guidelines (23 February 2026), Word SPLNPROC2510, and LNCS v2.25 (3 September 2026); MICCAI 2027 official submission templates, 24 November 2026",
+    "label": "Springer Computer Science Proceedings author guidelines (23 February 2026), Word SPLNPROC2510, and LNCS v2.25 (3 September 2026)",
     "url": "https://www.springernature.com/gb/authors/publish-a-book/step-by-step-conference-proceedings"
   },
-  "requires": "0.18.4",
+  "requires": "0.19.0",
   "slotOrder": [
     "abstract",
     "body",
     "data-use-declaration",
     "acknowledgements",
     "disclosure",
+    "ethics-considerations",
+    "ethics-considerations-blind",
     "appendix",
-    "bibliography"
+    "bibliography",
+    "supplemental-statement",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "supplementary"
   ],
   "params": {
     "paper": {
@@ -57,10 +64,30 @@
         "zh": "稿件用途",
         "en": "Manuscript mode"
       },
-      "description": "Use the MICCAI 2027 review layout to retain the mandatory anonymous byline and paper ID. Generic proceedings retain existing layout.",
+      "description": {
+        "zh": "选择论文版式或导出文件。匿名审稿开关独立控制署名。",
+        "en": "Choose the paper layout or export file. Anonymous review controls author identity independently."
+      },
       "options": [
         "springer",
-        "miccai-review"
+        "miccai-review",
+        "iswc-review",
+        "etaps",
+        "recomb",
+        "recomb-seq",
+        "pam",
+        "icwe",
+        "fm",
+        "eswc",
+        "dimva",
+        "dlt",
+        "ecir-review",
+        "cpaior",
+        "vmcai-review",
+        "vmcai-named",
+        "aied-review",
+        "aied-final",
+        "icann"
       ],
       "optionLabels": {
         "springer": {
@@ -68,8 +95,76 @@
           "en": "Springer proceedings"
         },
         "miccai-review": {
-          "zh": "MICCAI 2027 匿名稿",
+          "zh": "MICCAI 2027 审稿",
           "en": "MICCAI 2027 review"
+        },
+        "iswc-review": {
+          "zh": "ISWC 审稿",
+          "en": "ISWC review"
+        },
+        "etaps": {
+          "zh": "ETAPS 会议稿",
+          "en": "ETAPS proceedings"
+        },
+        "recomb": {
+          "en": "RECOMB (Letter, one-inch margins)",
+          "zh": "RECOMB（Letter、1英寸边距）"
+        },
+        "recomb-seq": {
+          "en": "RECOMB-Seq (one-inch margins)",
+          "zh": "RECOMB-Seq（1英寸边距）"
+        },
+        "pam": {
+          "en": "PAM (mandatory Ethics appendix)",
+          "zh": "PAM（必需伦理附录）"
+        },
+        "icwe": {
+          "en": "ICWE",
+          "zh": "ICWE（Web工程）"
+        },
+        "fm": {
+          "en": "FM (Formal Methods)",
+          "zh": "FM（形式化方法）"
+        },
+        "eswc": {
+          "en": "ESWC (Semantic Web)",
+          "zh": "ESWC（语义网）"
+        },
+        "dimva": {
+          "en": "DIMVA (review section breaks)",
+          "zh": "DIMVA（审稿分节另页）"
+        },
+        "dlt": {
+          "en": "DLT (required AI declaration)",
+          "zh": "DLT（必填 AI 声明）"
+        },
+        "ecir-review": {
+          "en": "ECIR research submission",
+          "zh": "ECIR 研究稿"
+        },
+        "cpaior": {
+          "en": "CPAIOR regular paper",
+          "zh": "CPAIOR 正式论文"
+        },
+        "vmcai-review": {
+          "en": "VMCAI regular review paper",
+          "zh": "VMCAI 常规审稿"
+        },
+        "vmcai-named": {
+          "en": "VMCAI tool / case-study / final",
+          "zh": "VMCAI 工具／案例／终稿"
+        },
+        "aied-review": {
+          "en": "AIED review (no appendices)",
+          "zh": "AIED 审稿（无附录）"
+        },
+        "aied-final": {
+          "en": "AIED camera-ready (no appendices)",
+          "zh": "AIED 终稿（无附录）"
+        },
+        "icann": {
+          "zh": "ICANN 人工神经网络会议",
+          "en": "ICANN (Artificial Neural Networks)"
         }
       },
       "default": "springer",
@@ -82,12 +177,100 @@
         "en": "Paper ID"
       },
       "description": "Enter the assigned MICCAI paper ID; leave blank until assigned."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "选择论文版式或导出文件。匿名审稿开关独立控制署名。",
+        "en": "Choose the paper layout or export file. Anonymous review controls author identity independently."
+      },
+      "options": [
+        "proof",
+        "main",
+        "supplement"
+      ],
+      "optionLabels": {
+        "proof": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main paper"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        }
+      },
+      "default": "proof",
+      "setup": true
+    },
+    "recomb_cover": {
+      "type": "string",
+      "label": {
+        "en": "RECOMB title page",
+        "zh": "RECOMB 扉页"
+      },
+      "description": "RECOMB only: optional title page; RECOMB-Seq proceedings uses the cover by default.",
+      "options": [
+        "default",
+        "yes",
+        "no"
+      ],
+      "default": "default",
+      "optionLabels": {
+        "default": {
+          "en": "Conference default",
+          "zh": "会议默认"
+        },
+        "yes": {
+          "en": "Separate title page",
+          "zh": "独立扉页"
+        },
+        "no": {
+          "en": "Title with body",
+          "zh": "题名随正文"
+        }
+      }
+    },
+    "recomb_seq_track": {
+      "type": "string",
+      "label": {
+        "en": "RECOMB-Seq track",
+        "zh": "RECOMB-Seq 论文轨"
+      },
+      "description": "RECOMB-Seq only: the selected track adds the required title suffix unless already present.",
+      "options": [
+        "proceedings",
+        "overlay"
+      ],
+      "default": "proceedings",
+      "optionLabels": {
+        "proceedings": {
+          "en": "Proceedings",
+          "zh": "会议论文"
+        },
+        "overlay": {
+          "en": "Overlay",
+          "zh": "预印本论文"
+        }
+      }
     }
   },
   "review": {
     "privateSlots": [
       "acknowledgements",
-      "disclosure"
+      "disclosure",
+      "funding",
+      "author-contributions",
+      "author-contact",
+      "data-availability",
+      "ethics-considerations"
     ]
   }
 }

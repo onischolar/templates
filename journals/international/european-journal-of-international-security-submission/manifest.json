@@ -1,0 +1,108 @@
+{
+  "id": "european-journal-of-international-security-submission",
+  "name": {
+    "zh": "欧洲国际安全杂志投稿稿",
+    "en": "European Journal of International Security Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《European Journal of International Security》研究论文和独立作者信息。",
+    "en": "For European Journal of International Security research manuscripts and separate author information."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-international-security-submission/european-journal-of-international-security.csl",
+  "reference": {
+    "label": "European Journal of International Security — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/european-journal-of-international-security/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The anonymous review switch controls names. Choose main with footnotes, author information, supplement or checking copy.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "投稿作者信息",
+          "en": "Submission information"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "核对稿",
+          "en": "Checking copy"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Select none only when the authors have declared no competing interests. Otherwise supply the declaration.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "ai-declaration",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "competing-interests",
+    "funding",
+    "ethics",
+    "author-contributions",
+    "biography"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "competing-interests",
+      "funding",
+      "ethics",
+      "author-contributions",
+      "biography",
+      "data-availability"
+    ]
+  },
+  "class": "article"
+}

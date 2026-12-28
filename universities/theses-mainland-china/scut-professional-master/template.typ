@@ -107,7 +107,7 @@
       v(102pt)
     }); blank()
     if g("declaration") != "" {
-      oni-embed-pdf-pages(g("declaration"),pages:g("declaration_pages",default:(1,)))
+      oni-embed-pdf-pages(g("declaration"),pages:range(1, calc.max(1, calc.floor(g("declaration_pages", default: 1))) + 1))
     } else {
       side({
         set text(size:14pt)
@@ -249,12 +249,12 @@
     let items=if doc.func()==[].func(){doc.children}else{(doc,)}
     let lvl1(x)=x.func()==heading and x.depth==1 and x.at("outlined",default:true)
     let put(run,i) = {
-      let f(n)=numbering("1-1",i,n)
+      let f(n)=numbering(if app{"A-1"}else{"1-1"},i,n)
       set heading(numbering:(..a)=>{
         let suffix=a.pos().slice(1)
         if humanity and suffix.len()==1 { [（#numbering("一",suffix.last())）] }
         else if humanity and suffix.len()>1 { [#suffix.last()、] }
-        else { numbering("1.1",i,..suffix) }
+        else { numbering(if app{"A.1"}else{"1.1"},i,..suffix) }
       })
       show figure.where(kind:image):set figure(numbering:f,supplement:[图])
       show figure.where(kind:table):set figure(numbering:f,supplement:[表])
@@ -262,7 +262,7 @@
       run.join()
     }
     let run=();let i=0
-    if not items.any(lvl1) and app { tick([附录 1]);heading(numbering:none,[附录 1]);counter(heading).update((1,0));counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0) }
+    if not items.any(lvl1) and app { tick([附录 A]);heading(numbering:none,[附录 A]);counter(heading).update((1,0));counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0) }
     let first=if app{items.position(lvl1)}else{none}
     for (idx,x) in items.enumerate() {
       if first!=none and idx < first{continue}
@@ -273,11 +273,11 @@
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
         if app and idx==first {
           let prefix=items.slice(0,idx)
-          let title=[附录 #i　#x.body]
+          let title=[附录 #numbering("A",i)　#x.body]
           pagebreak(weak:true);tick(title);v(9pt)
           if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-          rehead(x,title);put(prefix,i)
-        }else{body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[],source:x)}
+          counter(heading).update(i - 1);let h=heading(x.body,numbering:k=>[附录 #numbering("A",k)],supplement:[节]);let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]};counter(heading).update((i,0));put(prefix,i)
+        }else{if app{pagebreak(weak:true);tick([附录 #numbering("A",i)　#x.body]);v(9pt);counter(heading).update(i - 1);{let h=heading(x.body,numbering:k=>[附录 #numbering("A",k)],supplement:[节]);let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]}}}else{body-section(if concluding {x.body} else if app {[附录 #numbering("A",i)　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[],source:x)}}
         if not concluding {counter(heading).update((i,0))}
       } else {run.push(x)}
     }
@@ -309,7 +309,7 @@
   }
   if not review and "acknowledgements" in slots {body-section([致谢],slots.acknowledgements)}
   if not review {
-    if g("resolution")!="" {oni-embed-pdf-pages(g("resolution"),pages:g("resolution_pages",default:(1,)))}
-    if g("secret_form")!="" {oni-embed-pdf-pages(g("secret_form"),pages:g("secret_form_pages",default:(1,)))}
+    if g("resolution")!="" {oni-embed-pdf-pages(g("resolution"),pages:range(1, calc.max(1, calc.floor(g("resolution_pages", default: 1))) + 1))}
+    if g("secret_form")!="" {oni-embed-pdf-pages(g("secret_form"),pages:range(1, calc.max(1, calc.floor(g("secret_form_pages", default: 1))) + 1))}
   }
 }

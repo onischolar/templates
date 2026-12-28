@@ -117,5 +117,48 @@
     let es=slots.bib_entries.enumerate().map(((i,e))=>{e.insert("label",[[#(i+1)]]);e})
     oni-bib-default(entries:es,leading:5.1pt,entry-spacing:5.1pt)
   }else if slots.at("bibliography",default:none) not in (none,[]){block(sticky:true,lineblock([参考文献],font:zh-kai,n:14pt,p:20pt,edge:center));set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt);slots.bibliography}
-  if s("appendix")!=[]{heading(numbering:none)[在线附录];s("appendix")}
+  if s("appendix")!=[]{{
+      let ap-content=s("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[在线附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[在线附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        show math.equation.where(block:true):set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[在线附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
 }

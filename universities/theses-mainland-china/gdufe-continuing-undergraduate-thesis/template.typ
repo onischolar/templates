@@ -158,11 +158,12 @@
       let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()}
       content=anchor+(content.at(first),)+intro+content.slice(first+1)
     }
-    if not content.any(is-root){headline([附录]);a+=1;reset()}
+    if not content.any(is-root){headline([附录 A]);a+=1;reset();counter(heading).update((a,0))}
     for t in content{
-      if is-root(t){a+=1;new();labelled-heading(t,heading([附录#numbering("一",a)：#t.body],numbering:none,outlined:true));reset()}
+      if is-root(t){a+=1;new();counter(heading).update(a - 1);labelled-heading(t,heading(t.body,numbering:k=>[附录 #numbering("A",a)：],outlined:true,supplement:[节]));reset();counter(heading).update((a,0))}
       else{
-        let f=numbering("一",calc.max(1,a))
+        let f=numbering("A",calc.max(1,a))
+        set heading(numbering:"A.1")
         set figure(numbering:i=>[#f.#i])
         set math.equation(numbering:i=>[（#f.#i）],number-align:right)
         t

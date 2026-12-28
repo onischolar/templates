@@ -1,0 +1,198 @@
+{
+  "id": "university-of-tennessee-at-chattanooga-graduate-thesis",
+  "name": {
+    "zh": "田纳西大学查塔努加分校学位论文",
+    "en": "University of Tennessee at Chattanooga Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于田纳西大学查塔努加分校硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations of the University of Tennessee at Chattanooga. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate Manuscript Standards (November 2024)",
+    "url": "https://www.utc.edu/sites/default/files/2025-08/graduate-manuscript-standards-nov-2024final.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names and departments, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the optional copyright notice.",
+      "setup": false,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "description": "Thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font"
+      },
+      "description": "Official choices are Times New Roman or Calibri.",
+      "setup": false,
+      "default": "tnr",
+      "options": [
+        "tnr",
+        "calibri"
+      ],
+      "optionLabels": {
+        "tnr": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        }
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "11 or 12 points.",
+      "setup": false,
+      "default": "12",
+      "options": [
+        "12",
+        "11"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        },
+        "11": {
+          "zh": "11 pt",
+          "en": "11 pt"
+        }
+      }
+    },
+    "alignment": {
+      "type": "string",
+      "label": {
+        "zh": "正文对齐",
+        "en": "Text alignment"
+      },
+      "description": "Keep the same alignment throughout.",
+      "setup": false,
+      "default": "left",
+      "options": [
+        "left",
+        "justify"
+      ],
+      "optionLabels": {
+        "left": {
+          "zh": "左对齐",
+          "en": "Left"
+        },
+        "justify": {
+          "zh": "两端对齐",
+          "en": "Justified"
+        }
+      }
+    },
+    "advisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Chair rank"
+      },
+      "description": "Academic rank, e.g. Professor of Engineering.",
+      "setup": false,
+      "default": ""
+    },
+    "representative": {
+      "type": "string",
+      "label": {
+        "zh": "校方代表",
+        "en": "University representative"
+      },
+      "description": "University representative’s name and rank.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ]
+}

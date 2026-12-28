@@ -1,0 +1,205 @@
+{
+  "id": "european-journal-of-personality-submission",
+  "name": {
+    "zh": "欧洲人格心理学期刊投稿稿",
+    "en": "European Journal of Personality Manuscript"
+  },
+  "description": {
+    "zh": "适用于 European Journal of Personality 匿名投稿主稿、独立题名页、图件及补充材料。",
+    "en": "For European Journal of Personality anonymous articles, separate title page, artwork and supplementary materials."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "European Journal of Personality Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/erp"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "supplement",
+        "cover",
+        "plain-language"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "合并图表文件",
+          "en": "Separate figures and tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "plain-language": {
+          "zh": "通俗摘要",
+          "en": "Plain language summary"
+        }
+      },
+      "description": "Anonymous main manuscript and named title page are separate; review-copy is not an anonymous submission. Use the review switch.",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Manuscript word count, for example 7500."
+    },
+    "plain_language_title": {
+      "type": "string",
+      "label": {
+        "zh": "通俗标题",
+        "en": "Plain language title"
+      },
+      "description": "Plain language title for the submission portal; approximately 50 words."
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Enter statement"
+        },
+        "not-required": {
+          "zh": "无需审批",
+          "en": "Not required"
+        }
+      },
+      "description": "Select Not required if applicable; otherwise enter the ethics approval statement in the Ethical considerations section."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Enter statement"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "No conflict"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "研究资助",
+        "en": "Funding"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Enter statement"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": "Select No funding if applicable; otherwise enter the support details in Funding statement."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "anonymous-data-availability",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "plain-language-summary",
+    "trial-registration",
+    "open-science",
+    "anonymous-open-science",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "anonymous-consent-publication"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "open-science"
+    ]
+  },
+  "class": "article"
+}

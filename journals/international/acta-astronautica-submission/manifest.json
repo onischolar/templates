@@ -1,0 +1,163 @@
+{
+  "id": "acta-astronautica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《宇航学报》投稿稿",
+    "en": "Acta Astronautica Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Acta Astronautica 研究论文、综述、短篇与 Academy Transaction Note 投稿。",
+    "en": "Research articles, reviews, short communications and Academy Transaction Notes for Acta Astronautica."
+  },
+  "reference": {
+    "label": "Acta Astronautica Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/acta-astronautica/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-astronautica-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Submit highlights separately; author biographies up to 100 words each and portraits. Export supplementary material separately.",
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "options": [
+        "ordinary",
+        "academy"
+      ],
+      "default": "ordinary",
+      "setup": true,
+      "optionLabels": {
+        "ordinary": {
+          "zh": "普通论文",
+          "en": "Research, review or short communication"
+        },
+        "academy": {
+          "zh": "科学院通讯",
+          "en": "Academy Transaction Note"
+        }
+      },
+      "description": "Academy Transaction Note: abstract 50 words, maximum four published pages."
+    },
+    "academy_endorser": {
+      "type": "string",
+      "label": {
+        "zh": "科学院推荐人",
+        "en": "Academy endorser"
+      },
+      "description": "Full name of the endorser. Leave empty if an author is an Academy member; enter membership in the author note."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "notation",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "academy_endorser"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

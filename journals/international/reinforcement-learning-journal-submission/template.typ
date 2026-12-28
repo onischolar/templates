@@ -78,7 +78,7 @@
     title([Supplementary Materials])
     line(length:100%,stroke:.4pt)
     v(11pt);counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendix])
     s("appendix")
   }
 }

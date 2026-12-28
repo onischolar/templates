@@ -84,6 +84,13 @@
     if meta.at("title_en",default:"")!="" or "abstract-en" in slots or meta.keywords_en_list.len()>0{
       v(9pt);english-front();v(6pt);abstracts(en:true)
     }
+    if slots.at("long-abstract-en", default:none) not in (none, [], [ ], "") {
+      let lang = meta.at("lang", default:"zh-CN")
+      let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { [英文長摘要須另行提交。請在匯出設定開啟「僅匯出英文長摘要」產生檔案。] }
+        else if meta.at("lang_code",default:"zh") == "zh" { [英文长摘要需另交。请在导出设置开启“仅导出英文长摘要”生成文件。] }
+        else { [The extended English abstract is submitted separately. Turn on “Extended abstract only” in the export options to create it.] }
+      block(width:100%,above:5pt,below:5pt,text(notice,size:9pt))
+    }
     v(8pt)
     set heading(numbering:"1.1")
     show heading:set text(font:sans,size:10.5pt,weight:"bold")

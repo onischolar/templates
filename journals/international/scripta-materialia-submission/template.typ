@@ -2,6 +2,14 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   show: oni-academic-defaults
   let get(k, default: "") = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -75,8 +83,8 @@
         set figure(numbering:n=>numbering("A.1",i+1,n))
         set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
         set heading(supplement:[Appendix],numbering:(..nums)=>if nums.pos().len()==1{letter}else{letter+"."+nums.pos().slice(1).map(str).join(".")})
-        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if filled(h.body){[. #h.body]}]))
-        if cuts.len()==0 {heading(level:1,[])}
+        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if filled(h.body) and h.body!=[Appendix]{[. #h.body]}]))
+        if cuts.len()==0 {heading(level:1,[Appendix])}
         pieces.slice(start,end).join()
       }
     }
@@ -86,6 +94,13 @@
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
     part("supporting-information", "Supporting information")
     part("appendix", "Appendix")
+    if (has("supporting-information") or has("appendix")) and has("bibliography") {
+      heading(numbering: none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)
+    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
+      heading(numbering: none)[References]
+      slot("bib_manual")
+    }
   } else if mode == "highlights" {
     part("highlights","Highlights")
   } else if mode == "graphical-abstract" {
@@ -141,10 +156,12 @@
       }
       if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
       if has("body") {slot("body");parbreak()}
-      if named {part("acknowledgements", "Acknowledgments")}
       if named {part("funding", "Funding")}
       part("data-availability", "Data availability")
       if named {part("competing-interests", "Conflict of interest")}
+
+      part("ai-disclosure", "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process")
+      if named {part("acknowledgements", "Acknowledgments")}
       if has("bibliography") {
         heading(numbering: none)[References]
         render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)

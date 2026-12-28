@@ -121,7 +121,7 @@
         "zh": "作者简介",
         "en": "Author biography"
       },
-      "description": "填写作者实际简介。"
+      "description": "填写作者简介。"
     },
     "corresponding_bio": {
       "type": "string",
@@ -145,7 +145,7 @@
         "zh": "伦理声明",
         "en": "Ethics statement"
       },
-      "description": "填写实际伦理审批和知情同意情况。"
+      "description": "填写伦理审批和知情同意情况。"
     },
     "conflict_statement": {
       "type": "string",
@@ -153,7 +153,19 @@
         "zh": "利益冲突",
         "en": "Competing interests"
       },
-      "description": "填写真实利益冲突说明。"
+      "description": "填写利益冲突说明。"
+    },
+    "anonymous_conflict_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -173,7 +185,8 @@
       "author_bio",
       "corresponding_bio",
       "corresponding_en",
-      "ethics_statement"
+      "ethics_statement",
+      "conflict_statement"
     ],
     "privateSlots": [
       "acknowledgements"

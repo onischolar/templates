@@ -173,4 +173,8 @@
       }
     }
   }
+
+  if (not en) and ("extended-abstract",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(if meta.lang_code == "fr" { "Le condensé en français est une page additionnelle du mémoire ou de la thèse rédigé en anglais. Sélectionnez Anglais dans Langue pour le vérifier, ou placez le texte dans le résumé français du document rédigé en français." } else { "The extended French abstract is an additional front page of an English-language thesis. Choose English under Language to review it, or place the text in the French abstract for a French-language thesis." }))
+  }
 }

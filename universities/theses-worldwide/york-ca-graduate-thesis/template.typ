@@ -12,7 +12,7 @@
   let degree=if selected=="Other degree" and has(m("degree_title")){m("degree_title")}else{selected}
   let doctoral=selected=="Doctor of Philosophy" or (selected=="Other degree" and m("degree_level",d:"doctoral")=="doctoral")
   let sz=int(m("body_size",d:"11"))*1pt
-  let lineheight=if m("spacing",d:"1.5")=="2"{sz*2}else{sz*1.5}
+  let lineheight=if m("spacing",d:"1.5")=="2"{sz*2.3}else{sz*1.725}
   let lead=lineheight - sz
   let sans=("Arial",)+latin-sans
   let bodyfont=if m("font_family",d:"sans")=="serif"{latin-serif}else{sans}

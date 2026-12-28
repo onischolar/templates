@@ -1,0 +1,122 @@
+{
+  "id": "social-psychology-quarterly-submission",
+  "name": {
+    "zh": "《社会心理学季刊》投稿",
+    "en": "Social Psychology Quarterly Submission"
+  },
+  "description": {
+    "zh": "适用于《社会心理学季刊》匿名研究论文投稿、具名题名页和独立补充材料。",
+    "en": "For Social Psychology Quarterly anonymous manuscript submission, separate named title page, and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-sociological-association",
+  "reference": {
+    "label": "Social Psychology Quarterly Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/SPQ"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "abstract",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": "Short running title."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": "Approximate manuscript word count, including notes and references."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "author-contributions",
+    "ai-declaration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "author-contributions",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

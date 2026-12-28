@@ -14,7 +14,7 @@
   let degree=m("degree",d:"Doctor of Philosophy (PhD)")
   let sans=m("font_kind",d:"serif")=="sans"
   let fs=if sans {10pt} else {12pt}
-  let lead=fs/2
+  let lead=fs*.725
   let stage=m("submission_stage",d:"repository")
   let gap=lead+4pt
   let flip()=pagebreak(weak:true)

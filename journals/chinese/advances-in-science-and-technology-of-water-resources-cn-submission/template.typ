@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
@@ -27,7 +28,7 @@
  let tx(x,z:12pt,face:song,bold:false)=text(font:face,size:z,weight:if bold {"bold"}else{"regular"},top-edge:z,bottom-edge:0pt,x)
  let field(k,x,face:song,z:12pt)=if has(x){
   set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
-  par(tx([#if has(k){strong(k);h(.35em)}#x],face:face,z:z))
+  tx([#if has(k){strong(k);h(.35em)}#x],face:face,z:z)
  }
  let title(x,z:18pt,face:zh-sans,align-to:center)=if has(x) {
   block(width:100%,below:9pt,sticky:true,align(align-to,tx(x,z:z,face:face,bold:true)))

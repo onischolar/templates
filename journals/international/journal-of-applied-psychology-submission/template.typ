@@ -33,8 +33,14 @@
   set page(paper:"us-letter",margin:1in,numbering:none)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
-  show heading:set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:1):set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:2):set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:3):set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:6):set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:1):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:2):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:3):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:6):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
   show heading:set text(size:12pt,weight:"bold")
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:8pt)
@@ -63,8 +69,8 @@
 
   let named-manuscript=false
 
-  let mode=g("document_part",d:"manuscript")
-  let named=not meta.is_blind and (mode in ("title","review-copy","accepted") or named-manuscript)
+  let mode = g("document_part",d:"manuscript")
+  let named=not meta.is_blind and (mode in ("title","review-copy","accepted", "manuscript") or named-manuscript)
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
   set page(numbering:"1",number-align:top+right)
   let ident()={
@@ -123,12 +129,12 @@
     first-title([Supplementary material])
     if named {for a in authors{block(a.name)}}
     first-title()
-    section("Supplementary material","supplement")
+    if available("supplement") {s("supplement");parbreak()}
     if available("appendix"){appendices()}
   }
 
   if mode=="title"{first-title();if named{ident();private()}}
-  else if mode=="supplement"{suppl()}
+  else if mode=="supplement"{suppl();if available("supplement") or available("appendix"){refs(lead:15.6pt,gap:15.6pt)}}
   else {
     first-title()
     if named{ident()}
@@ -140,5 +146,12 @@
     if available("data-transparency-appendix"){pagebreak(weak:true);section("Data Transparency Appendix","data-transparency-appendix")}
     if available("appendix"){appendices()}
     if mode=="review-copy"{section("Supplementary material","supplement")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
   }
 }

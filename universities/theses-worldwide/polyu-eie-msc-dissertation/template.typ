@@ -10,7 +10,7 @@
   let university=[The Hong Kong Polytechnic University]
   let department=[Department of Electrical and Electronic Engineering]
   let programme=if g("degree_name")==""{[Electronic and Information Engineering]}else{g("degree_name")}
-  let pitch=if g("double_spacing")==true{12pt}else{6pt}
+  let pitch=if g("double_spacing")==true{15.6pt}else{8.7pt}
   let pb()=pagebreak(weak:true)
   set document(title:meta.title,author:names)
   set text(font:(..latin-serif,..zh-serif),size:12pt,top-edge:1em,bottom-edge:0pt,lang:"en")
@@ -107,7 +107,7 @@
   }
   if has("appendix"){
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendix])
     anchored([Appendices],s("appendix"))
   }
 }

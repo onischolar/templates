@@ -1,0 +1,60 @@
+{
+  "id": "springer-mathphys-numbered-submission",
+  "name": {
+    "zh": "Inventiones Mathematicae 与 Communications in Mathematical Physics 投稿稿",
+    "en": "Springer Mathematical Physics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Inventiones Mathematicae（Invent. Math.）与 Communications in Mathematical Physics（CMP、Commun. Math. Phys.）数学与数学物理研究论文。",
+    "en": "For research manuscripts in Inventiones Mathematicae (Invent. Math.) and Communications in Mathematical Physics (CMP, Commun. Math. Phys.)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/springer-mathphys-numbered-submission/citation.csl",
+  "reference": {
+    "label": "LaTeX Author Support",
+    "url": "https://www.springernature.com/gp/authors/campaigns/latex-author-support"
+  },
+  "params": {
+    "msc": {
+      "type": "string",
+      "label": {
+        "en": "Mathematics Subject Classification",
+        "zh": "数学主题分类"
+      },
+      "description": "Enter MSC codes, e.g. 35Q55, 81Q05."
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "default": false,
+      "setup": true,
+      "label": {
+        "en": "Review spacing",
+        "zh": "审稿行距"
+      },
+      "description": "Enable wider spacing for reviewer annotations."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "funding",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4"
+}

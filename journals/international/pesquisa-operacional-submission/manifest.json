@@ -1,0 +1,104 @@
+{
+  "id": "pesquisa-operacional-submission",
+  "name": {
+    "zh": "《运筹学研究》投稿稿",
+    "en": "Pesquisa Operacional Manuscript"
+  },
+  "description": {
+    "zh": "《运筹学研究》学术论文投稿稿，APA第6版引文。",
+    "en": "Research and review articles in the official Pesquisa Operacional format, with APA sixth-edition references."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Pesquisa Operacional — Instructions for authors",
+    "url": "https://www.scielo.br/journal/pope/about/?ilang=en"
+  },
+  "citationStyle": "apa-6th-edition",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "The submission manuscript, author notes proof, submission letter or complete proof.",
+      "options": [
+        "main",
+        "notes",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "notes": {
+          "zh": "注释核对稿",
+          "en": "Notes proof"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Submission letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Corresponding address"
+      },
+      "description": "Postal address for the submission letter."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Telephone for the submission letter."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "supplementary",
+    "notes",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "cover-letter",
+      "previous-presentation"
+    ]
+  },
+  "class": "article"
+}

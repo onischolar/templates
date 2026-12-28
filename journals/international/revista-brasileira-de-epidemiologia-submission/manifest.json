@@ -1,0 +1,147 @@
+{
+  "id": "revista-brasileira-de-epidemiologia-submission",
+  "name": {
+    "zh": "《巴西流行病学杂志》投稿稿",
+    "en": "Revista Brasileira de Epidemiologia (EPIDEMIO) Manuscript"
+  },
+  "description": {
+    "zh": "适用于《巴西流行病学杂志》研究论文投稿稿。按须知自动将图表置于参考文献后。",
+    "en": "Submission manuscript for Revista Brasileira de Epidemiologia; tables and figures follow references as required by the journal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "Revista Brasileira de Epidemiologia — Instruções aos autores",
+    "url": "https://www.scielo.br/journal/rbepid/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-brasileira-de-epidemiologia-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "简称",
+        "en": "Short title"
+      },
+      "description": "Título abreviado; até 10 palavras."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Nome, endereço postal e e-mail do autor para correspondência."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Título correspondente no idioma indicado; até 25 palavras."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Quatro a seis descritores DeCS/MeSH, separados por ponto e vírgula."
+    },
+    "short_title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文简称",
+        "en": "English short title"
+      },
+      "description": "Título abreviado correspondente; até 10 palavras."
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Título correspondente no idioma indicado; até 25 palavras."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Quatro a seis descritores DeCS/MeSH, separados por ponto e vírgula."
+    },
+    "short_title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文简称",
+        "en": "Portuguese short title"
+      },
+      "description": "Título abreviado correspondente; até 10 palavras."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "O arquivo principal único inclui a folha de rosto, resumo, seções, referências e ilustrações. O suplemento é um arquivo separado.",
+      "options": [
+        "main",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental file"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-pt",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "preprint",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "competing-interests",
+    "anonymous-competing-interests"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "cover-letter",
+      "preprint",
+      "author-note"
+    ]
+  }
+}

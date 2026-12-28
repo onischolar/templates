@@ -1,0 +1,175 @@
+{
+  "id": "universiti-teknologi-malaysia-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-MY",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "马来西亚理工大学硕博士学位论文",
+    "en": "Universiti Teknologi Malaysia Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于马来西亚理工大学硕士与博士的英文和马来语学位论文。OniScholar 社区模板。",
+    "en": "For English and Malay master’s and doctoral theses at Universiti Teknologi Malaysia. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Thesis Manual (2023), updated 18 October 2023",
+    "url": "https://sps.utm.my/wp-content/uploads/2024/06/Thesis-Guideline-18.10.2023-1-1.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the degree and study mode.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "master-mixed",
+        "doctoral",
+        "doctoral-mixed"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "研究型硕士",
+          "en": "Master by research"
+        },
+        "master-mixed": {
+          "zh": "混合型硕士",
+          "en": "Master by mixed mode"
+        },
+        "doctoral": {
+          "zh": "研究型博士",
+          "en": "Doctorate by research"
+        },
+        "doctoral-mixed": {
+          "zh": "混合型博士",
+          "en": "Doctorate by mixed mode"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Full degree designation, e.g. Master of Science.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Faculty, academy or institute name.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Matriculation number"
+      },
+      "description": "Student matriculation number for the declaration."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor’s full academic name."
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the language of the second abstract."
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the language of the second abstract."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Viva date"
+      },
+      "description": "Date of the declaration and examination."
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学部",
+        "en": "School"
+      },
+      "description": "School name, if applicable."
+    },
+    "access": {
+      "type": "string",
+      "label": {
+        "zh": "公开类型",
+        "en": "Access type"
+      },
+      "description": "Select the applicable thesis access classification.",
+      "default": "open",
+      "options": [
+        "open",
+        "restricted",
+        "confidential"
+      ],
+      "optionLabels": {
+        "open": {
+          "zh": "公开",
+          "en": "Open access"
+        },
+        "restricted": {
+          "zh": "限制",
+          "en": "Restricted"
+        },
+        "confidential": {
+          "zh": "保密",
+          "en": "Confidential"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-ms",
+    "abstract-en",
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "dedication",
+    "approval",
+    "publications"
+  ]
+}

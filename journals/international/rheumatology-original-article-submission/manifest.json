@@ -1,0 +1,155 @@
+{
+  "id": "rheumatology-original-article-submission",
+  "name": {
+    "zh": "《风湿病学》原创论文投稿",
+    "en": "Rheumatology Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于英国风湿病学会《风湿病学》原创研究论文，含结构式摘要、研究要点与独立补充材料。",
+    "en": "Original research for Rheumatology, with structured abstract, key messages, and separate supporting material."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rheumatology-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Rheumatology General Instructions",
+    "url": "https://academic.oup.com/rheumatology/pages/general_instructions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "主稿、图件、图文摘要和补材分别导出；独立编号另建补材稿件。",
+        "en": "Export manuscript, figures, graphical abstract and supporting material separately. Use a new supplement manuscript for independent citation numbering."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "graphical-abstract-file",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正式主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "graphical-abstract-file": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "author_orcids": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "作者ORCID，包含通讯作者ID。",
+        "en": "Author ORCID iDs, including the corresponding author."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-objectives",
+    "abstract-trial-registration",
+    "abstract-data-identifier",
+    "key-messages",
+    "patient-involvement",
+    "graphical-abstract",
+    "introduction",
+    "methods",
+    "ethics",
+    "anonymous-ethics",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "permissions",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "consent",
+    "anonymous-consent",
+    "ai-disclosure",
+    "correspondence",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "author_orcids"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "cover-letter",
+      "competing-interests",
+      "consent",
+      "data-availability",
+      "ethics"
+    ]
+  }
+}

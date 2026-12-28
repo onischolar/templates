@@ -1,0 +1,138 @@
+{
+  "id": "bam-annual-conference-paper",
+  "name": {
+    "zh": "英国管理学会 BAM 年会论文",
+    "en": "British Academy of Management (BAM) Conference Paper"
+  },
+  "description": {
+    "zh": "适用于英国管理学会年会研究论文、发展中论文及专题研讨提案的匿名投稿和具名定稿。",
+    "en": "For British Academy of Management annual conference full and developmental papers and symposium/workshop proposals."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "BAM2027 Paper Submission Guidelines, §§3–4",
+    "url": "https://www.bam.ac.uk/static/805b62f3-f029-4990-ad12b7dc49a4b380/BAM2027-Paper-Submission-Guidelines-1.pdf"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择论文版式或导出文件。匿名审稿开关独立控制署名。",
+        "en": "Choose the paper layout or export file. Anonymous review controls author identity independently."
+      },
+      "setup": true,
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "审稿主稿",
+          "en": "Review manuscript"
+        },
+        "final": {
+          "zh": "会议定稿",
+          "en": "proceedings paper"
+        }
+      }
+    },
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Submission type"
+      },
+      "description": "Full: 5,000–7,000 words; developmental: 1,000–2,000. See the guide for proposals.",
+      "setup": true,
+      "default": "full",
+      "options": [
+        "full",
+        "developmental",
+        "symposium",
+        "workshop",
+        "pdw"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整论文",
+          "en": "Full paper"
+        },
+        "developmental": {
+          "zh": "发展中论文",
+          "en": "Developmental paper"
+        },
+        "symposium": {
+          "zh": "专题研讨",
+          "en": "Track symposium"
+        },
+        "workshop": {
+          "zh": "工作坊",
+          "en": "Track workshop"
+        },
+        "pdw": {
+          "zh": "职业发展工作坊",
+          "en": "Professional development workshop"
+        }
+      }
+    },
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "专题",
+        "en": "Track"
+      },
+      "description": "Track selected in the submission system.",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Word count excluding tables and references."
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "联系地址",
+        "en": "Contact address"
+      },
+      "description": "Contact address for the named final title page."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Optional short paper title for the page header."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "development-plan",
+    "session-format",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "contact_address"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

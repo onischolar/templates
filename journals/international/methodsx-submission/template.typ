@@ -1,6 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("ethics-statement","ethics-statement-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
   show: oni-academic-defaults
   let s(k) = slots.at(k,default:[])
   let g(k,d:"") = meta.at(k,default:d)
@@ -85,10 +94,10 @@
   sec("ethics-statement",[Ethics statement])
   if not meta.is_blind {
     sec("cr-edit",[CRediT author statement])
-    sec("acknowledgements",[Acknowledgements])
     sec("funding",[Funding])
     sec("competing-interests",[Declaration of competing interest])
   }
   sec("appendix",[Supplementary material])
+  if not meta.is_blind {sec("acknowledgements",[Acknowledgements])}
   bib(size:10pt,lead:3pt)
 }

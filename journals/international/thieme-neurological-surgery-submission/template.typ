@@ -7,8 +7,8 @@
   let units = authors.map(a => a.affiliation_list.map(i => i.name)).flatten().filter(s => s != "").dedup()
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: right + bottom)
-  set text(font: latin-serif, size: 12pt, top-edge: 0.8em, bottom-edge: 0pt, lang: "en")
-  set par(first-line-indent: 0pt, justify: false, leading: 14.4pt, spacing: 14.4pt)
+  set text(font: latin-serif, size: 12pt, top-edge: 1em, bottom-edge: 0pt, lang: "en")
+  set par(first-line-indent: 0pt, justify: false, leading: 15.6pt, spacing: 15.6pt)
   set heading(numbering: none)
   show heading: set text(size: 12pt, weight: "bold")
   show heading.where(level: 2): set text(style: "italic")
@@ -26,11 +26,11 @@
   show figure.caption: it => block(width: 100%, sticky: it.position == top, align(left, it))
   set table(align: left + top, inset: (x: 4pt, y: 7.2pt), stroke: (_, y) => (
     top: if y == 0 { 0.75pt } else { none }, bottom: if y == 0 { 0.5pt } else { none }))
-  show table.cell: set par(first-line-indent: 0pt, justify: false, leading: 14.4pt, spacing: 14.4pt)
+  show table.cell: set par(first-line-indent: 0pt, justify: false, leading: 15.6pt, spacing: 15.6pt)
   set math.equation(numbering: "(1)")
   show math.equation.where(block: true): set block(above: 24pt, below: 24pt)
-  show footnote.entry: set text(size: 10pt)
-  show footnote.entry: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
+  show footnote.entry: set text(size: 12pt)
+  show footnote.entry: set par(first-line-indent: 0pt, leading: 15.6pt, spacing: 15.6pt)
   set footnote.entry(clearance: 24pt, gap: 5pt)
 
   block(width: 100%, below: 14.4pt, text(weight: "bold", meta.title))
@@ -102,7 +102,7 @@
     heading[References]
     {
       show emph: it => it.body
-      render-bib(slots.at("bibliography", default: []), size: 12pt, hanging-indent: 1.5em, leading: 14.4pt, entry-spacing: 14.4pt)
+      render-bib(slots.at("bibliography", default: []), size: 12pt, hanging-indent: 1.5em, leading: 15.6pt, entry-spacing: 15.6pt)
     }
   }
   if "figure-captions" in slots { pagebreak(weak: true); heading[Figure Captions]; slots.at("figure-captions") }

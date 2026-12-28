@@ -8,7 +8,14 @@
   let kind=get("document_kind",d:"thesis")
   let type-name=if kind=="dissertation"{"dissertation"}else if kind=="project"{"graduate project"}else{"thesis"}
   let degree=[#get("degree_name")#if has(get("program")){[ in #get("program")]}]
-  let full=has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+    or has(at("preface"))
+    or has(at("abbreviations"))
+    or has(at("illustrations"))
+    or has(at("endnotes"))
+    or (not meta.is_blind and (has(at("acknowledgements")) or has(at("dedication"))))
+  )
   let sz=if get("font_size",d:"12")=="10"{10pt}else{12pt}
   let lead=sz*1.3
   let single=sz*.15

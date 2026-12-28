@@ -1,6 +1,51 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let meta=if meta.is_blind{
+    let result=meta
+    for (field,anonymous) in (
+      ("conflicts","anonymous_conflicts"),
+    ){
+      result.insert(field,meta.at(anonymous,default:""))
+    }
+    result
+  }else{meta}
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show:oni-academic-defaults
   show: oni-caption-en-above
   let s(k)=slots.at(k,default:none)
@@ -103,7 +148,7 @@
   show footnote.entry:set text(size:8pt,font:zh-serif)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   if ok(s("body")){s("body")}
-  if ok(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if ok(s("appendix")){render-appendix(s("appendix"))}
   if not blind and ok(s("acknowledgements")){row([致谢：],font:zh-strong,sticky:true);s("acknowledgements")}
   if not blind and ok(g("ethics")){row([伦理及知情同意：#g("ethics")],size:9pt,above:5pt)}
   if ok(g("conflicts")){row([#text(font:zh-strong)[利益冲突] #g("conflicts")],size:9pt,above:5pt)}

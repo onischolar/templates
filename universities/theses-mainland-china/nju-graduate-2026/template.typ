@@ -25,7 +25,7 @@
 
   let cover-pdf = meta.at("cover_pdf", default: "")
   if not meta.is_blind and cover-pdf != "" {
-    oni-embed-pdf-pages(cover-pdf, pages: meta.at("cover_pages", default: (1,)))
+    oni-embed-pdf-pages(cover-pdf, pages: range(1,calc.max(1,calc.floor(meta.at("cover_pages", default: 1)))+1))
   } else {
     page(paper: "a4", margin: margins, header: none, footer: none)[
       #set par(first-line-indent: 0pt, justify: false, leading: 0.4em, spacing: 10pt)
@@ -80,7 +80,7 @@
 
   if not meta.is_blind {
     let agreement = meta.at("statement_pdf", default: "")
-    if agreement != "" { oni-embed-pdf-pages(agreement, pages: meta.at("statement_pages", default: (1,))) }
+    if agreement != "" { oni-embed-pdf-pages(agreement, pages: range(1,calc.max(1,calc.floor(meta.at("statement_pages", default: 1)))+1)) }
     else if "declaration" in slots {
       page(paper: "a4", margin: margins, header: none, footer: none)[
         #heading(numbering: none, outlined: false)[原创性声明、版权使用授权书]

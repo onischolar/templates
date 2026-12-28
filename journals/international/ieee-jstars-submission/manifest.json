@@ -1,0 +1,111 @@
+{
+  "id": "ieee-jstars-submission",
+  "name": {
+    "zh": "IEEE 应用地球观测与遥感专题期刊投稿稿",
+    "en": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing Manuscript"
+  },
+  "description": {
+    "zh": "适用于IEEE 应用地球观测与遥感专题期刊的研究论文投稿。",
+    "en": "For research submissions to IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "JSTARS Information for Authors",
+    "url": "https://www.grss-ieee.org/publications/jstars-information-for-authors/"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true,
+      "description": "Main manuscript groups illustrations at the end. Complete proof retains all material. Graphical abstract and supplement are separate."
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability"
+    ]
+  }
+}

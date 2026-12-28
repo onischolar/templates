@@ -1,0 +1,164 @@
+{
+  "id": "clinical-pediatrics-original-article-submission",
+  "name": {
+    "zh": "《临床儿科学》原创论文投稿",
+    "en": "Clinical Pediatrics Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于《临床儿科学》原创研究论文，含匿名主稿、独立题名页及补充材料。",
+    "en": "Original research for Clinical Pediatrics with anonymous manuscript, separate title page and supplementary material."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Clinical Pediatrics Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/CPJ"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title-page",
+        "complete",
+        "cover-letter",
+        "figures-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "如 +1 555 0100。",
+        "en": "Telephone, e.g. +1 555 0100."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序以分号隔开，如 MD; PhD。",
+        "en": "Separate academic degrees by semicolon in author order, e.g. MD; PhD."
+      },
+      "default": ""
+    },
+    "irb_review_note": {
+      "type": "string",
+      "label": {
+        "zh": "盲审伦理说明",
+        "en": "Anonymous IRB statement"
+      },
+      "description": {
+        "zh": "填写不含机构或人员名称的伦理审批或豁免说明；详细资料放题名页。",
+        "en": "State IRB approval or exemption without identifying people or institutions; put full details on the title page."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "abstract-trial-registration",
+    "present-address",
+    "correspondence",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-disclosure",
+    "cover-letter"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "present-address",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

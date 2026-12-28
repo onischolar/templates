@@ -41,6 +41,7 @@
    if ok(g("phone")){row([Tel.: #g("phone")],n:7pt)}
  }
  if ok(s("abstract")){
+   show footnote: f => [(#f.body)]
    row(strong[Abstract],n:8pt,above:8pt,below:6pt,sticky:true)
    row(s("abstract"),n:8pt,j:true)
  }

@@ -16,7 +16,7 @@
   let margin=(left:if research{25mm}else{30mm},right:10mm,top:20mm,bottom:20mm)
   let sz=if research{14pt}else{12pt}
   let gap=if referat{3pt}else if research{10.15pt}else{8.7pt}
-  set document(title:meta.title,author:authors)
+  set document(title:meta.title,author:authors,keywords:meta.keywords_list)
   set text(font:latin-serif,lang:"ru",size:sz,fill:black,top-edge:1em,bottom-edge:0pt)
   set page(paper:"a4",margin:margin,numbering:none,header:none,footer:none)
   set par(leading:3pt,spacing:3pt,justify:false,first-line-indent:0pt)
@@ -220,10 +220,20 @@
     if has(s("publications")){part([Работы, опубликованные автором по теме диссертации],s("publications"),listed:false)}
     bib()
   }else{
-    context if query(heading.where(outlined:true)).len()>0{
-      part([Оглавление],{set par(first-line-indent:0pt);outline(title:none,depth:4,indent:12pt)},listed:false)
-      pagebreak(weak:true)
+    let omitted-section-notice={
+      if named and (has(s("abstract-cover-verso")) or has(s("publications"))){block(width:100%,above:8pt,below:8pt,[Оборот титульного листа и список работ выводятся в режиме автореферата кандидатской или докторской диссертации.])}
+      if not research and (has(s("research-sources")) or has(s("glossary")) or has(s("illustrations")) or has(s("abbreviations"))){block(width:100%,above:8pt,below:8pt,[Отдельные списки источников, терминов, иллюстраций и сокращений предусмотрены в исследовательской диссертации. Для других работ поместите сведения в текст или приложение.])}
+      if research and has(s("abstract")) {
+        block(width:100%,above:8pt,below:8pt,[Автореферат не включён в этот PDF. Выберите «Автореферат» в настройках экспорта для отдельного файла.])
+      }
+      if not research and (has(s("abstract")) or meta.keywords_list.len()>0) {
+        block(width:100%,above:8pt,below:8pt,[Аннотация и ключевые слова выводятся отдельным PDF. Выберите «Аннотация» в настройках экспорта для отдельного файла.])
+      }
     }
+    context if query(heading.where(outlined:true)).len()>0{
+      part([Оглавление],{set par(first-line-indent:0pt);{outline(title:none,depth:4,indent:12pt);omitted-section-notice}},listed:false)
+      pagebreak(weak:true)
+    }else{omitted-section-notice}
     if has(s("introduction")){part([Введение],s("introduction"),owned-heading:true)}
     s("body")
     if has(s("conclusion")){part([Заключение],s("conclusion"))}

@@ -1,0 +1,112 @@
+{
+  "id": "ieee-transactions-control-network-systems-submission",
+  "name": {
+    "zh": "IEEE 网络化系统控制汇刊投稿稿",
+    "en": "IEEE Transactions on Control of Network Systems Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE 网络化系统控制汇刊研究论文、文末附录及独立补充材料投稿。",
+    "en": "For IEEE Transactions on Control of Network Systems research manuscripts, appended proof sections and supporting material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "TCNS Information for Authors",
+    "url": "https://www.ieeecss.org/publication/transactions-control-network-systems/information-authors"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true,
+      "description": "Main paper ≤10 pages and appendix ≤2, in one PDF; separate supplementary material and graphical abstract. Abstract ≤300 words."
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Prior publication or editorial history, if applicable. Upload original prior conference paper separately."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "ethics-statement"
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "neural-networks-submission",
+  "name": {
+    "zh": "《Neural Networks》研究论文投稿稿",
+    "en": "Neural Networks Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Neural Networks（Neural Netw.）研究论文投稿与独立附件。",
+    "en": "For Neural Networks (Neural Netw.) research submissions and separate supplementary files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "neural-networks",
+  "reference": {
+    "label": "Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/neural-networks/publish/guide-for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter the number of words according to the journal’s instructions."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select the main manuscript or a separate supplementary file.",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true,
+      "default": "review-copy"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Show consecutive review line numbers; turn off for an accessible reading copy.",
+      "default": true,
+      "setup": true
+    },
+    "spacing_style": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose standard spacing, double-spaced body, or double spacing throughout.",
+      "options": [
+        "double",
+        "double-all",
+        "normal"
+      ],
+      "optionLabels": {
+        "double": {
+          "en": "Double spacing",
+          "zh": "正文双倍"
+        },
+        "double-all": {
+          "en": "Double throughout",
+          "zh": "全文双倍"
+        },
+        "normal": {
+          "en": "Standard spacing",
+          "zh": "标准行距"
+        }
+      },
+      "default": "double",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4"
+}

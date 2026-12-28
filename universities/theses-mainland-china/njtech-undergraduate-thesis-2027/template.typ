@@ -167,15 +167,18 @@
       items=items.slice(at,k)+(items.at(k),)+items.slice(0,at)+items.slice(k+1)
     }
     let n=0
-    if k==none{heading([附录],numbering:none)}
+    if k==none{heading([附录 A],numbering:none);counter(heading).update(1)}
     for el in items{
       if top(el){
         if n>0{pagebreak(weak:true)}
         n+=1
-        let name=[附录#numbering("一",n)　#el.body]
+        counter(heading).update(n - 1)
+        counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+        let h=heading(el.body,numbering:k=>[附录 #numbering("A",k)],supplement:[节])
         let anchor=el.at("label",default:none)
-        if anchor==none{heading(name,numbering:none)}else{[#heading(name,numbering:none)#anchor]}
-      }else{el}
+        if anchor==none{h}else{[#h#anchor]}
+        counter(heading).update((n,0))
+      }else{set heading(numbering:"A.1");set figure(numbering:k=>numbering("A1",calc.max(n,1),k));set math.equation(numbering:k=>[(#numbering("A1",calc.max(n,1),k))]);el}
     }
   }
   if not blind and has("acknowledgements"){

@@ -1,0 +1,70 @@
+{
+  "id": "irmmw-thz-conference-abstract",
+  "name": {
+    "zh": "国际红外、毫米波与太赫兹会议（IRMMW-THz）论文摘要",
+    "en": "International Conference on Infrared, Millimeter and Terahertz Waves (IRMMW-THz) Abstract"
+  },
+  "description": {
+    "zh": "适用于 IRMMW-THz 会议正式出版的扩展摘要。",
+    "en": "Extended abstract for IRMMW-THz proceedings."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "IRMMW-THz 2026 official abstract template and final submission instructions",
+    "url": "https://www.irmmw-thz.org/abstract-submission/"
+  },
+  "params": {
+    "paper_kind": {
+      "type": "string",
+      "label": {
+        "en": "Paper category",
+        "zh": "报告类别"
+      },
+      "options": [
+        "regular",
+        "invited",
+        "plenary"
+      ],
+      "default": "regular",
+      "optionLabels": {
+        "regular": {
+          "en": "Regular (2 pages)",
+          "zh": "普通报告（2页）"
+        },
+        "invited": {
+          "en": "Invited / keynote (3 pages)",
+          "zh": "邀请／主题报告（3页）"
+        },
+        "plenary": {
+          "en": "Plenary (4 pages)",
+          "zh": "全体大会报告（4页）"
+        }
+      },
+      "setup": true,
+      "description": "Use the page allowance of the accepted presentation category."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter_contact",
+      "funding",
+      "presenter_name"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-biographies"
+    ]
+  }
+}

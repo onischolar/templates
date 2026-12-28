@@ -139,7 +139,7 @@
   if has(s("appendix")){
     pagebreak(weak:true)
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: tr([Appendice],[Appendix]))
     let a=s("appendix")
     let ns=if a.has("children"){a.children}else{(a,)}
     if not ns.any(x=>x.func()==heading and x.fields().at("depth",default:x.fields().at("level",default:1))==1){heading(level:1,tr([Appendice],[Appendix]))}

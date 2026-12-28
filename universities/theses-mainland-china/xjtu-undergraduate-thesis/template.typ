@@ -1,6 +1,16 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 
+// A bare appendix still needs a semantic title. Its visible label is already the numbering.
+#let oni-bare-app-cn = [附录#metadata("oni-bare-appendix")]
+#let oni-bare-app-en = [Appendix#metadata("oni-bare-appendix")]
+#let oni-is-bare-app(body) = body == oni-bare-app-cn or body == oni-bare-app-en
+#let oni-app-visible(body) = if oni-is-bare-app(body) { [] } else { body }
+#let oni-app-outline(it) = if it.element.func() == heading and oni-is-bare-app(it.element.body) {
+  show link: set text(fill: black)
+  link(it.element.location(), it.indented(it.prefix(), [#text(" ")#box(width:1fr,it.fill) #text("\u{2060}")#it.page()]))
+} else { it }
+#let oni-app-label(it, gap: 0pt) = { context numbering(it.numbering, ..counter(heading).at(it.location())); if gap > 0pt { v(gap) } }
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let names = meta.authors.map(a => a.name)
@@ -87,6 +97,7 @@
   show heading.where(level: 4): set text(size: 12pt)
   show heading.where(level: 4): set block(above: 4pt, below: 2pt, inset: (left: 2em))
   show outline.entry: set par(first-line-indent: 0pt, leading: lead, spacing: lead)
+  show outline.entry: oni-app-outline
   show figure.where(kind: image): set figure.caption(position: bottom)
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption: set text(size: 10.5pt)
@@ -153,6 +164,7 @@
       if appendix and values.len() == 1 { [附录 #numbering("A", values.first())] }
       else { numbering(if appendix { "A.1" } else { "1.1" }, ..values) }
     })
+    show heading.where(level:1): it => if appendix and oni-is-bare-app(it.body) { oni-app-label(it, gap: 20.4pt) } else { it }
     let pending = ()
     let chapter = 0
     let compose(items, ch) = {
@@ -174,7 +186,7 @@
         counter(figure.where(kind: table)).update(0)
         counter(math.equation).update(0)
         let label = if appendix { [附录 #numbering("A", chapter)] } else { str(chapter) }
-        marker([#label #h(1em) #node.body])
+        marker([#label #h(1em) #oni-app-visible(node.body)])
         v(43.2pt)
         node
         pending=prefix
@@ -201,7 +213,7 @@
     let ap=slots.appendix
     let xs=if ap.func()==[].func(){ap.children}else{(ap,)}
     if xs.any(x=>x.func()==heading and x.at("depth",default:1)==1 and x.at("outlined",default:true)){content(ap,appendix:true)}
-    else{content(heading(depth:1,[])+ap,appendix:true)}
+    else{content(heading(depth:1,oni-bare-app-cn)+ap,appendix:true)}
   }
   finish
   if not meta.is_blind {

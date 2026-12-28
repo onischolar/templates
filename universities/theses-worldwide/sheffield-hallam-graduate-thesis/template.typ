@@ -51,6 +51,7 @@
       if has(vget("submission_date")) { vget("submission_date") }
       v(0.35fr)
     })
+    if named and not joint and (has(slot("partner-title")) or has(slot("partner-declaration"))) {block(width:100%,above:6pt,below:6pt,[Partner title and declaration are used for the joint PhD with La Trobe only. Select Joint PhD (La Trobe) in the degree settings.])}
     if joint and has(slot("partner-title")) {
       next()
       set par(leading: 6pt, spacing: 6pt)
@@ -158,7 +159,7 @@
       if has(slot("appendix")) {
         next()
         counter(heading).update(0)
-        set heading(numbering: "A.1")
+        set heading(numbering: "A.1", supplement: [Appendix])
         slot("appendix")
       }
     }

@@ -1,0 +1,107 @@
+{
+  "id": "pittsburg-state-university-masters-thesis",
+  "name": {
+    "zh": "匹兹堡州立大学硕士学位论文",
+    "en": "Pittsburg State University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于堪萨斯州匹兹堡州立大学硕士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses at Pittsburg State University in Kansas. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis Manual",
+    "url": "https://www.pittstate.edu/graduate/_files/documents/thesis/approvedthesismanual.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names and departments, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Name of the bibliography section for your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "pagination": {
+      "type": "string",
+      "label": {
+        "zh": "正文页码",
+        "en": "Body page numbers"
+      },
+      "description": "Choose the consistent page-number placement.",
+      "setup": true,
+      "default": "upper-right",
+      "options": [
+        "upper-right",
+        "upper-center",
+        "lower-center"
+      ],
+      "optionLabels": {
+        "upper-right": {
+          "zh": "右上",
+          "en": "Upper right"
+        },
+        "upper-center": {
+          "zh": "顶部居中",
+          "en": "Top center"
+        },
+        "lower-center": {
+          "zh": "底部居中",
+          "en": "Bottom center"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

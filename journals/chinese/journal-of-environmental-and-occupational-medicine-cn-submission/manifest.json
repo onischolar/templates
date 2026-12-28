@@ -48,7 +48,7 @@
         "zh": "伦理审批",
         "en": "Ethics approval"
       },
-      "description": "填写实际伦理审查机构、批准号及知情同意信息，不适用时留空。"
+      "description": "填写伦理审查机构、批准号及知情同意信息，不适用时留空。"
     },
     "conflict": {
       "type": "string",
@@ -56,7 +56,7 @@
         "zh": "利益冲突",
         "en": "Competing interests"
       },
-      "description": "填写实际利益冲突说明；没有冲突时由作者填写声明。"
+      "description": "填写利益冲突说明；没有冲突时由作者填写声明。"
     },
     "contribution": {
       "type": "string",
@@ -64,7 +64,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "说明各作者真实贡献。"
+      "description": "说明各作者贡献。"
     },
     "registration": {
       "type": "string",
@@ -81,6 +81,22 @@
         "en": "Editorial board authorship"
       },
       "description": "填写是否有编辑委员会成员署名。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理审批",
+        "en": "Anonymous ethics approval"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous competing interests"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "slotOrder": [
@@ -97,7 +113,9 @@
       "funding_en",
       "correspondence",
       "contribution",
-      "editorial"
+      "editorial",
+      "ethics",
+      "conflict"
     ],
     "privateSlots": [
       "acknowledgements"

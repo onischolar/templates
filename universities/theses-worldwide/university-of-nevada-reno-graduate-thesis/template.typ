@@ -39,6 +39,13 @@
    let f=if air==0pt{1}else{calc.min(1,calc.max(0,(limit - h)/air))}
    for (g,c) in items{if g>0pt{v(f*g,weak:false)};c}
  }
+
+ let keyword-notice() = if m("keywords_list",d:()).len()>0 {
+   block(width:100%,above:6pt,below:0pt,inset:5pt,stroke:.5pt,{
+     set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
+     text(size:10pt, [#if meta.lang_code == "zh" { [关键词已保存在 PDF 文档属性中，不在论文正文排印。若提交系统要求，请在相应栏目填写。] } else { [Keywords are saved in PDF document properties, not printed in the thesis. Enter them in the ProQuest submission form when requested.] }])
+   })
+ }
  set document(title:title,author:names,keywords:m("keywords_list",d:()))
  set page(paper:"us-letter",margin:1in,header:none,footer:none,numbering:none)
  set text(font:latin-serif,size:12pt,lang:"en",region:"US",fill:black,hyphenate:false,top-edge:1em,bottom-edge:0pt)
@@ -100,6 +107,7 @@
  counter(page).update(1)
  heading-major([Abstract],listed:false)
  s("abstract")
+ keyword-notice()
  for (k,t) in (("dedication",[Dedication]),("acknowledgements",[Acknowledgments])){
    if not blind and has(k){flip();heading-major(t,listed:k!="dedication");s(k)}
  }

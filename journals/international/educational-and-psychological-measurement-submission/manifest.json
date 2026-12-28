@@ -1,0 +1,115 @@
+{
+  "id": "educational-and-psychological-measurement-submission",
+  "name": {
+    "zh": "教育与心理测量投稿稿",
+    "en": "Educational and Psychological Measurement Submission"
+  },
+  "description": {
+    "zh": "适用于《教育与心理测量》匿名主稿、具名题名页和独立补充文件。",
+    "en": "For Educational and Psychological Measurement anonymous manuscripts, named title pages and separate submission files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Educational and Psychological Measurement Author Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/epm"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
+        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "cover",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      },
+      "setup": true
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": "Clinical trial registry name, URL and registration number; if applicable."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

@@ -120,7 +120,10 @@
       })))
     },listed:false)
   }
-  let abstract-for(code)=if code==meta.lang_code{s("abstract")}else{s("abstract-"+code)}
+  let abstract-for(code)=if code==meta.lang_code{
+    let xs=(s("abstract"),s("abstract-"+code)).filter(has).dedup()
+    if xs.len()==0{none}else{xs.join(parbreak())}
+  }else{s("abstract-"+code)}
   if ("id","ar","en").any(code=>has(abstract-for(code))){
     pagebreak(weak:true)
     for (code,title) in (("id","ABSTRAK"),("ar","الملخص"),("en","ABSTRACT")){
@@ -179,6 +182,7 @@
       linebox([Tim Penguji])
       if has(s("examiners")){s("examiners")}else{committee-table(p("examiner_names").split(";"),if phd{8}else{3})}
     },listed:false)
+    if not phd and has(s("corrections")) {block(width:100%,above:6pt,below:6pt,[Lembar keterangan perbaikan dicetak pada disertasi doktoral. Pilih jenjang doktor.])}
     if phd and has(s("corrections")){section(local("id",[LEMBAR KETERANGAN PERBAIKAN]),s("corrections"),listed:false)}
   }
   section(tr("PEDOMAN TRANSLITERASI","TRANSLITERATION GUIDE","دليل النقحرة"),{
@@ -295,7 +299,7 @@
   if has(s("appendix")){
     section(tr("LAMPIRAN","APPENDICES","الملاحق"),{
       counter(heading).update(0)
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: tr([Lampiran],[Appendix],[ملحق]))
       let an(n)=[#numbering("A",counter(heading).get().first()).#n]
       show figure.where(kind:image):set figure(numbering:an)
       show figure.where(kind:table):set figure(numbering:an)

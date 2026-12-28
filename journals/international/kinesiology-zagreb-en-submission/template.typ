@@ -55,7 +55,31 @@
  ],sticky:it.kind==table)
  set table(inset:5pt,stroke:(x,y)=>(top:if y==0{.5pt}else{none},bottom:if y==0{.5pt}else{none}))
  show table:set par(first-line-indent:0pt)
- slots.body
+ let dest(k,n)=label("kin-display-"+(if k==table{"table"}else{"image"})+"-"+str(n))
+ let mark(f)=context{
+   let p=oni-parts(f)
+   if p==none{return f}
+   let n=f.counter.at(f.location()).first()
+   let lab=numbering(f.numbering,n)
+   pdf.artifact([#metadata((kind:f.kind,n:n,source:f.location(),label:lab,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<kin-display>])
+   clean(align(center,[Insert #f.supplement #lab here]),above:15.6pt,below:15.6pt)
+ }
+ let mark-table(t)=pdf.artifact([#metadata((kind:table,n:none,label:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<kin-display> #clean(align(center,[Insert uncaptioned table here]),above:15.6pt,below:15.6pt)])
+ show ref:r=>context{
+   let f=r.element
+   if f!=none and f.func()==figure and f.kind in (image,table) and query(<kin-display>).any(x=>x.value.at("source",default:none)==f.location()){
+     let n=f.counter.at(f.location()).first()
+     let sup=if r.supplement==auto{f.supplement}else{r.supplement}
+     link(dest(f.kind,n),[#if sup!=none{[#sup ]}#numbering(f.numbering,n)])
+   }else{r}
+ }
+ {
+   show figure.where(kind:image):mark
+   show figure.where(kind:table):mark
+   show table:mark-table
+   slots.body
+ }
+
  if named and (yes(get("acknowledgements")) or yes(get("funding"))){
   hd([Acknowledgements])
   if yes(get("acknowledgements")){get("acknowledgements")}
@@ -71,6 +95,22 @@
  }
  if yes(get("appendix")){
   pagebreak(weak:true)
-  get("appendix")
+  {show figure.where(kind:image):mark;show figure.where(kind:table):mark;show table:mark-table;get("appendix")}
+ }
+
+ context{
+   for kind in (table,image){
+     for it in query(<kin-display>).map(x=>x.value).filter(x=>x.kind==kind){
+       pagebreak(weak:true)
+       if it.n!=none{[#metadata(none)#dest(kind,it.n)]}
+       let caption()=if it.title!=none{clean([#strong([#it.supplement #it.label])#if kind==table{linebreak();emph(it.title)}else{[. #it.title]}],sticky:kind==table)}
+       if kind==table{caption()}
+       it.body
+       if kind==image{v(6pt);caption()}
+       if it.translated!=none{clean(it.translated)}
+       if it.note!=none{clean(it.note)}
+       if it.footnotes!=none{it.footnotes}
+     }
+   }
  }
 }

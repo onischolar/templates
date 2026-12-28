@@ -1,0 +1,144 @@
+{
+  "id": "revista-brasileira-de-enfermagem-submission",
+  "name": {
+    "zh": "《巴西护理学杂志》投稿稿",
+    "en": "Revista Brasileira de Enfermagem (REBEn) Manuscript"
+  },
+  "description": {
+    "zh": "适用于《巴西护理学杂志》投稿稿、标题页及录用稿。",
+    "en": "For Revista Brasileira de Enfermagem submission, separate title page, and accepted manuscript."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "REBEn Instruções aos autores e templates 2026",
+    "url": "https://www.scielo.br/journal/reben/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-brasileira-de-enfermagem-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Termos separados por ponto e vírgula."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "Termos separados por ponto e vírgula."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Termos separados por ponto e vírgula."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Tipo de artigo, por exemplo, Artigo original."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "Nome e endereço eletrônico do autor correspondente."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Título e dados de autoria em arquivo próprio; manuscrito principal sem apêndices.",
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "appendix"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "appendix": {
+          "zh": "另存附录",
+          "en": "Appendices — personal copy"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "paper_stage": {
+      "type": "string",
+      "label": {
+        "zh": "论文阶段",
+        "en": "Manuscript stage"
+      },
+      "description": "Fomento e agradecimentos no documento principal somente após aceite.",
+      "options": [
+        "submission",
+        "accepted"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿",
+          "en": "Submission"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "After acceptance"
+        }
+      },
+      "default": "submission",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "data-availability",
+    "anonymous-data-availability",
+    "funding",
+    "acknowledgements",
+    "ai-use",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-note",
+      "data-availability"
+    ],
+    "privateFields": [
+      "corresponding_author"
+    ]
+  }
+}

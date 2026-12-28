@@ -1,19 +1,19 @@
 {
   "id": "acm-chi-manuscript",
   "name": {
-    "zh": "ACM CHI 单栏投稿稿",
-    "en": "ACM CHI Single-Column Review Manuscript"
+    "zh": "ACM CHI 与通用单栏初审投稿稿",
+    "en": "ACM CHI and Single-Column Journal Review Manuscript"
   },
   "description": {
-    "zh": "适用于 ACM CHI 主会采用单栏版式的初次投稿。",
-    "en": "For initial single-column paper submissions to the ACM CHI main conference."
+    "en": "For single-column ACM CHI review manuscripts, including Posters and Interactive Demos, and the listed ACM venues.",
+    "zh": "适用于 ACM CHI 单栏投稿（含 Poster 扩展摘要、Interactive Demo 论文）及其他所列 ACM 学术会议。"
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "association-for-computing-machinery",
   "reference": {
-    "label": "ACM CHI 2027 Publication Formats",
+    "label": "ACM Primary Article Templates – Manuscript",
     "url": "https://chi2027.acm.org/chi-publication-formats/"
   },
   "params": {
@@ -34,8 +34,8 @@
     "running_title": {
       "type": "string",
       "label": {
-        "zh": "页眉短标题（选填）",
-        "en": "Short running title (optional)"
+        "zh": "页眉短标题",
+        "en": "Short running title"
       }
     },
     "meeting_line": {
@@ -44,7 +44,7 @@
         "zh": "正式会务信息",
         "en": "Conference running text supplied by the organizers"
       },
-      "description": "Enter the official conference information supplied by the organizers."
+      "description": "CHI conference running text; not shown in the generic journal manuscript."
     },
     "ccs_concepts": {
       "type": "string",
@@ -60,7 +60,7 @@
         "zh": "引用格式",
         "en": "Named copy only: ACM-provided reference-format text"
       },
-      "description": "Enter ACM-supplied reference format in the final named manuscript only."
+      "description": "CHI named publication proof only; not shown in the initial journal manuscript."
     },
     "publication_footer": {
       "type": "string",
@@ -68,7 +68,148 @@
         "zh": "出版页脚",
         "en": "Named copy only: organizer-approved copyright, ISBN and DOI footer text"
       },
-      "description": "For named manuscripts, enter organizer-approved copyright, ISBN and DOI information."
+      "description": "CHI named publication proof only; not shown in the initial journal manuscript."
+    },
+    "venue": {
+      "type": "string",
+      "label": {
+        "en": "Venue",
+        "zh": "使用场景"
+      },
+      "description": {
+        "zh": "CHI Poster 初投请选择匿名，Interactive Demo 初投请选择具名。导出选项与匿名开关独立。",
+        "en": "Use anonymous review for CHI Posters and named review for Interactive Demos. The export option and anonymity switch are independent."
+      },
+      "setup": true,
+      "default": "chi",
+      "options": [
+        "chi",
+        "journal",
+        "facct",
+        "tei",
+        "cui",
+        "eics",
+        "compass",
+        "cc",
+        "mum",
+        "imx",
+        "hypertext",
+        "chi-poster",
+        "chi-demo"
+      ],
+      "optionLabels": {
+        "chi": {
+          "en": "CHI review",
+          "zh": "CHI 初审"
+        },
+        "journal": {
+          "en": "ACM journal review manuscript",
+          "zh": "ACM 期刊初审稿"
+        },
+        "facct": {
+          "en": "FAccT single-column review",
+          "zh": "FAccT 单栏审稿"
+        },
+        "tei": {
+          "en": "TEI single-column submission",
+          "zh": "TEI 单栏投稿"
+        },
+        "cui": {
+          "en": "CUI review and supplementary file",
+          "zh": "CUI 初审及独立补材"
+        },
+        "eics": {
+          "en": "EICS review",
+          "zh": "EICS 初审"
+        },
+        "compass": {
+          "en": "COMPASS review (no acknowledgments)",
+          "zh": "COMPASS（匿名稿无致谢）"
+        },
+        "cc": {
+          "zh": "C&C 创造力与认知（单栏初审）",
+          "en": "Creativity & Cognition (single-column review)"
+        },
+        "mum": {
+          "zh": "MUM（单栏初审）",
+          "en": "MUM (single-column review)"
+        },
+        "imx": {
+          "zh": "IMX（单栏初审）",
+          "en": "IMX (single-column review)"
+        },
+        "hypertext": {
+          "zh": "HT（单栏初审）",
+          "en": "Hypertext (single-column review)"
+        },
+        "chi-poster": {
+          "zh": "CHI Poster 扩展摘要",
+          "en": "CHI Posters (extended abstract)"
+        },
+        "chi-demo": {
+          "zh": "CHI Interactive Demo 论文",
+          "en": "CHI Interactive Demos"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "en": "Review line numbers",
+        "zh": "审稿行号"
+      },
+      "description": "Use the default review setting or turn line numbers off for an accessible reading copy.",
+      "default": "default",
+      "options": [
+        "default",
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "default": {
+          "en": "Default",
+          "zh": "默认"
+        },
+        "on": {
+          "en": "On",
+          "zh": "开启"
+        },
+        "off": {
+          "en": "Off",
+          "zh": "关闭"
+        }
+      }
+    },
+    "cui_document": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export content"
+      },
+      "description": {
+        "zh": "用于 CUI、CHI Poster、Interactive Demo。独立附录可与补充材料一起提交。完整稿用于核对。",
+        "en": "For CUI, CHI Posters and Interactive Demos: export supplementary appendices separately. The complete proof is for checking."
+      },
+      "options": [
+        "main",
+        "supplement",
+        "proof"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "en": "Main paper",
+          "zh": "主论文"
+        },
+        "supplement": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        },
+        "proof": {
+          "en": "Complete reading proof",
+          "zh": "完整核对稿"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -76,8 +217,16 @@
     "teaser-blind",
     "abstract",
     "body",
-    "acknowledgements",
     "bibliography",
+    "ai-use",
+    "author-contributions",
+    "acknowledgements",
+    "anonymous-acknowledgements",
+    "competing-interests",
+    "ethics-considerations",
+    "ethics-considerations-blind",
+    "positionality-statement",
+    "anonymous-positionality",
     "appendix"
   ],
   "review": {
@@ -89,7 +238,11 @@
     "privateSlots": [
       "teaser",
       "acknowledgements",
-      "author-contact"
+      "author-contact",
+      "author-contributions",
+      "competing-interests",
+      "positionality-statement",
+      "ethics-considerations"
     ]
   }
 }

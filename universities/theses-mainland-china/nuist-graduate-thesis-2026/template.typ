@@ -184,17 +184,20 @@
       if root(x){
         new();reset();n+=1
         if app{
-          let h=heading([附录 #n　#x.body],numbering:none)
+          counter(heading).update(n - 1)
+          let h=if x.body==[]{heading([附录 #numbering("A",n)],numbering:none)}else{heading(x.body,numbering:k=>[附录 #numbering("A",k)],supplement:[节])}
           let l=x.at("label",default:none)
           if l==none{h}else{[#h#l]}
-          if n==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set figure(numbering:i=>[附1-#i]);set math.equation(numbering:i=>[（附1-#i）]);q}}
+          counter(heading).update((n,0))
+          if n==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set figure(numbering:i=>numbering("A-1",1,i));set math.equation(numbering:i=>[（#numbering("A-1",1,i)）]);q}}
         }else{x}
       }else{
         let k=calc.max(n,1)
-        let prefix=if app{"附"}else{""}
-        set figure(numbering:i=>[#prefix#k#[-]#i])
-        set math.equation(numbering:i=>[（#prefix#k#[-]#i）])
-        x
+        let prefix=if app{numbering("A",k)}else{str(k)}
+        
+        set figure(numbering:i=>[#prefix#[-]#i])
+        set math.equation(numbering:i=>[（#prefix#[-]#i）])
+        if app{set heading(numbering:"A.1",supplement:[节]);x}else{x}
       }
     }
   }

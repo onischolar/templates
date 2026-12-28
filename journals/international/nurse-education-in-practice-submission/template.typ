@@ -2,13 +2,22 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("data-availability", "data-availability-blind"), ("ethical-considerations", "ethical-considerations-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let mode = get("document_mode", default: "review-copy")
   let is-main = mode == "manuscript"
-  let named = not meta.is_blind and mode in ("review-copy", "title-page")
+  let named = not meta.is_blind and mode in ("review-copy", "title-page", "manuscript",)
   let author-list = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en", default: "") != "" { u.name_en } else { u.at("name", default: "") }
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
@@ -116,6 +125,14 @@
       }
     }
   }
+  let print-references(fresh: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      heading(numbering: none)[References]
+      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt) }
+      else { slot("bib_manual") }
+    }
+  }
   let print-supplement() = {
     if has("appendix") {
       part("appendix", "Supplementary material")
@@ -127,13 +144,24 @@
     part("tables", "Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
-    print-supplement()
+    if has("appendix") { print-supplement() }
+    else {
+      part("introduction", "Introduction")
+      part("methods", "Methods")
+      part("results", "Results")
+      if has("body") { slot("body"); parbreak() }
+      part("discussion", "Discussion")
+      part("tables", "Tables")
+      part("figure-legends", "Figure legends")
+      part("figures", "Figures")
+    }
+    print-references()
   } else if mode == "message-file" {
     part("highlights", "Highlights")
   } else if mode == "title-page" {
     print-title()
   } else {
-    print-title(details: not is-main)
+    print-title(details: named)
     print-abstract()
     print-keywords()
     part("introduction", "Introduction")
@@ -145,14 +173,18 @@
     part("conclusions", "Conclusions")
     part("data-availability", "Data availability")
     part("ai-disclosure", "AI disclosure")
-    if has("bibliography") {
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-    }
+    print-references(fresh: false)
     part("tables", "Tables", fresh: false)
     part("figure-legends", "Figure legends", fresh: false)
     part("figures", if is-main and false { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: false)
     if not is-main { part("highlights", "Highlights") }
     if not is-main { print-supplement() }
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_mode",default:"review-copy")=="manuscript" {
+    if omitted-slot("appendix") {omission-notice("Appendix material is not included in this main export. Select Separate supplementary material to view or export it.")}
   }
 }

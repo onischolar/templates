@@ -5,10 +5,10 @@
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
   let value(k) = meta.at(k, default: "")
-  let leading = if value("line_spacing") == "2.0" { 14.4pt } else { 8.4pt }
+  let leading = if value("line_spacing") == "2.0" { 15.6pt } else { 8.7pt }
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 25mm, numbering: "1", number-align: bottom + right)
-  set text(font: latin-sans, size: 12pt, lang: meta.lang_code, top-edge: .8em, bottom-edge: 0pt)
+  set text(font: latin-sans, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
   set par(leading: leading, spacing: leading + 3pt, first-line-indent: 0pt, justify: false)
   block(sticky: true, below: 14pt, text(size: 18pt, weight: "bold", meta.title))
   if authors.len() > 0 { block(sticky: true, below: 8pt, authors.map(a => a.name).join([, ])) }

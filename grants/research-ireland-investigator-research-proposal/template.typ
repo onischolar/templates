@@ -33,10 +33,42 @@
     title()
     if has(s("research-plan")){s("research-plan")}else if has(s("body")){s("body")}
   }else if mode=="references"{
-    if has(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:1pt,entry-spacing:4pt,hanging-indent:10mm)}else{title()}
+    if (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0){render-bib(s("bibliography"),size:11pt,leading:1pt,entry-spacing:4pt,hanging-indent:10mm)}else{title()}
   }else if mode=="abstract"{
     if has(s("abstract")){s("abstract")}else if has(s("body")){s("body")}else{title()}
   }else if mode=="lay-abstract"{
     if has(s("lay-abstract")){s("lay-abstract")}else if has(s("body")){s("body")}else{title()}
+  }
+  if mode in ("idea", "plan",) and slots.at("abstract", default: none) not in (none, "", [], [ ], ()) {
+    let lang = meta.at("lang", default: "en-IE")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "此匯出件不包含摘要，提交前請切換至「研究摘要」查看並依申請規定處理。" }
+      else if code == "zh" { "此导出件不包含摘要，提交前请切换至“研究摘要”查看并按申请规定处理。" }
+      else if code == "ja" { "この出力には要約が含まれていません。提出前に「Research Abstract」へ切り替えて確認してください。" }
+      else if code == "fr" { "Résumé ne figure pas dans cet export — choisissez Research Abstract pour le vérifier avant soumission." }
+      else { "Abstract not included in this export — choose Research Abstract to review it before submission." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,breakable:true,text(weight:"bold",notice))
+  }
+  let omitted(msg, cn, tw, ja, fr) = {
+    let lang = meta.at("lang", default: "en")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+      else if code == "zh" { cn }
+      else if code == "ja" { ja }
+      else if code == "fr" { fr }
+      else { msg }
+    block(width: 100%, above: 5pt, below: 3pt, inset: 5pt, stroke: .5pt, text(notice))
+  }
+  if mode in ("idea", "plan", "abstract", "lay-abstract",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+    omitted("References are submitted separately. Select “References” in the export options to create the reference list.", "参考文献需另交，请在导出选项中选择“参考文献”生成文献表。", "參考文獻須另行提交，請在匯出選項中選擇「參考文獻」產生文獻表。", "参考文献は別途提出します。出力設定で「References」を選択してください。", "Les références sont à fournir séparément. Sélectionnez « References » dans les options d’export pour créer la liste.")
+  }
+  if mode in ("idea", "plan",) and (has(s("lay-abstract"))) {
+    omitted("This section is submitted separately. Select “Lay Abstract” in the export options to create it.", "此部分需另交，请在导出选项中选择“通俗摘要”生成。", "此部分須另行提交，請在匯出選項中選擇「通俗摘要」產生。", "この部分は別途提出します。出力設定で「Lay Abstract」を選択してください。", "Cette section est à fournir séparément. Sélectionnez « Lay Abstract » dans les options d’export.")
+  }
+  if mode in ("idea", "plan",) and (mode=="idea" and has(s("research-plan"))) {
+    omitted("This section is submitted separately. Select “Research Plan” in the export options to create it.", "此部分需另交，请在导出选项中选择“研究计划”生成。", "此部分須另行提交，請在匯出選項中選擇「研究計畫」產生。", "この部分は別途提出します。出力設定で「Research Plan」を選択してください。", "Cette section est à fournir séparément. Sélectionnez « Research Plan » dans les options d’export.")
+  }
+  if mode in ("idea", "plan",) and (mode=="plan" and has(s("research-idea"))) {
+    omitted("This section is submitted separately. Select “Research Idea” in the export options to create it.", "此部分需另交，请在导出选项中选择“研究构想”生成。", "此部分須另行提交，請在匯出選項中選擇「研究構想」產生。", "この部分は別途提出します。出力設定で「Research Idea」を選択してください。", "Cette section est à fournir séparément. Sélectionnez « Research Idea » dans les options d’export.")
   }
 }

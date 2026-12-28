@@ -15,7 +15,7 @@
   set text(font: zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 0.8em, bottom-edge: 0pt)
   set par(justify: true, leading: 5.4pt, spacing: 5.4pt, first-line-indent: (amount: 2em, all: true))
   if val("cover_pdf") != "" and not meta.is_blind {
-    oni-embed-pdf-pages(val("cover_pdf"), pages: meta.at("cover_pages", default: (1,)))
+    oni-embed-pdf-pages(val("cover_pdf"), pages: range(1, calc.max(1, calc.floor(meta.at("cover_pages", default: 1))) + 1))
   } else {
     cover({
       set par(first-line-indent: 0pt, justify: false, leading: 0.28em)
@@ -118,7 +118,7 @@
   if not meta.is_blind {
     if val("statement_pdf") != "" {
       pagebreak(weak: true, to: "odd")
-      oni-embed-pdf-pages(val("statement_pdf"), pages: meta.at("statement_pages", default: (1,)))
+      oni-embed-pdf-pages(val("statement_pdf"), pages: range(1, calc.max(1, calc.floor(meta.at("statement_pages", default: 1))) + 1))
     } else if "declaration" in slots {
       pagebreak(weak: true, to: "odd")
       cover([
@@ -209,15 +209,15 @@
       if ns.len() == 1 {
         if appendix {
           let names = "一二三四五六七八九十".clusters()
-          let suffix = if appendix-count > 1 { names.at(ns.first() - 1, default: str(ns.first())) } else { "" }
-          [附录#suffix#[]　]
+          let suffix = numbering("A",ns.first())
+          [附录 #suffix#[]　]
         } else { [第 #ns.first() 章　] }
-      } else { numbering("1.1", ..ns) }
+      } else { numbering(if appendix{"A.1"}else{"1.1"}, ..ns) }
     })
     let pending = ()
     let ch = 0
     let render(items, idx) = {
-      let seq(n) = if idx == 0 { str(n) } else { numbering("1-1", idx, n) }
+      let seq(n) = if idx == 0 { str(n) } else { numbering(if appendix{"A-1"}else{"1-1"}, idx, n) }
       show figure.where(kind: image): set figure(supplement: if appendix { [附图] } else { [图] }, numbering: seq)
       show figure.where(kind: table): set figure(supplement: if appendix { [附表] } else { [表] }, numbering: seq)
       set math.equation(numbering: n => [(#seq(n))], supplement: [式])

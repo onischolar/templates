@@ -43,6 +43,9 @@
   if not hide-supervisor { front-section([Supervisor’s Recommendation], s("supervisor-recommendation")) }
   if not blind { front-section([Declaration by the Student], s("declaration")) }
   if not hide-supervisor { front-section([Declaration from the Supervisor], s("supervisor-declaration")) } else if not blind { front-section([Declaration from the Supervisor], s("supervisor-declaration-anonymous")) }
+  if not blind and not hide-supervisor and present(s("supervisor-declaration-anonymous")) {
+    block(width:100%,above:6pt,below:6pt,[The anonymised supervisor declaration is exported when Omit supervisor name is enabled.])
+  }
   if not blind { front-section([Acknowledgement], s("acknowledgements")) }
   
   context {
@@ -90,7 +93,7 @@
   if present(s("appendix")) {
     start-page()
     counter(heading).update(0)
-    set heading(numbering: "A.1")
+    set heading(numbering: "A.1", supplement: [Appendix])
     s("appendix")
   }
 }

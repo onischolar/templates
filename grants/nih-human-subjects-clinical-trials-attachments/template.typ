@@ -214,4 +214,27 @@
     if has(s("abstract")){ans(s("abstract"))}
     bib("References")
   }
+
+  let destinations = (
+    ("materials", ("provider", "identifiers", "access", "privacy",), "Choose Human specimens or data explanation (or Combined working draft) to review the corresponding attachment.", "请切换“生物样本说明”或“完整工作稿”查看对应附件。", "請切換“生物樣本說明”或“完整工作稿”查看對應附件。", false),
+    ("lifespan", ("age-rationale", "children",), "Choose Inclusion of Individuals Across the Lifespan (or Combined working draft) to review the corresponding attachment.", "请切换“年龄及终生纳入”或“完整工作稿”查看对应附件。", "請切換“年齡及終生納入”或“完整工作稿”查看對應附件。", false),
+    ("inclusion", ("inclusion-plan", "inclusion-justification", "analysis",), "Choose Inclusion of Women and Minorities (or Combined working draft) to review the corresponding attachment.", "请切换“女性和少数族裔纳入”或“完整工作稿”查看对应附件。", "請切換“女性和少數族裔納入”或“完整工作稿”查看對應附件。", false),
+    ("recruitment", ("recruitment", "retention",), "Choose Recruitment and Retention Plan (or Combined working draft) to review the corresponding attachment.", "请切换“招募及保留计划”或“完整工作稿”查看对应附件。", "請切換“招募及保留計劃”或“完整工作稿”查看對應附件。", false),
+    ("timeline", ("timeline",), "Choose Study Timeline (or Combined working draft) to review the corresponding attachment.", "请切换“研究进度”或“完整工作稿”查看对应附件。", "請切換“研究進度”或“完整工作稿”查看對應附件。", false),
+    ("exempt", ("exemption",), "Choose Human Subjects Research Claiming Exemptions (or Combined working draft) to review the corresponding attachment.", "请切换“豁免说明”或“完整工作稿”查看对应附件。", "請切換“豁免說明”或“完整工作稿”查看對應附件。", false),
+    ("monitoring", ("monitoring", "review", "reporting", "oversight",), "Choose Data and Safety Monitoring Plan (or Combined working draft) to review the corresponding attachment.", "请切换“数据与安全监测”或“完整工作稿”查看对应附件。", "請切換“數據與安全監測”或“完整工作稿”查看對應附件。", false),
+    ("team", ("team",), "Choose Overall Structure of the Study Team (or Combined working draft) to review the corresponding attachment.", "请切换“研究团队”或“完整工作稿”查看对应附件。", "請切換“研究團隊”或“完整工作稿”查看對應附件。", true),
+    ("statistics", ("statistical-design", "power", "statistical-analysis",), "Choose Statistical Design and Power (or Combined working draft) to review the corresponding attachment.", "请切换“统计设计与效能”或“完整工作稿”查看对应附件。", "請切換“統計設計與效能”或“完整工作稿”查看對應附件。", false),
+    ("dissemination", ("registration", "consent", "compliance",), "Choose Dissemination Plan (or Combined working draft) to review the corresponding attachment.", "请切换“传播计划”或“完整工作稿”查看对应附件。", "請切換“傳播計劃”或“完整工作稿”查看對應附件。", false),
+    ("delayed", ("delayed-onset", "dissemination",), "Choose Delayed Onset Study Justification (or Combined working draft) to review the corresponding attachment.", "请切换“延迟启动说明”或“完整工作稿”查看对应附件。", "請切換“延遲啟動說明”或“完整工作稿”查看對應附件。", false),
+    ("other", ("other",), "Choose Other Clinical Trial-related Attachments (or Combined working draft) to review the corresponding attachment.", "请切换“其他附件”或“完整工作稿”查看对应附件。", "請切換“其他附件”或“完整工作稿”查看對應附件。", false),
+  )
+  let lang = meta.at("lang", default:"en")
+  let li = if lang in ("zh-TW","zh-HK","zh-Hant") {2} else if meta.lang_code=="zh" {1} else {0}
+  let intro = ("Content entered for another form is not included in this export. ", "当前导出件不包含已填写的其他栏目。", "目前匯出稿未包含已填寫的其他欄目。").at(li)
+  for (target, keys, en, zh, tw, private) in destinations {
+    if mode not in ("working", target) and (not private or not meta.is_blind) and keys.any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+      block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(intro+(en,zh,tw).at(li)))
+    }
+  }
 }

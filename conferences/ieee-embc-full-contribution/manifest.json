@@ -1,0 +1,61 @@
+{
+  "id": "ieee-embc-full-contribution",
+  "name": {
+    "zh": "IEEE EMBC 生物医学工程年会全文论文",
+    "en": "IEEE EMBC Full Contribution Paper"
+  },
+  "description": {
+    "zh": "适用于 IEEE 生物医学工程年会 EMBC 全文论文。2027 年起正文及图表最多四页，第五页只能排致谢和参考文献（至多 20 条）；一页海报摘要用专用模板。",
+    "en": "For IEEE EMBC full contribution papers. From 2027, up to four pages of technical content, with a fifth page only for acknowledgments and references (at most 20). Use the separate one-page poster abstract template for that track."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "EMBC 2027 Author Guidelines and Full Paper Template",
+    "url": "https://embc.embs.org/2027/author-guidelines/"
+  },
+  "params": {
+    "a4": {
+      "type": "boolean",
+      "label": {
+        "zh": "使用 A4",
+        "en": "Use A4"
+      },
+      "description": "Use A4 for the standard IEEE A4 conference layout.",
+      "default": false
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "Name and email of the designated corresponding author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "funding",
+    "author-note",
+    "acknowledgements",
+    "ai-use",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "author-note",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "corresponding_author"
+    ]
+  }
+}

@@ -87,7 +87,10 @@
     section([Abstract])
     if completed.len()>0 {
       for (title,key) in completed {block-line([#strong(title): #get(key)],below:8pt)}
-    } else {slots.abstract}
+    } else {
+      show footnote: f => [(#f.body)]
+      slots.abstract
+    }
   }
   let kw=get("keywords_list",d:())
   if kw.len()>0 {block-line([#strong[Keywords:] #kw.sorted(key:k=>lower(k)).join("; ")],above:11pt,below:11pt)}

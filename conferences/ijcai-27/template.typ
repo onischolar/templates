@@ -2,10 +2,20 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("ethical-statement", "ethical-statement-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
   show: oni-academic-defaults
   let blind=meta.is_blind
   let review=blind or meta.at("ijcai_submission",default:false)
   let authors=if blind {()} else {meta.authors}
+  set document(title:meta.title,author:authors.map(a=>a.name))
   let affiliations(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(t=>t!="").dedup()
   let units=authors.map(affiliations).flatten().dedup()
   let complex=units.len()>1 and (units.len()!=authors.len() or authors.any(a=>affiliations(a).len()!=1))
@@ -128,7 +138,7 @@
       block(above:0pt,{set par(first-line-indent:0pt);[#strong[#head.body.]#h(1em)#body]})
     }
     for it in nodes {
-      if it.func()==heading and it.depth>=4 {
+      if it.func()==heading and it.at("depth",default:it.at("level",default:1))>=4 {
         if titled!=none {paragraph(titled,run)}
         titled=it;run=[];started=false
       }else if titled==none {it}
@@ -142,7 +152,7 @@
   flow(slots.body)
   if "appendix" in slots {
     let data=slots.appendix
-    if not (data.fields().at("children",default:(data,))).any(x=>x.func()==heading and x.depth==1) {
+    if not (data.fields().at("children",default:(data,))).any(x=>x.func()==heading and x.at("depth",default:x.at("level",default:1))==1) {
       flow([#heading(level:1)[Appendix]#data],appendix:true)
     }else{flow(data,appendix:true)}
   }

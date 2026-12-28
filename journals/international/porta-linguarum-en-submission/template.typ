@@ -1,4 +1,4 @@
-#import "/__oni__/prelude.typ": latin-serif
+#import "/__oni__/prelude.typ": latin-serif, oni-parts
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
@@ -13,7 +13,7 @@
   let get(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in ("",none,(),[])
   let part=get("output_part",d:"preview")
-  let blind=get("is_blind")==true or part=="anonymous"
+  let blind=meta.is_blind
   let au=if blind{()}else{get("authors",d:())}
   let name(a)=if has(a.at("name_en",default:"")){a.name_en}else{a.name}
   let own(a)=a.at("affiliation_list",default:()).filter(u=>has(u.name))
@@ -30,7 +30,7 @@
   set document(title:meta.title,author:au.map(name))
   set text(font:latin-serif,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en",region:"GB")
   set par(justify:true,leading:line-gap,spacing:line-gap,first-line-indent:0pt)
-  if au.len()>0 and part!="anonymous"{
+  if au.len()>0{
     page(paper:"a4",margin:.5in,header:none,footer:none,{
       set par(justify:false)
       block(width:100%,below:18pt,sticky:true,align(center,fn("TITLE PAGE",20pt,w:"bold")))
@@ -55,6 +55,7 @@
       }
       v(10pt)
       p("Funding or grants:",get("funding_statement"))
+      p("Acknowledgements:",slots.at("acknowledgements",default:none))
       p("Declaration:",get("originality_statement"))
     })
   }
@@ -99,8 +100,10 @@
     show figure.where(kind:table):set figure.caption(position:top)
     show figure.where(kind:table):set block(breakable:true)
     show figure.caption:c=>align(center,fn(c,if c.kind==table{10pt}else{9pt},i:"italic"))
-    set table(stroke:none,inset:(x:4pt,y:2pt))
-    show table:it=>{
+    set table(stroke:(_,y)=>(top:if y==0 {.45pt},bottom:if y==0 {.45pt}),inset:(x:4pt,y:2pt))
+    show table:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
+    show table:set par(first-line-indent:0pt,leading:1.35pt,spacing:1.35pt,justify:false)
+    let ruled-table(it)={
       set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
       set par(first-line-indent:0pt,leading:1.35pt,spacing:1.35pt,justify:false)
       let xs=it.children
@@ -108,6 +111,7 @@
       if cn>0 and xs.len()>1 and xs.first().func()==table.header and xs.first().children.len()==cn and xs.slice(1).all(x=>x.func()==table.cell and x.fields().at("colspan",default:1)==1 and x.fields().at("rowspan",default:1)==1){
         let ps=it.fields()
         let _=ps.remove("children")
+        ps.insert("stroke",none)
         let heads=xs.first().children
         let cells=xs.slice(1).map(x=>{
           let f=x.fields()
@@ -122,6 +126,25 @@
           table.header(..heads.map(x=>table.cell(align:center,smallcaps(x.body)))),
           table.hline(y:1,stroke:.45pt),..cells,table.hline(stroke:.45pt))
       }else{it}
+    }
+    show table:t=>{
+      if t.children.any(x=>x.func()==table.hline or x.func()==table.vline or x.func()==table.footer or (x.func()==table.header and x.children.any(y=>y.func()==table.hline or y.func()==table.vline))) {t}else{{
+      show table.cell: c => if c.y==0 {align(center,smallcaps(c))} else if c.body.func()==text and c.body.text.match(regex("^[+−-]?[0-9.,:%]+$"))!=none {align(center,c)} else {align(left,c)}
+      align(left,block(breakable:true,stroke:(bottom:.45pt),t))
+    }}
+    }
+    show figure.where(kind:table): f => {
+      let parts=oni-parts(f)
+      if parts==none or parts.body.func()!=table {return f}
+      let whole=block({
+        set par(first-line-indent:0pt,hanging-indent:0pt)
+        if parts.above and parts.caption!=none {parts.captions;v(figure.gap,weak:true)}
+        align(center,ruled-table(parts.body))
+        if not parts.above and parts.caption!=none {v(figure.gap,weak:true);parts.captions}
+        if parts.note!=none {block(above:.35em,align(left,text(size:.85em,parts.note)))}
+        parts.footnotes
+      })
+      if f.placement==none {whole}else{place(f.placement,scope:f.scope,float:true,whole)}
     }
     let prose(c) = {
       set par(first-line-indent: (amount:20pt, all:true))

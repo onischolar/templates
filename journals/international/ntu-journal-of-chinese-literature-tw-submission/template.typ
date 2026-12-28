@@ -7,7 +7,7 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let has(c)=c not in (none,"",[])
-  let named=m("document_kind")=="accepted" and not meta.is_blind
+  let named=not meta.is_blind
   let au=if named{meta.authors}else{()}
   let tokens(c)=if has(c){str(c).split().filter(has)}else{()}
   let old=tokens(m("traditional_keys"))
@@ -47,12 +47,12 @@
   }
   let first-note=au.len()>0 and has(au-info)
   let second-note=au.len()>0 and has(m("author_bio_en")) and (has(m("title_en")) or has(s("abstract-en")))
-  set footnote(numbering:n=>context{
-    let previous=query(footnote).filter(f=>f.numbering=="*" and counter(footnote).at(f.location()).first() < n)
-    str(calc.max(1,n - previous.len()))
-  })
+  set footnote(numbering:"1")
   row(meta.title,size:18pt,weight:"bold",pos:center,above:30pt,below:24pt,sticky:true)
-  if au.len()>0{row([#au.map(a=>a.name).join("　")#if first-note{footnote(numbering:"*",au-info)}],size:15pt,pos:center,above:18pt,below:26pt,sticky:true)}
+  if au.len()>0{
+    row([#au.map(a=>a.name).join("　")#if first-note{footnote(numbering:n=>"✽",au-info)}],size:15pt,pos:center,above:18pt,below:26pt,sticky:true)
+    if first-note{counter(footnote).update(n=>calc.max(0,n - 1))}
+  }
   if has(s("abstract")){
     row([提　　要],size:14pt,weight:"bold",pos:center,above:12pt,below:16pt,sticky:true)
     row(s("abstract"),indent:2em)
@@ -62,7 +62,8 @@
     pagebreak(weak:true)
     row(m("title_en"),font:latin-serif,size:18pt,weight:"bold",pos:center,above:30pt,below:24pt,sticky:true)
     if au.len()>0{
-      row([#au.map(a=>{let n=a.at("name_en",default:"");if has(n){n}else{a.name}}).join(", ")#if second-note{footnote(numbering:"*",m("author_bio_en"))}],font:latin-serif,size:14pt,pos:center,above:18pt,below:26pt,sticky:true)
+      row([#au.map(a=>{let n=a.at("name_en",default:"");if has(n){n}else{a.name}}).join(", ")#if second-note{footnote(numbering:n=>"✽",m("author_bio_en"))}],font:latin-serif,size:14pt,pos:center,above:18pt,below:26pt,sticky:true)
+      if second-note{counter(footnote).update(n=>calc.max(0,n - 1))}
     }
     if has(s("abstract-en")){
       row([Abstract],font:latin-serif,size:14pt,pos:center,above:12pt,below:16pt,sticky:true)
@@ -109,7 +110,49 @@
     if has(s("abstract")) or has(s("abstract-en")) or meta.keywords_list.len()>0{pagebreak(weak:true)}
     s("body")
   }
-  if has(s("appendix")){heading(numbering:none)[附錄];s("appendix")}
+  if has(s("appendix")){{
+      let ap-content=s("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附錄 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附錄])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附錄 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
   if has(s("notes")){s("notes")}
   let entries=s("bib_entries")
   let all=if entries==none{()}else{entries.map(e=>{let copy=e;copy.insert("label",none);copy})}

@@ -2,13 +2,40 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("data-availability","data-availability-blind"), ("ethics","ethics-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
+  let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=number-text(title)).dedup()
+  let alt-line(values)=block(width:100%,above:4pt,align(left,[*Alt text:* #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
+  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+    oni-figure-layout((..p,note:none,footnotes:none))
+    alt-line(meaningful-alt(p.body,p.title))
+    if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+    p.footnotes
+  }
   show: oni-academic-defaults
+  show: oni-figures.with(layout:p=>{
+    if meta.at("document_mode",default:"review-copy")=="anonymous-main" and p.kind==image {
+      p.captions
+      alt-line(meaningful-alt(p.body,p.title))
+      if p.note!=none {block(p.note)}
+      p.footnotes
+    } else {alt-layout(p)}
+  })
   let get(k, default: "") = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let filled(v) = v not in ("", none, [], [ ])
-  let mode = get("document_mode", default: "review-copy")
-  let named = not meta.is_blind and mode in ("review-copy", "title-page")
+  let selected-file=get("document_mode", default: "anonymous-main")
+  let mode=selected-file
+  let named = not meta.is_blind and mode in ("review-copy","title-page","anonymous-main")
   let authors = if named {meta.authors} else {()}
   let affname(u) = if u.at("name_en", default: "") != "" {u.name_en} else {u.at("name", default: "")}
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
@@ -57,15 +84,58 @@
   show footnote.entry: set text(size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
   set footnote.entry(clearance: 12pt, gap: 5pt)
+  show footnote.entry:f=>context {if not query(<visible-hidden-note>).any(m=>m.value==f.note.location()){f}}
+  let source-art(content)={
+
+    show selector(figure.where(kind:image)).or(figure.where(kind:table)):f=>context {
+      let p=oni-parts(f)
+      if p!=none {pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,captions:p.captions,note:p.note,translated:p.translated,footnotes:p.footnotes))<visible-art>])}
+    }
+    show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,captions:[],note:none,translated:none,footnotes:[]))<visible-art>])
+    show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(raw).or(quote).or(line).or(rect):none
+    show footnote:f=>context {pdf.artifact([#metadata(f.location())<visible-hidden-note>])}
+    pdf.artifact(content)
+  }
+  let images-file()={
+    set footnote.entry(separator:none)
+    source-art(("introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
+    context {for (i,x) in query(<visible-art>).filter(m=>m.value.kind==image).enumerate(){if i>0{pagebreak(weak:true)};align(center,x.value.body)}}
+  }
   if mode == "supplement" {
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
     part("supporting-information", "Supporting information")
     part("appendix", "Appendix")
+    if (has("supporting-information") or has("appendix")) and has("bibliography") {
+      heading(numbering: none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)
+    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
+      heading(numbering: none)[References]
+      slot("bib_manual")
+    }
   } else if mode == "figures-file" {
-    part("figures", "Figures")
+    images-file()
   } else if mode == "tables-file" {
-    part("tables", "Tables")
+    set footnote.entry(separator:none)
+    source-art(("introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
+    context {
+      for (i,x) in query(<visible-art>).map(m=>m.value).filter(x=>x.kind==table).enumerate(){
+        if i>0{pagebreak(weak:true)}
+        if x.captions!=[] {block(width:100%,sticky:true,x.captions)}
+        x.body
+        if x.note!=none{block(x.note)}
+        x.footnotes
+      }
+    }
   } else if mode == "legends-file" {
+    set footnote.entry(separator:none)
+    source-art(("introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
+    context {
+      for x in query(<visible-art>).map(m=>m.value).filter(m=>m.kind==image) {
+        x.captions
+        alt-line(meaningful-alt(x.body,x.title))
+        if x.note!=none {block(x.note)}
+      }
+    }
     part("figure-legends", "Figure legends")
   } else {
     if filled(meta.title) {

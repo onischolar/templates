@@ -39,7 +39,8 @@
   let front-slot(k,title,outlined:true) = if has(at(k)) {front-heading(title,at(k),outlined:outlined)}
   let cover-title = upper(meta.title)
   let folio(n) = context align.with(center)(counter(page).display(n))
-  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()})
+  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()},keywords:keys)
+  let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
   show: oni-academic-defaults.with(continued: (p,last) => if p>0 {
     context {
       let f=query(figure.where(kind:table).before(here())).last(default:none)
@@ -79,6 +80,7 @@
       center-lines((upper(meta.title),upper(name)),leading:lead)
       set par(first-line-indent:0pt,leading:lead,spacing:lead)
       abs
+      keyword-note
     },outlined:false)}
     front-slot("ethics_statement",[HUMAN OR ANIMAL SUBJECTS REVIEW],outlined:false)
     if has(get("copyright_year")) {pagebreak(weak:true);align(center+horizon,center-lines(([Copyright #get("copyright_year")],name)))}
@@ -142,6 +144,7 @@
         node
       }
     }
+    if not has(abs) {keyword-note}
     if has(at("bibliography")) {
       front-heading("REFERENCES",{
         set par(first-line-indent:0pt,leading:single,spacing:lead)
@@ -165,5 +168,5 @@
       set page(numbering:none,footer:none,header:none)
       front-heading([CURRICULUM VITAE],at("vita"),outlined:false)
     }
-  }
+  } else {keyword-note}
 }

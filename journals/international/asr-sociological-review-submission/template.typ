@@ -1,13 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let keyword-notice(en,zh,tw)=block(width:100%,above:6pt,text(style:"italic",if meta.at("lang",default:"en-US") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.at("lang_code",default:"en")=="zh"{zh}else{en}))
+  let keyword-values=(meta.keywords_list+meta.keywords_en_list).dedup()
   show: oni-academic-defaults
   let g(k,d:"") = meta.at(k,default:d)
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover")
+  let named = not meta.is_blind and mode in ("title","review-copy","cover","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -40,7 +42,7 @@
   }
   let abstract() = {
     section("Abstract","abstract")
-    if meta.keywords_list.len()>0 { block([#emph[Keywords:] #meta.keywords_list.join("; ")]) }
+    if keyword-values.len()>0 { block([#emph[Keywords:] #keyword-values.join("; ")]) }
   }
   let ident() = {
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
@@ -99,15 +101,15 @@
       [#metadata((index:i,body:it.body))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
     }
   }
-  let endnotes() = context {
+  let endnotes(include-manual:true) = context {
     let entries = query(<submission-endnote>).map(e => e.value)
-    if entries.len()>0 or available("notes") {
-      pagebreak(weak:true)
+    if entries.len()>0 or (include-manual and available("notes")) {
+      if include-manual {pagebreak(weak:true)}
       heading(numbering:none)[NOTES]
       for e in entries {
         block(width:100%,[#metadata(none)#label("submission-endnote-"+str(e.index))#super(str(e.index)) #e.body])
       }
-      if available("notes") {s("notes")}
+      if include-manual and available("notes") {s("notes")}
     }
   }
 
@@ -162,10 +164,10 @@
       pagebreak(weak:true)
       counter(heading).update(0)
       set heading(numbering:"A.1",supplement:[Appendix])
-      show heading.where(level:1): h => block(width:100%,above:24pt,below:15.6pt,sticky:true,context strong([Appendix #counter(heading).display("A")#if has(h.body){[. #h.body]}]))
+      show heading.where(level:1): h => block(width:100%,above:24pt,below:15.6pt,sticky:true,context strong([Appendix #counter(heading).display("A")#if has(h.body) and h.body!=[Appendix]{[. #h.body]}]))
       let material=s("appendix")
       let pieces=if material.has("children"){material.children}else{(material,)}
-      if not pieces.any(x=>x.func()==heading and x.at("depth",default:1)==1) {heading(level:1,[])}
+      if not pieces.any(x=>x.func()==heading and x.at("depth",default:1)==1) {heading(level:1,[Appendix])}
       material
     }
   }
@@ -175,7 +177,7 @@
     first-title()
     if named {
       ident()
-      if meta.keywords_list.len()>0 {block([Keywords: #meta.keywords_list.join("; ")])}
+      if keyword-values.len()>0 {block([Keywords: #keyword-values.join("; ")])}
       private()
     }
   } else if mode=="abstract" {
@@ -183,11 +185,12 @@
   } else if mode=="cover" {
     first-title(t:[Cover letter])
     first-title()
-    if named {ident(); section("Cover letter","cover-letter")}
+    if named {ident(); if available("cover-letter") {s("cover-letter");parbreak()}}
   } else if mode=="supplement" {suppl()}
   else {
     first-title()
     if named { ident(); abstract() }
+    if mode=="manuscript" and (available("abstract") or keyword-values.len()>0) {keyword-notice("Abstract and keywords: Select “Abstract” to export them separately.","摘要和关键词需另交。请选择“独立摘要”导出。","摘要與關鍵詞須另行提交。請選擇「獨立摘要」匯出。")}
     {
       show figure.where(kind:image): mark
       show figure.where(kind:table): mark
@@ -200,5 +203,14 @@
     deferred(image)
     appendix()
     if mode=="review-copy" {section("Supplementary material","supplement")}
+  }
+  if mode not in ("manuscript","review-copy") {endnotes(include-manual:false)}
+  if mode=="supplement" and (available("supplement")){refs()}
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
   }
 }

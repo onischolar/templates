@@ -6,18 +6,21 @@
   let named = not meta.is_blind
   let names = if named { meta.authors.map(a => a.name).join(", ") } else { "" }
   let g(k) = meta.at(k, default: "")
+  let output-mode = meta.at("output_mode", default: "thesis")
+  let title-language = meta.at("title_language", default: "english")
+  let document-kind = meta.at("document_kind", default: "dissertation")
   let translation = g("japanese_title")
-  let translated = translation != "" and "japanese-main-title" not in slots and "reference-thesis" not in slots
-  let kind = if "reference-thesis" in slots { "Reference Thesis" }
-    else if "abridged-edition" in slots { "Doctoral Dissertation (Abridged)" } else { "Doctoral Dissertation" }
-  let ja = if "reference-thesis" in slots { "参考論文" }
-    else if "abridged-edition" in slots { "博士論文（要約）" } else { "博士論文" }
+  let translated = translation != "" and not (title-language == "japanese") and not (document-kind == "reference")
+  let kind = if document-kind == "reference" { "Reference Thesis" }
+    else if document-kind == "abridged" { "Doctoral Dissertation (Abridged)" } else { "Doctoral Dissertation" }
+  let ja = if document-kind == "reference" { "参考論文" }
+    else if document-kind == "abridged" { "博士論文（要約）" } else { "博士論文" }
   let ja-text(c) = oni-passage("ja", c)
   let next() = pagebreak(weak: true)
   let volume = g("volume_label")
   let heading-page(t, c) = { next(); heading(numbering: none)[#t]; c }
-  let name-text = if "japanese-main-title" in slots { ja-text(names) } else { text(names) }
-  let title-text = if "japanese-main-title" in slots { ja-text(meta.title) } else { text(meta.title) }
+  let name-text = if title-language == "japanese" { ja-text(names) } else { text(names) }
+  let title-text = if title-language == "japanese" { ja-text(meta.title) } else { text(meta.title) }
   set document(title: meta.title, author: if named { meta.authors.map(a => a.name) } else { () })
   set page(paper: "a4", margin: 30mm, numbering: none, number-align: center + bottom)
   set text(font: latin-serif + zh-serif, lang: meta.lang_code, size: 10pt, top-edge: 1em, bottom-edge: 0pt)
@@ -26,7 +29,7 @@
   show figure.caption: set text(size: 9pt)
   show footnote.entry: set text(size: 8pt)
   set footnote.entry(gap: 8pt)
-  if "abstract-document" in slots {
+  if output-mode == "abstract" {
     // The 2026A GPEAK abstract is a separate document: its prose is that document's body.
     set text(lang: "en")
     align(center, {
@@ -38,11 +41,11 @@
       v(64mm)
     })
     slots.body
-  } else if "spine-only" in slots {
+  } else if output-mode == "spine" {
     let vertical(c) = stack(dir: ttb, spacing: 2pt, ..c.clusters().map(x => ja-text(x)))
     align(center, {
       v(1fr)
-      if "japanese-main-title" in slots { vertical(meta.title) }
+      if title-language == "japanese" { vertical(meta.title) }
       else {
         let latin = rotate(90deg, reflow: true, block(width: 116mm, meta.title))
         if translated {
@@ -52,13 +55,13 @@
       }
       v(1fr)
       if named and names != "" {
-        if "japanese-main-title" in slots { vertical(names) }
+        if title-language == "japanese" { vertical(names) }
         else { rotate(90deg, reflow: true, block(width: 37mm, name-text)) }
       }
       if volume != "" { v(8pt); block(volume) }
       v(8pt)
     })
-  } else if "print-cover" in slots {
+  } else if output-mode == "cover" {
     align(center, {
       v(35mm)
       block(text(size: 16pt, kind))

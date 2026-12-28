@@ -72,6 +72,7 @@
     })
   }
   if named and typ!="standard" and has(s("contribution")){front([STATEMENT OF CONTRIBUTION],s("contribution"))}
+  if named and typ=="standard" and has(s("contribution")){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",[The separate Statement of Contribution is not included in the standard thesis format. Select the publication or creative thesis format where applicable.]))}
   if named and (has(s("acknowledgements")) or m("rtp")=="yes"){
     front([ACKNOWLEDGEMENTS],{
       s("acknowledgements")

@@ -45,7 +45,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "Enter only actual CRediT contributions."
+      "description": "Enter only CRediT contributions."
     },
     "funding": {
       "type": "string",
@@ -81,7 +81,7 @@
         "zh": "AI使用声明",
         "en": "AI use declaration"
       },
-      "description": "Enter the actual purpose, tools, and aspects of the work affected."
+      "description": "Enter the purpose, tools, and aspects of the work affected."
     },
     "short_title": {
       "type": "string",
@@ -89,6 +89,30 @@
         "zh": "短标题",
         "en": "Running title"
       }
+    },
+    "anonymous_conflicts": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据声明",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "匿名稿的数据来源和获取条件，不含作者识别信息。",
+        "en": "Data access and availability without author-identifying details."
+      },
+      "default": ""
     }
   },
   "review": {
@@ -98,7 +122,9 @@
       "author_contributions",
       "funding",
       "ethics",
-      "ai_use"
+      "ai_use",
+      "conflicts",
+      "data_availability"
     ],
     "privateSlots": [
       "acknowledgements"

@@ -1,0 +1,122 @@
+{
+  "id": "journal-of-consumer-affairs-submission",
+  "name": {
+    "zh": "消费者事务杂志投稿稿",
+    "en": "Journal of Consumer Affairs Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Consumer Affairs 的匿名研究论文投稿及独立题名页。",
+    "en": "For Journal of Consumer Affairs anonymous research manuscripts and a separate named title page."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Consumer Affairs Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17456606/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图表原件",
+          "en": "Separate figures and tables"
+        }
+      },
+      "description": {
+        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
+        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": "The main submission requires continuous line numbering."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "original",
+      "options": [
+        "original",
+        "trends",
+        "commentary"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Original article"
+        },
+        "trends": {
+          "zh": "趋势与应用",
+          "en": "Trends and Applications"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        }
+      },
+      "description": "All abstracts use up to 150 words; Trends and Applications up to 3,500 words; Commentary up to 2,500."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "contact-details",
+    "author-titles",
+    "summer-contact",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-titles",
+      "summer-contact",
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  },
+  "class": "article"
+}

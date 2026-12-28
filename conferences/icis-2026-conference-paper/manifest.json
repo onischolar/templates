@@ -1,18 +1,18 @@
 {
   "id": "icis-2026-conference-paper",
   "name": {
-    "zh": "ICIS 2026 会议论文",
-    "en": "ICIS 2026 Conference Paper"
+    "zh": "AIS 信息系统会议论文（ICIS／PACIS／AMCIS）",
+    "en": "AIS Conference Paper (ICIS / PACIS / AMCIS)"
   },
   "description": {
-    "zh": "适用于 ICIS 2026 会议论文的匿名初次投稿与署名定稿。",
-    "en": "For anonymous initial submissions and named camera-ready papers for ICIS 2026."
+    "zh": "适用于 ICIS、PACIS、AMCIS 采用 Georgia 单栏版式的初次投稿、定稿与在线摘要。",
+    "en": "For the Georgia single-column initial, camera-ready, and online abstract formats of ICIS, PACIS and AMCIS."
   },
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "apa",
   "reference": {
-    "label": "ICIS 2026 official initial submission and camera-ready revision templates",
+    "label": "ICIS 2026 official initial/revision templates and checklist",
     "url": "https://icis2026.aisconferences.org/submissions/paper-templates-pcs-guide-for-authors/"
   },
   "params": {
@@ -32,7 +32,9 @@
       "options": [
         "Completed Research Paper",
         "Short Paper",
-        "Teaching Case"
+        "Teaching Case",
+        "Full Paper",
+        "Emergent Research Forum Paper"
       ],
       "label": {
         "zh": "论文类型",
@@ -50,8 +52,98 @@
         "Teaching Case": {
           "en": "Teaching Case",
           "zh": "教学案例"
+        },
+        "Full Paper": {
+          "zh": "完整研究论文（AMCIS）",
+          "en": "Full Paper (AMCIS)"
+        },
+        "Emergent Research Forum Paper": {
+          "zh": "新兴研究论坛论文",
+          "en": "Emergent Research Forum Paper"
         }
+      },
+      "description": "ICIS/PACIS: 16-page completed or 8-page short. AMCIS: 10-page full or 5-page ERF. All inclusive."
+    },
+    "conference": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "会议",
+        "en": "Conference"
+      },
+      "default": "icis-2026",
+      "options": [
+        "icis-2026",
+        "pacis-2027",
+        "amcis-2026",
+        "custom"
+      ],
+      "optionLabels": {
+        "icis-2026": {
+          "zh": "ICIS 2026",
+          "en": "ICIS 2026"
+        },
+        "pacis-2027": {
+          "zh": "PACIS 2027",
+          "en": "PACIS 2027"
+        },
+        "amcis-2026": {
+          "zh": "AMCIS 2026",
+          "en": "AMCIS 2026"
+        },
+        "custom": {
+          "zh": "其他届次",
+          "en": "Other edition"
+        }
+      },
+      "description": {
+        "zh": "选择对应会议的官方届次预设；其他届次可在页脚信息填写完整文字。",
+        "en": "Select an official meeting edition, or supply the exact footer text for another edition."
       }
+    },
+    "conference_footer": {
+      "type": "string",
+      "label": {
+        "zh": "会议页脚",
+        "en": "Conference footer"
+      },
+      "description": {
+        "zh": "完整会议名、地点和年份，例如 Pacific-Asia Conference on Information Systems, Auckland 2027。",
+        "en": "Full meeting name, location and year, e.g. Pacific-Asia Conference on Information Systems, Auckland 2027."
+      },
+      "setup": false
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export content"
+      },
+      "default": "camera-ready",
+      "options": [
+        "initial",
+        "camera-ready",
+        "online-abstract"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初次投稿",
+          "en": "Initial paper"
+        },
+        "camera-ready": {
+          "zh": "定稿／完整核对稿",
+          "en": "Camera-ready / complete proof"
+        },
+        "online-abstract": {
+          "zh": "在线摘要及关键词",
+          "en": "Online abstract and keywords"
+        }
+      },
+      "description": {
+        "zh": "初稿摘要与关键词另填 PCS。匿名开关只控制作者身份，不改变导出内容。",
+        "en": "Initial abstract and keywords go into PCS separately. The anonymity switch controls author identity only."
+      },
+      "setup": true
     }
   },
   "review": {
@@ -60,8 +152,6 @@
       "funding",
       "author-contributions",
       "conflict-of-interest",
-      "abstract",
-      "abstract-en",
       "impact-statement",
       "impact_statement",
       "biography",
@@ -70,10 +160,6 @@
       "disclosure"
     ],
     "privateFields": [
-      "keywords",
-      "keywords_list",
-      "keywords_en",
-      "keywords_en_list",
       "impact_statement",
       "sponsors"
     ]

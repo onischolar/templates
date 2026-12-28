@@ -77,6 +77,32 @@
   if refs{
     if working{pagebreak(weak:true)}
     head(heading-text([References],[參考文獻]))
-    if has("bibliography"){render-bib(slots.bibliography,size:12pt,leading:2pt,entry-spacing:4pt)}
+    if (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0){render-bib(slots.bibliography,size:12pt,leading:2pt,entry-spacing:4pt)}
+  }
+  if mode in ("statement",) and slots.at("abstract", default: none) not in (none, "", [], [ ], ()) {
+    let lang = meta.at("lang", default: "en-GB")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "此匯出件不包含摘要，提交前請切換至「合併備稿」查看並依申請規定處理。" }
+      else if code == "zh" { "此导出件不包含摘要，提交前请切换至“合併備稿”查看并按申请规定处理。" }
+      else if code == "ja" { "この出力には要約が含まれていません。提出前に「Combined working draft」へ切り替えて確認してください。" }
+      else if code == "fr" { "Résumé ne figure pas dans cet export — choisissez Combined working draft pour le vérifier avant soumission." }
+      else { "Abstract not included in this export — choose Combined working draft to review it before submission." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,breakable:true,text(weight:"bold",notice))
+  }
+  let omitted(msg, cn, tw, ja, fr) = {
+    let lang = meta.at("lang", default: "en")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+      else if code == "zh" { cn }
+      else if code == "ja" { ja }
+      else if code == "fr" { fr }
+      else { msg }
+    block(width: 100%, above: 5pt, below: 3pt, inset: 5pt, stroke: .5pt, text(notice))
+  }
+  if mode in ("statement", "impact",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+    omitted("References are submitted separately. Select “References” in the export options to create the reference list.", "参考文献需另交，请在导出选项中选择“参考文献”生成文献表。", "參考文獻須另行提交，請在匯出選項中選擇「參考文獻」產生文獻表。", "参考文献は別途提出します。出力設定で「References」を選択してください。", "Les références sont à fournir séparément. Sélectionnez « References » dans les options d’export pour créer la liste.")
+  }
+  if mode in ("statement",) and (has("impact")) {
+    omitted("This section is submitted separately. Select “Pathways to Impact” in the export options to create it.", "此部分需另交，请在导出选项中选择“影响路径”生成。", "此部分須另行提交，請在匯出選項中選擇「影響路徑」產生。", "この部分は別途提出します。出力設定で「Pathways to Impact」を選択してください。", "Cette section est à fournir séparément. Sélectionnez « Pathways to Impact » dans les options d’export.")
   }
 }

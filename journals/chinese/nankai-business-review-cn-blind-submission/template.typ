@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   let keep-label(source,h) = {
     let tag=if source==none{none}else{source.at("label",default:none)}
     if tag==none{h}else{[#h#tag]}
@@ -70,6 +106,7 @@
     mid(meta.title,z:16pt,w:"bold")
     if p.len()>0 {names()}
     if s("abstract")!=[]{line([摘要：],s("abstract"))}
+    if s("case-contribution")!=[]{line([案例研究贡献说明：],[此栏须单独提交，请在稿件设置中选择「案例研究贡献说明」导出。])}
     if meta.keywords_list.len()>0{line([关键词：],meta.keywords_list.join("；"))}
     let body=s("body")
     for x in body.at("children",default:(body,)){
@@ -109,6 +146,6 @@
     if g("title_en")!=""{mid(g("title_en"),f:latin-serif,z:14pt,w:"bold")}
     if s("abstract-en")!=[]{line([Abstract: ],s("abstract-en"),f:latin-serif)}
     if meta.keywords_en_list.len()>0{line([Keywords: ],meta.keywords_en_list.join("; "),f:latin-serif)}
-    if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
+    if s("appendix")!=[]{render-appendix(s("appendix"))}
   }
 }

@@ -20,9 +20,10 @@
     }
   }
   let bib(label, size, lead) = {
-    if has(s("bibliography")) {
+    if has(s("bibliography")) or has(s("bib_manual")) {
       heading(numbering:none,outlined:false,level:1,label)
-      render-bib(s("bibliography"),size:size,leading:lead,entry-spacing:lead,hanging-indent:12pt)
+      if has(s("bibliography")){render-bib(s("bibliography"),size:size,leading:lead,entry-spacing:lead,hanging-indent:12pt)}
+      else{s("bib_manual")}
     }
   }
   let contact() = {
@@ -31,13 +32,15 @@
       if has(val) { block(width:100%,val) }
       if has(s("contact-details")) { s("contact-details");parbreak() }
       for x in a {
-        if has(x.at("email", default:"")) {
-          block(width:100%,x.email)
+        let address=x.at("address",default:"")
+        if has(address) and not units(x).any(u=>address in (u.name,u.at("name_en",default:""))){block(width:100%,[#x.name: #address])}
+        if has(x.at("email",default:"")) or x.at("corresponding",default:false){
+          block(width:100%,[#if x.at("corresponding",default:false){[Corresponding author: ]}#x.name#if has(x.at("email",default:"")){[, #x.email]}])
         }
       }
     }
   }
-  let letter = g("paper",d:"letter")=="letter"
+  let part=g("document_part",d:"complete")
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:center)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(leading:15.6pt,spacing:15.6pt,first-line-indent:0pt,justify:false)
@@ -65,6 +68,7 @@
   show footnote.entry: set text(size:8pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:2pt)
 
+  if part=="supplement"{heading(numbering:none)[Supplementary material]}
   if has(meta.title){block(width:100%,below:12pt,text(size:12pt,weight:"bold",meta.title))}
   if a.len()>0{
     block(width:100%,below:8pt,a.map(x=>x.name).join(", "))
@@ -72,24 +76,71 @@
   }
   if not meta.is_blind {contact()}
 
-  sec("abstract",[Abstract])
-  if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
-  s("body")
-  if not meta.is_blind {
-    sec("acknowledgements",[Acknowledgements])
-    sec("author-contributions",[Author contributions])
-  }
-  let declarations=(("ethics",[Ethical considerations]),("consent",[Consent to participate]),("consent-publication",[Consent for publication]),("conflicts",[Declaration of conflicting interest]),("funding",[Funding statement]),("data-availability",[Data availability]))
-  if declarations.any(x=>has(s(x.at(0))) and (not meta.is_blind or x.at(0)!="funding")) {
-    heading(level:1,numbering:none,outlined:false)[Statements and Declarations]
-    for (k,label) in declarations {
-      if has(s(k)) and (not meta.is_blind or k!="funding") {
-        heading(level:2,numbering:none,outlined:false,label)
-        s(k)
+  if part!="supplement"{
+    sec("abstract",[Abstract])
+    if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
+    if has(s("abstract-other")){
+      let lang=g("translated_abstract_language",d:"zh")
+      let lbl=if lang=="zh"{[摘要]}else if lang=="fr"{[Résumé]}else if lang=="de"{[Zusammenfassung]}else{[Resumen]}
+      if lang=="zh" {
+        heading(numbering:none,text(font:zh-serif,lang:"zh",lbl))
+        text(font:zh-serif,lang:"zh",s("abstract-other"))
+      }else{
+        heading(numbering:none,text(lang:lang,lbl))
+        text(lang:lang,s("abstract-other"))
       }
     }
+    s("body")
+    if not meta.is_blind {
+      sec("acknowledgements",[Acknowledgements])
+      sec("author-contributions",[Author contributions])
+    }
+    let declarations=(("ethics",[Ethical considerations]),("consent",[Consent to participate]),("consent-publication",[Consent for publication]),("conflicts",[Declaration of conflicting interest]),("funding",[Funding statement]),("data-availability",[Data availability]))
+    if not meta.is_blind {
+      heading(level:1,numbering:none,outlined:false)[Statements and Declarations]
+      for (k,label) in declarations {
+        heading(level:2,numbering:none,outlined:false,label)
+        if has(s(k)){s(k)}else{[Not applicable]}
+      }
+    } else {
+      let items=(("anonymous-ethics",[Ethical considerations]),("anonymous-consent",[Consent to participate]),("anonymous-consent-publication",[Consent for publication]),("anonymous-data-availability",[Data availability]),("anonymous-ai-declaration",[AI use declaration]))
+      if items.any(x=>has(s(x.first()))) {
+        heading(level:1,numbering:none,outlined:false)[Statements and Declarations]
+        for (key,label) in items {if has(s(key)){sec(key,label)}}
+      }
+    }
+    bib([References],12pt,15.6pt)
+    if has(s("appendix")){
+      let ap=s("appendix")
+      let nodes=ap.fields().at("children",default:(ap,))
+      let starts=range(nodes.len()).filter(i=>nodes.at(i).func()==heading and nodes.at(i).at("depth",default:1)==1)
+      counter(heading).update(0)
+      for i in range(calc.max(1,starts.len())){
+        let letter=numbering("A",i+1)
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        {
+          set heading(supplement:[Appendix],numbering:(..ns)=>if ns.pos().len()==1{letter}else{numbering("A.1",i+1,..ns.pos().slice(1))})
+          show heading.where(level:1):h=>block(width:100%,sticky:true,above:14pt,below:8pt,strong([Appendix #letter. #if h.body!=[Appendix]{h.body}]))
+          show figure.where(kind:image):set figure(numbering:n=>[#letter#n])
+          show figure.where(kind:table):set figure(numbering:n=>[#letter#n])
+          set math.equation(numbering:n=>[(#letter#n)])
+          if starts.len()==0{heading(level:1,[Appendix])}
+          nodes.slice(if i==0{0}else{starts.at(i)},starts.at(i+1,default:nodes.len())).join()
+        }
+      }
+    }
+    if not meta.is_blind {
+      for x in a.filter(x=>has(x.at("note",default:""))){block(width:100%,[#x.name: #x.note])}
+    }
+    if part=="complete"{sec("supplementary",[Supplementary material])}
+    else if has(s("supplementary")){
+      block(width:100%,text(style:"italic",[Supplementary material: use Document output → Supplementary material to export separately.]))
+    }
+  }else if has(s("supplementary")){
+    set heading(numbering:none)
+    s("supplementary")
+    bib([References],12pt,15.6pt)
   }
-  bib([References],12pt,15.6pt)
-  sec("appendix",[Appendix])
-  sec("supplementary",[Supplementary material])
 }

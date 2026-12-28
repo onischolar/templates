@@ -29,7 +29,9 @@
  let roman=state("ull-roman",true)
  let g=15.6pt
  let w=450pt
- set document(title:title,author:names,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:names,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:(left:90pt,right:72pt,top:72pt,bottom:72pt),numbering:none,header:none,footer:none)
  set text(font:latin-serif,lang:"en",region:"US",size:12pt,fill:black,hyphenate:false,top-edge:1em,bottom-edge:0pt)
  set par(first-line-indent:(amount:36pt,all:true),leading:g,spacing:g,justify:false)
@@ -92,6 +94,7 @@
  set page(numbering:"i",footer:folio("i"),footer-descent:18pt)
  counter(page).update(3)
  head([Abstract]);if has("abstract-en"){s("abstract-en")}else{s("abstract")}
+ keyword-note
  for (k,h) in (("dedication",[Dedication]),("epigraph",[Epigraph])){
    if not blind and m(k)!=""{
      flip()

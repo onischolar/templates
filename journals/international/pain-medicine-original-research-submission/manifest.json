@@ -1,0 +1,182 @@
+{
+  "id": "pain-medicine-original-research-submission",
+  "name": {
+    "zh": "《疼痛医学》原创研究投稿稿",
+    "en": "Pain Medicine Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于美国疼痛医学学会 Pain Medicine 的原创研究初投稿。",
+    "en": "Original research initial submission manuscript for the American Academy of Pain Medicine journal Pain Medicine."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pain-medicine-original-research-submission/citation.csl",
+  "reference": {
+    "label": "Pain Medicine Instructions to Authors",
+    "url": "https://academic.oup.com/painmedicine/pages/General_Instructions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "初投可含图表；独立补材稿用于独立编号，录用后图表源文件另交。",
+        "en": "Initial submission may include figures and tables. Export supplementary material separately; supply editable artwork after acceptance."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "cover-letter",
+        "figures-file",
+        "supplement",
+        "infographic-file"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "infographic-file": {
+          "zh": "独立信息图",
+          "en": "Separate infographic"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "如 +1 555 0100。",
+        "en": "Telephone, e.g. +1 555 0100."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序以分号隔开，如 MD; PhD。",
+        "en": "Separate academic degrees by semicolon in author order, e.g. MD; PhD."
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过6个单词。",
+        "en": "Running title, no more than six words."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-subjects",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "results",
+    "body",
+    "discussion",
+    "clinical-significance",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "correspondence",
+    "bibliography",
+    "tables",
+    "table-legends",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "infographic",
+    "cover-letter"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter",
+      "competing-interests",
+      "consent",
+      "data-availability",
+      "ethics"
+    ]
+  }
+}

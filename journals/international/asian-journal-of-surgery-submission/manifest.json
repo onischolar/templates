@@ -1,0 +1,200 @@
+{
+  "id": "asian-journal-of-surgery-submission",
+  "name": {
+    "zh": "亚洲外科杂志投稿论文",
+    "en": "Asian Journal of Surgery Submission"
+  },
+  "description": {
+    "zh": "适用于亚洲外科杂志英文投稿，支持匿名投稿、独立题名页、图件和补充材料。",
+    "en": "For English-language submissions to Asian Journal of Surgery, with anonymous manuscript, title page, figure and supplementary material exports."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Asian Journal of Surgery Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/asian-journal-of-surgery/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asian-journal-of-surgery-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address of the corresponding author."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author’s fax number."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the article category; abstract requirements differ by category.",
+      "options": [
+        "original",
+        "review",
+        "case",
+        "letter",
+        "technical",
+        "video"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case Report"
+        },
+        "letter": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        },
+        "technical": {
+          "zh": "技术短文",
+          "en": "Technical Note"
+        },
+        "video": {
+          "zh": "视频短文",
+          "en": "Video Vignette"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": "Clinical trial registry and registration number, e.g. NCT01234567."
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名知情同意",
+        "en": "Anonymous consent"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "declaration",
+    "data-availability",
+    "consent",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "declaration",
+      "data-availability",
+      "consent"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "internet-and-higher-education-submission",
+  "name": {
+    "zh": "《互联网与高等教育》投稿稿",
+    "en": "The Internet and Higher Education Manuscript"
+  },
+  "description": {
+    "zh": "适用于《互联网与高等教育》匿名研究稿、具名题页、研究亮点、图件和补材。",
+    "en": "For The Internet and Higher Education research submissions, title page, highlights, artwork and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/internet-and-higher-education-submission/style.csl",
+  "reference": {
+    "label": "The Internet and Higher Education Author Guidelines",
+    "url": "https://www.sciencedirect.com/journal/the-internet-and-higher-education/publish/guide-for-authors?via=ihub"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "highlights",
+        "figures",
+        "supplement",
+        "conflicts"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "review copy"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "conflicts": {
+          "zh": "利益声明",
+          "en": "Declaration of competing interests"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "figures",
+    "tables",
+    "supplement",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "ai-declaration",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "data-availability"
+    ]
+  }
+}

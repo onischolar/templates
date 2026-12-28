@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "anesthesiology",
   "reference": {
-    "label": "Anesthesiology Instructions for Authors (updated March 3, 2025, pp. 17–20)",
+    "label": "Anesthesiology Instructions for Authors",
     "url": "https://journals.lww.com/anesthesiology/Documents/AnesthesiologyInstructionsForAuthors.pdf"
   },
   "params": {
@@ -119,7 +119,7 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Put all separate tables in Tables for matching numbering. Main manuscript keeps figure legends; upload original figures separately.",
+      "description": "For independently numbered references, create a separate supplement manuscript with only its own content and references.",
       "setup": true,
       "options": [
         "manuscript",
@@ -172,7 +172,9 @@
     "body",
     "discussion",
     "ethics",
+    "ethics-blind",
     "data-availability",
+    "data-availability-blind",
     "author-contributions",
     "bibliography",
     "figure-legends",
@@ -184,6 +186,13 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "ethics",
+      "author-contributions",
+      "competing-interests",
+      "funding"
     ]
   },
   "requires": "0.18.4"

@@ -194,14 +194,18 @@
   context if query(heading.where(outlined: true)).len() > 0 {
     front-title([SUMÁRIO])
     set par(first-line-indent: 0pt, justify: false, leading: 5pt, spacing: 5pt)
+    let styl(h, c) = if h.depth == 1 { strong(if h.numbering == none { c } else { upper(c) }) } else if h.depth == 2 { strong(c) } else if h.depth == 3 { emph(c) } else { c }
+    let numbered = query(heading.where(outlined: true)).filter(h => h.numbering != none and not (h.depth == 1 and h.supplement in ([APÊNDICE], [ANEXO])))
+    let widths = numbered.map(h => measure(styl(h, numbering(h.numbering, ..counter(heading).at(h.location())))).width)
+    let prefix-width = if widths.len() > 0 { calc.max(..widths) } else { 0pt }
     show outline.entry: e => {
       let h = e.element
-      let styl(c) = if h.depth == 1 { strong(if h.numbering == none { c } else { upper(c) }) } else if h.depth == 2 { strong(c) } else if h.depth == 3 { emph(c) } else { c }
-      let pg = str(h.location().page() - 1)
-      let prefix = if h.depth == 1 and h.supplement in ([APÊNDICE], [ANEXO]) { [#h.supplement #e.prefix() –] } else { e.prefix() }
-      link(h.location(), e.indented(prefix, [#styl(e.body()) #box(width: 1fr, e.fill) #pg]))
+      let appendix = h.depth == 1 and h.supplement in ([APÊNDICE], [ANEXO])
+      let prefix = if h.numbering != none and not appendix { styl(h, e.prefix()) } else { [] }
+      let title = if appendix { styl(h, [#upper(h.supplement) #e.prefix() – #e.body()]) } else { styl(h, e.body()) }
+      link(h.location(), grid(columns: (prefix-width, 1fr), column-gutter: 3pt, align: left + top, prefix, [#title #box(width: 1fr, e.fill) #str(h.location().page() - 1)]))
     }
-    outline(title: none, depth: 5, indent: 1em)
+    outline(title: none, depth: 5, indent: 0pt)
     next()
   }
   // Digital format is continuous, starting with actual counted title page.

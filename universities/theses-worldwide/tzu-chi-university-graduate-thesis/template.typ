@@ -78,8 +78,15 @@
     if not meta.is_blind and valid(s("acknowledgements")){
       title-page(if en{[Acknowledgements]}else{[致謝辭]},s("acknowledgements"))
     }
-    let zh-ab=if en{s("abstract-zh")}else{s("abstract")}
-    let en-ab=if en{s("abstract")}else{s("abstract-en")}
+    let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zh-ab=if en{s("abstract-zh")}else{merge-primary("abstract-zh")}
+    let en-ab=if en{merge-primary("abstract-en")}else{s("abstract-en")}
     if valid(zh-ab){
       title-page([論文提要],{
         zh-ab

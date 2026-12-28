@@ -22,6 +22,7 @@
   let mode=if deg=="master-mixed"{tr("MOD PENYELIDIKAN DAN KERJA KURSUS","RESEARCH AND COURSEWORK MODE")}else if deg=="master-coursework"{tr("MOD KERJA KURSUS","COURSEWORK MODE")}else{tr("MOD PENYELIDIKAN","RESEARCH MODE")}
   let chapter=tr("BAB","CHAPTER")
   let app=tr("Lampiran","Appendix")
+  let bare-app=[#app#metadata("oni-bare-appendix")]
   let next()=pagebreak(weak:true)
   set document(title:meta.title,author:if has(candidate){(candidate,)}else{()})
   set text(font:font,size:fs,lang:if ms{"ms"}else{"en"},region:"MY",top-edge:fs,bottom-edge:0pt,fill:black)
@@ -170,13 +171,14 @@
       heading(level:1,numbering:none,if malay{[ABSTRAK]}else{[ABSTRACT]})
     }else{front-h(if malay{[ABSTRAK]}else{[ABSTRACT]})}
     c
+    if not malay and not ms and has(s("abstract")) and has(s("abstract-en")){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",tr([Abstrak bahasa Inggeris sudah menggunakan medan Abstrak utama. Gabungkan kedua-dua teks.],[The English abstract already uses the primary Abstract field. Combine both texts into one abstract.])))}
     next()
   }
   abstract(if ms{s("abstract")}else{s("abstract-ms")},true)
-  abstract(if ms{s("abstract-en")}else{s("abstract")},false)
+  abstract(if ms or not has(s("abstract")){s("abstract-en")}else{s("abstract")},false)
   let outline-style(e,gap)=link(e.element.location(),block(width:100%,above:0pt,below:gap,inset:(left:(e.level - 1)*8mm),{
     set par(first-line-indent:0pt,leading:single,spacing:single,justify:false)
-    let title=if e.element.func()==heading and e.body() in ([PERAKUAN KEASLIAN PENULISAN],[DECLARATION OF ORIGINAL WORK]){tr([PERAKUAN],[RECOGNITION])}
+    let title=if e.element.func()==heading and e.element.body==bare-app{[]}else if e.element.func()==heading and e.body() in ([PERAKUAN KEASLIAN PENULISAN],[DECLARATION OF ORIGINAL WORK]){tr([PERAKUAN],[RECOGNITION])}
     else if e.element.func()==heading and e.body().at("children",default:()).len()>0 and e.element.body==[BORANG PENGESAHAN PENYERAHAN TESIS/DISERTASI/LAPORAN KERTAS PROJEK \
       DECLARATION OF THESIS/DISSERTATION/PROJECT PAPER FORM]{tr([PENGESAHAN PENYERAHAN],[DECLARATION])}
     else if e.element.func()==heading and e.level==1 and e.element.numbering!=none{strong(upper(e.body()))}
@@ -217,7 +219,7 @@
     set par(first-line-indent:0pt,leading:single,spacing:single,justify:false)
     for (i,m) in query(metadata.where(value:"upsi-appendix-heading")).enumerate(){
       let h=query(heading.where(level:1).after(m.location())).first()
-      link(h.location(),block(width:100%,[#numbering("A",i+1) #h.body]))
+      link(h.location(),block(width:100%,[#numbering("A",i+1) #if h.body!=bare-app{h.body}]))
     }
     next()
   }
@@ -320,7 +322,7 @@
     counter(heading).update(0)
     set heading(numbering:(..ns)=>if ns.pos().len()==1{[#app #numbering("A",ns.pos().first())]}else{numbering("A.1",..ns.pos())},supplement:app)
     show heading.where(level:1):set block(above:0pt,below:single,sticky:true)
-    show heading.where(level:1):h=>block(width:100%,sticky:true,align(center,context [#counter(heading).display(h.numbering) #h.body]))
+    show heading.where(level:1):h=>block(width:100%,sticky:true,align(center,context [#counter(heading).display(h.numbering) #if h.body!=bare-app{h.body}]))
     set par(leading:single,spacing:single,first-line-indent:0pt,justify:true)
     set figure(numbering:n=>[#numbering("A",counter(heading).get().first()).#n])
     set math.equation(numbering:n=>[(#numbering("A",counter(heading).get().first()).#n)])
@@ -332,7 +334,7 @@
       set page(numbering:(..ns)=>[#numbering("A",i+1)#ns.pos().first()],number-align:top+right,footer:[],header:context align(right,[#numbering("A",i+1)#counter(page).display("1")]))
       appendix-marker
       pre.join()
-      if h!=none{h}else{heading(level:1,[]) }
+      if h!=none{h}else{heading(level:1,bare-app) }
       b.join()
     }
   }

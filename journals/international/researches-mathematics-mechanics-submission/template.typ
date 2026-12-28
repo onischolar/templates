@@ -1,6 +1,22 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let meta = {
+    let out = meta
+    if meta.is_blind {
+      for (key, safe) in (("conflict_of_interest","anonymous_conflict_of_interest"),) { out.insert(key, meta.at(safe, default: "")) }
+    }
+    out
+  }
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("conflict-of-interest", "conflict-of-interest-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
   show: oni-academic-defaults
   show: oni-figures
   let p(k,default:"")=meta.at(k,default:default)
@@ -46,9 +62,10 @@
     if has(content){[#strong(title-label) #content]}
     if has(keys){parbreak();[#emph(keyword-label) #keys]}
   }
-  if has(s("abstract")) or meta.keywords_list.len()>0{
+  let main-summary=if has(s("abstract")){s("abstract")}else{s(if uk{"abstract-uk"}else{"abstract-en"})}
+  if has(main-summary) or meta.keywords_list.len()>0{
     block(width:100%,below:8pt,{
-      abstract-body(s("abstract"),tr([Анотація.],[Abstract.]),"",tr([Ключові слова:],[Keywords:]),if uk{"uk"}else{"en"})
+      abstract-body(main-summary,tr([Анотація.],[Abstract.]),"",tr([Ключові слова:],[Keywords:]),if uk{"uk"}else{"en"})
     })
   }
   if has(p("msc")){line([#emph[MSC:] #p("msc")])}
@@ -118,5 +135,8 @@
     counter(heading).update(0)
     set heading(numbering:if uk{"A.1"}else{none},supplement:tr([Додаток],[Appendix]))
     s("appendix")
+  }
+  if has(s("abstract")) and has(s(if uk{"abstract-uk"}else{"abstract-en"})) and s("abstract")!=s(if uk{"abstract-uk"}else{"abstract-en"}) {
+    block(width:100%,text(style:"italic",if uk{"Заповнено два поля анотації однією мовою. У цьому документі використано основну анотацію; очистіть її, щоб використати іншу."}else{"Two English abstract fields contain text. The main abstract is used; clear it to use the other version."}))
   }
 }

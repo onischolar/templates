@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("data-availability", "data-availability-blind"), ("ethics", "ethics-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
   let mode = meta.at("document_mode", default: "review-copy")
   let authors = if meta.is_blind { () } else { meta.authors }
@@ -41,7 +56,7 @@
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: bottom + center)
   set text(font: latin-serif, size: 12pt, lang: "en", region: "US", top-edge: 1em, bottom-edge: 0pt)
-  set par(first-line-indent: (amount: 0pt, all: false), justify: false, leading: 12pt, spacing: 12pt)
+  set par(first-line-indent: (amount: 0pt, all: false), justify: false, leading: 15.6pt, spacing: 15.6pt)
   set heading(numbering: none)
   show heading: set block(sticky: true, above: 12pt, below: 6pt)
   show heading: set text(size: 12pt, weight: "bold")
@@ -52,13 +67,47 @@
   show figure.caption: set par(first-line-indent: 0pt)
   set table(inset: (x: 2pt, y: 3pt))
   show table: set text(size: 10.5pt)
-  show table: set par(leading: 10.5pt, first-line-indent: 0pt)
+  show table: set par(leading: 15.6pt, first-line-indent: 0pt)
   set math.equation(numbering: "(1)")
   show figure.where(kind: image): f => f
   show regex("[!-~]{56,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
   if mode == "supplement" {
-    if meta.title != "" { block(below: 12pt, text(size: 15pt, weight: "bold", meta.title)) }
-    show-part("appendix", [Supplementary Appendix])
+    set text(font: ("Arial",) + latin-sans, size: 10pt)
+    set par(leading: 2pt, spacing: 4pt)
+    show heading: set text(size: 12pt, weight: "bold")
+    show heading.where(level: 2): set text(size: 10pt, weight: "bold")
+    show heading.where(level: 3): set text(size: 10pt, weight: "bold", style: "normal")
+    show table: set text(size: 10pt)
+    show table: set par(leading: 2pt)
+    show figure.where(kind: image): set figure(supplement: [eFigure], numbering: "1")
+    show figure.where(kind: table): set figure(supplement: [eTable], numbering: "1")
+    show figure.caption: set text(size: 12pt, weight: "bold")
+    show footnote.entry: set text(size: 8pt)
+    if meta.title != "" { block(below: 12pt, text(size: 12pt, weight: "bold", meta.title)) }
+    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+      outline(title: [Supplement Contents], depth: 2)
+      context {
+        if query(figure.where(kind: image)).len() > 0 {
+          outline(title: none, target: figure.where(kind: image))
+        }
+        if query(figure.where(kind: table)).len() > 0 {
+          outline(title: none, target: figure.where(kind: table))
+        }
+      }
+      pagebreak(weak: true)
+    }
+    let appendix = slots.at("appendix", default: none)
+    if appendix not in (none, [], [ ], "") {
+      let nodes = appendix.fields().at("children", default: (appendix,))
+      if not nodes.any(x => x.func() == heading and x.fields().at("depth", default: 0) == 1) {
+        heading(outlined: true)[Supplementary Appendix]
+      }
+      appendix
+    }
+    if appendix not in (none, [], [ ], "") and slots.at("bibliography", default: none) not in (none, [], [ ], "") {
+      heading(numbering: none)[References]
+      render-bib(slots.bibliography, size: 10pt, leading: 2pt, entry-spacing: 4pt)
+    }
   } else {
   if meta.title != "" { block(sticky: true, below: 12pt, text(size: 15pt, weight: "bold", meta.title)) }
   if authors.len() > 0 {
@@ -107,10 +156,12 @@
   if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     pagebreak(weak: true)
     heading(outlined: false)[References]
-    render-bib(slots.bibliography, size: 12pt, leading: 12pt, entry-spacing: 7pt)
+    render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 15.6pt)
   }
   if "figure-legends" in slots { pagebreak(weak: true); show-part("figure-legends", [Figure Legends]) }
   if "tables" in slots { pagebreak(weak: true); show-part("tables", [Tables]) }
-  if mode != "manuscript" and "appendix" in slots { pagebreak(weak: true); show-part("appendix", [Supplementary Appendix]) }
+  if mode != "manuscript" and "appendix" in slots { pagebreak(weak: true); show-part("appendix", [Supplementary Appendix]) } else if mode == "manuscript" and slots.at("appendix", default: none) not in (none, [], [ ]) {
+    oni-export-notice("Appendix material: Submit this separately. Select “Separate supplementary appendix” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充附录”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充附錄」產生檔案。")
+  }
   }
 }

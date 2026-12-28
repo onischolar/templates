@@ -1,0 +1,88 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "id": "modern-philology-submission",
+  "name": {
+    "zh": "《现代语文学》投稿稿",
+    "en": "Modern Philology Manuscript"
+  },
+  "description": {
+    "zh": "适用于《现代语文学》研究论文及其投稿所需文件。",
+    "en": "For research manuscripts and associated files for Modern Philology."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/modern-philology-submission/style.csl",
+  "reference": {
+    "label": "Modern Philology Author Instructions",
+    "url": "https://www.journals.uchicago.edu/journals/mp/instruct"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "accepted",
+        "figures",
+        "captions",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Review copy"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "captions": {
+          "zh": "图题及替代文字",
+          "en": "Figure captions and alt text"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": "Choose the main manuscript or one of the required separate files. Named review copy is for checking, not blinded submission.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "figures",
+    "tables",
+    "endnotes",
+    "figure-legends",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "cover-letter"
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "american-journal-of-infection-control-research-submission",
+  "name": {
+    "zh": "《美国感染控制杂志》研究论文",
+    "en": "American Journal of Infection Control Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《美国感染控制杂志》投稿，支持完整核对稿与独立提交文件。",
+    "en": "American Journal of Infection Control Research Manuscript submission with complete-review and separate-file exports."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/american-journal-of-infection-control-research-submission/citation.csl",
+  "reference": {
+    "label": "American Journal of Infection Control Information for Authors",
+    "url": "https://www.ajicjournal.org/content/authorinfo"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "选择投稿稿、完整核对稿或独立提交文件。",
+        "en": "Choose a manuscript, complete review copy, or separate submission file."
+      },
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "artwork",
+        "supplement",
+        "cover",
+        "graphical"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "artwork": {
+          "zh": "独立图表",
+          "en": "Separate artwork"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "manuscript"
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序填写，以分号隔开。",
+        "en": "Degrees in author order, separated by semicolons, e.g. PhD; RN."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址。",
+        "en": "Corresponding author’s full mailing address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "办公电话",
+        "en": "Business telephone"
+      },
+      "description": {
+        "zh": "通信作者办公电话及区号。",
+        "en": "Corresponding author’s business telephone, including country code."
+      },
+      "default": ""
+    },
+    "alternate_phone": {
+      "type": "string",
+      "label": {
+        "zh": "备用电话",
+        "en": "Alternate telephone"
+      },
+      "description": {
+        "zh": "通信作者备用联系电话。",
+        "en": "Corresponding author’s alternate telephone."
+      },
+      "default": ""
+    },
+    "reprint_address": {
+      "type": "string",
+      "label": {
+        "zh": "索印地址",
+        "en": "Reprint address"
+      },
+      "description": {
+        "zh": "与通信地址不同的索印地址。",
+        "en": "Address for reprint requests, if different from correspondence."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿稿印连续行号。",
+        "en": "Include continuous margin line numbering for submission."
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "body",
+    "ethics",
+    "consent",
+    "ai-disclosure",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "author-contributions",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

@@ -5,10 +5,10 @@
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let ok(v)=v not in ("",none,[])
-  let mode=meta.at("output",default:"preview")
-  let named=not meta.is_blind and mode!="manuscript"
+  let mode = meta.at("output",default:"preview")
+  let named=not meta.is_blind
   let au=if named{meta.authors}else{()}
-  set document(title:meta.title,author:if mode=="title-page"{au.map(a=>a.name)}else{()})
+  set document(title:meta.title,author:au.map(a=>a.name))
   let kw=meta.keywords_list.join(", ")
   let unit(a)=if ok(a.at("name_en",default:"")){a.name_en}else{a.name}
   let aff=au.map(a=>a.affiliation_list).flatten().map(unit).filter(ok).dedup()
@@ -17,6 +17,7 @@
     set par(first-line-indent:0pt,justify:false,leading:2.9pt,spacing:2.9pt)
     align(a,text(size:n,c))
   })
+  if mode=="title-page" and meta.is_blind {block(width:100%,align(center,strong(meta.title)));return}
   if named{
     page(paper:"a4",margin:1in,{
       set text(font:latin-sans,size:11pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
@@ -59,7 +60,7 @@
       if ok(kw){l(kw)}
     })
   }
-  if mode!="title-page" or not named{
+  if mode!="title-page"{
     let main-start=label("rptel-manuscript-start")
     let main-end=label("rptel-manuscript-end")
     page(paper:"a4",margin:1in,header-ascent:25pt,

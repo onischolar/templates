@@ -1,0 +1,58 @@
+{
+  "id": "asbmb-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国生物化学与分子生物学学会 ASBMB 年会研究摘要",
+    "en": "American Society for Biochemistry and Molecular Biology (ASBMB) Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 ASBMB 年会研究摘要：正文800—3000字符、题名≤300字符（均不计空格），最多9位作者、3—5个关键词；投稿不含图表，完整草稿模式可保留图表核对。 附录仅作草稿核对。",
+    "en": "Research abstract for ASBMB Annual Meeting: body 800–3,000 characters and title ≤300, both excluding spaces; up to nine authors, 3–5 keywords. No figures or tables for submission; complete draft mode retains them for review. Any appendix is for draft review only."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ASBMB Abstract Submission Instructions",
+    "url": "https://www.asbmb.org/annual-meeting/abstracts/abstract-submission-instructions"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "funding",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete-draft"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿摘要（无图表）",
+          "en": "Submission proof (no graphics)"
+        },
+        "complete-draft": {
+          "zh": "完整草稿（含图表）",
+          "en": "Complete draft (with graphics)"
+        }
+      },
+      "description": "Submission proof flags prohibited images/tables; complete draft includes them for review.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "funding"
+    ]
+  }
+}

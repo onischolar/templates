@@ -1,0 +1,144 @@
+{
+  "id": "global-health-promotion-research-submission",
+  "name": {
+    "zh": "《全球健康促进》研究论文投稿稿",
+    "en": "Global Health Promotion Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《全球健康促进》研究论文投稿，支持题名页、完整核对稿及独立材料。",
+    "en": "Research submissions to Global Health Promotion, with separate title page, complete checking copy and additional files."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/global-health-promotion-research-submission/citation.csl",
+  "reference": {
+    "label": "Global Health Promotion Submission Guidelines",
+    "url": "https://journals.sagepub.com/pb-assets/cmscontent/PED/GHP_Peer_Review_English_Guidelines-1652172326.pdf"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export mode",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Select the file; anonymity is independent. Ordinary appendices remain in the manuscript.",
+        "zh": "选择导出文件；匿名开关独立，普通附录在主稿中。"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title-page",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "supplement": {
+          "en": "Separate supplement",
+          "zh": "独立补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "abstract": {
+          "en": "Abstract for submission portal",
+          "zh": "投稿系统摘要"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full institutional postal address.",
+        "zh": "通讯作者机构邮寄地址。"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone number.",
+        "zh": "通信作者电话。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent",
+    "conflict-of-interest",
+    "funding",
+    "data-availability",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "conflict-of-interest",
+      "funding",
+      "cover-letter",
+      "data-availability"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "class": "article"
+}

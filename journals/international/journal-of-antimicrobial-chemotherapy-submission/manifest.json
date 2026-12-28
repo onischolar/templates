@@ -5,15 +5,15 @@
     "zh": "《抗菌化疗杂志》原创研究投稿稿"
   },
   "description": {
-    "en": "Original research submission manuscript for Journal of Antimicrobial Chemotherapy.",
-    "zh": "适用于《抗菌化疗杂志》原创研究投稿。"
+    "en": "Original research for Journal of Antimicrobial Chemotherapy and JAC-Antimicrobial Resistance, with structured synopsis, continuous line numbering, and supporting material.",
+    "zh": "适用于《抗菌化疗杂志》及 JAC 抗菌耐药性期刊原创研究投稿，含结构摘要、连续行号和补充材料。"
   },
   "class": "article",
   "category": "journal",
   "lang": "en-GB",
-  "citationStyle": "journal-of-antimicrobial-chemotherapy",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-antimicrobial-chemotherapy-submission/citation.csl",
   "reference": {
-    "label": "Journal of Antimicrobial Chemotherapy – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "Journal of Antimicrobial Chemotherapy Author Guidelines",
     "url": "https://academic.oup.com/jac/pages/general_instructions"
   },
   "params": {
@@ -73,13 +73,19 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "description": {
+        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
+        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
         "review-copy",
         "manuscript",
-        "supplement"
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "title-page"
       ],
       "optionLabels": {
         "review-copy": {
@@ -93,6 +99,18 @@
         "supplement": {
           "en": "Separate supplementary material",
           "zh": "独立补充材料"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
         }
       }
     },
@@ -122,12 +140,16 @@
     "acknowledgements",
     "funding",
     "transparency-declarations",
+    "ai-disclosure",
     "data-availability",
+    "anonymous-data-availability",
     "bibliography",
     "tables",
     "figure-legends",
     "figures",
-    "appendix"
+    "appendix",
+    "supplementary",
+    "supplementary-references"
   ],
   "review": {
     "privateFields": [
@@ -141,7 +163,8 @@
       "acknowledgements",
       "author-contributions",
       "funding",
-      "competing-interests"
+      "competing-interests",
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

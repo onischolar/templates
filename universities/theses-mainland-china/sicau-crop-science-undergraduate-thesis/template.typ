@@ -67,11 +67,11 @@
       [#text(k,weight:"bold",font:if english{latin-serif}else{zh-sans})#a.join(if english{"; "}else{"；"})]
     }
   }
-  if body.any(is-root) and g("include_toc")!="no"{
+  if (body.any(is-root) or q("toc")) and g("include_toc")!="no"{
     new();cen([目　录],n:16pt,f:zh-sans,w:"bold");v(16pt)
     show outline.entry:set text(size:12pt,font:face)
     set par(first-line-indent:0pt,leading:10pt,spacing:10pt)
-    outline(title:none,depth:4,indent:1em)
+    if q("toc"){slots.toc}else{outline(title:none,depth:4,indent:1em)}
   }
   new()
   set page(..sheet,header:none,footer:context cen(counter(page).display("1"),n:9pt,f:latin-serif),footer-descent:10mm)

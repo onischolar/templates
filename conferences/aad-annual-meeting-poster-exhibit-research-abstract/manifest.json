@@ -1,0 +1,70 @@
+{
+  "id": "aad-annual-meeting-poster-exhibit-research-abstract",
+  "name": {
+    "zh": "美国皮肤病学会 AAD 年会研究海报摘要",
+    "en": "American Academy of Dermatology (AAD) Annual Meeting Poster Exhibit Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 AAD 年会研究海报投稿摘要。正文≤250词，结果用文字叙述；最多1位主要作者及10位合作者，不接受表格、照片或引文。",
+    "en": "AAD Annual Meeting Poster Exhibit research abstract. ≤250 words, narrative results; one primary author plus up to ten co-authors. No tables, photos or citations."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "AAD 2027 Annual Meeting Poster Exhibit Guidelines",
+    "url": "https://assets.ctfassets.net/1ny4yoiyrqia/5ePLkMCP4a02o6ajRRx70G/b200c004d646b5e23471f7efa502d9a2/am27-poster-exhibit-abstract-guidelines.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "funding",
+    "acknowledgements",
+    "conflict-of-interest",
+    "appendix",
+    "bibliography"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "conflict-of-interest",
+      "ai-disclosure",
+      "acknowledgements"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete-draft"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿摘要（无图表）",
+          "en": "Submission proof (no graphics)"
+        },
+        "complete-draft": {
+          "zh": "完整草稿（含图表）",
+          "en": "Complete draft (with graphics)"
+        }
+      },
+      "description": "Submission proof flags prohibited figures/tables; complete draft includes them for review.",
+      "setup": true
+    }
+  }
+}

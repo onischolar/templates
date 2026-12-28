@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-GB" page-range-format="expanded">
+  <info>
+    <title>Journal of Engineering Science and Technology (Malaysia)</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-engineering-science-and-technology-malaysia-research-submission/references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-engineering-science-and-technology-malaysia-research-submission/references.csl" rel="self"/>
+    <link href="https://jestec.taylors.edu.my/Reference%20formatting,%20Instructions,%20examples,%20and%20checklist.docx" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <rights license="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0.</rights>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=", " initialize-with="." delimiter="; " and="text" delimiter-precedes-last="always"/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <choose><if variable="issued"><date variable="issued"><date-part name="year"/></date></if><else-if variable="status"><text variable="status" text-case="lowercase"/></else-if><else><text term="no date" form="short"/></else></choose>
+  </macro>
+  <macro name="pub"><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/></group></macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix="."/>
+      <group delimiter=". ">
+        <group delimiter=" "><text macro="author"/><text macro="year" prefix="(" suffix=")"/></group>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
+            <text variable="title"/>
+            <group delimiter=", "><text variable="container-title" font-style="italic"/><group delimiter=""><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group>
+          </if>
+          <else-if type="paper-conference">
+            <text variable="title"/>
+            <group delimiter=", "><text variable="container-title" font-style="italic"/><text variable="event-place"/><text variable="page"/></group>
+          </else-if>
+          <else-if type="thesis">
+            <text variable="title" font-style="italic"/>
+            <group delimiter=", "><text variable="genre"/><text macro="pub"/></group>
+          </else-if>
+          <else-if type="book">
+            <text variable="title" font-style="italic"/><text macro="pub"/>
+          </else-if>
+          <else-if type="report">
+            <text variable="title" font-style="italic"/><group delimiter=" "><text macro="pub"/><text variable="number" prefix="Report No. "/></group>
+          </else-if>
+          <else-if type="webpage post-weblog post" match="any">
+            <text variable="title"/><text variable="container-title"/>
+            <group delimiter=", "><date variable="accessed" form="text" prefix="Retrieved "/><text variable="URL" prefix="from "/></group>
+          </else-if>
+          <else>
+            <text variable="title"/><text variable="container-title" font-style="italic"/><text macro="pub"/><text variable="page"/>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>

@@ -13,7 +13,7 @@
   let degree = g("degree_name")
   let style = g("typeface",d:"calibri")
   let basefont = if style=="times"{("Times New Roman",)+latin-serif}else if style=="arial"{("Arial",)+latin-sans}else if style=="courier"{("Courier New",)+mono-stack}else{("Calibri",)+latin-sans}
-  let lead = if g("line_spacing",d:"2")=="1.5"{6pt}else{12pt}
+  let lead = if g("line_spacing",d:"2")=="1.5"{8.7pt}else{15.6pt}
   let work = ("body","abstract","abstract-en","dedication","acknowledgements","preface","abbreviations","bibliography","bib_manual","appendix","vita").any(has)
   let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}
   let is-top(c)=c.func()==heading and {let l=c.fields().at("level",default:auto);if l==auto{c.fields().at("depth",default:1)==1}else{l==1}}

@@ -132,7 +132,7 @@
     let v=numbering(nfmt,..n)
     if n.len()<=2{v}else{txt(v)+h(.5em)}
   }}
-  if m("toc",d:true)!=false{
+  {
     v(24pt)
     majorhead([目　录])
     {

@@ -1,0 +1,79 @@
+{
+  "id": "aamas-2027-conference-paper",
+  "name": {
+    "zh": "AAMAS 2027 多智能体系统会议论文",
+    "en": "AAMAS 2027 Conference Paper"
+  },
+  "description": {
+    "zh": "适用于 AAMAS 2027 自主智能体和多智能体系统国际会议的双栏投稿及终稿。",
+    "en": "For double-column review and final papers at AAMAS 2027."
+  },
+  "class": "article",
+  "category": "general",
+  "lang": "en-US",
+  "citationStyle": "association-for-computing-machinery",
+  "reference": {
+    "label": "AAMAS 2027 submission instructions and official sample PDF",
+    "url": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/guidelines-and-policies/instructions/"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "submission_id": {
+      "type": "string",
+      "label": {
+        "zh": "投稿编号",
+        "en": "Submission ID"
+      },
+      "description": "OpenReview submission number, if assigned."
+    },
+    "submission_track": {
+      "type": "string",
+      "label": {
+        "zh": "投稿类别",
+        "en": "Submission track"
+      },
+      "description": "Official track name, e.g. Research Paper Track.",
+      "default": "Research Paper Track"
+    },
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export part"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "supplement"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "论文",
+          "en": "Paper"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": "Write extra material in the supplementary-material section and select Supplementary material for a separate PDF.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "supplementary-material"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contact"
+    ]
+  }
+}

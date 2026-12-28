@@ -1,0 +1,126 @@
+{
+  "id": "universiti-sains-malaysia-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-MY",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "马来西亚理科大学硕博士学位论文",
+    "en": "Universiti Sains Malaysia Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于马来西亚理科大学英语与马来语硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For English and Malay master’s and doctoral theses at Universiti Sains Malaysia. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Preparation of Thesis Submission and Format Guidelines (April 2019)",
+    "url": "https://ips.usm.my/images/downloadIPS/viva/viva_exam/FormatThesisGuidelines_210219.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree level.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Full degree title, e.g. Master of Science (Medical Statistics).",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "Month and year of thesis submission, e.g. August 2026.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "封面年份",
+        "en": "Cover year"
+      },
+      "description": "Year on the outer cover, e.g. 2026.",
+      "setup": true
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "description": "Select Times New Roman 12 or Arial 11.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman 12",
+          "en": "Times New Roman 12"
+        },
+        "sans": {
+          "zh": "Arial 11",
+          "en": "Arial 11"
+        }
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Thesis title in the second abstract’s language."
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the second abstract’s language."
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "abstract",
+    "abstract-ms",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "publications"
+  ]
+}

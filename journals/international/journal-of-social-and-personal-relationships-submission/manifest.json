@@ -1,0 +1,301 @@
+{
+  "id": "journal-of-social-and-personal-relationships-submission",
+  "name": {
+    "zh": "社会与人际关系期刊投稿稿",
+    "en": "Journal of Social and Personal Relationships Submission"
+  },
+  "description": {
+    "zh": "适用于《社会与人际关系期刊》研究论文的投稿稿、题名页及独立补充文件。",
+    "en": "For Journal of Social and Personal Relationships research manuscripts, title pages and separate submission files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Social and Personal Relationships Author Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/spr"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
+        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "open-anonymous",
+        "open-named",
+        "translation",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "open-anonymous": {
+          "zh": "开放研究声明",
+          "en": "Open research statement"
+        },
+        "open-named": {
+          "zh": "具名开放研究声明",
+          "en": "Named Open Research Statement"
+        },
+        "translation": {
+          "zh": "非英文摘要",
+          "en": "Translated abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": "Clinical trial registry name, URL and registration number; if applicable."
+    },
+    "translated_language": {
+      "type": "string",
+      "label": {
+        "zh": "译文语言",
+        "en": "Translation language"
+      },
+      "default": "auto",
+      "options": [
+        "auto",
+        "zh",
+        "zh-TW",
+        "ja",
+        "ko",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "it",
+        "ru",
+        "ar",
+        "he",
+        "hi",
+        "th",
+        "tr",
+        "id",
+        "vi"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Automatic"
+        },
+        "zh": {
+          "zh": "简体中文",
+          "en": "Simplified Chinese"
+        },
+        "zh-TW": {
+          "zh": "繁體中文",
+          "en": "Traditional Chinese"
+        },
+        "ja": {
+          "zh": "日语",
+          "en": "Japanese"
+        },
+        "ko": {
+          "zh": "韩语",
+          "en": "Korean"
+        },
+        "es": {
+          "zh": "西班牙语",
+          "en": "Spanish"
+        },
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "pt": {
+          "zh": "葡萄牙语",
+          "en": "Portuguese"
+        },
+        "it": {
+          "zh": "意大利语",
+          "en": "Italian"
+        },
+        "ru": {
+          "zh": "俄语",
+          "en": "Russian"
+        },
+        "ar": {
+          "zh": "阿拉伯语",
+          "en": "Arabic"
+        },
+        "he": {
+          "zh": "希伯来语",
+          "en": "Hebrew"
+        },
+        "hi": {
+          "zh": "印地语",
+          "en": "Hindi"
+        },
+        "th": {
+          "zh": "泰语",
+          "en": "Thai"
+        },
+        "tr": {
+          "zh": "土耳其语",
+          "en": "Turkish"
+        },
+        "id": {
+          "zh": "印尼语",
+          "en": "Indonesian"
+        },
+        "vi": {
+          "zh": "越南语",
+          "en": "Vietnamese"
+        }
+      },
+      "description": "Language of the optional translated abstract."
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "not-required": {
+          "zh": "确认无需伦理审批",
+          "en": "Confirm ethics approval not required"
+        }
+      },
+      "description": "Select Not required if applicable; otherwise enter the ethics approval statement in the Ethical considerations section."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      },
+      "description": "Select No funding if applicable; otherwise enter the support details in Funding statement."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "cover-letter",
+    "open-research-named",
+    "open-research-anonymous",
+    "translated-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter",
+      "open-research-named"
+    ]
+  }
+}

@@ -15,10 +15,10 @@
   set document(title: m("title"), author: names)
   set page(paper: "a4", margin: (left: 40mm, right: 15mm, top: 18mm, bottom: 18mm), numbering: none)
   set text(font: ("Trebuchet MS",) + latin-sans, size: 12pt, fill: black, lang: "en", region: "GB", top-edge: 1em, bottom-edge: 0pt)
-  set par(justify: false, leading: 6pt, spacing: 24pt, first-line-indent: 0pt)
+  set par(justify: false, leading: 8.7pt, spacing: 24pt, first-line-indent: 0pt)
   let fresh() = pagebreak(weak: true)
   align(center, {
-    set par(leading: 6pt, spacing: 6pt)
+    set par(leading: 8.7pt, spacing: 6pt)
     v(1fr)
     if has(m("title")) {
       block(width: 100%, text(size: 16pt, weight: "bold", m("title")))
@@ -56,14 +56,14 @@
   context if query(heading.where(outlined: true)).len() > 0 {
     fresh()
     front-title([Table of Contents], listed: false)
-    set par(leading: 6pt, spacing: 6pt)
+    set par(leading: 8.7pt, spacing: 6pt)
     outline(title: none, target: heading.where(outlined: true), indent: 1.5em)
   }
   context for (kind, title) in ((table, [List of Tables]), (image, [List of Figures])) {
     if query(figure.where(kind: kind, outlined: true)).any(f => f.caption != none) {
       fresh()
       front-title(title)
-      set par(leading: 6pt, spacing: 6pt)
+      set par(leading: 8.7pt, spacing: 6pt)
       outline(title: none, target: figure.where(kind: kind), indent: 0pt)
     }
   }
@@ -111,7 +111,7 @@
     }
     if has(s("bibliography")) {
       heading(numbering: none, [List of References])
-      render-bib(s("bibliography"), size: 12pt, leading: 6pt, entry-spacing: 6pt, hanging-indent: .5in)
+      render-bib(s("bibliography"), size: 12pt, leading: 8.7pt, entry-spacing: 6pt, hanging-indent: .5in)
     }
   }
 }

@@ -144,6 +144,7 @@
     show footnote.entry:set par(leading:3pt,spacing:3pt)
     set math.equation(numbering:"(1)",number-align:right)
     if has("body"){s("body")}
+    if not doctoral and has("papers") {block(width:100%,above:6pt,below:6pt,tr([De separate artiklene inngår i doktoravhandlingen. Velg doktorgrad.],[The separate papers are included in the doctoral dissertation. Select Doctoral as the degree type.]))}
     if doctoral and has("papers"){
       pagebreak(weak:true)
       {set heading(numbering:none);s("papers")}

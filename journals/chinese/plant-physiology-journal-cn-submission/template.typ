@@ -30,7 +30,7 @@
   set page(width:210mm,height:297mm,margin:(x:25mm,top:25mm,bottom:25mm),columns:1,numbering:"1",number-align:top+right)
   set columns(gutter:22pt)
   set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:5.25pt,spacing:5.25pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:7.6pt,spacing:7.6pt,justify:true)
   let row(c,size:11pt,pitch:17pt,font:zh-serif,weight:"regular",where:left)=block(width:100%,{
     set text(font:font,size:size,weight:weight,top-edge:size,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:pitch - size,spacing:pitch - size,justify:where==left)

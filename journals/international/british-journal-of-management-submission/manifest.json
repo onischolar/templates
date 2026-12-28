@@ -1,0 +1,102 @@
+{
+  "id": "british-journal-of-management-submission",
+  "name": {
+    "zh": "英国管理学杂志投稿稿",
+    "en": "British Journal of Management Manuscript"
+  },
+  "description": {
+    "zh": "适用于 British Journal of Management 的匿名投稿主稿、具名题名页与独立补充材料。",
+    "en": "For British Journal of Management submissions, separate title page and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/british-journal-of-management-submission/bjm-harvard.csl",
+  "reference": {
+    "label": "British Journal of Management Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14678551/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "setup": true,
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "crossroads"
+      ],
+      "default": "original",
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Original article"
+        },
+        "crossroads": {
+          "zh": "交叉视角",
+          "en": "Crossroads perspective"
+        }
+      },
+      "description": "Original articles: abstract up to 200 words; Crossroads perspectives: up to 150 words."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-bios",
+    "acknowledgements",
+    "instrument-availability",
+    "data-overlap",
+    "supplement",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-bios",
+      "acknowledgements",
+      "instrument-availability",
+      "data-overlap"
+    ]
+  }
+}

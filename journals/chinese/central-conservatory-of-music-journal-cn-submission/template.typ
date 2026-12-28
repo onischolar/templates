@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
  let named=not meta.is_blind
  let authors=if named {meta.authors}else{()}
@@ -11,7 +12,7 @@
  let field(k,x,face:song,z:10.5pt)=if has(x){
   set text(font:face,size:z,top-edge:z,bottom-edge:0pt)
   set par(leading:4.5pt,spacing:4.5pt,first-line-indent:0pt)
-  par([#strong(k)#h(.35em)#x])
+  [#strong(k)#h(.35em)#x]
  }
  let mid(x,z,face:song)=if has(x){
   block(width:100%,breakable:true,sticky:true,below:9pt,align(center,text(font:face,size:z,top-edge:z,bottom-edge:0pt,weight:"bold",x)))
@@ -80,9 +81,16 @@
  v(9pt)
  slots.body
  if has(s("appendix")) {s("appendix")}
-  if other-style and slots.bib_entries.len() > 0 {
+  let manual-bib = slots.at("bib_manual", default:none)
+  if other-style and (slots.bib_entries.len() > 0 or manual-bib not in (none, [], [ ], "")) {
     parbreak()
-    slots.at("bibliography", default: none)
+    slots.at("bibliography", default:none)
+  } else if not other-style and manual-bib not in (none, [], [ ], "") {
+    let lang = meta.at("lang", default:"zh-CN")
+    let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { [本刊採隨文註釋，不列文末參考文獻表。手錄書目仍保留於原稿，請將相關條目移入相應註釋。] }
+      else if meta.at("lang_code",default:"zh")=="zh" { [本刊采用随文注释，不列文末参考文献表。手录书目仍保留在原稿，请将相关条目移入相应注释。] }
+      else { [This journal uses notes rather than an end-of-text reference list. Your manually entered references remain in the manuscript; move the relevant entries into the corresponding notes before submission.] }
+    block(width:100%,above:5pt,below:5pt,text(notice))
   }
  if named {
   field([作者简介：],vmeta("author_biography"))

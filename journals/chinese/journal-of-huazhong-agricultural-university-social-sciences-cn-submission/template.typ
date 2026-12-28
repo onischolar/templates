@@ -92,8 +92,8 @@
   show heading.where(level: 2): set block(above: lead, below: lead, sticky: true)
   show heading.where(level: 2): it => pad(left: 24pt, it)
   show heading.where(level: 3): set text(font: zh-serif, size: 12pt, weight: "regular")
-  show heading.where(level: 3): it => [#counter(heading).display(hnum)#it.body　]
-  show heading.where(level: 4): it => [#counter(heading).display(hnum)#it.body　]
+  show heading.where(level: 3): it => [#counter(heading).display(it.numbering)#it.body　]
+  show heading.where(level: 4): it => [#counter(heading).display(it.numbering)#it.body　]
   show: oni-figures
   set figure(numbering: "1", gap: 4pt)
   show figure: set block(above: lead, below: lead)
@@ -112,8 +112,46 @@
   set math.equation(numbering: "(1)", supplement: [式], number-align: right)
   if has(slot("body")) { oni-run-in-headings(slot("body"), levels: (3, 4)) }
   if has(slot("appendix")) {
-    heading(numbering: none)[附录]
-    oni-run-in-headings(slot("appendix"), levels: (3, 4))
+    let appendix-content = slot("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        oni-run-in-headings(appendix-content, levels: (3, 4))
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
   }
   if named and has(slot("acknowledgements")) { field([致谢：], slot("acknowledgements")) }
   if has(slot("bibliography")) or has(slot("bib_manual")) {

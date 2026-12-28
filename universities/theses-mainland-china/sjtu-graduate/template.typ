@@ -1,5 +1,15 @@
 #import "/__oni__/prelude.typ": *
 
+// A bare appendix still needs a semantic title. Its visible label is already the numbering.
+#let oni-bare-app-cn = [附录#metadata("oni-bare-appendix")]
+#let oni-bare-app-en = [Appendix#metadata("oni-bare-appendix")]
+#let oni-is-bare-app(body) = body == oni-bare-app-cn or body == oni-bare-app-en
+#let oni-app-visible(body) = if oni-is-bare-app(body) { [] } else { body }
+#let oni-app-outline(it) = if it.element.func() == heading and oni-is-bare-app(it.element.body) {
+  show link: set text(fill: black)
+  link(it.element.location(), it.indented(it.prefix(), [#text(" ")#box(width:1fr,it.fill) #text("\u{2060}")#it.page()]))
+} else { it }
+#let oni-app-label(it, gap: 0pt) = { context numbering(it.numbering, ..counter(heading).at(it.location())); if gap > 0pt { v(gap) } }
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let degree-level = meta.at("degree_level", default: "")
@@ -94,7 +104,7 @@
     let hs=query(heading.where(level:1)).filter(h=>h.location().page()<=sheet)
     let hd=hs.at(-1,default:none)
     let tag=if fixed!=none{fixed}else if hd==none{[]}else if hd.numbering==none{hd.body}
-      else{[#numbering(hd.numbering,..counter(heading).at(hd.location()))#h(.55em)#hd.body]}
+      else{[#numbering(hd.numbering,..counter(heading).at(hd.location()))#h(.55em)#oni-app-visible(hd.body)]}
     set text(font:latin-serif+zh-serif,size:9pt)
     set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
     grid(columns:(125pt,1fr,125pt),align:(left,center,right),thesis,tag,[])
@@ -163,6 +173,7 @@
   set page(header: head(fixed: [目　录]))
   heading(numbering: none, outlined: false)[目　录]
   show outline.entry: set par(first-line-indent: 0pt)
+  show outline.entry: oni-app-outline
   outline(title: none, depth: 3, indent: 2em)
   if "symbols" in slots {
     pagebreak(weak: true)
@@ -184,6 +195,7 @@
       } else { numbering(if appendix { "A.1" } else { "1.1" }, ..ns) }
     }
     set heading(numbering: hn)
+    show heading.where(level:1): it=>if appendix and oni-is-bare-app(it.body){oni-app-label(it,gap:10pt)}else{it}
     let group = ()
     let n = 0
     let print-group(items, ch) = {
@@ -216,7 +228,7 @@
       counter(figure.where(kind: image)).update(0)
       counter(figure.where(kind: table)).update(0)
       counter(math.equation).update(0)
-      heading(depth: 1, [])
+      heading(depth: 1, oni-bare-app-cn)
       n = 1
     }
     print-group(group, n)

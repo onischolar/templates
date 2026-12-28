@@ -5,8 +5,8 @@
  let g(k)=meta.at(k,default:"")
  let s(k)=slots.at(k,default:none)
  let ok(v)=v not in (none,"",[])
- let named=not meta.is_blind and g("output")!="manuscript"
- let cover=named and g("output")=="title-page"
+ let named=not meta.is_blind
+ let cover = g("output")=="title-page"
  let authors=if named{meta.authors}else{()}
  let name="Journal of Engineering and Applied Technology"
  let unit(u)=if ok(u.at("name_en",default:"")){u.name_en}else{u.name}

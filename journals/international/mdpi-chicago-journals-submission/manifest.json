@@ -1,0 +1,135 @@
+{
+  "id": "mdpi-chicago-journals-submission",
+  "name": {
+    "zh": "MDPI Chicago 期刊投稿稿",
+    "en": "MDPI Chicago Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 Chicago 引文体例的 MDPI 期刊投稿稿。",
+    "en": "For MDPI journal submissions using the Chicago reference format."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mdpi-chicago-journals-submission/references.csl",
+  "reference": {
+    "label": "MDPI official Chicago manuscript template (2027 edition, 15 December 2026)",
+    "url": "https://res.mdpi.com/data/MDPI_template_Chicago.zip?v=20261215"
+  },
+  "params": {
+    "journal_name": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "期刊名",
+        "en": "Journal name"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Article",
+      "description": "Article type, e.g. Article or Review"
+    },
+    "version_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "稿件版本日期",
+        "en": "Manuscript version date"
+      }
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助说明",
+        "en": "Funding"
+      }
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审查声明",
+        "en": "Institutional Review Board statement"
+      }
+    },
+    "consent": {
+      "type": "string",
+      "label": {
+        "zh": "知情同意声明",
+        "en": "Informed consent statement"
+      }
+    },
+    "data": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性声明（具名稿）",
+        "en": "Data availability statement (named version)"
+      }
+    },
+    "anonymous_data": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": "Data availability statement without identifying details."
+    },
+    "conflicts": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突声明（具名稿）",
+        "en": "Conflicts of interest (named version)"
+      }
+    },
+    "anonymous_conflicts": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突声明",
+        "en": "Anonymous conflicts of interest"
+      },
+      "description": "Conflicts of interest statement without identifying details."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Display editorial line numbers. Turn off for tagged PDF export.",
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "class": "article",
+  "review": {
+    "privateFields": [
+      "contributions",
+      "funding",
+      "ethics",
+      "consent",
+      "data",
+      "conflicts"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

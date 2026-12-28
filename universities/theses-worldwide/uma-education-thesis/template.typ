@@ -127,6 +127,7 @@
       align(center,text(size:14pt,weight:"bold",h.body)))
     heading(level:1,numbering:none,outlined:false,t)
   }
+  if named and not d and present("antiplagiarism") {block(width:100%,above:6pt,below:6pt,[La declaración de control antiplagio se incluye en la tesis doctoral. Seleccione Doctorado.])}
   if named and (present("declaration") or present("antiplagiarism") or (d and present("ai-declaration"))) {
     if d {
       set text(fill: navy)
@@ -179,6 +180,7 @@
     }
     next()
   }
+  if named and not d and present("supervisor-report") {block(width:100%,above:6pt,below:6pt,[El informe del tutor o director se incluye en la tesis doctoral. Seleccione Doctorado.])}
   if d and named and present("supervisor-report") {
     front([INFORME DEL TUTOR/DIRECTOR DE LA TESIS])
     slot("supervisor-report")
@@ -270,6 +272,7 @@
     let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
     if not slot-has-title{heading(level:1,[Introducción])};slot("introduction")}
   slot("body")
+  if named and not d and present("publications") {block(width:100%,above:6pt,below:6pt,[La sección de publicaciones se incluye en la tesis doctoral. Seleccione Doctorado.])}
   if d and present("publications"){heading(level:1,[Publicaciones]);slot("publications")}
   if present("conclusions"){{
     let section-content = slot("conclusions")

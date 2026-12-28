@@ -1,0 +1,202 @@
+{
+  "id": "foot-and-ankle-international-research-submission",
+  "name": {
+    "zh": "《足踝国际》研究论文",
+    "en": "Foot & Ankle International Research Article"
+  },
+  "description": {
+    "zh": "适用于《足踝国际》研究论文，支持完整核对稿与独立投稿文件。",
+    "en": "Clinical and basic research, including systematic reviews, for Foot & Ankle International; masked manuscript and separate title sheet."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Foot & Ankle International Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/FAI"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "按投稿规则分件；填写资助、利益冲突等声明。",
+        "en": "Select a submission file. Enter funding, conflicts and other declarations; leave inapplicable declarations blank."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement",
+        "artwork"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "artwork": {
+          "zh": "独立图表",
+          "en": "Separate artwork"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的邮寄地址。",
+        "en": "Corresponding author’s mailing address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "zh": "含国际区号。",
+        "en": "Telephone including country code."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序用分号分隔。",
+        "en": "Degrees in author order separated by semicolons."
+      },
+      "default": ""
+    },
+    "level_of_evidence": {
+      "type": "string",
+      "label": {
+        "zh": "证据等级",
+        "en": "Level of evidence"
+      },
+      "description": {
+        "zh": "例如 Level II。",
+        "en": "E.g. Level II."
+      },
+      "default": ""
+    },
+    "clinical_relevance": {
+      "type": "string",
+      "label": {
+        "zh": "临床意义",
+        "en": "Clinical relevance"
+      },
+      "description": {
+        "zh": "简述基础研究的临床意义。",
+        "en": "Brief clinical relevance for basic research."
+      },
+      "default": ""
+    },
+    "study_type": {
+      "type": "string",
+      "label": {
+        "zh": "研究类型",
+        "en": "Study type"
+      },
+      "description": {
+        "zh": "临床研究、基础研究或系统综述。",
+        "en": "Clinical research, basic research or systematic review."
+      },
+      "default": "clinical",
+      "setup": true,
+      "options": [
+        "clinical",
+        "basic",
+        "review"
+      ],
+      "optionLabels": {
+        "clinical": {
+          "zh": "临床研究",
+          "en": "Clinical research"
+        },
+        "basic": {
+          "zh": "基础研究",
+          "en": "Basic research"
+        },
+        "review": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "consent",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "consent-publication"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "consent",
+      "data-availability",
+      "correspondence"
+    ]
+  }
+}

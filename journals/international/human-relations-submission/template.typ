@@ -1,13 +1,19 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let g(k,d:"") = meta.at(k,default:d)
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet")
+  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title=g("title")
   set document(title:title,author:authors.map(a=>a.name))
@@ -94,15 +100,15 @@
       [#metadata((index:i,body:it.body))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
     }
   }
-  let endnotes() = context {
+  let endnotes(include-manual:true) = context {
     let entries = query(<submission-endnote>).map(e => e.value)
-    if entries.len()>0 or available("notes") {
-      pagebreak(weak:true)
+    if entries.len()>0 or (include-manual and available("notes")) {
+      if include-manual {pagebreak(weak:true)}
       heading(numbering:none)[Notes]
       for e in entries {
         block(width:100%,[#metadata(none)#label("submission-endnote-"+str(e.index))#super(str(e.index)) #e.body])
       }
-      if available("notes") {s("notes")}
+      if include-manual and available("notes") {s("notes")}
     }
   }
 
@@ -159,7 +165,7 @@
   }
   if mode=="title" {first-title();if named{ident();private()}}
   else if mode=="supplement" {first-title(t:[Supplementary material]);first-title();flow(s("supplement"))}
-  else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter")}}
+  else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter");section("AI use statement","ai-declaration")}}
   else if mode=="figure-captions" {first-title(t:[Figure legends]);flow(s("figure-captions"))}
   else {
     first-title()
@@ -168,11 +174,17 @@
     if available("abstract") and available("body"){pagebreak(weak:true)}
     manuscript-body()
     endnotes()
-    if named{private()}
+    if named{private()}else{section("AI use statement","ai-declaration")}
     refs()
     appendices()
     deferred(table)
     deferred(image)
-    if mode=="review-copy"{section("Supplementary material","supplement")}
+    if mode=="review-copy"{section("Supplementary material","supplement")} else if mode == "manuscript" {
+      if slots.at("supplement", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+    }
+    }
   }
+  if mode not in ("manuscript","review-copy") {endnotes(include-manual:false)}
+  if mode=="supplement" and (available("supplement")){refs()}
 }

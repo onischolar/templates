@@ -1,0 +1,58 @@
+{
+  "id": "ascb-embo-cell-bio-research-abstract",
+  "name": {
+    "zh": "美国细胞生物学会与 EMBO Cell Bio 大会研究摘要",
+    "en": "ASCB | EMBO Cell Bio Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 ASCB 与 EMBO 联合 Cell Bio 大会研究摘要。正文400—2400字符（不计空格）、题名≤200字符（含空格），不收图表。完整草稿模式可保留图表核对。 附录仅作草稿核对。",
+    "en": "Research abstract for the joint ASCB | EMBO Cell Bio meeting. Body 400–2,400 characters, excluding spaces; title ≤200 including spaces. No graphics or tables for submission; complete draft mode retains them for review. Any appendix is for draft review only."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Cell Bio 2026 Abstract Submission Guidelines",
+    "url": "https://www.ascb.org/cellbio2026/abstracts-2026/"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "conflict-of-interest",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete-draft"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿摘要（无图表）",
+          "en": "Submission proof (no graphics)"
+        },
+        "complete-draft": {
+          "zh": "完整草稿（含图表）",
+          "en": "Complete draft (with graphics)"
+        }
+      },
+      "description": "Submission proof flags prohibited images/tables; complete draft includes them for review.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "conflict-of-interest"
+    ]
+  }
+}

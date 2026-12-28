@@ -203,4 +203,5 @@
   if phd and named and has(s("vita")){
     part(tr([Curriculum Vitae],[Curriculum Vitae]),s("vita"),listed:true)
   }
+  if named and not phd and has(s("vita")){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",tr([Il curriculum vitae non è incluso in questa versione. Selezionare Dottorato per esportarlo nel formato previsto.],[The curriculum vitae is not included in this degree format. Select Dottorato to export the doctoral version.])))}
 }

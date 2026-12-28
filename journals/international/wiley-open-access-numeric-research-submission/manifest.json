@@ -1,0 +1,116 @@
+{
+  "id": "wiley-open-access-numeric-research-submission",
+  "name": {
+    "zh": "Wiley 开放获取期刊数字引文投稿稿",
+    "en": "Wiley Open Access Numeric Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 Wiley 开放获取新版数字引文投稿规范的研究论文，支持辅助文件单独导出。",
+    "en": "Research submissions following the numeric citation author guidelines of the participating Wiley open access journals."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/wiley-open-access-numeric-research-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Nursing Management — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/jonm/homepage/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "投稿稿、完整核对稿或单独补充材料。",
+        "en": "Choose the manuscript, complete review copy, or separate supplement."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "单独补充材料",
+          "en": "Separate supplement"
+        }
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿指南建议保留连续行号。",
+        "en": "The journal recommends continuous line numbering."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "conflict-of-interest",
+    "funding",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "acknowledgements",
+    "supplementary-description",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "ethics"
+    ]
+  },
+  "class": "article"
+}

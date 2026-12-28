@@ -1,0 +1,181 @@
+{
+  "id": "revista-brasileira-de-ciencias-sociais-submission",
+  "name": {
+    "zh": "《巴西社会科学杂志》投稿稿",
+    "en": "Revista Brasileira de Ciências Sociais Manuscript"
+  },
+  "description": {
+    "zh": "巴西全国社会科学研究与研究生协会期刊研究论文和书评投稿稿，按本刊独有著者年代制。",
+    "en": "Research articles and reviews in the ANPOCS journal, with its own author-date and bibliography rules."
+  },
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "Revista Brasileira de Ciências Sociais — Diretrizes para autores",
+    "url": "https://submission.scielo.br/index.php/rbcsoc/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-brasileira-de-ciencias-sociais-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Main manuscript, cover letter or complete proof.",
+      "options": [
+        "main",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Article or book review.",
+      "options": [
+        "article",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "论文",
+          "en": "Article"
+        },
+        "review": {
+          "zh": "书评",
+          "en": "Book review"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Five keywords separated by semicolons."
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Portuguese title."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Five keywords separated by semicolons."
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文题名",
+        "en": "Spanish title"
+      },
+      "description": "Spanish title."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "Five keywords separated by semicolons."
+    },
+    "preprint_url": {
+      "type": "string",
+      "label": {
+        "zh": "预印本网址",
+        "en": "Preprint URL"
+      },
+      "description": "Public preprint link."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "supplementary",
+    "ethics",
+    "anonymous-ethics",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-es",
+    "cover-letter",
+    "author-bio",
+    "author-note",
+    "responses-to-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-bio",
+      "author-note",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "cover-letter",
+      "responsibility",
+      "permissions",
+      "author-citation-names",
+      "correspondence",
+      "responses-to-reviewers",
+      "contact-details",
+      "author-biography",
+      "consent-participate"
+    ],
+    "privateFields": [
+      "preprint_url"
+    ]
+  },
+  "class": "article"
+}

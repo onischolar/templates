@@ -1,0 +1,70 @@
+{
+  "id": "kr-2026-conference-paper",
+  "name": {
+    "zh": "KR 2026 知识表示与推理会议论文",
+    "en": "KR 2026 Conference Paper"
+  },
+  "description": {
+    "zh": "适用于 KR 2026 知识表示与推理国际会议的双栏投稿及终稿。",
+    "en": "For double-column review and final papers at KR 2026."
+  },
+  "class": "article",
+  "category": "general",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/kr-2026-conference-paper/references.csl",
+  "reference": {
+    "label": "KR 2026 Submission",
+    "url": "https://kr.org/KR2026/submission.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "content_areas": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Content areas"
+      },
+      "description": "For anonymous review, enter the research content areas in place of authors."
+    },
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export part"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "supplement"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "论文",
+          "en": "Paper"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": "Write extra material in the supplementary-material section and select Supplementary material for a separate PDF.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "supplementary-material"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contact"
+    ]
+  }
+}

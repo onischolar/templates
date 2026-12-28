@@ -1,6 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("data-availability", "data-availability-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
   show: oni-academic-defaults
   let document-type = meta.at("document_type", default: "full")
   let supplement-only = document-type == "supplement"
@@ -103,5 +112,12 @@
         render-bib(slots.bibliography, size: 10pt, leading: 4pt, entry-spacing: 3pt)
       }
     }
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_type",default:"full")=="article" {
+    if omitted-slot("appendix") {omission-notice("Appendix material is not included in this main export. Select Separate supplement to view or export it.")}
   }
 }

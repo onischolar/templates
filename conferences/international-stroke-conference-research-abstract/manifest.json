@@ -1,0 +1,97 @@
+{
+  "id": "international-stroke-conference-research-abstract",
+  "name": {
+    "zh": "国际卒中大会最新突破研究摘要",
+    "en": "International Stroke Conference Late-Breaking Research Abstract"
+  },
+  "description": {
+    "zh": "适用于国际卒中大会最新突破科研摘要，含完整预览和独立投稿正文。",
+    "en": "Late-Breaking Science research abstracts for the International Stroke Conference, with a full preview and portal text."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "vancouver",
+  "reference": {
+    "label": "International Stroke Conference 2027 Submit Science",
+    "url": "https://professional.heart.org/en/meetings/international-stroke-conference/submit-science"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "完整预览保留全部；独立图表PDF自动收集正文及专用栏目的图表。",
+        "en": "Figures and tables PDF automatically collects displays from the body and dedicated slots."
+      },
+      "default": "preview",
+      "setup": true,
+      "options": [
+        "preview",
+        "abstract-body",
+        "artwork"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "abstract-body": {
+          "zh": "投稿正文",
+          "en": "Abstract text"
+        },
+        "artwork": {
+          "zh": "独立图表 PDF",
+          "en": "Figures and tables PDF"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者资历",
+        "en": "Author credentials"
+      },
+      "description": {
+        "zh": "按作者顺序填写，用分号分隔。",
+        "en": "Credentials in author order, separated by semicolons."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "body",
+    "ai-disclosure",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "acknowledgements",
+    "funding"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "conflict-of-interest",
+      "competing-interests",
+      "correspondence",
+      "cover-letter",
+      "author-bio"
+    ]
+  }
+}

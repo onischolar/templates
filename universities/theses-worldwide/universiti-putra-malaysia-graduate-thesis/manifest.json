@@ -1,0 +1,165 @@
+{
+  "id": "universiti-putra-malaysia-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-MY",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "博特拉大学硕博士学位论文",
+    "en": "Universiti Putra Malaysia Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于博特拉大学硕士与博士的英文和马来语学位论文。OniScholar 社区模板。",
+    "en": "For English and Malay master’s and doctoral theses at Universiti Putra Malaysia. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Guide to Thesis Preparation (updated 24 September 2024)",
+    "url": "https://sgs.upm.edu.my/upload/dokumen/20240925164907GUIDELINE_TO_THESIS_PREPARATION_%28Edited_240924%29.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the degree and study mode.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "master-mixed",
+        "doctoral",
+        "doctoral-mixed"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "研究型硕士",
+          "en": "Master by research"
+        },
+        "master-mixed": {
+          "zh": "混合型硕士",
+          "en": "Master by mixed mode"
+        },
+        "doctoral": {
+          "zh": "研究型博士",
+          "en": "Doctorate by research"
+        },
+        "doctoral-mixed": {
+          "zh": "混合型博士",
+          "en": "Doctorate by mixed mode"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Full degree designation, e.g. Master of Science.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Faculty, academy or institute name.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of viva voce, as on the title page.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Matriculation number"
+      },
+      "description": "Student registration number."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor’s full academic name."
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the language of the second abstract."
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the language of the second abstract."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Viva date"
+      },
+      "description": "Date of the viva voce examination."
+    },
+    "sdg": {
+      "type": "string",
+      "label": {
+        "zh": "可持续发展目标",
+        "en": "SDG"
+      },
+      "description": "Up to three Sustainable Development Goals, e.g. Goal 4: Quality Education."
+    },
+    "deputy_dean": {
+      "type": "string",
+      "label": {
+        "zh": "副院长",
+        "en": "Deputy Dean"
+      },
+      "description": "Name of the Deputy Dean of the School of Graduate Studies."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Name of the Dean of the School of Graduate Studies."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-ms",
+    "abstract-en",
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "dedication",
+    "approval",
+    "approval2",
+    "biography",
+    "publications"
+  ]
+}

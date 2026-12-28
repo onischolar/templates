@@ -95,6 +95,7 @@
   set page(margin:(top:25mm,bottom:25mm,left:30mm,right:20mm),numbering:none)
   let signed-slot(k)=if has(s(k)){s(k);next()}
   // The library requires these signed forms separately for electronic upload.
+  if named and not printing and ("embargo","recommendation","format-form","coauthor-contribution","submitted-work-declaration").any(k=>has(s(k))) {block(width:100%,above:6pt,below:6pt,if en{[The supplied signed forms are submitted separately from the electronic thesis. Select Printed binding to include them. The doctoral recommendation applies to doctoral dissertations only.]}else{[已填的簽署文件不納入電子論文；請另行繳交，或選「紙本裝訂」輸出。博士推薦相關文件僅適用博士論文。]})}
   if printing and named{
     signed-slot("authorization")
     signed-slot("embargo")
@@ -152,7 +153,14 @@
     show heading:set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
     heading(level:1,numbering:none,outlined:listed,c)
   }
-  let zabs=if en{s("abstract-zh")}else{s("abstract")}
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zabs=if en{s("abstract-zh")}else{merge-primary("abstract-zh")}
   if has(zabs){
     zh({
       title-heading(zh([中文摘要]))
@@ -163,7 +171,7 @@
     })
     next()
   }
-  let eabs=if en{s("abstract")}else{s("abstract-en")}
+  let eabs=if en{merge-primary("abstract-en")}else{s("abstract-en")}
   if has(eabs){
     text-en({
       title-heading(if en{[ABSTRACT]}else{[Abstract]})

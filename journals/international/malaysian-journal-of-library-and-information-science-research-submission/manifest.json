@@ -1,0 +1,81 @@
+{
+  "id": "malaysian-journal-of-library-and-information-science-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《马来西亚图书馆与信息科学杂志》研究论文投稿",
+    "en": "Malaysian Journal of Library and Information Science Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Malaysian Journal of Library and Information Science 原创论文，支持独立题名页。",
+    "en": "Research manuscripts and separate title-page export for Malaysian Journal of Library and Information Science."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/malaysian-journal-of-library-and-information-science-research-submission/references.csl",
+  "reference": {
+    "label": "Author Guidelines and Manuscript Template",
+    "url": "https://mjlis.um.edu.my/index.php/MJLIS/about/submissions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the main manuscript, title page or a complete checking copy.",
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "正文",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "ai-disclosure",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "author-contributions"
+    ]
+  }
+}

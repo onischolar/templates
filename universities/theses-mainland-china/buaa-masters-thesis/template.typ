@@ -259,10 +259,6 @@
   show table:set par(first-line-indent:0pt,leading:3pt,spacing:0pt)
   set math.equation(supplement:[式],numbering:n=>[(#chapter-num(n))],number-align:right)
   show math.equation.where(block:true):set block(above:6pt,below:6pt)
-  show link:it=>{
-    show regex("\\[[0-9, –-]+\\]"):x=>super(x)
-    it
-  }
   let section-start()={
     counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0)

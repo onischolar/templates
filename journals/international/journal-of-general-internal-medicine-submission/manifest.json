@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "american-medical-association",
   "reference": {
-    "label": "Journal of General Internal Medicine – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "Journal of General Internal Medicine – official instructions",
     "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/11606_JGIM%20Instructions%20for%20Authors%20%28March%202025%29.pdf"
   },
   "params": {
@@ -95,7 +95,7 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "description": "For independently numbered references, create a separate supplement manuscript with only its own content and references.",
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -125,6 +125,30 @@
         "zh": "联系电话"
       },
       "description": "Enter the corresponding author’s phone number."
+    },
+    "anonymous_ethics_approval": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理审批",
+        "en": "Anonymous ethics approval"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_funders": {
+      "type": "string",
+      "label": {
+        "zh": "匿名资助方",
+        "en": "Anonymous funders"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -169,7 +193,11 @@
       "acknowledgements",
       "author-contributions",
       "funding",
-      "competing-interests"
+      "competing-interests",
+      "ethics-approval",
+      "contributors",
+      "funders",
+      "prior-presentations"
     ]
   },
   "requires": "0.18.4"

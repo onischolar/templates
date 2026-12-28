@@ -1,0 +1,110 @@
+{
+  "id": "educacao-e-pesquisa-submission",
+  "name": {
+    "zh": "《教育与研究》投稿稿",
+    "en": "Educação e Pesquisa Manuscript"
+  },
+  "description": {
+    "zh": "《教育与研究》教育学研究、综述投稿稿，首页数据说明脚注及ABNT引文。",
+    "en": "Research and review articles for Educação e Pesquisa; first-page data note and ABNT references."
+  },
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "Educação e Pesquisa — Instruções para autores",
+    "url": "https://www.scielo.br/journal/ep/about/#instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/educacao-e-pesquisa-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Main manuscript, author information, AI-use declaration or complete proof.",
+      "options": [
+        "main",
+        "authors",
+        "ai",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "authors": {
+          "zh": "作者信息",
+          "en": "About the authors"
+        },
+        "ai": {
+          "zh": "AI使用说明",
+          "en": "AI declaration"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation supplied after acceptance."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords separated by semicolons; for accepted version."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "supplementary",
+    "ethics",
+    "anonymous-ethics",
+    "abstract-en",
+    "author-bio",
+    "anonymous-funding",
+    "anonymous-acknowledgements"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "author-bio",
+      "author-note",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "cover-letter",
+      "responsibility",
+      "permissions"
+    ]
+  },
+  "class": "article"
+}

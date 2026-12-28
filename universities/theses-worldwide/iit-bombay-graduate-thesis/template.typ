@@ -20,7 +20,7 @@
   set document(title: if has(meta.title) {meta.title} else {[Thesis]}, author: if has(author) {(author,)} else {()})
   set text(font: latin-serif,size: 12pt,lang: "en",top-edge: 1em,bottom-edge: 0pt)
   set page(paper: "a4", margin: if double {(inside: 30mm, outside: 20mm, top: 30mm, bottom: 22mm)} else {(left: 30mm,right: 20mm,top: 30mm,bottom: 22mm)}, numbering: none, header: none, footer: none, footer-descent: 10mm)
-  set par(first-line-indent: 12mm, leading: 6pt, spacing: 18pt, justify: true)
+  set par(first-line-indent: 12mm, leading: 8.7pt, spacing: 18pt, justify: true)
   let c(content, size: 12pt, weight: "regular") = align(center, text(size: size, weight: weight, content))
   let signature(caption, n: "") = block(width: 65mm, {
     if has(n) {n; parbreak()}

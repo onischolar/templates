@@ -9,9 +9,9 @@
   set document(title:meta.title,author:aa.map(a=>a.name))
   set page(paper:"a4",margin:2.5cm,footer:context grid(columns:(1fr,auto),align:(left,right),text(font:latin-serif,size:11pt)[Yönetim ve Ekonomi Araştırmaları Dergisi],text(font:latin-serif,size:11pt,counter(page).display("1"))))
   set text(font:latin-serif,size:11pt,lang:"en",top-edge:1em,bottom-edge:0pt)
-  set par(justify:true,first-line-indent:(amount:1cm,all:true),leading:5.5pt,spacing:11.5pt)
+  set par(justify:true,first-line-indent:(amount:1cm,all:true),leading:8pt,spacing:14pt)
   let row(v,n:11pt,a:left,above:0pt,below:0pt,held:false,j:false,x:0pt)=block(width:100%,inset:(left:x),above:above,below:below,sticky:held,{
-    set par(justify:j,first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
+    set par(justify:j,first-line-indent:0pt,leading:8pt,spacing:8pt)
     align(a,text(size:n,v))
   })
   let caps(v)=row(strong(upper(v)),a:center,above:6pt,below:6pt,held:true)
@@ -35,7 +35,7 @@
     }
   }
   let abstract-box(label,body,kw-label,kw,jel-label)={
-    if ok(body){caps(label);block(width:100%,below:6pt,{set par(justify:true,first-line-indent:(amount:1cm,all:true),leading:5.5pt,spacing:5.5pt);emph(body)})}
+    if ok(body){caps(label);block(width:100%,below:6pt,{set par(justify:true,first-line-indent:(amount:1cm,all:true),leading:8pt,spacing:8pt);emph(body)})}
     if ok(kw){row([#strong(kw-label) #emph(kw)],below:6pt)}
     if ok(g("jel")){row([#strong(jel-label) #emph(g("jel"))],below:6pt)}
   }
@@ -74,9 +74,9 @@
     heading(level:1,numbering:none)[Acknowledgements]
     s("acknowledgements")
   }
-  if ok(s("bibliography")){
+  if ok(s("bibliography")) or ok(s("bib_manual")){
     heading(level:1,numbering:none)[References]
-    render-bib(s("bibliography"),size:11pt,leading:5.5pt,hanging-indent:.5in,entry-spacing:11.5pt)
+    if ok(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:8pt,hanging-indent:.5in,entry-spacing:14pt)}else{s("bib_manual")}
   }
   if ok(s("appendix")){s("appendix")}
 }

@@ -1,6 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
   let affiliations(a) = a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
@@ -67,7 +75,10 @@
   let opening = {
       set text(font: latin-sans, size: 8.6pt)
       set par(first-line-indent: 0pt, leading: 2.7pt)
-      if "abstract" in slots { block(below: 10pt, strong(slots.abstract)) }
+      if "abstract" in slots {
+        show footnote: f => [(#f.body)]
+        block(below: 10pt, strong(slots.abstract))
+      }
       if meta.keywords.len() > 0 { block(below: 7pt, meta.keywords.split(", ").join(" | ")) }
       slots.at("opening", default: [])
     }

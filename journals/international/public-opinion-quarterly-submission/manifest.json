@@ -1,0 +1,97 @@
+{
+  "id": "public-opinion-quarterly-submission",
+  "name": {
+    "zh": "舆论季刊（Public Opinion Quarterly）投稿稿",
+    "en": "Public Opinion Quarterly Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Public Opinion Quarterly》初次投稿；匿名主稿及独立题名页。",
+    "en": "For initial submissions to Public Opinion Quarterly, including the anonymous manuscript and separate title page."
+  },
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "chicago-author-date",
+  "lang": "en-US",
+  "reference": {
+    "label": "Public Opinion Quarterly — Instructions to Authors",
+    "url": "https://academic.oup.com/poq/pages/general_instructions"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The app’s anonymous review setting controls author visibility. Choose the anonymous manuscript, separate title page, or named complete copy.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Full manuscript"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Mailing address of the corresponding author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-note",
+    "ai-declaration",
+    "author-contributions",
+    "ethics-statement",
+    "transparency-statement",
+    "present-affiliation",
+    "permission"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-note",
+      "author-contributions",
+      "ethics-statement",
+      "transparency-statement",
+      "present-affiliation",
+      "permission",
+      "data-availability"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.19.0"
+}

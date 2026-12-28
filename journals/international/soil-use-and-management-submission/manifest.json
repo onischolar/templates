@@ -1,0 +1,112 @@
+{
+  "id": "soil-use-and-management-submission",
+  "name": {
+    "zh": "《土壤利用与管理》投稿稿",
+    "en": "Soil Use and Management Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《土壤利用与管理》的学术论文投稿，含正文及独立补充材料。",
+    "en": "For Soil Use and Management article submissions, with manuscript and separate supporting material."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Soil Use and Management — Author Guidelines",
+    "url": "https://bsssjournals.onlinelibrary.wiley.com/hub/14752743/forauthors.html"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立支持材料",
+          "en": "Supporting material"
+        },
+        "title": {
+          "en": "Title page",
+          "zh": "独立署名页"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": "Choose main manuscript or separate upload; Complete proof retains supplied content."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Short title under 70 characters."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "setup": true,
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Continuous line numbering for editorial review. Disable for an accessible proof."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "short_title"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement"
+    ]
+  },
+  "slotOrder": [
+    "correspondence",
+    "present-addresses",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ethics-statement",
+    "ai-declaration",
+    "appendix",
+    "supporting-note",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "supplementary",
+    "graphical-abstract",
+    "synopsis"
+  ],
+  "requires": "0.18.4"
+}

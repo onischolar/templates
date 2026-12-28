@@ -1,0 +1,272 @@
+{
+  "id": "regional-anesthesia-and-pain-medicine-research-submission",
+  "name": {
+    "zh": "《区域麻醉与疼痛医学》研究论文",
+    "en": "Regional Anesthesia & Pain Medicine Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《区域麻醉与疼痛医学》研究论文的投稿稿及独立投稿文件。",
+    "en": "Research manuscript and related submission files for Regional Anesthesia & Pain Medicine."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/regional-anesthesia-and-pain-medicine-research-submission/citation.csl",
+  "reference": {
+    "label": "Regional Anesthesia & Pain Medicine Author Guidelines",
+    "url": "https://rapm.bmj.com/pages/authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "投稿前填写核实的伦理、资金及利益冲突声明。",
+        "en": "Complete the verified ethics, funding, and conflicts of interest statements before submitting."
+      },
+      "default": "submission",
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "submission"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "submission": {
+          "zh": "投稿稿",
+          "en": "Submission"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系电话。",
+        "en": "Telephone number of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现工作地址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "现地址与开展研究时的单位不同时填写。",
+        "en": "Present affiliation if different from the institution where the work was conducted."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "登记库名称、网址和登记号。",
+        "en": "Trial registry name, URL, and registration number."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿稿按原件编号；无障碍导出可关闭。",
+        "en": "Line numbering per official template; disable for accessible copy."
+      },
+      "default": true
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "依作者顺序用分号分隔。",
+        "en": "Degrees in author order, separated by semicolons."
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running Head"
+      },
+      "description": {
+        "zh": "简短描述性题名。",
+        "en": "A short descriptive title."
+      },
+      "default": ""
+    },
+    "trial_registry_name": {
+      "type": "string",
+      "label": {
+        "zh": "试验登记库",
+        "en": "Trial registry"
+      },
+      "description": {
+        "zh": "登记库名称。",
+        "en": "Trial registry name."
+      },
+      "default": ""
+    },
+    "trial_registration_date": {
+      "type": "string",
+      "label": {
+        "zh": "试验登记日期",
+        "en": "Registration date"
+      },
+      "description": {
+        "zh": "前瞻登记日期。",
+        "en": "Date of prospective registration."
+      },
+      "default": ""
+    },
+    "trial_enrollment_date": {
+      "type": "string",
+      "label": {
+        "zh": "首例入组日期",
+        "en": "First enrolment date"
+      },
+      "description": {
+        "zh": "首位参与者入组日期。",
+        "en": "First participant enrolment date."
+      },
+      "default": ""
+    },
+    "trial_registry_url": {
+      "type": "string",
+      "label": {
+        "zh": "试验登记链接",
+        "en": "Registration link"
+      },
+      "description": {
+        "zh": "试验登记记录的网址。",
+        "en": "URL of the registered trial documents."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "introduction",
+    "conceptual-framework",
+    "methods",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "implications",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "conflict-of-interest",
+    "anonymous-conflict-of-interest",
+    "funding",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "key-known",
+    "key-adds",
+    "key-implications",
+    "funder-role",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "funder-role",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

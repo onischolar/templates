@@ -1,5 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
+// A bare appendix still needs a semantic title. Its visible label is already the numbering.
+#let oni-bare-app-cn = [附录#metadata("oni-bare-appendix")]
+#let oni-bare-app-en = [Appendix#metadata("oni-bare-appendix")]
+#let oni-is-bare-app(body) = body == oni-bare-app-cn or body == oni-bare-app-en
+#let oni-app-visible(body) = if oni-is-bare-app(body) { [] } else { body }
+#let oni-app-outline(it) = if it.element.func() == heading and oni-is-bare-app(it.element.body) {
+  show link: set text(fill: black)
+  link(it.element.location(), it.indented(it.prefix(), [#text(" ")#box(width:1fr,it.fill) #text("\u{2060}")#it.page()]))
+} else { it }
+#let oni-app-label(it, gap: 0pt) = { context numbering(it.numbering, ..counter(heading).at(it.location())); if gap > 0pt { v(gap) } }
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let get(k) = meta.at(k, default: "")
@@ -41,7 +51,7 @@
     return new-cover(align(center + horizon, stack(dir: ttb, spacing: 16mm, upright(meta.title), upright("哈尔滨工业大学"+degree+"学位论文"))))
   }
   if get("cover_pdf") != "" and not meta.is_blind {
-    oni-embed-pdf-pages(get("cover_pdf"), pages: meta.at("cover_pages", default: (1,)))
+    oni-embed-pdf-pages(get("cover_pdf"), pages: range(1,calc.max(1,calc.floor(meta.at("cover_pages", default: 1)))+1))
   } else {
     new-cover({
       set par(justify: false, first-line-indent: 0pt)
@@ -192,15 +202,18 @@
   }
   show outline.entry: set par(first-line-indent: 0pt); show outline.entry: set text(font: zh-serif, size: 12pt)
   show outline.entry.where(level: 1): set text(font: zh-strong)
+  show outline.entry: oni-app-outline
   let body-headings = if slots.body.func() == [].func() { slots.body.children } else { (slots.body,) }
   if body-headings.any(h => h.func() == heading) {
     section([目　录], outline(title: none, depth: 3, indent: auto), listed: false)
     set text(font: latin-serif, lang: "en")
     show heading: set text(font: latin-serif)
     show outline.entry: it => {
-      let body = headings-en.at(strings(it.body()), default: it.body())
+      let body = if oni-is-bare-app(it.element.body) { [] } else { headings-en.at(strings(it.body()), default: it.body()) }
+      let at-app = query(<oni-hit-humanities-app-start>).first(default:none)
+      let in-app = at-app != none and it.element.location().page() >= at-app.location().page()
       let pfx = if it.element.numbering == none { none }
-        else if it.level == 1 { [Chapter #counter(heading).at(it.element.location()).first()] }
+        else if it.level == 1 { if in-app {[Appendix #numbering("A",counter(heading).at(it.element.location()).first())]} else {[Chapter #counter(heading).at(it.element.location()).first()]} }
         else { it.prefix() }
       link(it.element.location(), it.indented(pfx, [
         #text(font: latin-serif, weight: if it.level == 1 { "bold" } else { "regular" }, body)
@@ -214,6 +227,7 @@
   set page(numbering: "1", footer: folio("1"))
   counter(page).update(1); counter(heading).update(0)
   let content(doc, appendix: false) = {
+    show heading.where(level:1): it=>if appendix and oni-is-bare-app(it.body){oni-app-label(it)}else{it}
     set heading(numbering: (..tokens) => {
       let ns = tokens.pos()
       if appendix and ns.len() == 1 { [附录 #numbering("A", ns.first())　] }
@@ -239,7 +253,7 @@
       items.join()
     }
     let original = if doc.func() == [].func() { doc.children } else { (doc,) }
-    let first = original.position(is-chapter); let nodes = if not appendix {original} else if first==none {(heading(depth:1,[]),)+original} else {
+    let first = original.position(is-chapter); let nodes = if not appendix {original} else if first==none {(heading(depth:1,oni-bare-app-cn),)+original} else {
       let prefix=original.slice(0,first); let anchor=prefix.last(default:none)
       let anchored=anchor!=none and anchor.func()==(context {}).func()
       (if anchored{(anchor,)}else{()})+(original.at(first),)+(if anchored{prefix.slice(0,-1)}else{prefix})+original.slice(first+1)
@@ -261,6 +275,7 @@
   }
   if "appendix" in slots {
     pagebreak(weak: true); counter(heading).update(0)
+    [#metadata(none)<oni-hit-humanities-app-start>]
     content(slots.appendix, appendix: true)
   }
   if not meta.is_blind {

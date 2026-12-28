@@ -146,10 +146,6 @@
   set footnote(numbering:"[1]")
   show footnote.entry:set text(size:9pt)
   let numeric=g("style") in (none,"","china-national-standard-gb-t-7714-2015-numeric","china-national-standard-gb-t-7714-2025-numeric","chinese-gb7714-2005-numeric")
-  show link:it=>{
-    show regex("\\[[0-9, –-]+\\]"):x=>if numeric{super(x)}else{x}
-    it
-  }
   slots.body
   let end(t)={pagebreak(weak:true);section(t)}
   if has("bibliography"){

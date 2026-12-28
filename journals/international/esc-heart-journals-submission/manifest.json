@@ -13,7 +13,7 @@
   "lang": "en-GB",
   "citationStyle": "european-heart-journal",
   "reference": {
-    "label": "European Heart Journal – official author instructions (accessed 2026-12-27)",
+    "label": "European Heart Journal – official author instructions",
     "url": "https://academic.oup.com/eurheartj/pages/General_Instructions"
   },
   "params": {
@@ -73,12 +73,13 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Use separate text and graphical abstract-text files for initial submission. Complete review PDF keeps both beside the main text.",
+      "description": "Choose a manuscript or separate files. Separate figures automatically collects all manuscript images.",
       "options": [
         "review-copy",
         "manuscript",
         "abstract",
-        "graphical-text"
+        "graphical-text",
+        "figures-file"
       ],
       "optionLabels": {
         "review-copy": {
@@ -96,6 +97,10 @@
         "graphical-text": {
           "zh": "图形摘要文字",
           "en": "Structured graphical abstract text"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
         }
       },
       "default": "review-copy",
@@ -123,7 +128,9 @@
     "funding",
     "competing-interests",
     "data-availability",
+    "data-availability-blind",
     "ethics",
+    "ethics-blind",
     "bibliography",
     "tables",
     "figure-legends",
@@ -134,6 +141,10 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "ethics"
     ]
   },
   "requires": "0.18.4"

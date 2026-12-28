@@ -1,0 +1,74 @@
+{
+  "id": "amee-conference-research-abstract",
+  "name": {
+    "zh": "国际卫生专业教育协会 AMEE 大会研究摘要",
+    "en": "The International Association for Health Professions Education (AMEE) Conference Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 AMEE 大会简短交流/ePoster及科研、博士研究报告的会议投稿摘要。题名≤20词，简短摘要≤350词，科研报告摘要≤650词、文献最多2条；每人一个主要单位，作者超过6人用 et al.。",
+    "en": "Conference-submission abstract for AMEE short communications/ePosters and research/doctoral report presentations. Title ≤20 words; short abstracts ≤350 words, research abstracts ≤650 plus up to two references. One primary affiliation each; use et al. beyond six authors."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "AMEE 2027 Abstract Submission Guidelines",
+    "url": "https://amee.org/wp-content/uploads/2026/09/AMEE_2027_Abstract_Submission_Guidelines.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "take-home-message",
+    "tables",
+    "figures",
+    "conflict-of-interest",
+    "funding",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "abstract_type": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类型",
+        "en": "Abstract type"
+      },
+      "default": "short",
+      "options": [
+        "short",
+        "research",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "short": {
+          "zh": "简短交流/电子海报",
+          "en": "Short communication/ePoster"
+        },
+        "research": {
+          "zh": "科研报告摘要",
+          "en": "Research report abstract"
+        },
+        "doctoral": {
+          "zh": "博士研究报告摘要",
+          "en": "Doctoral report abstract"
+        }
+      },
+      "description": "Short: 350 words, includes take-home messages. Research and doctoral: 650 words plus at most two references.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "funding",
+      "conflict-of-interest",
+      "ai-disclosure"
+    ]
+  }
+}

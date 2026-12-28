@@ -1,0 +1,144 @@
+{
+  "id": "universiti-malaysia-sabah-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ms-MY",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "马来西亚沙巴大学硕博士学位论文",
+    "en": "Universiti Malaysia Sabah Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于马来西亚沙巴大学英语与马来语硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For English and Malay master’s and doctoral theses and dissertations at Universiti Malaysia Sabah. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Garis Panduan Penyerahan dan Penulisan Tesis/Disertasi Gaya UMS 2018 (Pindaan 2021)",
+    "url": "https://www.ums.edu.my/ppps/images/PenulisanGayaBahasa2014/202209_Garis_Panduan_Penyerahan_Dan_Penulisan_Tesis_Disertasi_UMS_new_16062022_.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree level.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Full name of the degree, e.g. Sarjana Sains (Master of Science).",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official faculty, institute or centre name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Year of final thesis submission.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Date of the declaration."
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Registration number on the declaration."
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Title translated into the other abstract language."
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the other abstract’s language."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full name of the thesis supervisor."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Viva date"
+      },
+      "description": "Date of the viva examination."
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Field of study"
+      },
+      "description": "Name of the field approved for the degree."
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-ms",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "glossary",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ]
+}

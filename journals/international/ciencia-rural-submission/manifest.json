@@ -1,0 +1,123 @@
+{
+  "id": "ciencia-rural-submission",
+  "name": {
+    "zh": "《乡村科学》投稿稿",
+    "en": "Ciência Rural Manuscript"
+  },
+  "description": {
+    "zh": "《乡村科学》研究论文、综述和短通讯投稿稿，双语题名和摘要，图表置文末。",
+    "en": "For Ciência Rural research articles, reviews and short communications with bilingual title and abstract, tables and figures after references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Ciência Rural — Instructions for authors",
+    "url": "https://www.ufsm.br/siterevista/cienciarural/instructions-for-authors?language=en-US"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ciencia-rural-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Manuscript with tables and figures at the end (one page per item); supplemental material separately.",
+      "options": [
+        "main",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Portuguese counterpart of an English manuscript title."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English counterpart of a Portuguese manuscript title."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Keywords in Portuguese, separated by semicolons."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Keywords in English, separated by semicolons."
+    },
+    "supplement_url": {
+      "type": "string",
+      "label": {
+        "zh": "补充材料链接",
+        "en": "Supplementary material URL"
+      },
+      "description": "DOI or stable repository URL."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-pt",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "author-contributions",
+    "funding",
+    "verbal-report",
+    "ethics",
+    "data-availability",
+    "anonymous-data-availability",
+    "supplementary",
+    "ai-use"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

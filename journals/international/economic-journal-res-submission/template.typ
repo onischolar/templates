@@ -87,12 +87,12 @@
     first-title([Supplementary material])
     if named {for a in authors{block(a.name)}}
     first-title()
-    section("Supplementary material","supplement")
+    if available("supplement") {s("supplement");parbreak()}
     if available("appendix"){section(if g("appendix_type",d:"online")=="online"{"Online Appendix"}else{"Appendix"},"appendix")}
   }
 
   if mode=="title"{first-title();if named{ident();private()}}
-  else if mode=="supplement"{suppl()}
+  else if mode=="supplement"{suppl();if available("supplement") or available("appendix"){refs(lead:15.6pt,gap:15.6pt)}}
   else {
     first-title()
     if named{ident()}

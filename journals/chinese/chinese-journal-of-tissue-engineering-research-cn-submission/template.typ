@@ -2,6 +2,13 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:),slots: (:)) = {
+  let meta = {
+    let out = meta
+    if meta.is_blind {
+      for (key, safe) in (("conflict","anonymous_conflict"), ("data_access","anonymous_data_access"), ("ethics","anonymous_ethics"),) { out.insert(key, meta.at(safe, default: "")) }
+    }
+    out
+  }
   show: oni-academic-defaults
   show: oni-figures
   let m(k)=meta.at(k,default:"")
@@ -60,14 +67,18 @@
   if meta.keywords_list.len()>0{field([关键词：],meta.keywords_list.join("；"))}
   if named{field([基金资助：],m("funding"))}
   field([试验注册：],m("trial_registration"))
-  if has(m("title_en")){front(m("title_en"),size:14pt,font:latin-serif,weight:"bold",where:center,sticky:true)}
-  if has(byline(en:true)){front(byline(en:true),font:latin-serif,where:center,sticky:true)}
-  if orgs.any(n=>translation(n)!=none){front(institutions(en:true),font:latin-serif,where:center)}
-  if has(s("abstract-en")){
-    front([Abstract],font:latin-sans,weight:"bold",sticky:true)
-    front(s("abstract-en"),font:latin-serif)
+  let has-english-content = (has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0
+    or meta.authors.any(a => has(a.at("name_en", default: "")) or a.affiliation_list.any(u => has(u.at("name_en", default: "")))))
+  if has-english-content {
+    if has(m("title_en")){front(m("title_en"),size:14pt,font:latin-serif,weight:"bold",where:center,sticky:true)}
+    if has(byline(en:true)){front(byline(en:true),font:latin-serif,where:center,sticky:true)}
+    if orgs.any(n=>translation(n)!=none){front(institutions(en:true),font:latin-serif,where:center)}
+    if has(s("abstract-en")){
+      front([Abstract],font:latin-sans,weight:"bold",sticky:true)
+      front(s("abstract-en"),font:latin-serif)
+    }
+    if meta.keywords_en_list.len()>0{field([Key words:],meta.keywords_en_list.join("; "),en:true)}
   }
-  if meta.keywords_en_list.len()>0{field([Key words:],meta.keywords_en_list.join("; "),en:true)}
   if named{
     field([Funding:],m("funding_en"),en:true)
     field([第一作者：],m("first_author_bio"))
@@ -115,8 +126,35 @@
     set par(justify:false)
     render-bib(refs,size:10.5pt,leading:4.5pt,entry-spacing:4.5pt)
   }
-  if has(s("appendix")){
-    heading(numbering:none)[附录]
-    s("appendix")
+  let render-appendix(doc) = {
+    counter(heading).update(0)
+    set heading(supplement: [附录], numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      content
+    }
+    if cuts.len() == 0 {
+      heading(numbering: none)[附录 A]
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        nodes.at(start)
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
   }
+  if has(s("appendix")){ render-appendix(s("appendix")) }
 }

@@ -17,7 +17,7 @@
   let cn=zh-serif
   let flat(x,f:cn,z:12pt,b:false)={
     set text(font:f,size:z,top-edge:z,bottom-edge:0pt,weight:if b {"bold"}else{"regular"})
-    set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+    set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
     x
   }
   let heading-label(x)=flat(x,z:12pt,b:true)
@@ -25,7 +25,7 @@
   set document(title:title,author:names)
   set page(paper:"a4",margin:(top:82.2pt,bottom:113.4pt,left:76.55pt,right:68.05pt),footer:folio,footer-descent:26.6pt)
   set text(font:cn,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt,fill:black)
-  set par(first-line-indent:(amount:24pt,all:true),leading:6pt,spacing:6pt,justify:true)
+  set par(first-line-indent:(amount:24pt,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
   set heading(numbering:(..ns)=>{
     let vals=ns.pos()
     if vals.len()==1 {numbering("一、",vals.first())}
@@ -41,7 +41,7 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set table(align:left+top,inset:(x:4pt,y:3pt))
   show table.cell: set text(font:cn,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
-  show table.cell: set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show table.cell: set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
   show figure.where(kind:image):it=>context {let gap=text.size+par.leading; if it.placement==none {block(above:gap,below:gap,it)} else {set place(clearance:calc.max(gap.to-absolute(),place.clearance.to-absolute()));it}}
@@ -55,7 +55,7 @@
   if has(abs) {
     block(width:100%,below:6pt,{
       set text(font:zh-fangsong)
-      set par(first-line-indent:(amount:30pt,all:true),leading:6pt,spacing:6pt,justify:true)
+      set par(first-line-indent:(amount:30pt,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
       [#text(font:zh-sans)[摘要：]#abs]
     })
   }
@@ -68,7 +68,43 @@
   s("body")
   if has(bib) {
     heading(numbering:none,outlined:false,[参考文献])
-    render-bib(bib,size:12pt,leading:6pt,entry-spacing:6pt)
+    render-bib(bib,size:12pt,leading:8.7pt,entry-spacing:8.7pt)
   }
-  if has(s("appendix")) { heading(numbering:none,outlined:false,[附录]); s("appendix") }
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+  if has(s("appendix")) {render-appendix(s("appendix"), bare:{heading(numbering:none,outlined:false,[附录])})}
 }

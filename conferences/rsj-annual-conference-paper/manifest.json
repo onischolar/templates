@@ -1,0 +1,92 @@
+{
+  "id": "rsj-annual-conference-paper",
+  "name": {
+    "zh": "日本机器人学会学术讲演会论文",
+    "en": "Robotics Society of Japan Annual Conference Paper"
+  },
+  "description": {
+    "zh": "适用于日本ロボット学会学术讲演会的一至四页日文或英文论文，支持与学会誌 Letter 同投的双语题名模式。",
+    "en": "For Japanese or English one-to-four-page RSJ annual conference papers, including the optional bilingual title for simultaneous Letter submission."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "ja-JP",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/rsj-annual-conference-paper/citation.csl",
+  "reference": {
+    "label": "第44回日本ロボット学会学術講演会 原稿執筆要領",
+    "url": "https://ac.rsj-web.org/2026/authorguidelines/"
+  },
+  "params": {
+    "presenter-index": {
+      "type": "string",
+      "label": {
+        "zh": "报告人序号",
+        "en": "Presenter number"
+      },
+      "description": "Position of the presenting author, e.g. 1.",
+      "default": "1"
+    },
+    "letter-bilingual": {
+      "type": "boolean",
+      "label": {
+        "zh": "Letter 同投双语",
+        "en": "Bilingual Letter submission"
+      },
+      "description": "Show bilingual titles and bylines for simultaneous Letter submissions.",
+      "default": false,
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title for the bilingual simultaneous Letter option."
+    },
+    "abstract-language": {
+      "type": "string",
+      "label": {
+        "zh": "要旨语言",
+        "en": "Abstract language"
+      },
+      "description": "Choose the single abstract printed in the conference paper.",
+      "default": "auto",
+      "options": [
+        "auto",
+        "japanese",
+        "english"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Auto"
+        },
+        "japanese": {
+          "zh": "日文",
+          "en": "Japanese"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

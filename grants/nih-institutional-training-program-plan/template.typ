@@ -98,4 +98,28 @@
     let a = attachments.find(a => a.key == selected)
     if a != none { a.value }
   }
+  let oni-omission-notice(key, en, zh, hant, fr) = {
+    if slots.at(key, default: none) not in (none, "", [], [ ], ()) {
+      let code = meta.at("lang_code", default: "en")
+      let lang = meta.at("lang", default: "en")
+      let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { hant }
+        else if code == "zh" { zh }
+        else if code == "fr" { fr }
+        else { en }
+      block(width: 100%, above: 5pt, inset: 5pt, stroke: 0.5pt, breakable: true, text(weight: "bold", notice))
+    }
+  }
+  if selected == "program" {
+    oni-omission-notice("appendix", "Appendix not included in this export — choose Appendix (permitted materials only) to review it before submission.", "此导出件不包含附录，提交前请切换至附录（仅获准材料）查看并按申请规定处理。", "此導出件不包含附錄，提交前請切換至附錄（仅获准材料）查看並按申請規定处理。", "Annexe ne figure pas dans cet export — choisissez Appendix (permitted materials only) pour le vérifier avant soumission.")
+  }
+  if meta.at("attachment", default: "draft") in ("program", "conduct", "reproducibility", "leadership", "progress", "introduction", "support", "appendix",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "文獻表不列在此匯出稿中。請在匯出選項中選擇「參考文獻」產生。" }
+      else if code == "zh" { "文献表不列在此导出件中。请在导出选项中选择“参考文献”生成。" }
+      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « Bibliography & References Cited » dans les options d’export." }
+      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「Bibliography & References Cited」を選択してください。" }
+      else { "The reference list belongs in a separate export. Select “Bibliography & References Cited” in the export options to create it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

@@ -239,14 +239,14 @@
     v(30pt)
     [#metadata(none)<sdu-app-start>]
     counter(heading).update(0)
-    set heading(numbering:(..ns)=>{let n=ns.pos();if n.len()==1{[#apptitle #numbering("A",n.first())]}else{numbering("A.1",..n)}})
+    set heading(numbering:(..ns)=>{let n=ns.pos();if n.len()==1{[#if english{[Appendix]}else{[附录]} #numbering("A",n.first())]}else{numbering("A.1",..n)}})
     let appnum(n)=numbering("A-1",calc.max(1,counter(heading).get().first()),n)
     show figure.where(kind:image):set figure(numbering:appnum)
     show figure.where(kind:table):set figure(numbering:appnum)
     set math.equation(numbering:n=>[(#appnum(n))])
     let ap=seq(s("appendix"))
     reset()
-    if not ap.any(x=>x!=none and x.func()==heading and x.at("depth",default:1)==1){heading(apptitle,numbering:none,outlined:true)}
+    if not ap.any(x=>x!=none and x.func()==heading and x.at("depth",default:1)==1){heading([#apptitle A],numbering:none,outlined:true);counter(heading).update(1)}
     for x in ap{
       if x!=none and x.func()==heading and x.at("depth",default:1)==1{reset()}
       x

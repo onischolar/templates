@@ -69,11 +69,11 @@
   let part(t, c, listed: true) = { next(); plain(t, listed: listed); c }
   if has("abstract") { 
     part([Zusammenfassung], s("abstract"))
-    if meta.keywords_list.len() > 0 { [*Schlüsselwörter:* #meta.keywords_list.join("; ")] }
+    if meta.keywords_list.len() > 0 { parbreak(); [*Schlüsselwörter:* #meta.keywords_list.join("; ")] }
   }
   if has("abstract-en") {
     part([Abstract], s("abstract-en"))
-    if meta.keywords_en_list.len() > 0 { [*Keywords:* #meta.keywords_en_list.join("; ")] }
+    if meta.keywords_en_list.len() > 0 { parbreak(); [*Keywords:* #meta.keywords_en_list.join("; ")] }
   }
   if named and has("acknowledgements") { part([Danksagung], s("acknowledgements")) }
   context if query(heading.where(outlined: true)).len() > 0 {
@@ -126,6 +126,7 @@
       ns.slice(first + 1).join()
     } else { heading(level: 1)[Anhang]; a }
   }
+  if named and not doctoral and has("publications") {block(width:100%,above:6pt,below:6pt,[Vorveröffentlichungen werden in der Dissertation ausgegeben. Wählen Sie die Promotionsarbeit.])}
   if doctoral and named and has("publications") { part([Vorveröffentlichungen], s("publications")) }
   if has("ai-documentation") { part([Dokumentation der verwendeten KI], s("ai-documentation")) }
   if named {

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+  <info><title>JSAI Annual Conference</title><id>https://www.onischolar.com/styles/jsai-annual-conference-paper</id><link rel="self" href="https://www.onischolar.com/styles/jsai-annual-conference-paper"/><link rel="documentation" href="https://conf.ai-gakkai.or.jp/jsai2027/author-guideline/"/><category citation-format="author-date"/><updated>2026-12-27T00:00:00+00:00</updated></info>
+  <locale><terms><term name="et-al"></term></terms></locale>
+  <macro name="short"><names variable="author"><name form="short" et-al-min="2" et-al-use-first="1"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="author"><names variable="author"><name initialize="false" and="text" delimiter=", " et-al-min="100" et-al-use-first="99"/><substitute><names variable="editor"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="key"><group delimiter=" "><text macro="short"/><text macro="year"/></group></macro>
+  <citation et-al-min="2" et-al-use-first="1" disambiguate-add-year-suffix="true"><layout prefix="[" suffix="]" delimiter="; "><text macro="key"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></layout></citation>
+  <bibliography hanging-indent="true" et-al-min="100" et-al-use-first="99">
+    <sort><key macro="short"/><key macro="year"/></sort>
+    <layout suffix="."><group delimiter=" "><group prefix="[" suffix="]" delimiter=" "><text macro="short"/><text macro="year"/></group><group delimiter=": "><text macro="author"/><group delimiter=", "><text variable="title"/><text variable="container-title"/><text variable="volume" prefix="Vol. "/><text variable="issue" prefix="No. "/><text variable="page" prefix="pp. "/><text variable="publisher"/><text macro="year"/></group></group></group></layout>
+  </bibliography>
+</style>

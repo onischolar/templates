@@ -1,0 +1,129 @@
+{
+  "id": "journal-of-tropical-pediatrics-research-submission",
+  "name": {
+    "zh": "《热带儿科学杂志》研究论文",
+    "en": "Journal of Tropical Pediatrics Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《热带儿科学杂志》原始研究投稿及独立材料。",
+    "en": "Journal of Tropical Pediatrics Research Manuscript and separate submission files."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "oxford-journals-scimed-numeric",
+  "reference": {
+    "label": "Journal of Tropical Pediatrics Author Guidelines",
+    "url": "https://academic.oup.com/tropej/pages/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "图件、表件及补充材料单独导出。",
+        "en": "Export figures, tables and supplementary material separately."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "登记库名称、网址和登记号。",
+        "en": "Trial registry name, URL, and registration number."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "consent",
+    "credit",
+    "author-contributions",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "ai-disclosure",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "table-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "class": "article"
+}

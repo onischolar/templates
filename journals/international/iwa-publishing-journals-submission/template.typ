@@ -2,6 +2,15 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("data-availability","data-availability-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
   show: oni-academic-defaults
   let get(k, default: "") = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -65,6 +74,10 @@
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
     part("supporting-information", "Supporting information")
     part("appendix", "Appendix")
+    if (has("supporting-information") or has("appendix")) and (has("bibliography") or has("bib_manual")){
+      heading(numbering:none)[References]
+      if has("bibliography"){render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16.6pt)}else{slot("bib_manual")}
+    }
   } else if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {

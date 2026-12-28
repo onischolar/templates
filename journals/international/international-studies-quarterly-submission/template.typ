@@ -1,13 +1,27 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let alt-required(values,title)={
+    let cap=number-text(title)
+    let missing(x)=x==none or x=="" or x==cap
+    let a=values.filter(x=>not missing(x)).dedup()
+    if a.len()>0{block(width:100%,above:3pt,below:3pt,[#strong[Alt text:] #a.join("; ")])}
+    if values.len()==0 or values.any(missing){block(width:100%,above:3pt,below:3pt,[#strong[Alt text:] Add a description of this image for accessibility.])}
+  }
+
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let g(k,d:"") = meta.at(k,default:d)
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet")
+  let named = not meta.is_blind and mode in ("title", "review-copy", "cover", "data-sheet", "manuscript",)
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -35,16 +49,15 @@
 
   let graphic-alt(c) = {
     if c==none {return ()}
-    if c.func()==image {return if has(c.at("alt",default:none)){(c.alt,)}else{()}}
+    if c.func()==image {return (c.at("alt",default:none),)}
     let out=()
     for child in c.at("children",default:()){out+=graphic-alt(child)}
     if c.has("body"){out+=graphic-alt(c.body)}
     out
   }
   show: oni-figures.with(layout:p=>{
-    if p.above{p.captions;v(4pt);p.body}else{p.body;v(4pt);p.captions}
-    let alt=graphic-alt(p.body)
-    if p.kind==image and alt.len()>0 {block(above:4pt,[#strong[Alt text:] #alt.join("; ")])}
+    let alt-line()=if p.kind==image{alt-required(graphic-alt(p.body),p.title)}
+    if p.above{p.captions;alt-line();v(4pt);p.body}else{p.body;v(4pt);p.captions;alt-line()}
     if p.note!=none{block(above:4pt,p.note)}
     p.footnotes
   })
@@ -105,7 +118,7 @@
   let appendix() = {if available("appendix"){pagebreak(weak:true);s("appendix")}}
 
   if mode=="title" {first-title();if named{ident();private(); }}
-  else if mode=="supplement" {suppl()}
+  else if mode=="supplement" {suppl();if available("supplement"){refs()}}
   else if mode=="abstract" {first-title();abstract()}
   else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter")}}
   else {
@@ -117,6 +130,10 @@
     refs()
     appendix()
     
-    if mode=="review-copy"{section("Supplementary material","supplement")}
+    if mode=="review-copy"{section("Supplementary material","supplement")} else if mode == "manuscript" {
+      if slots.at("supplement", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补材”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。")))
+    }
+    }
   }
 }

@@ -15,7 +15,7 @@
   let named=not m("is_blind",d:false)
   let names=if named{m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)}else{()}
   let size=int(m("body_size",d:"12"))*1pt
-  let lead=if m("spacing",d:"1.5")=="2"{size}else{size*.5}
+  let lead=if m("spacing",d:"1.5")=="2"{size*1.3}else{size*.725}
   set document(title:m("title"),author:names)
   set text(font:latin-serif,size:size,lang:if ga{"ga"}else{"en"},region:"IE",fill:black,top-edge:1em,bottom-edge:0pt)
   set page(paper:"a4",margin:(left:35mm,right:20mm,top:20mm,bottom:20mm),numbering:none)

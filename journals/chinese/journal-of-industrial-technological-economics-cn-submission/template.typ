@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:),slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
@@ -89,7 +125,7 @@
   show table.cell:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
   set math.equation(numbering:"(1)",supplement:[式])
   if has(body){body}
-  if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if has(s("appendix")){render-appendix(s("appendix"))}
   if named and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
   if has(m("aigc")){front([#strong[人工智能使用说明：]#m("aigc")])}
   let refs=if has(s("bibliography")){s("bibliography")}else{s("bib_manual")}
@@ -98,11 +134,16 @@
     set par(justify:false)
     render-bib(refs,size:10.5pt,leading:4.5pt,entry-spacing:4.5pt)
   }
-  if has(m("title_en")){front(m("title_en"),size:14pt,font:latin-serif,weight:"bold",where:center,sticky:true,above:8pt)}
-  if has(m("subtitle_en")){front(m("subtitle_en"),size:12pt,font:latin-serif,where:center,sticky:true)}
-  if has(byline(en:true)){front(byline(en:true),font:latin-serif,where:center,sticky:true)}
-  if orgs.any(n=>enunit(n)!=none){front([（#addresses(en:true)）],font:latin-serif,style:"italic",where:center)}
-  if has(s("abstract-en")){front([#strong[〔Abstract〕]#s("abstract-en")],font:latin-serif)}
-  if meta.keywords_en_list.len()>0{front([#strong[〔Key words〕]#meta.keywords_en_list.join("; ")],font:latin-serif)}
+  let has-english-content = (has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0
+    or has(m("subtitle_en"))
+    or meta.authors.any(a => has(a.at("name_en", default: "")) or a.affiliation_list.any(u => has(u.at("name_en", default: "")))))
+  if has-english-content {
+    if has(m("title_en")){front(m("title_en"),size:14pt,font:latin-serif,weight:"bold",where:center,sticky:true,above:8pt)}
+    if has(m("subtitle_en")){front(m("subtitle_en"),size:12pt,font:latin-serif,where:center,sticky:true)}
+    if has(byline(en:true)){front(byline(en:true),font:latin-serif,where:center,sticky:true)}
+    if orgs.any(n=>enunit(n)!=none){front([（#addresses(en:true)）],font:latin-serif,style:"italic",where:center)}
+    if has(s("abstract-en")){front([#strong[〔Abstract〕]#s("abstract-en")],font:latin-serif)}
+    if meta.keywords_en_list.len()>0{front([#strong[〔Key words〕]#meta.keywords_en_list.join("; ")],font:latin-serif)}
+  }
   if has(m("jel")){front([#strong[〔JEL classification〕]#m("jel")],font:latin-serif,size:9pt)}
 }

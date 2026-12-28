@@ -141,4 +141,94 @@
   }
   set document(title: if title in (none, "") { "Research proposal" } else { title }, author: ())
   if draft { render(false); pagebreak(weak: true); counter(page).update(1); render(true) } else { render(part == "b2") }
+  let oni-omission-notice(key, en, zh, hant, fr) = {
+    if slots.at(key, default: none) not in (none, "", [], [ ], ()) {
+      let code = meta.at("lang_code", default: "en")
+      let lang = meta.at("lang", default: "en")
+      let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { hant }
+        else if code == "zh" { zh }
+        else if code == "fr" { fr }
+        else { en }
+      block(width: 100%, above: 5pt, inset: 5pt, stroke: 0.5pt, breakable: true, text(weight: "bold", notice))
+    }
+  }
+  if part == "b2" {
+    oni-omission-notice("abstract", "Abstract not included in this export — choose Part B-1 to review it before submission.", "此导出件不包含摘要，提交前请切换至B1部分查看并按申请规定处理。", "此導出件不包含摘要，提交前請切換至B1部分查看並按申請規定处理。", "Résumé ne figure pas dans cet export — choisissez Part B-1 pour le vérifier avant soumission.")
+    oni-omission-notice("appendix", "Appendix not included in this export — choose Part B-1 / Combined working draft to review it before submission.", "此导出件不包含附录，提交前请切换至B1部分／合并工作稿查看并按申请规定处理。", "此導出件不包含附錄，提交前請切換至B1部分／合並工作稿查看並按申請規定处理。", "Annexe ne figure pas dans cet export — choisissez Part B-1 / Combined working draft pour le vérifier avant soumission.")
+  }
+
+  // Filled fields belonging to another official form or attachment remain in the manuscript.
+  let omitted-field-notice(keys, en, zh, tw, ko, ar, private:false) = {
+    if (not private or not meta.is_blind) and keys.any(k => slots.at(k,default:none) not in (none,"",[],[ ],())) {
+      let lang = meta.at("lang", default:"en")
+      let code = meta.at("lang_code", default:"en")
+      let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { "目前匯出稿未包含已填寫的其他欄目。" + tw }
+      else if code == "zh" { "当前导出件不包含已填写的其他栏目。" + zh }
+      else if code == "ko" and ko != en { "현재 내보내기에 다른 양식의 입력 내용이 포함되어 있지 않습니다. " + ko }
+      else if code == "ar" and ar != en { "هذا التصدير لا يتضمن محتوى النموذج الآخر. " + ar }
+      else { "Content entered for another form is not included in this export. " + en }
+      block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,breakable:true,text(notice))
+    }
+  }
+  if part == "b1" {
+    omitted-field-notice(
+      (
+      "researcher-cv",
+      "cv",
+    ),
+      "Choose Part B-2 to review the researcher CV.",
+      "请切换“B2 支持材料”查看研究者简历。",
+      "請切換“B2 支持材料”查看研究者簡歷。",
+      "Choose Part B-2 to review the researcher CV.",
+      "Choose Part B-2 to review the researcher CV.",
+      private:true,
+    )
+  }
+  if part == "b1" {
+    omitted-field-notice(
+      (
+      "organisation-overview",
+      "overview",
+      "organisation-capacity",
+      "organisations",
+    ),
+      "Choose Part B-2 to review participating organisation information.",
+      "请切换“B2 支持材料”查看参与机构信息。",
+      "請切換“B2 支持材料”查看參與機構信息。",
+      "Choose Part B-2 to review participating organisation information.",
+      "Choose Part B-2 to review participating organisation information.",
+      private:true,
+    )
+  }
+  if part == "b1" {
+    omitted-field-notice(
+      (
+      "additional-ethics",
+      "ethics",
+      "security-screening",
+      "security",
+      "green-charter",
+      "environment",
+    ),
+      "Choose Part B-2 to review ethics, security and green charter information.",
+      "请切换“B2 支持材料”查看伦理、安全和环境栏目。",
+      "請切換“B2 支持材料”查看伦理、安全和環境欄目。",
+      "Choose Part B-2 to review ethics, security and green charter information.",
+      "Choose Part B-2 to review ethics, security and green charter information.",
+    )
+  }
+  if part == "b1" or not global {
+    omitted-field-notice(
+      (
+      "commitment-letter",
+      "commitment",
+    ),
+      "Choose Part B-2 and Global Fellowship for the associated partner commitment letter.",
+      "请切换“B2 支持材料＋全球博士后”查看承诺函。",
+      "請切換“B2 支持材料＋全球博士後”查看承諾函。",
+      "Choose Part B-2 and Global Fellowship for the associated partner commitment letter.",
+      "Choose Part B-2 and Global Fellowship for the associated partner commitment letter.",
+      private:true,
+    )
+  }
 }

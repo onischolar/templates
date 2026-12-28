@@ -1,0 +1,83 @@
+{
+  "id": "journal-of-social-policy-submission",
+  "name": {
+    "zh": "社会政策杂志投稿稿",
+    "en": "Journal of Social Policy Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Journal of Social Policy》研究论文投稿、独立题名页及补充材料。",
+    "en": "For Journal of Social Policy manuscripts, separate title pages and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-social-policy-submission/journal-of-social-policy.csl",
+  "reference": {
+    "label": "Journal of Social Policy — Preparing your materials (Cambridge Core)",
+    "url": "https://www.cambridge.org/core/journals/journal-of-social-policy/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "具名核对稿",
+          "en": "Named checking copy"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "acknowledgements",
+    "competing-interests",
+    "funding",
+    "ethics",
+    "author-contributions"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "competing-interests",
+      "funding",
+      "ethics",
+      "author-contributions",
+      "data-availability"
+    ]
+  },
+  "class": "article"
+}

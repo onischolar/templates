@@ -66,7 +66,7 @@
     else{[#v）]}
   }
   let entry-label(el)=if el.numbering==none {[]}else{context numbering(el.numbering,..counter(heading).at(el.location()))}
-  if m("toc",d:true)!=false{
+  {
     mark(front)
     mid(t([目　录],z:15pt,w:"bold"))
     v(19pt)

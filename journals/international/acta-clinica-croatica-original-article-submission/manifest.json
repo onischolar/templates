@@ -1,0 +1,191 @@
+{
+  "id": "acta-clinica-croatica-original-article-submission",
+  "name": {
+    "zh": "《克罗地亚临床医学杂志》原创论文投稿",
+    "en": "Acta Clinica Croatica Original Article Submission"
+  },
+  "description": {
+    "zh": "《克罗地亚临床医学杂志》原创论文投稿，含投稿正文及所需分件。",
+    "en": "Acta Clinica Croatica Original Article Submission with submission components."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-clinica-croatica-original-article-submission/references.csl",
+  "reference": {
+    "label": "Acta Clinica Croatica Author Guidelines",
+    "url": "https://actaclinica.kbcsm.hr/instructions/for-authors/"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the manuscript or separate file. The anonymity switch controls author identity.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "references",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "references": {
+          "zh": "独立参考文献",
+          "en": "Separate references"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address of the corresponding author.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Running head for the manuscript.",
+      "default": ""
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "克罗地亚语题名",
+        "en": "Croatian title"
+      },
+      "description": "Croatian title.",
+      "default": ""
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "克罗地亚语关键词",
+        "en": "Croatian keywords"
+      },
+      "description": "Separate keywords with semicolons.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Confirm no conflicts or provide the competing interests statement.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirm none"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "abstract-translated",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-methods",
+    "ai-disclosure",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  },
+  "requires": "0.19.0"
+}

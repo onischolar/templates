@@ -5,7 +5,7 @@
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
-  let named = not meta.is_blind and g("submission_part") == "author"
+  let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let units(a) = a.at("affiliation_list", default: ()).filter(u => has(u.name))
   let all-units = authors.map(units).flatten()
@@ -40,7 +40,8 @@
   let field(tag, value, en: false) = if has(value) {
     line-row([#strong(tag)#value], font: if en { latin-serif } else { zh-serif }, en: en)
   }
-  if named {
+  if g("submission_part")=="author" {
+    if named {
     line-row([作者资料],fs:16pt,font:zh-strong,weight:"bold",edge:center)
     line-row(meta.title,fs:14pt,weight:"bold")
     field([作者：],byline())
@@ -50,9 +51,11 @@
     field([通信作者：],g("correspondence"))
     field([联系方式：],g("contact"))
     if has(s("acknowledgements")){field([致谢：],s("acknowledgements"))}
+    }
     return
   }
   line-row(meta.title,fs:18pt,font:zh-strong,weight:"bold",edge:center)
+  if named {line-row(byline(),edge:center);if has(addresses()){line-row([（#addresses()）],edge:center)}}
   let english-byline = {
     line-row(g("title_en"), fs: 14pt, font: latin-serif, en: true, weight: "bold", edge: center, gap: 7pt)
     line-row(byline(en: true), font: latin-serif, en: true, edge: center)
@@ -100,7 +103,48 @@
   show figure.caption: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
   set math.equation(numbering: "(1)", number-align: right)
   body
-  if has(s("appendix")) { heading(numbering: none)[附录]; s("appendix") }
+  if has(s("appendix")) {
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   if named and has(s("acknowledgements")) { field([致谢：], s("acknowledgements")) }
   if named { field([利益冲突：], g("conflict")); field([作者贡献：], g("contributions")) }
   let bib = s("bibliography")

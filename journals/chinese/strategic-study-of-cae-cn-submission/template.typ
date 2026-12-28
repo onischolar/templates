@@ -1,5 +1,22 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  // Notes in the front matter remain readable without relying on page-bottom
+  // placement inside a floating full-width block.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
+
   show figure.where(kind:image,placement:none):set block(above:15.6pt,below:15.6pt)
   show figure.where(kind:image):it=>context{
     if it.placement!=none{set place(clearance:calc.max((15.6pt).to-absolute(),place.clearance.to-absolute()));it}else{it}
@@ -38,7 +55,7 @@
    cz(if en{[(#ds)]}else{[（#ds）]},9pt,if en{latin-serif}else{zh-serif},below:10pt)
   }
  }
- let field(t,v)=if p(v){par([#strong(t)#v])}
+ let field(t,v)=if p(v){[#strong(t)#v];parbreak()}
  let abs(en:false)={
   let keys=if en{("aim_en","method_en","result_en","close_en")}else{("aim","method","result","close")}
   let tags=if en{("Objective: ","Methods: ","Results: ","Conclusions: ")}else{("目的：","方法：","结果：","结论：")}

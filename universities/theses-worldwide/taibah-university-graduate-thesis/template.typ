@@ -15,7 +15,13 @@
   let phd=get("degree",d:"masters")=="phd"
   let degree=L(if phd{[Doctor of Philosophy]}else{[Master of Sciences]},if phd{[الدكتوراه]}else{[الماجستير]})
   let short-degree=L(if phd{[PhD]}else{[MSc]},degree)
-  let full=valid(slot("body")) or valid(slot("abstract")) or valid(slot("appendix")) or valid(slot("bibliography"))
+  let full= (
+    valid(slot("body")) or valid(slot("abstract")) or valid(slot("appendix")) or valid(slot("bibliography"))
+    or valid(slot("abstract_ar"))
+    or valid(slot("abstract_en"))
+    or valid(slot("abbreviations"))
+    or (not meta.is_blind and (valid(slot("dedication")) or valid(slot("acknowledgements"))))
+  )
   let margins=(top:25mm,bottom:25mm,left:L(35mm,25mm),right:L(25mm,35mm))
   let centerline(c,s,b:false)=if valid(c){align(center,text(size:s,top-edge:if ar{"bounds"}else{s},bottom-edge:if ar{"bounds"}else{0pt},weight:if b{"bold"}else{"regular"},[#c]))}
   let line(c)=if valid(c){c;linebreak()}
@@ -118,13 +124,14 @@
     })
     if visible and valid(slot("dedication")){front(L([Dedication],[الإهداء]),slot("dedication"))}
     if visible and valid(slot("acknowledgements")){front(L([Acknowledgment],[الشكر والتقدير]),slot("acknowledgements"))}
-    if valid(slot("abstract")){front(L([Abstract],[المستخلص]),{
+    let primary-abstract=if valid(slot("abstract")){slot("abstract")}else{slot(if ar{"abstract_ar"}else{"abstract_en"})}
+    if valid(primary-abstract){front(L([Abstract],[المستخلص]),{
       set text(size:L(12pt,16pt),top-edge:"bounds",bottom-edge:"bounds")
       set par(leading:5pt,spacing:5pt,first-line-indent:0pt)
       strong(meta.title);linebreak()
       if valid(author){strong(author);linebreak()}
       set text(size:L(12pt,16pt))
-      slot("abstract")
+      primary-abstract
       if valid(meta.at("keywords",default:())){v(12pt);meta.keywords}
     })}
     if valid(slot("abstract_en")) and ar{front([Abstract],{set text(font:latin-serif,lang:"en",dir:ltr,size:12pt,top-edge:"bounds",bottom-edge:"bounds");set par(leading:5pt,spacing:5pt);set align(left);if valid(get("title_en")){strong(get("title_en"));linebreak()};if visible and valid(get("author_en")){strong(get("author_en"));linebreak()};slot("abstract_en")})}

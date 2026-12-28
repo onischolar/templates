@@ -1,5 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
+// A bare appendix still needs a semantic title. Its visible label is already the numbering.
+#let oni-bare-app-cn = [附录#metadata("oni-bare-appendix")]
+#let oni-bare-app-en = [Appendix#metadata("oni-bare-appendix")]
+#let oni-is-bare-app(body) = body == oni-bare-app-cn or body == oni-bare-app-en
+#let oni-app-visible(body) = if oni-is-bare-app(body) { [] } else { body }
+#let oni-app-outline(it) = if it.element.func() == heading and oni-is-bare-app(it.element.body) {
+  show link: set text(fill: black)
+  link(it.element.location(), it.indented(it.prefix(), [#text(" ")#box(width:1fr,it.fill) #text("\u{2060}")#it.page()]))
+} else { it }
+#let oni-app-label(it, gap: 0pt) = { context numbering(it.numbering, ..counter(heading).at(it.location())); if gap > 0pt { v(gap) } }
 #let oni-template(meta:(:),slots:(:))={
   let m(k,d:"")={let v=meta.at(k,default:d);if v==none{d}else{v}}
   let s(k)=slots.at(k,default:[])
@@ -136,7 +146,7 @@
       numbering("A",a.value.i)+str(i - k)
     }
   }
-  context if m("toc",d:true)!=false and query(heading).any(h=>h.outlined and h.level<=3){
+  context if query(heading).any(h=>h.outlined and h.level<=3){
     set-title([目录])
     mid(black([目　录],size:22pt))
     v(10pt)
@@ -146,7 +156,7 @@
         let ap-h=query(ap).find(x=>x.value.h==entry.location())
         let main-h=query(loc).find(x=>x.value==entry.location())
         let dest=if ap-h!=none{ap-h.location()}else if main-h!=none{main-h.location()}else{entry.location()}
-        let c=if ap-h!=none{[附录 #numbering("A",ap-h.value.i)　#entry.body]}else{[#head-no(entry)#entry.body]}
+        let c=if ap-h!=none{[附录 #numbering("A",ap-h.value.i)　#oni-app-visible(entry.body)]}else{[#head-no(entry)#entry.body]}
         block(width:100%,above:0pt,below:if entry.level==1{8pt}else{5pt},
           plain(link(dest,[#h(24pt*(entry.level - 1))#(if entry.level==1{black(c,size:14pt)}else{tx(c)})#h(4pt)#box(width:1fr,repeat([.],gap:1pt))#h(4pt)#folio(dest.page())])))
       }
@@ -245,11 +255,11 @@
     show heading.where(level:1):it=>{
       context {if a.get().first()>0{br()}}
       a.step()
-      hd(context[#metadata((h:it.location(),i:a.get().first()))<ujs-appendix-dest>附录 #a.display("A")　#it.body],1)
+      hd(context[#metadata((h:it.location(),i:a.get().first()))<ujs-appendix-dest>附录 #a.display("A")　#oni-app-visible(it.body)],1)
     }
     let ax=if s("appendix").func()==[].func(){s("appendix").children}else{(s("appendix"),)}
     let k=ax.position(x=>x.func()==heading and x.at("depth",default:1)==1)
-    if k==none{heading(level:1,numbering:none,[]);s("appendix")}else{
+    if k==none{heading(level:1,numbering:none,oni-bare-app-cn);s("appendix")}else{
       let prefix=ax.slice(0,k)
 
       ax.at(k);prefix.join();ax.slice(k+1).join()

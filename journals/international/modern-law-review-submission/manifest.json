@@ -1,0 +1,97 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "id": "modern-law-review-submission",
+  "name": {
+    "zh": "《现代法律评论》投稿稿",
+    "en": "The Modern Law Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于《现代法律评论》研究论文及其投稿所需文件。",
+    "en": "For research manuscripts and associated files for The Modern Law Review."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/modern-law-review-submission/style.csl",
+  "reference": {
+    "label": "The Modern Law Review Author Instructions",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14682230/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "accepted",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "review copy"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "title page"
+        }
+      },
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
+      "setup": true
+    },
+    "word_count_text": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "description": "Enter the count reported for the submission, e.g. 8000.",
+      "default": "",
+      "setup": false
+    },
+    "word_count_total": {
+      "type": "string",
+      "label": {
+        "zh": "总字数",
+        "en": "Total word count"
+      },
+      "description": "Enter the count reported for the submission, e.g. 8000.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts"
+    ]
+  }
+}

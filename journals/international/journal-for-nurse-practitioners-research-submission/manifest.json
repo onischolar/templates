@@ -1,0 +1,237 @@
+{
+  "id": "journal-for-nurse-practitioners-research-submission",
+  "name": {
+    "zh": "《执业护士杂志》原创研究论文",
+    "en": "The Journal for Nurse Practitioners Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《执业护士杂志》原创研究论文投稿，支持匿名稿、完整稿及独立文件。",
+    "en": "Research manuscript for The Journal for Nurse Practitioners, with anonymized manuscript, complete review copy and separate files."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-for-nurse-practitioners-research-submission/citation.csl",
+  "reference": {
+    "label": "The Journal for Nurse Practitioners Author Guidelines",
+    "url": "https://www.sciencedirect.com/journal/the-journal-for-nurse-practitioners/publish/guide-for-authors"
+  },
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "anonymous-ethics",
+    "consent",
+    "anonymous-consent",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "data-availability",
+    "anonymous-data-availability",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "highlights",
+    "background",
+    "purpose",
+    "limitations"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "cover-letter",
+      "consent",
+      "data-availability",
+      "consent-publication",
+      "ethics"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
+        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "artwork",
+        "supplement",
+        "cover",
+        "highlights"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "artwork": {
+          "zh": "图表文件",
+          "en": "Separate artwork"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "填写短标题。",
+        "en": "Short running title."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "填写作者学位。",
+        "en": "Degrees in author order separated by semicolons."
+      },
+      "default": ""
+    },
+    "author_titles": {
+      "type": "string",
+      "label": {
+        "zh": "作者职称",
+        "en": "Author titles"
+      },
+      "description": {
+        "zh": "填写作者职称。",
+        "en": "Job titles in author order separated by semicolons."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写通讯地址。",
+        "en": "Full correspondence postal address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "填写通讯电话。",
+        "en": "Corresponding author telephone number."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "填写正文字数。",
+        "en": "Main text word count."
+      },
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract word count"
+      },
+      "description": {
+        "zh": "填写摘要字数。",
+        "en": "Abstract word count excluding keywords."
+      },
+      "default": ""
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Figure and table count"
+      },
+      "description": {
+        "zh": "填写图表数量。",
+        "en": "Number of figures and tables."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "填写试验注册。",
+        "en": "Registry name, registration number and URL."
+      },
+      "default": ""
+    }
+  },
+  "class": "article"
+}

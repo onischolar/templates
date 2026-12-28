@@ -1,0 +1,97 @@
+{
+  "id": "eha-congress-research-abstract",
+  "name": {
+    "zh": "欧洲血液学协会大会研究摘要",
+    "en": "EHA Congress Research Abstract"
+  },
+  "description": {
+    "zh": "适用于欧洲血液学协会大会研究摘要，含完整预览与独立投稿正文。",
+    "en": "EHA Congress Research Abstract for portal preparation and full review."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "vancouver",
+  "reference": {
+    "label": "EHA 2027 Congress Abstract Submission",
+    "url": "https://ehaweb.org/connect-network/eha2027-congress/eha2027-abstract-submission"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "完整预览保留全部；投稿正文含表格，独立图片PDF自动收图。",
+        "en": "Tables stay in the abstract; Figures PDF automatically collects images."
+      },
+      "default": "preview",
+      "setup": true,
+      "options": [
+        "preview",
+        "abstract-body",
+        "artwork"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "abstract-body": {
+          "zh": "投稿正文",
+          "en": "Abstract text"
+        },
+        "artwork": {
+          "zh": "独立图片 PDF",
+          "en": "Figures PDF"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者资历",
+        "en": "Author credentials"
+      },
+      "description": {
+        "zh": "按作者顺序填写，用分号分隔。",
+        "en": "Credentials in author order, separated by semicolons."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "body",
+    "ai-disclosure",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "acknowledgements",
+    "funding"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "conflict-of-interest",
+      "competing-interests",
+      "correspondence",
+      "cover-letter",
+      "author-bio"
+    ]
+  }
+}

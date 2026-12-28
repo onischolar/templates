@@ -1,0 +1,148 @@
+{
+  "id": "public-health-nutrition-research-article-submission",
+  "name": {
+    "zh": "公共卫生营养学（PHN）研究论文投稿",
+    "en": "Public Health Nutrition Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于《Public Health Nutrition》研究论文，250词六栏结构化摘要、双盲题名页、初投稿和修订稿；修订稿表格及图题置文末。",
+    "en": "Research articles for Public Health Nutrition, six-section abstract, double-blind title page, initial and revised manuscripts, end tables/figure legends for revisions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/public-health-nutrition-research-article-submission/citation.csl",
+  "reference": {
+    "label": "Public Health Nutrition Preparing Your Materials and Template Title Page",
+    "url": "https://www.cambridge.org/core/journals/public-health-nutrition/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "initial",
+        "revision",
+        "title-page",
+        "figures-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "initial": {
+          "zh": "匿名初投稿",
+          "en": "Anonymous initial manuscript"
+        },
+        "revision": {
+          "zh": "匿名修订稿",
+          "en": "Anonymous revised manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": "Initial/revision omit title page/appendix; export separately. Use a separate supplement manuscript for its own automatic references.",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": "Required for submission; turn off for an accessible reading copy if necessary.",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address of the corresponding author.",
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "default": "",
+      "description": "Shortened title, at most 45 characters including spaces."
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "ai-methods-disclosure",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-disclosure",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "author-contributions",
+    "credit",
+    "appendix",
+    "supplementary-references",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "short_title"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "conflict-of-interest",
+      "credit",
+      "author-contributions",
+      "ethics",
+      "data-availability",
+      "ai-disclosure"
+    ]
+  }
+}

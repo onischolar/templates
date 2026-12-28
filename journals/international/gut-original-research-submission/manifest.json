@@ -11,9 +11,9 @@
   "class": "article",
   "category": "journal",
   "lang": "en-GB",
-  "citationStyle": "bmj",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/gut-original-research-submission/locator.csl",
   "reference": {
-    "label": "Gut – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "Gut – official instructions",
     "url": "https://gut.bmj.com/pages/authors"
   },
   "params": {
@@ -55,7 +55,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "description": {
+        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
+        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -104,9 +107,13 @@
     "author-contributions",
     "funding",
     "competing-interests",
+    "competing-interests-blind",
     "ethics-approval",
+    "ethics-approval-blind",
     "patient-consent-for-publication",
+    "patient-consent-for-publication-blind",
     "data-availability",
+    "data-availability-blind",
     "bibliography",
     "tables",
     "figure-legends",
@@ -126,7 +133,10 @@
       "acknowledgements",
       "author-contributions",
       "funding",
-      "competing-interests"
+      "competing-interests",
+      "ethics-approval",
+      "patient-consent-for-publication",
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

@@ -1,6 +1,42 @@
 #import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show figure.where(kind: image): it => context {
     let step = 4.5pt
     if it.placement == none {
@@ -94,7 +130,7 @@
   show figure.caption:set align(center)
   show figure.caption.where(kind:table):cap=>context{
     block(sticky:true,width:100%,grid(columns:(1fr,2fr,1fr),align:(center,center,right),
-      [],cap.body,[表#counter(figure.where(kind:table)).at(cap.location()).first()]))
+      [],cap.body,[表#numbering(cap.numbering, ..counter(figure.where(kind:table)).at(cap.location()))]))
   }
   show:flow()
   {
@@ -119,7 +155,7 @@
   v(15.15pt)
   oni-run-in-headings(slots.body,levels:(3,))
   if named and "acknowledgements" in slots {section([【附记】]);slots.acknowledgements}
-  if "appendix" in slots {section([附录]);slots.appendix}
+  if "appendix" in slots {render-appendix(slots.appendix)}
   if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     section([参考文献：])
     show:flow(sz:10.5pt,pitch:16pt,indent:0pt,just:false)

@@ -1,8 +1,80 @@
 {
-  "id":"acs-manuscript",
-  "name":{"zh":"ACS 通用 LaTeX 单栏投稿稿","en":"ACS general LaTeX-layout manuscript"},
-  "description":{"zh": "适用于采用 ACS 通用单栏格式的期刊投稿。","en": "For submissions to ACS journals that use the standard single-column format."},
-  "class":"article","category":"journal","lang":"en-US","citationStyle":"american-chemical-society",
-  "reference":{"label":"ACS Publications and Joseph Wright official LaTeX submission template","url":"https://www.overleaf.com/latex/templates/latex-template-for-american-chemical-society-acs-journal-submissions/nzngbcrcptmm"},
-  "params":{}
+  "id": "acs-manuscript",
+  "name": {
+    "zh": "ACS 通用 LaTeX 单栏投稿稿",
+    "en": "ACS general LaTeX-layout manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACS 期刊单栏初次投稿，支持主稿、独立支持材料及目录图。",
+    "en": "For ACS single-column initial submissions, with separate supporting information and TOC graphic exports."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-manuscript/citation-locator.csl",
+  "reference": {
+    "label": "ACS Publications: LaTeX template for journal submissions",
+    "url": "https://www.overleaf.com/latex/templates/latex-template-for-american-chemical-society-acs-journal-submissions/nzngbcrcptmm"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": "Choose the manuscript or separate upload. Label schemes/charts for placement at first citation. Legacy graphs are Figures.",
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "toc-graphic"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "toc-graphic": {
+          "en": "TOC graphic",
+          "zh": "独立目录图"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "schemes",
+    "charts",
+    "graphs",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supplementary-information",
+    "abbreviations",
+    "author-note"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note"
+    ]
+  }
 }

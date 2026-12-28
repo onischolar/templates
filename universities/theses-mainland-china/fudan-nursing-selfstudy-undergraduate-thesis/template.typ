@@ -47,7 +47,6 @@
   set page(..sheet,margin:(top:23mm,bottom:24mm,left:31.75mm,right:31.75mm))
   set text(font:zh-sans+latin-serif,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:21pt,spacing:21pt,justify:true)
-  show cite:it=>super(it)
   set heading(numbering:"1.1")
   show heading:it=>{
     let n=if it.level==1{16pt}else if it.level==2{14pt}else{12pt}
@@ -70,8 +69,45 @@
   }
   if q("bibliography") not in ([],none){v(13pt);ce([参考文献],n:14pt,f:zh-sans,w:"bold",l:20pt);v(9pt)
     render-bib(q("bibliography"),size:12pt,leading:13pt,entry-spacing:13pt)}
-  if q("appendix") not in ([],none){v(13pt);ce([附录],n:14pt,f:zh-sans,w:"bold",l:20pt);q("appendix")}
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      show math.equation.where(block:true):set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+  if q("appendix") not in ([],none){pagebreak(weak:true);render-appendix(q("appendix"), bare:{v(13pt);ce([附录],n:14pt,f:zh-sans,w:"bold",l:20pt)})}
   if not blind and q("acknowledgements")!=[]{v(13pt);ce([致谢],n:14pt,f:zh-sans,w:"bold",l:20pt);q("acknowledgements")}
+  if not blind and g("record")!="纸质稿" and (q("advisor-opinion") not in (none,[]) or q("committee-opinion") not in (none,[]) or q("integrity-review") not in (none,[])){block(width:100%,above:6pt,below:6pt,[评分及审查意见在纸质稿的毕业论文评分记录中输出，请选择纸质稿。])}
   if not blind and g("record")=="纸质稿"{
     pagebreak(weak:true)
     ce([毕 业 论 文 评 分 记 录],n:20pt,f:hei,w:"bold",l:29pt);v(11pt)

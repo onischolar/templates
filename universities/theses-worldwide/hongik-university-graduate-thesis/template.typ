@@ -23,7 +23,6 @@
   let degree-en=g("degree_field",d:if phd{"Doctor of Philosophy"}else{"Master of Science"})
   let school-ko=g("school_ko",d:"대학원")
   let school-en=g("school_en",d:"Graduate School")
-  let title-ko=if en{g("title_ko")}else{meta.title}
   let title-en=if en{meta.title}else{g("title_en")}
   let fs=11pt
   let lead=if en{fs*.15}else{fs*if g("line_spacing",d:"200")=="220"{1.2}else{1}}

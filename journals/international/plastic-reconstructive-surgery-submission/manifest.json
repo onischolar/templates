@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "plastic-and-reconstructive-surgery",
   "reference": {
-    "label": "PRS – original author guide and title-page specimen in 2018 university archive, verified against 2026 articles",
+    "label": "PRS – original author guide and title-page specimen in 2018 university archive",
     "url": "https://ri.ufs.br/bitstream/riufs/20778/2/TCC_Anna_Maria_Fonseca_Albuquerque.pdf#page=14"
   },
   "params": {
@@ -63,7 +63,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose complete review copy, main manuscript or separate attachments. Put figures and tables in their named slots as required.",
+      "description": {
+        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
+        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -112,6 +115,7 @@
     "discussion",
     "acknowledgements",
     "data-availability",
+    "data-availability-blind",
     "clinical-trial-registration",
     "bibliography",
     "tables",
@@ -123,6 +127,9 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

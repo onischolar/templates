@@ -7,7 +7,7 @@
   let surname(a)=a.name.split(" ").last()
   let author-mark=if people.len()>=4{surname(people.first())+" et al."}else{people.map(surname).join(", ",last:" and ")}
   let short=meta.at("running_title",default:"")
-  let lead=if meta.at("double_spacing",default:false){11pt}else{5.5pt}
+  let lead=if meta.at("double_spacing",default:false){14.3pt}else{8pt}
   set document(title:meta.title,author:people.map(a=>a.name))
   set text(font:latin-serif,lang:"en",size:11pt,top-edge:1em,bottom-edge:0pt)
   set par(justify:true,first-line-indent:1em,leading:lead,spacing:lead)
@@ -76,8 +76,8 @@
     }
     if "abstract" in slots or meta.keywords_list.len()>0 or (named and "funding" in slots){
       block(above:18pt,below:18pt,inset:(left:1.72in),{
-        set text(size:10pt)
-        set par(justify:true,first-line-indent:0pt,leading:4.5pt)
+        set text(size:11pt)
+        set par(justify:true,first-line-indent:0pt,leading:lead)
         if "abstract" in slots{[#text(font:latin-sans,weight:"bold",[Abstract.]) #slots.abstract]}
         if named and "funding" in slots{block([#strong[Funding:] #slots.funding])}
         if meta.keywords_list.len()>0{block([#strong[Key words:] #meta.keywords_list.join(", ")])}
@@ -102,8 +102,8 @@
   }
   section([Data and code availability],"data-and-code-availability")
   if named{section([Acknowledgments],"acknowledgements")}
-  if slots.at("bibliography",default:none) not in (none,[]){
+  if slots.at("bibliography",default:none) not in (none,[]) or slots.at("bib_manual",default:none) not in (none,[]){
     heading(numbering:none)[References]
-    render-bib(slots.bibliography,size:10pt,leading:4pt)
+    if slots.at("bibliography",default:none) not in (none,[]){render-bib(slots.bibliography,size:11pt,leading:lead,entry-spacing:lead)}else{slots.at("bib_manual",default:none)}
   }
 }

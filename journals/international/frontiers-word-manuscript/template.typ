@@ -11,17 +11,17 @@
   let paper-title=if supp {"Supplementary Material"} else {meta.title}
   set document(title:paper-title,author:names)
   set page(paper:"us-letter",margin:(left:64.1pt,right:59.05pt,top:56.9pt,bottom:56.9pt),
-    foreground:context {
+    foreground:context pdf.artifact({
       let n=counter(page).get().first()
       if n==1 {place(top+left,dx:64.1pt,dy:if supp {42pt} else {20.1pt},image("frontiers-word-mark.png",width:108.85pt))}
       else if not supp {
         place(top+right,dx:-66pt,dy:if calc.even(n) {751pt} else {745.3pt},text(size:12pt,str(n)))
         if calc.even(n) {place(top+left,dx:62.8pt,dy:752pt,text(size:12pt,[This is a provisional file, not the final typeset article]))}
       }
-    })
+    }))
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,hyphenate:true,top-edge:.8em,bottom-edge:0pt)
   set par(justify:true,first-line-indent:0pt,spacing:16.2pt,leading:4.2pt)
-  set par.line(numbering:if supp {none} else {"1"},number-align:left,number-clearance:13pt)
+  set par.line(numbering:if supp or not meta.at("line_numbers",default:true) {none} else {"1"},number-align:left,number-clearance:13pt)
   show par.line: set text(size:11pt,weight:"regular")
   show regex("\\S{34,}"): token=>token.text.clusters().chunks(7).map(c=>c.join("")).join(sym.zws)
   set heading(numbering:(..args)=>box(width:28.35pt,[#numbering("1.1",..args.pos())]))
@@ -156,7 +156,7 @@
   if "figure-captions" in slots {heading(numbering:none)[Figure captions]; slots.at("figure-captions")}
   if "appendix" in slots {
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendix])
     slots.appendix
   }
 }

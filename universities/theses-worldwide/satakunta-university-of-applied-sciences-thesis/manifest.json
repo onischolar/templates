@@ -1,0 +1,244 @@
+{
+  "id": "satakunta-university-of-applied-sciences-thesis",
+  "name": {
+    "zh": "萨塔昆塔应用科学大学学位论文",
+    "en": "Satakunta University of Applied Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于萨塔昆塔应用科学大学芬兰语及英语本科和硕士论文。OniScholar 社区模板。",
+    "en": "For Finnish- and English-language bachelor’s and master’s theses at Satakunta University of Applied Sciences. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Template for a thesis",
+    "url": "https://web.samk.fi/public/viestinta/opiskelijan-ohjeet/template_for_a_thesis.docx"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Select the degree level.",
+      "setup": true,
+      "default": "bachelor",
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Manuscript language"
+      },
+      "description": "Choose the language of the thesis.",
+      "setup": true,
+      "default": "en",
+      "options": [
+        "en",
+        "fi"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fi": {
+          "zh": "芬兰语",
+          "en": "Finnish"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree programme"
+      },
+      "description": "The official degree programme name in the manuscript language.",
+      "setup": true,
+      "default": ""
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "Degree programme in English"
+      },
+      "description": "The English degree programme name for the second abstract.",
+      "setup": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Publication date"
+      },
+      "description": "Month and year of thesis publication, e.g. June 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年份",
+        "en": "Publication year"
+      },
+      "description": "Publication year of the thesis, e.g. 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文出版年月",
+        "en": "Publication date in English"
+      },
+      "description": "Month and year in English, e.g. June 2027.",
+      "setup": false,
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Subtitle of the thesis; leave blank if none.",
+      "setup": false,
+      "default": ""
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "Subtitle in English"
+      },
+      "description": "English subtitle for the second abstract.",
+      "setup": false,
+      "default": ""
+    },
+    "chapter_break": {
+      "type": "string",
+      "label": {
+        "zh": "章节分页",
+        "en": "Chapter breaks"
+      },
+      "description": "Keep chapters continuous or start each on a new page.",
+      "setup": false,
+      "default": "continuous",
+      "options": [
+        "continuous",
+        "page"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续",
+          "en": "Continuous"
+        },
+        "page": {
+          "zh": "另页",
+          "en": "New page"
+        }
+      }
+    },
+    "cc_licence": {
+      "type": "string",
+      "label": {
+        "zh": "授权协议",
+        "en": "Licence"
+      },
+      "description": "Copyright licence and URL, e.g. CC BY-SA 4.0 and its link.",
+      "setup": false,
+      "default": ""
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "AI use"
+      },
+      "description": "Select Yes or No for the required AI declaration in Appendix 1.",
+      "setup": false,
+      "default": "blank",
+      "options": [
+        "blank",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "ai_tools": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具",
+        "en": "AI tools"
+      },
+      "description": "List the AI tools used, if any.",
+      "setup": false,
+      "default": ""
+    },
+    "ai_purposes": {
+      "type": "string",
+      "label": {
+        "zh": "AI用途",
+        "en": "AI use cases"
+      },
+      "description": "Describe the purposes for which AI tools were used.",
+      "setup": false,
+      "default": ""
+    },
+    "ai_impact": {
+      "type": "string",
+      "label": {
+        "zh": "AI影响章节",
+        "en": "AI impact"
+      },
+      "description": "List sections where AI significantly influenced the content.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "preface",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "ai-declaration",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

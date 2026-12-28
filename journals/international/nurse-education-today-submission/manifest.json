@@ -13,7 +13,7 @@
   "lang": "en-GB",
   "citationStyle": "nurse-education-today",
   "reference": {
-    "label": "Nurse Education Today – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "Nurse Education Today – official instructions",
     "url": "https://www.sciencedirect.com/journal/nurse-education-today/publish/guide-for-authors"
   },
   "params": {
@@ -63,7 +63,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "description": {
+        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
+        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -79,8 +82,8 @@
           "zh": "完整核对稿"
         },
         "manuscript": {
-          "en": "Anonymous main manuscript",
-          "zh": "匿名投稿正文"
+          "zh": "主稿",
+          "en": "Main manuscript"
         },
         "title-page": {
           "en": "Separate title page",
@@ -115,6 +118,7 @@
     "introduction",
     "methods",
     "ethical-considerations",
+    "ethical-considerations-blind",
     "results",
     "body",
     "discussion",
@@ -122,6 +126,7 @@
     "conclusions",
     "ai-disclosure",
     "data-availability",
+    "data-availability-blind",
     "bibliography",
     "tables",
     "figure-legends",
@@ -133,6 +138,10 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "ethical-considerations"
     ]
   },
   "requires": "0.18.4"

@@ -66,21 +66,13 @@
       },
       "description": "有副题时填写。"
     },
-    "subtitle_en": {
-      "type": "string",
-      "label": {
-        "zh": "英文副题",
-        "en": "English subtitle"
-      },
-      "description": "有中文副题时填写其英文译文。"
-    },
     "received": {
       "type": "string",
       "label": {
         "zh": "交稿日期",
         "en": "Submission date"
       },
-      "description": "填写实际交稿日期，例如 2026-11-05。"
+      "description": "填写交稿日期，例如 2026-11-05。"
     },
     "clc": {
       "type": "string",
@@ -96,7 +88,7 @@
         "zh": "文献标识码",
         "en": "Document code"
       },
-      "description": "如编辑部已提供，填写实际标识码。"
+      "description": "如编辑部已提供，填写标识码。"
     },
     "title_zh": {
       "type": "string",
@@ -152,7 +144,23 @@
         "zh": "利益冲突",
         "en": "Conflicts of interest"
       },
-      "description": "填写实际利益冲突说明。"
+      "description": "填写利益冲突说明。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics declaration"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_conflicts": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflicts of interest"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "slotOrder": [
@@ -168,7 +176,9 @@
       "funding",
       "author_bio",
       "correspondence",
-      "contact"
+      "contact",
+      "ethics",
+      "conflicts"
     ],
     "privateSlots": [
       "acknowledgements"

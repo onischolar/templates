@@ -132,7 +132,37 @@
   if ok(s("abstract-en")){par(first-line-indent:(amount:10pt,all:true),[#strong[Abstract]#h(1em)#s("abstract-en")])}
   if meta.keywords_en_list.len()>0{par(first-line-indent:(amount:10pt,all:true),[#strong[Keywords]#h(1em)#meta.keywords_en_list.join(", ")])}
  }
- if ok(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+ let render-appendix(doc) = {
+   counter(heading).update(0)
+   set heading(supplement: [附录], numbering: (..args) => {
+     let ns = args.pos()
+     if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+     else { numbering("A.1", ..ns) }
+   })
+   let nodes = doc.fields().at("children", default: (doc,))
+   let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+   let part(content, letter) = {
+     for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+     counter(math.equation).update(0)
+     let num(n) = letter + str(n)
+     show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+     set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+     content
+   }
+   if cuts.len() == 0 {
+     heading(numbering: none)[附录 A]
+     counter(heading).update((1,))
+     part(doc, "A")
+   } else {
+     for (i, start) in cuts.enumerate() {
+       let stop = cuts.at(i + 1, default: nodes.len())
+       nodes.at(start)
+       let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+       part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+     }
+   }
+ }
+ if ok(s("appendix")){ render-appendix(s("appendix")) }
  if named and (ok(m("first_author_bio")) or ok(m("second_author_bio"))){
   pagebreak(weak:true)
   centered(14pt,hei,[作者简介],after:12pt)

@@ -136,7 +136,7 @@
     slots.body
   }
   if named and "acknowledgements" in slots {heading(numbering:none)[致谢];slots.acknowledgements}
-  if "data-availability" in slots {heading(numbering:none)[数据可用性声明];slots.at("data-availability")}
+  if (if meta.is_blind{"data-availability-blind"}else{"data-availability"}) in slots {heading(numbering:none)[数据可用性声明];slots.at((if meta.is_blind{"data-availability-blind"}else{"data-availability"}))}
   if slots.bibliography!=none {
     heading(numbering:none)[参考文献（References）]
     render-bib(slots.bibliography,size:9pt,leading:4pt,entry-spacing:5pt)

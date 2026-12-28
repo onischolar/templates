@@ -151,7 +151,8 @@
         let intro=false
         if not intro{n+=1}
         if appendix{
-          let h=heading([附录#if items.filter(root).len()>1{[ #n]}　#x.body],numbering:none)
+          counter(heading).update(n - 1)
+          let h=if x.body in ([],[ ]){heading([附录 #numbering("A",n)],numbering:none)}else{heading(x.body,numbering:n=>[附录 #numbering("A",n)],supplement:[节])}
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))

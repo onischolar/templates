@@ -4,9 +4,11 @@
 #let oni-template(meta: (:), slots: (:))={
   let rebuttal=meta.at("cvf_rebuttal",default:false)
   let kind=meta.at("cvf_venue",default:"cvpr-2027")
-  let wacv=kind=="wacv-2027"; let iccv=kind=="iccv-2025"
-  let conf=if wacv {"WACV"} else if iccv {"ICCV"} else {"CVPR"}
-  let year=if iccv {"2025"} else {"2027"}
+  let wacv=kind=="wacv-2027"
+  let iccv=kind=="iccv-2025"
+  let three-dv=kind=="3dv" or kind=="3dv-2027"
+  let conf=if wacv {"WACV"} else if iccv {"ICCV"} else if three-dv {"3DV"} else {"CVPR"}
+  let year=meta.at("cvf_year",default:if iccv{"2025"}else if three-dv{""}else{"2027"})
   let supp=meta.at("cvf_supplement",default:false) and not rebuttal
   let blind=meta.is_blind or rebuttal
   let named=not blind and not supp
@@ -20,7 +22,7 @@
   let support=if wacv {tc} else {rgb("#8080ff")}
   let linkcolor=rgb("#367dbd")
   let mark=if id=="" {""} else {"#"+id}
-  let review-tag=[#conf #year Submission#if mark!="" {h(.25em); mark}#". CONFIDENTIAL REVIEW COPY. DO NOT DISTRIBUTE."]
+  let review-tag=[#conf#if year!=""{[ #year]} Submission#if mark!="" {h(.25em); mark}#". CONFIDENTIAL REVIEW COPY. DO NOT DISTRIBUTE."]
   let show-pages=not rebuttal and (blind or meta.at("cvf_page_numbers",default:false))
   let ruler=if blind {
     n=>text(font:latin-sans,size:8pt,weight:"bold",fill:support,"0"*calc.max(0,3 - str(n).len())+str(n))
@@ -45,7 +47,7 @@
       place(top+left,dx:554.5pt,dy:if conf=="CVPR" {22pt} else {16pt},corner)
       place(top+left,dx:58.5pt,dy:if wacv and track-label!="" {33pt} else {37.6pt},align(center,block(width:495pt,{
         if wacv and track-label!="" {
-          [#conf #year Submission#if mark!="" {h(.25em);mark}#"." #box(stroke:.5pt+support,inset:2pt,[#track-label#"."]) CONFIDENTIAL REVIEW COPY. DO NOT DISTRIBUTE.]
+          [#conf#if year!=""{[ #year]} Submission#if mark!="" {h(.25em);mark}#"." #box(stroke:.5pt+support,inset:2pt,[#track-label#"."]) CONFIDENTIAL REVIEW COPY. DO NOT DISTRIBUTE.]
         } else {review-tag}
       })))
     } else {none})
@@ -160,6 +162,8 @@
   }
   if supp and "supplementary-material" in slots {flow(slots.at("supplementary-material"))} else {flow(slots.body)}
   if "appendix" in slots and (not supp or "supplementary-material" not in slots) {counter(heading).update(0);set heading(numbering:"A.1.");flow(slots.appendix,pattern:"A.1.")}
+  if supp and slots.at("supplementary-material",default:none) not in (none,[],[ ]) and slots.at("appendix",default:none) not in (none,[],[ ]){block(width:100%,above:6pt,text(style:"italic")[The appendix remains in the main paper; it is not included in this separate supplement file.])}
+  if not supp and slots.at("supplementary-material",default:none) not in (none,[],[ ]) { block(width:100%,above:6pt,text(style:"italic")[Supplementary material is not included in this document. Enable Separate supplement to export it separately.]) }
   let ai=slots.at("ai-declaration",default:none)
   if not rebuttal and not supp {
     if blind and conf=="CVPR" and ai!=none {heading(numbering:none)[LLM Usage Statement];ai}

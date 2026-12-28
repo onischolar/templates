@@ -1,0 +1,192 @@
+{
+  "id": "romanian-journal-of-morphology-and-embryology-original-paper-submission",
+  "name": {
+    "zh": "《罗马尼亚形态学与胚胎学杂志》原创论文投稿",
+    "en": "Romanian Journal of Morphology and Embryology Original Paper Submission"
+  },
+  "description": {
+    "zh": "《罗马尼亚形态学与胚胎学杂志》原创论文，含正文、题名页和独立图表。",
+    "en": "Romanian Journal of Morphology and Embryology original research manuscript with separate title page, figures and tables."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/romanian-journal-of-morphology-and-embryology-original-paper-submission/references.csl",
+  "reference": {
+    "label": "Romanian Journal of Morphology and Embryology Author Guidelines",
+    "url": "https://rjme.ro/guide-for-authors/"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the manuscript or separate file. Anonymity controls author identity, not the exported part.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "artwork": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address of the corresponding author.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用",
+        "en": "Generative AI use"
+      },
+      "description": "Confirm no generative AI or enter details in the ethical responsibilities statement.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirm none"
+        }
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax including area code.",
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": "Academic qualifications in author order, separated by semicolons.",
+      "default": ""
+    },
+    "author_roles": {
+      "type": "string",
+      "label": {
+        "zh": "作者职务",
+        "en": "Author appointments"
+      },
+      "description": "Professional titles in author order, separated by semicolons.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_roles",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.19.0"
+}

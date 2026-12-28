@@ -68,7 +68,7 @@
       })
     }
   }
-  if real("statement_pdf") != "" { oni-embed-pdf-pages(real("statement_pdf"), pages: meta.at("statement_pages", default: (1,))) }
+  if real("statement_pdf") != "" { oni-embed-pdf-pages(real("statement_pdf"), pages: range(1,calc.max(1,calc.floor(meta.at("statement_pages", default: 1)))+1)) }
   else {
     sheet({
       v(16pt); title([论文原创性声明]); v(16pt)

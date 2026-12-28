@@ -26,7 +26,7 @@
   set page(width: if b4 { 250mm } else { 210mm }, height: if b4 { 353mm } else { 297mm },
     margin: 25mm, footer-descent: 25pt, numbering: none)
   set text(font: latin-sans.slice(0, 3) + zh-serif, size: 12pt, top-edge: 1em, bottom-edge: 0pt, lang: meta.lang_code)
-  set par(leading: if flag("double_spacing") { 12pt } else { 6pt }, spacing: 8pt)
+  set par(leading: if flag("double_spacing") { 15.6pt } else { 8.7pt }, spacing: 8pt)
   show quote.where(block: true): set par(leading: 0pt)
   show footnote.entry: set par(leading: 0pt)
   show footnote.entry: set text(size: 9pt)
@@ -87,9 +87,16 @@
     sect("Abstract", {
       show emph: x => x.body
       show strong: x => x.body
-      show figure: none
-      show image: none
+      show figure.where(kind: image): set figure(alt:"Figure omitted from the abstract.")
+      show figure.where(kind: table): set figure(alt:"Table omitted from the abstract.")
+      show figure.where(kind: image): _ => block(width:100%, above:4pt, below:4pt, [Figure omitted from the abstract in this format. Move it to the main text.]); show figure.where(kind: table): _ => block(width:100%, above:4pt, below:4pt, [Table omitted from the abstract in this format. Move it to the main text.])
+      show image: _ => block(width:100%, above:4pt, below:4pt, [Figure omitted from the abstract in this format. Move it to the main text.])
+      let omitted-raw-table=<oni-abstract-raw-table>
+      show table: _ => [#metadata(none)#omitted-raw-table]
       a
+      context if query(omitted-raw-table).len()>0 {
+        block(width:100%,above:4pt,below:4pt,[Uncaptioned table omitted from the abstract in this format. Move it to the main text.])
+      }
     })
   }
   context if query(heading.where(outlined:true)).len()>0{
@@ -97,7 +104,7 @@
   }
   set page(numbering: "1")
   counter(page).update(1)
-  { set par(spacing: if flag("double_spacing") { 12pt } else { 8pt }); slots.body }
+  { set par(spacing: if flag("double_spacing") { 15.6pt } else { 8.7pt }); slots.body }
   if "appendix" in slots { sect("Appendices", slots.appendix) }
   if slots.at("bibliography",default:none) not in (none,[],[ ]) { sect("Bibliography", render-bib(slots.bibliography, leading: 0pt, entry-spacing: 6pt)) }
 }

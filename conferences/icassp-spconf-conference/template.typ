@@ -2,8 +2,16 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("ethical-compliance", "anonymous-ethical-compliance"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   let mode=meta.at("paper_mode",default:"icassp")
-  let alt=mode!="icassp"
+  let alt=mode not in ("icassp","icip")
   let single=mode=="igarss-abstract"
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
@@ -71,7 +79,7 @@
   }))
   let front={
     set par(justify:false,first-line-indent:0pt,leading:3pt)
-    v(if mode.starts-with("igarss"){29pt}else{23pt})
+    v(if mode.starts-with("igarss"){29pt}else if mode=="icip"{27pt}else{23pt})
     align(center,block(width:100%,below:14pt,text(size:if alt{12pt}else{14pt},weight:"bold",upper(meta.title))))
     if alt {
       if authors.len()>0{
@@ -107,16 +115,28 @@
     })
   }
   slots.body
-  if "appendix" in slots{heading[Appendix];slots.appendix}
-  if mode.starts-with("isbi") and slots.at("ethical-compliance",default:[])!=[]{
+  if "appendix" in slots {
+    context {
+      let original = counter(heading).get()
+      counter(heading).update(0)
+      {
+        set heading(numbering:"A.1",supplement:[Appendix])
+        slots.appendix
+      }
+      counter(heading).update(original)
+    }
+  }
+  if mode in ("icassp","icip","isbi","isbi-abstract") and slots.at("ethical-compliance",default:[])!=[]{
     heading[Compliance with Ethical Standards]
     slots.ethical-compliance
   }
-  if not blind and ("acknowledgements" in slots or "funding" in slots or (alt and "competing-interests" in slots)){
+  let ai=slots.at("ai-use",default:none)
+  if (not blind and ("acknowledgements" in slots or "funding" in slots or "competing-interests" in slots)) or ai not in (none,[],[ ]){
     heading[Acknowledgments]
-    if "acknowledgements" in slots{slots.acknowledgements}
-    if "funding" in slots{if "acknowledgements" in slots{parbreak()};slots.funding}
-    if alt and "competing-interests" in slots{parbreak();slots.competing-interests}
+    if not blind and "acknowledgements" in slots{slots.acknowledgements}
+    if not blind and "funding" in slots{if "acknowledgements" in slots{parbreak()};slots.funding}
+    if not blind and "competing-interests" in slots{parbreak();slots.competing-interests}
+    if ai not in (none,[],[ ]){parbreak();ai}
   }
   if slots.at("bibliography",default:none) not in (none,[]){
     heading[References]

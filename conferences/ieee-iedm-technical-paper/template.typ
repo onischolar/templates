@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  show: oni-figures
   let s(k) = slots.at(k, default: [])
   let g(k, d: "") = meta.at(k, default: d)
   let has(x) = x not in (none, "", [], [ ])
@@ -71,6 +72,15 @@
       if not meta.is_blind and has(g("correspondence")) { block(width: 100%, align(center, text(size: 10pt, g("correspondence")))) }
     }))
   }
+  let record-art(f)=context {
+    let a=oni-parts(f)
+    pdf.artifact([#metadata(if a==none {(raw:true,body:f)} else {(raw:false,parts:a)})<conference-artwork>])
+  }
+  let record-table(t)=pdf.artifact([#metadata((raw:true,body:t))<conference-artwork>])
+  {
+    show figure.where(kind:image):record-art
+    show figure.where(kind:table):record-art
+    show table:record-table
   if has(s("abstract")) {
     block(above: 0pt, below: 6pt, {
       set par(first-line-indent: 0pt)
@@ -81,11 +91,44 @@
   s("body")
   if not meta.is_blind { sec("acknowledgements", [Acknowledgment]); sec("funding", [Funding]) }
   sec("competing-interests", [Competing Interests])
+  if has(s("appendix")) {
+    context {
+      let old-f=counter(figure.where(kind:image)).get()
+      let old-t=counter(figure.where(kind:table)).get()
+      let old-e=counter(math.equation).get()
+      let ap=s("appendix")
+      let pieces=ap.fields().at("children",default:(ap,))
+      let starts=range(pieces.len()).filter(i=>pieces.at(i).func()==heading and pieces.at(i).at("depth",default:1)==1)
+      for i in range(calc.max(1,starts.len())) {
+        let letter=numbering("A",i+1)
+        counter(heading).update(0)
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        {
+          set heading(supplement:[Appendix],numbering:(..ns)=>if ns.pos().len()==1{letter}else{numbering("A.1",i+1,..ns.pos().slice(1))})
+          show heading.where(level:1):h=>block(width:100%,sticky:true,above:8pt,below:4pt,strong([Appendix #letter. #if h.body!=[Appendix]{h.body}]))
+          show figure.where(kind:image):set figure(numbering:n=>[#letter#n])
+          show figure.where(kind:table):set figure(numbering:n=>[#letter#n])
+          set math.equation(numbering:n=>[(#letter#n)])
+          if starts.len()==0{heading(level:1,[Appendix])}
+          pieces.slice(if i==0{0}else{starts.at(i)},starts.at(i+1,default:pieces.len())).join()
+        }
+      }
+      counter(figure.where(kind:image)).update(old-f)
+      counter(figure.where(kind:table)).update(old-t)
+      counter(math.equation).update(old-e)
+    }
+  }
+  }
   bib(size: 8pt, lead: 2pt)
-  if has(s("appendix")) { s("appendix") }
-  if has(s("figures")) or has(s("tables")) {
-    pagebreak(weak: true)
-    s("figures")
-    s("tables")
+  context {
+    let artwork=query(<conference-artwork>).map(x=>x.value)
+    if artwork.len()>0 or has(s("figures")) or has(s("tables")) {
+      pagebreak(weak:true)
+      for a in artwork {if a.raw{a.body}else{oni-figure-layout(a.parts)}}
+      s("figures")
+      s("tables")
+    }
   }
 }

@@ -98,7 +98,14 @@
     show heading:set par(first-line-indent:0pt,justify:false)
     heading(level:1,numbering:none,c)
   }
-  let zabs=if en{s("abstract-zh")}else{s("abstract")}
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zabs=if en{s("abstract-zh")}else{merge-primary("abstract-zh")}
   if has(zabs){
     set page(margin:(top:61pt,left:87pt,right:35pt,bottom:14pt),background:wm,footer-descent:2pt)
     zh({
@@ -134,7 +141,7 @@
     },kind:"emph")
     next()
   }
-  let eabs=if en{s("abstract")}else{s("abstract-en")}
+  let eabs=if en{merge-primary("abstract-en")}else{s("abstract-en")}
   if has(eabs){
     set page(margin:(top:80pt,left:42pt,right:40pt,bottom:14pt),background:wm,footer-descent:2pt)
     text-en({
@@ -261,7 +268,7 @@
   if has(s("appendix")){
     next()
     counter(heading).update(0)
-    set heading(numbering:(..ns)=>if ns.pos().len()==1{if en{[Appendix #numbering("A",ns.pos().first()) ]}else{[附錄#numbering("一",ns.pos().first())　]}}else{numbering("A.1",..ns.pos())},supplement:if en{[Appendix]}else{[附錄]})
+    set heading(numbering:(..ns)=>if ns.pos().len()==1{if en{[Appendix #numbering("A",ns.pos().first()) ]}else{[附錄 #numbering("A",ns.pos().first())　]}}else{numbering("A.1",..ns.pos())},supplement:if en{[Appendix]}else{[附錄]})
     set figure(numbering:n=>[#numbering("A",counter(heading).get().first()).#n])
     set math.equation(numbering:n=>[(#numbering("A",counter(heading).get().first()).#n)])
     show heading.where(level:1):set text(size:12pt,weight:"bold")

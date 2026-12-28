@@ -2,9 +2,10 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let locale-notice(en,zh,tw)=if meta.at("lang",default:"en") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.at("lang_code",default:"en")=="zh"{zh}else{en}
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
-  let slot(k) = slots.at(k, default: none)
+  let slot(k) = slots.at(if (meta.is_blind) and k in ("data-availability", "consent-statement") { "anonymous-" + k } else { k }, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let mode = get("document_mode", default: "review-copy")
   let is-main = mode == "manuscript"
@@ -47,9 +48,8 @@
   show heading: set block(above: 22.6pt, below: 15.6pt, sticky: true)
   show heading.where(level: 2): set text(style: "italic")
   show heading.where(level: 3): set text(weight: "regular", style: "italic")
-  show heading.where(level: 4): set text(weight: "regular")
-  show heading.where(level: 5): set text(weight: "regular", style: "italic")
-  show heading.where(level: 6): set text(weight: "regular")
+  show heading.where(level:4).or(heading.where(level:6)): set text(weight:"regular")
+  show heading.where(level:5): set text(weight:"regular",style:"italic")
   set figure(numbering: "1", gap: 5pt)
   set figure.caption(separator: [. ])
   show figure.where(kind: table): set figure.caption(position: top)
@@ -75,6 +75,7 @@
           parts.title
         } else { [ (image supplied separately)] }
       }))
+      block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Upload original images separately. Select “Figures proof (source uploads separately)” under Export file to review the figures.","原图需另行上传。请在“导出文件”中选择“图件核对稿（原图另传）”核对图件。","原始圖檔須另行上傳。請在「匯出檔案」中選擇「圖件核對稿（原圖另傳）」核對圖件。")))
       if parts.body.func() == grid {
         show image: none
         show figure.where(kind: "oni-subfigure"): set figure(alt: "Legend for a separately supplied panel; the source image is omitted.")
@@ -138,6 +139,14 @@
       }
     }
   }
+  let print-references(fresh: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      heading(numbering: none)[References]
+      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt) }
+      else { slot("bib_manual") }
+    }
+  }
   let print-supplement() = {
     let material=slot("appendix")
     if material == none or material == [] { return }
@@ -156,8 +165,8 @@
         set figure(numbering:n=>numbering("A.1",i+1,n))
         set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
         set heading(supplement:[Appendix],numbering:(..nums)=>if nums.pos().len()==1{letter}else{letter+"."+nums.pos().slice(1).map(str).join(".")})
-        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if h.body != []{[. #h.body]}]))
-        if cuts.len()==0 {heading(level:1,[])}
+        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if h.body != [] and h.body!=[Appendix]{[. #h.body]}]))
+        if cuts.len()==0 {heading(level:1,[Appendix])}
         pieces.slice(start,stop).join()
       }
     }
@@ -174,13 +183,22 @@
     print-context()
   } else if mode=="highlights-file" {
     part("highlights","Highlights")
-  } else if mode == "figures-file" {
-    part("figures", "Figures")
-  } else if mode == "tables-file" {
-    part("tables", "Tables")
+  } else if mode in ("figures-file","tables-file") {
+    if mode=="figures-file"{part("figures","Figures")}else{part("tables","Tables")}
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
-    print-supplement()
+    if has("appendix") { print-supplement() }
+    else {
+      part("introduction", "Introduction")
+      part("methods", "Methods")
+      part("results", "Results")
+      if has("body") { slot("body"); parbreak() }
+      part("discussion", "Discussion")
+      part("tables", "Tables")
+      part("figure-legends", "Figure legends")
+      part("figures", "Figures")
+    }
+    print-references()
   } else if mode == "title-page" {
     print-title()
   } else {
@@ -188,7 +206,10 @@
     if (meta.title != "" or author-list.len() > 0) and (has-abstract or has-main) { pagebreak(weak: true) }
     print-abstract()
     print-keywords()
-    if not is-main { print-context(); part("highlights","Highlights") }
+    if not is-main { print-context(); part("highlights","Highlights") } else {
+      if ("systematic-review","interpretation","future-directions").any(k=>has(k)) {block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Research in context: Submit this separately. Select “Research in context” under Export file to create it.","研究背景说明需另交。请在“导出文件”中选择“研究背景说明”生成文件。","研究背景說明須另行提交。請在「匯出檔案」中選擇「研究背景說明」產生檔案。")))}
+      if has("highlights") {block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Highlights: Submit this separately. Select “Highlights” under Export file to create it.","研究亮点需另交。请在“导出文件”中选择“独立亮点”生成文件。","研究亮點須另行提交。請在「匯出檔案」中選擇「獨立亮點」產生檔案。")))}
+    }
     part("abbreviations", "Abbreviations")
     if has-abstract and has-main { pagebreak(weak: true) }
     {
@@ -213,11 +234,7 @@
     part("author-contributions", "Author contributions", allow: named)
     part("data-availability", "Data availability")
     part("consent-statement", "Consent statement")
-    if has("bibliography") {
-      pagebreak(weak: true)
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-    }
+    print-references(fresh: true)
     if is-main {
       show figure.where(kind: table): set figure(alt: "Caption for a separately supplied table; the grid is omitted.")
       show figure.where(kind: table): it => context {
@@ -227,6 +244,7 @@
             if p.number != none { p.number }
             if p.title != none { if p.number != none { [. ] }; p.title }
           }))
+          block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Table grid: Submit this separately. Select “Separate tables file” under Export file to create it.","表格需另交。请在“导出文件”中选择“独立表格”生成文件。","表格須另行提交。請在「匯出檔案」中選擇「獨立表格」產生檔案。")))
           if p.note != none { block(width: 100%, align(left, p.note)) }
           p.footnotes
         }
@@ -234,7 +252,7 @@
       part("tables", "Captions for separate tables")
     } else { part("tables", "Tables", fresh: true) }
     part("figure-legends", "Figure legends", fresh: true)
-    part("figures", if is-main and true { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: true)
-    if not is-main { print-supplement() }
+    part("figures", if is-main { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: true)
+    if not is-main { print-supplement() } else if has("appendix") {block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Appendix: Submit this separately. Select “Separate supplementary material” under Export file to create it.","附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。","附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))}
   }
 }

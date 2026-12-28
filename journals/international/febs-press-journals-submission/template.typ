@@ -62,6 +62,13 @@
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
     part("supporting-information", "Supporting information")
     part("appendix", "Appendix")
+    if (has("supporting-information") or has("appendix")) and has("bibliography") {
+      heading(numbering: none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)
+    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
+      heading(numbering: none)[References]
+      slots.at("bib_manual", default: none)
+    }
   } else if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {

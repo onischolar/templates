@@ -35,7 +35,7 @@
   set document(title: meta.title, author: if named { meta.authors.map(a => a.name) } else { () })
   set page(paper: "us-letter", margin: area, numbering: none, footer-descent: 13.2pt)
   set text(font: latin-serif + zh-serif, lang: "en", size: 12pt, top-edge: 1em, bottom-edge: 0pt)
-  set par(leading: 12pt, spacing: 12pt)
+  set par(leading: 15.6pt, spacing: 15.6pt)
   show quote.where(block: true): x => one(x)
   show list: it => one(it)
   show enum: it => one(it)
@@ -114,10 +114,16 @@
       })
     } else { head("Abstract", listed: false) }
     {
-      show figure: none
-      show image: none
-      show table: none
+      show figure.where(kind: image): set figure(alt:"Figure omitted from the abstract.")
+      show figure.where(kind: table): set figure(alt:"Table omitted from the abstract.")
+      show figure.where(kind: image): _ => block(width:100%, above:4pt, below:4pt, [Figure omitted from the abstract in this format. Move it to the main text.]); show figure.where(kind: table): _ => block(width:100%, above:4pt, below:4pt, [Table omitted from the abstract in this format. Move it to the main text.])
+      show image: _ => block(width:100%, above:4pt, below:4pt, [Figure omitted from the abstract in this format. Move it to the main text.])
+      let omitted-raw-table=label("oni-abstract-raw-table-0")
+      show table: _ => [#metadata(none)#omitted-raw-table]
       s("abstract")
+      context if query(omitted-raw-table).len()>0 {
+        block(width:100%, above:4pt, below:4pt, [Uncaptioned table omitted from the abstract in this format. Move it to the main text.])
+      }
     }
     next()
   }

@@ -1,0 +1,102 @@
+{
+  "id": "decision-support-systems-submission",
+  "name": {
+    "zh": "决策支持系统投稿稿",
+    "en": "Decision Support Systems Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Decision Support Systems》的研究论文投稿，含双倍行距匿名主稿及独立题名页。",
+    "en": "For Decision Support Systems research submissions with a double-spaced anonymous manuscript and separate title page."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/decision-support-systems-submission/citation-locator.csl",
+  "reference": {
+    "label": "Decision Support Systems Author Guidelines",
+    "url": "https://www.sciencedirect.com/journal/decision-support-systems/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿（不投稿）",
+          "en": "Complete review copy (not for submission)"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true,
+      "description": "For submission, export the anonymous manuscript and separate named title page. The complete copy is for checking only."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "supplement",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability"
+    ]
+  },
+  "requires": "0.19.0"
+}

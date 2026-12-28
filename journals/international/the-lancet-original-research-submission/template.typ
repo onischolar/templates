@@ -1,6 +1,20 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let mode = meta.at("document_mode", default: "review-copy")
   let is-main = mode == "manuscript"
@@ -62,6 +76,10 @@
     if slots.at("appendix", default: none) not in (none, [], [ ]) {
       outline(title: [Contents])
       slots.appendix
+      if slots.at("bibliography", default: none) not in (none, [], [ ], "") {
+        heading(numbering: none)[References]
+        render-bib(slots.bibliography, size: 10pt, leading: 3.5pt, entry-spacing: 4pt)
+      }
     }
   } else {
   if meta.title != "" { block(below: 14pt, text(size: 16pt, weight: "bold", meta.title)) }
@@ -129,6 +147,11 @@
   }
   section("figure-legends", [Figure legends])
   section("tables", [Tables])
+  if is-main {
+    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supplementary PDF” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料PDF”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料PDF」產生檔案。")))
+    }
+  }
   if not is-main { section("appendix", [Appendix]) }
   }
 }

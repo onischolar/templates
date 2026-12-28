@@ -1,0 +1,85 @@
+{
+  "id": "environmental-engineering-and-management-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environmental-engineering-and-management-journal-submission/eemj.csl",
+  "name": {
+    "zh": "《环境工程与管理杂志》投稿论文",
+    "en": "Environmental Engineering and Management Journal — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《环境工程与管理杂志》（EEMJ）研究论文、综述和案例研究投稿。",
+    "en": "For original papers, reviews and case studies submitted to Environmental Engineering and Management Journal (EEMJ)."
+  },
+  "reference": {
+    "label": "Environmental Engineering and Management Journal — Instructions for Authors",
+    "url": "https://eemj.eu/index.php/EEMJ/pages/view/instructions_authors"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select full manuscript or the separate figure captions required by EEMJ.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "figure-captions"
+      ],
+      "default": "manuscript"
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Phone"
+      },
+      "description": "Corresponding author’s telephone number.",
+      "setup": false
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author’s fax number.",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Keep line numbers on for submission; turn off for an accessible reading copy.",
+      "setup": false,
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateFields": [
+      "phone",
+      "fax"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

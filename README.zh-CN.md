@@ -41,15 +41,15 @@
 
 ## 模板分类
 
-共 4869 套模板。点开分类可以看到每套模板的引文样式和依据的格式规范。
+共 5966 套模板。点开分类可以看到每套模板的引文样式和依据的格式规范。
 
 | 分类 | 数量 |
 |---|---:|
 | [中文期刊](journals/chinese) | 1972 |
-| [国际期刊](journals/international) | 690 |
-| [会议论文](conferences) | 78 |
-| [内地高校学位论文](universities/theses-mainland-china) | 558 |
-| [港澳台及海外高校学位论文](universities/theses-worldwide) | 1084 |
+| [国际期刊](journals/international) | 1440 |
+| [会议论文](conferences) | 288 |
+| [内地高校学位论文](universities/theses-mainland-china) | 568 |
+| [港澳台及海外高校学位论文](universities/theses-worldwide) | 1211 |
 | [开题、实习与课程报告](universities/reports) | 85 |
 | [项目申报与结题](grants) | 386 |
 | [通用模板](general) | 16 |
@@ -128,7 +128,7 @@ OniScholar 把文稿拆成几块（slots）交给模板，模板决定每一块�
 | `citationStyle` | 默认引文样式的 CSL 编号，例如 `ieee`、`gb-t-7714-2025-numeric`；留空时跟随文稿设置 |
 | `lang` | 模板的默认语言，例如 `zh-CN`、`en-US` |
 | `version`、`updatedAt` | 模板版本与更新日期 |
-| `requires` | 模板需要的最低 OniScholar 版本，例如 `0.18.4`；用到较新的排版功能时填写 |
+| `requires` | 模板需要的最低 OniScholar 版本，例如 `0.18.4`。目录按模板用到的排版功能自动算出，只在需要更高版本时填写 |
 | `reference` | 依据的格式规范：`{ "label": "...", "url": "..." }` |
 | `params` | 模板读取的设置字段，OniScholar 据此在文稿设置中显示表单 |
 | `slotOrder` | 各块在成稿中的先后顺序，必须包含 `body`；脚注等按这个顺序编号 |

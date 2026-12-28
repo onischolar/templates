@@ -19,7 +19,7 @@
   set document(title: meta.title, author: names)
   set page(paper: "us-letter", margin: 1in, numbering: none, footer-descent: 0pt)
   set text(font: latin-serif + zh-serif, lang: meta.lang_code, size: 12pt, top-edge: 1em, bottom-edge: 0pt)
-  set par(leading: 12pt, spacing: 10pt)
+  set par(leading: 15.6pt, spacing: 10pt)
   set footnote.entry(separator: line(length: 1.5in, stroke: .5pt), indent: .5in)
   show footnote.entry: set par(leading: 0pt)
   show footnote.entry: set text(size: 10pt)
@@ -68,9 +68,20 @@
       supplement("Doctoral Committee", "committee-members")
     })
   }
+  let abstract-without-notes(c) = {
+    if c.func() == footnote {
+      [ (Footnote omitted from the abstract in this format; move it to the main text.)]
+    } else if c.has("children") {
+      c.children.map(abstract-without-notes).join()
+    } else if c.func() in (strong, emph, underline, strike, box, block, link, text, quote) and c.has("body") {
+      let fields = c.fields()
+      let original = fields.remove("body")
+      let cleaned = abstract-without-notes(original)
+      if cleaned == original {c} else {c.func()(..fields, cleaned)}
+    } else {c}
+  }
   front("ABSTRACT", {
-    show footnote: none
-    slots.at("abstract", default: [])
+    abstract-without-notes(slots.at("abstract", default: []))
   })
   front("Table of Contents", outline(title: none))
   index("List of Tables", figure.where(kind: table))

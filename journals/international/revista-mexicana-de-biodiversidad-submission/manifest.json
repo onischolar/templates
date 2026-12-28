@@ -1,0 +1,122 @@
+{
+  "id": "revista-mexicana-de-biodiversidad-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Mexicana de Biodiversidad – Spanish Research Article",
+    "zh": "《墨西哥生物多样性杂志》西班牙语研究论文投稿"
+  },
+  "description": {
+    "en": "Spanish-language research article manuscript for Revista Mexicana de Biodiversidad, with English translation fields and a separate figure-file export.",
+    "zh": "适用于墨西哥国立自治大学《墨西哥生物多样性杂志》西班牙语研究论文投稿，支持英文译题摘要及独立图件导出。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-mexicana-de-biodiversidad-submission/citation.csl",
+  "reference": {
+    "label": "Revista Mexicana de Biodiversidad – Instrucciones para Autores",
+    "url": "https://revista.ib.unam.mx/index.php/bio/about/submissions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "figures",
+        "complete",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscrito",
+          "zh": "主稿"
+        },
+        "figures": {
+          "en": "Figuras",
+          "zh": "图件"
+        },
+        "complete": {
+          "en": "Documento completo",
+          "zh": "完整稿"
+        },
+        "cover-letter": {
+          "en": "Carta de presentación",
+          "zh": "投稿信"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Numeración de líneas",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Título corto",
+        "zh": "短题名"
+      },
+      "description": {
+        "en": "Título abreviado para la cornisa, hasta 60 caracteres junto con los apellidos.",
+        "zh": "页首短题名与作者姓氏合计不超过60字符。"
+      },
+      "setup": true
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "en": "Apellidos para cornisa",
+        "zh": "短署名"
+      },
+      "description": {
+        "en": "Apellidos de los autores, por ejemplo, García y López; tres o más: García et al.",
+        "zh": "填写页首作者姓氏；三人及以上如 García et al.。"
+      },
+      "setup": true
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "en": "Disponibilidad de datos",
+        "zh": "数据可用性"
+      },
+      "description": {
+        "en": "Indique si los datos están en el texto, material suplementario o repositorio con URL.",
+        "zh": "说明数据在正文、补充材料或公开平台；可填网址。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "cover-letter",
+    "ai-disclosure"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors",
+      "data_availability"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "cover-letter",
+      "ai-disclosure"
+    ]
+  }
+}

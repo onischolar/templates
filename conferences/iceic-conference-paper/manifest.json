@@ -1,0 +1,60 @@
+{
+  "id": "iceic-conference-paper",
+  "name": {
+    "zh": "国际电子信息与通信会议 ICEIC 论文",
+    "en": "ICEIC Conference Paper and Abstract"
+  },
+  "description": {
+    "zh": "适用于 ICEIC 会议全文与单栏摘要投稿。",
+    "en": "For full papers and abstract-only submissions to ICEIC."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "ICEIC 2027 Manuscript Templates",
+    "url": "https://iceic.org/2027/pages/submission_info.vm"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "投稿类型",
+        "en": "Submission type"
+      },
+      "default": "full",
+      "options": [
+        "full",
+        "abstract"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全文",
+          "en": "Full paper"
+        },
+        "abstract": {
+          "zh": "摘要",
+          "en": "Abstract only"
+        }
+      },
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Agency and grant numbers."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

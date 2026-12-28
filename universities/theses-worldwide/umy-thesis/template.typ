@@ -141,6 +141,7 @@
       align(right,compact([#city, #g("approval_date")#v(20mm)Materai#v(5mm)#names]))
       next()
     }
+    if not phd and has(s("biography")) {block(width:100%,above:6pt,below:6pt,[Riwayat hidup dicetak pada disertasi S3. Pilih jenjang tersebut.])}
     if phd and has(s("biography")){front([RIWAYAT HIDUP]);s("biography");next()}
     if has(s("motto")){front([HALAMAN MOTTO]);v(12mm);align(center,s("motto"));next()}
     if has(s("dedication")){front([HALAMAN PERSEMBAHAN]);s("dedication");next()}

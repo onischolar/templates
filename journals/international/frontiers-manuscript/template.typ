@@ -20,7 +20,7 @@
   }
   set document(title:paper-title,author:names)
   set page(paper:"a4",margin:(inside:16mm,outside:17mm,top:75pt,bottom:94pt),
-    foreground:context {
+    foreground:context pdf.artifact({
       let n=counter(page).get().first()
       let x=if calc.odd(n) {16mm} else {17mm}
       let m=if calc.odd(n) {17mm} else {16mm}
@@ -28,7 +28,7 @@
       if n==1 {
         place(top+left,dx:x,dy:23.5pt,image("frontiers-mark.png",width:144pt))
         place(top+left,dx:x + 8.5pt,dy:if supp {71.6pt} else {86.2pt},line(length:w,stroke:1pt))
-        if not supp {place(top+left,dx:x - 16pt,dy:79pt,text(font:latin-sans,size:10pt,[1]))}
+        if not supp and meta.at("line_numbers",default:true) {place(top+left,dx:x - 16pt,dy:79pt,text(font:latin-sans,size:10pt,[1]))}
       } else {
         place(top+left,dx:x,dy:41pt,block(width:w,grid(
           columns:(1fr,1fr),align:(left,right),
@@ -42,10 +42,10 @@
         if n==1 or (supp and calc.even(n)) {[]} else {text(font:latin-sans,weight:"bold",size:11pt,[Frontiers])},
         text(font:latin-sans,weight:"bold",size:11pt,str(n)),
       )))
-    })
+    }))
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,hyphenate:true,top-edge:.8em,bottom-edge:0pt)
   set par(justify:true,first-line-indent:8.5pt,spacing:9pt,leading:5.4pt)
-  set par.line(numbering:if supp {none} else {n=>str(n + 1)},number-align:left,number-clearance:10pt)
+  set par.line(numbering:if supp or not meta.at("line_numbers",default:true) {none} else {n=>str(n + 1)},number-align:left,number-clearance:10pt)
   show par.line: set text(font:latin-sans,size:10pt,weight:"regular")
   show regex("\S{34,}"): token=>token.text.clusters().chunks(7).map(c=>c.join("")).join(sym.zws)
   set heading(numbering:"1.1")
@@ -181,7 +181,7 @@
   if "figure-captions" in slots {heading(numbering:none)[Figure captions]; slots.at("figure-captions")}
   if "appendix" in slots {
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendix])
     slots.appendix
   }
 }

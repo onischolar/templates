@@ -10,7 +10,7 @@
   }
   let part=m("document_part",default:"Complete manuscript")
   let article=m("article_type",default:"Original Article")
-  let blind=m("is_blind",default:false) or part=="Blinded main manuscript" or part=="Abstract"
+  let blind=meta.is_blind
   let authors=if blind{()}else{m("authors",default:())}
   let units=authors.map(a=>{
     let us=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has)

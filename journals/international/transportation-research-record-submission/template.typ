@@ -1,6 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("data-availability", "data-availability-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
   show: oni-academic-defaults
   let s(k) = slots.at(k,default:[])
   let g(k,d:"") = meta.at(k,default:d)
@@ -10,7 +19,7 @@
   let units = authors.map(affiliations).flatten().dedup()
   let marks(a) = affiliations(a).map(u=>str(units.position(x=>x==u)+1)).join(",")
   let contacts = authors.filter(a=>a.at("corresponding",default:false))
-  set document(title:if has(meta.title){meta.title}else{"Untitled manuscript"},author:authors.map(a=>a.name))
+  set document(title:meta.title,author:authors.map(a=>a.name))
   let sec(k,title) = {
     if has(s(k)) {
       heading(level:1, numbering:none, outlined:false,title)
@@ -18,9 +27,10 @@
     }
   }
   let bib(size:10pt,lead:3pt) = {
-    if has(s("bibliography")) {
+    if has(s("bibliography")) or has(s("bib_manual")) {
       heading(level:1,numbering:none,outlined:false)[References]
-      render-bib(s("bibliography"),size:size,leading:lead,entry-spacing:lead,hanging-indent:1.5em)
+      if has(s("bibliography")){render-bib(s("bibliography"),size:size,leading:lead,entry-spacing:lead,hanging-indent:1.5em)}
+      else{s("bib_manual")}
     }
   }
 
@@ -55,7 +65,6 @@
 
   set par.line(numbering:if line-nos {"1"} else {none},numbering-scope:"page",number-margin:left,number-clearance:8pt,number-align:right)
   show figure:set par.line(numbering:none)
-  show table:set par.line(numbering:none)
   show heading:set par.line(numbering:none)
   if has-front {
     if has(meta.title){block(below:13pt,text(size:14pt,weight:"bold",meta.title))}
@@ -78,13 +87,23 @@
     if meta.keywords_list.len()>0 {block(above:8pt,[*Keywords:* #meta.keywords_list.join(", ")])}
     pagebreak(weak:true)
   }
-  if has-abstract {
+  let structured()={
     heading(numbering:none,outlined:false)[Structured Abstract]
     let items=(("abstract-objectives","Objectives"),("abstract-methods","Methods"),("abstract-findings","Findings"),("abstract-novelty",if meeting{"Novelty"}else{"Conclusions and Novelty"}),("abstract-practice",if meeting{"Practical Applications"}else{"Contributions to Practice/Policy"}))
     if items.any(((k,l))=>has(s(k))) {
       for (k,l) in items {if has(s(k)){block(above:4pt,below:5pt,[#strong(l): #s(k)])}}
       if has(s("abstract")){s("abstract")}
     } else {s("abstract")}
+  }
+  if has-abstract {
+    if meeting and mode!="trb_working" {
+      show figure:set figure(alt:"Object excluded from the TRB structured abstract")
+      show figure:f=>pdf.artifact(block(width:100%,[TRB structured abstracts cannot contain figures or tables. Remove this item from the abstract before submission.]))
+      show table:t=>pdf.artifact(block(width:100%,[TRB structured abstracts cannot contain tables. Remove this item from the abstract before submission.]))
+      show image:it=>pdf.artifact([TRB structured abstracts cannot contain images. Remove this item from the abstract before submission.])
+      show math.equation:e=>[TRB structured abstracts cannot contain equations. Remove this equation before submission.]
+      structured()
+    }else{structured()}
     if meeting and mode!="trb_short" {pagebreak(weak:true)}
   }
   if mode!="trb_short" {
@@ -93,13 +112,17 @@
       sec("author-contributions",[Author Contributions])
       sec("competing-interests",[Conflict of Interest])
       sec("funding",[Funding])
-      sec("acknowledgements",[Acknowledgements])
+    }
+    if (not meta.is_blind and has(s("acknowledgements"))) or has(s("ai-use")){
+      heading(level:1,numbering:none,outlined:false)[Acknowledgements]
+      if not meta.is_blind{s("acknowledgements")}
+      if has(s("ai-use")){parbreak();s("ai-use")}
     }
     sec("data-availability",[Data Availability])
     bib(size:10pt,lead:3pt)
     if has(s("appendix")) and mode in ("trr","trb_working") {
       counter(heading).update(0)
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [Appendix])
       counter(figure.where(kind:table)).update(0)
       counter(figure.where(kind:image)).update(0)
       set figure(numbering:n=>[S#n])
@@ -108,5 +131,9 @@
       s("appendix")
     }
     if has(s("supplementary-material")) and mode in ("trr","trb_working"){sec("supplementary-material",[Supplementary Material])}
+    if mode=="trb"{
+      if has(s("appendix")){block(width:100%,[TRB Annual Meeting papers do not accept appendices. Select TRB working draft with appendix to inspect your material, and remove it before submission.])}
+      if has(s("supplementary-material")){block(width:100%,[TRB Annual Meeting papers do not accept supplementary material. Select TRB working draft with appendix to inspect your material, and remove it before submission.])}
+    }
   }
 }

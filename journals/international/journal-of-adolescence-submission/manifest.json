@@ -1,0 +1,195 @@
+{
+  "id": "journal-of-adolescence-submission",
+  "name": {
+    "en": "Journal of Adolescence Submission",
+    "zh": "青少年研究杂志投稿稿"
+  },
+  "description": {
+    "en": "For Journal of Adolescence research manuscripts, title pages, revisions and separate files.",
+    "zh": "适用于《青少年研究杂志》论文投稿、题名页、返修和独立附件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Adolescence Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10959254/homepage/author-guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "revision",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "revision": {
+          "zh": "匿名返修稿",
+          "en": "Anonymous revised manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "complete checking copy"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Running title under 40 characters.",
+      "default": ""
+    },
+    "figure_index": {
+      "type": "number",
+      "label": {
+        "zh": "图序号",
+        "en": "Figure index"
+      },
+      "default": 0,
+      "description": "0 exports all; enter a positive figure number for one artwork file."
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": "Registry name and registration number, if applicable."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": "Main text word count, excluding abstract, references, tables, figures, and appendices."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "note"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "短篇报告",
+          "en": "Brief report"
+        },
+        "note": {
+          "zh": "国际研究札记",
+          "en": "International research note"
+        }
+      },
+      "description": "Research: 5,000 words; review: 8,000 (unstructured abstract); brief: 3,000; note: 1,000.",
+      "setup": true
+    },
+    "table_index": {
+      "type": "number",
+      "label": {
+        "zh": "表序号",
+        "en": "Table index"
+      },
+      "description": "0 exports all tables; enter a positive number for one table file.",
+      "default": 0
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions"
+    ]
+  }
+}

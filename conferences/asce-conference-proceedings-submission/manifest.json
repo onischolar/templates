@@ -5,8 +5,8 @@
     "en": "ASCE Conference Proceedings Paper"
   },
   "description": {
-    "zh": "适用于采用 ASCE 通用会议论文版式的 CRC 等会议，不替代期刊投稿稿。",
-    "en": "For ASCE proceedings papers such as CRC using the official single-column conference layout."
+    "en": "For ASCE single-column conference proceedings papers, with selectable standard CRC, UESI Pipelines and CICTP document layouts.",
+    "zh": "适用于 ASCE 单栏会议论文，提供 CRC 通用版、UESI 管道会议和 CICTP 版式。"
   },
   "class": "article",
   "category": "journal",
@@ -17,7 +17,45 @@
   },
   "citationStyle": "american-society-of-civil-engineers",
   "requires": "0.18.4",
-  "params": {},
+  "params": {
+    "venue": {
+      "type": "string",
+      "label": {
+        "en": "Conference layout",
+        "zh": "会议版式"
+      },
+      "description": "Choose the conference’s official document layout.",
+      "default": "standard",
+      "setup": true,
+      "options": [
+        "standard",
+        "pipelines",
+        "cictp"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Standard ASCE / CRC",
+          "zh": "ASCE 通用／CRC"
+        },
+        "pipelines": {
+          "en": "UESI Pipelines",
+          "zh": "UESI 管道会议"
+        },
+        "cictp": {
+          "en": "CICTP",
+          "zh": "CICTP 交通专业人员国际会议"
+        }
+      }
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author",
+        "zh": "通讯作者"
+      },
+      "description": "Name from the author list, e.g. Alice Smith."
+    }
+  },
   "review": {
     "privateFields": [
       "author_note",
@@ -38,6 +76,7 @@
     "abstract",
     "body",
     "acknowledgements",
+    "anonymous-acknowledgements",
     "appendix",
     "bibliography"
   ]

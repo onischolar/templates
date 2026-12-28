@@ -1,0 +1,92 @@
+{
+  "id": "joule-submission",
+  "name": {
+    "zh": "《Joule》能源研究论文投稿稿",
+    "en": "Joule Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Joule 能源研究论文，含研究背景与规模、实验方法、资源可用性和独立补充材料。",
+    "en": "For Joule energy research articles with Context & Scale, experimental procedures, resource availability and separate supplemental information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "joule",
+  "reference": {
+    "label": "Information for Authors",
+    "url": "https://www.cell.com/joule/authors"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Enter the article type, for example Article.",
+      "default": "Article",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter full street, city, postcode, country and phone details."
+    },
+    "output_part": {
+      "type": "string",
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Export supporting material separately. For independently numbered supplemental references, prepare a separate document.",
+      "options": [
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "论文正文",
+          "en": "Manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "context-scale",
+    "abstract",
+    "highlights",
+    "body",
+    "experimental-procedures",
+    "resource-availability",
+    "lead-contact",
+    "materials-availability",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "supplemental-information",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "lead-contact",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4"
+}

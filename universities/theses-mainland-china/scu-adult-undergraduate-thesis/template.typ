@@ -139,27 +139,43 @@
   set math.equation(numbering:"(1)",supplement:[式],number-align:right)
   slots.body
   let sec(t,x)={new();heading(t,numbering:none);x}
-  if "appendix" in slots{
-    let xs=pieces(slots.appendix);let starts=xs.enumerate().filter(((_,x))=>x.func()==heading and x.depth==1).map(((i,_))=>i)
-    set text(size:10.5pt)
-    if starts.len()==0{sec([附录 1],slots.appendix)}
-    else{
-      let k=starts.first()
-      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
-      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
-      let adjusted=xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1)
-      new()
-      let n=0
-      for x in adjusted {
-        if x.func()==heading and x.depth==1 {
-          n+=1
-          keep-label(x,heading([附录 #n　#x.body],numbering:none))
-        } else if x.func()==heading {
-          keep-label(x,heading(x.body,level:x.depth,outlined:false,numbering:none))
-        } else {x}
-      }
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
     }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
   }
+  if "appendix" in slots{new();set text(size:10.5pt);render-appendix(slots.appendix)}
   if slots.at("bibliography",default:none) not in (none,[]){sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:8pt,entry-spacing:8pt))}
   if not b and "acknowledgements" in slots{sec([致谢],text(slots.acknowledgements,font:fang))}
   if not b and p("ai_pdf")!=""{new();oni-embed-pdf-pages(p("ai_pdf"))}

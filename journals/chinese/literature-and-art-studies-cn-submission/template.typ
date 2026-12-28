@@ -1,5 +1,22 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  // Notes in the front matter remain readable without relying on page-bottom
+  // placement inside a floating full-width block.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
+
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%8E%B0%E4%BB%A3%E6%96%87%E5%AD%A6%E7%A0%94%E7%A9%B6%E4%B8%9B%E5%88%8A/%E4%B8%AD%E5%9B%BD%E7%8E%B0%E4%BB%A3%E6%96%87%E5%AD%A6%E7%A0%94%E7%A9%B6%E4%B8%9B%E5%88%8A.csl")
   let authors=if meta.is_blind{()}else{meta.authors}
   let g(k)=meta.at(k,default:"")
@@ -61,7 +78,7 @@
       v(5pt)
       set text(font:cn,size:8.3pt,top-edge:1em,bottom-edge:0pt)
       set par(first-line-indent:0pt,leading:9.65pt,spacing:9.65pt,justify:true)
-      par([#strong[摘要]#h(.8em)#s("abstract")])
+      [#strong[摘要]#h(.8em)#s("abstract")]
       v(5pt)
       line(length:100%,stroke:.5pt)
     })
@@ -84,7 +101,48 @@
       }
     }
     s("body")
-    if ok(s("appendix")){row([附录],weight:"bold",above:12pt,below:8.2pt);s("appendix")}
+    if ok(s("appendix")){
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   }
   context{
     let ns=query(<wy-note>)
@@ -101,9 +159,14 @@
       }
     }
   }
-  if other-style and slots.bib_entries.len() > 0 {
+  let manual-bib = slots.at("bib_manual", default:none)
+  if other-style and (slots.bib_entries.len() > 0 or manual-bib not in (none, [], [ ], "")) {
     parbreak()
-    slots.at("bibliography", default: none)
+    slots.at("bibliography", default:none)
+  } else if not other-style and manual-bib not in (none, [], [ ], "") {
+    let notice = if meta.at("lang_code",default:"zh")=="zh" { [本刊采用随文注释，不列文末参考文献表。手录书目仍保留在原稿，请将相关条目移入相应注释。] }
+      else { [This journal uses notes rather than an end-of-text reference list. Your manually entered references remain in the manuscript; move the relevant entries into the corresponding notes before submission.] }
+    block(width:100%,above:5pt,below:5pt,text(notice))
   }
   if authors.len()>0{
     let units=authors.map(a=>a.affiliation_list).flatten().map(u=>u.name).filter(ok).dedup()

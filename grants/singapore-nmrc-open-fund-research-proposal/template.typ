@@ -9,9 +9,6 @@
     if p.note!=none {block(above:3pt,align(left,p.note))}
     p.footnotes
   })
-  show link: it => {
-    if type(it.dest)==str and not it.dest.starts-with("https://doi.org/") {it.body} else {it}
-  }
   let m(k, d: "") = { let x=meta.at(k,default:d); if x in (none,"") {d} else {x} }
   let s(k) = slots.at(k,default:none)
   let has(k) = s(k) not in (none,[],[ ])
@@ -123,5 +120,19 @@
     }
     if not sections.any(x=>x.at(1)=="bibliography") {print-bib()}
 
+  }
+  let oni-omission-notice(key, en, zh, hant, fr) = {
+    if slots.at(key, default: none) not in (none, "", [], [ ], ()) {
+      let code = meta.at("lang_code", default: "en")
+      let lang = meta.at("lang", default: "en")
+      let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { hant }
+        else if code == "zh" { zh }
+        else if code == "fr" { fr }
+        else { en }
+      block(width: 100%, above: 5pt, inset: 5pt, stroke: 0.5pt, breakable: true, text(weight: "bold", notice))
+    }
+  }
+  if mode == "narrative" {
+    oni-omission-notice("appendix", "Appendix not included in this export — choose Annex A or B, where applicable (resubmission or renewal) to review it before submission.", "此导出件不包含附录，提交前请切换至适用时导出附录A或B（再次申请或续项）查看并按申请规定处理。", "此導出件不包含附錄，提交前請切換至适用时導出附錄A或B（再次申請或续項）查看並按申請規定处理。", "Annexe ne figure pas dans cet export — choisissez Annex A or B, where applicable (resubmission or renewal) pour le vérifier avant soumission.")
   }
 }

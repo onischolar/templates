@@ -165,7 +165,7 @@
     pagebreak(weak:true)
     ap.update(true)
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendice])
     let a=s("appendix")
     let ch=if a.has("children"){a.children}else{(a,)}
     if not ch.any(x=>x.func()==heading and x.fields().at("depth",default:x.fields().at("level",default:1))==1){

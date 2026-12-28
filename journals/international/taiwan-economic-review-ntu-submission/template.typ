@@ -109,11 +109,12 @@
       }
       let count=app-heads(s("appendix"))
       counter(heading).update(0)
-      set heading(numbering:(..ns)=>{
+      set heading(supplement: if english{[Appendix]}else{[附錄]}, numbering:(..ns)=>{
         let n=ns.pos()
         if n.len()==1{let name=if english{"Appendix"}else{"附錄"};if count>1{name+" "+str(n.first())}else{name}}
         else{n.map(str).join(".")}
       })
+      if count == 0 { heading(numbering:none, if english{[Appendix]}else{[附錄]}) }
       s("appendix")
     }
   }

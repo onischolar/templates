@@ -99,7 +99,7 @@
     if has(m("keywords_en")){parbreak();v(8pt);[#tx([Keywords: ],size:12pt,face:latin-serif,bold:true)#m("keywords_en")]}
     br()
   }
-  if m("toc",d:true)!=false{
+  {
     [#metadata([目录])<bistu-part>]
     v(42pt)
     mid(tx([目　　录],size:16pt,bold:true))

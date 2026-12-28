@@ -88,12 +88,18 @@
       if year != "" { block[#year] }
     })
     block(above: 14pt, below: 14pt, text(font: sans, size: 16pt, [Abstract]))
-    show figure: none
-    show image: none
-    show table: none
+    show figure.where(kind: image): set figure(alt:"Figure omitted from the abstract.")
+    show figure.where(kind: table): set figure(alt:"Table omitted from the abstract.")
+    show figure.where(kind: image): _ => block(width:100%, above:4pt, below:4pt, [Figure omitted from the abstract in this format. Move it to the main text.]); show figure.where(kind: table): _ => block(width:100%, above:4pt, below:4pt, [Table omitted from the abstract in this format. Move it to the main text.])
+    show image: _ => block(width:100%, above:4pt, below:4pt, [Figure omitted from the abstract in this format. Move it to the main text.])
+    let omitted-raw-table=label("oni-abstract-raw-table-0")
+    show table: _ => [#metadata(none)#omitted-raw-table]
     show emph: x => x.body
     set par(leading: 15.6pt, spacing: 27.6pt)
     slots.at("abstract", default: [])
+    context if query(omitted-raw-table).len()>0 {
+      block(width:100%, above:4pt, below:4pt, [Uncaptioned table omitted from the abstract in this format. Move it to the main text.])
+    }
   }
   if named and "acknowledgements" in slots { front("Acknowledgments", slots.acknowledgements) }
   context if query(heading.where(outlined:true)).len()>0 {pagebreak(weak:true);outline(title:[Table of Contents])}

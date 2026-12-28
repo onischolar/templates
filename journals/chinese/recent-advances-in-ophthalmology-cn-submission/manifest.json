@@ -62,7 +62,7 @@
         "zh": "英文题录",
         "en": "Translated references"
       },
-      "description": "中文文献请提供完整正式英文题录（不含编号），每行引用键=英文题录；不要虚构译文。"
+      "description": "中文文献请提供完整正式英文题录（不含编号），每行引用键=英文题录。"
     },
     "corresponding_bio": {
       "type": "string",
@@ -78,7 +78,7 @@
         "zh": "DOI",
         "en": "DOI"
       },
-      "description": "填写真实信息。"
+      "description": "填写信息。"
     },
     "article_kind": {
       "type": "string",
@@ -147,7 +147,7 @@
         "zh": "校订题录",
         "en": "Corrected references"
       },
-      "description": "超过6位作者：每行 引用键=首6位真实作者及完整题录（不含编号）；可校订英文缩写、DOI等。"
+      "description": "超过6位作者：每行 引用键=首6位作者及完整题录（不含编号）；可校订英文缩写、DOI等。"
     },
     "author_contributions": {
       "type": "string",
@@ -155,7 +155,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "据实描述作者的实际贡献及研究责任。"
+      "description": "据实描述作者的贡献及研究责任。"
     },
     "mode": {
       "type": "string",
@@ -180,6 +180,18 @@
       },
       "setup": true,
       "description": "本刊双盲评审，软件匿名开关优先。"
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -206,7 +218,8 @@
       "corresponding",
       "contact_phone",
       "prior_presentation",
-      "author_contributions"
+      "author_contributions",
+      "conflict"
     ],
     "privateSlots": [
       "acknowledgements"

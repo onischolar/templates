@@ -128,7 +128,10 @@
     if ref==none{n}else{
       let this(l)={
         let p=query(<sdust-app>).at(0,default:none)
-        if p!=none and p.location().page()<=l.page(){"A"}else{chapter(l)}
+        if p!=none and p.location().page()<=l.page(){
+          let roots=query(heading.where(level:1)).filter(h=>h.numbering!=none and h.location().page()>=p.location().page() and h.location().page()<=l.page())
+          numbering("A",if roots.len()==0{1}else{counter(heading).at(roots.last().location()).first()})
+        }else{chapter(l)}
       }
       let c=this(ref.location())
       [#c.#(all.slice(0,calc.min(n,all.len())).filter(x=>this(x.location())==c).len())]
@@ -204,11 +207,11 @@
     new();[#metadata(none)<sdust-app>]
     {
       counter(heading).update(0)
-      set heading(numbering:(..n)=>if n.pos().len()==1{[附录 #n.pos().first()]}else{n.pos().map(str).join(".")})
+      set heading(numbering:(..n)=>if n.pos().len()==1{[附录 #numbering("A",n.pos().first()) ]}else{numbering("A.1",..n.pos())})
       let xs=kids(slots.appendix)
       let root(h)=h.func()==heading and h.at("depth",default:h.at("level",default:1))==1
       let k=xs.position(root)
-      if k==none{title([附录 1]);xs.join()}
+      if k==none{title([附录 A]);xs.join()}
       else if k>0{
         let pre=xs.slice(0,k)
 

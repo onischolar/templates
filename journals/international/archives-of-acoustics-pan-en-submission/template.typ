@@ -91,7 +91,7 @@
  if ok(s("appendix")){
    back([Appendix],where:center)
    counter(heading).update(0)
-   set heading(numbering:"A.1.")
+   set heading(numbering:"A.1.",supplement:[Appendix])
    show heading.where(level:1):it=>context{
      let n=if it.numbering==none{[]}else{[Appendix #numbering("A",counter(heading).at(it.location()).first()). ]}
      back(n+it.body,where:center)

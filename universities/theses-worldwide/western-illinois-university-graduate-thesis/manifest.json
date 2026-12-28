@@ -1,0 +1,159 @@
+{
+  "id": "western-illinois-university-graduate-thesis",
+  "name": {
+    "zh": "西伊利诺伊大学硕士与博士学位论文",
+    "en": "Western Illinois University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于西伊利诺伊大学硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For thesis and dissertation at Western Illinois University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate Studies Guidelines and Thesis / Dissertation sample pages",
+    "url": "https://www.wiu.edu/graduate_studies/thesis_and_dissertation/index.php"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or dissertation. Dedication and Vita sections are for dissertations.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Academic program name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Month and year, e.g. May 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Full name of committee chair.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Copyright year for the dissertation.",
+      "setup": false,
+      "default": ""
+    },
+    "prior_degree": {
+      "type": "string",
+      "label": {
+        "zh": "先前学位",
+        "en": "Prior degrees"
+      },
+      "description": "Previous degrees and institutions for dissertation abstract.",
+      "setup": false,
+      "default": ""
+    },
+    "major_subject": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Major subject"
+      },
+      "description": "Major area for the doctoral title page.",
+      "setup": false,
+      "default": ""
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "Choose either 10 or 12 point body type.",
+      "setup": true,
+      "default": "12",
+      "options": [
+        "12",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "class": "thesis"
+}

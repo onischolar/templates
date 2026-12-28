@@ -1,0 +1,147 @@
+{
+  "id": "illinois-institute-of-technology-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "美国伊利诺伊理工学院硕士与博士学位论文",
+    "en": "Illinois Institute of Technology Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于伊利诺伊理工学院硕士、博士学位论文，按现行研究生院论文规范与Word版式。OniScholar 社区模板。",
+    "en": "For Illinois Institute of Technology master’s and doctoral theses under the current graduate thesis instructions. A community template by OniScholar."
+  },
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "Current Thesis Instructions",
+    "url": "https://www.iit.edu/sites/default/files/2024-09/thesis-format-requirements.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "e.g. Doctor of Philosophy or Master of Science.",
+      "default": "Master of Science",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "e.g. Computer Science.",
+      "default": "",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "e.g. School of Applied Technology.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Adviser"
+      },
+      "description": "Name of adviser for the title page.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Degree Date"
+      },
+      "description": "e.g. December 2027.",
+      "default": "",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright Year"
+      },
+      "description": "Leave blank if no notice is included; page remains.",
+      "default": "",
+      "setup": false
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "One standard font throughout.",
+      "default": "Times New Roman",
+      "setup": true,
+      "options": [
+        "Times New Roman",
+        "Arial"
+      ]
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Text Size"
+      },
+      "description": "Choose 10–12 points.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and Table Numbering"
+      },
+      "description": "Consecutive or chapter-based numbering.",
+      "default": "Consecutive",
+      "setup": true,
+      "options": [
+        "Consecutive",
+        "Chapter"
+      ]
+    },
+    "appendix_order": {
+      "type": "string",
+      "label": {
+        "zh": "附录位置",
+        "en": "Appendix Position"
+      },
+      "description": "Appendices may be before or after references.",
+      "default": "Before references",
+      "setup": true,
+      "options": [
+        "Before references",
+        "After references"
+      ]
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "declaration",
+    "nomenclature",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography"
+  ]
+}

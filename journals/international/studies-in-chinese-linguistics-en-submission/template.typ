@@ -5,7 +5,7 @@
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
-  let named = not meta.is_blind and g("submission_part") == "accepted"
+  let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let units(a) = a.at("affiliation_list", default: ()).filter(u => has(u.name))
   let all-units = authors.map(units).flatten()

@@ -1,0 +1,117 @@
+{
+  "id": "siop-2027-conference-proposal",
+  "name": {
+    "zh": "SIOP 2027 工业与组织心理学会议提案",
+    "en": "SIOP 2027 Conference Proposal"
+  },
+  "description": {
+    "zh": "适用于美国工业与组织心理学会 SIOP 2027 会议海报、专题研讨与其他会议提案。",
+    "en": "For SIOP 2027 poster, symposium, panel and other conference proposals."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "SIOP 2027 Preparing & Formatting Your Proposal Document",
+    "url": "https://www.siop.org/events/the-annual-conference/program/call-for-proposals/preparing-formatting-your-proposal-document/"
+  },
+  "params": {
+    "submission_type": {
+      "type": "string",
+      "label": {
+        "zh": "提案类型",
+        "en": "Submission type"
+      },
+      "description": "Poster: anonymous, ≤3,000 words. Symposium: summary ≤750, each paper ≤1,000; other types 900–3,000.",
+      "setup": true,
+      "default": "Poster",
+      "options": [
+        "Poster",
+        "Symposium",
+        "Debate",
+        "Panel",
+        "Alternative Session",
+        "Master Tutorial",
+        "Ignite!"
+      ],
+      "optionLabels": {
+        "Poster": {
+          "zh": "海报",
+          "en": "Poster"
+        },
+        "Symposium": {
+          "zh": "专题研讨",
+          "en": "Symposium"
+        },
+        "Debate": {
+          "zh": "辩论",
+          "en": "Debate"
+        },
+        "Panel": {
+          "zh": "圆桌讨论",
+          "en": "Panel"
+        },
+        "Alternative Session": {
+          "zh": "其他形式",
+          "en": "Alternative Session"
+        },
+        "Master Tutorial": {
+          "zh": "大师教程",
+          "en": "Master Tutorial"
+        },
+        "Ignite!": {
+          "zh": "闪电演讲",
+          "en": "Ignite!"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Shortened title"
+      },
+      "description": "Up to 50 characters incl. spaces; omit for posters.",
+      "setup": false
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Proposal body incl. appendices; excludes title, abstract, references, tables and figures.",
+      "setup": false
+    },
+    "session_citation": {
+      "type": "string",
+      "label": {
+        "zh": "会议引文",
+        "en": "Session citation"
+      },
+      "description": "Enter the APA-format citation for the full session; omit for poster proposals.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "reproducible-research",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts"
+    ]
+  },
+  "class": "article"
+}

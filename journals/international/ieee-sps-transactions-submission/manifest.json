@@ -1,0 +1,208 @@
+{
+  "id": "ieee-sps-transactions-submission",
+  "name": {
+    "zh": "IEEE 信号处理学会汇刊投稿稿",
+    "en": "IEEE Signal Processing Society Transactions Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE 信号处理学会研究论文、评论及独立补充材料，支持初稿与修订稿。",
+    "en": "For IEEE Signal Processing Society Transactions regular papers, comment correspondences, revisions and separate supplemental material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "IEEE SPS Information for Authors and TMM Information for Authors",
+    "url": "https://signalprocessingsociety.org/publications-resources/information-authors"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "revised",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "revision-supplement"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "revised": {
+          "en": "Revised manuscript",
+          "zh": "修订主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "supplement": {
+          "en": "Initial supporting material",
+          "zh": "初投稿补充材料"
+        },
+        "revision-supplement": {
+          "en": "Revised supporting material",
+          "zh": "修订稿补充材料"
+        }
+      },
+      "setup": true,
+      "description": "In revisions, put detailed proofs in Appendix; export Revised supporting material. Complete proof retains all content."
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    },
+    "journal_family": {
+      "type": "string",
+      "default": "sps",
+      "options": [
+        "sps",
+        "tmm"
+      ],
+      "setup": true,
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "optionLabels": {
+        "sps": {
+          "en": "SPS Transactions (standard)",
+          "zh": "SPS 汇刊通用"
+        },
+        "tmm": {
+          "en": "IEEE Transactions on Multimedia",
+          "zh": "IEEE 多媒体汇刊"
+        }
+      },
+      "description": "TMM: 10/14 main pages and 4 supplemental pages. Other SPS journals: 13/16 main pages and 6 supplemental pages."
+    },
+    "article_type": {
+      "type": "string",
+      "default": "regular",
+      "options": [
+        "regular",
+        "comment",
+        "overview"
+      ],
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "optionLabels": {
+        "regular": {
+          "en": "Regular paper",
+          "zh": "研究论文"
+        },
+        "comment": {
+          "en": "Comment correspondence",
+          "zh": "评论通讯"
+        },
+        "overview": {
+          "en": "Approved SPS overview article",
+          "zh": "SPS 已获批综述"
+        }
+      },
+      "description": "Comments use 9-point type and two pages. Approved SPS overview articles allow twice the regular limit."
+    },
+    "last_figure": {
+      "type": "number",
+      "default": 0,
+      "label": {
+        "en": "Last main figure",
+        "zh": "正文最后图号"
+      },
+      "description": "Separate supplemental export: enter the last number in the main paper (e.g. 3). Use 0 when the main paper has none."
+    },
+    "last_table": {
+      "type": "number",
+      "default": 0,
+      "label": {
+        "en": "Last main table",
+        "zh": "正文最后表号"
+      },
+      "description": "Separate supplemental export: enter the last number in the main paper (e.g. 4 for Table IV). Use 0 when the main paper has none."
+    },
+    "last_equation": {
+      "type": "number",
+      "default": 0,
+      "label": {
+        "en": "Last main equation",
+        "zh": "正文最后公式号"
+      },
+      "description": "Separate supplemental export: enter the last number in the main paper (e.g. 7). Use 0 when the main paper has none."
+    },
+    "last_theorem": {
+      "type": "number",
+      "default": 0,
+      "label": {
+        "en": "Last main theorem",
+        "zh": "正文最后定理号"
+      },
+      "description": "Separate supplemental export: enter the last number in the main paper (e.g. 2). Use 0 when the main paper has none."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability"
+    ]
+  }
+}

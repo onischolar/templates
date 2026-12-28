@@ -53,7 +53,7 @@
       "type": "string",
       "label": {
         "zh": "正式统一内封 PDF",
-        "en": "Official inner cover PDF (optional)"
+        "en": "Official inner cover PDF"
       },
       "kind": "asset-pdf",
       "description": "可选"
@@ -65,7 +65,7 @@
         "en": "Signed declaration PDF"
       },
       "kind": "asset-pdf",
-      "description": "已签原件成组 PDF（用 statement_pages 选择实际声明页）"
+      "description": "已签原件成组 PDF（用 statement_pages 选择声明页）"
     },
     "heading_style": {
       "type": "string",
@@ -100,6 +100,24 @@
         "en": "Official outer cover PDF (normally omitted from electronic archive)"
       },
       "description": "电子存档一般不附"
+    },
+    "cover_pages": {
+      "type": "number",
+      "label": {
+        "zh": "封面PDF页数",
+        "en": "Cover PDF pages"
+      },
+      "description": "填写对应上传 PDF 的总页数，例如 2。",
+      "default": 1
+    },
+    "statement_pages": {
+      "type": "number",
+      "label": {
+        "zh": "声明PDF页数",
+        "en": "Statement PDF pages"
+      },
+      "description": "填写对应上传 PDF 的总页数，例如 2。",
+      "default": 1
     }
   },
   "review": {

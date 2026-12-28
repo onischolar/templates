@@ -1,0 +1,162 @@
+{
+  "id": "transplantation-original-article-submission",
+  "name": {
+    "zh": "《移植学》原创论文投稿",
+    "en": "Transplantation Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于国际移植学会《移植学》原创论文，含独立作者贡献页、缩略语页和补充数字材料。",
+    "en": "Original research for Transplantation, with authorship and abbreviations pages and supplemental digital content."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Transplantation Instructions for Authors, effective December 2020",
+    "url": "https://journals.lww.com/transplantjournal/Documents/Instructions_for_Authors_Transplantation_Sept20.pdf"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "主稿和图件预览分别导出；每幅图另起一页，按须知逐图上传。",
+        "en": "Export the main manuscript and Figure proof separately. Each figure starts on its own page; upload it as an individual figure file."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "cover-letter",
+        "figures-file",
+        "supplement",
+        "additional-file",
+        "graphical-abstract-file"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正式主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "additional-file": {
+          "zh": "审稿补充信息",
+          "en": "Additional information"
+        },
+        "graphical-abstract-file": {
+          "zh": "图文摘要",
+          "en": "Visual abstract"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "如 +1 555 0100。",
+        "en": "Telephone, e.g. +1 555 0100."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序以分号隔开，如 MD; PhD。",
+        "en": "Separate academic degrees by semicolon in author order, e.g. MD; PhD."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "bibliography",
+    "figure-legends",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "trial-registration",
+    "abbreviations",
+    "correspondence",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "ethics",
+    "consent",
+    "additional-information",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

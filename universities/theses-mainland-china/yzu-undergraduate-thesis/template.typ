@@ -97,22 +97,41 @@
   if slots.bibliography!=none and slots.bibliography!=[]{
     named-heading([参考文献]);render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:6pt)
   }
-  if has("appendix"){
-    pagebreak(weak:true)
-    let xs=nodes(slots.appendix)
-    let count=xs.filter(root).len();let k=xs.position(root)
-    if k!=none{
-      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
-      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
-      xs=xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1)
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
     }
-    if count==0{named-heading([附录])}
-    let n=0
-    for it in xs{
-      if root(it){
-        if n>0{pagebreak(weak:true)};n+=1
-        named-heading(if count>1{[附录 #numbering("A",n)　#it.body]}else{[附录　#it.body]},target:it.at("label",default:none))
-      }else{it}
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
     }
+    part(run)
   }
+  if has("appendix"){pagebreak(weak:true);render-appendix(slots.appendix)}
 }

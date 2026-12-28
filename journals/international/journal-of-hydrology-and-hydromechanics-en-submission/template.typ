@@ -17,19 +17,15 @@
   set text(font:latin-serif,size:12pt,top-edge:11.2pt,bottom-edge:0pt,lang:"en")
   set par(leading:lead,spacing:gap,justify:true,first-line-indent:0pt)
   set par.line(numbering:n=>text(size:11pt,str(n)),number-clearance:14pt,numbering-scope:"document",number-margin:left)
+  show table: set par.line(numbering:none)
+  show figure: set par.line(numbering:none)
   set heading(numbering:none)
   show heading:h=>block(width:100%,above:gap+27.6pt,below:gap,sticky:true,text(size:12pt,weight:"bold",if h.depth==1{upper(h.body)}else{h.body}))
   show ref:r=>context{
     let e=r.element
     if e==none {r}
     else if e.func()==heading and e.numbering==none{link(e.location(),e.body)}
-    else if e.func()==figure {
-      let d=query(<jhh-destination>).find(m=>m.value==e.location())
-      if d==none{r}else{
-        let supplement=if r.supplement==auto{e.supplement}else{r.supplement}
-        link(d.location(),[#supplement #numbering(e.numbering,..e.counter.at(e.location()))])
-      }
-    } else {r}
+    else {r}
   }
   show figure.where(kind:image):set figure(supplement:[Fig.])
   set figure(placement:none)
@@ -59,18 +55,9 @@
   let appendix=slots.at("appendix",default:none)
   {
     set par(first-line-indent:(amount:11.35pt,all:true))
-    show figure:f=>context{
-      let tab=f.kind==table or f.body.func()==table
-      let n=if f.numbering==none{[]}else{f.counter.display(f.numbering)}
-      let cap=if f.caption==none{none}else{f.caption.body}
-      pdf.artifact([#metadata((origin:f.location(),is-table:tab,num:n,body:f.body,cap:cap)) <jhh-list>])
-      if has(cap){
-        block(width:100%,above:lead,below:lead,[
-          #text(size:9pt)[#strong[#if tab{[Table]}else{[Fig.]} #n.] #cap]
-        ])
-      }
-    }
-    show table:t=>pdf.artifact([#metadata((origin:none,is-table:true,num:[],body:t,cap:none)) <jhh-list>])
+    show figure.where(kind:table):set figure.caption(position:top)
+    show figure.caption:set text(size:9pt)
+    show figure.caption:set par(first-line-indent:0pt)
     slots.body
     if has(appendix){heading([Appendix]);appendix;parbreak()}
   }
@@ -80,22 +67,5 @@
   if refs.len()>0 or has(slots.at("bibliography",default:none)){
     heading([References])
     (slots.at("bib_manual", default: none));if refs.len()>0{oni-bib-default(mode:"hanging",entries:refs,hanging-indent:11.35pt,leading:lead,entry-spacing:gap)}
-  }
-  context{
-    for it in query(<jhh-list>){
-      let v=it.value
-      pagebreak(weak:true)
-      if v.origin!=none{pdf.artifact([#metadata(v.origin) <jhh-destination>])}
-      let label=if v.is-table{[Table]}else{[Fig.]}
-      let caption=if has(v.cap){text(size:9pt)[#link(it.location(),strong([#label #v.num.])) #v.cap]}else{[]}
-      if v.is-table and has(caption){block(width:100%,below:lead,sticky:true,caption)}
-      if v.is-table{set figure.caption(position:top);v.body}
-      else{
-        let pieces=v.body.fields().at("children",default:(v.body,))
-        pieces.first()
-        if has(caption){block(width:100%,above:lead,caption)}
-        if pieces.len()>1{set figure.caption(position:top);pieces.slice(1).join()}
-      }
-    }
   }
 }

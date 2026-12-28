@@ -1,0 +1,142 @@
+{
+  "id": "biochemical-pharmacology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "en": "Biochemical Pharmacology Manuscript",
+    "zh": "《生化药理学》投稿稿"
+  },
+  "description": {
+    "en": "Research and review submissions for Biochemical Pharmacology, with graphical abstract and all tables and figures in the manuscript.",
+    "zh": "适用于《生化药理学》期刊研究论文和综述投稿，支持独立图形摘要及正文图表。"
+  },
+  "reference": {
+    "label": "Biochemical Pharmacology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/biochemical-pharmacology/publish/guide-for-authors?via=ihub"
+  },
+  "citationStyle": "biochemical-pharmacology",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Tables and figures, including supplementary entries, print in the main manuscript. Only audio and video may upload separately.",
+      "options": [
+        "preview",
+        "main",
+        "graphical-abstract",
+        "captions",
+        "title-page"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal details; enter the institutional email in the author field."
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": "Use double line spacing for the review manuscript if preferred."
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": "Print author ORCID iDs entered in the author fields.",
+      "default": false,
+      "setup": true
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "en": "Present address",
+        "zh": "现址"
+      },
+      "description": "Author name and current institution if different from the research affiliation."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "additional-data",
+    "supplementary",
+    "ethics-statement",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ai-declaration",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "graphical-abstract",
+    "contact-details",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "present_address"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "ethics-statement"
+    ]
+  }
+}

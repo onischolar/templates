@@ -1,0 +1,141 @@
+{
+  "id": "journal-of-agricultural-and-food-chemistry-submission",
+  "name": {
+    "zh": "《农业与食品化学杂志》投稿稿",
+    "en": "Journal of Agricultural and Food Chemistry Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 ACS 农业、食品与营养学共同格式的研究论文及综述投稿，支持连续行号、文末集中图表与独立支持材料。",
+    "en": "For agricultural, food and nutrition research submissions using the shared ACS format, with line numbers, grouped artwork and separate supporting information."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-chemical-society",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Journal of Agricultural and Food Chemistry Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=jafcau"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supporting",
+        "review-only",
+        "toc-graphic"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        }
+      },
+      "setup": true,
+      "description": "For review-only information, give three points: problem and originality; new knowledge; field relevance."
+    },
+    "layout_mode": {
+      "type": "string",
+      "label": {
+        "zh": "图表位置",
+        "en": "Artwork layout"
+      },
+      "setup": true,
+      "default": "embedded",
+      "options": [
+        "embedded",
+        "grouped"
+      ],
+      "optionLabels": {
+        "grouped": {
+          "zh": "文末集中（修订稿）",
+          "en": "Grouped after text (revision)"
+        },
+        "embedded": {
+          "zh": "正文内嵌",
+          "en": "Embedded (Fast Format)"
+        }
+      },
+      "description": "Embed at first citation for initial submission; group at revision. Legacy graphs are Figures."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Line numbers"
+      },
+      "setup": true,
+      "default": true,
+      "description": "The abstract and main text require numbered lines. Turn off for accessible proof if needed."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding phone"
+      },
+      "description": "Enter the corresponding author’s telephone number including country code."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "schemes",
+    "charts",
+    "graphs",
+    "supporting-note",
+    "abbreviations",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "author-note",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supporting-information",
+    "review-only",
+    "figure-legends",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "competing-interests",
+      "data-availability"
+    ],
+    "privateFields": [
+      "correspondence_phone"
+    ]
+  }
+}

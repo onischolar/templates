@@ -39,7 +39,8 @@
   let front-slot(k,title,outlined:true) = if has(at(k)) {front-heading(title,at(k),outlined:outlined)}
   let cover-title = upper(meta.title)
   let folio(n) = context align.with(center)(counter(page).display(n))
-  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()})
+  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()},keywords:keys)
+  let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
   show: oni-academic-defaults.with(continued: (p,last) => if p>0 {
     context {
       let f=query(figure.where(kind:table).before(here())).last(default:none)
@@ -78,7 +79,7 @@
     set page(numbering:"i",footer:folio("i"),footer-descent:36pt-sz)
     front-slot("dedication",[DEDICATION])
     front-slot("acknowledgements",[ACKNOWLEDGEMENTS])
-    if has(abs) {front-heading([ABSTRACT],abs)}
+    if has(abs) {front-heading([ABSTRACT],{abs;keyword-note})}
     front-heading("TABLE OF CONTENTS",{
       set par(first-line-indent:0pt,leading:single,spacing:single)
       show outline.entry:e=>block(width:100%,above:if e.level==1 {lead} else {single},below:0pt,sticky:e.level==1,link(e.element.location(),e.indented(
@@ -134,6 +135,7 @@
         node
       }
     }
+    if not has(abs) {keyword-note}
     if has(at("bibliography")) {
       front-heading(get("references_title",d:"References"),{
         set par(first-line-indent:0pt,leading:single,spacing:lead)
@@ -153,5 +155,5 @@
       for node in app {if is-top(node) {pagebreak(weak:true) };node}
     }
     front-slot("vita","VITA")
-  }
+  } else {keyword-note}
 }

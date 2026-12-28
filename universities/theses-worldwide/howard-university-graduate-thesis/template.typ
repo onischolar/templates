@@ -8,7 +8,13 @@
   let doc-kind=if phd{"Dissertation"}else{"Thesis"}
   let name=if not meta.is_blind and meta.authors.len()>0{meta.authors.first().name}else{""}
   let visible=not meta.is_blind
-  let full=has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography"))
+    or has(at("abbreviations"))
+    or has(at("symbols"))
+    or has(at("bib_manual"))
+    or (not meta.is_blind and (has(at("dedication")) or has(at("acknowledgements"))))
+  )
   let font=if get("font_family",d:"serif")=="helvetica"{("Helvetica",)+latin-sans}else{latin-serif}
   let decimal=get("heading_scheme",d:"decimal")=="decimal"
   let bychapter=get("figure_numbering",d:"continuous")=="chapter"

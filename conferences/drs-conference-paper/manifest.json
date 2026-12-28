@@ -1,0 +1,55 @@
+{
+  "id": "drs-conference-paper",
+  "name": {
+    "zh": "设计研究学会 DRS 会议论文",
+    "en": "Design Research Society Conference Paper"
+  },
+  "description": {
+    "zh": "适用于设计研究学会 DRS 双年会议研究论文，包含匿名评审与正式稿版式。",
+    "en": "For Design Research Society biennial conference research papers, including anonymous review and final manuscripts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "DRS2026 Full Paper Template",
+    "url": "https://docs.google.com/document/d/1MgAvR71EwMg2g0B6jQ-jM5P0ySsTGqwC/edit"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Short article title for the running header."
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Assigned publication DOI; leave empty before allocation."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "author-bio"
+  ],
+  "review": {
+    "privateFields": [
+      "doi"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-bio"
+    ]
+  }
+}

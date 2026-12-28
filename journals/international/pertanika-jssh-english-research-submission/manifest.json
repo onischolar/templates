@@ -1,26 +1,74 @@
 {
   "id": "pertanika-jssh-english-research-submission",
+  "requires": "0.19.0",
   "name": {
-    "zh": "《Pertanika Journal of Social Sciences & Humanities》投稿稿",
+    "zh": "《Pertanika 社会科学与人文科学杂志》投稿稿",
     "en": "Pertanika Journal of Social Sciences & Humanities — Research Submission"
   },
   "description": {
-    "zh": "适用于 Pertanika Journal of Social Sciences & Humanities 的英文研究论文投稿。",
-    "en": "For English research manuscript submissions to Pertanika Journal of Social Sciences & Humanities."
+    "zh": "适用于 Pertanika Journal of Social Sciences & Humanities 英语与马来语研究论文投稿。",
+    "en": "English or Malay research submissions to Pertanika Journal of Social Sciences & Humanities."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-GB",
   "citationStyle": "apa",
   "reference": {
-    "label": "PJSSH Submission Guidelines and Instructions to Authors",
-    "url": "https://pertanika.upm.edu.my/pjssh/submission/regular-guideline"
+    "label": "Instructions to Authors (August 2026)",
+    "url": "https://pertanika.upm.edu.my/resources/files/jssh/Instruction%20to%20Author%20-%20PJSSH%20Updated%202026.pdf"
+  },
+  "params": {
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Abbreviated title, up to 60 characters including spaces."
+    },
+    "correspondence_details": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址及电话",
+        "en": "Correspondence details"
+      },
+      "description": "Postal address, telephone and mobile number of the corresponding author."
+    },
+    "illustration_colour_counts": {
+      "type": "string",
+      "label": {
+        "zh": "图表色彩数量",
+        "en": "Illustration colour counts"
+      },
+      "description": "Numbers of black-and-white and colour tables and figures."
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Title in the other manuscript language."
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the other manuscript language."
+    }
   },
   "slotOrder": [
     "abstract",
+    "abstract-ms",
+    "abstract-en",
     "body",
     "acknowledgements",
     "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
     "appendix"
   ],
   "review": {
@@ -30,31 +78,5 @@
     "privateSlots": [
       "acknowledgements"
     ]
-  },
-  "params": {
-    "running_title": {
-      "type": "string",
-      "label": {
-        "zh": "短题",
-        "en": "Running title (up to 60 characters, including spaces)"
-      },
-      "description": "Enter Running title (up to 60 characters, including spaces)."
-    },
-    "correspondence_details": {
-      "type": "string",
-      "label": {
-        "zh": "通讯联系人地址和真实电话",
-        "en": "Corresponding author's postal address and phone details (one line per detail)"
-      },
-      "description": "Enter Corresponding author's postal address and phone details (one line per detail)."
-    },
-    "illustration_colour_counts": {
-      "type": "string",
-      "label": {
-        "zh": "图表数量",
-        "en": "Actual numbers of black-and-white and colour illustrations and tables"
-      },
-      "description": "Enter Actual numbers of black-and-white and colour illustrations and tables."
-    }
   }
 }

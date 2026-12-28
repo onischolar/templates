@@ -58,7 +58,11 @@
     if has(name){linebreak();name}
     if has(get("graduation")){linebreak();get("graduation")}
   })
-  let full=has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography"))
+    or has(at("preface"))
+    or (not meta.is_blind and (has(at("acknowledgements"))))
+  )
   if full {
     pagebreak(weak:true)
     set page(numbering:"i",footer:roman(),footer-descent:24pt)

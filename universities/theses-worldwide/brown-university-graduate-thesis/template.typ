@@ -134,6 +134,12 @@
           next()
         }
       }
+      if has("abstract"){
+        block(width:100%,above:8pt,below:8pt,{
+          set par(first-line-indent:0pt,leading:single-gap,spacing:single-gap)
+          [The abstract is not included in this PDF. Select the separate Abstract output to create it.]
+        })
+      }
       let entry(it,c,prefix,indent:0pt)=block(width:100%,above:line-gap,below:single-gap,
         link(it.element.location(),pad(left:indent,grid(columns:(1fr,28pt),column-gutter:4pt,align:(left+top,right+bottom),[#prefix#c #box(width:1fr,repeat[.])],it.page()))))
       if has-body{

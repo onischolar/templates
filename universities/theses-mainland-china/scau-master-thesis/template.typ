@@ -47,7 +47,6 @@
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   if blind{
-    if doctorate and g("doctoral_summary_pdf")!=""{oni-embed-pdf-pages(g("doctoral_summary_pdf"),pages:range(1,calc.max(1,calc.floor(g("doctoral_summary_pages")))+1))}
     leaf({
       set par(first-line-indent:0pt,justify:false,leading:5pt)
       v(35mm)

@@ -86,6 +86,14 @@
   else if c.func() in (strong,emph,link){target(c.body)}
   else{none}
  }
+ let citation-only(c)={
+  if c.func()==link{target(c)!=none}
+  else if c.func()==[].func(){c.children.all(citation-only)}
+  else if c.func() in (strong,emph){citation-only(c.body)}
+  else if c.func()==text{c.text.match(regex("^[\\s\\[\\]［］()（），,；;。.]*$"))!=none}
+  else if c.func()==space{true}
+  else{false}
+ }
  let manualrefs=get("reference_note_ordinals").split("\n").map(x=>x.split("｜")).filter(x=>x.len()>1)
  let overrides=get("reference_text").split("\n").map(x=>x.split("｜")).filter(v=>v.len()==2 and v.first()!="" and v.last()!="")
  let mark(f)={
@@ -94,7 +102,7 @@
    let ordinal=counter("rural-allnote").get().first()
    let dest=target(f.body)
    let line=manualrefs.find(x=>x.first()==str(ordinal))
-   let linked=if dest!=none{(dest,)}else if line!=none and line.slice(1).all(k=>entries.any(e=>e.key==k and e.target!=none)){line.slice(1).map(k=>entries.find(e=>e.key==k).target)}else{()}
+   let linked=if dest!=none and citation-only(f.body){(dest,)}else if line!=none and line.slice(1).all(k=>entries.any(e=>e.key==k and e.target!=none)){line.slice(1).map(k=>entries.find(e=>e.key==k).target)}else{()}
    if linked.len()>0{
     for d in linked{
      counter("rural-cit").step()
@@ -130,7 +138,48 @@
   }
 
  render-endnotes(slots.at("body",default:[]))
- if has("appendix"){heading(numbering:none)[附录];render-endnotes(slots.appendix)}
+ if has("appendix"){
+    let appendix-content = slots.appendix
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        render-endnotes(appendix-content)
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
  if not meta.is_blind and has("acknowledgements"){linefield([致谢：#slots.acknowledgements])}
  context{
   let all=query(<rural-cit>).map(x=>x.value)

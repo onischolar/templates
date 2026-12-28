@@ -24,7 +24,7 @@
   }
   set heading(numbering:section)
   show heading: h=>context{
-    let n=if h.numbering==none{[]}else{section(..counter(heading).at(h.location()))}
+    let n=if h.numbering==none{[]}else{numbering(h.numbering,..counter(heading).at(h.location()))}
     block(width:100%,sticky:true,above:pitch,below:lead,{
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
       align(left,pad(left:if h.level==1{0pt}else{2em},text(
@@ -116,7 +116,43 @@
   show table.cell:c=>if has-note(c.body){render-endnotes(c.body)}else{c}
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   render-endnotes(s("body"))
-  if has("appendix"){heading(numbering:none)[附录];render-endnotes(s("appendix"))}
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+  if has("appendix"){render-appendix(s("appendix"),bare:{heading(numbering:none)[附录]},transform:x=>render-endnotes(x))}
   context{
     let notes=query(<adr-endnote>)
     if not other-style {for e in slots.bib_entries{if e.at("target",default:none)!=none{[#metadata(none)#label(e.target)]}}}
@@ -131,7 +167,10 @@
       }
     }
   }
-  if other-style and slots.bib_entries.len() > 0 {
+  if not other-style and slots.at("bib_manual",default:none) not in (none,[],[ ],"") {
+    block(width:100%,sticky:true,[本刊默认采用注释式引文。请将手录参考文献移至正文相应注释；如需文末文献表，请选择非注释型引文样式。])
+  }
+  if other-style and (slots.bib_entries.len() > 0 or slots.at("bibliography",default:none) not in (none,[],[ ],"") or slots.at("bib_manual",default:none) not in (none,[],[ ],"")) {
     parbreak()
     slots.at("bibliography", default: none)
   }

@@ -46,4 +46,11 @@
     }
     sec([ACKNOWLEDGEMENTS],s("acknowledgements"))
   }
+  if (m("document_part",d:"description")!="capability") and ("capability",).any(k=>slots.at(k,default:none) not in (none, "", [], [ ], ())) {
+    let lang=meta.at("lang",default:"en")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant") { "能力陳述屬於B2獨立附件，請選擇“能力陳述”匯出。" }
+      else if meta.at("lang_code",default:"en")=="zh" { "能力陈述属于B2独立附件，请选择“能力陈述”导出。" }
+      else { "The capability statement is a separate B2 attachment. Select “Capability Statement (B2)” to export it." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

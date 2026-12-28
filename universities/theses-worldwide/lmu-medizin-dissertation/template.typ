@@ -143,6 +143,7 @@
     }
   })
   if not cumulative { counter(page).update(1) }
+  if not cumulative and named and (has("contribution") or has("main-publications")){block(width:100%,above:6pt,below:6pt,[Eigenanteilserklärung und Hauptpublikationen werden im Format der kumulativen Dissertation ausgegeben. Wählen Sie diese Dissertationsart, falls zutreffend.])}
   if cumulative {
     optional([Abkürzungsverzeichnis], "symbols")
     optional([Publikationsliste], "publications", blind: true)

@@ -14,7 +14,7 @@
   let degree=m("degree",d:"Doctor of Philosophy")
   if degree=="Other" {degree=m("other_degree")}
   let size=if m("font_size",d:"12")=="11" {11pt}else{12pt}
-  let lead=if m("spacing",d:"1.5")=="2" {size}else{size / 2}
+  let lead=if m("spacing",d:"1.5")=="2" {size*1.3}else{size*.725}
   let roman=m("front_numbering",d:"roman")=="roman"
   set document(title:m("title"),author:names)
   set text(font:latin-sans,size:size,lang:"en",region:"GB",fill:black,top-edge:1em,bottom-edge:0pt)

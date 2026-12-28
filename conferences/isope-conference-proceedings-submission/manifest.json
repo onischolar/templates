@@ -1,0 +1,75 @@
+{
+  "id": "isope-conference-proceedings-submission",
+  "name": {
+    "zh": "国际海洋与极地工程大会（ISOPE）会议论文",
+    "en": "International Ocean and Polar Engineering Conference (ISOPE) Paper"
+  },
+  "description": {
+    "zh": "适用于 International Ocean and Polar Engineering Conference（ISOPE）的会议全文论文，采用2026年正式论文集版式。",
+    "en": "For full manuscripts of the International Ocean and Polar Engineering Conference (ISOPE), following the 2026 proceedings layout."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/isope-conference-proceedings-submission/references.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "ISOPE Word Manuscript Template (2024)",
+    "url": "https://www.isope.org/wp-content/uploads/2024/08/Template-Word-MS-FNL-2024.docx"
+  },
+  "params": {
+    "conference_title": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Conference title"
+      },
+      "description": "Use the official conference title for the edition.",
+      "setup": true
+    },
+    "conference_date": {
+      "type": "string",
+      "label": {
+        "zh": "时间地点",
+        "en": "Date and location"
+      },
+      "description": "Enter the meeting dates and city.",
+      "setup": true
+    },
+    "publication_line": {
+      "type": "string",
+      "label": {
+        "zh": "出版信息",
+        "en": "Publication line"
+      },
+      "description": "Use the copyright, ISBN and ISSN line provided by the publisher."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "ai-disclosure",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "presenter",
+      "sponsor",
+      "author_note",
+      "short_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-contact",
+      "competing-interests",
+      "contact-details",
+      "biography"
+    ]
+  },
+  "class": "article"
+}

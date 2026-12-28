@@ -1,0 +1,152 @@
+{
+  "id": "biotechnology-progress-submission",
+  "name": {
+    "zh": "《生物技术进展》投稿稿",
+    "en": "Biotechnology Progress Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于生物技术进展研究论文投稿，含主稿及相关独立材料。",
+    "en": "Research manuscript submission for Biotechnology Progress, with separate document outputs where required."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Biotechnology Progress — Author Guidelines",
+    "url": "https://aiche.onlinelibrary.wiley.com/hub/journal/15206033/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association-no-et-al",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "graphical-abstract",
+        "plain-language-summary",
+        "revision",
+        "tables",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "独立支持材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "plain-language-summary": {
+          "en": "Plain-language summary",
+          "zh": "通俗摘要"
+        },
+        "revision": {
+          "en": "Revision manuscript",
+          "zh": "修订主稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": "Choose manuscript or a separate upload. Complete proof retains the supplied contents."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Short title under 70 characters."
+    },
+    "figures_start_number": {
+      "type": "number",
+      "label": {
+        "en": "First figure number",
+        "zh": "首图编号"
+      },
+      "default": 1,
+      "description": "First figure number in the separate export; leave at 1 for a complete sequence."
+    },
+    "tables_start_number": {
+      "type": "number",
+      "label": {
+        "en": "First table number",
+        "zh": "首表编号"
+      },
+      "default": 1,
+      "description": "First table number in the separate export; leave at 1 for a complete sequence."
+    },
+    "topical_heading": {
+      "type": "string",
+      "label": {
+        "en": "Topical heading",
+        "zh": "研究主题"
+      },
+      "description": "The journal’s topical area, e.g. Bioprocess Engineering."
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "correspondence",
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement"
+    ]
+  },
+  "slotOrder": [
+    "correspondence",
+    "present-addresses",
+    "acknowledgements",
+    "funding",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "practitioner-points",
+    "body",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ethics-statement",
+    "ai-declaration",
+    "plain-language-summary",
+    "appendix",
+    "supporting-note",
+    "notation",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "supporting-information",
+    "supplementary"
+  ],
+  "requires": "0.18.4"
+}

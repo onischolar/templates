@@ -1,0 +1,118 @@
+{
+  "id": "acs-macro-letters-submission",
+  "name": {
+    "zh": "《ACS 大分子快报》投稿稿",
+    "en": "ACS Macro Letters Manuscript"
+  },
+  "description": {
+    "zh": "适用于《ACS Macro Letters》论文投稿，支持独立支持材料和评审材料。",
+    "en": "Manuscripts for ACS Macro Letters, with separate supporting and review-only information."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-macro-letters-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ACS Macro Letters Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=amlccd"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supporting",
+        "review-only",
+        "toc-graphic"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        }
+      },
+      "description": "Choose the manuscript or separate upload. Label schemes/charts for placement at first citation. Legacy graphs are Figures.",
+      "setup": true
+    },
+    "review_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "default": "double",
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "description": "Choose 1.5 or double line spacing for the review manuscript.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "experimental-methods",
+    "schemes",
+    "charts",
+    "graphs",
+    "supporting-note",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "abbreviations",
+    "bibliography",
+    "toc-graphic",
+    "appendix",
+    "supporting-information",
+    "review-only"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

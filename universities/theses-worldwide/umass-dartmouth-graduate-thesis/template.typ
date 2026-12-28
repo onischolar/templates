@@ -27,7 +27,9 @@
  let bm=(top:1in,bottom:1.35in,left:1in,right:1in)
  let phase=state("umassd-folio","i")
  let flip()=pagebreak(weak:true)
- set document(title:title,author:names,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:names,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:(left:108pt,right:108pt,top:107.2pt,bottom:108pt),numbering:none,header:none,footer:none)
  set text(font:latin-serif,size:12pt,lang:"en",region:"US",fill:black,hyphenate:false,top-edge:1em,bottom-edge:0pt)
  set par(justify:false,leading:g,spacing:g,first-line-indent:(amount:36pt,all:true))
@@ -87,6 +89,7 @@
  para(title)
  v(15.6pt,weak:false);para([by #author])
  v(15.6pt,weak:false);s("abstract")
+ keyword-note
  if not blind and has("acknowledgements"){flip();{show heading:set block(below:40.2pt,sticky:true);head([Acknowledgments],listed:false)};s("acknowledgements")}
  let f-count(e)=numbering(e.numbering,..e.counter.at(e.location()))
  let row(t,location,indent:0pt)=context{

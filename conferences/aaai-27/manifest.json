@@ -5,13 +5,13 @@
     "en": "AAAI-27 Conference Manuscript"
   },
   "description": {
-    "zh": "适用于 AAAI 的双栏投稿稿和会议终稿。 评审补材另行导出；会议终稿不得附独立补材。",
-    "en": "For two-column submissions and final papers for AAAI. Export supplementary material separately for review; do not merge it into the proceedings file."
+    "zh": "适用于 AAAI、ICAPS 和 ICWSM 双栏会议论文；各会检查表和评审补材按规定独立或随稿导出。 亦适用于 AIES 研究论文。",
+    "en": "For AAAI, ICAPS and ICWSM two-column conference papers, with conference-specific checklist and supplementary-material placement. Also for AIES research papers."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "apa",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/aaai-27/references.csl",
   "reference": {
     "label": "AAAI-27 official author kit and submission instructions",
     "url": "https://aaai.org/conference/aaai/aaai-27/submission-instructions/"
@@ -47,9 +47,10 @@
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "单独导出可复现核对表",
-        "en": "Standalone reproducibility checklist"
-      }
+        "zh": "独立检查表",
+        "en": "Separate checklist"
+      },
+      "description": "AAAI only: export the filled Reproducibility Checklist as a separate PDF; ICWSM includes it in the paper."
     },
     "output_part": {
       "type": "string",
@@ -74,7 +75,66 @@
       },
       "default": "article",
       "setup": true
+    },
+    "venue": {
+      "type": "string",
+      "label": {
+        "zh": "会议",
+        "en": "Conference"
+      },
+      "default": "aaai",
+      "setup": true,
+      "options": [
+        "aaai",
+        "icwsm",
+        "icaps",
+        "aies"
+      ],
+      "optionLabels": {
+        "aaai": {
+          "zh": "AAAI",
+          "en": "AAAI"
+        },
+        "icwsm": {
+          "zh": "ICWSM",
+          "en": "ICWSM"
+        },
+        "icaps": {
+          "zh": "ICAPS",
+          "en": "ICAPS"
+        },
+        "aies": {
+          "zh": "AAAI/ACM AIES",
+          "en": "AAAI/ACM AIES (10 pages + references)"
+        }
+      },
+      "description": "AIES: 10 pages, references separate from limit; ethics, positionality and adverse impacts may occupy one extra page before references."
+    },
+    "publication_notice": {
+      "type": "string",
+      "label": {
+        "zh": "出版声明",
+        "en": "Publication notice"
+      },
+      "description": "AIES accepted copy: paste the publisher-approved copyright or license text."
     }
   },
-  "requires": "0.18.4"
+  "requires": "0.18.4",
+  "slotOrder": [
+    "title-note",
+    "author-note",
+    "abstract",
+    "code-data-links",
+    "body",
+    "ethics-statement",
+    "researcher-positionality",
+    "adverse-impact",
+    "ai-declaration",
+    "acknowledgements",
+    "bibliography",
+    "reproducibility-checklist",
+    "appendix",
+    "supplementary-material",
+    "checklist-instructions"
+  ]
 }

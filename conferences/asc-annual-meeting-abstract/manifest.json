@@ -1,0 +1,89 @@
+{
+  "id": "asc-annual-meeting-abstract",
+  "name": {
+    "zh": "美国犯罪学学会 ASC 年会结构式摘要",
+    "en": "American Society of Criminology (ASC) Annual Meeting Abstract"
+  },
+  "description": {
+    "zh": "适用于 ASC 年会个人论文、主题研讨、海报及短报告的投稿摘要。",
+    "en": "For ASC Annual Meeting individual papers, thematic panels, posters, and short presentation abstracts."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ASC Annual Meeting 2027 Call for Papers — Abstracts, p. 2",
+    "url": "https://asc41.org/wp-content/uploads/Call-for-Papers_2027-1.pdf"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Individual paper and panel abstracts: up to 200 words in one paragraph with purpose, methods, findings and implications.",
+      "setup": true,
+      "default": "abstract",
+      "options": [
+        "abstract",
+        "proof"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "投稿摘要",
+          "en": "Submission abstract"
+        },
+        "proof": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "submission_type": {
+      "type": "string",
+      "label": {
+        "zh": "提案类型",
+        "en": "Submission type"
+      },
+      "description": "For a panel, enter the panel abstract and the titles, abstracts and author details of each of 3–4 papers.",
+      "setup": true,
+      "default": "paper",
+      "options": [
+        "paper",
+        "panel"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "单篇摘要",
+          "en": "Individual abstract"
+        },
+        "panel": {
+          "zh": "主题研讨",
+          "en": "Thematic panel"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "purpose",
+    "methods",
+    "results",
+    "implications",
+    "panel-papers",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

@@ -11,11 +11,12 @@
   let units=authors.map(a=>a.at("affiliation_list",default:())).flatten()
   let names=units.map(u=>u.name).filter(has).dedup()
   let body-size=if review{12pt}else{10.5pt}
-  let lead=if review{6pt}else{2.1pt}
+  let review-pitch=23.4pt
+  let lead=if review{review-pitch - body-size}else{2.1pt}
   let page-margins=if review{(x:31.75mm,y:25.4mm)}else{(left:18mm,right:18mm,top:35mm,bottom:18mm)}
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:page-margins,numbering:"1",number-align:bottom+center)
-  set text(font:zh-serif,size:body-size,lang:"zh",top-edge:.85em,bottom-edge:.15em)
+  set text(font:zh-serif,size:body-size,lang:"zh",top-edge:if review{1em}else{.85em},bottom-edge:if review{0pt}else{.15em})
   set par(first-line-indent:(amount:2em,all:true),leading:lead,spacing:lead,justify:true)
   let member(a,en:false)={
     let tr=a.at("name_en",default:"")
@@ -35,12 +36,14 @@
   }
   let headline(body,font:zh-serif,size:12pt,weight:"regular",after:lead,sticky:true)=block(width:100%,above:0pt,below:after,sticky:sticky,{
     set text(font:font,size:size,weight:weight)
-    set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
+    let gap=if review{review-pitch - size}else{lead}
+    set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false)
     align(center,body)
   })
   let summary(label,body,en:false)=block(width:100%,above:0pt,below:lead,{
     set text(font:if en{latin-serif}else{zh-serif},size:if review{12pt}else{9pt})
-    set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:true)
+    let gap=if review{review-pitch - 12pt}else{lead}
+    set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:true)
     text(font:if en{latin-serif}else{zh-strong},weight:"bold",label)
     body
   })
@@ -127,7 +130,8 @@
   if has(part("bibliography")){
     heading(numbering:none)[参考文献]
     set par(justify:false)
-    render-bib(part("bibliography"),size:9pt,leading:4.5pt,entry-spacing:4.5pt)
+    let bib-gap=if review{review-pitch - 9pt}else{4.5pt}
+    render-bib(part("bibliography"),size:9pt,leading:bib-gap,entry-spacing:bib-gap)
   }
   if review{english()}
   if has(part("appendix")){

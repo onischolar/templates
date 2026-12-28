@@ -55,7 +55,7 @@
         "zh": "通信作者",
         "en": "Corresponding author"
       },
-      "description": "填写真实姓名、邮箱。"
+      "description": "填写姓名、邮箱。"
     },
     "author_bio": {
       "type": "string",
@@ -63,7 +63,7 @@
         "zh": "作者简介",
         "en": "Author biography"
       },
-      "description": "填写第一作者实际学历、职称及简介。"
+      "description": "填写第一作者学历、职称及简介。"
     },
     "ethics": {
       "type": "string",
@@ -71,7 +71,7 @@
         "zh": "伦理声明",
         "en": "Ethics statement"
       },
-      "description": "填写实际伦理批准或豁免、知情同意信息。"
+      "description": "填写伦理批准或豁免、知情同意信息。"
     },
     "reference_override": {
       "type": "string",
@@ -79,7 +79,7 @@
         "zh": "修订题录",
         "en": "Reference correction"
       },
-      "description": "每行引用键=完整题录，外刊名按实际Index Medicus缩写，不含序号。"
+      "description": "每行引用键=完整题录，外刊名按Index Medicus缩写，不含序号。"
     },
     "mode": {
       "type": "string",
@@ -111,14 +111,27 @@
         "zh": "AI使用说明",
         "en": "AI-use disclosure"
       },
-      "description": "如使用生成式AI，填写实际使用范围、方法与人工核查情况。"
+      "description": "如使用生成式AI，填写使用范围、方法与人工核查情况。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": {
+        "zh": "匿名稿使用的伦理审批及知情同意说明，不含作者识别信息。",
+        "en": "Ethics and consent for masked review, without author-identifying details."
+      },
+      "default": ""
     }
   },
   "review": {
     "privateFields": [
       "funding",
       "correspondence",
-      "author_bio"
+      "author_bio",
+      "ethics"
     ],
     "privateSlots": [
       "acknowledgements"

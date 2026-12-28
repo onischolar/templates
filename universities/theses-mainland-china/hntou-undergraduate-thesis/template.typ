@@ -1,14 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
-  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
-    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto,numbering:none)={
+    if source==none {heading(level:level,numbering:numbering,outlined:outlined,bookmarked:bookmarked,body)}else{
       let fields=source.fields()
       let tag=fields.remove("label",default:none)
       let old-body=fields.remove("body")
       let old-depth=fields.remove("depth",default:none)
       fields.insert("level",level)
-      fields.insert("numbering",none)
+      fields.insert("numbering",numbering)
       fields.insert("outlined",outlined)
       if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
       let hd=heading(..fields,body)
@@ -208,8 +208,11 @@
   if "appendix" in slots{
     let i=0
     let nodes=allnodes(x("appendix"))
-    if not nodes.any(root){i+=1;tail([附录 #i])}
-    for a in nodes{if root(a){i+=1;mb();rehead(a,[附录 #i　#a.body])}else{a}}
+    if not nodes.any(root){i+=1;tail([附录 A]);counter(heading).update(1)}
+    for a in nodes{
+      if root(a){i+=1;mb();counter(heading).update(i - 1);counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);rehead(a,a.body,numbering:n=>[附录 #numbering("A",n)]);counter(heading).update((i,0))}
+      else{set heading(numbering:"A.1");set figure(numbering:n=>numbering("A1",calc.max(i,1),n));set math.equation(numbering:n=>[(#numbering("A1",calc.max(i,1),n))]);a}
+    }
   }
   if not blind and "acknowledgements" in slots{
     tail([致谢]); x("acknowledgements")

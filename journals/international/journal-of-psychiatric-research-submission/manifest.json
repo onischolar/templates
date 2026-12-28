@@ -1,0 +1,178 @@
+{
+  "id": "journal-of-psychiatric-research-submission",
+  "name": {
+    "zh": "《精神病学研究杂志》研究论文",
+    "en": "Journal of Psychiatric Research Research Article"
+  },
+  "description": {
+    "zh": "适用于《精神病学研究杂志》原创研究论文的投稿及完整稿。",
+    "en": "Original research manuscripts for Journal of Psychiatric Research, with separate submission files and a complete review copy."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "Journal of Psychiatric Research Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-psychiatric-research/publish/guide-for-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "主稿按须知输出；题名页、补充材料和图件分别导出；完整稿用于本地核对。",
+        "en": "Export the manuscript, title page, supplementary material, artwork or a complete review copy."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement",
+        "artwork",
+        "highlights"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "artwork": {
+          "zh": "图件",
+          "en": "Artwork"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "页眉使用的短题名。",
+        "en": "Short form of the article title."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写通讯地址，没有可留空。",
+        "en": "Postal address, including institution and country."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "填写正文字数，没有可留空。",
+        "en": "Word count of the main text, excluding abstract and references."
+      },
+      "default": ""
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名知情同意",
+        "en": "Anonymous consent"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "highlights",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "body",
+    "ethics",
+    "consent",
+    "consent-for-publication",
+    "ai-disclosure",
+    "acknowledgements",
+    "author-contributions",
+    "credit",
+    "funding",
+    "conflict-of-interest",
+    "competing-interests",
+    "data-availability",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "correspondence",
+      "cover-letter",
+      "author-bio",
+      "ethics",
+      "consent"
+    ]
+  },
+  "requires": "0.18.4"
+}

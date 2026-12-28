@@ -1,0 +1,172 @@
+{
+  "id": "caltech-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "加州理工学院硕士、工程师及博士学位论文",
+    "en": "California Institute of Technology Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于加州理工学院硕士、工程师和博士学位论文。OniScholar 社区模板。",
+    "en": "For California Institute of Technology (Caltech) master's, Engineer's, and doctoral theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Caltech Graduate Studies Office Regulations for the Format and Presentation of a Graduate Thesis, revised April 2024",
+    "url": "https://gradoffice.caltech.edu/documents/28130/phd-thesis_guidelines_rev_04-2024.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "doctor",
+      "setup": true,
+      "options": [
+        "doctor",
+        "master",
+        "engineer"
+      ],
+      "optionLabels": {
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master of Science"
+        },
+        "engineer": {
+          "zh": "工程师",
+          "en": "Engineer"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Degree name"
+      },
+      "description": "Optional exact degree title if different from the selected degree."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "setup": true,
+      "description": "Year of Commencement when the degree is conferred."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "setup": true,
+      "description": "Exact date of thesis examination, e.g. May 12, 2026."
+    },
+    "margins": {
+      "type": "string",
+      "default": "binding",
+      "label": {
+        "zh": "版芯",
+        "en": "Margins"
+      },
+      "options": [
+        "binding",
+        "double"
+      ],
+      "optionLabels": {
+        "binding": {
+          "zh": "单面装订",
+          "en": "Single-sided binding"
+        },
+        "double": {
+          "zh": "双面装订",
+          "en": "Double-sided binding"
+        }
+      },
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "default": "12",
+      "label": {
+        "zh": "字号",
+        "en": "Text size"
+      },
+      "options": [
+        "11",
+        "12"
+      ],
+      "setup": true
+    },
+    "rights": {
+      "type": "string",
+      "default": "all",
+      "label": {
+        "zh": "版权",
+        "en": "Copyright"
+      },
+      "options": [
+        "all",
+        "except",
+        "license"
+      ],
+      "optionLabels": {
+        "all": {
+          "zh": "保留全部权利",
+          "en": "All rights reserved"
+        },
+        "except": {
+          "zh": "另有说明除外",
+          "en": "Except where noted"
+        },
+        "license": {
+          "zh": "开放许可",
+          "en": "Open license"
+        }
+      }
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "许可名称",
+        "en": "License name"
+      },
+      "description": "For open license only, enter the full license name, e.g. Creative Commons Attribution 4.0 International License."
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Optional ORCID identifier, e.g. 0000-0002-1825-0097."
+    },
+    "section_numbering": {
+      "type": "boolean",
+      "label": {
+        "zh": "小节编号",
+        "en": "Number subsections"
+      },
+      "default": false,
+      "description": "Enable numeric subheadings; use unnumbered subheadings to match the Word example."
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "publications",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

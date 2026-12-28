@@ -88,7 +88,7 @@
    set par(first-line-indent:0pt)
    if get("title_en") not in ("",none){align(center,strong(get("title_en")))}
    if has("abstract-en"){[ #strong[Abstract:] #slots.at("abstract-en")]}
-   if meta.keywords_en_list.len()>0{[ #strong[Keywords:] #meta.keywords_en_list.join("; ")]}
+   if meta.keywords_en_list.len()>0{parbreak();[ #strong[Keywords:] #meta.keywords_en_list.join("; ")]}
   })
  }
 }

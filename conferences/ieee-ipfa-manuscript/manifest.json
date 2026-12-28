@@ -1,0 +1,55 @@
+{
+  "id": "ieee-ipfa-manuscript",
+  "name": {
+    "zh": "IEEE 集成电路物理与失效分析会议（IPFA）论文",
+    "en": "IEEE International Symposium on Physical and Failure Analysis of Integrated Circuits Paper"
+  },
+  "description": {
+    "zh": "适用于 IPFA 延长摘要与全文，两类沿用官方统一 A4 双栏格式。",
+    "en": "For IPFA extended abstracts and full manuscripts using the common official A4 two-column layout."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "IPFA 2027 Manuscript Template",
+    "url": "https://ipfaieee.org/2027/wp-content/uploads/2026/11/IPFA-2027-Manuscript-Template.docx"
+  },
+  "params": {
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Contact phone"
+      },
+      "description": "Corresponding author telephone with country code."
+    },
+    "contact_email": {
+      "type": "string",
+      "label": {
+        "zh": "联系邮箱",
+        "en": "Contact email"
+      },
+      "description": "Corresponding author email if different from the author entry."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "ai-use",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "contact_phone",
+      "contact_email"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

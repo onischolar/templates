@@ -23,7 +23,7 @@
         "zh": "通讯作者",
         "en": "Corresponding author"
       },
-      "description": "Name of the single corresponding author as entered on the author list; leave blank to omit the asterisk"
+      "description": "Name from the author list to identify the corresponding author in that person’s affiliation statement."
     },
     "funding": {
       "type": "string",
@@ -38,7 +38,7 @@
         "zh": "数据可用性",
         "en": "Data availability"
       },
-      "description": "Data availability statement for the named manuscript, with actual links if applicable"
+      "description": "Data availability statement for the named manuscript, with links if applicable"
     },
     "anonymous_data_availability": {
       "type": "string",
@@ -51,7 +51,7 @@
     "practical_applications": {
       "type": "string",
       "label": {
-        "zh": "实际应用摘要（150–200词）",
+        "zh": "应用摘要（150–200词）",
         "en": "Practical Applications (150–200 words)"
       }
     },
@@ -59,15 +59,15 @@
       "type": "string",
       "label": {
         "zh": "具名稿页脚第一作者姓氏",
-        "en": "First author surname in the named footer (optional)"
+        "en": "First author surname in the named footer"
       },
       "description": "Enter First author surname in the named footer (optional)."
     },
     "submission_date": {
       "type": "string",
       "label": {
-        "zh": "页脚实际投稿日期",
-        "en": "Actual date shown in the footer (optional)"
+        "zh": "页脚投稿日期",
+        "en": "date shown in the footer"
       }
     },
     "disclaimer": {
@@ -98,6 +98,15 @@
         "en": "Notation list in ASCE order; end definitions with a semicolon"
       },
       "description": "Enter Notation list in ASCE order; end definitions with a semicolon."
+    },
+    "omit_line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Omit review line numbers",
+        "zh": "关闭审稿行号"
+      },
+      "description": "Line numbers are on for manuscript review. Turn off only for an accessible PDF when a table spans multiple pages.",
+      "default": false
     }
   },
   "review": {
@@ -123,5 +132,6 @@
     "appendix",
     "acknowledgements",
     "bibliography"
-  ]
+  ],
+  "requires": "0.18.4"
 }

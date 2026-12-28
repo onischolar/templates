@@ -1,0 +1,76 @@
+{
+  "id": "acr-consumer-research-conference-paper",
+  "name": {
+    "zh": "消费者研究协会 ACR 会议论文",
+    "en": "ACR Consumer Research Conference Paper"
+  },
+  "description": {
+    "zh": "适用于消费者研究协会 ACR 年会与亚太 ACR 会议竞争论文的匿名扩展摘要及录用论文。",
+    "en": "For competitive-paper submission and accepted abstracts/papers at ACR and Asia-Pacific ACR conferences."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "journal-of-consumer-research",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "ACR 2026 Competitive Paper Guidelines",
+    "url": "https://acrwebsite.org/events/acr26/competitive-paper-guidelines/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Extended abstracts omit appendices. Export an appendix checking copy, or use accepted full paper when offered. Use the review switch.",
+      "setup": true,
+      "default": "review",
+      "options": [
+        "review",
+        "final-abstract",
+        "final-full",
+        "appendix"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "审稿稿件",
+          "en": "Review manuscript"
+        },
+        "final-abstract": {
+          "zh": "录用扩展摘要",
+          "en": "Accepted extended abstract"
+        },
+        "final-full": {
+          "zh": "录用全文",
+          "en": "Accepted full paper"
+        },
+        "appendix": {
+          "zh": "附录核对稿",
+          "en": "Appendix checking copy"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts"
+    ]
+  },
+  "class": "article"
+}

@@ -9,7 +9,7 @@
   let blind=meta.is_blind
   let family=latin-serif+(if g("font_style")=="song"{zh-serif}else{zh-kai})
   let sz=if g("body_size")=="13"{13pt}else{12pt}
-  let lift=sz/2
+  let lift=if g("language")=="en"{sz*.725}else{sz*.95}
   let phd=g("degree")=="doctoral"
   let degree=if phd{"博士論文"}else{"碩士論文"}
   let degree-en=if phd{"Doctoral Dissertation"}else{"Master Thesis"}
@@ -101,7 +101,7 @@
       heading([論文摘要],numbering:none);slots.abstract;keywords(false)
     }
     if q("abstract-en"){
-      next();if en-title!=""{cen(en-title,size:24pt,step:12pt,w:"bold",face:latin-serif)};heading([ABSTRACT],numbering:none);{set text(font:latin-serif,lang:"en");slots.at("abstract-en");keywords(true)}
+      next();if en-title!=""{cen(en-title,size:24pt,step:12pt,w:"bold",face:latin-serif)};heading([ABSTRACT],numbering:none);{set text(font:latin-serif,lang:"en");set par(leading:sz*.725,spacing:sz*.725);slots.at("abstract-en");keywords(true)}
     }
     if not blind and q("acknowledgements"){front([誌謝]);slots.acknowledgements}
     if body.any(root){

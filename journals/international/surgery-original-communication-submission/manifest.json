@@ -1,0 +1,260 @@
+{
+  "id": "surgery-original-communication-submission",
+  "name": {
+    "zh": "《Surgery》外科原创研究与综述",
+    "en": "Surgery Original Communication and Clinical Review"
+  },
+  "description": {
+    "zh": "适用于外科期刊《Surgery》（ISSN 0039-6060）原创研究、临床综述，含独立双句摘要及图表文件。",
+    "en": "Original Communications and Clinical Reviews for Surgery (ISSN 0039-6060), with separate two-sentence summary, artwork and supplementary materials."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "nlm-citation-sequence-superscript",
+  "reference": {
+    "label": "Surgery Guide for Authors",
+    "url": "https://www.surgjournal.com/authorinfo"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "选择投稿稿、完整核对稿或独立文件。",
+        "en": "Choose your manuscript, complete review copy, or a separate submission file."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement",
+        "artwork",
+        "graphical",
+        "cover",
+        "summary"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "artwork": {
+          "zh": "图表文件",
+          "en": "Separate artwork"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "summary": {
+          "zh": "双句摘要",
+          "en": "Two-sentence summary"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址。",
+        "en": "Corresponding author’s mailing address."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册机构及编号。",
+        "en": "Trial registry and identifier."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著用结构式摘要，综述用非结构式摘要。",
+        "en": "Original articles use a structured abstract; reviews use an unstructured abstract."
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "论著",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序用分号分隔。",
+        "en": "Highest degrees in author order separated by semicolons."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "zh": "含国际区号。",
+        "en": "Telephone including country code."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通信作者传真号码。",
+        "en": "Corresponding author fax number."
+      },
+      "default": ""
+    },
+    "social_author": {
+      "type": "string",
+      "label": {
+        "zh": "作者社交账号",
+        "en": "Author X handle"
+      },
+      "description": {
+        "zh": "例如 @name。",
+        "en": "Author social handle, e.g. @name."
+      },
+      "default": ""
+    },
+    "social_institution": {
+      "type": "string",
+      "label": {
+        "zh": "机构社交账号",
+        "en": "Institution X handle"
+      },
+      "description": {
+        "zh": "例如 @department。",
+        "en": "Institution or department social handle, e.g. @department."
+      },
+      "default": ""
+    },
+    "prospero": {
+      "type": "string",
+      "label": {
+        "zh": "PROSPERO 注册号",
+        "en": "PROSPERO registration"
+      },
+      "description": {
+        "zh": "系统综述注册号。",
+        "en": "Registration number for a systematic review."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "consent",
+    "funding-role",
+    "anonymous-funding-role",
+    "limitations",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "previous-presentation",
+    "preprint",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "author-notes",
+    "article-summary",
+    "competing-interests",
+    "graphical-study-design",
+    "graphical-major-result",
+    "graphical-conclusions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "previous-presentation",
+      "preprint",
+      "cover-letter",
+      "funding-role"
+    ]
+  }
+}

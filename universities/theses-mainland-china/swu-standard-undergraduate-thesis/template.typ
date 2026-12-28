@@ -114,22 +114,6 @@
     centered(p("date"),n:13pt,w:"regular")
   }
   if p("cover_pdf")!=""{asset("cover_pdf")}else{leaf(cover-body())}
-  if not ug{
-    if p("title_pdf")!=""{asset("title_pdf")}else{leaf(cover-body())}
-    leaf({
-      set text(font:en,lang:"en",size:14pt)
-      v(20mm)
-      if g("title_en")!=""{centered(g("title_en"),n:23pt,f:en);v(14mm)}
-      if not blind{centered([By #p("author_en")],n:16pt,f:en,w:"regular");v(12mm)}
-      centered([A dissertation submitted to the Graduate School of #school-en],n:16pt,f:en,w:"regular")
-      v(10mm)
-      if g("degree_en")!=""{centered([In partial fulfillment of the requirements for the degree of #g("degree_en")],n:16pt,f:en,w:"regular");v(9mm)}
-      if p("college_en")!=""{centered(p("college_en"),n:14pt,f:en,w:"regular");v(8mm)}
-      if p("advisor_en")!=""{centered([Written under the direction of #p("advisor_en")],n:14pt,f:en,w:"regular");v(8mm)}
-      centered([Chongqing, P.R. China],n:14pt,f:en,w:"regular")
-      centered(p("date_en"),n:14pt,f:en,w:"regular")
-    })
-  }
   let marks()={
     let sig(label)=[#label 签名：#rule(65pt)]
     let date=[签名日期：#rule(26pt)年#rule(15pt)月#rule(15pt)日]

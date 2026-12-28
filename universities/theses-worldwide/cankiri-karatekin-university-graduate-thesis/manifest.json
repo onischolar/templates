@@ -1,0 +1,341 @@
+{
+  "id": "cankiri-karatekin-university-graduate-thesis",
+  "requires": "0.19.0",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "昌克勒卡拉泰金大学硕士、博士及艺术学位论文",
+    "en": "Çankırı Karatekin University Master’s, Doctoral and Proficiency in Art Thesis"
+  },
+  "description": {
+    "zh": "适用于昌克勒卡拉泰金大学土耳其语及英语硕士、博士和艺术学位论文。OniScholar 社区模板。",
+    "en": "For Turkish and English master’s, doctoral and proficiency in art theses at Çankırı Karatekin University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Lisansüstü Eğitim Enstitüsü Tez Yazım Şablonu ve Yazım Kılavuzu (2026)",
+    "url": "https://lisansustu.karatekin.edu.tr/tez-yazim-sablonu-ve-kilavuzlar-29989-sayfasi.karatekin"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree type.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor",
+        "art"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        },
+        "art": {
+          "zh": "艺术学位",
+          "en": "Proficiency in Art"
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Month and year"
+      },
+      "description": "Month and year.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Department.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Programme.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Defense date."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Institute director"
+      },
+      "description": "Institute director."
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Translated title."
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Translated keywords."
+    },
+    "jury1": {
+      "type": "string",
+      "label": {
+        "zh": "委员1",
+        "en": "Jury member 1"
+      },
+      "description": "Jury member 1."
+    },
+    "jury2": {
+      "type": "string",
+      "label": {
+        "zh": "委员2",
+        "en": "Jury member 2"
+      },
+      "description": "Jury member 2."
+    },
+    "jury3": {
+      "type": "string",
+      "label": {
+        "zh": "委员3",
+        "en": "Jury member 3"
+      },
+      "description": "Jury member 3."
+    },
+    "jury4": {
+      "type": "string",
+      "label": {
+        "zh": "委员4",
+        "en": "Jury member 4"
+      },
+      "description": "Jury member 4."
+    },
+    "discipline_translated": {
+      "type": "string",
+      "label": {
+        "zh": "译文学科",
+        "en": "Translated department"
+      },
+      "description": "Translated department for the second abstract."
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Student number."
+    },
+    "board_date": {
+      "type": "string",
+      "label": {
+        "zh": "决议日期",
+        "en": "Board decision date"
+      },
+      "description": "Date of the institute committee decision."
+    },
+    "board_number": {
+      "type": "string",
+      "label": {
+        "zh": "决议编号",
+        "en": "Board decision number"
+      },
+      "description": "Institute committee decision number."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year for abstract metadata."
+    },
+    "surname_name": {
+      "type": "string",
+      "label": {
+        "zh": "姓氏、名字",
+        "en": "Surname, name"
+      },
+      "description": "Name in the order printed on the abstract, e.g. Yılmaz, Ayşe."
+    },
+    "funding_statement": {
+      "type": "string",
+      "label": {
+        "zh": "资助说明",
+        "en": "Funding statement"
+      },
+      "description": "Funding institution and project number."
+    },
+    "vote": {
+      "type": "string",
+      "label": {
+        "zh": "表决结果",
+        "en": "Committee decision"
+      },
+      "description": "Select the committee voting result.",
+      "default": "unanimous",
+      "options": [
+        "unanimous",
+        "majority"
+      ],
+      "optionLabels": {
+        "unanimous": {
+          "zh": "一致通过",
+          "en": "Unanimous"
+        },
+        "majority": {
+          "zh": "多数通过",
+          "en": "Majority"
+        }
+      }
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Whole thesis or separate print spine.",
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "spine"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis"
+        },
+        "spine": {
+          "zh": "书脊",
+          "en": "Print spine"
+        }
+      }
+    },
+    "spine_width": {
+      "type": "string",
+      "label": {
+        "zh": "书脊厚度",
+        "en": "Spine width"
+      },
+      "description": "Choose the required book-spine width.",
+      "default": "30",
+      "options": [
+        "10",
+        "15",
+        "20",
+        "25",
+        "30",
+        "35",
+        "40"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 mm",
+          "en": "10 mm"
+        },
+        "15": {
+          "zh": "15 mm",
+          "en": "15 mm"
+        },
+        "20": {
+          "zh": "20 mm",
+          "en": "20 mm"
+        },
+        "25": {
+          "zh": "25 mm",
+          "en": "25 mm"
+        },
+        "30": {
+          "zh": "30 mm",
+          "en": "30 mm"
+        },
+        "35": {
+          "zh": "35 mm",
+          "en": "35 mm"
+        },
+        "40": {
+          "zh": "40 mm",
+          "en": "40 mm"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "acknowledgements",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "ethics-approval",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "director",
+      "jury1",
+      "jury2",
+      "jury3",
+      "jury4",
+      "student_id",
+      "surname_name",
+      "funding_statement",
+      "board_date",
+      "board_number",
+      "defense_date",
+      "vote"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "acknowledgements",
+      "ethics-approval",
+      "biography"
+    ]
+  }
+}

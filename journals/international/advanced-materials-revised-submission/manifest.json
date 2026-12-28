@@ -1,21 +1,21 @@
 {
   "id": "advanced-materials-revised-submission",
   "name": {
-    "zh": "Advanced Materials 修订投稿稿",
-    "en": "Advanced Materials Revised Manuscript"
+    "zh": "Wiley Advanced 系列修订投稿稿",
+    "en": "Wiley Advanced Portfolio Revised Manuscript"
   },
   "description": {
-    "zh": "适用于 Advanced Materials 的研究论文修订投稿稿及配套支持材料。 独立支持材料由 supporting-information 栏另存。",
-    "en": "For revised research manuscripts and their supporting information submitted to Advanced Materials. The supporting-information section is exported under Separate supporting information."
+    "zh": "适用于 Wiley Advanced 系列研究论文修订投稿，支持独立支持材料和图文摘要。",
+    "en": "For revised research manuscripts in the Wiley Advanced portfolio, with separate supporting information and a table of contents entry."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "reference": {
-    "label": "Advanced Materials author guidelines: Manuscript Preparation",
-    "url": "https://onlinelibrary.wiley.com/page/journal/15214095/homepage/author-guidelines"
+    "label": "Wiley Advanced Portfolio Author Guidelines and Manuscript Preparation Checklist (June 2025)",
+    "url": "https://advanced.onlinelibrary.wiley.com/hub/author-guidelines"
   },
-  "citationStyle": "elsevier-with-titles",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/advanced-materials-revised-submission/wiley-advanced-submission.csl",
   "slotOrder": [
     "abstract",
     "body",
@@ -27,6 +27,7 @@
     "data-availability",
     "appendix",
     "bibliography",
+    "author-biographies",
     "toc-text",
     "toc-graphic",
     "conflict-of-interest-blind",
@@ -45,7 +46,8 @@
       },
       "options": [
         "article",
-        "supporting"
+        "supporting",
+        "complete"
       ],
       "optionLabels": {
         "article": {
@@ -55,17 +57,22 @@
         "supporting": {
           "zh": "独立支持材料",
           "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
         }
       },
       "setup": true,
-      "description": "Write in supporting-information, then select Separate supporting information to export. Use a separate manuscript for independent refs."
+      "description": "Use Research manuscript and export supporting information separately; Complete review copy prints both."
     },
     "funding": {
       "type": "string",
       "label": {
-        "zh": "具名稿的实际基金机构和资助编号",
-        "en": "Actual funding agencies and grant numbers for the named manuscript"
-      }
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Funding organization and grant number."
     },
     "toc_text": {
       "type": "string",
@@ -74,6 +81,29 @@
         "en": "Graphical abstract text"
       },
       "description": "50–60 words. Add a 55 × 50 mm or 110 × 20 mm image in toc-graphic and set the width."
+    },
+    "toc_shape": {
+      "type": "string",
+      "label": {
+        "zh": "目录图尺寸",
+        "en": "TOC artwork size"
+      },
+      "default": "standard",
+      "options": [
+        "standard",
+        "wide"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "55 × 50 mm",
+          "en": "55 × 50 mm"
+        },
+        "wide": {
+          "zh": "110 × 20 mm",
+          "en": "110 × 20 mm"
+        }
+      },
+      "description": "Supply artwork with the selected 55 × 50 mm or 110 × 20 mm aspect ratio. Images are contained without stretching or cropping."
     }
   },
   "review": {
@@ -90,7 +120,8 @@
       "publications",
       "conflict-of-interest",
       "data-availability",
-      "ethics-statement"
+      "ethics-statement",
+      "author-biographies"
     ]
   }
 }

@@ -1,0 +1,95 @@
+{
+  "id": "chemical-reviews-submission",
+  "name": {
+    "zh": "《Chemical Reviews》综述投稿稿",
+    "en": "Chemical Reviews (Chem. Rev.) Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Chemical Reviews（Chem. Rev.）综述投稿，含正文自动目录、末页目录图及独立支持材料。",
+    "en": "For Chemical Reviews reviews with automatic contents, the final-page TOC graphic and separate supporting information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-chemical-society",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=chreay"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose Supporting Information for an independent SI file with S-numbered pages, figures and tables.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "supplement": {
+          "zh": "独立支持材料",
+          "en": "Supporting Information"
+        }
+      },
+      "setup": true
+    },
+    "contents_depth": {
+      "type": "string",
+      "label": {
+        "zh": "目录深度",
+        "en": "Contents depth"
+      },
+      "description": "Choose the two required levels or include the third subdivision.",
+      "default": "2",
+      "options": [
+        "2",
+        "3"
+      ],
+      "optionLabels": {
+        "2": {
+          "zh": "两级",
+          "en": "Two levels"
+        },
+        "3": {
+          "zh": "三级",
+          "en": "Three levels"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "toc-graphic",
+    "body",
+    "data-availability",
+    "data-availability-blind",
+    "supporting-information-summary",
+    "author-information",
+    "notes",
+    "biography",
+    "acknowledgements",
+    "abbreviations",
+    "appendix",
+    "bibliography",
+    "supporting-information"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-information",
+      "notes",
+      "biography",
+      "acknowledgements",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4"
+}

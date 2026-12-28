@@ -22,11 +22,11 @@
     set page(..frame,numbering:none,header:none,footer:none)
     line(length:100%,stroke:.5pt)
     v(17mm)
-    align(center,image("wordmark.png",width:129.8mm))
+    align(center,image("wordmark.png",width:129.8mm,alt:"浙江经贸职业技术学院"))
     v(9mm)
     title([毕 业 论 文（设计）],size:20pt,font:hei)
     v(14mm)
-    align(center,image("school-seal.png",width:40mm))
+    align(center,image("school-seal.png",width:40mm,alt:"浙江经贸职业技术学院校徽"))
     v(23mm)
     block(width:100%,{
       set text(font:kai,size:16pt)
@@ -67,7 +67,7 @@
   }
   if "abstract" in slots or "toc" in slots {
     title([目　　录])
-    outline(title:none,depth:3,indent:1em)
+    if slots.at("toc",default:none) not in (none,"",[],[ ],()) { slots.toc } else { outline(title:none,depth:3,indent:1em) }
   }
   set page(..frame,numbering:"1",header:header,footer:footer,header-ascent:10mm,footer-descent:7mm)
   counter(page).update(1)
@@ -114,5 +114,41 @@
     render-bib(slots.bibliography)
   }
   if not meta.is_blind and "acknowledgements" in slots {plain-head[致谢];slots.acknowledgements}
-  if "appendix" in slots {plain-head[附录];slots.appendix}
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+  if "appendix" in slots {pagebreak(weak:true);render-appendix(slots.appendix, bare:{plain-head[附录]})}
 }

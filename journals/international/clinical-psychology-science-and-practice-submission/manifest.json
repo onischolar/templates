@@ -1,0 +1,156 @@
+{
+  "id": "clinical-psychology-science-and-practice-submission",
+  "name": {
+    "zh": "《临床心理学：科学与实践》投稿稿",
+    "en": "Clinical Psychology: Science and Practice Submission"
+  },
+  "description": {
+    "zh": "适用于《临床心理学：科学与实践》的系统综述、荟萃分析、理论论文与评论的匿名投稿和具名稿件。",
+    "en": "For Clinical Psychology: Science and Practice submissions, including systematic reviews, meta-analyses, theoretical papers and invited commentaries."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Clinical Psychology: Science and Practice Submission Guidelines",
+    "url": "https://www.apa.org/pubs/journals/cps/submit"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Named review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "A running head of up to 50 characters, e.g. MEMORY AND LEARNING."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the submission date if the journal requires it, e.g. December 27, 2026.",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "default": "review",
+      "options": [
+        "review",
+        "other"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "系统综述或荟萃分析",
+          "en": "Systematic review or meta-analysis"
+        },
+        "other": {
+          "zh": "其他论文",
+          "en": "Other article"
+        }
+      },
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Reviews use an Objectives, Methods, Results and Discussion abstract. Other articles may use a single paragraph.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "public-significance",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "cover-letter",
+    "transparency-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "ai-declaration",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

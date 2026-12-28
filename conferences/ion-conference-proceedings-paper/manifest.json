@@ -1,0 +1,99 @@
+{
+  "id": "ion-conference-proceedings-paper",
+  "name": {
+    "zh": "美国导航学会（ION）会议论文",
+    "en": "Institute of Navigation (ION) Conference Proceedings Paper"
+  },
+  "description": {
+    "zh": "适用于 ION GNSS+、ITM、PTTI 的正式会议论文。",
+    "en": "Proceedings manuscript for the ION GNSS+, ITM and PTTI meetings."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "ION GNSS+ 2027 Paper Preparation Instructions",
+    "url": "https://www.ion.org/gnss/author-resource-center-preparation.cfm"
+  },
+  "params": {
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      },
+      "options": [
+        "letter",
+        "a4"
+      ],
+      "default": "letter",
+      "optionLabels": {
+        "letter": {
+          "en": "US Letter",
+          "zh": "美国信纸"
+        },
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        }
+      },
+      "description": "Use US Letter or A4 as specified in the author instructions.",
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "en": "Body typeface",
+        "zh": "正文字体"
+      },
+      "options": [
+        "times",
+        "calibri"
+      ],
+      "default": "times",
+      "optionLabels": {
+        "times": {
+          "en": "Times New Roman",
+          "zh": "Times New Roman"
+        },
+        "calibri": {
+          "en": "Calibri",
+          "zh": "Calibri"
+        }
+      },
+      "setup": true
+    },
+    "peer_review": {
+      "type": "boolean",
+      "label": {
+        "en": "Peer review",
+        "zh": "同行评审"
+      },
+      "default": false,
+      "description": "Select if submitting for peer review; maximum 15 pages."
+    }
+  },
+  "slotOrder": [
+    "author-biographies",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "notes",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter_contact",
+      "funding",
+      "presenter_name"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-biographies"
+    ]
+  }
+}

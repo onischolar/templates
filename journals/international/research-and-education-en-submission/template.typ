@@ -11,7 +11,7 @@
  let unit(u)=if ok(u.at("name_en",default:"")){u.name_en}else{u.name}
  let units=authors.map(a=>a.affiliation_list.map(unit)).flatten().filter(ok).dedup()
  let codes(a)=a.affiliation_list.map(unit).filter(u=>u in units).dedup().map(u=>str(units.position(x=>x==u)+1)).join(",")
- let row(v,n:12pt,a:left,above:0pt,below:0pt,sticky:false,j:false,lead:6pt)=block(width:100%,above:above,below:below,sticky:sticky,{
+ let row(v,n:12pt,a:left,above:0pt,below:0pt,sticky:false,j:false,lead:8.7pt)=block(width:100%,above:above,below:below,sticky:sticky,{
    set par(first-line-indent:0pt,justify:j,leading:lead,spacing:lead)
    align(a,text(size:n,v))
  })
@@ -24,7 +24,7 @@
      place(top+left,dy:51.4pt,line(length:100%,stroke:3pt+rgb("#b41d2f")))
    },
    footer:context row([#j #h(1fr) #counter(page).display() #linebreak() ISSN 2559-2033],n:9pt))
- set par(justify:true,first-line-indent:0pt,leading:6pt,spacing:6pt)
+ set par(justify:true,first-line-indent:0pt,leading:8.7pt,spacing:8.7pt)
  row(strong(title),n:16pt,below:13pt,sticky:true)
  if authors.len()>0{
    row(strong(authors.map(a=>{
@@ -91,6 +91,6 @@
    heading(level:1)[Declarations]
    for (label,x) in statements{declaration(label,x)}
  }
- if slots.at("bib_entries",default:()).len()>0 or ok(s("bibliography")){heading(level:1)[References];render-bib(s("bibliography"),size:12pt,leading:6pt,hanging-indent:.5in,entry-spacing:6pt)}
+ if slots.at("bib_entries",default:()).len()>0 or ok(s("bibliography")){heading(level:1)[References];render-bib(s("bibliography"),size:12pt,leading:8.7pt,hanging-indent:.5in,entry-spacing:8.7pt)}
  if ok(s("appendix")){prose(s("appendix"))}
 }

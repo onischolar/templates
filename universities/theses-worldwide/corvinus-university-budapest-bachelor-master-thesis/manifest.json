@@ -1,0 +1,91 @@
+{
+  "id": "corvinus-university-budapest-bachelor-master-thesis",
+  "lang": "hu-HU",
+  "requires": "0.19.0",
+  "class": "thesis",
+  "category": "thesis",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "布达佩斯考文纽斯大学学士与硕士研究型学位论文",
+    "en": "Corvinus University of Budapest Bachelor’s and Master’s Research Thesis"
+  },
+  "description": {
+    "zh": "适用于布达佩斯考文纽斯大学本科及硕士研究型学位论文。OniScholar 社区模板。",
+    "en": "For research-based bachelor’s and master’s theses at Corvinus University of Budapest. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Tanulmányi és Vizsgaszabályzat, 3. melléklet, 2. §",
+    "url": "https://net.jogtar.hu/bce-jogszabaly?dbnum=588&docid=A20H0231.BCE&getdoc=1&searchUrl=/bce?keyword%3Dtanulm%25C3%25A1nyi"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Válassza ki a képzési szintet.",
+      "setup": true,
+      "options": [
+        "BA/BSc",
+        "MA/MSc"
+      ],
+      "default": "MA/MSc"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "A szak megnevezése, pl. gazdálkodási és menedzsment.",
+      "setup": true
+    },
+    "specialization": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Specialization"
+      },
+      "description": "A specializáció megnevezése, ha van.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "A konzulens neve és beosztása.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Year"
+      },
+      "description": "A benyújtás éve, pl. 2026.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

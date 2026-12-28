@@ -1,0 +1,155 @@
+{
+  "id": "journal-of-exercise-science-and-fitness-submission",
+  "name": {
+    "zh": "运动科学与健身杂志投稿论文",
+    "en": "Journal of Exercise Science & Fitness Submission"
+  },
+  "description": {
+    "zh": "适用于运动科学与健身杂志的英文投稿，支持匿名主稿、独立题名页及补充材料。",
+    "en": "For submissions to Journal of Exercise Science & Fitness, with anonymized manuscript, title page and supplementary material exports."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Exercise Science & Fitness Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-exercise-science-and-fitness/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-exercise-science-and-fitness-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the article category; the abstract and keyword rules follow that category.",
+      "options": [
+        "original",
+        "review",
+        "case",
+        "short"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case Report"
+        },
+        "short": {
+          "zh": "简报",
+          "en": "Short Communication"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full correspondence mailing address."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author’s fax number."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "declaration",
+    "data-availability",
+    "data-availability-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "declaration",
+      "consent",
+      "data-availability"
+    ]
+  }
+}

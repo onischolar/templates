@@ -13,7 +13,7 @@
   let award=if degree=="mphil"{"Master of Philosophy"}else if degree=="md"{"Doctor of Medicine"}else if degree=="professional"{m("degree_title",d:"Professional Doctorate")}else{"Doctor of Philosophy"}
   let style=m("thesis_type",d:"monograph")
   let font=if m("font_family",d:"arial")=="calibri"{("Calibri",)+latin-sans}else{("Arial",)+latin-sans}
-  let lead=if m("spacing",d:"1.5")=="2"{12pt}else{6pt}
+  let lead=if m("spacing",d:"1.5")=="2"{15.6pt}else{8.7pt}
   let jump()=pagebreak(weak:true)
   show:oni-academic-defaults.with(repeat-caption:true,continued:(p,last)=>if p>0{block(width:100%,inset:(bottom:4pt),align(left,[(continued)]))})
   show:oni-figures
@@ -72,6 +72,7 @@
   if named and has(s("acknowledgements")){front([Acknowledgements],s("acknowledgements"))}
   if named and has(s("dedication")){front([Dedication],s("dedication"))}
   if named and has(s("publications")){front([Dissemination],s("publications"))}
+  if named and style not in ("compilation","publication") and has(s("contribution")) {block(width:100%,above:6pt,below:6pt,[The statement of outputs and contributions is included in compilation or publication-based theses. Select the applicable thesis type.])}
   if named and style in ("compilation","publication") and has(s("contribution")){front([Statement of Outputs and Contributions],s("contribution"))}
   if has(s("body")) or has(s("bibliography")) or has(s("appendix")){
     jump()

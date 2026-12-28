@@ -1,0 +1,124 @@
+{
+  "id": "fie-extended-structured-abstract",
+  "name": {
+    "zh": "IEEE FIE 工程教育会议结构式扩展摘要",
+    "en": "IEEE Frontiers in Education Extended Structured Abstract"
+  },
+  "description": {
+    "zh": "适用于 IEEE Frontiers in Education（FIE）完整论文及在研论文第一阶段的结构式扩展摘要，涵盖创新实践、研究转化与研究三类。",
+    "en": "For FIE Full Paper and Work-in-Progress initial extended structured abstracts: innovative practice, research-to-practice, and research categories."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "FIE Full Paper & WIP Guidelines and Extended Structured Abstract Templates",
+    "url": "https://fie-conference.org/full-wip-guidelines"
+  },
+  "params": {
+    "paper_track": {
+      "type": "string",
+      "label": {
+        "zh": "论文轨道",
+        "en": "Track"
+      },
+      "description": "Work-in-progress adds the required WIP: title prefix.",
+      "default": "full",
+      "options": [
+        "full",
+        "wip"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "full": {
+          "zh": "完整论文",
+          "en": "Full paper"
+        },
+        "wip": {
+          "zh": "在研论文",
+          "en": "Work in Progress"
+        }
+      }
+    },
+    "paper_category": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类别",
+        "en": "Category"
+      },
+      "description": "Choose one category for its five required fields. Write 300–400 words and choose three taxonomy keywords.",
+      "default": "research",
+      "options": [
+        "innovative",
+        "transfer",
+        "research"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "innovative": {
+          "zh": "创新实践",
+          "en": "Innovative practice"
+        },
+        "transfer": {
+          "zh": "研究转化实践",
+          "en": "Research-to-practice"
+        },
+        "research": {
+          "zh": "研究",
+          "en": "Research"
+        }
+      }
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "structured",
+        "portal"
+      ],
+      "default": "structured",
+      "setup": true,
+      "optionLabels": {
+        "structured": {
+          "zh": "结构摘要",
+          "en": "Structured abstract"
+        },
+        "portal": {
+          "zh": "EDAS 摘要核对稿",
+          "en": "EDAS abstract preview"
+        }
+      },
+      "description": "Enable the software’s anonymous review switch before FIE initial submission. EDAS preview prints only the short abstract."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-practice",
+    "abstract-literature",
+    "abstract-evaluation",
+    "abstract-research-to-practice",
+    "abstract-assessment",
+    "abstract-findings",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-implications",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contact",
+      "author-biographies",
+      "conflicts"
+    ]
+  }
+}

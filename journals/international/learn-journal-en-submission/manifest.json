@@ -27,7 +27,9 @@
     "privateSlots": [
       "acknowledgements"
     ],
-    "privateFields": []
+    "privateFields": [
+      "ai_declaration"
+    ]
   },
   "params": {
     "appendix_labels_provided": {
@@ -39,6 +41,24 @@
       "default": false,
       "setup": true,
       "description": "Appendix labels (Appendix A, Appendix B, etc.) are already included in the appendix"
+    },
+    "ai_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用声明",
+        "en": "AI use disclosure"
+      },
+      "description": "Name the AI tool and task, and describe human review.",
+      "default": ""
+    },
+    "ai_declaration_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名AI声明",
+        "en": "Anonymous AI disclosure"
+      },
+      "description": "Name the AI tool and task without identifying the author or institution.",
+      "default": ""
     }
   }
 }

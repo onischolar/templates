@@ -176,8 +176,8 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
   set footnote.entry(separator:line(length:38.75mm,stroke:.5pt))
   set footnote(numbering:n=>if n<=20{str.from-unicode(0x245f+n)}
-    else if n<=35{str.from-unicode(0x3251+n-21)}
-    else if n<=50{str.from-unicode(0x32b1+n-36)}else{[（#n）]})
+    else if n<=35{str.from-unicode(0x3251 + n - 21)}
+    else if n<=50{str.from-unicode(0x32b1 + n - 36)}else{[（#n）]})
   let chapters=0
   for x in body{
     if root(x){

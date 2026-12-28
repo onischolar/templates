@@ -17,7 +17,7 @@
   set document(title:m("title"),author:names)
   set text(font:latin-serif,size:12pt,lang:if ga{"ga"}else{"en"},region:"IE",fill:black,top-edge:1em,bottom-edge:0pt)
   set page(paper:"a4",margin:(left:40mm,right:20mm,top:25mm,bottom:25mm),numbering:none,footer-descent:35%)
-  set par(leading:12pt,spacing:12pt,justify:false,first-line-indent:0pt)
+  set par(leading:15.6pt,spacing:15.6pt,justify:false,first-line-indent:0pt)
   let fresh()=pagebreak(weak:true)
   let front-title(x,listed:true)={
     set heading(numbering:none,outlined:listed,bookmarked:true)

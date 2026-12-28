@@ -6,11 +6,12 @@
   let s(k)=slots.at(k,default:none)
   let ok(v)=v not in ("",none,[])
   let aa=if meta.is_blind{()}else{meta.authors}
-  let mode=if meta.is_blind{"review"}else{g("output")}
+  let mode=g("output")
+  let named=not meta.is_blind
   let cover=mode!="review"
   let main=mode!="title-page"
   let literal-title=meta.title
-  set document(title:literal-title,author:if cover {aa.map(a=>a.name)}else{()})
+  set document(title:literal-title,author:aa.map(a=>a.name))
   let margins=(top:3.5cm,bottom:2.5cm,x:2cm)
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(justify:true,leading:1.8pt,spacing:1.8pt,first-line-indent:(amount:1cm,all:true))
@@ -22,9 +23,7 @@
     r(strong(literal-title),n:14pt,j:true,below:6pt,keep:true)
     if ok(g("title_id")) {r(text(lang:"id",g("title_id")),j:true,below:8pt,keep:true)}
   }
-  if cover{
-    set page(paper:"a4",margin:margins)
-    titles()
+  let author-details()={
     let unit(u)=if ok(u.at("name_en",default:"")){u.name_en}else{u.name}
     let each=aa.map(a=>a.affiliation_list.map(unit).filter(ok).dedup())
     let units=each.flatten().dedup()
@@ -43,6 +42,11 @@
     }
     if ok(g("word_count")){r([*Word count:* #g("word_count")],n:10pt,above:8pt)}
   }
+  if cover{
+    set page(paper:"a4",margin:margins)
+    titles()
+    if named{author-details()}
+  }
   if main{
     if cover{pagebreak(weak:true)}
     set page(paper:"a4",margin:margins,columns:2,
@@ -52,6 +56,7 @@
     set columns(gutter:1cm)
     place(top+center,scope:"parent",float:true,clearance:6pt,block(width:100%,{
       titles()
+      if named and not cover{author-details()}
       let body={
         if ok(s("abstract")){r(strong[ABSTRACT],n:10pt,below:3pt,keep:true);r(emph(s("abstract")),n:10pt,j:true,below:5pt)}
         if meta.keywords_list.len()>0{r([*Keywords:* #meta.keywords_list.join("; ")],n:10pt,below:6pt)}
@@ -83,7 +88,7 @@
     show table.cell:set par(justify:false,leading:1.6pt,first-line-indent:0pt)
     show table.cell.where(y:0):set table.cell(stroke:(top:.5pt,bottom:.5pt))
     if ok(s("body")){s("body")}
-    if cover and ok(s("acknowledgements")){heading(level:1)[Acknowledgement];s("acknowledgements")}
+    if named and ok(s("acknowledgements")){heading(level:1)[Acknowledgement];s("acknowledgements")}
     if ok(g("blind_declarations")){heading(level:1)[Declarations];r(g("blind_declarations"),j:true)}
     if ok(s("bibliography")){
       heading(level:1)[References]

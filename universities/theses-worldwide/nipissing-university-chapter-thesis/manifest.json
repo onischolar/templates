@@ -1,0 +1,75 @@
+{
+  "id": "nipissing-university-chapter-thesis",
+  "name": {
+    "zh": "尼皮辛大学硕士与博士学位论文（章节式）",
+    "en": "Nipissing University Chapter-Based Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于尼皮辛大学章节式硕士学位论文及博士学位论文。OniScholar 社区模板。",
+    "en": "For chapter-based master’s theses and doctoral dissertations at Nipissing University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Formatting Guidelines for Theses and Dissertations; Thesis by Chapter (2022)",
+    "url": "https://www.nipissingu.ca/sites/default/files/2023-05/NUThesisFormatGuide2022%20%282%29_1.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full degree, e.g. Master of Education or Doctor of Philosophy.",
+      "default": "Master of Education",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Prior Degrees"
+      },
+      "description": "Degree, institution and graduation year, one per line.",
+      "default": "",
+      "setup": true
+    },
+    "completion_year": {
+      "type": "string",
+      "label": {
+        "zh": "完成年份",
+        "en": "Completion Year"
+      },
+      "description": "Year of successful completion, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Typeface selected for entire manuscript.",
+      "default": "Times New Roman",
+      "setup": true,
+      "options": [
+        "Times New Roman",
+        "Arial"
+      ]
+    }
+  },
+  "slotOrder": [
+    "certificate-of-examination",
+    "abstract",
+    "preface",
+    "acknowledgements",
+    "dedication",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

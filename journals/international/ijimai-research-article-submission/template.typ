@@ -1,6 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("data-availability","data-availability-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
   show: oni-academic-defaults
   let accent = rgb("#0098cd")
   let serif = latin-serif.slice(3)
@@ -119,7 +128,7 @@
         {
           if meta.keywords_list.len() > 0 {
             title-label([Keywords])
-            [#meta.keywords_list.sorted().join(", ").]
+            [#meta.keywords_list.sorted(key: lower).join(", ").]
           }
           if article-doi != "" {
             let u = "https://doi.org/" + article-doi

@@ -125,6 +125,7 @@
     body
     next()
   }
+  if research and named and has(s("assignment")){block(width:100%,above:6pt,below:6pt,[Задание на ВКР выводится в форматах бакалавриата и специалитета. Выберите соответствующий уровень, если он применим.])}
   if not research and named and has(s("assignment")) {
     {
       set text(size: 12pt)

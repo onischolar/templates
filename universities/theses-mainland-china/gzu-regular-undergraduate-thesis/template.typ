@@ -177,8 +177,8 @@
       if chapter(x){
         new();reset();n+=1
         if appendix{
-          let title=if x.body==[]{[附录]}else{[附录　#x.body]}
-          let h=heading(title,numbering:none)
+          counter(heading).update(n - 1)
+          let h=if x.body==[]{heading([附录 #numbering("A",n)],numbering:none)}else{heading(x.body,numbering:k=>[附录 #numbering("A",k)],supplement:[节])}
           let id=x.at("label",default:none)
           if id==none{h}else{[#h#id]}
           counter(heading).update((n,0))
@@ -187,7 +187,7 @@
         let k=calc.max(1,n)
         set figure(numbering:i=>numbering(if appendix{"A.1"}else{"1.1"},k,i))
         set math.equation(numbering:i=>[(#numbering(if appendix{"A.1"}else{"1.1"},k,i))])
-        x
+        if appendix{set heading(numbering:"A.1",supplement:[节]);x}else{x}
       }
     }
   }

@@ -20,7 +20,9 @@
   let note-number(_)=[] 
   let citation-color=rgb("#001473")
   let row(n)="0"*calc.max(0,3 - str(n).len())+str(n)
-  set document(title:paper-title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
+  let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+  set document(title:paper-title,author:authors.map(a=>a.name),keywords:keys)
+  let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties. The ICML manuscript style has no printed keyword list.] }) }
   set columns(gutter:18pt)
   set page(paper:"us-letter",columns:2,margin:(left:x,right:612pt - x - width,top:bodytop,bottom:72pt),
     header-ascent:18pt,
@@ -127,6 +129,7 @@
     block(inset:(x:20pt),{set par(leading:3pt,first-line-indent:0pt,spacing:4pt);slots.abstract})
     v(22pt)
   }
+  keyword-note
   let conflict=slots.at("competing-interests",default:none)
   let text-body=slots.body
   if accept and conflict!=none {
@@ -143,7 +146,8 @@
   } else {text-body}
   let sec(l,k,private:false)=if k in slots and (not private or not blind) {heading(numbering:none,l);slots.at(k)}
   sec([Acknowledgements],"acknowledgements",private:true)
-  sec([AI Disclosure Statement],"ai-declaration")
+  let ai=slots.at("ai-declaration",default:none)
+  if ai not in (none,[],[ ]){heading(numbering:none)[AI Disclosure Statement];ai}
   sec([Impact Statement],"impact-statement")
   if slots.bibliography!=none {
     heading(numbering:none)[References]

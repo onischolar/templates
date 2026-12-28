@@ -36,10 +36,10 @@
       else{row([Jurnal Guru Dikmen Diksus | #counter(page).display("1")],n:10pt,a:right)}
     },
   )
-  set par(first-line-indent:(amount:12.5mm,all:true),justify:true,leading:3.87pt,spacing:3.87pt)
+  set par(first-line-indent:(amount:12.5mm,all:true),justify:true,leading:8.7pt,spacing:8.7pt)
   set heading(numbering:none)
   show heading: e=>block(width:100%,above:7pt,below:3.87pt,sticky:true,{
-    set par(first-line-indent:0pt,justify:false,leading:3.87pt)
+    set par(first-line-indent:0pt,justify:false,leading:8.7pt)
     set text(size:12pt,weight:"bold")
     if e.level==1 {upper(e.body)}else{e.body}
   })
@@ -76,10 +76,11 @@
   }
   if ok(s("body")){s("body")}
   if named and ok(s("acknowledgements")){section-title([ACKNOWLEDGEMENTS]);s("acknowledgements")}
-  if ok(s("bibliography")){
-    section-title([REFERENCES]);render-bib(s("bibliography"),size:12pt,leading:3.87pt,entry-spacing:3.87pt,hanging-indent:0.5in)
+  if ok(s("bibliography")) or ok(s("bib_manual")){
+    section-title([REFERENCES])
+    if ok(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:8.7pt,entry-spacing:8.7pt,hanging-indent:0.5in)}else{s("bib_manual")}
   }
-  if named and authors.len()>0 {
+  if named and (authors.len()>0 or fields.any(x=>ok(g(x.first())) or g(x.first()+"_choice") not in ("","unset"))){
     row([Author Statements and Declarations],n:11pt,w:"bold",a:center,above:7pt,below:5pt,sticky:true)
     for (i,(k,label,choices)) in fields.enumerate() {
       row([#str(i+1). #label],n:10pt,w:"bold",above:7pt,below:4pt,sticky:true)

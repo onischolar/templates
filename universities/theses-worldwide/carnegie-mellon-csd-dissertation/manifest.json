@@ -1,0 +1,101 @@
+{
+  "id": "carnegie-mellon-csd-dissertation",
+  "name": {
+    "zh": "卡内基梅隆大学计算机科学系博士论文",
+    "en": "Carnegie Mellon Computer Science PhD Dissertation"
+  },
+  "description": {
+    "zh": "适用于卡内基梅隆大学计算机科学系的博士学位论文。",
+    "en": "For PhD dissertations in Carnegie Mellon University’s Computer Science Department."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "CMU CSD Thesis Document Format and published example",
+    "url": "https://www.csd.cs.cmu.edu/academics/doctoral-resources/thesis-oral-defense-process"
+  },
+  "params": {
+    "technical_report": {
+      "type": "string",
+      "label": {
+        "zh": "技术报告编号",
+        "en": "Assigned CSD technical report number (CMU-CS-…)"
+      },
+      "setup": true,
+      "description": "Assigned CSD technical report number (CMU-CS-…)"
+    },
+    "certification": {
+      "type": "string",
+      "label": {
+        "zh": "正式认证月份和年份（非答辩日）",
+        "en": "certification month and year, not the defense date"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会名单",
+        "en": "Committee"
+      },
+      "setup": true,
+      "description": "Committee: one member per line; include Chair or Co-Chair and spell out external affiliations in parentheses"
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "setup": true
+    },
+    "funding_note": {
+      "type": "string",
+      "label": {
+        "zh": "资助声明",
+        "en": "Approved funding credit and any applicable disclaimer, one paragraph per line"
+      },
+      "description": "Approved funding credit and any applicable disclaimer, one paragraph per line"
+    },
+    "list_figures": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "生成插图目录",
+        "en": "Include list of figures"
+      }
+    },
+    "list_tables": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "生成表目录",
+        "en": "Include list of tables"
+      }
+    }
+  },
+  "class": "thesis",
+  "review": {
+    "privateFields": [
+      "technical_report",
+      "certification",
+      "committee",
+      "copyright_year",
+      "funding_note"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "preface"
+    ]
+  },
+  "slotOrder": [
+    "dedication",
+    "abstract",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography"
+  ]
+}

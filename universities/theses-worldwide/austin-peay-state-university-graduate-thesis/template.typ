@@ -39,7 +39,8 @@
   let front-slot(k,title,outlined:true) = if has(at(k)) {front-heading(title,at(k),outlined:outlined)}
   let cover-title = upper(meta.title)
   let folio(n) = context align.with(right)(counter(page).display(n))
-  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()})
+  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()},keywords:keys)
+  let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
   show: oni-academic-defaults
   set page(paper:"us-letter",margin:(left:1in,right:1in,top:1in+20pt,bottom:1in),header:none,footer:none)
   set text(font:("Times New Roman",)+latin-serif,size:sz,top-edge:sz,bottom-edge:0pt,lang:meta.lang_code)
@@ -71,7 +72,7 @@
     front-slot("permission",[Statement of Permission to Use],outlined:false)
     front-slot("dedication",[Dedication])
     front-slot("acknowledgements",[Acknowledgments])
-    if has(abs){front-heading([ABSTRACT],abs)}
+    if has(abs){front-heading([ABSTRACT],{abs;keyword-note})}
     front-slot("symbols",[LIST OF ABBREVIATIONS])
     front-heading("TABLE OF CONTENTS",{
       set par(first-line-indent:0pt,leading:single,spacing:single)
@@ -128,6 +129,7 @@
         node
       }
     }
+    if not has(abs) {keyword-note}
     if has(at("bibliography")) {
       front-heading("REFERENCES",{
         set par(first-line-indent:0pt,leading:single,spacing:lead)
@@ -146,5 +148,5 @@
       if not app.any(is-top) {heading(level:1,[Supplementary Material])}
       for node in app {if is-top(node) {pagebreak(weak:true) };node}
     }
-  }
+  } else {keyword-note}
 }

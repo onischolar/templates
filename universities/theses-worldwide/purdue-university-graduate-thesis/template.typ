@@ -6,7 +6,15 @@
   let has(x) = x not in (none, "", [], [ ], ())
   let name = if not meta.is_blind and meta.authors.len() > 0 { meta.authors.first().name } else { "" }
   let kind = if get("document_kind", d: "thesis") == "dissertation" { "Dissertation" } else { "Thesis" }
-  let full = has(slot("body")) or has(slot("abstract")) or has(slot("appendix")) or has(slot("bibliography"))
+  let full = (
+    has(slot("body")) or has(slot("abstract")) or has(slot("appendix")) or has(slot("bibliography"))
+    or has(slot("ai-disclosure"))
+    or has(slot("abbreviations"))
+    or has(slot("symbols"))
+    or has(slot("glossary"))
+    or has(slot("publications"))
+    or (not meta.is_blind and (has(slot("dedication")) or has(slot("acknowledgements")) or has(slot("biography"))))
+  )
   let lead = 8.7pt
   let single = 2pt
   let indent = if get("paragraph_style",d:"indent")=="spacing" { 0pt } else { (amount: .5in, all: true) }

@@ -5,16 +5,16 @@
     "en": "ACM SIGPLAN Two-Column Systems Conference Submission"
   },
   "description": {
-    "zh": "适用于 SOSP、EuroSys 和 SIGCOMM 按 ACM SIGPLAN 双栏格式投稿的系统会议论文。",
-    "en": "For submissions to SOSP, EuroSys, and SIGCOMM using their ACM SIGPLAN two-column layout."
+    "zh": "适用于 SOSP、EuroSys 和 SIGCOMM 按 ACM SIGPLAN 双栏格式投稿的系统会议论文。亦适用于ASPLOS、PPoPP、CGO，以及 ACM SIGOPS ATC（2027届）。",
+    "en": "For submissions to SOSP, EuroSys, and SIGCOMM using their ACM SIGPLAN two-column layout. Also covers ASPLOS, PPoPP, CGO and the ACM SIGOPS ATC 2027."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "association-for-computing-machinery",
   "reference": {
-    "label": "SOSP official SIGPLAN 10pt format and EuroSys submission requirements",
-    "url": "https://www.sigops.org/s/conferences/sosp/2026/cfp.html"
+    "label": "ACM SIGPLAN Author Information and Conference Submission Instructions",
+    "url": "https://www.sigplan.org/Resources/Author/"
   },
   "params": {
     "subtitle": {
@@ -35,7 +35,7 @@
       "type": "string",
       "label": {
         "zh": "页眉短标题",
-        "en": "Short running title (optional)"
+        "en": "Short running title"
       },
       "description": "Short running title (optional)"
     },
@@ -104,6 +104,179 @@
       },
       "default": false,
       "description": "SIGCOMM experience paper: add the required Experience: title prefix"
+    },
+    "venue": {
+      "type": "string",
+      "label": {
+        "en": "Meeting",
+        "zh": "会议"
+      },
+      "description": "SIGCOMM Letter 9.25in; ASPLOS and SLE inline appendices; EuroSys, PPoPP, CGO, CC and ISMM separate appendix.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "asplos",
+        "ppopp",
+        "cgo",
+        "atc",
+        "cc",
+        "sigcomm",
+        "eurosys",
+        "lctes",
+        "sle",
+        "ismm",
+        "systor"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Standard SIGPLAN",
+          "zh": "标准 SIGPLAN"
+        },
+        "asplos": {
+          "en": "ASPLOS",
+          "zh": "ASPLOS"
+        },
+        "ppopp": {
+          "en": "PPoPP",
+          "zh": "PPoPP"
+        },
+        "cgo": {
+          "en": "CGO",
+          "zh": "CGO"
+        },
+        "atc": {
+          "en": "ACM SIGOPS ATC",
+          "zh": "ACM SIGOPS ATC"
+        },
+        "cc": {
+          "zh": "CC（编译器构建）",
+          "en": "CC (Compiler Construction)"
+        },
+        "sigcomm": {
+          "zh": "SIGCOMM",
+          "en": "SIGCOMM"
+        },
+        "eurosys": {
+          "zh": "EuroSys",
+          "en": "EuroSys"
+        },
+        "lctes": {
+          "en": "LCTES",
+          "zh": "LCTES（嵌入式系统）"
+        },
+        "sle": {
+          "en": "SLE",
+          "zh": "SLE（软件语言工程）"
+        },
+        "ismm": {
+          "en": "ISMM (separate appendix)",
+          "zh": "ISMM（附录另交）"
+        },
+        "systor": {
+          "en": "SYSTOR (SIGPLAN, non-ACM review)",
+          "zh": "SYSTOR（SIGPLAN 审稿）"
+        }
+      }
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": "Use the venue submission, complete reading copy, or separate appendix. Select anonymous review to anonymize supplementary material.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Venue submission",
+          "zh": "按会议要求"
+        },
+        "complete": {
+          "en": "Complete reading copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      }
+    },
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "en": "Paper type",
+        "zh": "稿件类别"
+      },
+      "description": "CGO/CC tool or practice tracks add a review prefix; LCTES work in progress adds (WIP) to the title.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "tool",
+        "practical",
+        "wip"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Research paper",
+          "zh": "研究论文"
+        },
+        "tool": {
+          "en": "Tool paper",
+          "zh": "工具论文"
+        },
+        "practical": {
+          "en": "Practical experience",
+          "zh": "实践经验"
+        },
+        "wip": {
+          "en": "LCTES work in progress",
+          "zh": "LCTES 进展论文"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "en": "Review line numbers",
+        "zh": "审稿行号"
+      },
+      "description": "Follow the conference requirement or select an accessible no-line-number reading copy.",
+      "default": "default",
+      "options": [
+        "default",
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "default": {
+          "en": "Venue default",
+          "zh": "按会议要求"
+        },
+        "on": {
+          "en": "On",
+          "zh": "开启"
+        },
+        "off": {
+          "en": "Off",
+          "zh": "关闭"
+        }
+      }
+    },
+    "atc_paper_id": {
+      "type": "string",
+      "label": {
+        "en": "ATC paper ID",
+        "zh": "ATC 稿件编号"
+      },
+      "description": "Enter the ATC assigned paper ID shown on the anonymous first page."
     }
   },
   "slotOrder": [
@@ -113,6 +286,8 @@
     "body",
     "ai-use",
     "acknowledgements",
+    "ethics-considerations",
+    "ethics-considerations-blind",
     "bibliography",
     "appendix"
   ],
@@ -125,7 +300,8 @@
     "privateSlots": [
       "teaser",
       "acknowledgements",
-      "author-contact"
+      "author-contact",
+      "ethics-considerations"
     ]
   }
 }

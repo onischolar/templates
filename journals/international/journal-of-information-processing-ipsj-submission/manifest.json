@@ -1,0 +1,122 @@
+{
+  "id": "journal-of-information-processing-ipsj-submission",
+  "name": {
+    "zh": "日本信息处理学会英文期刊投稿论文",
+    "en": "Journal of Information Processing Submission"
+  },
+  "description": {
+    "zh": "适用于日本信息处理学会英文期刊 JIP 的研究论文、技术短文及学术讨论投稿。",
+    "en": "For English-language submissions to the IPSJ Journal of Information Processing, including regular papers, technical notes and discussions."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "JIP Information for Authors and MS-Word v3.5 (2023)",
+    "url": "https://www.ipsj.or.jp/english/jip/submit/ronbun_e_prms.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-information-processing-ipsj-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address for the corresponding author."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Contact email for editorial correspondence."
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版式",
+        "en": "Manuscript layout"
+      },
+      "description": "Select the official compact Word format or the double-spaced manuscript described in the author instructions.",
+      "options": [
+        "word",
+        "double"
+      ],
+      "optionLabels": {
+        "word": {
+          "zh": "官方双栏",
+          "en": "Official two-column"
+        },
+        "double": {
+          "zh": "双倍行距稿",
+          "en": "Double-spaced manuscript"
+        }
+      },
+      "default": "word",
+      "setup": true
+    },
+    "membership": {
+      "type": "string",
+      "label": {
+        "zh": "学会会员信息",
+        "en": "IPSJ membership"
+      },
+      "description": "IPSJ member names and membership numbers, if applicable."
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Editorial received date, if supplied by the journal."
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "接收日期",
+        "en": "Accepted date"
+      },
+      "description": "Editorial accepted date, if supplied by the journal."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "author-biographies",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_email",
+      "membership"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-biographies",
+      "contact-details",
+      "competing-interests",
+      "author-contributions",
+      "declaration"
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "ieee-transactions-on-automation-science-and-engineering-submission",
+  "name": {
+    "zh": "IEEE 自动化科学与工程汇刊投稿稿",
+    "en": "IEEE Transactions on Automation Science and Engineering Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE Transactions on Automation Science and Engineering 的论文审稿和录用定稿。",
+    "en": "For review and accepted manuscripts submitted to IEEE Transactions on Automation Science and Engineering."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "IEEE Transactions on Automation Science and Engineering Information for Authors",
+    "url": "https://www.ieee-ras.org/publications/t-ase/information-for-authors/"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "选择论文版式或导出文件。匿名审稿开关独立控制署名。",
+        "en": "Choose the paper layout or export file. Anonymous review controls author identity independently."
+      },
+      "options": [
+        "review",
+        "final",
+        "preview",
+        "graphical-abstract",
+        "captions"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "审稿主稿",
+          "en": "Review manuscript"
+        },
+        "final": {
+          "zh": "录用定稿",
+          "en": "Accepted manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "captions": {
+          "zh": "图题清单",
+          "en": "List of figure captions"
+        }
+      },
+      "default": "review",
+      "setup": true
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Regular or survey paper; communications use the journal technical-note format.",
+      "options": [
+        "regular",
+        "survey",
+        "communication"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "研究论文",
+          "en": "Regular paper"
+        },
+        "survey": {
+          "zh": "综述论文",
+          "en": "Survey paper"
+        },
+        "communication": {
+          "zh": "短篇通信",
+          "en": "Communication"
+        }
+      },
+      "default": "regular",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "note-to-practitioners",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability"
+    ]
+  }
+}

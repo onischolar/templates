@@ -177,7 +177,7 @@
       {set par(first-line-indent:0pt);outline(title:none,target:figure.where(kind:table,outlined:true))}
       pagebreak(weak:true)
     }
-    abs("abstract",ar)
+    abs(if ar and not has("abstract"){"abstract-ar"}else{"abstract"},ar)
     if ar {abs("abstract-en",false)}
     counter(page).update(1)
     set page(numbering:"1",header:context align(right,counter(page).display()),footer:none)

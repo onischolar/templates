@@ -40,7 +40,7 @@
         "zh": "收稿日期",
         "en": "Received date"
       },
-      "description": "填写实际日期，例如2026-01-01。"
+      "description": "填写日期，例如2026-01-01。"
     },
     "funding": {
       "type": "string",
@@ -104,7 +104,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "逐位填写各作者在研究和论文中的实际贡献。"
+      "description": "逐位填写各作者在研究和论文中的贡献。"
     },
     "conflict": {
       "type": "string",
@@ -112,7 +112,19 @@
         "zh": "利益冲突",
         "en": "Conflict of interest"
       },
-      "description": "填写实际利益冲突声明，无冲突时填写无利益冲突。"
+      "description": "填写利益冲突声明，无冲突时填写无利益冲突。"
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
     }
   },
   "review": {
@@ -125,7 +137,8 @@
       "funding_en",
       "author_orcid",
       "correspondence_orcid",
-      "contributions"
+      "contributions",
+      "conflict"
     ],
     "privateSlots": [
       "acknowledgements"

@@ -1,6 +1,23 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  // Notes in the front matter remain readable without relying on page-bottom
+  // placement inside a floating full-width block.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
+
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let g(k)={let x=meta.at(k,default:"");if x==none{""}else{x}}
@@ -127,7 +144,48 @@
   }
   let main={
     sl("body")
-    if ok(sl("appendix")){heading(numbering:none)[附录];sl("appendix")}
+    if ok(sl("appendix")){
+    let appendix-content = sl("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
     if not blind and ok(sl("acknowledgements")){row([#strong[致谢：]#sl("acknowledgements")])}
   }
   let references()={

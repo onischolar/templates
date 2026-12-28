@@ -1,0 +1,151 @@
+{
+  "id": "etri-journal-submission",
+  "name": {
+    "zh": "韩国电子通信研究院杂志投稿论文",
+    "en": "ETRI Journal Submission"
+  },
+  "description": {
+    "zh": "适用于 ETRI Journal 的英文研究论文，支持匿名主稿、独立题名页、附录及补充材料。",
+    "en": "For ETRI Journal research submissions with separate anonymous manuscript, title page, appendix and supporting information."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "ETRI Journal Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/22337326/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/etri-journal-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address for the corresponding author."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Contact email for editorial correspondence."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "appendix",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Appendix"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select original article or special-issue article.",
+      "options": [
+        "original",
+        "special"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Original Article"
+        },
+        "special": {
+          "zh": "特刊论文",
+          "en": "Special Issue"
+        }
+      },
+      "default": "original",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "declaration",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "author-biographies",
+    "contact-details",
+    "consent",
+    "consent-blind",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_email"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-biographies",
+      "contact-details",
+      "competing-interests",
+      "author-contributions",
+      "declaration",
+      "ethics-statement",
+      "consent",
+      "data-availability"
+    ]
+  }
+}

@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "the-journal-of-urology",
   "reference": {
-    "label": "The Journal of Urology – official 2020 Information for Authors; 2026 submission entry and recent article",
+    "label": "The Journal of Urology – official 2020 Information for Authors",
     "url": "https://www.auajournals.org/juro/submissions"
   },
   "params": {
@@ -63,7 +63,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Use named sections or the full Body, not both for the same section. Put independent files in their named slots; choose the export.",
+      "description": {
+        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
+        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -90,6 +93,30 @@
           "zh": "独立补充材料"
         }
       }
+    },
+    "anonymous_ethics_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -120,6 +147,10 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

@@ -15,7 +15,10 @@
   let body-size=if ar{14pt}else{12pt}
   let heading-size=if ar{18pt}else{16pt}
   let leading=body-size*.5
-  let full=has(slot("body")) or has(slot("abstract")) or has(slot("abstract_ar")) or has(slot("abstract_en")) or has(slot("bibliography")) or has(slot("appendix"))
+  let full= (
+    has(slot("body")) or has(slot("abstract")) or has(slot("abstract_ar")) or has(slot("abstract_en")) or has(slot("bibliography")) or has(slot("appendix"))
+    or (not meta.is_blind and (has(slot("acknowledgements")) or has(slot("dedication"))))
+  )
   show:oni-academic-defaults.with(continued:(i,last)=>if i>0{block(width:100%,{align(center,tr([Continued],[تابع]));v(4pt)})},repeat-caption:true)
   set document(title:if has(meta.title){meta.title}else{tr([Graduate thesis],[الرسالة العلمية])},author:if has(candidate){(candidate,)}else{()})
   set page(paper:"a4",margin:(left:25.4mm,right:25.4mm,top:31.8mm,bottom:31.8mm),header:none,footer:none)
@@ -111,9 +114,10 @@
       v(10pt)
       c
     }
-    if has(if ar{slot("abstract")}else{slot("abstract_ar")}) {
+    let arabic-abstract=if ar and has(slot("abstract")){slot("abstract")}else{slot("abstract_ar")}
+    if has(arabic-abstract) {
       set text(font:ar-font,lang:"ar",dir:rtl,size:14pt,top-edge:14pt)
-      front([الخلاصة],{set par(first-line-indent:(amount:1cm,all:true),justify:true,leading:7pt,spacing:7pt);if ar{slot("abstract")}else{slot("abstract_ar")}})
+      front([الخلاصة],{set par(first-line-indent:(amount:1cm,all:true),justify:true,leading:7pt,spacing:7pt);arabic-abstract})
     }
     if has(if ar{slot("abstract_en")}else{slot("abstract")}) {
       set text(font:latin-serif,lang:"en",dir:ltr,size:12pt,top-edge:12pt)

@@ -85,8 +85,15 @@
   if has("abstract") or has("abstract-en") or has("abstract-zh") or heads{
     set page(..paper,footer:folio("i"),footer-descent:8mm,numbering:"i")
     counter(page).update(1)
-    let zh-abs=if english{s("abstract-zh")}else{s("abstract")}
-    let en-abs=if english{s("abstract")}else{s("abstract-en")}
+    let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zh-abs=if english{s("abstract-zh")}else{merge-primary("abstract-zh")}
+    let en-abs=if english{merge-primary("abstract-en")}else{s("abstract-en")}
     if zh-abs not in (none,[]){
       front([摘要])
       {set text(font:zh-serif,lang:"zh",region:"TW");zh-abs}

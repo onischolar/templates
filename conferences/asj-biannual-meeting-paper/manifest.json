@@ -1,0 +1,61 @@
+{
+  "id": "asj-biannual-meeting-paper",
+  "name": {
+    "zh": "日本声学学会春秋研究发表会论文",
+    "en": "Acoustical Society of Japan Biannual Meeting Paper"
+  },
+  "description": {
+    "zh": "适用于日本音響学会春秋研究発表会的日文、英文二页或四页讲演论文。",
+    "en": "For Japanese or English two- or four-page papers of the Acoustical Society of Japan spring and autumn meetings."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "ja-JP",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/asj-biannual-meeting-paper/citation.csl",
+  "reference": {
+    "label": "第157回研究発表会 講演原稿の仕様",
+    "url": "https://acoustics.jp/annualmeeting/call-for-paper/call-for-paper_jp/"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Translation accompanying a Japanese title in the first-page footnote."
+    },
+    "presenter-index": {
+      "type": "string",
+      "label": {
+        "zh": "报告人序号",
+        "en": "Presenter number"
+      },
+      "description": "Position of presenting author, e.g. 1.",
+      "default": "1"
+    },
+    "author-marks": {
+      "type": "string",
+      "label": {
+        "zh": "作者区分标记",
+        "en": "Author category marks"
+      },
+      "description": "Comma-separated author marks, e.g. ◎,,△ or ☆,,△. Leave ordinary coauthors empty."
+    }
+  },
+  "slotOrder": [
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author-marks"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,260 @@
+{
+  "id": "university-of-the-highlands-and-islands-research-thesis",
+  "name": {
+    "zh": "高地与群岛大学研究型硕博学位论文",
+    "en": "University of the Highlands and Islands Research Thesis"
+  },
+  "description": {
+    "zh": "适用于高地与群岛大学研究型硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For research master’s and doctoral theses at the University of the Highlands and Islands. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Code of Practice for Postgraduate Research Degrees 2026/27",
+    "url": "https://www.uhi.ac.uk/en/t4-media/one-web/university/research/postgraduate-research/Code-of-Practice-for-Postgraduate-Research-Degrees-2026-27.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Select research master’s or doctoral thesis.",
+      "setup": true,
+      "default": "masters",
+      "options": [
+        "masters",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "研究型硕士",
+          "en": "Research master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Award name, e.g. Master by Research in Northern Studies.",
+      "setup": true,
+      "default": ""
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Select Times New Roman or Arial.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "arial"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Select one-and-a-half or double spacing.",
+      "setup": true,
+      "default": "15",
+      "options": [
+        "15",
+        "2"
+      ],
+      "optionLabels": {
+        "15": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Binding"
+      },
+      "description": "Single-sided or duplex binding margins.",
+      "setup": true,
+      "default": "single",
+      "options": [
+        "single",
+        "duplex"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single-sided"
+        },
+        "duplex": {
+          "zh": "双面",
+          "en": "Double-sided"
+        }
+      }
+    },
+    "cover_folio": {
+      "type": "string",
+      "label": {
+        "zh": "扉页页码",
+        "en": "Title-page number"
+      },
+      "description": "Show page 1 on title or start at abstract.",
+      "setup": true,
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "摘要起号",
+          "en": "Start at abstract"
+        },
+        "yes": {
+          "zh": "扉页起号",
+          "en": "Number title page"
+        }
+      }
+    },
+    "family_name": {
+      "type": "string",
+      "label": {
+        "zh": "姓氏",
+        "en": "Family name"
+      },
+      "description": "Family name as written, e.g. van den Berg. Used for uppercase on title page.",
+      "setup": false,
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional thesis subtitle.",
+      "setup": false,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School or institute"
+      },
+      "description": "Academic unit, e.g. Institute for Northern Studies.",
+      "setup": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission.",
+      "setup": true,
+      "default": ""
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisory team"
+      },
+      "description": "Full names and academic titles, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助",
+        "en": "Funding statement"
+      },
+      "description": "Formal funding body or programme statement.",
+      "setup": false,
+      "default": ""
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Collaboration"
+      },
+      "description": "Name of approved collaborating institution or statement.",
+      "setup": false,
+      "default": ""
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Date of signing the author’s declaration.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References title"
+      },
+      "description": "Heading appropriate to the citation style.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "covid_statement",
+    "accompanying_material",
+    "preface",
+    "acknowledgements",
+    "dedication",
+    "declaration",
+    "definitions",
+    "abbreviations",
+    "objectives",
+    "introduction",
+    "body",
+    "appendix",
+    "glossary",
+    "endnotes",
+    "bibliography",
+    "additional_bibliography"
+  ]
+}

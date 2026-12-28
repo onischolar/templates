@@ -3,6 +3,23 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  // Notes in the front matter remain readable without relying on page-bottom
+  // placement inside a floating full-width block.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
+
  show: oni-academic-defaults
  set page(paper:"a4",margin:25.4mm,header:none,footer:none,numbering:none)
  show footnote.entry:_=>[]
@@ -30,7 +47,7 @@
    align(center,text(font:font,size:z,top-edge:z,bottom-edge:0pt,weight:if bold{"bold"}else{"regular"},x))
   })
  }
- let p(t,x)=if ok(x){par([#t#x])}
+ let p(t,x)=if ok(x){[#t#x];parbreak()}
  if m("manuscript_stage")=="revised"{par(strong[修改稿])}
  mid(meta.title,z:17pt,bold:true)
  mid(m("title_en"),z:14pt,font:latin-serif,bold:true)
@@ -86,7 +103,49 @@
    }
   }
   s("body")
-  if ok(s("appendix")){par(strong[附录]);s("appendix")}
+  if ok(s("appendix")){{
+      let ap-content=s("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
  }
  let sec(x)=block(width:100%,sticky:true,above:11pt,below:7.5pt,{
   set par(first-line-indent:0pt,justify:false)

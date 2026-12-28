@@ -2,12 +2,12 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
-  let mode=meta.at("output_part",default:"manuscript")
-  let people=if meta.is_blind or mode!="title"{()}else{meta.authors}
+  let mode = meta.at("output_part",default:"manuscript")
+  let people=if meta.is_blind or mode not in ("manuscript","title","accepted","accepted_supplement"){()}else{meta.authors}
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:people.map(a=>a.name))
-  set page(paper:"us-letter",margin:1.5in,header:none,footer:none,numbering:none)
+  set page(paper:"us-letter",margin:1in,header:none,numbering:if mode=="title"{none}else{"1"},number-align:bottom+center)
   set text(font:latin-serif,lang:"en",size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(leading:6pt,spacing:6pt,first-line-indent:(amount:10.1pt,all:true),justify:true)
+  set par(leading:8.7pt,spacing:8.7pt,first-line-indent:(amount:10.1pt,all:true),justify:true)
   let sn(..n)={
     let x=n.pos()
     if x.len()==1{numbering("I.",x.at(0,default:1))}
@@ -40,11 +40,14 @@
   show raw.where(block:true):oni-raw-block
   show link:l=>{show regex("\\S{32,}"):p=>p.text.clusters().chunks(8).map(c=>c.join()).join(sym.zws);l}
   let title_sheet=mode=="title"
-  let supplemental=mode=="supplement"
+  let supplemental=mode in ("supplement","accepted_supplement")
 
   {
-    set par(first-line-indent:0pt,leading:6pt)
+    set par(first-line-indent:0pt,leading:8.7pt)
     align(center,text(if supplemental{[Supplemental Appendix to “#meta.title”]}else{meta.title},font:latin-sans,size:14pt))
+    if people.len()>0 and supplemental {
+      align(center,people.map(a=>a.name).join(", ",last:if people.len()==2{" and "}else{", and "}))
+    }
     if people.len()>0 and not supplemental{
       let author-line=people.map(a=>a.name).join(", ",last:if people.len()==2{" and "}else{", and "})
       let contacts=people.map(a=>{
@@ -66,10 +69,16 @@
   }
   if title_sheet {return}
   if supplemental {
-    slots.at("supplement",default:slots.body)
+    let supplemental-content=slots.at("supplement",default:none)
+    if supplemental-content not in (none,[],[ ]) {
+      supplemental-content
+    } else {
+      slots.at("body",default:[])
+      if slots.at("appendix",default:none) not in (none,[],[ ]) { slots.appendix }
+    }
     if slots.bibliography not in (none,[]){
       block(width:100%,above:13pt,below:13pt,sticky:true,align(center,smallcaps[References]))
-      render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:2pt)
+      render-bib(slots.bibliography,size:12pt,leading:8.7pt,entry-spacing:8.7pt)
     }
     return
   }
@@ -133,6 +142,15 @@
   }
   if slots.bibliography not in (none,[]){
     block(width:100%,above:13pt,below:13pt,sticky:true,align(center,smallcaps[References]))
-    render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:2pt)
+    render-bib(slots.bibliography,size:12pt,leading:8.7pt,entry-spacing:8.7pt)
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if mode in ("manuscript","accepted") {
+    if omitted-slot("supplement") {
+      omission-notice(if mode=="accepted" { "Supplementary material is not included in this main export. Select Accepted supplemental appendix to view or export it." } else { "Supplementary material is not included in this main export. Select Separate supplemental appendix to view or export it." })
+    }
   }
 }

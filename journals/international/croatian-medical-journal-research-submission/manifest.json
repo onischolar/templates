@@ -1,0 +1,120 @@
+{
+  "id": "croatian-medical-journal-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/croatian-medical-journal-research-submission/cmj.csl",
+  "name": {
+    "zh": "《克罗地亚医学杂志》研究论文投稿",
+    "en": "Croatian Medical Journal — Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《克罗地亚医学杂志》研究论文、综述与病例报道。包含主稿、标题页、独立致谢和完整稿导出。",
+    "en": "For research articles, reviews and case reports submitted to the Croatian Medical Journal, with manuscript, title page, acknowledgments and complete manuscript exports."
+  },
+  "reference": {
+    "label": "Croatian Medical Journal — Guidelines for Authors (2024)",
+    "url": "https://neuron.mefst.hr/docs/CMJ/guidelines/Guidelines-CMJ%20-2024.pdf"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Manuscript: tables and legends at the end, artwork separate. Acknowledgments: separate disclosure file.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title-page",
+        "acknowledgements",
+        "complete"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "acknowledgements": {
+          "zh": "致谢与声明",
+          "en": "Acknowledgments"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the type of article.",
+      "setup": true,
+      "options": [
+        "Original research",
+        "Systematic review",
+        "Review",
+        "Case report",
+        "Short communication"
+      ],
+      "default": "Original research"
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry name and registration number, if applicable.",
+      "setup": false
+    },
+    "evidence_level": {
+      "type": "string",
+      "label": {
+        "zh": "证据等级",
+        "en": "Level of evidence"
+      },
+      "description": "Level of evidence or relevance, where applicable.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "body",
+    "conclusion",
+    "ethics-approval",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions"
+    ]
+  }
+}

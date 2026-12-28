@@ -20,7 +20,9 @@
  let flip()=pagebreak(weak:true)
  let folio-margins=(left:1.5in,right:1in,top:1in,bottom:96pt)
  let marks=(left:1.5in,right:1in,top:1in,bottom:1in)
- set document(title:title,author:people,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:people,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set text(font:latin-serif,lang:"en",region:"US",size:11pt,top-edge:1em,bottom-edge:0pt,fill:black)
  set page(paper:"us-letter",margin:marks,numbering:none,header:none,footer:none)
  set par(first-line-indent:(amount:36pt,all:true),justify:false,leading:14.3pt,spacing:14.3pt)
@@ -81,6 +83,7 @@
  v(10pt,weak:false)
  fhead([Abstract])
  s("abstract")
+ keyword-note
  if not blind and has("dedication"){flip();fhead([Dedication],listed:false);s("dedication")}
  let fmt-page(e)=numbering(phase.at(e.location()),counter(page).at(e.location()).first())
  let entry(body,num,indent)=block(width:100%,above:0pt,below:13.8pt,{

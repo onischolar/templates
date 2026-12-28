@@ -5,17 +5,17 @@
     "en": "APS Physical Review Regular Article"
   },
   "description": {
-    "zh": "适用于 Physical Review A–E、Physical Review Applied、Fluids、Materials、Research、X 等常规论文，含双栏与单栏稿。",
-    "en": "For regular articles in Physical Review A–E, Applied, Fluids, Materials, Research and X in one- or two-column manuscript format."
+    "zh": "适用于 APS Physical Review 常规论文，含双栏重印稿、单栏预印稿及独立补充材料。",
+    "en": "Regular Physical Review research manuscripts in two-column reprint or single-column preprint layout, with separate supplemental material."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "reference": {
-    "label": "APS REVTeX 4.2f author guide and current Physical Review journal author instructions",
-    "url": "https://journals.aps.org/revtex/revtex-faq"
+    "label": "APS REVTeX author guide and Supplemental Material Instructions",
+    "url": "https://journals.aps.org/authors/supplemental-material-instructions"
   },
-  "citationStyle": "american-physics-society",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/aps-physical-review-manuscript/citation.csl",
   "requires": "0.18.4",
   "params": {
     "column_layout": {
@@ -56,6 +56,40 @@
         "en": "Date"
       },
       "description": "Manuscript date, e.g. January 15, 2026"
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Choose the main paper, supplement, or popular summary (about 150 words; required for PRX, PRX Energy and PRX Quantum before publication).",
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "popular-summary"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplemental material"
+        },
+        "popular-summary": {
+          "zh": "独立通俗摘要",
+          "en": "Popular summary"
+        }
+      },
+      "default": "preview",
+      "setup": true
     }
   },
   "slotOrder": [
@@ -66,9 +100,12 @@
     "author-contributions",
     "competing-interests",
     "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
     "appendix",
     "bibliography",
-    "supplementary-material"
+    "supplementary-material",
+    "popular-summary"
   ],
   "review": {
     "privateFields": [
@@ -80,7 +117,9 @@
       "author-contact",
       "acknowledgements",
       "funding",
-      "author-contributions"
+      "author-contributions",
+      "data-availability",
+      "competing-interests"
     ]
   }
 }

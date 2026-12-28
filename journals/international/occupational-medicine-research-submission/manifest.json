@@ -1,0 +1,185 @@
+{
+  "id": "occupational-medicine-research-submission",
+  "name": {
+    "zh": "《职业医学》研究论文",
+    "en": "Occupational Medicine Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《职业医学》研究论文的投稿稿、题名资料及独立投稿文件。",
+    "en": "Research submission manuscript, title information and separate submission files for Occupational Medicine."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/occupational-medicine-research-submission/citation.csl",
+  "reference": {
+    "label": "Occupational Medicine Instructions for Authors",
+    "url": "https://academic.oup.com/occmed/pages/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "选择投稿主稿或单独提交文件。匿名审稿由软件开关控制。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "manuscript",
+        "complete",
+        "title-page",
+        "graphical",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "submission": {
+          "zh": "投稿稿",
+          "en": "Submission manuscript"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系电话。",
+        "en": "Telephone number of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现工作地址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "现地址与开展研究时的单位不同时填写。",
+        "en": "Present affiliation if different from the institution where the work was conducted."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通信作者传真号码。",
+        "en": "Corresponding author fax number."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "teaser-text",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "key-known",
+    "key-adds",
+    "key-impact",
+    "implications",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "conflict-of-interest",
+    "funding",
+    "data-availability",
+    "acknowledgements",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ethics",
+      "consent",
+      "consent-publication"
+    ]
+  },
+  "class": "article"
+}

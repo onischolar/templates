@@ -1,0 +1,276 @@
+{
+  "id": "turkish-journal-of-pediatrics-original-article-submission",
+  "name": {
+    "zh": "《土耳其儿科学杂志》原创论文投稿",
+    "en": "The Turkish Journal of Pediatrics Original Article Submission"
+  },
+  "description": {
+    "zh": "《土耳其儿科学杂志》原创论文投稿，含完整稿与独立投稿文件。",
+    "en": "The Turkish Journal of Pediatrics Original Article Submission with separate submission components."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/turkish-journal-of-pediatrics-original-article-submission/references.csl",
+  "reference": {
+    "label": "The Turkish Journal of Pediatrics Author Guidelines",
+    "url": "https://turkjpediatr.org/authorGuidelines"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the manuscript or separate file. The anonymity switch controls author identity.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "投稿信息",
+          "en": "Submission information"
+        },
+        "artwork": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address of the corresponding author.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Running head for the manuscript.",
+      "default": ""
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用",
+        "en": "Generative AI use"
+      },
+      "description": "Confirm no generative AI or enter details in the ethical responsibilities statement.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirm none"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": "Number of words in the main text.",
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数量",
+        "en": "Figures"
+      },
+      "description": "Number of figures in the manuscript.",
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数量",
+        "en": "Tables"
+      },
+      "description": "Number of tables in the manuscript.",
+      "default": ""
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "会议发表信息",
+        "en": "Presentation history"
+      },
+      "description": "Date, location and presentation type if previously presented.",
+      "default": ""
+    },
+    "copyright_material": {
+      "type": "string",
+      "label": {
+        "zh": "版权许可",
+        "en": "Prior material and permissions"
+      },
+      "description": "Prior material and permissions.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Confirm no conflicts or provide the competing interests statement.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirm none"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding disclosure"
+      },
+      "description": "Confirm no funding or provide the funding statement.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirm none"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-methods",
+    "ai-disclosure",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "presentation",
+      "copyright_material"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  },
+  "requires": "0.19.0"
+}

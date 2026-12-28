@@ -148,7 +148,7 @@
   if "appendix" in slots{
     part([Annexes],{
       let chapter-prefix=[Annexe]
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [Annexe])
       counter(heading).update(0)
       show heading.where(level:1):it=>{
         if it.numbering==none{it}else{

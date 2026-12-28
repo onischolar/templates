@@ -159,6 +159,7 @@
       ns.slice(first + 1).join()
     } else { heading(level: 1)[Anhang]; a }
   }
+  if named and not doctoral and has("publications") {block(width:100%,above:6pt,below:6pt,[Vorveröffentlichungen und eigene Beiträge werden in der Dissertation ausgegeben. Wählen Sie den entsprechenden Doktorgrad.])}
   if doctoral and named and has("publications") { part([Vorveröffentlichungen und eigene Beiträge], s("publications")) }
   if has("ai-documentation") { part([Dokumentation der verwendeten KI], s("ai-documentation")) }
   if named and has("declaration") { part([Erklärung], s("declaration")) }

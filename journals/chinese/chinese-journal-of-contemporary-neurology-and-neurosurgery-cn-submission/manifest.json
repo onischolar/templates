@@ -81,7 +81,7 @@
         "zh": "伦理声明",
         "en": "Ethics statement"
       },
-      "description": "Enter the actual approval and informed-consent statement, when applicable."
+      "description": "Enter the approval and informed-consent statement, when applicable."
     },
     "conflict": {
       "type": "string",
@@ -89,7 +89,31 @@
         "zh": "利益冲突",
         "en": "Conflicts of interest"
       },
-      "description": "Declare any actual conflicts or state none, if verified by all authors."
+      "description": "Declare any conflicts or state none, if verified by all authors."
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_conflict_of_interest": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益声明",
+        "en": "Anonymous conflict of interest"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "review": {
@@ -97,10 +121,14 @@
       "funding",
       "received_date",
       "corresponding_bio",
-      "doi"
+      "doi",
+      "ethics",
+      "conflict"
     ],
     "privateSlots": [
-      "acknowledgements"
+      "acknowledgements",
+      "ethics",
+      "conflict-of-interest"
     ]
   },
   "requires": "0.18.4"

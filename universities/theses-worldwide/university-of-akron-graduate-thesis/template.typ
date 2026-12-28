@@ -26,7 +26,9 @@
  let phase=state("akron-roman",true)
  let flip()=pagebreak(weak:true)
  let gap=15.6pt
- set document(title:title,author:names,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:names,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:(left:108pt,right:72pt,top:72pt,bottom:93pt),numbering:none,header:none,footer:none)
  set text(font:latin-sans,size:12pt,lang:"en",region:"US",hyphenate:false,top-edge:1em,bottom-edge:0pt,fill:black)
  set par(first-line-indent:(amount:36pt,all:true),leading:gap,spacing:gap,justify:false)
@@ -108,6 +110,7 @@
  if has("abstract-en") or has("abstract"){
    major([ABSTRACT],listed:false)
    if has("abstract-en"){s("abstract-en")}else{s("abstract")}
+   keyword-note
  }
  if not blind and m("dedication")!=""{flip();major([DEDICATION],listed:false);m("dedication")}
  if not blind and has("acknowledgements"){flip();major([ACKNOWLEDGEMENTS],listed:false);s("acknowledgements")}
@@ -200,6 +203,7 @@
    }
    c.join()
  }
+ if not has("abstract") and not has("abstract-en") {keyword-note}
  if m("end-notes")!=""{flip();major([END NOTES]);m("end-notes")}
  if slots.at("bib_entries",default:()).len()>0 or has("bibliography"){
    flip();major(upper(m("references-title",d:"Bibliography")))

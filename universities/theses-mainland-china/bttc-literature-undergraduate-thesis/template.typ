@@ -95,7 +95,7 @@
   }
   let main=<bttc-main>
   let folio(p)=p - query(main).first().location().page() + 1
-  context if m("toc",d:true)!=false and query(heading).any(h=>h.outlined and h.level<=4){
+  context if query(heading).any(h=>h.outlined and h.level<=4){
     v(24pt)
     block(sticky:true,width:100%,below:28pt,mid(tx([目　录],z:16pt,f:sans)))
     {

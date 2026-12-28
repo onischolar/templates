@@ -19,7 +19,10 @@
   let sz=if size-key=="10"{10pt}else if size-key=="11"{11pt}else{12pt}
   let lead=sz*1.3
   let single=sz*.15
-  let full=has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography"))
+    or (not meta.is_blind and (has(at("acknowledgements"))))
+  )
   let folio(fmt)=context align(center,counter(page).display(fmt))
   let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}
   let is-top(c)=c.func()==heading and {let l=c.fields().at("level",default:auto);if l==auto{c.fields().at("depth",default:1)==1}else{l==1}}

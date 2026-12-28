@@ -48,7 +48,7 @@
       [专业领域], g("major"), [指导教师], names(outer:true), [培养单位], personal("school"), [申请日期], personal("application_date")))))
     v(20pt)
   }
-  if personal("cover") != "" { oni-embed-pdf-pages(personal("cover"), pages:g("cover_pages", default:(1,))) }
+  if personal("cover") != "" { oni-embed-pdf-pages(personal("cover"), pages:range(1,calc.max(1,calc.floor(g("cover_pages", default:1)))+1)) }
   else if not meta.is_blind{
     page(paper:"a4",margin:margins,header:none,footer:none,background:image("assets/cover.png",width:210mm,height:297mm,fit:"stretch"),cover-body)
   }else{
@@ -78,7 +78,7 @@
       v(32pt); [Xi’an P. R. China]; linebreak(); personal("exam_date_en")
     })
   }) }
-  if personal("committee") != "" { oni-embed-pdf-pages(personal("committee"), pages:g("committee_pages", default:(1,))) }
+  if personal("committee") != "" { oni-embed-pdf-pages(personal("committee"), pages:range(1,calc.max(1,calc.floor(g("committee_pages", default:1)))+1)) }
   let header-row(label) = align(center, {
     text(font: zh-serif,size:9pt,label); v(2pt)
     line(length: 100%, stroke: 1.25pt); v(0.75pt); line(length: 100%, stroke: 0.45pt)
@@ -228,8 +228,8 @@
     if "publications" in slots { section([在学期间取得的学术成果和参加科研情况],slots.publications) }
   }
   stop-section()
-  if personal("declarations") != "" {oni-embed-pdf-pages(personal("declarations"),pages:g("declaration_pages",default:(1,)))}
+  if personal("declarations") != "" {oni-embed-pdf-pages(personal("declarations"),pages:range(1,calc.max(1,calc.floor(g("declaration_pages",default:1)))+1))}
   else if not meta.is_blind{page(paper:"a4",margin:0pt,header:none,footer:none,image("assets/declarations.pdf",width:210mm,height:297mm,fit:"stretch"))}
-  if personal("back") != "" {oni-embed-pdf-pages(personal("back"),pages:g("back_pages",default:(1,)))}
+  if personal("back") != "" {oni-embed-pdf-pages(personal("back"),pages:range(1,calc.max(1,calc.floor(g("back_pages",default:1)))+1))}
   else if not meta.is_blind{page(paper:"a4",margin:0pt,header:none,footer:none,image("assets/back.jpg",width:210mm,height:297mm,fit:"stretch"))}
 }

@@ -30,7 +30,9 @@
  let flip()=pagebreak(weak:true)
  let phase=state("siuc-roman",true)
  let letterw=468pt
- set document(title:title,author:name-list,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:name-list,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:1in,numbering:none,header:none,footer:none)
  set text(font:latin-serif,lang:"en",region:"US",size:12pt,fill:black,hyphenate:false,top-edge:1em,bottom-edge:0pt)
  set par(justify:false,leading:15.6pt,spacing:15.6pt,first-line-indent:(amount:36pt,all:true))
@@ -87,6 +89,7 @@
  block(width:100%,above:0pt,below:0pt,single([MAJOR PROFESSOR: #professor]))
  v(15.6pt,weak:false)
  if has("abstract-en"){s("abstract-en")}else{s("abstract")}
+ keyword-note
  if not blind and has("acknowledgements"){flip();head([ACKNOWLEDGMENTS]);s("acknowledgements")}
  for (k,h) in (("dedication",[DEDICATION]),("preface",[PREFACE])){
    if not blind and m(k)!=""{flip();head(h);m(k)}

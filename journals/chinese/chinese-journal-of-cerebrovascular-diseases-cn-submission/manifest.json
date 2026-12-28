@@ -39,7 +39,7 @@
         "zh": "资助项目",
         "en": "Funding"
       },
-      "description": "真实项目名称及编号；匿名稿隐藏。"
+      "description": "项目名称及编号；匿名稿隐藏。"
     },
     "corresponding_bio": {
       "type": "string",
@@ -71,7 +71,7 @@
         "zh": "伦理审批",
         "en": "Ethics approval"
       },
-      "description": "按实际情况著录审批机构及批准文号。"
+      "description": "著录审批机构及批准文号。"
     },
     "conflict": {
       "type": "string",
@@ -79,7 +79,7 @@
         "zh": "利益冲突",
         "en": "Conflicts of interest"
       },
-      "description": "如实填写所有作者的利益冲突声明。"
+      "description": "填写所有作者的利益冲突声明。"
     },
     "doi": {
       "type": "string",
@@ -88,6 +88,14 @@
         "en": "DOI"
       },
       "description": "编辑部确定后填写。"
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflicts of interest"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "review": {
@@ -96,7 +104,8 @@
       "funding_en",
       "corresponding_bio",
       "corresponding_en",
-      "ethics"
+      "ethics",
+      "conflict"
     ],
     "privateSlots": [
       "acknowledgements"

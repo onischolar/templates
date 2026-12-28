@@ -1,0 +1,270 @@
+{
+  "id": "federal-university-of-abc-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/federal-university-of-abc-graduate-thesis/citation.csl",
+  "name": {
+    "zh": "ABC联邦大学硕博士学位论文",
+    "en": "Federal University of ABC Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于巴西ABC联邦大学硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s dissertations and doctoral theses at Universidade Federal do ABC. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Guia de Normalização de Trabalhos Acadêmicos da UFABC, revisão 2026",
+    "url": "https://portal.biblioteca.ufabc.edu.br/images/OCR_Guia%20de%20Normaliza%C3%A7%C3%A3o%20vers%C3%A3o%202026.pdf"
+  },
+  "slotOrder": [
+    "catalogue-card",
+    "errata",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-fr",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "requires": "0.19.0",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Grau"
+      },
+      "description": "Selecione a titulação.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ]
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Programa"
+      },
+      "description": "Nome do programa, p. ex. Ciência e Tecnologia Ambiental.",
+      "default": "",
+      "setup": true
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Unidade"
+      },
+      "description": "Nome do centro, instituto ou faculdade.",
+      "default": "",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Área do título"
+      },
+      "description": "Área da titulação, p. ex. Letras.",
+      "default": "",
+      "setup": true
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Área de concentração"
+      },
+      "description": "Área de concentração do programa.",
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Orientador(a)"
+      },
+      "description": "Nome e titulação do orientador.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Coorientador(a)"
+      },
+      "description": "Nome e titulação do coorientador.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "Cidade"
+      },
+      "description": "Cidade da defesa: Santo André ou São Bernardo do Campo.",
+      "default": "Santo André",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Ano"
+      },
+      "description": "Ano de depósito, p. ex. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Data da defesa"
+      },
+      "description": "Data da defesa. Inclua a ata assinada no campo de aprovação.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Banca examinadora"
+      },
+      "description": "Nome e titulação | vínculo institucional, separados por ponto e vírgula.",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtítulo"
+      },
+      "description": "Subtítulo, quando houver.",
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "Keywords"
+      },
+      "description": "Termos em inglês, separados por ponto e vírgula.",
+      "default": ""
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷次",
+        "en": "Volume"
+      },
+      "description": "Número do volume, p. ex. v. 2.",
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Palabras clave"
+      },
+      "description": "Términos en español, separados por punto y coma.",
+      "default": ""
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Fonte"
+      },
+      "description": "Selecione Times New Roman ou Arial.",
+      "default": "Times New Roman",
+      "options": [
+        "Times New Roman",
+        "Arial"
+      ],
+      "setup": true
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语关键词",
+        "en": "Mots-clés"
+      },
+      "description": "Mots-clés en français, séparés par des points-virgules.",
+      "default": ""
+    },
+    "advisor_institution": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Instituição do orientador"
+      },
+      "description": "Nome da instituição de origem do orientador.",
+      "default": ""
+    },
+    "coadvisor_institution": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师单位",
+        "en": "Instituição do coorientador"
+      },
+      "description": "Nome da instituição de origem do coorientador.",
+      "default": ""
+    },
+    "after_defense": {
+      "type": "boolean",
+      "label": {
+        "zh": "答辩后修订确认",
+        "en": "Revisão após a defesa"
+      },
+      "description": "Marque após concluir as correções da banca, com a anuência da orientação.",
+      "default": false
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Impressão"
+      },
+      "description": "Anverso para PDF; anverso e verso para impressão frente e verso.",
+      "default": "anverso",
+      "options": [
+        "anverso",
+        "anverso-verso"
+      ]
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "committee",
+      "advisor_institution",
+      "coadvisor_institution"
+    ],
+    "privateSlots": [
+      "catalogue-card",
+      "dedication",
+      "acknowledgements",
+      "approval"
+    ]
+  }
+}

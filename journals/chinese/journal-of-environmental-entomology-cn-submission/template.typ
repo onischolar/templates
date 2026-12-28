@@ -30,7 +30,7 @@
   set page(width:210mm,height:297mm,margin:(x:25mm,top:25mm,bottom:25mm),columns:1,numbering:"1",number-align:top+right)
   set columns(gutter:22pt)
   set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:10.5pt,spacing:10.5pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:13.65pt,spacing:13.65pt,justify:true)
   let row(c,size:11pt,pitch:17pt,font:zh-serif,weight:"regular",where:left)=block(width:100%,{
     set text(font:font,size:size,weight:weight,top-edge:size,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:pitch - size,spacing:pitch - size,justify:where==left)
@@ -40,19 +40,19 @@
     row(meta.title,size:20pt,pitch:29pt,font:zh-strong,weight:"bold",where:center)
     v(6pt)
     if authors.len()>0{row(authors.map(a=>author(a)).join("，"),size:12pt,pitch:18pt,font:zh-serif,where:center)}
-    if names.len()>0{row([（#units()）],where:center,size:10.5pt,pitch:21pt,font:zh-kai)}
-    if has(s("abstract")){row([#text(font:zh-strong,weight:"bold")[摘　要：]#s("abstract")],size:10.5pt,pitch:21pt,font:zh-serif)}
-    if meta.keywords_list.len()>0{row([#text(font:zh-strong,weight:"bold")[关键词：]#meta.keywords_list.join("；")],size:10.5pt,pitch:21pt,font:zh-serif)}
+    if names.len()>0{row([（#units()）],where:center,size:10.5pt,pitch:24.15pt,font:zh-kai)}
+    if has(s("abstract")){row([#text(font:zh-strong,weight:"bold")[摘　要：]#s("abstract")],size:10.5pt,pitch:24.15pt,font:zh-serif)}
+    if meta.keywords_list.len()>0{row([#text(font:zh-strong,weight:"bold")[关键词：]#meta.keywords_list.join("；")],size:10.5pt,pitch:24.15pt,font:zh-serif)}
     if has(g("classification")) or has(g("document_code")){
       row([#if has(g("classification")){[中图分类号：#g("classification")　]}
-      #if has(g("document_code")){[文献标识码：#g("document_code")]}],size:10.5pt,pitch:21pt)
+      #if has(g("document_code")){[文献标识码：#g("document_code")]}],size:10.5pt,pitch:24.15pt)
     }
     if has(g("title_en")){row(g("title_en"),size:14pt,pitch:20pt,font:latin-serif,where:center,weight:"bold")}
     let ea=authors.filter(a=>has(a.at("name_en",default:none)))
     if ea.len()>0{row(ea.map(a=>author(a,en:true)).join(", "),font:latin-serif,size:12pt,pitch:18pt,where:center)}
-    if names.any(u=>has(en-unit(u))){row([(#units(en:true))],font:latin-serif,size:10.5pt,pitch:21pt,where:center)}
-    if has(s("abstract-en")){row([#strong[Abstract:] #s("abstract-en")],font:latin-serif,size:10.5pt,pitch:21pt)}
-    if meta.keywords_en_list.len()>0{row([#strong[Keywords:] #meta.keywords_en_list.join("; ")],font:latin-serif,size:10.5pt,pitch:21pt)}
+    if names.any(u=>has(en-unit(u))){row([(#units(en:true))],font:latin-serif,size:10.5pt,pitch:24.15pt,where:center)}
+    if has(s("abstract-en")){row([#strong[Abstract:] #s("abstract-en")],font:latin-serif,size:10.5pt,pitch:24.15pt)}
+    if meta.keywords_en_list.len()>0{row([#strong[Keywords:] #meta.keywords_en_list.join("; ")],font:latin-serif,size:10.5pt,pitch:24.15pt)}
   })
   let notes=if named and ("funding","author_bio","correspondence").any(k=>has(g(k))){
     block(width:100%,{
@@ -133,14 +133,14 @@
     set text(size:9pt)
     set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
     if slots.bib_entries.len()>0 and ov.len()>0{
-      render-bib(slots.at("bib_manual",default:none),size:9pt,leading:5.5pt)
+      render-bib(slots.at("bib_manual",default:none),size:9pt,leading:11.7pt)
       let entries=slots.bib_entries.map(e=>{
         let c=ov.at(e.key,default:e.body)
         e.insert("body",c)
         e
       })
-      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:9pt,leading:5.5pt)
-    }else{render-bib(slots.bibliography,size:9pt,leading:5.5pt)}
+      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:9pt,leading:11.7pt)
+    }else{render-bib(slots.bibliography,size:9pt,leading:11.7pt)}
   }
 
   [#metadata(none)#pending]
@@ -152,7 +152,7 @@
         pagebreak(weak:true)
         let p=parts(f)
         align(center,p.core)
-        row(ctext(f),size:10.5pt,pitch:21pt,where:center)
+        row(ctext(f),size:10.5pt,pitch:24.15pt,where:center)
       }
     }
   }

@@ -1,0 +1,94 @@
+{
+  "id": "political-psychology-submission",
+  "name": {
+    "zh": "Political Psychology 投稿稿",
+    "en": "Political Psychology Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Political Psychology》匿名初稿、独立题名页、透明度声明及独立补充材料。",
+    "en": "For Political Psychology manuscripts, title pages, transparency statements and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Political Psychology Author Guidelines, June 2025 — ISPP",
+    "url": "https://ispp.org/wp/wp-content/uploads/2020/03/POPS-Author-Guidelines_June2025.pdf"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The anonymous review switch controls names. Transparency statement follows the abstract; choose title page, supplement or checking copy.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "核对稿",
+          "en": "Checking copy"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Short running title, fewer than 40 characters."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "transparency-statement",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "present-affiliation",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics-statement",
+    "permission"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "present-affiliation",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics-statement",
+      "permission",
+      "data-availability"
+    ]
+  },
+  "class": "article"
+}

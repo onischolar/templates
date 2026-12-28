@@ -1,0 +1,65 @@
+{
+  "id": "ieee-itec-review-digest",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "IEEE 交通电气化会议（ITEC）评审摘要",
+    "en": "IEEE Transportation Electrification Conference and Expo (ITEC) Review Digest"
+  },
+  "description": {
+    "zh": "适用于 ITEC 会议的匿名单栏评审摘要；正文三至五页，参考文献可延至第六页。",
+    "en": "Anonymous review digest for IEEE Transportation Electrification Conference and Expo (ITEC). Final proceedings papers use the IEEE conference format."
+  },
+  "reference": {
+    "label": "ITEC 2027 Digest Submission Guidelines",
+    "url": "https://itec-conf.com/authors/call-for-papers/"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "a4": {
+      "type": "boolean",
+      "label": {
+        "zh": "A4 纸张",
+        "en": "A4 paper"
+      },
+      "default": false,
+      "setup": true,
+      "description": "Choose A4 instead of US Letter."
+    },
+    "technical_track": {
+      "type": "string",
+      "label": {
+        "zh": "技术主题",
+        "en": "Technical track"
+      },
+      "description": "Track number and name, for example 01 – Power Electronics and Motor Drives.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "conclusion",
+    "appendix",
+    "figures",
+    "tables",
+    "anonymous-acknowledgements",
+    "ai-use",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-note",
+      "author-contributions",
+      "contact-details"
+    ],
+    "privateFields": [
+      "funding",
+      "correspondence"
+    ]
+  }
+}

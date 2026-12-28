@@ -1,0 +1,110 @@
+{
+  "id": "journal-of-refugee-studies-submission",
+  "name": {
+    "zh": "难民研究期刊投稿稿",
+    "en": "Journal of Refugee Studies Submission"
+  },
+  "description": {
+    "zh": "适用于《难民研究期刊》研究论文的匿名主稿、题名页及独立图表和补充材料。",
+    "en": "Research manuscripts, title pages, separate figures and tables, and supplementary data for Journal of Refugee Studies."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-refugee-studies-submission/jrs-humsoc.csl",
+  "reference": {
+    "label": "Journal of Refugee Studies General Instructions",
+    "url": "https://academic.oup.com/jrs/pages/General_Instructions"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "tables",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "complete": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "tables": {
+          "zh": "独立表格文件",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件文件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary data"
+        }
+      },
+      "setup": true
+    },
+    "author_countries": {
+      "type": "string",
+      "label": {
+        "zh": "作者国家",
+        "en": "Author countries"
+      },
+      "default": "",
+      "description": "Countries of all authors’ affiliations, in author order, if not in affiliations."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "author-contributions",
+    "data-availability-blind",
+    "ethics-blind",
+    "ai-disclosure",
+    "contact-details",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "author-contributions",
+      "contact-details"
+    ]
+  }
+}

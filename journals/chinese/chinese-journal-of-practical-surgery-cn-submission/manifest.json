@@ -55,7 +55,7 @@
         "zh": "英文基金",
         "en": "Funding in English"
       },
-      "description": "填写真实基金英文名称及编号。"
+      "description": "填写基金英文名称及编号。"
     },
     "correspondence": {
       "type": "string",
@@ -63,7 +63,7 @@
         "zh": "通信作者",
         "en": "Corresponding author"
       },
-      "description": "填写真实姓名、邮箱。"
+      "description": "填写姓名、邮箱。"
     },
     "correspondence_en": {
       "type": "string",
@@ -79,7 +79,7 @@
         "zh": "作者简介",
         "en": "Author biography"
       },
-      "description": "填写真实作者简介或共同贡献信息。"
+      "description": "填写作者简介或共同贡献信息。"
     },
     "contact": {
       "type": "string",
@@ -95,7 +95,7 @@
         "zh": "伦理声明",
         "en": "Ethics statement"
       },
-      "description": "填写实际伦理批准或豁免、知情同意信息。"
+      "description": "填写伦理批准或豁免、知情同意信息。"
     },
     "conflicts": {
       "type": "string",
@@ -103,7 +103,7 @@
         "zh": "利益冲突",
         "en": "Competing interests"
       },
-      "description": "填写真实利益冲突声明。"
+      "description": "填写利益冲突声明。"
     },
     "contribution": {
       "type": "string",
@@ -111,7 +111,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "填写真实作者贡献。"
+      "description": "填写作者贡献。"
     },
     "reference_override": {
       "type": "string",
@@ -119,7 +119,23 @@
         "zh": "修订题录",
         "en": "Reference correction"
       },
-      "description": "每行引用键=完整题录，外刊名按实际Index Medicus缩写，不含序号。"
+      "description": "每行引用键=完整题录，外刊名按Index Medicus缩写，不含序号。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_conflicts": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous competing interests"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "review": {
@@ -130,7 +146,9 @@
       "correspondence_en",
       "author_bio",
       "contact",
-      "contribution"
+      "contribution",
+      "ethics",
+      "conflicts"
     ],
     "privateSlots": [
       "acknowledgements"

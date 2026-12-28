@@ -1,0 +1,157 @@
+{
+  "id": "journal-of-language-and-social-psychology-submission",
+  "name": {
+    "zh": "语言与社会心理学杂志投稿稿",
+    "en": "Journal of Language and Social Psychology Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Journal of Language and Social Psychology》匿名投稿主稿、独立题名页和补充材料。",
+    "en": "For Journal of Language and Social Psychology manuscripts, separate title pages and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Language and Social Psychology Submission Guidelines — Sage",
+    "url": "https://journals.sagepub.com/author-instructions/JLS"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The anonymous review switch controls names. Choose main, title, supplement or checking copy. Abstract up to 150 words; at least 4 keywords.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "核对稿",
+          "en": "Checking copy"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "not-required": {
+          "zh": "确认无需伦理审批",
+          "en": "Confirm ethics approval not required"
+        }
+      },
+      "description": "Select only if ethics approval is genuinely not required; otherwise supply the actual approval or exemption statement."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Required title-page declaration. Select no competing interests only if confirmed, or enter actual competing interests."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助状态",
+        "en": "Funding status"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无资助",
+          "en": "Confirm no funding"
+        }
+      },
+      "description": "Select no funding only if confirmed; otherwise enter the funder and grant details."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration"
+    ]
+  },
+  "class": "article"
+}

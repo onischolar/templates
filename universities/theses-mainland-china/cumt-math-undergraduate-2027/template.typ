@@ -219,15 +219,16 @@
       if root(x){
         new();reset();n+=1
         if appendix{
-          let h=heading([附录 #str(n)　#x.body],numbering:none)
+          counter(heading).update(n - 1)
+          let h=if x.body in ([],[ ]){heading([附录 #numbering("A",n)],numbering:none)}else{heading(x.body,numbering:n=>[附录 #numbering("A",n)],supplement:[节])}
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))
         }else{x}
       }else{
         let i=calc.max(1,n)
-        let f="1-1"
-        set heading(numbering:if appendix{(..xs)=>numbering("1.1",..xs.pos())}else{chapter})
+        let f=if appendix{"A-1"}else{"1-1"}
+        set heading(numbering:if appendix{(..xs)=>numbering("A.1",..xs.pos())}else{chapter})
         set figure(numbering:k=>numbering(f,i,k))
         set math.equation(numbering:k=>[(#numbering(f,i,k))])
         x

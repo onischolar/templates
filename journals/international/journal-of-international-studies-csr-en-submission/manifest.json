@@ -26,7 +26,6 @@
       "default": "manuscript",
       "options": [
         "manuscript",
-        "anonymous",
         "contributions"
       ],
       "optionLabels": {
@@ -34,30 +33,30 @@
           "zh": "正文稿",
           "en": "Manuscript"
         },
-        "anonymous": {
-          "zh": "匿名正文稿",
-          "en": "Anonymous manuscript"
-        },
         "contributions": {
           "zh": "单独作者贡献和手签页",
           "en": "Separate author contributions and handwritten signatures"
         }
       },
-      "setup": true
+      "setup": true,
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      }
     },
     "academic_titles": {
       "type": "string",
       "label": {
         "zh": "作者职称",
-        "en": "Actual academic titles (one per author line, in author order)"
+        "en": "academic titles (one per author line, in author order)"
       },
-      "description": "Actual academic titles (one per author line, in author order)"
+      "description": "Academic titles (one per author line, in author order)"
     },
     "running_authors": {
       "type": "string",
       "label": {
         "zh": "具名奇数页作者短行",
-        "en": "Named odd-page author short line (optional)"
+        "en": "Named odd-page author short line"
       },
       "description": "Named odd-page author short line (optional)"
     },
@@ -65,7 +64,7 @@
       "type": "string",
       "label": {
         "zh": "奇数页短题",
-        "en": "Odd-page running title (optional)"
+        "en": "Odd-page running title"
       },
       "description": "Odd-page running title (optional)"
     },
@@ -82,15 +81,15 @@
         "zh": "资助说明",
         "en": "Funding statement"
       },
-      "description": "Actual funding statement"
+      "description": "Funding statement"
     },
     "signed_contributions": {
       "type": "string",
       "label": {
         "zh": "作者贡献比例及内容",
-        "en": "Actual proportion and nature of each author's contribution (one per author line)"
+        "en": "proportion and nature of each author's contribution (one per author line)"
       },
-      "description": "Actual proportion and nature of each author's contribution (one per author line)"
+      "description": "Proportion and nature of each author's contribution (one per author line)"
     }
   },
   "review": {

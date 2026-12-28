@@ -1,0 +1,113 @@
+{
+  "id": "acml-conference-paper",
+  "name": {
+    "zh": "ACML 亚洲机器学习会议论文",
+    "en": "Asian Conference on Machine Learning (ACML) Conference Paper"
+  },
+  "description": {
+    "zh": "适用于亚洲机器学习会议的会议轨道匿名审稿及具名终稿。",
+    "en": "For ACML conference-track anonymized submissions and named final manuscripts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/acml-conference-paper/references.csl",
+  "reference": {
+    "label": "ACML 2026 conference track author kit (17 October 2026)",
+    "url": "https://www.acml-conf.org/2026/calls/papers/"
+  },
+  "params": {
+    "proceedings_volume": {
+      "type": "string",
+      "label": {
+        "zh": "论文集卷号",
+        "en": "Proceedings volume"
+      },
+      "description": "Volume number supplied by the proceedings editors, e.g. 353."
+    },
+    "publication_year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年份",
+        "en": "Publication year"
+      },
+      "description": "Publication year from the current author kit, e.g. 2026."
+    },
+    "event_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Meeting name"
+      },
+      "description": "Meeting name from the current author kit, e.g. ACML 2026."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Short title"
+      }
+    },
+    "editors": {
+      "type": "string",
+      "label": {
+        "zh": "论文集编辑",
+        "en": "Editors"
+      },
+      "description": "Names from the current conference author kit."
+    },
+    "copyright_line": {
+      "type": "string",
+      "label": {
+        "zh": "版权行",
+        "en": "Copyright line"
+      },
+      "description": "Named final only: author copyright notice from the current conference template."
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "paper",
+      "setup": true,
+      "options": [
+        "paper",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "投稿论文",
+          "en": "Conference paper"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "ai-use",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "copyright_line"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

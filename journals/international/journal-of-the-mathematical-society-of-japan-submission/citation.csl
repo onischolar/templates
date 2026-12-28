@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+ <info><title>Journal of the Mathematical Society of Japan</title><id>https://onischolar.com/styles/journal-of-the-mathematical-society-of-japan-submission</id><link href="https://onischolar.com/styles/journal-of-the-mathematical-society-of-japan-submission" rel="self"/><link href="https://www.mathsoc.jp/publication/JMSJ/jmsj_guide_202212.pdf" rel="documentation"/><author><name>OniScholar Community</name></author><category citation-format="numeric"/><category field="math"/><updated>2026-12-27T00:00:00+00:00</updated><rights license="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights></info>
+ <locale><terms><term name="page-range-delimiter">–</term></terms></locale>
+ <macro name="author"><names variable="author"><name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/><substitute><names variable="editor"/></substitute></names></macro>
+ <macro name="editor"><names variable="editor"><name initialize-with=". " and="text" delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <citation><sort><key variable="citation-number"/></sort><layout delimiter=", " prefix="[" suffix="]"><group delimiter=", "><text variable="citation-number" font-weight="bold"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+ <bibliography second-field-align="flush"><sort><key macro="author"/><key variable="issued"/><key variable="title"/></sort><layout suffix=".">
+  <text variable="citation-number" prefix="[" suffix="] "/>
+  <group delimiter=", "><text macro="author"/><text variable="title"/>
+    <choose>
+      <if type="article-journal"><group delimiter=", "><text variable="container-title" form="short"/><group delimiter=" "><text variable="volume" font-weight="bold"/><text macro="year" prefix="(" suffix=")"/></group><text variable="page"/></group></if>
+      <else-if type="chapter paper-conference" match="any"><group delimiter=", "><text variable="container-title" prefix="In: "/><text macro="editor"/><text variable="collection-title"/><text variable="volume" font-weight="bold"/><text variable="publisher"/><text macro="year"/><text variable="page" prefix="pp. "/></group></else-if>
+      <else><group delimiter=", "><text variable="collection-title"/><text variable="volume" font-weight="bold"/><text variable="publisher"/><text macro="year"/><text variable="URL"/></group></else>
+    </choose>
+  </group>
+ </layout></bibliography>
+</style>

@@ -1,0 +1,79 @@
+{
+  "id": "aans-annual-scientific-meeting-research-abstract",
+  "name": {
+    "zh": "美国神经外科医师学会年会研究摘要",
+    "en": "AANS Annual Scientific Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国神经外科医师学会年会的科学研究摘要，支持完整预览和独立投稿正文。",
+    "en": "Scientific research abstracts for AANS Annual Scientific Meeting, with a full preview and the abstract text for entry into the submission portal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "springer-basic-brackets",
+  "reference": {
+    "label": "AANS 2027 Abstract Center",
+    "url": "https://annualmeeting.aans.org/abstract-center/"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "完整预览含题名和署名；投稿正文仅输出摘要正文。投稿正文不含图表。",
+        "en": "Full preview includes title and authors; Abstract text is the portal body. Graphics are not permitted in the submitted abstract."
+      },
+      "default": "preview",
+      "setup": true,
+      "options": [
+        "preview",
+        "abstract-body"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "abstract-body": {
+          "zh": "投稿正文",
+          "en": "Abstract text"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "ai-disclosure",
+    "appendix",
+    "supplementary",
+    "acknowledgements"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "credit",
+      "funding",
+      "conflict-of-interest",
+      "competing-interests",
+      "correspondence",
+      "cover-letter",
+      "author-bio"
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "id": "journal-of-school-nursing-research-submission",
+  "name": {
+    "zh": "《学校护理杂志》研究论文",
+    "en": "The Journal of School Nursing Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《学校护理杂志》研究论文投稿，支持匿名主稿、具名题名页及独立材料。",
+    "en": "Research submissions to The Journal of School Nursing with separate anonymized manuscript, identified title page and supporting files."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "The Journal of School Nursing Author Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/JSN"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "选择投稿主稿或单独提交文件。匿名审稿由软件开关控制。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement",
+        "cover",
+        "figures",
+        "tables",
+        "contributions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "单独补充材料",
+          "en": "Separate supplement"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "contributions": {
+          "zh": "投稿系统作者贡献",
+          "en": "Author roles for submission"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系电话。",
+        "en": "Telephone number of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现工作地址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "现地址与开展研究时的单位不同时填写。",
+        "en": "Present affiliation if different from the institution where the work was conducted."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册名称、编号及网址。",
+        "en": "Trial registry name, registration number and URL."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "implications",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "conflict-of-interest",
+    "funding",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "school-nursing-application",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "anonymous-consent-publication"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ethics",
+      "consent",
+      "consent-publication"
+    ]
+  },
+  "class": "article"
+}

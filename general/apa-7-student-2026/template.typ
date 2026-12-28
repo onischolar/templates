@@ -32,7 +32,7 @@
   set document(title:title,author:names)
   set page(paper:"us-letter",margin:1in,header-ascent:.5in,header:context align(right,counter(page).display()))
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
-  set par(justify:false,leading:12pt,spacing:12pt,first-line-indent:(amount:.5in,all:true))
+  set par(justify:false,leading:15.6pt,spacing:15.6pt,first-line-indent:(amount:.5in,all:true))
   set heading(numbering:none)
   set math.equation(numbering:"(1)")
   show ref: it=>{
@@ -43,9 +43,9 @@
       link(it.target,if tag in ([],[ ]){[Appendix]}else{[Appendix #tag]})
     }else{it}
   }
-  show heading.where(level:1):set block(above:12pt,below:12pt,sticky:true)
-  show heading.where(level:2):set block(above:12pt,below:12pt,sticky:true)
-  show heading.where(level:3):set block(above:12pt,below:12pt,sticky:true)
+  show heading.where(level:1):set block(above:15.6pt,below:15.6pt,sticky:true)
+  show heading.where(level:2):set block(above:15.6pt,below:15.6pt,sticky:true)
+  show heading.where(level:3):set block(above:15.6pt,below:15.6pt,sticky:true)
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:1):set par(first-line-indent:0pt)
   show heading.where(level:2):set par(first-line-indent:0pt)
@@ -55,19 +55,19 @@
   show heading.where(level:3):set text(style:"italic")
   show heading.where(level:4):it=>[#strong[#it.body.]#h(.3em)]
   show heading.where(level:5):it=>[#strong[#emph[#it.body.]]#h(.3em)]
-  show quote.where(block:true):it=>block(inset:(left:.5in),above:12pt,below:12pt,{set par(first-line-indent:(amount:.5in,all:false));it.body;if it.attribution!=none{[ — #it.attribution]}})
+  show quote.where(block:true):it=>block(inset:(left:.5in),above:15.6pt,below:15.6pt,{set par(first-line-indent:(amount:.5in,all:false));it.body;if it.attribution!=none{[ — #it.attribution]}})
   show figure:set align(left)
   show figure.where(kind:table):set block(breakable:true)
   show figure.where(kind:image):set figure.caption(position:top)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:it=>context if it.kind in (table,image){
     block(width:100%,sticky:true,{
-      set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
+      set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
       align(left,[#strong[#it.supplement#if it.numbering!=none{[ #it.counter.display(it.numbering)]}]#linebreak()#emph(it.body)])
     })
   }else{it}
   let title-content=align(center,{
-    set par(first-line-indent:0pt,spacing:12pt,leading:12pt)
+    set par(first-line-indent:0pt,spacing:15.6pt,leading:15.6pt)
     strong(title)
     if named{
       v(24pt)
@@ -96,7 +96,7 @@
   if slots.at("bibliography",default:none) not in (none,[],[ ]){
     pagebreak(weak:true)
     heading[References]
-    render-bib(slots.bibliography,leading:12pt,entry-spacing:12pt,hanging-indent:.5in)
+    render-bib(slots.bibliography,leading:15.6pt,entry-spacing:15.6pt,hanging-indent:.5in)
   }
   if slots.at("appendix",default:none) not in (none,[],[ ]){
     let material=slots.appendix

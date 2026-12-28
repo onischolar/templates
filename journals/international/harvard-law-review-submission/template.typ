@@ -50,8 +50,8 @@
 
   let named-manuscript=false
 
-  let mode=g("document_part",d:"manuscript")
-  let named=not meta.is_blind and (mode in ("title","review-copy","accepted") or named-manuscript)
+  let mode = g("document_part",d:"manuscript")
+  let named = not meta.is_blind and (mode in ("title", "review-copy", "accepted", "manuscript",) or named-manuscript)
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
   set page(numbering:"1",number-align:top+right)
   let ident()={
@@ -74,9 +74,13 @@
     section("Author contributions","author-contributions")
   }
   let public()={
-    section("Ethics statement","ethics")
-    section("Data availability","data-availability")
-    section("AI use statement","ai-declaration")
+    if named{
+      section("Ethics statement","ethics")
+      section("Data availability","data-availability")
+    }else{
+      section("Ethics statement","ethics-blind")
+      section("Data availability","data-availability-blind")
+    }
   }
   let abstract()={
     if available("abstract"){section("Abstract","abstract")}
@@ -86,22 +90,47 @@
     first-title([Supplementary material])
     if named {for a in authors{block(a.name)}}
     first-title()
-    section("Supplementary material","supplement")
-    section("AI disclosure","ai-disclosure")
+    if available("supplement") {s("supplement");parbreak()}
+
     if available("appendix"){section("Appendix","appendix")}
   }
 
-  if mode=="title"{first-title();if named{ident();private()}}
+  if mode=="title"{first-title();if named{ident();private();section("Ethics statement","ethics");section("Data availability","data-availability")}}
   else if mode=="supplement"{suppl()}
+  else if mode=="ai"{
+    first-title([AI use disclosure])
+    first-title()
+    if available("ai-disclosure"){s("ai-disclosure");parbreak()}
+    if available("ai-declaration"){s("ai-declaration");parbreak()}
+  }
   else {
     first-title()
     if named{ident();private();if available("body") and (authors.len()>0 or available("author-note") or available("acknowledgements") or available("biography") or available("funding")){pagebreak(weak:true);first-title()}}
     abstract()
     flow(s("body"))
     public()
+    if mode=="review-copy"{
+      section("AI use disclosure","ai-disclosure")
+      section("AI use statement","ai-declaration")
+    }else if available("ai-disclosure") or available("ai-declaration"){
+      block(width:100%,above:6pt,below:6pt,text(style:"italic",if meta.at("lang",default:"") in ("zh-TW","zh-HK","zh-Hant"){
+        [AI 使用聲明需另交，請選擇「獨立 AI 使用聲明」匯出。]
+      }else if meta.lang_code=="zh"{
+        [AI 使用声明需另交，请选择“独立 AI 使用声明”导出。]
+      }else{
+        [The AI-use disclosure must be submitted as a separate document. Select “Separate AI disclosure” to export it.]
+      }))
+    }
 
     if available("bib_manual"){heading(numbering:none)[Additional references];s("bib_manual")}
     if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}
     if mode=="review-copy"{section("Supplementary material","supplement")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
   }
 }

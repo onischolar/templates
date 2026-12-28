@@ -79,7 +79,17 @@
       if k in slots { heading(numbering: none, name); slots.at(k) }
     }
   }
-  if "appendix" in slots { heading(numbering: none)[Appendix]; slots.appendix }
+  if "appendix" in slots {
+    let a=slots.appendix
+    counter(heading).update(0)
+    let app-num(..n)={
+      let ns=n.pos()
+      if ns.len()==1 {[Appendix #numbering("A",ns.first()):]}else{numbering("A.1.",..ns)}
+    }
+    set heading(numbering:app-num,supplement:[Appendix])
+    if not a.fields().at("children",default:(a,)).any(x=>x.func()==heading and x.depth==1) {heading(numbering:none)[Appendix]}
+    a
+  }
   if "supplementary-material" in slots { heading(numbering: none)[Supplementary Material]; slots.at("supplementary-material") }
   if slots.at("bibliography",default:none) not in (none,[]){
     heading(numbering: none)[References]

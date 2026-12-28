@@ -36,7 +36,7 @@
     let n = here().page() - 1
     if n > 1 { align(center, text(size: 12pt, numbering("i", n))) }
   }
-  set document(title: meta.title, author: authors)
+  set document(title: meta.title, author: authors,keywords:meta.keywords_list)
   set text(font: if val("family", fallback: "serif") == "sans" { latin-sans } else { latin-serif }, size: 12pt, lang: "es", region: "CR", fill: black, top-edge: 1em, bottom-edge: 0pt)
   set par(justify: true, leading: lead, spacing: lead, first-line-indent: 0pt)
   show link: set text(fill: black)

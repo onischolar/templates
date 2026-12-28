@@ -15,7 +15,7 @@
   let by-publication=degree=="Doctor of Philosophy by Publication"
   let face=if not by-publication and m("font_choice",d:"arial")=="calibri" {("Calibri",) + latin-sans} else {("Arial",) + latin-sans}
   let fs=if m("font_size",d:"11")=="12" {12pt} else {11pt}
-  let lead=if m("line_spacing",d:"1.5")=="2" {fs} else {fs/2}
+  let lead=if m("line_spacing",d:"1.5")=="2" {fs*1.3} else {fs*.725}
   let gap=lead+6pt
   let flip()=pagebreak(weak:true)
   set document(title:if has(m("title")) {m("title")} else {"London South Bank University Research Degree Thesis"},author:names)

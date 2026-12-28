@@ -68,6 +68,7 @@
   });verso()
   if not b{
     if priv("statement_pdf")!=""{oni-embed-pdf-pages(priv("statement_pdf"),pages:(1,))}
+    else if slots.at("declaration",default:none) not in (none,[],[ ]) {clean(slots.declaration)}
     else{clean({
       cen([长沙理工大学],n:16pt,f:sans,w:"bold")
       cen([学位论文原创性声明],n:16pt,f:sans,w:"bold");v(12pt)
@@ -124,7 +125,7 @@
       set text(font:latin-serif,lang:"en")
       set par(first-line-indent:0pt,spacing:23.4pt)
       slots.at("abstract-en")
-      if meta.keywords_en_list.len()>0{[#strong[Key Words: ]#meta.keywords_en_list.join("; ")]}
+      if meta.keywords_en_list.len()>0{parbreak();[#strong[Key Words: ]#meta.keywords_en_list.join("; ")]}
     })
   }
   if body.any(is-chapter){

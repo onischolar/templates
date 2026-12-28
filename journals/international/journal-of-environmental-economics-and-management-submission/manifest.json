@@ -1,0 +1,160 @@
+{
+  "id": "journal-of-environmental-economics-and-management-submission",
+  "name": {
+    "zh": "环境经济与管理杂志投稿稿",
+    "en": "Journal of Environmental Economics and Management Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Environmental Economics and Management 的匿名投稿主稿、题名页、独立图件与补充材料。",
+    "en": "For Journal of Environmental Economics and Management anonymous manuscript, title page, artwork and supplemental files."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "elsevier-harvard",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Journal of Environmental Economics and Management Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-environmental-economics-and-management/publish/guide-for-authors?dgcid=rss_sd_all"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "supplement",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": "Submit anonymous manuscript, separate title page, artwork and any supplementary files. Use the review switch.",
+      "setup": true
+    },
+    "number_headings": {
+      "type": "boolean",
+      "label": {
+        "zh": "章节编号",
+        "en": "Numbered headings"
+      },
+      "default": true,
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Word count excluding or including exhibits as required by the selected paper category."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "options": [
+        "regular",
+        "short"
+      ],
+      "default": "regular",
+      "optionLabels": {
+        "regular": {
+          "zh": "研究论文",
+          "en": "Regular paper"
+        },
+        "short": {
+          "zh": "短论文与简报",
+          "en": "Short paper or note"
+        }
+      },
+      "description": "Short papers: 6,000 words, at most five exhibits (one page each). Appendices are submitted separately.",
+      "setup": true
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL codes"
+      },
+      "description": "Up to six JEL codes, e.g. Q50, Q52."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "highlights",
+    "graphical-abstract",
+    "contact-details",
+    "author-note",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "anonymous-data-availability",
+    "anonymous-ai-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability"
+    ]
+  },
+  "class": "article"
+}

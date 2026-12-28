@@ -6,7 +6,7 @@
   let present(x)=x not in (none,"",[],[ ])
   let val(k)=meta.at(k,default:"")
   let sect(k)=slots.at(k,default:none)
-  let blind=meta.is_blind or val("output_mode")=="manuscript"
+  let blind=meta.is_blind
   let author-page=val("output_mode")=="author-page"
   let authors=if blind{()}else{meta.authors}
   let raw=authors.map(a=>a.at("affiliation_list",default:())).flatten()
@@ -136,7 +136,49 @@
         if nh >= 45mm{first-foot()}
       }
       if present(body){body}
-      if present(sect("appendix")){heading(numbering:none)[附录];sect("appendix")}
+      if present(sect("appendix")){{
+      let ap-content=sect("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
       if not blind and present(sect("acknowledgements")){heading(numbering:none)[致谢];sect("acknowledgements")}
       if present(sect("bibliography")){
         row([参考文献：],face:zh-strong,weight:"bold",where:left,sticky:true)

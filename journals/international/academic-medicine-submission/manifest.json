@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "american-medical-association",
   "reference": {
-    "label": "Academic Medicine – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "Academic Medicine – official instructions",
     "url": "https://academic.oup.com/academicmedicine/pages/author-guidelines"
   },
   "params": {
@@ -55,7 +55,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "description": {
+        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
+        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -77,6 +80,30 @@
           "zh": "独立补充材料"
         }
       }
+    },
+    "anonymous_other_disclosures": {
+      "type": "string",
+      "label": {
+        "zh": "匿名其他披露",
+        "en": "Anonymous other disclosures"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_ethical_approval": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理审批",
+        "en": "Anonymous ethical approval"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -117,7 +144,11 @@
       "acknowledgements",
       "author-contributions",
       "funding",
-      "competing-interests"
+      "competing-interests",
+      "other-disclosures",
+      "ethical-approval",
+      "disclaimers",
+      "previous-presentations"
     ]
   },
   "requires": "0.18.4"

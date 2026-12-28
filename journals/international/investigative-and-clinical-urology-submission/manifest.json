@@ -15,7 +15,7 @@
     "label": "Instructions for Authors, January 1, 2023 revision (current official website, 2026)",
     "url": "https://www.icurology.org/index.php?body=instruction"
   },
-  "citationStyle": "elsevier-vancouver",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/investigative-and-clinical-urology-submission/citation.csl",
   "requires": "0.18.4",
   "slotOrder": [
     "abstract",
@@ -85,7 +85,10 @@
         "zh": "投稿文件",
         "en": "Document part"
       },
-      "description": "Export the abstract separately when uploading. Use the blinded manuscript for peer review.",
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
       "setup": true,
       "default": "Complete manuscript",
       "options": [
@@ -100,8 +103,8 @@
           "en": "Complete manuscript"
         },
         "Blinded main manuscript": {
-          "zh": "匿名主稿",
-          "en": "Blinded main manuscript"
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         },
         "Title page": {
           "zh": "题名页",
@@ -151,7 +154,7 @@
         "zh": "摘要词数",
         "en": "Abstract word count"
       },
-      "description": "Enter the actual abstract word count."
+      "description": "Enter the abstract word count."
     },
     "main_word_count": {
       "type": "string",
@@ -159,7 +162,7 @@
         "zh": "正文词数",
         "en": "Main word count"
       },
-      "description": "Enter the actual word count of the text, exclusive of abstract."
+      "description": "Enter the word count of the text, exclusive of abstract."
     }
   }
 }

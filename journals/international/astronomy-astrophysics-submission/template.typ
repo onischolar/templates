@@ -2,7 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
-  let s(k) = slots.at(k,default:[])
+  let s(k) = slots.at(if meta.is_blind and k in ("data-availability",) {k+"-blind"} else {k},default:[])
   let g(k,d:"") = meta.at(k,default:d)
   let has(x) = x not in (none,"",[],[ ])
   let authors = if meta.is_blind {()} else {meta.authors}

@@ -9,7 +9,7 @@
   let kind=if doc{"dissertation"}else{"thesis"}
   let font=if get("body_font",d:"arial")=="aptos"{("Aptos",)+latin-sans}else if get("body_font",d:"arial")=="calibri"{("Calibri",)+latin-sans}else{("Arial",)+latin-sans}
   let sz=12pt
-  let lead=sz
+  let lead=sz*1.3
   let single=.15*sz
   let covers=false
   let sn=get("section_numbering",d:"yes")=="yes"

@@ -111,7 +111,7 @@
     s("acknowledgements")
   }
   if has(s("bibliography")) {
-    heading(numbering: none, outlined: false, if local { [参考文献] } else { [References] })
+    heading(numbering: none, outlined: false, if local { [文献] } else { [References] })
     render-bib(s("bibliography"), size: 9pt, leading: 3pt, entry-spacing: 3pt, hanging-indent: 10pt)
   }
   if has(s("appendix")) {

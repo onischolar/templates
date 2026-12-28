@@ -1,6 +1,19 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let alt-required(values,title)={
+    let cap=number-text(title)
+    let missing(x)=x==none or x=="" or x==cap
+    let a=values.filter(x=>not missing(x)).dedup()
+    if a.len()>0{block(width:100%,above:3pt,below:3pt,[#strong[Alt text:] #a.join("; ")])}
+    if values.len()==0 or values.any(missing){block(width:100%,above:3pt,below:3pt,[#strong[Alt text:] Add a description of this image for accessibility.])}
+  }
+
+  let oni-export-notice(en,zh,tw) = {
+    let lang=meta.at("lang",default:"en-US")
+    let code=meta.at("lang_code",default:"en")
+    text(style:"italic", if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   show: oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
@@ -47,11 +60,28 @@
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show raw.where(block:true):oni-raw-block
+  let graphic-alt(c) = {
+    if c==none {return ()}
+    if c.func()==image {return (c.at("alt",default:none),)}
+    let out=()
+    for child in c.at("children",default:()){out+=graphic-alt(child)}
+    if c.has("body"){out+=graphic-alt(c.body)}
+    out
+  }
+  show: oni-figures.with(layout:p=>{
+    let alt-line()=if p.kind==image{alt-required(graphic-alt(p.body),p.title)}
+    if p.above{p.captions;alt-line();v(4pt);p.body}else{p.body;v(4pt);p.captions;alt-line()}
+    if p.note!=none{block(above:4pt,p.note)}
+    p.footnotes
+  })
+
 
   let named-manuscript=false
 
-  let mode=g("document_part",d:"manuscript")
-  let named=not meta.is_blind and (mode in ("title","review-copy","accepted") or named-manuscript)
+  let selected-file=g("document_part",d:"manuscript")
+
+  let mode=selected-file
+  let named=not meta.is_blind and (mode in ("title","review-copy","accepted","manuscript") or named-manuscript)
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
   set page(numbering:"1",number-align:top+right)
   let ident()={
@@ -87,12 +117,12 @@
     first-title([Supplementary material])
     if named {for a in authors{block(a.name)}}
     first-title()
-    section("Supplementary material","supplement")
+    if available("supplement") {s("supplement");parbreak()}
     if available("appendix"){section("Appendix","appendix")}
   }
 
   if mode=="title"{first-title();if named{ident();private()}}
-  else if mode=="supplement"{suppl()}
+  else if mode=="supplement"{suppl();if available("supplement") or available("appendix"){refs(lead:15.6pt,gap:15.6pt)}}
   else {
     first-title()
     if named{ident()}
@@ -104,4 +134,5 @@
     if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}
     section("Supplementary material","supplement")
   }
+  if mode=="manuscript" and available("ethics") {block(width:100%,oni-export-notice("Human subjects permission statement: Select “Named title page” to export it.","人体研究伦理许可声明：请选择“具名题名页”导出。","人體研究倫理許可聲明：請選擇「具名題名頁」匯出。"))}
 }

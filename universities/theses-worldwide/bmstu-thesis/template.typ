@@ -177,16 +177,25 @@
     }
   }
   if referat and has(s("abstract-cover-verso")){s("abstract-cover-verso");pagebreak(weak:true)}
+  if named and not referat and has(s("abstract-cover-verso")) {
+    block(width:100%,above:6pt,below:6pt,tr([Оборот титульного листа автореферата выводится в режиме автореферата кандидатской или докторской диссертации.],[The verso of the author abstract cover is exported in the Candidate or Doctor author abstract mode.]))
+  }
   if not research{
     if has(s("assignment")){part([ЗАДАНИЕ НА ВЫПОЛНЕНИЕ ВКР],s("assignment"),listed:false)}
     if has(s("schedule")){part([КАЛЕНДАРНЫЙ ПЛАН],s("schedule"),listed:false)}
     if has(s("abstract")){part(if p("abstract_label")=="referat"{[РЕФЕРАТ]}else{[АННОТАЦИЯ]},s("abstract"),listed:false)}
   }
+  if referat and has(s("abstract")){part(tr([Общая характеристика работы],[General description]),s("abstract"),listed:false)}
   if not referat{
-    context if query(heading.where(outlined:true)).len()>0{
-      part(tr(if research{[ОГЛАВЛЕНИЕ]}else{[СОДЕРЖАНИЕ]},[CONTENTS]),outline(title:none,depth:4,indent:12pt),listed:false)
-      pagebreak(weak:true)
+    let omitted-section-notice={
+      if research and not referat and has(s("abstract")) {
+        block(width:100%,above:8pt,below:8pt,tr([Автореферат не включён в этот PDF. Выберите «Автореферат» в настройках экспорта для отдельного файла.],[The author abstract is not included in this PDF. Select Author abstract in the export options to create the separate file.]))
+      }
     }
+    context if query(heading.where(outlined:true)).len()>0{
+      part(tr(if research{[ОГЛАВЛЕНИЕ]}else{[СОДЕРЖАНИЕ]},[CONTENTS]),{outline(title:none,depth:4,indent:12pt);omitted-section-notice},listed:false)
+      pagebreak(weak:true)
+    }else{omitted-section-notice}
   }
   if not research and has(s("abbreviations")){part([СПИСОК ОБОЗНАЧЕНИЙ И СОКРАЩЕНИЙ],s("abbreviations"))}
   if has(s("introduction")){part(tr([ВВЕДЕНИЕ],[INTRODUCTION]),s("introduction"),owned-heading:true)}
@@ -194,15 +203,18 @@
   if has(s("conclusion")){part(tr([ЗАКЛЮЧЕНИЕ],[CONCLUSION]),s("conclusion"))}
   if research and not referat and has(s("abbreviations")){part(tr([СПИСОК СОКРАЩЕНИЙ И УСЛОВНЫХ ОБОЗНАЧЕНИЙ],[LIST OF ABBREVIATIONS]),s("abbreviations"))}
   if research and not referat and has(s("glossary")){part(tr([СЛОВАРЬ ТЕРМИНОВ],[GLOSSARY]),s("glossary"))}
+  if (not research or referat) and has(s("glossary")){block(width:100%,above:6pt,below:6pt,tr([Словарь терминов выводится в полном тексте кандидатской или докторской диссертации.],[The glossary is exported in the full Candidate or Doctor dissertation.]))}
   if has(s("bibliography")){part(tr(if research{[СПИСОК ЛИТЕРАТУРЫ]}else{[СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ]},[REFERENCES]),render-bib(s("bibliography"),size:14pt,leading:gap,hanging-indent:12.5mm))}
   else if has(s("bib_manual")){part(tr([СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ],[REFERENCES]),s("bib_manual"))}
   if research and not referat and has(s("illustrations")){part(tr([СПИСОК ИЛЛЮСТРАТИВНОГО МАТЕРИАЛА],[LIST OF ILLUSTRATIONS]),s("illustrations"))}
+  if (not research or referat) and has(s("illustrations")){block(width:100%,above:6pt,below:6pt,tr([Список иллюстративного материала выводится в полном тексте кандидатской или докторской диссертации.],[The illustration list is exported in the full Candidate or Doctor dissertation.]))}
   if referat and has(s("publications")){part(tr([СПИСОК РАБОТ, ОПУБЛИКОВАННЫХ АВТОРОМ],[LIST OF AUTHOR'S PUBLICATIONS]),s("publications"))}
+  if named and not referat and has(s("publications")){block(width:100%,above:6pt,below:6pt,tr([Список работ автора выводится в автореферате. Выберите режим автореферата.],[The list of publications is exported in the author abstract. Select that output.]))}
   if has(s("appendix")){
     if not research{part([ПРИЛОЖЕНИЯ],[],listed:false)}
     pagebreak(weak:true)
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: tr([Приложение],[Appendix]))
     show heading.where(level:1):h=>{
       pagebreak(weak:true)
       counter(figure.where(kind:image)).update(0)

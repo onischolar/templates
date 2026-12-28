@@ -164,21 +164,43 @@
   if ("appendix","translation","review-adviser","review-reader","review-committee").any(k=>k in slots){
     next()
     [#metadata(none)<xju-under-end>]
-    if "appendix" in slots{
-      let ap=kids(slots.appendix)
-      let hs=ap.enumerate().filter(((_,x))=>ch(x)).map(((i,_))=>i)
-      if hs.len()==0{app-index.step();reset-items();end([附录 1]);slots.appendix}
-      else{
-        for (j,k) in hs.enumerate(){
-          if j>0{next()}
-          let prefix=if j==0{ap.slice(0,k)}else{()}
-          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-          app-index.step();reset-items()
-          labelled-heading(ap.at(k),end([附录 #(j + 1)　#ap.at(k).body]))
-          for x in prefix+ap.slice(k + 1,hs.at(j + 1,default:ap.len())){x}
-        }
-      }
+    let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
     }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+    if "appendix" in slots{render-appendix(slots.appendix)}
     if "translation" in slots{next();end([外文译文]);s("translation")}
     if not blind{
       for (k,t) in (("review-adviser",[指导教师评议书]),("review-reader",[评阅教师评议书]),("review-committee",[答辩委员会（小组）评议书])){

@@ -1,0 +1,139 @@
+{
+  "id": "journal-of-research-on-adolescence-submission",
+  "name": {
+    "en": "Journal of Research on Adolescence Submission",
+    "zh": "青少年研究杂志投稿稿"
+  },
+  "description": {
+    "en": "For Journal of Research on Adolescence manuscripts, revisions, separate title pages and supporting files.",
+    "zh": "适用于《青少年研究杂志》论文投稿、修订主稿、题名页及独立附件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Research on Adolescence Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15327795/homepage/ForAuthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "options": [
+        "manuscript",
+        "title",
+        "revision",
+        "named",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "revision": {
+          "en": "Revision manuscript",
+          "zh": "修订主稿"
+        },
+        "named": {
+          "zh": "题名页和主稿",
+          "en": "Title page and main manuscript"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "setup": true
+    },
+    "figure_index": {
+      "type": "number",
+      "label": {
+        "zh": "图序号",
+        "en": "Figure index"
+      },
+      "default": 0,
+      "description": "0 exports all; enter a positive figure number for one artwork file."
+    },
+    "table_index": {
+      "type": "number",
+      "label": {
+        "zh": "表序号",
+        "en": "Table index"
+      },
+      "default": 0,
+      "description": "0 exports all tables; enter a positive index to export one table."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "preregistration",
+    "open-science",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "notes",
+    "ai-disclosure",
+    "positionality"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-disclosure",
+      "positionality"
+    ]
+  }
+}

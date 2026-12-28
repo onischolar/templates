@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let oni-export-notice(en, zh, tw) = {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    text(style:"italic",if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
  show: oni-academic-defaults
  let g(k)=meta.at(k,default:"")
  let s(k)=slots.at(k,default:none)
@@ -98,4 +103,5 @@
  }
  if ok(s("bibliography")){heading(level:1)[References];render-bib(s("bibliography"),size:11pt,leading:1.65pt,hanging-indent:1cm)}
  if ok(s("appendix")){s("appendix")}
+  if s("abstract") not in (none,[],[ ],"") and s("abstract-en") not in (none,[],[ ],"") and s("abstract")!=s("abstract-en") {block(width:100%,oni-export-notice("The English abstract field is used. The other abstract remains in the manuscript.","当前使用英文摘要栏；另一摘要仍保留在原稿。","目前使用英文摘要欄；另一摘要仍保留在原稿。"))}
 }

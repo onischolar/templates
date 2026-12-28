@@ -1,0 +1,116 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "id": "language-variation-and-change-submission",
+  "name": {
+    "zh": "《语言变异与变化》投稿稿",
+    "en": "Language Variation and Change Manuscript"
+  },
+  "description": {
+    "zh": "适用于《语言变异与变化》研究论文投稿及相应独立文件。",
+    "en": "For research manuscripts and accompanying files for Language Variation and Change."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/language-variation-and-change-submission/style.csl",
+  "reference": {
+    "label": "Language Variation and Change Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/language-variation-and-change/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "完整投稿稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        }
+      },
+      "description": "Choose the submission file. In manuscript settings, complete all applicable author declarations before exporting the named file.",
+      "setup": true
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "zh": "图表序号",
+        "en": "Display index"
+      },
+      "description": "0 exports all; a positive number selects one figure or table.",
+      "default": 0,
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Enter a short running title (under 50 characters).",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Select none only when the authors have declared no competing interests. Otherwise supply the declaration.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "conflicts",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "supplement",
+    "figures",
+    "tables",
+    "figure-legends",
+    "endnotes"
+  ],
+  "review": {
+    "privateSlots": [
+      "conflicts",
+      "acknowledgements",
+      "funding",
+      "author-note"
+    ]
+  }
+}

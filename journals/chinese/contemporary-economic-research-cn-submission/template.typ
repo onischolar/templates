@@ -1,12 +1,48 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
-  let named = not meta.is_blind and g("submission_part") != "manuscript"
-  let info-only = named and g("submission_part") == "info"
+  let named = not meta.is_blind
+  let info-only = g("submission_part") == "info"
   let authors = if named { meta.authors } else { () }
   let units(a) = a.at("affiliation_list", default: ()).filter(u => has(u.name))
   let all-units = authors.map(units).flatten()
@@ -25,12 +61,12 @@
   }).filter(has).join(if en { [; ] } else { [；] })
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin:25mm, numbering: "1", number-align: center + bottom)
-  let lead = 5.25pt
+  let lead = 7.6pt
   set text(font: zh-serif, size: 10.5pt, lang: "zh", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 21pt, all: true), leading: lead, spacing: lead, justify: true)
   set footnote.entry(separator: line(length: 33%, stroke: 0.4pt), clearance: 7pt, gap: 4pt)
   show footnote.entry: set text(font: zh-serif, size: 9pt)
-  show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt)
+  show footnote.entry: set par(first-line-indent: 0pt, leading: 6.5pt, spacing: 6.5pt)
   let line-row(value, fs: 10.5pt, font: zh-serif, en: false, weight: "regular", edge: left, gap: 5pt) = if has(value) {
     block(width: 100%, below: gap, {
       set text(font: font, size: fs, lang: if en { "en" } else { "zh" }, weight: weight)
@@ -42,13 +78,14 @@
     line-row([#strong(tag)#value], font: if en { latin-serif } else { zh-serif }, en: en)
   }
   let notes-present=authors.len()>0 or (named and (has(g("funding")) or has(g("author_bio")) or has(g("correspondence")) or has(g("contact_address")) or has(g("telephone")) or has(g("correspondence_en")) or has(s("acknowledgements"))))
-  if named and (notes-present or info-only) {
+  if (g("submission_part") == "all" and named and notes-present) or info-only {
     line-row(meta.title,fs:22pt,font:zh-serif,edge:center,gap:15.75pt)
     line-row(byline(),fs:14pt,font:zh-fangsong,edge:center,gap:7pt)
     if has(addresses()){line-row([（#addresses()）],edge:center)}
     if has(g("title_en")) {line-row(g("title_en"),fs:14pt,font:latin-serif,en:true,edge:center)}
     line-row(byline(en:true),font:latin-serif,en:true,edge:center)
     if has(addresses(en:true)){line-row([(#addresses(en:true))],font:latin-serif,en:true,edge:center)}
+    if named {
     field([收稿日期：],g("received"))
     field([基金项目：],g("funding"))
     field([作者简介：],g("author_bio"))
@@ -60,10 +97,12 @@
     field([致谢：],s("acknowledgements"))
     field([利益冲突：],g("conflict"))
     field([作者贡献：],g("contributions"))
+    }
     if not info-only {pagebreak(weak:true)}
   }
   if not info-only {
     line-row(meta.title,fs:22pt,font:zh-serif,edge:center,gap:15.75pt)
+  if named and g("submission_part")=="manuscript" { line-row(byline(),fs:14pt,font:zh-fangsong,edge:center,gap:7pt); if has(addresses()){line-row([（#addresses()）],edge:center)} }
   let chinese-abstract = {
     field([摘　要：], s("abstract"))
     if meta.keywords_list.len() > 0 { field([关键词：], meta.keywords_list.join("；")) }
@@ -152,7 +191,7 @@
     show footnote:note-render
     show table.cell:c=>if has-note(c.body){endnoted(c.body)}else{c}
     endnoted(body)
-    if has(s("appendix")){heading(numbering:none)[附录];endnoted(s("appendix"))}
+    if has(s("appendix")){render-appendix(endnoted(s("appendix")))}
   }
   context{
     let notes=query(<cer-journal-endnote-data>)
@@ -162,7 +201,7 @@
         let n=note.value.number
         block(width:100%,{
           set text(font:zh-serif,size:9pt)
-          set par(first-line-indent:0pt,hanging-indent:18pt,leading:4.5pt,spacing:4.5pt)
+          set par(first-line-indent:0pt,hanging-indent:18pt,leading:6.5pt,spacing:6.5pt)
           [#numbering("①",n)#note-label(n) #note.value.body]
         })
       }
@@ -171,7 +210,7 @@
   let bib = s("bibliography")
   if has(bib) {
     block(sticky: true, above: lead, below: lead, text(font: zh-strong, size: 10.5pt, weight: "bold")[参考文献：])
-    render-bib(bib, size: 9pt, leading: 4.5pt, entry-spacing: 4.5pt, hanging-indent: 18pt)
+    render-bib(bib, size: 9pt, leading: 6.5pt, entry-spacing: 6.5pt, hanging-indent: 18pt)
   }
   }
 }

@@ -13,6 +13,17 @@
   let odd(n) = calc.odd(n)
   let sn = numbering.with("a")
   let lead = 5.05pt
+  let part=value("document_part")
+  let has(v)=v not in (none,"",[],[ ])
+  let si=slots.at("supplementary-information",default:none)
+  let refs()={
+    let b=slots.at("bibliography",default:none)
+    let manual=slots.at("bib_manual",default:none)
+    if has(b) or has(manual){
+      heading(numbering:none)[Notes and references]
+      if has(b){render-bib(b,size:9pt,leading:5pt,entry-spacing:5pt,hanging-indent:11pt)}else{manual}
+    }
+  }
   set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: authors.map(a => a.name))
   set text(font: latin-serif, size: 9pt, lang: meta.lang_code, top-edge: 0.8em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 9pt, all: true), leading: lead, spacing: lead, justify: true)
@@ -25,6 +36,26 @@
       else { align(left, [#pn #if journal != "" [#h(3pt) | #h(3pt) #journal]]) }
     })
   set columns(gutter: gap)
+  if part=="supporting"{
+    set page(columns:1,footer:context align(right,text(size:7pt,[S#counter(page).display()])))
+    set text(size:11pt)
+    set par(leading:5pt,spacing:5pt,first-line-indent:0pt,justify:false)
+    if has(si){
+      heading(numbering:none)[Supplementary Information]
+      if has(meta.title){align(center,text(size:14pt,weight:"bold",meta.title))}
+      if authors.len()>0{align(center,authors.map(a=>a.name).join(", "))}
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      show figure.where(kind:image):set figure(supplement:[Fig.],numbering:n=>"S"+str(n))
+      show figure.where(kind:table):set figure(numbering:n=>"S"+str(n))
+      show figure.where(kind:table):set figure.caption(position:top)
+      set math.equation(numbering:n=>[(S#n)])
+      si
+      refs()
+    }
+    return
+  }
   let front = block(width: wide, {
     set par(first-line-indent: 0pt, justify: false, leading: 5pt, spacing: 5pt)
     if journal != "" { text(font: latin-sans, weight: "bold", size: 23.8pt, journal) }
@@ -84,9 +115,43 @@
   statement([Conflicts of interest], value(if meta.is_blind { "anonymous_conflicts" } else { "conflicts" }))
   statement([Data availability], value(if meta.is_blind { "anonymous_data" } else { "data" }))
   if not meta.is_blind { supplied("acknowledgements", [Acknowledgements]) }
-  if slots.bibliography != none and slots.bibliography != [] {
-    heading(numbering: none)[Notes and references]
-    render-bib(slots.bibliography, size: 9pt, leading: 5pt, entry-spacing: 5pt, hanging-indent: 11pt)
+  refs()
+  if has(slots.at("appendix",default:none)) {
+    counter(heading).update(0)
+    set heading(numbering:"A.1",supplement:[Appendix])
+    show heading.where(level:1): h => {
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      context {
+        let n=counter(heading).at(h.location()).first()
+        block(width:100%,sticky:true,[Appendix #numbering("A",n)#if h.body != [Appendix]{[. #h.body]}])
+      }
+    }
+    let appendix-number(n)=[#numbering("A",counter(heading).get().first()).#n]
+    set figure(numbering:appendix-number)
+    set math.equation(numbering:n=>[(#appendix-number(n))])
+    let contents=slots.at("appendix",default:none)
+    let nodes=contents.fields().at("children",default:(contents,))
+    if not nodes.any(h=>h.func()==heading and (h.fields().at("level",default:auto)==1 or (h.fields().at("level",default:auto)==auto and h.fields().at("depth",default:1)==1))) {
+      heading[Appendix]
+    }
+    contents
   }
-  supplied("appendix", [Appendix])
+  if has(si){
+    if part=="preview"{
+      pagebreak(weak:true)
+      heading(numbering:none)[Supplementary Information]
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      show figure.where(kind:image):set figure(supplement:[Fig.],numbering:n=>"S"+str(n))
+      show figure.where(kind:table):set figure(numbering:n=>"S"+str(n))
+      show figure.where(kind:table):set figure.caption(position:top)
+      set math.equation(numbering:n=>[(S#n)])
+      si
+    }else{
+      block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary information: Not included in this submission — export Document output → Supplementary information.]))
+    }
+  }
 }

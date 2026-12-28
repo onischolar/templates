@@ -4,8 +4,8 @@
 #let oni-template(meta:(:),slots:(:))={
   let get(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",(),[])
-  let part=get("document_part",d:"anonymous")
-  let blind=get("is_blind")==true or part=="anonymous"
+  let part = get("document_part",d:"anonymous")
+  let blind=meta.is_blind
   let au=if blind{()}else{get("authors",d:())}
   let names=au.map(a=>if has(a.at("name_en",default:"")){a.name_en}else{a.name})
   let own(a)=a.at("affiliation_list",default:()).filter(u=>has(u.name)).dedup(key:u=>u.name)
@@ -47,14 +47,14 @@
       })
     }
   }
-  if part!="title-page" or not blind{
+  if part!="title-page"{
     if has(title){block(width:100%,below:11pt,sticky:true,strong(title))}
     byline()
     front()
   }else{
     if has(title){strong(title)}
   }
-  if part=="title-page" and not blind{
+  if part=="title-page"{
     for k in ("author-note","acknowledgements","funding","author-contributions"){
       let v=slots.at(k,default:none)
       if has(v){parbreak();v}

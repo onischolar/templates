@@ -1,48 +1,123 @@
 {
   "id": "ama-academic-conference-paper",
   "name": {
-    "zh": "AMA 学术会议全文",
-    "en": "AMA Academic Conference Full Paper"
+    "zh": "AMA 学术会议投稿稿与论文集",
+    "en": "AMA Academic Conference Papers and Abstracts"
   },
   "description": {
-    "zh": "适用于 AMA 学术会议录用全文（Full Paper，非扩展摘要）。",
-    "en": "For full papers in AMA Academic Conference proceedings, not extended abstracts."
+    "zh": "适用于美国市场营销协会 AMA 冬季、夏季学术会议及营销与公共政策会议竞争稿、海报摘要及录用论文集。",
+    "en": "For AMA Winter Academic, Summer Academic, and Marketing and Public Policy conference submissions and proceedings."
   },
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "journal-of-marketing",
+  "requires": "0.18.4",
   "reference": {
-    "label": "AMA Academic Conference Guide: Full Papers",
-    "url": "https://www.ama.org/2023/04/13/ama-academic-conference-guide/"
+    "label": "AMA 2027 Winter/Summer/Marketing and Public Policy calls and official Academic Conference Proceedings Submission Guidelines",
+    "url": "https://www.ama.org/academic-conference-proceedings-submission-guidelines/"
   },
   "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择会议稿件类型；竞争论文或海报投稿须打开软件匿名审稿开关。",
+        "en": "Select the conference submission format. Enable anonymous review for competitive papers or poster submissions."
+      },
+      "setup": true,
+      "default": "full",
+      "options": [
+        "full",
+        "extended",
+        "competitive",
+        "poster"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "录用全文",
+          "en": "Proceedings full paper"
+        },
+        "extended": {
+          "zh": "录用扩展摘要",
+          "en": "Proceedings extended abstract"
+        },
+        "competitive": {
+          "zh": "竞争论文",
+          "en": "Competitive paper"
+        },
+        "poster": {
+          "zh": "海报摘要",
+          "en": "Poster abstract"
+        }
+      }
+    },
+    "meeting": {
+      "type": "string",
+      "label": {
+        "zh": "会议",
+        "en": "Meeting"
+      },
+      "description": "Winter competitive text ≤3,000 words; Summer and Public Policy ≤3,600; poster extended abstract ≤1,000.",
+      "setup": true,
+      "default": "summer",
+      "options": [
+        "summer",
+        "winter",
+        "mpp"
+      ],
+      "optionLabels": {
+        "summer": {
+          "zh": "夏季学术会议",
+          "en": "Summer Academic"
+        },
+        "winter": {
+          "zh": "冬季学术会议",
+          "en": "Winter Academic"
+        },
+        "mpp": {
+          "zh": "营销与公共政策会议",
+          "en": "Marketing and Public Policy"
+        }
+      }
+    },
     "lead_title": {
       "type": "string",
       "label": {
         "zh": "联系人职称",
         "en": "Lead author title"
-      }
+      },
+      "description": "Enter the lead author’s position, e.g. Associate Professor.",
+      "setup": false
     },
     "description": {
       "type": "string",
       "label": {
         "zh": "一句话说明",
         "en": "One-sentence description"
-      }
+      },
+      "description": "Enter the one-sentence description for the proceedings.",
+      "setup": false
     }
   },
   "slotOrder": [
     "abstract",
+    "key-contributions",
     "body",
-    "acknowledgements",
+    "research-question",
+    "method-and-data",
+    "summary-of-findings",
+    "key-contributions-proceedings",
     "bibliography",
-    "appendix"
+    "appendix",
+    "acknowledgements"
   ],
   "review": {
     "privateSlots": [
       "acknowledgements"
     ]
   },
-  "requires": "0.18.4",
   "class": "article"
 }

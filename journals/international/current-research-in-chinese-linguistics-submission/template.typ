@@ -5,7 +5,7 @@
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
-  let named = not meta.is_blind and g("submission_part") == "accepted"
+  let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let units(a) = a.at("affiliation_list", default: ()).filter(u => has(u.name))
   let all-units = authors.map(units).flatten()
@@ -74,7 +74,35 @@
   show figure.caption: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
   set math.equation(numbering: "(1)", number-align: right)
   slots.body
-  if has(s("appendix")) { heading(numbering: none)[附錄]; s("appendix") }
+  if has(s("appendix")) {
+    let app-label = [附錄]
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+  }
   if named and (has(s("acknowledgements")) or has(g("funding"))){
     heading(numbering:none)[鳴謝]
     if has(s("acknowledgements")){s("acknowledgements")}

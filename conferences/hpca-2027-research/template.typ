@@ -27,7 +27,7 @@
   set heading(numbering:nums)
   let caps(c)={show regex("[a-z]+"):x=>text(size:.8em,upper(x.text));c}
   let titled(h)=context{
-    if h.numbering!=none{[#nums(..counter(heading).at(h.location())) #h.body]}else{h.body}
+    if h.numbering!=none{[#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]}else{h.body}
   }
   show heading.where(depth:1):h=>block(width:100%,sticky:true,above:7pt,below:3pt,{
     set par(first-line-indent:0pt)
@@ -39,11 +39,11 @@
   })
   show heading.where(depth:3):h=>context{
     let n=counter(heading).at(h.location())
-    text(size:10pt,weight:"regular",style:"italic",[#nums(..n) #h.body: ])
+    text(size:10pt,weight:"regular",style:"italic",[#if h.numbering!=none{numbering(h.numbering,..n)} #h.body: ])
   }
   show heading.where(depth:4):it=>context{
     let n=counter(heading).at(it.location())
-    text(size:10pt,weight:"regular",style:"italic",[#nums(..n) #it.body: ])
+    text(size:10pt,weight:"regular",style:"italic",[#if it.numbering!=none{numbering(it.numbering,..n)} #it.body: ])
   }
   set math.equation(numbering:"(1)",number-align:end)
   set figure.caption(separator:h(.45em))
@@ -87,8 +87,13 @@
   }))
   let front={
     set par(first-line-indent:0pt,leading:4pt,justify:false)
+    if blind{
+      block(width:100%,below:9pt,align(center,text(size:10pt,[
+        HPCA 2027 Submission #if pid!=""{strong[\##pid]}else{strong[[Paper ID required]]} \
+        Confidential Draft \ Do NOT Distribute!!
+      ])))
+    }
     align(center,block(below:10pt,text(size:24pt,weight:"regular",meta.title)))
-    if blind and pid!=""{align(center,text(size:10pt,[HPCA 2027 Submission #strong[\##pid] \ Confidential Draft \ Do NOT Distribute!!]))}
     if authors.len()>0{
       let limit=calc.min(3,authors.len())
       for group in authors.chunks(limit){
@@ -117,5 +122,14 @@
   oni-run-in-headings(slots.body, levels: (3, 4))
   if not blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgment];slots.acknowledgements}
   if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt)}
-  if "appendix" in slots{heading(numbering:none)[Appendix];oni-run-in-headings(slots.appendix, levels: (3, 4))}
+  if slots.at("ai-use",default:none) not in (none,[],[ ]){
+    heading(numbering:none)[AI use]
+    slots.at("ai-use")
+  }
+  if "appendix" in slots{
+    heading(numbering:none)[Appendix]
+    set heading(numbering:"A.1", supplement:[Appendix])
+    counter(heading).update(0)
+    oni-run-in-headings(slots.appendix, levels: (3, 4))
+  }
 }

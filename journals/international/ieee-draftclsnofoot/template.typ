@@ -34,7 +34,7 @@
   set heading(numbering:nums)
   let caps(c)={show regex("[a-z]+"):x=>text(size:.8em,upper(x.text));c}
   let titled(h)=context{
-    if h.numbering!=none{[#nums(..counter(heading).at(h.location())) #h.body]}else{h.body}
+    if h.numbering!=none{[#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]}else{h.body}
   }
   show heading.where(depth:1):h=>block(width:100%,sticky:true,above:18pt,below:12.5pt,{
     set par(first-line-indent:0pt)
@@ -46,11 +46,11 @@
   })
   show heading.where(depth:3):h=>context{
     let n=counter(heading).at(h.location())
-    text(size:12*bp,weight:"regular",style:"italic",[#nums(..n) #h.body: ])
+    text(size:12*bp,weight:"regular",style:"italic",[#if h.numbering!=none {numbering(h.numbering,..n)} #h.body: ])
   }
   show heading.where(depth:4):it=>context{
     let n=counter(heading).at(it.location())
-    [#h(12*bp)#text(size:12*bp,weight:"regular",style:"italic",[#nums(..n) #it.body: ])]
+    [#h(12*bp)#text(size:12*bp,weight:"regular",style:"italic",[#if it.numbering!=none {numbering(it.numbering,..n);h(.3em)}#it.body: ])]
   }
   set math.equation(numbering:"(1)",number-align:end)
   set figure.caption(separator:[. ])
@@ -112,7 +112,23 @@
   if abstracts.len()>0{frontpart([Abstract],abstracts.join(parbreak()),if authors.len()>0{73*bp}else{50*bp})}
   if terms.len()>0{frontpart([Index Terms],terms.join(", ")+".",26*bp)}
   oni-run-in-headings(slots.body,levels:(3,4))
-  if "appendix" in slots{heading(numbering:none)[Appendix];oni-run-in-headings(slots.appendix,levels:(3,4))}
+  if "appendix" in slots {
+    let a=slots.appendix
+    let count=a.fields().at("children",default:(a,)).filter(x=>x.func()==heading and x.depth==1).len()
+    counter(heading).update(0)
+    if count<=1 {
+      heading(numbering:none)[Appendix]
+      set heading(numbering:none)
+      oni-run-in-headings(a,levels:(3,4))
+    } else {
+      let app-num(..n)={
+        let ns=n.pos()
+        if ns.len()==1 {[Appendix #numbering("A",ns.first())]}else{numbering("A.1",..ns)}
+      }
+      set heading(numbering:app-num,supplement:[Appendix])
+      oni-run-in-headings(a,levels:(3,4))
+    }
+  }
   if not blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgment];slots.acknowledgements}
   if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:9*bp,leading:6.7*bp,entry-spacing:0pt)}
 }

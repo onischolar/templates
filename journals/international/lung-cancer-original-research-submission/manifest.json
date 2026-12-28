@@ -1,0 +1,150 @@
+{
+  "id": "lung-cancer-original-research-submission",
+  "name": {
+    "zh": "《肺癌》原创研究投稿论文",
+    "en": "Lung Cancer Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于《肺癌》原创研究投稿论文，含完整核对稿及独立附件导出。",
+    "en": "Lung Cancer Original Research Submission with manuscript and separate file exports."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/lung-cancer-original-research-submission/references.csl",
+  "reference": {
+    "label": "Lung Cancer Instructions for Authors",
+    "url": "https://www.sciencedirect.com/journal/lung-cancer/publish/guide-for-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose submission manuscript, complete copy or separate files. Provide 3–5 highlights using Export mode → Highlights.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "highlights",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "表件核对稿",
+          "en": "Table proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": "Word count of the main manuscript text.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "consent",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "credit",
+    "author-contributions",
+    "data-availability",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "highlights",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "requires": "0.19.0"
+}

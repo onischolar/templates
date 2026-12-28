@@ -15,7 +15,19 @@
   let dept=get("department")
   let program=get("program")
   let college=get("college")
-  let has-body=filled(s("body")) or filled(s("abstract")) or filled(s("abstract_en")) or filled(s("abstract_ar")) or filled(s("bibliography")) or filled(s("appendix"))
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let has-body= (
+    filled(s("body")) or filled(s("abstract")) or filled(s("abstract_en")) or filled(s("abstract_ar")) or filled(s("bibliography")) or filled(s("appendix"))
+    or filled(s("abbreviations"))
+    or filled(s("symbols"))
+    or (not meta.is_blind and (filled(s("biography")) or filled(s("acknowledgements")) or filled(s("funding")) or filled(s("ethics_approval")) or filled(s("publications"))))
+  )
   show:oni-academic-defaults.with(continued:(i,last)=>if i>0{block(width:100%,{align(end,tr([Continued],[تابع]));v(4pt)})},repeat-caption:true)
   set document(title:if filled(title){title}else{tr([Graduate Thesis],[رسالة جامعية])},author:if filled(candidate){(candidate,)}else{()})
   set page(paper:"a4",margin:1in,numbering:"i",number-align:center+bottom,footer-descent:18pt,footer:context align(center,numbering("i",here().page())))
@@ -89,23 +101,23 @@
       v(55pt)
     },bold:true)
     // Keep English then Arabic to match the current university long template.
-    if filled(if ar{s("abstract_en")}else{s("abstract")}) {
+    if filled(if ar{s("abstract_en")}else{merge-primary("abstract_en")}) {
       set text(lang:"en",dir:ltr)
       front([Abstract],{
         let e=if ar{get("title_en")}else{title}
         centered(e,size:14pt)
         centered(candidate,size:14pt)
         set par(first-line-indent:36pt,justify:true)
-        let ab=if ar{s("abstract_en")}else{s("abstract")}
+        let ab=if ar{s("abstract_en")}else{merge-primary("abstract_en")}
         if filled(ab){ab}
       })
     }
-    if filled(if ar{s("abstract")}else{s("abstract_ar")}) {
+    if filled(if ar{merge-primary("abstract_ar")}else{s("abstract_ar")}) {
       set text(lang:"ar",dir:rtl)
       front([ملخص (باللغة العربية)],{
         if filled(get("title_ar")) and not ar{centered(get("title_ar"),size:14pt)}
         set par(first-line-indent:36pt,justify:true)
-        let ab=if ar{s("abstract")}else{s("abstract_ar")}
+        let ab=if ar{merge-primary("abstract_ar")}else{s("abstract_ar")}
         if filled(ab){ab}
       },bold:true)
     }

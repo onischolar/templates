@@ -1,0 +1,87 @@
+{
+  "id": "emac-2027-competitive-paper",
+  "name": {
+    "zh": "欧洲营销学会 EMAC 2027 竞争论文",
+    "en": "EMAC 2027 Competitive Paper"
+  },
+  "description": {
+    "zh": "适用于欧洲营销学会 EMAC 2027 竞争论文匿名投稿及独立摘要。",
+    "en": "For EMAC 2027 competitive papers and the separately exported first-page abstract."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "EMAC 2027 Paper Submission Guidelines",
+    "url": "https://emac2027.org/wp-content/uploads/2026/07/EMAC-2027-Paper-submission-Guidelines.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "named",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "named": {
+          "zh": "完整核对稿",
+          "en": "complete review copy"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        }
+      },
+      "setup": true
+    },
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "投稿分会",
+        "en": "Track"
+      },
+      "description": "Enter the conference track, e.g. Consumer Behaviour.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "contact-details",
+    "data-availability",
+    "author-note"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "contact-details",
+      "data-availability",
+      "author-note"
+    ]
+  },
+  "class": "article"
+}

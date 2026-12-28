@@ -13,7 +13,7 @@
   let names = if named { m("authors", d: ()).map(a => a.at("name", default: "")).filter(has) } else { () }
   let degree = m("degree", d: "Doctor of Philosophy")
   if degree == "Other" { degree = m("other_degree") }
-  let lead = if m("line_spacing", d: "1.5") == "2" { 12pt } else if m("line_spacing") == "1" { 0pt } else { 6pt }
+  let lead = if m("line_spacing", d: "1.5") == "2" { 15.6pt } else if m("line_spacing") == "1" { 1.8pt } else { 8.7pt }
   set document(title: m("title"), author: names)
   set text(font: ("Source Sans Pro",) + latin-sans, size: 12pt, fill: black, lang: "en", region: "GB", top-edge: 1em, bottom-edge: 0pt)
   set page(paper: "a4", margin: (left: 25mm, right: 25mm, top: 25mm, bottom: 25mm), numbering: "1", number-align: center + bottom)

@@ -1,0 +1,93 @@
+{
+  "id": "communication-theory-submission",
+  "name": {
+    "zh": "《传播理论》投稿",
+    "en": "Communication Theory Submission"
+  },
+  "description": {
+    "zh": "适用于《传播理论》匿名论文投稿及具名核对稿。",
+    "en": "For Communication Theory anonymous manuscript submissions and named checking copies."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Communication Theory Author Instructions",
+    "url": "https://academic.oup.com/ct/pages/General_Instructions"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        }
+      },
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": "Short title for running head, e.g. COMMUNICATION RESEARCH."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "notes",
+    "tables",
+    "figures",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "ai-declaration",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "ai-declaration",
+      "biography"
+    ]
+  },
+  "class": "article"
+}

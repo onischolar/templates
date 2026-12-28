@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "clinical-pharmacology-and-therapeutics",
   "reference": {
-    "label": "Clinical Pharmacology & Therapeutics – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "Clinical Pharmacology & Therapeutics – official instructions",
     "url": "https://ascpt.onlinelibrary.wiley.com/page/journal/15326535/guidetoauthors"
   },
   "params": {
@@ -55,7 +55,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "description": {
+        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
+        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -90,6 +93,18 @@
         "zh": "联系电话"
       },
       "description": "Enter the corresponding author’s phone number."
+    },
+    "anonymous_ethics_approval": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理审批",
+        "en": "Anonymous ethics approval"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -129,7 +144,8 @@
       "acknowledgements",
       "author-contributions",
       "funding",
-      "competing-interests"
+      "competing-interests",
+      "ethics-approval"
     ]
   },
   "requires": "0.18.4"

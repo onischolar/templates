@@ -1,6 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("data-availability","data-availability-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
   show: oni-academic-defaults
   let s(k) = slots.at(k,default:[])
   let g(k,d:"") = meta.at(k,default:d)
@@ -10,7 +19,7 @@
   let units = authors.map(affiliations).flatten().dedup()
   let marks(a) = affiliations(a).map(u=>str(units.position(x=>x==u)+1)).join(",")
   let contacts = authors.filter(a=>a.at("corresponding",default:false))
-  set document(title:if has(meta.title){meta.title}else{"Untitled manuscript"},author:authors.map(a=>a.name))
+  set document(title:meta.title,author:authors.map(a=>a.name))
   let sec(k,title) = {
     if has(s(k)) {
       heading(level:1, numbering:none, outlined:false,title)
@@ -18,13 +27,16 @@
     }
   }
   let bib(size:10pt,lead:3pt) = {
-    if has(s("bibliography")) {
+    if has(s("bibliography")) or has(s("bib_manual")) {
       heading(level:1,numbering:none,outlined:false)[References]
-      render-bib(s("bibliography"),size:size,leading:lead,entry-spacing:lead,hanging-indent:1.5em)
+      if has(s("bibliography")) {
+        render-bib(s("bibliography"),size:size,leading:lead,entry-spacing:lead,hanging-indent:1.5em)
+      } else { s("bib_manual") }
     }
   }
 
-  let single=g("column_layout",d:"reprint")=="preprint"
+  let part=g("document_part",d:"preview")
+  let single=part in ("supplement","popular-summary") or g("column_layout",d:"reprint")=="preprint"
   set page(paper:"us-letter",margin:if single{(left:72pt,right:74pt,top:72pt,bottom:57pt)}else{(x:54pt,top:54pt,bottom:54pt)},columns:if single{1}else{2},numbering:"1",number-align:top+right)
   set columns(gutter:14pt)
 
@@ -72,19 +84,54 @@
 
     if not meta.is_blind and has(g("collaboration")){block(width:100%,below:4pt,align(center,g("collaboration")))}
     if has(g("date")){block(width:100%,below:5pt,align(center,[(Dated: #g("date"))]))}
-    if has(s("abstract")){pad(x:if single{25pt}else{30pt},block(above:8pt,below:4pt,s("abstract")))}
+    if has(s("abstract")) {
+      show footnote: f => [(#f.body)]
+      pad(x:if single{25pt}else{30pt},block(above:8pt,below:4pt,s("abstract")))
+    }
     if meta.keywords_list.len()>0{pad(x:if single{25pt}else{30pt},block(text(size:9pt,[Keywords: #meta.keywords_list.join(", ")])))}
   })
-  if single {front} else {if has(meta.title) or authors.len()>0 or has(s("abstract")){place(top,scope:"parent",float:true,clearance:8pt,front)}}
-  slots.body
+  if part == "popular-summary" {
+    if has(meta.title) {block(width:100%, below:10pt, align(center, strong(meta.title)))}
+    sec("popular-summary",[Popular summary])
+  } else if part == "supplement" {
+    if has(meta.title) {
+      block(width:100%, below:10pt, align(center, strong([Supplemental Material: #meta.title])))
+    }
+    if authors.len()>0 {
+      block(width:100%, below:10pt, align(center, authors.map(a=>a.name).join(", ")))
+    }
+    s("supplementary-material")
+  } else {
+    if single {front} else {if has(meta.title) or authors.len()>0 or has(s("abstract")){place(top,scope:"parent",float:true,clearance:8pt,front)}}
+    slots.body
   if not meta.is_blind {sec("acknowledgements",[ACKNOWLEDGMENTS]);sec("funding",[FUNDING]);sec("author-contributions",[AUTHOR CONTRIBUTIONS]);sec("competing-interests",[COMPETING INTERESTS])}
   sec("data-availability",[DATA AVAILABILITY])
+  sec("ai-disclosure",[AI DISCLOSURE])
   if has(s("appendix")){
     counter(heading).update(0)
-    set heading(numbering:"A.1")
-    show heading.where(level:1):set heading(supplement:[Appendix])
-    s("appendix")
+    let ap=s("appendix")
+    let pieces=if ap.has("children"){ap.children}else{(ap,)}
+    let starts=range(pieces.len()).filter(i=>pieces.at(i).func()==heading and pieces.at(i).at("depth",default:1)==1)
+    set heading(numbering:(..ns)=>{
+      let n=ns.pos()
+      if n.len()==1 {[Appendix #numbering("A",n.first()):]}
+      else {numbering("A.1",..n)}
+    },supplement:[Appendix])
+    show heading.where(level:1): h=>{
+      counter(math.equation).update(0)
+      upper(h)
+    }
+    set math.equation(numbering:n=>[(#numbering("A",calc.max(1,counter(heading).get().first()))#n)])
+    if starts.len()==0{heading(level:1,numbering:none)[APPENDIX]}
+    ap
   }
   bib(size:if single{11pt}else{9pt},lead:if single{5pt}else{2pt})
-  sec("supplementary-material",[SUPPLEMENTAL MATERIAL])
+    if part=="preview" {sec("supplementary-material",[SUPPLEMENTAL MATERIAL]); sec("popular-summary",[POPULAR SUMMARY])}
+    if part == "main" and has(s("popular-summary")) {
+      block(width:100%, above:6pt, text(style:"italic", [Popular summary is a separate submission item. Select Document output → Popular summary to export it.]))
+    }
+    if part == "main" and has(s("supplementary-material")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplemental Material: Not included in this submission — export Document output → Supplemental material.]))
+    }
+  }
 }

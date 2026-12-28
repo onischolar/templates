@@ -11,7 +11,13 @@
   let body=seq(slots.body)
   let real=body.any(x=>x!=none and (x.func() in (heading,figure,math.equation,list,enum) or (x.func()==text and x.text.match(regex("\\S"))!=none)))
   let heads=body.any(x=>x!=none and x.func()==heading)
-  let full=real or has("abstract") or has("declaration")
+  let full= (
+    real or has("abstract") or has("declaration")
+    or has("symbols")
+    or has("bibliography")
+    or has("appendix")
+    or (not meta.is_blind and (has("acknowledgements") or has("vita")))
+  )
   let lead=if phd{15.6pt}else{8.7pt}
   let front-margin=if phd{(x:90pt,y:72pt)}else{(x:99.4pt,y:71.4pt)}
   let body-margin=if phd{(x:72pt,y:72pt)}else{front-margin}
@@ -116,11 +122,11 @@
           outline(target:figure.where(kind:image),title:none,indent:0pt)
         }
       }
-      if has("symbols"){
-        context{if phd and (query(figure.where(kind:table)).len()>0 or query(figure.where(kind:image)).len()>0){v(12pt)}else{pagebreak(weak:true)}}
-        front-heading(if phd{[LIST OF ABBREVIATIONS]}else{[List of Abbreviations]})
-        s("symbols")
-      }
+    }
+    if has("symbols"){
+      context{if phd and heads and (query(figure.where(kind:table)).len()>0 or query(figure.where(kind:image)).len()>0){v(12pt)}else{pagebreak(weak:true)}}
+      front-heading(if phd{[LIST OF ABBREVIATIONS]}else{[List of Abbreviations]})
+      s("symbols")
     }
     if real{pagebreak(weak:true)}
   }

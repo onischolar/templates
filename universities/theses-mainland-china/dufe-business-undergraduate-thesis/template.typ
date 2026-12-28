@@ -100,9 +100,9 @@
   }
   let numbered(it)=if it.numbering!=none{
     let vals=counter(heading).at(it.location())
-    [#numbering(hn,..vals)]
+    [#numbering(it.numbering,..vals)]
   }
-  context if m("toc",d:true)!=false and query(heading).any(h=>h.outlined and h.level<=2){
+  context if query(heading).any(h=>h.outlined and h.level<=2){
     mark("toc",[目录])
     ht([目　录])
     show outline.entry:e=>context{
@@ -163,7 +163,43 @@
     show heading:it=>block(width:100%,sticky:true,above:0pt,below:16pt,mid([#metadata(it.location())<dufe-outline-destination>#tx(it.body,z:14pt,f:zh-sans)]))
     heading(l,numbering:none)
   }
-  if has(s("appendix")){section("appendix",[附录]);s("appendix")}
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+  if has(s("appendix")){pagebreak(weak:true);render-appendix(s("appendix"), bare:{section("appendix",[附录])})}
   if has(s("bibliography")){
     section("refs",[主要参考文献])
     let entries=slots.at("bib_entries",default:())

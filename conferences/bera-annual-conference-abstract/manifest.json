@@ -1,0 +1,89 @@
+{
+  "id": "bera-annual-conference-abstract",
+  "name": {
+    "zh": "英国教育研究协会 BERA 年会摘要",
+    "en": "British Educational Research Association (BERA) Conference Abstract"
+  },
+  "description": {
+    "zh": "适用于 BERA 年会个人论文、专题研讨、海报及研讨活动的投稿摘要和参考文献。",
+    "en": "For BERA conference abstracts and references for individual papers, symposia, ePosters and panel sessions."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "BERA Conference 2027 — Abstract submission",
+    "url": "https://www.bera.ac.uk/conference/bera-conference-2027/abstract-submission"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Abstract: up to 750 words, plus up to 250 words for references. The review copy is anonymous. Enable the software’s anonymous review switch ",
+      "setup": true,
+      "default": "abstract",
+      "options": [
+        "abstract",
+        "proof"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "匿名摘要",
+          "en": "Anonymous abstract"
+        },
+        "proof": {
+          "zh": "具名核对稿",
+          "en": "Named checking copy"
+        }
+      }
+    },
+    "session_type": {
+      "type": "string",
+      "label": {
+        "zh": "提案类型",
+        "en": "Submission type"
+      },
+      "description": "Symposium: include a title and paragraph for each of at least three papers.",
+      "setup": true,
+      "default": "paper",
+      "options": [
+        "paper",
+        "symposium"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "单篇摘要",
+          "en": "Individual abstract"
+        },
+        "symposium": {
+          "zh": "专题研讨",
+          "en": "Symposium"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "symposium-papers",
+    "body",
+    "figures",
+    "tables",
+    "ethics",
+    "anonymous-ethics",
+    "ai-declaration",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "ethics"
+    ]
+  },
+  "class": "article"
+}

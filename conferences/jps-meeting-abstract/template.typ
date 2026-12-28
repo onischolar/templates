@@ -8,6 +8,8 @@
   let has(x) = x not in (none, "", [], (), [ ])
   let authors = if meta.is_blind { () } else { meta.authors }
   let local = meta.lang_code != "en"
+  let jp-serif = ("MS Mincho",) + latin-text + cjk-faces.ja.serif
+  let jp-sans = ("MS Gothic",) + latin-text + cjk-faces.ja.sans
   let units(a) = a.at("affiliation_list", default: ()).filter(u => has(u.name))
   let orgs = authors.map(units).flatten().dedup(key: u => u.name)
   let en-authors = authors.filter(a => has(a.at("name_en", default: "")))
@@ -53,7 +55,7 @@
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: (top: 30mm, bottom: 25mm, left: 20mm, right: 20mm), columns: columns-count, numbering: none)
   set columns(gutter: 7mm)
-  set text(font: zh-serif, lang: meta.lang_code, size: 12pt, top-edge: 1em, bottom-edge: 0pt)
+  set text(font: if local {jp-serif} else {latin-serif}, lang: meta.lang_code, size: 12pt, top-edge: 1em, bottom-edge: 0pt)
   set par(leading: 7pt, spacing: 7pt, first-line-indent: (amount: 1em, all: true), justify: true)
   set heading(numbering: "1.1")
   show heading: set text(font: zh-strong, size: 12pt, weight: "bold")
@@ -77,18 +79,18 @@
   let first-page = {
     set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
     if local {
-    if has(meta.title) { centered(16pt, meta.title, bold: true, face: zh-strong, gap: 5pt) }
-    if orgs.len() > 0 { centered(14pt, orgline(), bold: false, gap: 7pt, face: zh-serif) }
-    if authors.len() > 0 { centered(14pt, byline(), bold: true, gap: 4pt, face: zh-serif) }
+    if has(meta.title) { centered(16pt, meta.title, bold: true, face: jp-sans, gap: 5pt) }
+    if orgs.len() > 0 { centered(14pt, orgline(), bold: true, gap: 4pt, face: jp-sans) }
+    if authors.len() > 0 { centered(14pt, byline(), bold: true, gap: 4pt, face: if local {jp-sans} else {latin-serif}) }
     if has(v("title_en")) { centered(12pt, v("title_en"), bold: true, gap: 5pt, face: latin-serif) }
     if en-authors.len() > 0 {
       centered(14pt, emph(orgline(english: true)), bold: true, face: latin-serif, gap: 3pt)
       centered(14pt, byline(english: true), bold: true, face: latin-serif, gap: 11pt)
     }
     } else {
-    if has(meta.title) { centered(16pt, meta.title, bold: true, face: zh-strong, gap: 5pt) }
-    if authors.len() > 0 { centered(14pt, byline(), bold: true, gap: 4pt, face: zh-serif) }
-    if orgs.len() > 0 { centered(14pt, emph(orgline()), bold: true, gap: 11pt, face: latin-serif) }
+    if has(meta.title) { centered(16pt, meta.title, bold: true, face: jp-sans, gap: 5pt) }
+    if orgs.len() > 0 { centered(14pt, emph(orgline()), bold: true, gap: 4pt, face: latin-serif) }
+    if authors.len() > 0 { centered(14pt, byline(), bold: true, gap: 11pt, face: latin-serif) }
     }
   }
   if columns-count == 2 { place(top, scope: "parent", float: true, first-page) } else { first-page }

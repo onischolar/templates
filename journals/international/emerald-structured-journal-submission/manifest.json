@@ -12,8 +12,8 @@
   "category": "journal",
   "lang": "en-US",
   "reference": {
-    "label": "Emerald journal manuscript requirements for structured abstracts, headings and tables",
-    "url": "https://www.emeraldgrouppublishing.com/journal/cc"
+    "label": "Emerald Publishing Author Guidelines",
+    "url": "https://www.emerald.com/journals/author-guidance/1627/emerald-publishing-author-guidelines"
   },
   "citationStyle": "emerald-harvard",
   "params": {
@@ -38,13 +38,13 @@
         "zh": "数据可用性",
         "en": "Data availability"
       },
-      "description": "Data availability statement for the named manuscript, with actual links if applicable"
+      "description": "Data availability statement for the named manuscript, with links if applicable"
     },
     "anonymous_data_availability": {
       "type": "string",
       "label": {
         "zh": "匿名数据可用性声明",
-        "en": "Data availability statement for blind review, with identifying details removed"
+        "en": "Anonymous data availability"
       },
       "description": "Data availability statement for blind review, with identifying details removed"
     },
@@ -53,34 +53,38 @@
       "label": {
         "zh": "结构式摘要：目的",
         "en": "Structured abstract: Purpose"
-      }
+      },
+      "description": "Required structured abstract section; abstract, keywords and classification together should not exceed 250 words."
     },
     "design": {
       "type": "string",
       "label": {
         "zh": "结构式摘要：设计、方法或研究路径",
         "en": "Structured abstract: Design/methodology/approach"
-      }
+      },
+      "description": "Required structured abstract section; abstract, keywords and classification together should not exceed 250 words."
     },
     "findings": {
       "type": "string",
       "label": {
         "zh": "结构式摘要：研究发现",
         "en": "Structured abstract: Findings"
-      }
+      },
+      "description": "Required structured abstract section; abstract, keywords and classification together should not exceed 250 words."
     },
     "originality": {
       "type": "string",
       "label": {
         "zh": "结构式摘要：原创性与价值",
         "en": "Structured abstract: Originality/value"
-      }
+      },
+      "description": "Required structured abstract section; abstract, keywords and classification together should not exceed 250 words."
     },
     "research_implications": {
       "type": "string",
       "label": {
         "zh": "研究局限及启示",
-        "en": "Structured abstract: Research limitations/implications (optional)"
+        "en": "Structured abstract: Research limitations/implications"
       },
       "description": "Structured abstract: Research limitations/implications (optional)"
     },
@@ -88,7 +92,7 @@
       "type": "string",
       "label": {
         "zh": "实践启示",
-        "en": "Structured abstract: Practical implications (optional)"
+        "en": "Structured abstract: Practical implications"
       },
       "description": "Structured abstract: Practical implications (optional)"
     },
@@ -96,7 +100,7 @@
       "type": "string",
       "label": {
         "zh": "社会影响",
-        "en": "Structured abstract: Social implications (optional)"
+        "en": "Structured abstract: Social implications"
       },
       "description": "Structured abstract: Social implications (optional)"
     },
@@ -113,10 +117,57 @@
       ],
       "label": {
         "zh": "稿件类别",
-        "en": "Article classification (according to the target journal)"
+        "en": "Article classification"
       },
       "setup": true,
       "description": "Article classification (according to the target journal)"
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "tables",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "作者资料及致谢",
+          "en": "Author details and acknowledgements"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        }
+      },
+      "description": {
+        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
+        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+      },
+      "setup": true
     }
   },
   "review": {
@@ -131,15 +182,34 @@
       "author-note",
       "author-contact",
       "declaration",
-      "publications"
+      "publications",
+      "author-biography",
+      "contact-details",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "ai-declaration"
     ]
   },
   "slotOrder": [
     "abstract",
     "body",
     "appendix",
-    "acknowledgements",
     "notes",
-    "bibliography"
-  ]
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "acknowledgements",
+    "author-biography",
+    "contact-details",
+    "conflicts",
+    "ethics",
+    "anonymous-ethics",
+    "consent-participate",
+    "anonymous-consent",
+    "ai-declaration",
+    "anonymous-ai-declaration"
+  ],
+  "requires": "0.19.0"
 }

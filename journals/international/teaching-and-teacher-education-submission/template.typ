@@ -7,7 +7,7 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover")
+  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -17,8 +17,14 @@
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading: set par(first-line-indent:0pt, justify:false,leading:10pt)
-  show heading: set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:1):set par(first-line-indent:0pt, justify:false,leading:10pt)
+  show heading.where(level:2):set par(first-line-indent:0pt, justify:false,leading:10pt)
+  show heading.where(level:3):set par(first-line-indent:0pt, justify:false,leading:10pt)
+  show heading.where(level:6):set par(first-line-indent:0pt, justify:false,leading:10pt)
+  show heading.where(level:1):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:2):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:3):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:6):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
   show heading: set text(size:12pt,weight:"bold")
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:8pt)
@@ -58,6 +64,13 @@
     section("Contact details","contact-details")
     section("Author note","author-note")
   }
+  let ai-statement()={
+    let declarations=("ai-declaration","ai-declaration-blind").map(s).filter(x=>x not in (none,"",[],[ ])).dedup()
+    if declarations.len()>0{
+      heading(numbering:none)[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process]
+      for d in declarations{d;parbreak()}
+    }
+  }
   let refs() = {
     if available("bibliography") or available("bib_manual") {
       pagebreak(weak:true)
@@ -82,7 +95,7 @@
     section("Declaration of conflicting interest","conflicts")
     section("Funding","funding")
     section("Data availability","data-availability")
-    section("AI use statement","ai-declaration")
+    
   }
   let suppl() = {
     first-title(t:[Supplementary material])
@@ -106,7 +119,7 @@
   let appendix() = {if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}}
 
   if mode=="title" {first-title(); if named {ident();private()}}
-  else if mode=="supplement" {suppl()}
+  else if mode=="supplement" {suppl();if available("supplement") or available("appendix"){refs()}}
   else if mode=="highlights" {first-title(t:[Highlights]);first-title();s("highlights")}
   else if mode=="graphical-abstract" {first-title(t:[Graphical abstract]);first-title();s("graphical-abstract")}
   else if mode=="cover" {first-title(t:[Cover letter]);first-title();if named{ident()};section("APA style confirmation","apa-confirmation");s("cover-letter")}
@@ -116,10 +129,18 @@
     abstract()
     if available("body") and available("abstract"){pagebreak(weak:true);first-title()}
       flow(s("body"),levels:(4,5))
-    if not named {section("Declaration of generative AI use","ai-declaration-blind");section("Data availability","data-availability-blind")}else{section("Anonymous AI disclosure","ai-declaration-blind");section("Anonymous data availability","data-availability-blind")}
+    if not named{section("Data availability","data-availability-blind")}else{section("Anonymous data availability","data-availability-blind")}
     if named{private()}
+    ai-statement()
     refs()
     appendix()
     if mode=="review-copy" {section("Supplementary material","supplement");section("Highlights","highlights");section("Graphical abstract","graphical-abstract");section("Cover letter","cover-letter");section("Apa confirmation","apa-confirmation")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
   }
 }

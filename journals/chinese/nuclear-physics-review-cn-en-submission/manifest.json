@@ -96,7 +96,7 @@
         "zh": "基金项目",
         "en": "Funding"
       },
-      "description": "填写中文基金名称及真实项目编号。"
+      "description": "填写中文基金名称及项目编号。"
     },
     "funding_en": {
       "type": "string",
@@ -145,6 +145,30 @@
         "en": "Data availability in English"
       },
       "description": "Enter repository, access conditions, link and identifier."
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据声明",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "匿名稿的数据来源和获取条件，不含作者识别信息。",
+        "en": "Data access and availability without author-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_data_availability_en": {
+      "type": "string",
+      "label": {
+        "zh": "匿名英文数据声明",
+        "en": "Anonymous data availability (English)"
+      },
+      "description": {
+        "zh": "匿名稿的数据来源和获取条件，不含作者识别信息。",
+        "en": "Data access and availability without author-identifying details."
+      },
+      "default": ""
     }
   },
   "review": {
@@ -155,7 +179,9 @@
       "funding_en",
       "author_bio",
       "author_bio_en",
-      "correspondence"
+      "correspondence",
+      "data_availability",
+      "data_availability_en"
     ],
     "privateSlots": [
       "acknowledgements"

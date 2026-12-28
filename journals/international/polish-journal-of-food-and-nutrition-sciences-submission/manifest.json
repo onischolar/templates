@@ -1,0 +1,96 @@
+{
+  "id": "polish-journal-of-food-and-nutrition-sciences-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/polish-journal-of-food-and-nutrition-sciences-submission/pjfns.csl",
+  "name": {
+    "zh": "《波兰食品与营养科学杂志》投稿论文",
+    "en": "Polish Journal of Food and Nutrition Sciences — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《波兰食品与营养科学杂志》研究论文与综述，含独立表格及完整稿导出。",
+    "en": "For research articles and reviews submitted to the Polish Journal of Food and Nutrition Sciences, with separate tables and complete manuscript exports."
+  },
+  "reference": {
+    "label": "Polish Journal of Food and Nutrition Sciences — Instructions for Authors",
+    "url": "https://journal.pan.olsztyn.pl/Instructions-for-Authors,1525.html"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Manuscript: figures and tables submitted separately. Complete: view all content.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "tables",
+        "complete"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Short title, maximum 50 characters.",
+      "setup": false
+    },
+    "postal": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Corresponding author’s full postal address.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "postal"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "ai-declaration"
+    ]
+  }
+}

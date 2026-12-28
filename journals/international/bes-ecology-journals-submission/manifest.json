@@ -5,15 +5,15 @@
     "en": "British Ecological Society Journals Submission Manuscript"
   },
   "description": {
-    "zh": "适用于 Functional Ecology and Methods in Ecology and Evolution (anonymous initial research manuscripts) 的学术研究投稿。",
-    "en": "Research submission manuscript for Functional Ecology and Methods in Ecology and Evolution (anonymous initial research manuscripts)."
+    "zh": "适用于英国生态学会采用双匿名评审与独立题名页的生态学、生态学方法研究期刊投稿。",
+    "en": "For British Ecological Society research journals using double-anonymous manuscripts with separate title pages."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-GB",
   "citationStyle": "apa",
   "reference": {
-    "label": "Functional Ecology initial/revision author guidelines and BES peer-review policy (accessed 2026-12-27)",
+    "label": "Functional Ecology initial/revision author guidelines and BES peer-review policy",
     "url": "https://besjournals.onlinelibrary.wiley.com/hub/journal/13652435/author-guidelines"
   },
   "params": {
@@ -41,14 +41,19 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Review copy includes all sections. Select manuscript or separate files for individual exports.",
+      "description": {
+        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
+        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
         "review-copy",
         "manuscript",
         "title-page",
-        "supplement"
+        "supplement",
+        "figures-file",
+        "tables-file"
       ],
       "optionLabels": {
         "review-copy": {
@@ -56,8 +61,8 @@
           "en": "Complete review copy"
         },
         "manuscript": {
-          "zh": "匿名正文",
-          "en": "Anonymous manuscript"
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         },
         "title-page": {
           "zh": "独立题名页",
@@ -66,16 +71,60 @@
         "supplement": {
           "zh": "补充材料",
           "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "tables-file": {
+          "en": "Separate tables",
+          "zh": "独立表格"
         }
       }
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "en": "Journal",
+        "zh": "期刊"
+      },
+      "options": [
+        "standard",
+        "ecology",
+        "animal",
+        "methods"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Functional Ecology",
+          "zh": "Functional Ecology"
+        },
+        "ecology": {
+          "en": "Journal of Ecology",
+          "zh": "Journal of Ecology"
+        },
+        "animal": {
+          "en": "Journal of Animal Ecology",
+          "zh": "Journal of Animal Ecology"
+        },
+        "methods": {
+          "en": "Methods in Ecology and Evolution",
+          "zh": "Methods in Ecology and Evolution"
+        }
+      },
+      "default": "standard",
+      "setup": true,
+      "description": "Journal of Ecology: final Synthesis point; Animal Ecology: sorted keywords; Methods: translated abstract on separate title page."
     }
   },
   "slotOrder": [
     "correspondence",
     "acknowledgements",
     "author-contributions",
+    "inclusion-statement",
     "data-availability",
     "data-sources",
+    "data-sources-list",
     "competing-interests",
     "funding",
     "abstract",
@@ -83,6 +132,8 @@
     "abstract-point-2",
     "abstract-point-3",
     "abstract-point-4",
+    "abstract-translated",
+    "abstract-zh",
     "data-code-review",
     "introduction",
     "methods",
@@ -108,7 +159,8 @@
       "data-availability",
       "data-sources",
       "competing-interests",
-      "funding"
+      "funding",
+      "inclusion-statement"
     ]
   }
 }

@@ -1,0 +1,73 @@
+{
+  "id": "ieee-coolchips-extended-abstract",
+  "name": {
+    "zh": "IEEE COOL Chips 会议扩展摘要",
+    "en": "IEEE COOL Chips Extended Abstract"
+  },
+  "description": {
+    "zh": "适用于 IEEE COOL Chips 会议最多3页的单栏扩展摘要，不含常规双栏全文稿。",
+    "en": "Single-column extended abstract of up to three pages for IEEE COOL Chips; full papers use IEEE conference format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "COOL Chips 30 Call for Contributions and official Extended Abstract template",
+    "url": "https://www.coolchips.org/2027/call-for-contributions/"
+  },
+  "params": {
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      },
+      "options": [
+        "a4",
+        "letter"
+      ],
+      "default": "a4",
+      "optionLabels": {
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        },
+        "letter": {
+          "en": "US Letter",
+          "zh": "美国信纸"
+        }
+      },
+      "description": "Use Figures and Tables sections for the final illustration page; keep text and references within two pages.",
+      "setup": true
+    },
+    "presenter_contact": {
+      "type": "string",
+      "label": {
+        "en": "Presenter contact",
+        "zh": "报告人联系信息"
+      },
+      "description": "Presenter’s name, job title, postal address, telephone, fax and email."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter_contact"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details"
+    ]
+  }
+}

@@ -19,7 +19,7 @@
   let date=g("date")
   let family=if g("font",default:"serif")=="sans" {("Arial",)+latin-sans}else{latin-serif}
   let sz=if g("font",default:"serif")=="sans" {10pt}else{11pt}
-  let lead=if g("spacing",default:"1.5")=="1.5" {sz/2}else{0pt}
+  let lead=if g("spacing",default:"1.5")=="1.5" {sz*.725}else{sz*.15}
   let note=sz - 1pt
   let cent(x)=block(width:100%,align(center,x))
   let next()=pagebreak(weak:true)
@@ -199,7 +199,7 @@
       if g("funding")!="" {v(12pt);g("funding")}
     })
   }else if named and g("funding")!="" {front(tr([Financiamento],[Funding]),g("funding"))}
-  front(tr([Declaração de utilização de inteligência artificial generativa],[Declaration on the use of generative artificial intelligence]),{
+  if g("ai_used",default:"unset")!="unset" or has("ai-disclosure") {front(tr([Declaração de utilização de inteligência artificial generativa],[Declaration on the use of generative artificial intelligence]),{
     let ai=g("ai_used",default:"unset")
     if ai=="no" {
       tr([Não foram utilizadas ferramentas de inteligência artificial generativa neste trabalho.],[No generative artificial intelligence tools were used in this work.])
@@ -209,10 +209,8 @@
       if has("ai-disclosure") {s("ai-disclosure")}else if g("ai_details")!="" {g("ai_details")}
       parbreak()
       tr([A autoria, a validação dos conteúdos e a responsabilidade pelo trabalho permanecem inteiramente com o autor, em conformidade com as normas institucionais de integridade académica.],[Authorship, validation of the content and responsibility for the work remain with the author, in compliance with the institutional academic integrity standards.])
-    }else if has("ai-disclosure") {s("ai-disclosure")}else {
-      text(style:"italic",tr([Declaração por completar pelo autor.],[Declaration to be completed by the author.]))
-    }
-  })
+    }else if has("ai-disclosure") {s("ai-disclosure")}
+  })}
   let summary(k,english,kws)=if has(k) {
     front(if english {[Abstract]}else{[Resumo]},{
       text(lang:if english {"en"}else{"pt"},region:if english {"GB"}else{"PT"},s(k))
@@ -226,7 +224,7 @@
     summary("abstract-pt",false,g("keywords_pt"))
     summary("abstract",true,meta.keywords)
   }else{
-    summary("abstract",false,meta.keywords)
+    summary(if has("abstract"){"abstract"}else{"abstract-pt"},false,meta.keywords)
     summary("abstract-en",true,g("keywords_en"))
   }
   context if query(heading.where(outlined:true)).len()>0 {

@@ -5,9 +5,9 @@
  let g(k)=meta.at(k,default:"")
  let s(k)=slots.at(k,default:none)
  let ok(v)=v not in (none,"",[])
- let mode=g("output")
- let signed=not meta.is_blind and mode!="manuscript"
- let main=meta.is_blind or mode!="title-page"
+ let mode = g("output")
+ let signed = not meta.is_blind
+ let main=mode!="title-page"
  let people=if signed{meta.authors}else{()}
  let unit(a)=if ok(a.at("name_en",default:"")){a.name_en}else{a.name}
  let units=people.map(a=>a.affiliation_list.map(unit)).flatten().filter(ok).dedup()
@@ -35,7 +35,7 @@
   row(strong(upper(meta.title)),a:center,below:10pt,sticky:true)
  }
  let entries=(("funding",[Funding:]),("conflicts",[Competing interest:]),("ethics",[Ethics approval:]))
- let signed-page=signed and (not main or people.len()>0 or ok(g("correspondence_email")) or ok(ca) or entries.any(it=>ok(g(it.first()))) or ok(s("acknowledgements")))
+ let signed-page=mode!="manuscript" and (not main or people.len()>0 or ok(g("correspondence_email")) or ok(ca) or entries.any(it=>ok(g(it.first()))) or ok(s("acknowledgements")))
  let side(caps,details)={
   row(strong(caps),n:7pt,above:4pt,below:1pt,sticky:true)
   row(details,n:7pt,below:2pt)
@@ -64,6 +64,7 @@
  if signed-page and main{pagebreak(weak:true)}
  if main{
   title()
+  if signed and mode=="manuscript" and people.len()>0{row(people.map(a=>auth(a)).join([, ],last:[ & ]),n:9pt,a:center,below:6pt,sticky:true);for (n,x) in units.enumerate(){afil(n,x)}}
   let left-col={
    if meta.keywords_list.len()>0{side([Keywords:],meta.keywords_list.join(", "))}
    if ok(g("anonymous_ethics")){side([Ethics approval:],g("anonymous_ethics"))}

@@ -64,7 +64,7 @@
   }
   set heading(numbering:section)
   show heading:h=>context{
-    let n=if h.numbering==none{[]}else{section(..counter(heading).at(h.location()))}
+    let n=if h.numbering==none{[]}else{numbering(h.numbering,..counter(heading).at(h.location()))}
     block(width:100%,sticky:true,above:if h.level==1{pitch}else{lead},below:lead,{
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
       pad(left:2em,text(font:if h.level<=2{zh-sans}else{zh-serif},
@@ -125,7 +125,16 @@
   show table.cell:c=>if has-note(c.body){render-endnotes(c.body)}else{c}
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   render-endnotes(s("body"))
-  if has("appendix"){parbreak();render-endnotes(s("appendix"))}
+  if has("appendix"){
+    block(width:100%,above:pitch,below:pitch,{
+      set text(font:zh-serif,size:9pt)
+      set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
+      let lang = str(meta.at("lang",default:"zh-CN"))
+      if lang in ("zh-TW","zh-HK","zh-Hant") { [本刊不設附錄。附錄內容仍保存在原稿件中，請將投稿所需材料移入正文。] }
+      else if lang.starts-with("zh") { [本刊不设附录。附录内容仍保存在原稿件中，请将投稿所需材料移入正文。] }
+      else { [This journal does not accept appendices. The appendix remains in your manuscript; move any material needed for submission into the main text.] }
+    })
+  }
   context{
     let notes=query(<ietr-endnote>)
     if notes.len()>0{

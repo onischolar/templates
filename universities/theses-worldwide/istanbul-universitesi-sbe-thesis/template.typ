@@ -229,6 +229,7 @@
       a
     }
   }
+  if not doctoral and named and has("biography"){block(width:100%,above:6pt,below:6pt,[Öz geçmiş bölümü doktora tezi biçiminde yer alır. Uygunsa doktora derecesini seçin.])}
   if doctoral and named and has("biography") {
     next()
     align(center,plain([ÖZGEÇMİŞ]))

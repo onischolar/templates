@@ -77,7 +77,7 @@
     }
     br()
   }
-  context if m("toc",d:true)!=false and query(heading).any(h=>h.outlined and h.level<=3){
+  context if query(heading).any(h=>h.outlined and h.level<=3){
     sect([目　录])
     {
       show outline.entry:r=>context{

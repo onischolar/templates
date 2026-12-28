@@ -1,0 +1,69 @@
+{
+  "id": "ieee-emcsipi-symposium-paper",
+  "name": {
+    "zh": "IEEE 电磁兼容、信号与电源完整性研讨会论文",
+    "en": "IEEE EMC+SIPI Symposium Paper"
+  },
+  "description": {
+    "zh": "适用于 IEEE 电磁兼容、信号与电源完整性国际研讨会的完整论文及一页评审摘要论文。",
+    "en": "Traditional and one-page Abstract-Reviewed Papers for the IEEE International Symposium on Electromagnetic Compatibility, Signal & Power Integrity."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "2027 EMC+SIPI Call for Submissions and Paper Templates",
+    "url": "https://2027.emcsipi.org/programs/call-for-submissions/"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "params": {
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Paper type"
+      },
+      "options": [
+        "traditional",
+        "abstract-reviewed"
+      ],
+      "optionLabels": {
+        "traditional": {
+          "zh": "完整论文",
+          "en": "Traditional paper"
+        },
+        "abstract-reviewed": {
+          "zh": "评审摘要论文",
+          "en": "Abstract-reviewed paper"
+        }
+      },
+      "default": "traditional",
+      "setup": true,
+      "description": "Traditional papers use the A4 conference format; abstract-reviewed papers are approximately one page."
+    },
+    "copyright_notice": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright notice"
+      },
+      "description": "Enter the assigned publication copyright line for the traditional paper."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "ai-use",
+    "take-home-messages",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateFields": []
+  }
+}

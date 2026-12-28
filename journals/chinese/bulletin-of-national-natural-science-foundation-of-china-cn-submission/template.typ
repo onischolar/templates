@@ -22,13 +22,13 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:(x:19.05mm,top:17.5mm,bottom:20mm))
   set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:5.25pt,spacing:5.25pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:7.6pt,spacing:7.6pt,justify:true)
   set footnote.entry(separator:line(length:25%,stroke:.5pt),clearance:6pt,gap:3pt,indent:0pt)
   show footnote.entry:set text(font:zh-serif,size:9pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:true)
+  show footnote.entry:set par(first-line-indent:0pt,leading:6.5pt,spacing:6.5pt,justify:true)
   let row(c,size:10.5pt,font:zh-serif,weight:"regular",style:"normal",where:left,above:0pt,below:0pt,sticky:false)=block(width:100%,above:above,below:below,sticky:sticky,{
     set text(font:font,size:size,weight:weight,style:style,top-edge:size,bottom-edge:0pt)
-    set par(first-line-indent:0pt,leading:size/2,spacing:size/2,justify:where==left)
+    set par(first-line-indent:0pt,leading:size*.725,spacing:size*.725,justify:where==left)
     align(where,c)
   })
   let dates=()
@@ -78,26 +78,59 @@
   show figure.where(kind:table):set figure.caption(position:top)
   set figure.caption(separator:h(.5em))
   show figure.caption:set text(font:zh-serif,size:10.5pt,weight:"bold")
-  show figure.caption:set par(first-line-indent:0pt,leading:5.25pt,justify:false)
+  show figure.caption:set par(first-line-indent:0pt,leading:7.6pt,justify:false)
   show figure.caption:set align(center)
   show figure:set block(above:5.25pt,below:5.25pt)
   set table(align:left+top)
   show table.cell:set text(font:zh-serif,size:10.5pt)
-  show table.cell:set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt,justify:false)
+  show table.cell:set par(first-line-indent:0pt,leading:7.6pt,spacing:7.6pt,justify:false)
   show table.header:set text(weight:"bold")
   set math.equation(numbering:"（1）",supplement:[式],number-align:right)
   if has(body) {body}
-  if has(s("appendix")) {
-    row([附录],weight:"bold",above:5.25pt,below:5.25pt,sticky:true)
-    s("appendix")
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
   }
+  if has(s("appendix")) {render-appendix(s("appendix"), bare:{row([附录],weight:"bold",above:5.25pt,below:5.25pt,sticky:true)})}
   if signed and has(s("acknowledgements")) {row([#strong[致谢]　#s("acknowledgements")],above:5.25pt)}
   let manual=s("bib_manual")
   let refs=s("bibliography")
   if has(refs) {
     row([参 考 文 献],size:12pt,weight:"bold",where:center,above:7pt,below:5.25pt,sticky:true)
     set par(justify:false)
-    render-bib(refs,size:9pt,leading:4.5pt,entry-spacing:4.5pt)
+    render-bib(refs,size:9pt,leading:6.5pt,entry-spacing:6.5pt)
   }
   if has(m("title_en")) {row(m("title_en"),font:latin-serif,size:14pt,weight:"bold",where:center,above:10.5pt,below:5.25pt,sticky:true)}
   if authors.any(oni-a => oni-a.at("name_en", default: "") not in (none, "")) {row(people(en:true),font:latin-serif,where:center,sticky:true,below:5.25pt)}

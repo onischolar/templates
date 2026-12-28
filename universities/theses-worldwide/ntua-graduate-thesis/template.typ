@@ -117,8 +117,15 @@
     if not meta.is_blind and contents(part("acknowledgements")){
       title-part(if en{[Acknowledgements]}else{[謝誌]},part("acknowledgements"))
     }
-    let abzh=if en{part("abstract-zh")}else{part("abstract")}
-    let aben=if en{part("abstract")}else{part("abstract-en")}
+    let merge-primary(k) = {
+    let a = part("abstract")
+    let b = part(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let abzh=if en{part("abstract-zh")}else{merge-primary("abstract-zh")}
+    let aben=if en{merge-primary("abstract-en")}else{part("abstract-en")}
     if contents(abzh){
       title-part([摘要],{
         abzh

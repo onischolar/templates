@@ -1,0 +1,140 @@
+{
+  "id": "annals-of-agricultural-and-environmental-medicine-original-article-submission",
+  "name": {
+    "zh": "《农业与环境医学年刊》原创论文投稿",
+    "en": "Annals of Agricultural and Environmental Medicine Original Article Submission"
+  },
+  "description": {
+    "zh": "《农业与环境医学年刊》原创论文投稿，含投稿正文及所需分件。",
+    "en": "Annals of Agricultural and Environmental Medicine Original Article Submission with submission components."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-agricultural-and-environmental-medicine-original-article-submission/references.csl",
+  "reference": {
+    "label": "Annals of Agricultural and Environmental Medicine Author Guidelines",
+    "url": "https://www.aaem.pl/Instructions-for-Authors,532.html"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the manuscript or separate file. The anonymity switch controls author identity.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "references",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "references": {
+          "zh": "独立参考文献",
+          "en": "Separate references"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address of the corresponding author.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "ai-methods",
+    "ai-disclosure",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "cover-letter",
+      "consent-publication"
+    ]
+  },
+  "requires": "0.19.0"
+}

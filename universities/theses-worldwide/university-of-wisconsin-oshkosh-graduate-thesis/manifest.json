@@ -1,0 +1,195 @@
+{
+  "id": "university-of-wisconsin-oshkosh-graduate-thesis",
+  "name": {
+    "zh": "威斯康星大学奥什科什分校学位论文",
+    "en": "University of Wisconsin Oshkosh Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于威斯康星大学奥什科什分校硕士与博士学位论文，包含统一摘要和签字页。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations of the University of Wisconsin Oshkosh, including the standard abstract and signature page. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Manuscript Preparation and Formatting (August 2023 templates)",
+    "url": "https://www.uwosh.edu/gradschool/current-students/manuscript-formatting/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Department or school name.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names and departments, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Name of the bibliography section for your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "description": "Thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "signature_page": {
+      "type": "string",
+      "label": {
+        "zh": "签字页",
+        "en": "Signature page"
+      },
+      "description": "Keep the approval form with the title page or submit it separately.",
+      "setup": true,
+      "default": "included",
+      "options": [
+        "included",
+        "separate"
+      ],
+      "optionLabels": {
+        "included": {
+          "zh": "随文签字页",
+          "en": "Included signature page"
+        },
+        "separate": {
+          "zh": "另交签字页",
+          "en": "Separate signature page"
+        }
+      }
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "装订类型",
+        "en": "Binding mode"
+      },
+      "description": "Choose bound copy for the library binding margins.",
+      "setup": false,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "binding"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子稿",
+          "en": "Electronic PDF"
+        },
+        "binding": {
+          "zh": "装订稿",
+          "en": "Binding copy"
+        }
+      }
+    },
+    "chapter_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Chapter numbering"
+      },
+      "description": "Chapter numbers are optional in the graduate school example.",
+      "setup": false,
+      "default": "numbered",
+      "options": [
+        "numbered",
+        "plain"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "罗马数字",
+          "en": "Roman chapter numbers"
+        },
+        "plain": {
+          "zh": "不编号",
+          "en": "Unnumbered chapters"
+        }
+      }
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Dean of Graduate Studies"
+      },
+      "description": "Name on the approval form.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography"
+  ]
+}

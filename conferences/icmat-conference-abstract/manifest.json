@@ -1,0 +1,115 @@
+{
+  "id": "icmat-conference-abstract",
+  "name": {
+    "zh": "先进技术材料国际会议（ICMAT）摘要",
+    "en": "International Conference on Materials for Advanced Technologies (ICMAT) Abstract"
+  },
+  "description": {
+    "zh": "适用于新加坡材料研究学会 ICMAT 会议摘要。",
+    "en": "ICMAT conference abstract for the Materials Research Society of Singapore."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/icmat-conference-abstract/citation.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "ICMAT 2027 official AbstractTemplate vFinal",
+    "url": "https://icmat2027.mrs.org.sg/call-for-abstract/"
+  },
+  "params": {
+    "symposium": {
+      "type": "string",
+      "label": {
+        "en": "Symposium",
+        "zh": "专题名称"
+      },
+      "description": "Official symposium code and name, for example A1 Nanoscale Characterisation.",
+      "setup": true
+    },
+    "abstract_reference": {
+      "type": "string",
+      "label": {
+        "en": "Abstract reference",
+        "zh": "摘要编号"
+      },
+      "description": "Reference identifier assigned by the conference."
+    },
+    "presentation_type": {
+      "type": "string",
+      "label": {
+        "en": "Presentation preference",
+        "zh": "报告形式"
+      },
+      "options": [
+        "Oral",
+        "Poster"
+      ],
+      "default": "Oral",
+      "optionLabels": {
+        "Oral": {
+          "en": "Oral",
+          "zh": "口头报告"
+        },
+        "Poster": {
+          "en": "Poster",
+          "zh": "海报"
+        }
+      }
+    },
+    "presenter_name": {
+      "type": "string",
+      "label": {
+        "en": "Presenting author",
+        "zh": "报告人"
+      },
+      "description": "Enter the presenting author’s name exactly as in the author list."
+    },
+    "presenter_contact": {
+      "type": "string",
+      "label": {
+        "en": "Presenter contact",
+        "zh": "报告人联系方式"
+      },
+      "description": "Name, telephone and email."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "字数"
+      },
+      "description": "Abstract body word count, up to 350."
+    },
+    "conference_edition": {
+      "type": "string",
+      "label": {
+        "en": "Conference edition",
+        "zh": "会议届次"
+      },
+      "description": "Ordinal edition, e.g. 13th."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "contact-details"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter_contact",
+      "funding",
+      "presenter_name"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-biographies"
+    ]
+  }
+}

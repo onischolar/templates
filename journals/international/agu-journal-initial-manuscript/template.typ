@@ -24,7 +24,7 @@
      })
   set text(font:source-font,size:10pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:23.9pt,leading:2pt,spacing:2pt,justify:true)
-  set par.line(numbering:n=>text(font:latin-sans,size:5pt,str(n)),number-margin:left,
+  set par.line(numbering:if meta.at("line_numbers",default:true){n=>text(font:latin-sans,size:5pt,str(n))}else{none},number-margin:left,
     number-clearance:21.9pt,number-align:right,numbering-scope:"document")
   let front(b,size,spacing,bold:false,alignment:center)=block(width:100%,above:spacing,below:0pt,{
     set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
@@ -93,7 +93,21 @@
   }
   if "appendix" in slots{
     counter(heading).update(0)
-    set heading(numbering:"A.1")
-    slots.appendix
+    set heading(numbering:"A.1", supplement: [Appendix])
+    let appendix-number(n) = numbering("A1", calc.max(1, counter(heading).get().first()), n)
+    show figure.where(kind:image):set figure(numbering:appendix-number)
+    show figure.where(kind:table):set figure(numbering:appendix-number)
+    set math.equation(numbering:n=>[(#appendix-number(n))])
+    let reset-objects() = {
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    let nodes = slots.appendix.fields().at("children", default:(slots.appendix,))
+    reset-objects()
+    for node in nodes {
+      if node.func()==heading and node.depth==1 {reset-objects()}
+      node
+    }
   }
 }

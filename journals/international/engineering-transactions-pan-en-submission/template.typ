@@ -35,8 +35,13 @@
    for a in authors{
      let m=a.at("email",default:"")
      let o=a.at("orcid",default:"")
-     if ok(m) or ok(o){
-       B([#a.name#if a.at("corresponding",default:false){[ (corresponding author)]}#if ok(m){[: #mail(m)]}#if ok(o){[; ORCID: #orcid(o)]}],below:15.6pt)
+     let address=a.at("address",default:"")
+     let details=()
+     if ok(address) and not units(a).any(u=>address in (u.name,u.at("name_en",default:""))){details.push([Address: #address])}
+     if ok(m){details.push([Email: #mail(m)])}
+     if ok(o){details.push([ORCID: #orcid(o)])}
+     if details.len()>0{
+       B([#a.name#if a.at("corresponding",default:false){[ (corresponding author)]}: #details.join([; ])],below:15.6pt)
      }
    }
  }

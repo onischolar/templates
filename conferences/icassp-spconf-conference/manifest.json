@@ -1,29 +1,31 @@
 {
   "id": "icassp-spconf-conference",
   "name": {
-    "zh": "IEEE ICASSP / ISBI / IGARSS 会议论文",
-    "en": "IEEE ICASSP / ISBI / IGARSS Conference Manuscript"
+    "zh": "IEEE ICASSP / ICIP / ISBI / IGARSS 会议论文",
+    "en": "IEEE ICASSP / ICIP / ISBI / IGARSS Conference Manuscript"
   },
   "description": {
-    "zh": "适用于 ICASSP、ISBI 与 IGARSS 官方 Word 双栏稿，并含 ISBI 一页摘要与 IGARSS 单栏摘要；IGARSS 官方 LaTeX 全文可用通用 IEEEtran。",
-    "en": "For ICASSP, ISBI and IGARSS Word-style papers and the ISBI one-page/IGARSS single-column abstracts; use generic IEEEtran for the IGARSS LaTeX full-paper layout."
+    "zh": "适用于仍采用旧 SPConf 版式的 ICASSP、ISBI、IGARSS 以及 ICIP 2026 及以前会议论文，含 ISBI 一页摘要与 IGARSS 单栏摘要。",
+    "en": "For ICASSP, ISBI, IGARSS and ICIP through 2026 using the legacy SPConf format, including ISBI one-page and IGARSS single-column abstracts."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "ieee",
   "reference": {
-    "label": "IEEE ICASSP 2027 official paper kit; ISBI 2027 official full/abstract templates linked 31 July 2024; IGARSS 2027 paper kit",
-    "url": "https://cmsworkshops.com/ICASSP2027/TempDev/papers/paper_kit.php"
+    "label": "ICASSP 2027 Paper Kit (SPConf), ISBI and ICIP legacy samples",
+    "url": "https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php"
   },
   "slotOrder": [
     "abstract",
     "body",
     "appendix",
     "ethical-compliance",
+    "anonymous-ethical-compliance",
     "funding",
     "acknowledgements",
     "competing-interests",
+    "ai-use",
     "bibliography"
   ],
   "params": {
@@ -31,10 +33,10 @@
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "用 A4 纸",
-        "en": "Use A4 paper instead of US Letter"
+        "zh": "A4纸张",
+        "en": "A4 paper"
       },
-      "description": "Enter Use A4 paper instead of US Letter."
+      "description": "Enable only when A4 is permitted by the conference; ICIP uses Letter."
     },
     "wide_figures": {
       "type": "boolean",
@@ -50,13 +52,14 @@
         "zh": "会议稿件",
         "en": "Conference manuscript"
       },
-      "description": "Select the conference and full/abstract paper; use manuscript settings for anonymity.",
+      "description": "Choose conference and paper type. ICIP 2026 or earlier uses legacy SPConf; ICIP 2027 uses the new SPS card.",
       "options": [
         "icassp",
         "isbi",
         "isbi-abstract",
         "igarss",
-        "igarss-abstract"
+        "igarss-abstract",
+        "icip"
       ],
       "optionLabels": {
         "icassp": {
@@ -78,6 +81,10 @@
         "igarss-abstract": {
           "zh": "IGARSS Word 摘要",
           "en": "IGARSS Word abstract"
+        },
+        "icip": {
+          "en": "ICIP (2026 and earlier)",
+          "zh": "ICIP（2026及以前）"
         }
       },
       "default": "icassp",
@@ -88,7 +95,9 @@
     "privateSlots": [
       "acknowledgements",
       "funding",
-      "author-contact"
+      "author-contact",
+      "ethical-compliance",
+      "competing-interests"
     ]
   }
 }

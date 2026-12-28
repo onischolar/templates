@@ -1,0 +1,68 @@
+{
+  "id": "american-psychiatric-association-annual-meeting-research-poster-abstract",
+  "name": {
+    "zh": "美国精神医学学会 APA 年会研究海报摘要",
+    "en": "American Psychiatric Association (APA) Annual Meeting Research Poster Abstract"
+  },
+  "description": {
+    "zh": "适用于美国精神医学学会年会研究海报摘要。题名≤150字符、正文≤3000字符（均含空格），最多5位作者；正文不含引文或图表，另填至少3条支持文献。",
+    "en": "Research poster abstract for the American Psychiatric Association Annual Meeting. Title ≤150 and body ≤3,000 characters including spaces; up to five authors. No citations or graphics in abstract; at least three supporting references in a separate field."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "APA 2027 Annual Meeting Submission Guidelines — Poster",
+    "url": "https://www.psychiatry.org/psychiatrists/education/meeting-submission-and-guidelines/annual-meeting-submission-guidelines"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "tables",
+    "figures",
+    "funding",
+    "conflict-of-interest",
+    "appendix",
+    "bibliography"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "conflict-of-interest",
+      "ai-disclosure"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete-draft"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿摘要（无图表）",
+          "en": "Submission proof (no graphics)"
+        },
+        "complete-draft": {
+          "zh": "完整草稿（含图表）",
+          "en": "Complete draft (with graphics)"
+        }
+      },
+      "description": "Submission proof flags prohibited figures/tables; complete draft includes them for review.",
+      "setup": true
+    }
+  }
+}

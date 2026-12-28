@@ -252,6 +252,7 @@
       })
     }
     if present("acknowledgements") { section([致谢], slots.acknowledgements) }
+    if not print-version and present("declaration") {block(width:100%,above:6pt,below:6pt,[已填写的原创性声明只在印刷版装订。请在提交版本中选择印刷版导出。])}
     if print-version {
       pagebreak(weak: true)
       set page(header:none,footer:none,numbering:none)

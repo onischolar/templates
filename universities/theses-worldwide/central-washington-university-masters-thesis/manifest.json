@@ -1,0 +1,136 @@
+{
+  "id": "central-washington-university-masters-thesis",
+  "name": {
+    "zh": "中央华盛顿大学硕士学位论文",
+    "en": "Central Washington University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于中央华盛顿大学标准格式硕士学位论文。OniScholar 社区模板。",
+    "en": "For the standard master’s thesis at Central Washington University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis General Regulations, 2022",
+    "url": "https://www.cwu.edu/academics/psychology/_images/Thesis-Regulations-2.7.22.docx"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Program name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and title.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Dean"
+      },
+      "description": "Name and title.",
+      "setup": false,
+      "default": ""
+    },
+    "pagination": {
+      "type": "string",
+      "label": {
+        "zh": "正文页码",
+        "en": "Pagination"
+      },
+      "description": "Choose page-number placement.",
+      "setup": true,
+      "default": "bottom",
+      "options": [
+        "bottom",
+        "upper"
+      ],
+      "optionLabels": {
+        "bottom": {
+          "zh": "底部居中",
+          "en": "Bottom center"
+        },
+        "upper": {
+          "zh": "右上",
+          "en": "Upper right"
+        }
+      }
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订",
+        "en": "Binding"
+      },
+      "description": "Choose 1-inch or 1.5-inch left margin.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "bound"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子版",
+          "en": "Electronic"
+        },
+        "bound": {
+          "zh": "装订版",
+          "en": "Bound"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

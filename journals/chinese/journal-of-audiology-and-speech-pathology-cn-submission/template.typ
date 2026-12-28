@@ -16,17 +16,17 @@
   let row(c,font:zh-serif,weight:"regular",pos:left,above:0pt,below:0pt,sticky:false)=if ok(c){
     block(width:100%,above:above,below:below,sticky:sticky,{
       set text(font:font,size:12pt,weight:weight,top-edge:12pt,bottom-edge:0pt)
-      set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:pos==left)
+      set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:pos==left)
       align(pos,c)
     })
   }
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center+bottom)
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
   set footnote.entry(separator:line(length:30%,stroke:.5pt),gap:4pt,clearance:10pt)
   show footnote.entry:set text(font:zh-serif,size:12pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt)
   let funding=not meta.is_blind and ok(g("funding"))
   row([#meta.title#if funding{footnote(numbering:_=>"*",[基金项目：#g("funding")])}],sticky:true,below:6pt)
   if authors.len()>0{
@@ -53,7 +53,7 @@
   v(6pt)
   set heading(numbering:"1.1")
   show heading:set text(font:zh-serif,size:12pt,weight:"regular")
-  show heading:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show heading:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   show heading:set block(above:6pt,below:6pt,sticky:true)
   set math.equation(numbering:"(1)",supplement:[式])
   set figure(gap:6pt,placement:none)
@@ -63,12 +63,16 @@
   show figure.where(kind:table):set figure.caption(position:top)
   set figure.caption(separator:h(.5em))
   show figure.caption:set text(size:12pt,font:zh-serif)
-  show figure.caption:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show figure.caption:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   set table(align:left+top,inset:(x:4pt,y:3pt))
   show table:set text(size:12pt,font:zh-serif)
-  show table:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show table:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   let moving(f)=f.kind in (table,image)
-  let numf(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
+  let numf(f)={
+    let n=counter(figure.where(kind:f.kind)).at(f.location()).first()
+    if f.numbering=="1" or f.numbering==none{n}
+    else{numbering("A",calc.max(1,counter(heading).at(f.location()).first()))+str(n)}
+  }
   let mark=<jasptl-deferred-start>
   let dest=<jasptl-real-figure>
   show ref:r=>context{
@@ -79,9 +83,50 @@
   }
   // Preserve source reference anchors and order. Only image/table output moves to endmatter.
   {
-    show figure:f=>if moving(f){[]}else{f}
+    show figure:f=>if moving(f){pdf.artifact([#metadata(none)])}else{f}
     if ok(s("body")){s("body")}
-    if ok(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+    if ok(s("appendix")){
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   }
   if not meta.is_blind and ok(s("acknowledgements")){row([志谢：#s("acknowledgements")])}
   let entries=slots.at("bib_entries",default:())
@@ -94,11 +139,11 @@
       if exact!=none{e.insert("body",text(exact.last()))}
       e
     })
-    if ok(manual){render-bib(manual,size:12pt,leading:6pt)}
-    if items.len()>0{oni-bib-default(entries:items,leading:6pt)}
+    if ok(manual){render-bib(manual,size:12pt,leading:8.7pt)}
+    if items.len()>0{oni-bib-default(entries:items,leading:8.7pt)}
   }
   {
-    show figure:f=>if moving(f){[]}else{f}
+    show figure:f=>if moving(f){pdf.artifact([#metadata(none)])}else{f}
     if ok(s("tables")){s("tables")}
     if ok(s("figures")){s("figures")}
   }

@@ -1,0 +1,247 @@
+{
+  "id": "inonu-university-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "伊诺努大学硕博士学位论文（2026）",
+    "en": "İnönü University Master’s and Doctoral Thesis (2026)"
+  },
+  "description": {
+    "zh": "适用于伊诺努大学研究生院土耳其语硕士及博士学位论文，含英文摘要。OniScholar 社区模板。",
+    "en": "For Turkish-language master’s and doctoral theses (with English abstracts) at İnönü University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Lisansüstü Tez Yazım Kılavuzu, Malatya 2026",
+    "url": "https://panel.inonu.edu.tr/servlet/application/ModuleContent/1962/18-05-2026_115231909.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the thesis degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Full department or artistic field name.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Title and full name of the supervisor.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of final submission.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Student registration number."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Date of the thesis defence."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Director"
+      },
+      "description": "Title and full name of the institute director."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Title used in the English abstract."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Comma-separated English keywords."
+    },
+    "jury1": {
+      "type": "string",
+      "label": {
+        "zh": "委员一",
+        "en": "Jury member 1"
+      },
+      "description": "Title and full name of examiner."
+    },
+    "jury2": {
+      "type": "string",
+      "label": {
+        "zh": "委员二",
+        "en": "Jury member 2"
+      },
+      "description": "Title and full name of examiner."
+    },
+    "jury3": {
+      "type": "string",
+      "label": {
+        "zh": "委员三",
+        "en": "Jury member 3"
+      },
+      "description": "Title and full name of examiner."
+    },
+    "jury4": {
+      "type": "string",
+      "label": {
+        "zh": "委员四",
+        "en": "Jury member 4"
+      },
+      "description": "Title and full name of examiner."
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院",
+        "en": "Institute"
+      },
+      "description": "Official institute name, e.g. Fen Bilimleri Enstitüsü.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Second supervisor"
+      },
+      "description": "Title and full name of second supervisor, if applicable."
+    },
+    "joint": {
+      "type": "boolean",
+      "label": {
+        "zh": "联合培养",
+        "en": "Joint degree"
+      },
+      "description": "Select for a joint degree programme.",
+      "default": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "项目编号",
+        "en": "Project number"
+      },
+      "description": "University research project number if funded."
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Department name if different from the degree programme."
+    },
+    "approval_number": {
+      "type": "string",
+      "label": {
+        "zh": "决议编号",
+        "en": "Decision number"
+      },
+      "description": "Institute board decision number."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "决议日期",
+        "en": "Decision date"
+      },
+      "description": "Date of the institute board decision."
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "生成式 AI 使用",
+        "en": "Generative AI use"
+      },
+      "description": "Select whether generative AI was used. Describe the tools, purpose and scope in the AI declaration.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "no": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "ai_declaration",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "biography"
+  ]
+}

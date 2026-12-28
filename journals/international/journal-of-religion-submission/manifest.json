@@ -1,0 +1,86 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "id": "journal-of-religion-submission",
+  "name": {
+    "zh": "《宗教杂志》投稿稿",
+    "en": "The Journal of Religion Manuscript"
+  },
+  "description": {
+    "zh": "适用于《宗教杂志》研究论文及其投稿所需文件。",
+    "en": "For research manuscripts and associated files for The Journal of Religion."
+  },
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "The Journal of Religion Author Instructions",
+    "url": "https://www.journals.uchicago.edu/journals/jr/instruct"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "accepted",
+        "cover-letter",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Named review copy"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "figures",
+    "tables",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "cover-letter"
+    ]
+  }
+}

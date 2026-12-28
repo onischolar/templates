@@ -203,21 +203,24 @@
     let k=0
     if app{
       let first=items.position(is-chapter)
-      if first==none{new();restart();k=1;heading([附录 1],numbering:none)}
+      if first==none{new();restart();k=1;heading([附录 A],numbering:none);counter(heading).update(1)}
       else if first>0{let pre=items.slice(0,first);items=(items.at(first),)+pre+items.slice(first+1)}
     }
     for x in items{
       if is-chapter(x){
         new-chapter();restart();k+=1
         if app{
-          let h=heading([附录 #str(k)　#x.body],numbering:none)
+          counter(heading).update(k - 1)
+          let h=heading(x.body,numbering:n=>[附录 #numbering("A",n)],supplement:[节])
           let a=x.at("label",default:none)
           if a==none{h}else{[#h#a]}
+          counter(heading).update((k,0))
         }else{x}
       }else{
         let j=calc.max(1,k)
-        set figure(numbering:n=>numbering("1.1",j,n))
-        set math.equation(numbering:n=>[(#numbering("1.1",j,n))])
+        set heading(numbering:if app{"A.1"}else{num})
+        set figure(numbering:n=>numbering(if app{"A1"}else{"1.1"},j,n))
+        set math.equation(numbering:n=>[(#numbering(if app{"A1"}else{"1.1"},j,n))])
         x
       }
     }

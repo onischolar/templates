@@ -1,6 +1,23 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve any note supplied in the abstract as a parenthetical note;
+  // the spanning abstract cannot retain a page-bottom footnote.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
+
   show:oni-academic-defaults
   let named=not meta.is_blind
   let au=if named{meta.authors}else{()}
@@ -128,7 +145,35 @@
   set math.equation(numbering:"(1)",number-align:end)
   let main={
   body
-  if p(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
+  if p(slot("appendix")){
+    let app-label = [附录]
+    let app = slot("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+  }
   if named and p(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}
   }
   let back={

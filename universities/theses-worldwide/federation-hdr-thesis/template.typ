@@ -12,7 +12,7 @@
 
   let font=if val("font")=="arial" {("Arial",)+latin-sans} else if val("font")=="calibri" {("Calibri",)+latin-sans}else{("Times New Roman",)+latin-serif}
   let fs=if val("font")=="arial" {11pt}else{12pt}
-  let linegap=if val("spacing")=="onehalf"{.5*fs}else{fs}
+  let linegap=if val("spacing")=="onehalf"{.675*fs}else{1.25*fs}
   let margin=if val("binding")=="duplex" {(inside:31.8mm,outside:25.4mm,top:25.4mm,bottom:25.4mm)}else{(left:31.8mm,right:25.4mm,top:25.4mm,bottom:25.4mm)}
   let form=if val("form")=="exegesis" {[exegesis]}else{[thesis]}
   set page(paper:"a4",margin:margin,numbering:none)

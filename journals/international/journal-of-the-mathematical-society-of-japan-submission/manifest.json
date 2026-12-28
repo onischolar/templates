@@ -1,0 +1,80 @@
+{
+  "id": "journal-of-the-mathematical-society-of-japan-submission",
+  "name": {
+    "zh": "日本数学会杂志投稿论文",
+    "en": "Journal of the Mathematical Society of Japan Submission"
+  },
+  "description": {
+    "zh": "适用于日本数学会杂志的英文、法文和德文数学研究论文，含数学主题分类和文末作者地址。",
+    "en": "For English, French or German research articles in the Journal of the Mathematical Society of Japan, with an English abstract and Mathematics Subject Classification."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "JMSJ Submission Guidelines (27 December 2022) and official sample (April 2023)",
+    "url": "https://www.mathsoc.jp/publication/JMSJ/jmsj_guide_202212.pdf#page=1"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-mathematical-society-of-japan-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "msc_primary": {
+      "type": "string",
+      "label": {
+        "zh": "主要学科分类",
+        "en": "Primary MSC"
+      },
+      "description": "Primary 2020 Mathematics Subject Classification code, e.g. 35J05."
+    },
+    "msc_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "次要学科分类",
+        "en": "Secondary MSC"
+      },
+      "description": "Secondary 2020 Mathematics Subject Classification codes, e.g. 35B40, 46E35."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": "Short title for odd-page running head."
+    },
+    "running_author": {
+      "type": "string",
+      "label": {
+        "zh": "短署名",
+        "en": "Running author"
+      },
+      "description": "Abbreviated author names for even-page running head."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Editorial receipt date, if supplied by the journal."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "supporting-information"
+  ],
+  "review": {
+    "privateFields": [
+      "running_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

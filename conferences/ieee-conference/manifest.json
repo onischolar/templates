@@ -5,8 +5,8 @@
     "en": "IEEEtran Two-Column Conference Manuscript"
   },
   "description": {
-    "zh": "适用于采用 IEEEtran 标准双栏版式的 IEEE 会议投稿稿。",
-    "en": "For manuscripts submitted to IEEE conferences that use the standard two-column IEEEtran layout."
+    "en": "For standard IEEEtran conference manuscripts: ICC (International Conference on Communications), GLOBECOM (Global Communications Conference), VTC (Vehicular Technology Conference), WCNC (Wireless Communications and Networking Conference), ISIT (International Symposium on Information Theory), ECCE (Energy Conversion Congress and Exposition) and APEC (Applied Power Electronics Conference) final papers, IECON (Industrial Electronics Society Annual Conference), ISCAS (International Symposium on Circuits and Systems), ITSC (Intelligent Transportation Systems Conference), IV (Intelligent Vehicles Symposium), ICSE (International Conference on Software Engineering), SC (International Conference for High Performance Computing, Networking, Storage and Analysis), DAC (Design Automation Conference), INFOCOM (Conference on Computer Communications), ICDCS (International Conference on Distributed Computing Systems), ICDE (International Conference on Data Engineering), IJCNN (International Joint Conference on Neural Networks) and CEC (Congress on Evolutionary Computation). ICDE requires the Main paper export (no appendix); SC artifact forms are separate files. Use the separate APEC/ECCE digest cards for review. Select the dedicated PES layout for General Meeting, International Meeting and T&D Conference (five-page limit for T&D). OCEANS uses the dedicated Letter conference mode without a preprinted copyright. Use Anonymous acknowledgments for non-identifying AI disclosures in review copies. Select INFOCOM 2027 review for the mandatory anonymous Letter layout and separate AI disclosure before references. For IEEE RFID Option A use RFID anonymous review, then Standard IEEEtran for the named final paper.",
+    "zh": "适用于标准 IEEEtran 双栏论文：国际通信会议 ICC、全球通信会议 GLOBECOM、车辆技术会议 VTC、无线通信与网络会议 WCNC、信息论研讨会 ISIT、能量转换会议 ECCE 终稿、应用电力电子会议 APEC 终稿、工业电子年会 IECON、电路与系统研讨会 ISCAS、智能交通系统会议 ITSC、智能车辆研讨会 IV、软件工程会议 ICSE、超级计算会议 SC、设计自动化大会 DAC、计算机通信会议 INFOCOM、分布式计算系统会议 ICDCS、数据工程会议 ICDE、神经网络会议 IJCNN 和进化计算会议 CEC。 ICDE 请选择主论文导出（不收附录）；SC 的可复现性材料另交；APEC、ECCE 的评审摘要使用各自独立模板。 PES 年会、国际会议及输配电大会请选择专用 PES 版式（T&D 最多五页）。OCEANS 请选择 Letter 专用版式，不预印版权。匿名稿中的非识别性 AI 使用声明填匿名致谢。 INFOCOM 2027 初审请选择匿名 Letter 版式，AI 使用声明在参考文献前。 IEEE RFID 常规论文初审用专用匿名模式；具名终稿用标准 IEEEtran。"
   },
   "class": "article",
   "category": "journal",
@@ -21,26 +21,434 @@
       "type": "boolean",
       "label": {
         "zh": "使用 A4",
-        "en": "Use A4 (default is US Letter; follow your conference)"
+        "en": "Use A4"
       },
-      "description": "Use A4 (default is US Letter; follow your conference)"
+      "description": "Choose A4 only if permitted. INFOCOM review and OCEANS use US Letter; ICC, GLOBECOM and CCNC allow both."
     },
     "funding": {
       "type": "string",
       "label": {
-        "zh": "首页脚注中的基金资助及编号",
-        "en": "Funding acknowledgment and grant number for the first-page note"
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Enter the funding agency and grant numbers. Leave blank when there is no funding."
+    },
+    "funding_location": {
+      "type": "string",
+      "label": {
+        "zh": "资助位置",
+        "en": "Funding placement"
+      },
+      "options": [
+        "first-page",
+        "end"
+      ],
+      "optionLabels": {
+        "first-page": {
+          "en": "First-page note",
+          "zh": "首页脚注"
+        },
+        "end": {
+          "en": "Acknowledgment",
+          "zh": "文末致谢"
+        }
+      },
+      "description": "Standard first-page funding note or end acknowledgment. PES requires the first-page note; WPTCE requires the end.",
+      "default": "first-page",
+      "setup": true
+    },
+    "anonymous_label": {
+      "type": "string",
+      "label": {
+        "zh": "匿名署名",
+        "en": "Anonymous byline"
+      },
+      "options": [
+        "empty",
+        "anonymous"
+      ],
+      "optionLabels": {
+        "empty": {
+          "en": "Omit byline",
+          "zh": "不显示署名"
+        },
+        "anonymous": {
+          "en": "Anonymous Authors",
+          "zh": "匿名署名"
+        }
+      },
+      "description": "Only for anonymous review: use Anonymous Authors for IJCNN or CEC; otherwise omit author identity.",
+      "default": "empty",
+      "setup": true
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select manuscript or separate appendix. INFOCOM review includes all appendices in the self-contained main paper; no external report.",
+      "options": [
+        "complete",
+        "main",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿（默认）",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "主论文（无附录）",
+          "en": "Main paper without appendix"
+        },
+        "supplement": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    },
+    "conference_format": {
+      "type": "string",
+      "label": {
+        "zh": "会议版式",
+        "en": "Conference format"
+      },
+      "description": "HOST: blind 10+2 or 5+1 pages; DDECS: named A4 6/4; PCS: named 5; VLSI DAT: blind 2/4. See original meeting limits. Enable the software’s an",
+      "options": [
+        "standard",
+        "compsoc",
+        "isc",
+        "re",
+        "saner",
+        "services",
+        "biocas",
+        "whc",
+        "haptics",
+        "sec",
+        "wiopt",
+        "pes",
+        "wptce",
+        "noms",
+        "ifip",
+        "dsaa",
+        "vnc",
+        "dyspan",
+        "secon",
+        "cluster",
+        "infocom-review",
+        "csf-review",
+        "csf-final",
+        "isit-review",
+        "isit-final",
+        "models",
+        "host",
+        "ddecs",
+        "pcs",
+        "vlsi-dat",
+        "ijcb",
+        "avss",
+        "oceans",
+        "rfid-review",
+        "fie-review",
+        "fie-final",
+        "icce-asia",
+        "educon",
+        "tale",
+        "icalt"
+      ],
+      "default": "standard",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "标准 IEEEtran",
+          "en": "Standard IEEEtran"
+        },
+        "compsoc": {
+          "zh": "IEEE 计算机学会",
+          "en": "IEEE Computer Society"
+        },
+        "isc": {
+          "zh": "ISC 高性能计算（附录在书目后）",
+          "en": "ISC High Performance (appendix after references)"
+        },
+        "re": {
+          "en": "RE (Requirements Engineering)",
+          "zh": "RE（需求工程）"
+        },
+        "saner": {
+          "en": "SANER (Software Analysis, Evolution and Reengineering)",
+          "zh": "SANER（软件分析、演化与再工程）"
+        },
+        "services": {
+          "zh": "IEEE SERVICES（CLOUD／ICWS／EDGE／SSE）",
+          "en": "IEEE SERVICES (CLOUD / ICWS / EDGE / SSE)"
+        },
+        "biocas": {
+          "en": "BioCAS (required A4)",
+          "zh": "BioCAS（规定 A4）"
+        },
+        "whc": {
+          "en": "World Haptics (WHC)",
+          "zh": "世界触觉会议（WHC）"
+        },
+        "haptics": {
+          "en": "Haptics Symposium (Letter, author footnote)",
+          "zh": "触觉研讨会（Letter、作者脚注）"
+        },
+        "sec": {
+          "en": "ACM/IEEE SEC (numbered pages)",
+          "zh": "ACM/IEEE SEC（有页码）"
+        },
+        "wiopt": {
+          "en": "WiOpt (10 pt minimum, no PDF links)",
+          "zh": "WiOpt（最小10pt、无超链）"
+        },
+        "pes": {
+          "en": "IEEE PES (GM / IM / T&D, dedicated Letter)",
+          "zh": "IEEE PES（GM／IM／T&D 专用 Letter）"
+        },
+        "wptce": {
+          "en": "IEEE WPTCE (end acknowledgment)",
+          "zh": "IEEE WPTCE（文末致谢）"
+        },
+        "noms": {
+          "en": "IEEE/IFIP NOMS (AI disclosure and appendix)",
+          "zh": "IEEE／IFIP NOMS（AI说明与附录）"
+        },
+        "ifip": {
+          "en": "IFIP Networking (anonymous review)",
+          "zh": "IFIP Networking（匿名评审）"
+        },
+        "dsaa": {
+          "en": "IEEE DSAA (Letter, appendix after references)",
+          "zh": "IEEE DSAA（Letter，附录在文献后）"
+        },
+        "vnc": {
+          "en": "IEEE VNC (paper, poster or demo)",
+          "zh": "IEEE VNC（论文／海报／演示）"
+        },
+        "dyspan": {
+          "en": "IEEE DySPAN (required Letter)",
+          "zh": "IEEE DySPAN（规定Letter）"
+        },
+        "secon": {
+          "en": "IEEE SECON (anonymous review)",
+          "zh": "IEEE SECON（匿名评审）"
+        },
+        "cluster": {
+          "en": "IEEE CLUSTER (numbered review, Letter)",
+          "zh": "IEEE CLUSTER（匿名稿带页码，Letter）"
+        },
+        "infocom-review": {
+          "en": "INFOCOM 2027 anonymous review (10/9-page limit)",
+          "zh": "INFOCOM 2027 匿名审稿（总10页，正文9页）"
+        },
+        "csf-review": {
+          "en": "CSF anonymous review (line numbers)",
+          "zh": "CSF 匿名审稿（行号）"
+        },
+        "csf-final": {
+          "en": "CSF named final",
+          "zh": "CSF 具名终稿"
+        },
+        "isit-review": {
+          "en": "ISIT named review (10pt minimum)",
+          "zh": "ISIT 具名审稿（至少10pt）"
+        },
+        "isit-final": {
+          "en": "ISIT named final (10pt minimum)",
+          "zh": "ISIT 具名终稿（至少10pt）"
+        },
+        "models": {
+          "en": "MODELS (Foundations / Practice)",
+          "zh": "MODELS（基础／实践）"
+        },
+        "host": {
+          "en": "HOST (10 pt minimum)",
+          "zh": "HOST（最小10pt）"
+        },
+        "ddecs": {
+          "en": "DDECS (A4, named review)",
+          "zh": "DDECS（A4，具名审稿）"
+        },
+        "pcs": {
+          "en": "PCS (no separate supplement)",
+          "zh": "PCS（不接受独立补材）"
+        },
+        "vlsi-dat": {
+          "en": "VLSI DAT (2 or 4 pages, anonymous review)",
+          "zh": "VLSI DAT（2或4页，匿名审稿）"
+        },
+        "ijcb": {
+          "zh": "IJCB（匿名审稿，正文8页）",
+          "en": "IJCB (double-blind, 8 pages excluding references)"
+        },
+        "avss": {
+          "zh": "AVSS（匿名审稿，终稿无页码版权）",
+          "en": "AVSS (double-blind; no final copyright or folio)"
+        },
+        "oceans": {
+          "en": "OCEANS (Letter, no preprinted copyright)",
+          "zh": "OCEANS（Letter，无预印版权）"
+        },
+        "rfid-review": {
+          "en": "IEEE RFID anonymous review (4–6 pages)",
+          "zh": "IEEE RFID 匿名审稿（4—6页）"
+        },
+        "fie-review": {
+          "en": "FIE (anonymous A4, 9/5 pages)",
+          "zh": "FIE（A4匿名审稿，9／5页）"
+        },
+        "fie-final": {
+          "en": "FIE (camera-ready A4)",
+          "zh": "FIE（A4具名终稿）"
+        },
+        "icce-asia": {
+          "en": "ICCE-Asia (A4, 2–6 pages, no copyright footer)",
+          "zh": "ICCE-Asia（A4，2–6页，不印版权栏）"
+        },
+        "educon": {
+          "en": "EDUCON (6–8 / 3–4 / 2–3 pages)",
+          "zh": "EDUCON（长／短／海报）"
+        },
+        "tale": {
+          "en": "TALE (A4, 6 / 4 pages)",
+          "zh": "TALE（A4，长6／短4页）"
+        },
+        "icalt": {
+          "en": "ICALT (reserved byline lines in review)",
+          "zh": "ICALT（评审稿预留署名行）"
+        }
       }
+    },
+    "haptics_memberships": {
+      "type": "string",
+      "label": {
+        "en": "IEEE memberships",
+        "zh": "IEEE 会员资格"
+      },
+      "description": "Haptics Symposium only: enter each author’s IEEE membership in author order, separated by semicolons, using a dash for none."
+    },
+    "vnc_kind": {
+      "type": "string",
+      "label": {
+        "en": "VNC paper type",
+        "zh": "VNC稿件类型"
+      },
+      "description": "Use the required Poster: or Demo: prefix for these submission categories.",
+      "options": [
+        "regular",
+        "poster",
+        "demo"
+      ],
+      "default": "regular",
+      "optionLabels": {
+        "regular": {
+          "en": "Full or short paper",
+          "zh": "常规或短文"
+        },
+        "poster": {
+          "en": "Poster",
+          "zh": "海报"
+        },
+        "demo": {
+          "en": "Demo",
+          "zh": "演示"
+        }
+      }
+    },
+    "conference_copyright": {
+      "type": "string",
+      "label": {
+        "en": "Copyright notice",
+        "zh": "出版版权说明"
+      },
+      "description": "Meeting-assigned copyright notice for named Standard IEEEtran or HOST final papers. Leave empty for OCEANS."
+    },
+    "csf_sok": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "CSF SoK paper",
+        "zh": "CSF 知识体系化论文"
+      },
+      "description": "Adds the required SoK: prefix for systematization-of-knowledge papers."
+    },
+    "isit_student_award": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "ISIT student paper award",
+        "zh": "ISIT 学生论文奖"
+      },
+      "description": "Prints the required award eligibility sentence in the initial abstract only; removed for final."
+    },
+    "fie_track": {
+      "type": "string",
+      "label": {
+        "zh": "FIE 论文轨道",
+        "en": "FIE Track"
+      },
+      "options": [
+        "full",
+        "wip"
+      ],
+      "default": "full",
+      "description": "FIE: Full papers up to nine pages; work-in-progress up to five pages and title must begin WIP:.",
+      "optionLabels": {
+        "full": {
+          "zh": "完整论文",
+          "en": "Full paper"
+        },
+        "wip": {
+          "zh": "在研论文",
+          "en": "Work in Progress"
+        }
+      }
+    },
+    "icalt_author_rows": {
+      "type": "string",
+      "label": {
+        "en": "ICALT byline rows",
+        "zh": "ICALT署名行数"
+      },
+      "default": "1",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "description": "For ICALT anonymous review, reserve one, two or three byline rows to match the final author groups."
     }
   },
   "review": {
     "privateFields": [
-      "funding"
+      "funding",
+      "haptics_memberships"
     ],
     "privateSlots": [
       "acknowledgements",
-      "author-contact"
+      "author-contact",
+      "data-availability",
+      "ethics-approval"
     ]
   },
-  "requires": "0.18.4"
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "data-availability",
+    "anonymous-data-availability",
+    "ethics-approval",
+    "anonymous-ethics-approval",
+    "acknowledgements",
+    "anonymous-acknowledgements",
+    "bibliography",
+    "ai-use"
+  ]
 }

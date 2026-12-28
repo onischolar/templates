@@ -7,7 +7,7 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover")
+  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -20,10 +20,10 @@
   show raw: set par.line(numbering:none)
   show figure: set par.line(numbering:none)
   show footnote.entry: set par.line(numbering:none)
-  set heading(numbering:none)
+  set heading(numbering:"1.1")
   show heading: set par(first-line-indent:0pt, justify:false,leading:10pt)
   show heading: set block(width:100%,above:24pt,below:15.6pt,sticky:true)
-  show heading: set text(size:12pt,weight:"bold")
+  show heading: set text(size:if g("short_track",d:false){11pt}else{12pt},weight:"bold")
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:8pt)
   show figure.caption: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
@@ -31,7 +31,7 @@
   show figure.where(kind:table): set figure.caption(position:top)
   set table(align:left+top,inset:(x:4pt,y:4pt))
   show table.cell: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
-  show table: set text(size:12pt)
+  show table: set text(size:if g("short_track",d:false){11pt}else{12pt})
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show raw.where(block:true): oni-raw-block
@@ -70,7 +70,7 @@
       pagebreak(weak:true)
       heading(numbering:none)[References]
       if available("bibliography") {
-        render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt)
+        render-bib(s("bibliography"),size:if g("short_track",d:false){11pt}else{12pt},leading:if g("short_track",d:false){14.3pt}else{15.6pt},entry-spacing:if g("short_track",d:false){14.3pt}else{15.6pt})
       } else { s("bib_manual") }
     }
   }
@@ -89,18 +89,15 @@
     section("Declaration of conflicting interest","conflicts")
     section("Funding","funding")
     section("Data availability","data-availability")
-    section("AI use statement","ai-declaration")
   }
-  let suppl() = {
-    first-title(t:[Supplementary material])
-    first-title()
-    s("supplement")
-    if available("appendix") { section("Appendix","appendix") }
-  }
+
 
   set heading(numbering:"1.1")
 
-  let appendix() = {
+  let appendix() = context {
+    let saved-images = counter(figure.where(kind: image)).get().first()
+    let saved-tables = counter(figure.where(kind: table)).get().first()
+    let saved-equations = counter(math.equation).get().first()
     let material=s("appendix")
     if not has(material) {return}
     let pieces=if material.has("children"){material.children}else{(material,)}
@@ -118,15 +115,26 @@
         set figure(numbering:n=>numbering("A.1",i+1,n))
         set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
         set heading(supplement:[Appendix],numbering:(..nums)=>if nums.pos().len()==1{letter}else{letter+"."+nums.pos().slice(1).map(str).join(".")})
-        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if has(h.body){[. #h.body]}]))
-        if cuts.len()==0 {heading(level:1,[])}
+        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if has(h.body) and h.body!=[Appendix]{[. #h.body]}]))
+        if cuts.len()==0 {heading(level:1,[Appendix])}
         pieces.slice(start,end).join()
       }
     }
+    counter(figure.where(kind: image)).update(saved-images)
+    counter(figure.where(kind: table)).update(saved-tables)
+    counter(math.equation).update(saved-equations)
+  }
+
+  let suppl() = {
+    first-title(t:[Supplementary material])
+    first-title()
+    s("supplement")
+    appendix()
   }
 
   if mode=="title" {first-title(); if named {ident();private()}}
-  else if mode=="supplement" {suppl()}
+  else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter")}}
+  else if mode=="supplement" {suppl();if available("supplement") or available("appendix"){refs()}}
   else if mode=="highlights" {first-title(t:[Highlights]);first-title();s("highlights")}
   else if mode=="graphical-abstract" {first-title(t:[Graphical abstract]);first-title();s("graphical-abstract")}
   else if mode=="figures-file" {section("Figures","figures")}
@@ -139,12 +147,24 @@
     jel()
       flow(s("body"))
       appendix()
-    if not named {section("Declaration of generative AI use","ai-declaration-blind");section("Data availability","data-availability-blind")}else{section("Anonymous AI disclosure","ai-declaration-blind");section("Anonymous data availability","data-availability-blind")}
+    if not named {section("Data availability","data-availability-blind")}else{section("Anonymous data availability","data-availability-blind")}
     if named{private()}
+    section("Declaration of generative AI and AI-assisted technologies in the manuscript preparation process",if not named and available("ai-declaration-blind"){"ai-declaration-blind"}else if available("ai-declaration"){"ai-declaration"}else{"ai-declaration-blind"})
     refs()
     section("Tables","tables")
     section("Figures","figures")
     section("Figure legends","figure-legends")
     if mode=="review-copy" {section("Supplementary material","supplement");section("Highlights","highlights");section("Graphical abstract","graphical-abstract")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    let lang=meta.at("lang",default:"en-US")
+    let localized(en,zh,tw)=if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.lang_code=="zh"{zh}else{en}
+    if omitted-slot("supplement") {omission-notice(localized("Supplementary material is not included in this manuscript. Select Supplementary material to view or export it.","本稿件不包含补充材料。请选择“独立补材”查看或导出。","本稿件不包含補充資料。請選擇「獨立補充資料」查看或匯出。"))}
+    if omitted-slot("highlights") {omission-notice(localized("Highlights are submitted separately. Select Highlights to view or export them.","研究亮点需单独提交。请选择“研究亮点”查看或导出。","研究亮點需獨立提交。請選擇「研究亮點」查看或匯出。"))}
+    if omitted-slot("graphical-abstract") {omission-notice(localized("The graphical abstract is submitted separately. Select Graphical abstract to view or export it.","图形摘要需单独提交。请选择“图形摘要”查看或导出。","圖形摘要需獨立提交。请選擇「圖形摘要」查看或匯出。"))}
   }
 }

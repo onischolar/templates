@@ -148,7 +148,7 @@
     ap.update(true)
     counter(heading).update(0)
     counter(math.equation).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1",supplement:[Appendix])
     show heading.where(level:1):it=>block(width:100%,above:12pt,below:9pt,sticky:true,{
       counter(math.equation).update(0)
       set par(first-line-indent:0pt,justify:false)

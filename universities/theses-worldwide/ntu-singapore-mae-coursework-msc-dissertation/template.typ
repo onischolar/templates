@@ -7,7 +7,7 @@
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
   let sample=g("pagination")=="example"
-  let lift=if g("line_spacing")=="double"{12pt}else{6pt}
+  let lift=if g("line_spacing")=="double"{15.6pt}else{8.7pt}
   let style=latin-serif+zh-serif
   let sheet=(paper:"a4",margin:30mm,header:none,numbering:none)
   let next()=pagebreak(weak:true)

@@ -1,6 +1,20 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("data-availability", "data-availability-blind"), ("ethics-approval", "ethics-approval-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
+  let oni-export-notice(en, zh, tw) = {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    text(style:"italic", if lang in ("zh-TW","zh-HK","zh-Hant") { tw } else if code=="zh" { zh } else { en })
+  }
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
   let affiliations(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
@@ -95,12 +109,40 @@
       if meta.at("manuscript_date", default: "") != "" {
         block(below: 9pt, text(size: 10pt)[(Dated: #meta.manuscript_date)])
       }
-      if "abstract" in slots { block(below: 6pt, slots.abstract) }
+      if "abstract" in slots {
+        let invalid-abstract=state("aip-invalid-abstract",false)
+        {
+          show figure: it=>{invalid-abstract.update(true);it}
+          show table: it=>{invalid-abstract.update(true);it}
+          show image: it=>{invalid-abstract.update(true);it}
+          show math.equation.where(block:true): it=>{invalid-abstract.update(true);it}
+          show footnote: it=>{invalid-abstract.update(true);it}
+          show link: it=>{
+            if type(it.dest)==label{invalid-abstract.update(true)}
+            it
+          }
+          block(below:6pt,slots.abstract)
+        }
+        context if invalid-abstract.get(){
+          block(width:100%,above:4pt,below:6pt,oni-export-notice(
+            "AIP abstracts must not contain figures, tables, displayed equations, footnotes or references. Move these elements into the manuscript text before submitting.",
+            "AIP 摘要不能包含图、表、独立公式、脚注或参考文献引用。请在投稿前将这些内容移入正文。",
+            "AIP 摘要不可包含圖、表、獨立公式、註腳或參考文獻引用。請在投稿前將這些內容移入正文。"
+          ))
+        }
+      }
       if meta.keywords != "" { block(above: 7pt)[#strong[Keywords:] #meta.keywords] }
     })
     if (meta.title != "" or authors.len() > 0 or meta.at("preprint_identifier", default: "") != "" or meta.at("manuscript_date", default: "") != "" or slots.at("abstract", default: none) not in (none, [], [ ]) or meta.keywords != "") and slots.body != [] { pagebreak(weak: true) }
-    slots.body
-    sect("conclusion", [CONCLUSIONS])
+    {
+      if meta.at("letter_format",default:false) {
+        set heading(numbering:none)
+        show heading: h => metadata(h.body)
+        slots.body
+      } else {slots.body}
+    }
+    if meta.at("letter_format",default:false) {show heading: h => metadata(h.body);slots.at("conclusion",default:[])}
+    else {sect("conclusion", [CONCLUSIONS])}
     sect("supplementary-material", [SUPPLEMENTARY MATERIAL])
     if not meta.is_blind { sect("acknowledgements", [ACKNOWLEDGMENTS]) }
     if "ethics-approval" in slots or (not meta.is_blind and ("competing-interests" in slots or "author-contributions" in slots)) {
@@ -111,14 +153,26 @@
     }
     sect("data-availability", [DATA AVAILABILITY])
     if "appendix" in slots {
-      heading(outlined: false, numbering: none)[Appendix A]
-      set math.equation(numbering: i => "(A" + str(i) + ")")
+      let nodes=slots.appendix.fields().at("children",default:(slots.appendix,))
+      let major=nodes.filter(it=>it.func()==heading and it.depth==1)
+      counter(heading).update(0)
       counter(math.equation).update(0)
-      set heading(numbering: none)
-      slots.appendix
+      set heading(numbering:"A.1",supplement:[Appendix])
+      show heading.where(level:1):h=>context{
+        let n=counter(heading).at(h.location()).first()
+        block(width:100%,above:15pt,below:8pt,sticky:true,strong([Appendix #numbering("A",n): #h.body]))
+      }
+      set math.equation(numbering:n=>[(#numbering("A1",calc.max(1,counter(heading).get().first()),n))])
+      if major.len()==0{heading(outlined:false,numbering:none)[Appendix A]}
+      for node in nodes{
+        if node.func()==heading and node.depth==1{counter(math.equation).update(0)}
+        node
+      }
     }
     if slots.at("bibliography",default:none) not in (none,[]) {
       render-bib(slots.bibliography, size: 12pt, leading: 6pt, entry-spacing: 4pt)
     }
   }
+  if not supplement-only and slots.at("supplementary-content",default:none) not in (none,[],[ ],"") {block(width:100%,oni-export-notice("Supplementary content: Enable “Separate supplement PDF” to export it.","补充材料正文：请开启“导出独立补材”导出。","補充材料正文：請啟用「匯出獨立補材」匯出。"))}
+
 }

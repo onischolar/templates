@@ -1,6 +1,42 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let g(k)={let v=meta.at(k,default:"");if v==none{""}else{v}}
@@ -97,7 +133,7 @@
   }
   set heading(numbering:hnum)
   show heading:it=>context{
-    if intro and it.level==1 and it.numbering!=none and counter(heading).get().first()==1{[]}
+    if intro and it.supplement!=[附录] and it.level==1 and it.numbering!=none and counter(heading).get().first()==1{[]}
     else{
       block(width:100%,above:6.15pt,below:6.15pt,sticky:true,{
         set text(font:if it.level==2{zh-kai}else if it.level==1{hei}else{cn},size:10.3pt,weight:if it.level==1{"bold"}else{"regular"},top-edge:1em,bottom-edge:0pt)
@@ -182,7 +218,7 @@
   }
   let main={
     body
-    if ok(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+    if ok(s("appendix")){render-appendix(s("appendix"))}
     if not blind and ok(s("acknowledgements")){row([#strong[致谢：]#s("acknowledgements")],at:left,above:8pt)}
     if slots.bib_entries.len()>0 or s("bibliography") not in (none,[],[ ]){
       block(sticky:true,above:10pt,below:4pt,{

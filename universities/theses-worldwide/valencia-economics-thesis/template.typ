@@ -262,4 +262,16 @@
     part("reflection",[Valoración personal del grado])
     if has("cv") { unnum([Curriculum Vitae]);s("cv") }
   }
+
+  if (doctoral) and not meta.is_blind and ("authorship",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(if meta.lang_code == "es" { "El formulario de autoría no se incluye en esta modalidad doctoral. Seleccione Grado o Máster para consultarlo." } else { "The authorship form is not part of this doctoral format. Choose Bachelor or Master to review the applicable form." }))
+  }
+
+  if (not bachelor) and ("ai-declaration",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(if meta.lang_code == "es" { "La declaración de uso de IA corresponde al TFG. Seleccione Grado para consultarla." } else { "The AI declaration is a Bachelor attachment in this template. Choose Bachelor to review it." }))
+  }
+
+  if (not bachelor) and not meta.is_blind and ("reflection", "cv",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(if meta.lang_code == "es" { "La valoración personal del grado y el CV corresponden al TFG. Seleccione Grado para consultarlos." } else { "The personal reflection and CV belong to the Bachelor TFG format. Choose Bachelor to review them." }))
+  }
 }

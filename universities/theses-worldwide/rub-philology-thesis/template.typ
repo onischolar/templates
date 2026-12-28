@@ -142,6 +142,7 @@
   if has("ai-documentation") { part([Dokumentation der Nutzung von Tools generativer Künstlicher Intelligenz in einer Abschlussarbeit], s("ai-documentation")) }
   if named and has("ai-agreement") { part([Vereinbarung zur Nutzung von Tools generativer Künstlicher Intelligenz], s("ai-agreement")) }
   if named {
+    if not doctoral and ("publications","contribution","image-declaration","no-commercial","biography").any(has) {block(width:100%,above:6pt,below:6pt,[Diese ausgefüllten Bestandteile gehören zur Dissertation. Wählen Sie die Promotionsarbeit, wenn diese Angaben Bestandteil Ihrer Arbeit sind.])}
     if doctoral and has("publications") { part([Publikationsverzeichnis], s("publications")) }
     if doctoral and has("contribution") { part([Erklärung über den Eigenanteil], s("contribution")) }
     next()

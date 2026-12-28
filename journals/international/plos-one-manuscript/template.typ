@@ -2,8 +2,15 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:))={
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   let named=not meta.is_blind
-  let sub=meta.at("plos_submission",default:false)
+  let mode=meta.at("export_part",default:"complete")
+  let sub=meta.at("plos_submission",default:false) and mode!="supporting"
   let authors=if named {meta.authors} else {()}
   let names=authors.map(a=>a.name)
   let places(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(v=>v!="").dedup()
@@ -13,16 +20,16 @@
   let cmr=latin-serif.at(4)
   set document(title:meta.title,author:names)
   set page(paper:"us-letter",margin:(left:2.75in,right:.5in,top:.85in,bottom:100.8pt),
-    foreground:context {
+    foreground: context pdf.artifact({
       let n=counter(page).get().first(); let last=counter(page).final().first()
       place(top+left,dx:.5in,dy:726.6pt,line(length:7.5in,stroke:2pt))
       place(top+left,dx:.5in,dy:737.5pt,block(width:7.5in,grid(columns:(1fr,1fr),align:(left,right),
         text(font:cmr,size:10pt,dates),text(font:cmr,size:10pt,[#n/#last]),
       )))
-    })
+    }))
   set text(font:cmr,size:10pt,lang:meta.lang_code,top-edge:.8em,bottom-edge:0pt,hyphenate:true,ligatures:false)
   set par(first-line-indent:.5cm,justify:false,leading:12pt,spacing:12pt)
-  set par.line(numbering:"1",number-margin:right,number-align:left,number-clearance:7pt)
+  set par.line(numbering:if meta.at("line_numbers",default:true) {"1"} else {none},number-margin:right,number-align:left,number-clearance:7pt)
   show par.line: set text(font:cmr,size:9pt)
   show regex("\S{33,}"): t=>t.text.clusters().chunks(7).map(x=>x.join("")).join(sym.zws)
   set heading(numbering:none)
@@ -50,8 +57,27 @@
     let tw=measure(it.body,width:540pt).width
     if tw>378pt {pad(left:-162pt,it)} else {it}
   }
+  // The main manuscript preserves figure legends and notes when original images are uploaded separately.
+  show figure.where(kind:image): set figure(supplement:[Fig])
+  show figure.where(kind:image): set figure(alt:"Legend for a separately supplied figure; the source image is omitted.") if sub
   show figure.where(kind:image): it=>context {
-    if sub {if it.caption!=none {it.caption}} else {it}
+    let parts=if sub {oni-parts(it)} else {none}
+    if parts==none {
+      if sub and it.caption!=none {it.caption} else {it}
+    } else {
+      block(width:100%,above:8pt,below:8pt,sticky:parts.body.func()==grid or parts.translated!=none or parts.note!=none,align(left,{
+        if parts.number!=none {strong(parts.number);[. ]}
+        if parts.title!=none {parts.title} else {[Image supplied separately.]}
+      }))
+      if parts.body.func()==grid {
+        show image:none
+        show figure.where(kind:"oni-subfigure"): set figure(alt:"Legend for a separately supplied panel; the source image is omitted.")
+        parts.body
+      }
+      if parts.translated!=none {block(width:100%,above:.35em,sticky:parts.note!=none,align(left,parts.translated))}
+      if parts.note!=none {block(width:100%,above:.35em,align(left,parts.note))}
+      parts.footnotes
+    }
   }
   set figure.caption(separator:[. ])
   show figure.caption: it=>context {
@@ -69,10 +95,23 @@
   show raw.where(block:true): oni-raw-block
   let part(lbl,key,allow:true)={
     if allow and key in slots {
-      heading(numbering:none,lbl)
-      slots.at(key)
+      let content=slots.at(key)
+      let nodes=content.fields().at("children",default:(content,))
+      if not nodes.any(n => n.func()==heading and n.fields().at("level",default:1)==1) {
+        heading(numbering:none,lbl)
+      }
+      content
     }
   }
+  if mode=="supporting" {
+    block(text(size:14.4pt,weight:"bold",meta.title))
+    part([Supporting information],"supporting-information")
+    if "appendix" in slots {slots.appendix}
+    if slots.bibliography!=none and slots.bibliography!=[] {
+      heading(numbering:none)[References]
+      render-bib(slots.bibliography,size:10pt,leading:12pt,entry-spacing:5pt)
+    }
+  } else {
   {
     set par(first-line-indent:0pt,leading:5pt,spacing:9pt)
     set par.line(numbering:none)
@@ -94,7 +133,7 @@
       if equal.len()>0 {block([¶ #equal.map(a=>a.name).join(", "): Equal contribution.])}
       for a in moved {block([¤ #a.name: #a.present_address])}
       for a in dead {block([† #a.name: Deceased.])}
-      if consortium!="" and "consortium-note" in slots {block([§ #slots.at("consortium-note")])}
+      if slots.at("consortium-note",default:none) not in (none,[],[ ],"") {block(if consortium!=""{[§ #slots.at("consortium-note")]}else{[Consortium note: #slots.at("consortium-note")]})}
       for a in corr {
         let e=a.at("email",default:"")
         block([\* #a.name#if e!="" {[ (#link("mailto:"+e,e))]}])
@@ -117,6 +156,18 @@
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:10pt,leading:12pt,entry-spacing:5pt)
   }
-  part([Supporting information],"supporting-information")
-  if "appendix" in slots {slots.appendix}
+  part([Supporting information captions],"supporting-information-captions")
+  if mode == "main" {
+    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Supporting information” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+    }
+    if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately. Select “Supporting information” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+    }
+  }
+  if mode=="complete" {
+    part([Supporting information],"supporting-information")
+    if "appendix" in slots {slots.appendix}
+  }
+  }
 }

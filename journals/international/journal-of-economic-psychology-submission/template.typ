@@ -1,12 +1,17 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let oni-export-notice(en,zh,tw) = {
+    let lang=meta.at("lang",default:"en-US")
+    let code=meta.at("lang_code",default:"en")
+    text(style:"italic", if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   show: oni-academic-defaults
   let g(k,d:"") = meta.at(k,default:d)
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
-  let mode = g("document_part",d:"manuscript")
+  let mode = g("document_part",d:"review-copy")
   let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet","manuscript","appendix")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title=g("title")
@@ -61,14 +66,20 @@
     section("Author note","author-note")
   }
   let private() = {
-    section("Acknowledgements","acknowledgements")
     section("Funding","funding")
     section("Declaration of competing interest","conflicts")
     section("Author contributions","author-contributions")
     section("Ethics statement","ethics")
     section("Data availability","data-availability")
-    section("AI use statement","ai-declaration")
+    
     section("Author biographies","biography")
+  }
+  let ai-statement()={
+    let declarations=("ai-declaration",).map(s).filter(x=>x not in (none,"",[],[ ])).dedup()
+    if declarations.len()>0{
+      heading(numbering:none)[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process]
+      for d in declarations{d;parbreak()}
+    }
   }
   let refs() = {
     if available("bibliography") or available("bib_manual") {
@@ -82,24 +93,44 @@
   let appendices() = {
     if available("appendix"){
       pagebreak(weak:true)
+      first-title(t:[Online Appendix])
+      first-title()
+      if named{for a in authors{block(a.name)}}
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
       flow(s("appendix"))
     }
   }
   if mode=="title" {first-title();if named{ident();private()}}
-  else if mode=="supplement" {first-title(t:[Supplementary material]);first-title();flow(s("supplement"))}
-  else if mode=="appendix" {first-title(t:[Online Appendix]);first-title();if named{for a in authors{block(a.name)}};flow(s("appendix"))}
+  else if mode=="supplement" {first-title(t:[Supplementary material]);first-title();flow(s("supplement"));if available("supplement"){refs()}}
+  else if mode=="appendix" {first-title(t:[Online Appendix]);first-title();if named{for a in authors{block(a.name)}};flow(s("appendix"));if available("appendix"){refs()}}
   else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter")}}
   else if mode=="figures" {first-title(t:[Figures]);flow(s("figures"))}
   else if mode=="tables" {first-title(t:[Tables]);flow(s("tables"))}
   else if mode=="highlights" {first-title(t:[Highlights]);first-title();s("highlights")}
   else {
     first-title()
-    if named{ident();section("Acknowledgements","acknowledgements");section("Declaration of interest","conflicts")}
+    if named{ident();section("Declaration of interest","conflicts")}
     abstract()
     flow(s("body"))
-    if named{section("Funding","funding");section("Author contributions","author-contributions");section("Ethics statement","ethics");section("Data availability","data-availability");section("AI use statement","ai-declaration")}
+    if named{section("Funding","funding");section("Author contributions","author-contributions");section("Ethics statement","ethics");section("Data availability","data-availability")}
+    ai-statement()
+    if named{section("Acknowledgements","acknowledgements")}
     refs()
     if mode in ("review-copy","anonymous-complete"){appendices()}
     if mode=="review-copy"{section("Supplementary material","supplement");section("Additional figures","figures");section("Additional tables","tables");section("Figure captions","figure-captions")}
   }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"review-copy")=="manuscript" {
+    if omitted-slot("appendix") {omission-notice("Appendix material is not included in this main export. Select Separate appendix for submission to view or export it.")}
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
+    if omitted-slot("figures") {omission-notice("The separate Figures section is not included in this main export. Select Separate figures to view or export them.")}
+    if omitted-slot("tables") {omission-notice("The separate Tables section is not included in this main export. Select Separate tables to view or export them.")}
+  }
+  if mode in ("review-copy","manuscript") and available("highlights") {block(width:100%,oni-export-notice("Highlights: Select “Highlights” to export the separate file.","研究亮点：请选择“研究亮点”导出独立文件。","研究亮點：請選擇「研究亮點」匯出獨立檔案。"))}
+  if named and mode in ("review-copy","manuscript") and available("cover-letter") {block(width:100%,oni-export-notice("Cover letter: Select “Cover letter” to export the separate file.","投稿信：请选择“投稿信”导出独立文件。","投稿信：請選擇「投稿信」匯出獨立檔案。"))}
 }

@@ -192,4 +192,28 @@
     }
     narrative
   }
+  let oni-omission-notice(key, en, zh, hant, fr) = {
+    if slots.at(key, default: none) not in (none, "", [], [ ], ()) {
+      let code = meta.at("lang_code", default: "en")
+      let lang = meta.at("lang", default: "en")
+      let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { hant }
+        else if code == "zh" { zh }
+        else if code == "fr" { fr }
+        else { en }
+      block(width: 100%, above: 5pt, inset: 5pt, stroke: 0.5pt, breakable: true, text(weight: "bold", notice))
+    }
+  }
+  if mode == "narrative" {
+    oni-omission-notice("abstract", "Abstract not included in this export — choose Project Summary / Abstract to review it before submission.", "此导出件不包含摘要，提交前请切换至项目摘要查看并按申请规定处理。", "此導出件不包含摘要，提交前請切換至項目摘要查看並按申請規定处理。", "Résumé ne figure pas dans cet export — choisissez Project Summary / Abstract pour le vérifier avant soumission.")
+  }
+  if (not meta.at("collaborative",default:false) or mode in ("summary","preapplication")) and ("collaboration-leadership","collaboration-resources","collaboration-training","collaboration-budget",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "合作申請欄目未列入本匯出件。請選擇研究計劃或合併草稿，並開啟合作申請。" }
+      else if code=="zh" { "合作申请栏目未列入本导出件。请选择研究计划或合并草稿，并开启合作申请。" }
+      else if code=="ja" { "Collaborative application sections are not in this export. Select Project Narrative or Combined draft and turn on Collaborative application." }
+      else if code=="de" { "Collaborative application sections are not in this export. Select Project Narrative or Combined draft and turn on Collaborative application." }
+      else { "Collaborative application sections are not in this export. Select Project Narrative or Combined draft and turn on Collaborative application." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

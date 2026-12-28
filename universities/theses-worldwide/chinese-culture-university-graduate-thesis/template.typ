@@ -118,8 +118,15 @@
       s("acknowledgements")
       if has("abstract") or has("abstract-en") or has("abstract-zh") or heads or real{pagebreak(weak:true)}
     }
-    let zh-abs=if en{s("abstract-zh")}else{s("abstract")}
-    let en-abs=if en{s("abstract")}else{s("abstract-en")}
+    let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zh-abs=if en{s("abstract-zh")}else{merge-primary("abstract-zh")}
+    let en-abs=if en{merge-primary("abstract-en")}else{s("abstract-en")}
     if zh-abs not in (none,[]){
       centered(title-zh,size:14pt,bold:true)
       align(left,text(if g("date_abstract")==""{g("date")}else{g("date_abstract")},font:zh-face,size:12pt))
@@ -217,13 +224,18 @@
   if has("appendix"){
     pagebreak(weak:true)
     counter(heading).update(0)
-    set heading(numbering:(..ns)=>{let n=ns.pos();if n.len()==1{[附錄#numbering("一",n.first())、]}else{numbering("A.1",..n)}})
+    set heading(numbering:(..ns)=>{let n=ns.pos();if n.len()==1{[附錄 #numbering("A",n.first())　]}else{numbering("A.1",..n)}})
+    set figure(numbering:n=>numbering("A1",counter(heading).get().first(),n))
+    set math.equation(numbering:n=>[(#numbering("A1",counter(heading).get().first(),n))])
     let children=seq(s("appendix"))
     if not children.any(x=>x!=none and x.func()==heading and x.at("depth",default:1)==1){heading([附錄],numbering:none)}
     let first=true
     for x in children{
       if x!=none and x.func()==heading and x.at("depth",default:1)==1{
         if not first{pagebreak(weak:true)}
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
         first=false
       }
       x

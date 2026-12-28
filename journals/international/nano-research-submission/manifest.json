@@ -1,0 +1,140 @@
+{
+  "id": "nano-research-submission",
+  "name": {
+    "zh": "《纳米研究》英文投稿稿",
+    "en": "Nano Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Nano Research》研究论文、综述与快报的初投稿，含独立标题页及声明、目录图和电子补充材料。",
+    "en": "Initial research articles, reviews and communications for Nano Research, with separate title page, table of contents artwork and supplementary information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/nano-research-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Nano Research — Submission Guidelines and 2025 Manuscript Template",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1400285564990251009&issn=1998-0124"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "toc",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "独立作者标题页及声明",
+          "en": "Title page and declarations"
+        },
+        "toc": {
+          "zh": "独立目录图",
+          "en": "Table of contents"
+        },
+        "supplement": {
+          "zh": "独立电子补充材料",
+          "en": "Electronic supplementary material"
+        }
+      },
+      "setup": true,
+      "description": "Export the anonymous main manuscript, named proof, author title page/declarations, TOC artwork, or electronic supplement."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": "Keep for reviewer copies; turn off for accessible PDF/UA-1 when necessary."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "review",
+        "communication",
+        "perspective"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "communication": {
+          "zh": "快报",
+          "en": "Communication"
+        },
+        "perspective": {
+          "zh": "展望",
+          "en": "Perspective"
+        }
+      },
+      "description": "Choose the manuscript type; short communications may use fewer section levels.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "experimental-methods",
+    "conclusion",
+    "schemes",
+    "supporting-note",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "ai-declaration",
+    "author-note",
+    "equal-contribution",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "toc-text",
+    "supplementary-information"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "author-note",
+      "equal-contribution",
+      "data-availability",
+      "ethics-approval"
+    ]
+  }
+}

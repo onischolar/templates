@@ -179,8 +179,36 @@
     block(sticky:true,below:gap,run([致谢],tiny,font:zh-sans,weight:"bold"))
     part("acknowledgements")
   }
-  if has(part("appendix")){part("appendix")}
-  if has(part("bibliography")){
+  if has(part("appendix")){
+    let app-label = [附录]
+    let app = part("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+  }
+  if has(part("bibliography")) or has(part("bibliography-en")){
     block(sticky:true,above:gap,below:4pt,run([参考文献：],10.5pt,font:zh-sans,weight:"bold"))
     set text(font:zh-serif+latin-serif,size:tiny,top-edge:tiny,bottom-edge:0pt)
     let rows=slots.at("bib_entries",default:())
@@ -200,6 +228,15 @@
         if e.target==none{entry}else{[#entry#label(e.target)]}
       }
     }else{render-bib(part("bibliography"),size:tiny,leading:4pt,entry-spacing:4pt)}
+    let matched=rows.map(e=>{
+      let key=e.key+" = "
+      let separator=if english.any(v=>v.starts-with(key)){key}else{" "+key}
+      if e.lang=="zh" and e.key!=""{english.find(v=>v.starts-with(separator) and v.len()>separator.len())}
+    })
+    let unmatched=english.filter(v=>v not in (""," ") and v not in matched)
+    if unmatched.len()>0{
+      block(above:4pt,[未匹配的英文译文（请核对引文键）：#unmatched.map(v=>text(v)).join(linebreak())])
+    }
   }
   {
     let rows=(("联系人","contact_person"),("邮政地址","postal_contact"),("收件单位（机构）名称","receiving_org"),("发票单位","invoice_org"),("电话/手机","contact_phone"),("E-mail","contact_email"))

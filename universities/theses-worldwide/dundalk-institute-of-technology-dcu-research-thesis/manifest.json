@@ -1,0 +1,151 @@
+{
+  "id": "dundalk-institute-of-technology-dcu-research-thesis",
+  "name": {
+    "zh": "邓多克理工学院研究学位论文（DCU联授）",
+    "en": "Dundalk Institute of Technology DCU Research Thesis"
+  },
+  "description": {
+    "zh": "适用于邓多克理工学院由都柏林城市大学授予学位的硕士及博士研究论文。OniScholar 社区模板。",
+    "en": "For research master’s and PhD theses at DkIT leading to DCU awards. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Academic Regulations for Postgraduate Degrees by Research and Thesis (DCU Awards), 2025",
+    "url": "https://www.dkit.ie/system/files/2025-07/DkIT-Academic-Regulations-for-Postgraduate-Degrees-by-Research-and-Thesis-DCU-Awards_0.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter degree.",
+      "setup": true,
+      "default": "Doctor of Philosophy",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Science",
+        "Master of Arts",
+        "Master of Engineering"
+      ]
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Qualifications"
+      },
+      "description": "Enter qualifications.",
+      "setup": true,
+      "default": ""
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Enter school.",
+      "setup": true,
+      "default": ""
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor(s)"
+      },
+      "description": "Enter supervisor(s).",
+      "setup": true,
+      "default": ""
+    },
+    "external_supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "外校导师",
+        "en": "External supervisors"
+      },
+      "description": "Name and affiliation of any external supervisor.",
+      "setup": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Enter submission date.",
+      "setup": true,
+      "default": ""
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Student ID on the declaration page. Insert the approved declaration text in the declaration section (reg. 14.6.4(b)).",
+      "setup": false,
+      "default": ""
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter declaration date.",
+      "setup": false,
+      "default": ""
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Enter line spacing.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "2"
+      ]
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷次",
+        "en": "Volume"
+      },
+      "description": "Current volume and total volume count, e.g. Volume 1 of 2.",
+      "setup": false,
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional thesis subtitle.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "acknowledgements",
+    "abbreviations",
+    "publications",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "class": "thesis"
+}

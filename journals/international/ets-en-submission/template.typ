@@ -6,7 +6,7 @@
   let s(k)=slots.at(k,default:none)
   let present(x)=x not in (none,"",[])
   let mode=g("output")
-  let print-title=not meta.is_blind and mode in ("preview","title-page")
+  let print-title=not meta.is_blind and mode in ("preview","title-page","manuscript")
   let print-paper=mode!="title-page" or meta.is_blind
   let final=mode=="accepted" and not meta.is_blind
   let people=if print-title or final{meta.authors}else{()}
@@ -44,10 +44,10 @@
     set par(first-line-indent:0pt,leading:1.55pt,spacing:13.1pt,justify:true)
     [#strong([ABSTRACT:]) #emph(s("abstract"))]
   })
-  let objects(c)={
+  let objects(c,num:"1")={
     set figure(gap:3.8pt)
-    show figure.where(kind:table):set figure(supplement:[Table],numbering:"1")
-    show figure.where(kind:image):set figure(supplement:[Figure],numbering:"1")
+    show figure.where(kind:table):set figure(supplement:[Table],numbering:num)
+    show figure.where(kind:image):set figure(supplement:[Figure],numbering:num)
     show figure:set figure.caption(position:top)
     show figure.where(kind:image):f=>context{
       let gap=text.size+par.leading
@@ -91,7 +91,7 @@
       wordmark(meta.title)
       for a in people{author-block(a,full:true)}
       if present(s("abstract")){v(23.1pt);abstract-c()}
-      if mode=="preview" and present(s("acknowledgements")){head([Acknowledgments (local preview only)],1);s("acknowledgements")}
+      if present(s("acknowledgements")){head([Acknowledgments],1);s("acknowledgements")}
     },front:true)
   }
   if print-paper{
@@ -108,7 +108,7 @@
       }
       set heading(numbering:"1.1.1.")
       show heading:k=>context{
-        let n=numbering(k.numbering,..counter(heading).at(k.location()))
+        let n=if k.numbering==none{[]}else{numbering(k.numbering,..counter(heading).at(k.location()))}
         if k.depth < 3{head([#n #k.body],k.depth)}else{text(size:10pt,weight:"bold",style:"italic")[#n #k.body.] + h(.35em)}
       }
       if present(s("body")){objects(oni-run-in-headings(s("body"),levels:range(3,11)))}
@@ -118,7 +118,33 @@
         head([References],1)
         render-bib(s("bibliography"),size:9pt,leading:3.3pt,hanging-indent:0pt,entry-spacing:9.3pt)
       }
-      if present(s("appendix")){head([Appendix],1);objects(oni-run-in-headings(s("appendix"),levels:range(3,11)))}
+      if present(s("appendix")){
+        let a=s("appendix")
+        let count=a.fields().at("children",default:(a,)).filter(x=>x.func()==heading and x.depth==1).len()
+        counter(heading).update(0)
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        let app-object(n)=[#numbering("A",calc.max(1,counter(heading).get().at(0,default:1)))#n]
+        show figure.where(kind:image):set figure(numbering:app-object)
+        show figure.where(kind:table):set figure(numbering:app-object)
+        show heading.where(level:1):it=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          it
+        }
+        if count<=1 {
+          head([Appendix],1)
+          set heading(numbering:none)
+          objects(oni-run-in-headings(a,levels:range(3,11)),num:app-object)
+        } else {
+          let app-num(..n)={
+            let ns=n.pos()
+            if ns.len()==1 {[Appendix #numbering("A",ns.first())]}else{numbering("A.1",..ns)}
+          }
+          set heading(numbering:app-num,supplement:[Appendix])
+          objects(oni-run-in-headings(a,levels:range(3,11)),num:app-object)
+        }
+      }
     })
   }
 }

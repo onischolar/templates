@@ -1,0 +1,65 @@
+{
+  "id": "technical-gazette-research-article",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/technical-gazette-research-article/technical-gazette.csl",
+  "name": {
+    "zh": "《技术公报》投稿论文",
+    "en": "Tehnički vjesnik / Technical Gazette — Research Article"
+  },
+  "description": {
+    "zh": "适用于克罗地亚《技术公报》（Tehnički vjesnik / Technical Gazette）的研究论文、综述与专业论文投稿。",
+    "en": "For original research, reviews and professional papers submitted to Tehnički vjesnik / Technical Gazette."
+  },
+  "reference": {
+    "label": "Technical Gazette — Instructions for Authors",
+    "url": "https://hrcak.srce.hr/upute/upute_autorima_Tehnicki_vjesnik.pdf"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Choose the suggested article category.",
+      "setup": true,
+      "options": [
+        "Original scientific paper",
+        "Preliminary communication",
+        "Subject review",
+        "Professional paper"
+      ],
+      "default": "Original scientific paper"
+    },
+    "contact_titles": {
+      "type": "string",
+      "label": {
+        "zh": "作者职称与学位",
+        "en": "Author titles and degrees"
+      },
+      "description": "Titles and degrees in author order, separated by semicolons (e.g., PhD; MSc).",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "bibliography",
+    "abbreviations",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "contact_titles"
+    ]
+  }
+}

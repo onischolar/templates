@@ -12,12 +12,12 @@
   let logos(left-side: true) = {
     if left-side {
       grid(columns: (46pt, 40pt), column-gutter: 9pt, align: horizon,
-        image("assets/footer_logo_abav.svg", height: 13mm),
-        image("assets/footer_logo_asa.svg", height: 13mm))
+        image("assets/footer_logo_abav.svg", alt: "Belgian Acoustical Association", height: 13mm),
+        image("assets/footer_logo_asa.svg", alt: "Acoustical Society of America", height: 13mm))
     } else {
       grid(columns: (49pt, 45pt), column-gutter: 5pt, align: horizon,
-        image("assets/footer_logo_eaa2.svg", height: 14mm),
-        image("assets/footer_logo_sfa.svg", height: 13mm))
+        image("assets/footer_logo_eaa2.svg", alt: "European Acoustics Association", height: 14mm),
+        image("assets/footer_logo_sfa.svg", alt: "French Acoustics Society", height: 13mm))
     }
   }
   set document(title: meta.title, author: authors.map(a => a.name))
@@ -25,7 +25,7 @@
   set par(first-line-indent: 0pt, justify: true, leading: 1.36pt, spacing: 1.36pt)
   set page(paper: "a4", margin: m, columns: 2, footer-descent: 8pt,
     background: context {
-      if here().page() > 1 { place(top + left, image("assets/header_lines.svg", width: 100%)) }
+      if here().page() > 1 { place(top + left, image("assets/header_lines.svg", alt: "Decorative conference header", width: 100%)) }
     },
     footer: context {
       if counter(page).get().first() > 1 { v(8.42pt) }
@@ -41,7 +41,7 @@
   let title = block(width: content-width, {
     set par(justify: false, first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
     align(center, {
-      image("assets/header_logo_acoustics27.png", height: 42mm)
+      image("assets/header_logo_acoustics27.png", alt: "Acoustics 2027 conference logo", height: 42mm)
       v(17pt)
       block(sticky: true, below: 11pt, text(size: 14.4pt, weight: "bold", upper(meta.title)))
       if authors.len() > 0 {

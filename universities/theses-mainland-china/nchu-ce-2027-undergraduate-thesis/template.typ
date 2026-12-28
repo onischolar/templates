@@ -178,7 +178,7 @@
     let ns=nums.pos()
     if ns.len()==1 {[第 #ns.first() 章]}else if ns.len() <= 3{ns.map(str).join(".")}else if ns.len()==4{[#(ns.last())、]}else if ns.len()==5{[（#(ns.last())）]}else{[#(ns.last())）]}
   }
-  if m("toc",default:true)!=false{
+  {
     v(12pt)
     mid(cn([目　录],size:15pt,font:zh-sans,weight:"bold"))
     v(16pt)

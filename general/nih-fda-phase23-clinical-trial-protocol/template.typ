@@ -230,4 +230,17 @@
     bib("11   REFERENCES")
     sec("appendix","Appendix")
   }else if not has(title){block(text(size:14pt,weight:"bold",[Clinical Trial Protocol]))}
+
+  let bssr-only = (
+    "confidentiality", "schedule-of-activities", "justification-for-intervention", "study-intervention-s-or-experimental-manipulation-s",
+    "study-intervention-s-or-experimental-manipulation-s-administ", "study-intervention-or-experimental-manipulation-description", "administration-and-or-dosing", "fidelity",
+    "interventionist-training-and-tracking", "study-intervention-experimental-manipulation-adherence", "rescue-therapy", "study-intervention-experimental-manipulation-discontinuation",
+    "discontinuation-of-study-intervention-experimental-manipulat", "endpoint-and-other-non-safety-assessments", "safety-assessments", "definition-of-adverse-events",
+    "definition-of-serious-adverse-events", "relationship-to-study-intervention-experimental-manipulation", "definition-of-unanticipated-problems", "unanticipated-problems-reporting",
+    "analysis-of-the-primary-endpoint-s", "abbreviations-and-special-terms",
+  )
+  if not social and bssr-only.any(k=>slots.at(k, default:none) not in (none,"",[],[ ],())) {
+    let notice = if meta.lang_code=="zh" { "当前导出件不包含已填写的其他栏目。请将研究方案类型切换为“行为与社会科学”查看该方案专有栏目。" } else { "Content entered for another form is not included in this export. Choose Behavioral/social sciences under Protocol type to review the fields specific to that protocol." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

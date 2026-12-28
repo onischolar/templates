@@ -2,6 +2,12 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -67,7 +73,7 @@
   show figure.where(kind: image): set figure(alt: "Legend for a separately supplied figure; the source image is omitted.") if is-main
   show figure.where(kind: image): it => context {
     let parts = if is-main { oni-parts(it) } else { none }
-    if parts == none { if is-main and it.caption != none { it.caption } else { it } } else {
+    if parts == none { if is-main and it.caption != none { it.caption; oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿」檢視，並另行上傳原圖。") } else { it } } else {
       block(width: 100%, above: 8pt, below: 8pt, sticky: parts.body.func() == grid or parts.translated != none or parts.note != none, align(left, {
         if parts.number != none { parts.number }
         if parts.title != none {
@@ -82,6 +88,7 @@
       }
       if parts.translated != none { block(width: 100%, above: 0.35em, sticky: parts.note != none, align(left, parts.translated)) }
       if parts.note != none { block(width: 100%, above: 0.35em, align(left, text(size: 0.85em, parts.note))) }
+      oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿」檢視，並另行上傳原圖。")
       parts.footnotes
     }
   }
@@ -135,6 +142,14 @@
       }
     }
   }
+  let print-references(fresh: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      heading(numbering: none)[References]
+      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 12pt, entry-spacing: 13pt) }
+      else { slot("bib_manual") }
+    }
+  }
   let print-supplement() = {
     if has("appendix") {
       part("appendix", "Supplementary material")
@@ -146,7 +161,18 @@
     part("tables", "Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
-    print-supplement()
+    if has("appendix") { print-supplement() }
+    else {
+      part("introduction", "Introduction")
+      part("methods", "Methods")
+      part("results", "Results")
+      if has("body") { slot("body"); parbreak() }
+      part("discussion", "Discussion")
+      part("tables", "Tables")
+      part("figure-legends", "Figure legends")
+      part("figures", "Figures")
+    }
+    print-references()
   } else if mode == "message-file" {
     part("highlights", "Highlights")
   } else if mode == "title-page" {
@@ -166,14 +192,13 @@
     part("competing-interests", "Competing interests", allow: named)
     part("declaration-of-generative-ai", "Declaration of generative AI")
     part("acknowledgements", "Acknowledgements", allow: named)
-    if has("bibliography") {
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 12pt, entry-spacing: 13pt)
-    }
+    print-references(fresh: false)
     part("tables", "Tables", fresh: false)
     part("figure-legends", "Figure legends", fresh: false)
     part("figures", if is-main and true { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: false)
     if not is-main { part("highlights", "Highlights") }
-    if not is-main { print-supplement() }
+    if not is-main { print-supplement() } else if has("appendix") {
+      oni-export-notice("Appendix material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")
+    }
   }
 }

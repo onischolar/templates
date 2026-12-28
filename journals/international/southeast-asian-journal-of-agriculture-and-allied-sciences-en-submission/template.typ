@@ -6,9 +6,9 @@
  let s(k)=slots.at(k,default:none)
  let ok(v)=v not in ("",none,[])
  let mode=g("output")
- let cover=not meta.is_blind and mode!="manuscript" and (mode=="title-page" or meta.authors.len()>0 or ok(g("correspondence_email")))
- let article=meta.is_blind or mode!="title-page"
- let authors=if cover{meta.authors}else{()}
+ let cover=mode=="title-page" or (not meta.is_blind and mode=="preview" and (meta.authors.len()>0 or ok(g("correspondence_email"))))
+ let article=mode!="title-page"
+ let authors=if not meta.is_blind{meta.authors}else{()}
  let unit(a)=if ok(a.at("name_en",default:"")){a.name_en}else{a.name}
  let units=authors.map(a=>a.affiliation_list.map(unit)).flatten().filter(ok).dedup()
  let nums(a)=a.affiliation_list.map(unit).filter(x=>x in units).dedup().map(x=>str(units.position(u=>u==x)+1)).join(",")
@@ -53,6 +53,10 @@
   [#metadata(none)<sajaas-start>]
   v(3pt)
   row(strong(meta.title),n:14pt,below:12pt,sticky:true)
+  if mode=="manuscript" and authors.len()>0 {
+    for a in authors {row([#strong(a.name)#if ok(nums(a)){super(nums(a))}],n:9pt,below:2pt)}
+    for (i,u) in units.enumerate(){row(emph([#super(str(i+1)) #u]),n:9pt,below:2pt)}
+  }
   let kw=meta.at("keywords_list",default:()).sorted()
   if ok(s("abstract")) or kw.len()>0{
    block(width:100%,inset:8pt,stroke:.8pt+black,radius:24pt,breakable:true,{
@@ -90,10 +94,19 @@
   show table.cell.where(y:0):set align(center+top)
   show table.cell:set par(first-line-indent:0pt,leading:2pt,justify:false)
   if ok(s("body")){oni-run-in-headings(s("body"),levels:(4,))}
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+
+
+  if not meta.is_blind and mode in ("preview","manuscript") {
+    if omitted-slot("acknowledgements") {heading(numbering:none)[Acknowledgments];block(width:100%,slots.at("acknowledgements",default:none));parbreak()}
+  }
+
   if ok(s("bibliography")){
    heading(level:1)[References]
    render-bib(s("bibliography"),size:11pt,leading:3.4pt,hanging-indent:.5in)
   }
   if ok(s("appendix")){oni-run-in-headings(s("appendix"),levels:(4,))}
  }
+
 }

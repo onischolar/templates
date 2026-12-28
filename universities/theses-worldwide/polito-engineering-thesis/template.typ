@@ -198,6 +198,7 @@
     if has(s("abstract")){part(tr([Riassunto],if has(s("abstract-en")){[Abstract in Italian]}else{[Abstract]}),s("abstract"))}
     if has(s("abstract-en")){part([Abstract],s("abstract-en"))}
     if not materials and named and has(s("acknowledgements")){part(tr([Ringraziamenti],[Acknowledgments]),s("acknowledgements"))}
+    if named and has(s("dedication")){part(tr([Dedica],[Dedication]),emph(s("dedication")))}
   }
   context if query(heading.where(outlined:true)).len()>0{part(tr([Indice],[Contents]),outline(title:none,depth:3))}
   if not materials{
@@ -255,11 +256,15 @@
     chapter-break()
     app.update(true)
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: tr([Appendice],[Appendix]))
     let a=s("appendix")
     let ns=if a.has("children"){a.children}else{(a,)}
     if not ns.any(x=>x.func()==heading and x.fields().at("depth",default:x.fields().at("level",default:1))==1){heading(level:1,tr([Appendice],[Appendix]))}
     a
   }
   if materials and named and has(s("acknowledgements")){part(tr([Ringraziamenti],[Acknowledgments]),s("acknowledgements"),listed:true)}
+
+  if (not phd) and not meta.is_blind and ("license", "originality",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(if meta.lang_code == "it" { "La pagina di licenza e dichiarazione di originalità appartiene alla tesi di dottorato. Selezionare Dottorato per verificarla." } else { "The license and originality declaration page belongs to the doctoral thesis format. Choose Doctorate to review it." }))
+  }
 }

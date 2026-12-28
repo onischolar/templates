@@ -72,17 +72,8 @@
   }
   show table:set text(size:8pt,top-edge:8pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:2.2pt,spacing:2.2pt)
-  set table(stroke:none,inset:(x:3pt,y:3pt))
-  show table:it=>{
-    let f=it.fields()
-    let cells=f.remove("children")
-    let head=cells.at(0,default:none)
-    if head!=none and head.func()==table.header and it.stroke==none and not cells.any(c=>c.func() in (table.hline,table.vline)) {
-      table(..f,
-        table.header(repeat:head.fields().at("repeat",default:true),table.hline(stroke:.7pt),..head.children,table.hline(stroke:.5pt)),
-        ..cells.slice(1),table.hline(stroke:.7pt))
-    } else {it}
-  }
+  set table(stroke: (_, y) => if y == 0 { (top: .7pt, bottom: .5pt) }, inset:(x:3pt,y:3pt))
+  show table: it => block(breakable: true, stroke: (bottom: .7pt), it)
   let row(c,s:n,p:pitch,j:false)=block(width:100%,above:0pt,below:0pt,{
     set text(font:serif,size:s,top-edge:s,bottom-edge:0pt)
     set par(first-line-indent:0pt,justify:j,leading:p - s,spacing:p - s)
@@ -138,7 +129,17 @@
       if has(g("funding_statement")) {par(g("funding_statement"))}
     }
   }
-  if "appendix" in slots {slots.appendix}
+  if "appendix" in slots {
+    let a=slots.appendix
+    counter(heading).update(0)
+    let app-num(..n)={
+      let ns=n.pos()
+      if ns.len()==1 {[Appendix #numbering("A",ns.first())]}else{numbering("A.1",..ns)}
+    }
+    set heading(numbering:app-num,supplement:[Appendix])
+    if not a.fields().at("children",default:(a,)).any(x=>x.func()==heading and x.depth==1) {heading(numbering:none)[Appendix]}
+    a
+  }
   if (slots.bibliography not in (none,[])) {
     hd([References])
     {

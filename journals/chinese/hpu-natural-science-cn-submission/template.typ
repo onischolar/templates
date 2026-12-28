@@ -3,6 +3,42 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   let val(k)=meta.at(k,default:none)
   let part(k)=slots.at(k,default:none)
   let has(x)=x not in ("",none,[],())
@@ -178,8 +214,8 @@ show block:set block(breakable:true);it.body})}
     block(sticky:true,below:gap,run([致谢],caption-size,font:zh-sans,weight:"bold"))
     part("acknowledgements")
   }
-  if has(part("appendix")){part("appendix")}
-  if has(part("bibliography")){
+  if has(part("appendix")){render-appendix(part("appendix"))}
+  if has(part("bibliography")) or has(part("bibliography-en")){
     block(sticky:true,above:gap,below:4pt,run([参考文献],10.5pt,font:zh-sans,weight:"bold"))
     set text(font:zh-serif+latin-serif,size:caption-size,top-edge:caption-size,bottom-edge:0pt)
     let rows=slots.at("bib_entries",default:())
@@ -202,6 +238,15 @@ show block:set block(breakable:true);it.body})}
         if e.target==none{entry}else{[#entry#label(e.target)]}
       }
     }else{render-bib(part("bibliography"),size:caption-size,leading:4pt,entry-spacing:4pt)}
+    let matched=rows.map(e=>{
+      let key=e.key+" = "
+      let separator=if english.any(v=>v.starts-with(key)){key}else{" "+key}
+      if e.lang=="zh" and e.key!=""{english.find(v=>v.starts-with(separator) and v.len()>separator.len())}
+    })
+    let unmatched=english.filter(v=>v not in (""," ") and v not in matched)
+    if unmatched.len()>0{
+      block(above:4pt, [未匹配的英文译文（请核对引文键）：#unmatched.map(v=>text(v)).join(linebreak())])
+    }
   }
   }
   notes-front()

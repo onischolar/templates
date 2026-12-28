@@ -1,9 +1,104 @@
 {
-  "id":"acl-arr-conference-paper",
-  "name":{"zh":"ACL ARR 会议论文","en":"ACL ARR conference paper"},
-  "description":{"zh":"适用于采用 ACL ARR 版式的 ACL、COLING、NAACL 和 EACL 主会长短论文匿名投稿稿及具名终稿。","en":"For anonymous submissions and named final manuscripts using the ACL ARR format for long and short papers at ACL, COLING, NAACL, and EACL."},
-  "class":"article","category":"journal","lang":"en-US","citationStyle":"association-for-computational-linguistics",
-  "reference":{"label":"ACL Rolling Review author instructions and official ACL author kit","url":"https://aclrollingreview.org/authors"},
-  "slotOrder":["abstract","body","limitations","ethics","acknowledgements","bibliography","sources-of-examples","appendix"],
-  "review":{"privateFields":[],"privateSlots":["acknowledgements"]}
+  "id": "acl-arr-conference-paper",
+  "name": {
+    "zh": "ACL ARR 会议论文",
+    "en": "ACL ARR conference paper"
+  },
+  "description": {
+    "zh": "适用于采用 ACL ARR 版式的长短研究论文及具名终稿，含 COLING、CoNLL、SIGDIAL 与 WMT 的会议模式。",
+    "en": "ACL ARR research manuscripts and named final papers, including conference-specific COLING, CoNLL, SIGDIAL and WMT layouts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "association-for-computational-linguistics",
+  "reference": {
+    "label": "ACL Rolling Review author instructions and official ACL author kit",
+    "url": "https://aclrollingreview.org/authors"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "limitations",
+    "ethics",
+    "anonymous-ethics",
+    "ai-use",
+    "acknowledgements",
+    "bibliography",
+    "sources-of-examples",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics"
+    ]
+  },
+  "params": {
+    "venue_mode": {
+      "type": "string",
+      "label": {
+        "en": "Conference format",
+        "zh": "会议版式"
+      },
+      "description": "Select conference and stage. For ARR and applicable tracks, supply the Limitations section. Enable the software’s anonymous review switch fo",
+      "default": "arr",
+      "setup": true,
+      "options": [
+        "arr",
+        "coling-review",
+        "coling-final",
+        "coling-demo",
+        "conll-review",
+        "conll-final",
+        "sigdial-review",
+        "sigdial-named",
+        "wmt-review",
+        "wmt-named"
+      ],
+      "optionLabels": {
+        "arr": {
+          "en": "ACL ARR standard",
+          "zh": "ACL ARR 通用"
+        },
+        "coling-review": {
+          "en": "COLING anonymous ARR review",
+          "zh": "COLING 匿名审稿"
+        },
+        "coling-final": {
+          "en": "COLING named research final",
+          "zh": "COLING 具名终稿"
+        },
+        "coling-demo": {
+          "en": "COLING named system demo",
+          "zh": "COLING 具名演示"
+        },
+        "conll-review": {
+          "en": "CoNLL archival anonymous review",
+          "zh": "CoNLL 存档论文匿名审稿"
+        },
+        "conll-final": {
+          "en": "CoNLL named archival final",
+          "zh": "CoNLL 具名存档终稿"
+        },
+        "sigdial-review": {
+          "en": "SIGDIAL direct anonymous research",
+          "zh": "SIGDIAL 直接投稿匿名研究稿"
+        },
+        "sigdial-named": {
+          "en": "SIGDIAL named final / demo",
+          "zh": "SIGDIAL 具名终稿／演示"
+        },
+        "wmt-review": {
+          "en": "WMT anonymous research (6–10 pages)",
+          "zh": "WMT 匿名研究（6–10页）"
+        },
+        "wmt-named": {
+          "en": "WMT named final / system paper",
+          "zh": "WMT 具名终稿／系统论文"
+        }
+      }
+    }
+  }
 }

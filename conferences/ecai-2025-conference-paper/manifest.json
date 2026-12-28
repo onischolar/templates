@@ -1,0 +1,70 @@
+{
+  "id": "ecai-2025-conference-paper",
+  "name": {
+    "zh": "ECAI 欧洲人工智能会议（2025 版式）",
+    "en": "ECAI European Conference on Artificial Intelligence (2025 layout)"
+  },
+  "description": {
+    "zh": "适用于 ECAI 2025 往届论文的双栏版式。2026 与 IJCAI 合办使用 IJCAI 作者工具包；2027 独立会的新模板待发布。",
+    "en": "For the ECAI 2025 proceedings layout. The joint IJCAI–ECAI 2026 used the IJCAI kit; the ECAI 2027 template is pending."
+  },
+  "class": "article",
+  "category": "general",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ecai-2025-conference-paper/references.csl",
+  "reference": {
+    "label": "ECAI 2025 Call for Papers",
+    "url": "https://ecai2025.org/call-for-papers/"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "submission_id": {
+      "type": "string",
+      "label": {
+        "zh": "投稿编号",
+        "en": "Submission ID"
+      },
+      "description": "Assigned submission number for review."
+    },
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export part"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "supplement"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "论文",
+          "en": "Paper"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": "Write extra material in the supplementary-material section and select Supplementary material for a separate PDF.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "supplementary-material"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contact"
+    ]
+  }
+}

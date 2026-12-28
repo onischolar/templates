@@ -1,0 +1,191 @@
+{
+  "id": "journal-of-surgical-research-submission",
+  "name": {
+    "zh": "《外科研究杂志》研究论文",
+    "en": "Journal of Surgical Research Research Article"
+  },
+  "description": {
+    "zh": "适用于《外科研究杂志》原创研究稿，含独立投稿图表及补充材料。",
+    "en": "Original research for Journal of Surgical Research, with separate artwork and supplementary files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-surgical-research-submission/citation-locator.csl",
+  "reference": {
+    "label": "Journal of Surgical Research Guide for Authors",
+    "url": "https://www.journalofsurgicalresearch.com/authorinfo"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "选择主稿、完整核对稿或独立文件。",
+        "en": "Choose manuscript, full review copy or a separate submission file."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement",
+        "highlights",
+        "visual",
+        "cover",
+        "artwork"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "visual": {
+          "zh": "视觉摘要",
+          "en": "Visual abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "artwork": {
+          "zh": "独立图表",
+          "en": "Separate artwork"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的邮寄地址。",
+        "en": "Corresponding author’s mailing address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "zh": "含国际区号。",
+        "en": "Telephone including country code."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序用分号分隔。",
+        "en": "Degrees in author order separated by semicolons."
+      },
+      "default": ""
+    },
+    "group_authorship": {
+      "type": "string",
+      "label": {
+        "zh": "协作组署名",
+        "en": "Group authorship"
+      },
+      "description": {
+        "zh": "研究协作组或联盟名称。",
+        "en": "Name of the study group or collaborative consortium."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "试验注册平台及编号。",
+        "en": "Clinical trial registry and registration number."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "consent",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "highlights",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "funding-role",
+    "competing-interests",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "consent",
+      "data-availability",
+      "correspondence",
+      "cover-letter"
+    ]
+  }
+}

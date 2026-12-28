@@ -1,0 +1,135 @@
+{
+  "id": "aes-convention-paper",
+  "name": {
+    "zh": "音频工程学会（AES）大会论文",
+    "en": "Audio Engineering Society Convention Paper"
+  },
+  "description": {
+    "zh": "适用于 AES 大会的完整同行评审论文与 Express Paper 双栏稿。",
+    "en": "For peer-reviewed convention manuscripts and Express Papers submitted to the Audio Engineering Society."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/aes-convention-paper/references.csl",
+  "reference": {
+    "label": "AES 161st Convention Author Templates",
+    "url": "https://aesshow.com/submissions/"
+  },
+  "params": {
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Paper type"
+      },
+      "default": "peer",
+      "options": [
+        "peer",
+        "express"
+      ],
+      "optionLabels": {
+        "peer": {
+          "zh": "完整同行评审论文",
+          "en": "Peer-reviewed paper"
+        },
+        "express": {
+          "zh": "快速论文",
+          "en": "Express Paper"
+        }
+      },
+      "setup": true
+    },
+    "conference_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Convention name"
+      },
+      "description": {
+        "zh": "会议方所给届次，例如 AES 161st Convention。",
+        "en": "Meeting name provided by AES, e.g. AES 161st Convention."
+      },
+      "setup": true
+    },
+    "conference_details": {
+      "type": "string",
+      "label": {
+        "zh": "日期及地点",
+        "en": "Dates and venue"
+      },
+      "description": {
+        "zh": "会议方所给日期、地点，例如 2026 October 30–November 1, Nashville, TN, USA。",
+        "en": "Dates and venue supplied by the meeting."
+      },
+      "setup": true
+    },
+    "paper_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper number"
+      },
+      "description": {
+        "zh": "AES 分配的论文编号。",
+        "en": "Paper identifier assigned by AES."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "用于页眉的简短题名。",
+        "en": "Short title used in the running head."
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "作者页眉",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "按署名顺序填写姓氏，留空自动生成。",
+        "en": "Author surnames in byline order. Leave blank to generate automatically."
+      }
+    },
+    "publication_notice": {
+      "type": "string",
+      "label": {
+        "zh": "授权出版声明",
+        "en": "Authorized publication notice"
+      },
+      "description": {
+        "zh": "填入会议方授权使用的出版声明。尚未录用或无授权时留空。",
+        "en": "Publication notice authorized by the meeting. Leave blank before acceptance or when not authorized."
+      }
+    }
+  },
+  "slotOrder": [
+    "conference-mark",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "ai-use",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors",
+      "publication_notice",
+      "paper_number"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

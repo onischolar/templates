@@ -11,11 +11,16 @@
   let font=if bodyfont=="calibri"{("Calibri",)+latin-sans}else if bodyfont=="helvetica"{("Helvetica",)+latin-sans}else{latin-serif}
   let visible=not meta.is_blind
   let author=if visible and meta.authors.len()>0{meta.authors.first().name}else{""}
-  let full=has(slot("body")) or has(slot("abstract")) or has(slot("appendix")) or has(slot("bibliography"))
+  let full= (
+    has(slot("body")) or has(slot("abstract")) or has(slot("appendix")) or has(slot("bibliography"))
+    or has(slot("preface"))
+    or has(slot("abbreviations"))
+    or (not meta.is_blind and (has(slot("dedication")) or has(slot("acknowledgements"))))
+  )
   set document(title:if has(meta.title){meta.title}else{doc-type},author:if has(author){(author,)}else{()})
   set page(paper:"us-letter",margin:1in,header:none,footer:none)
   set text(font:font,lang:"en",size:12pt,top-edge:12pt,bottom-edge:0pt)
-  set par(leading:12pt,spacing:12pt,first-line-indent:0pt,justify:false)
+  set par(leading:15.6pt,spacing:15.6pt,first-line-indent:0pt,justify:false)
   {
     set align(center)
     set par(leading:3.8pt,spacing:3.8pt)
@@ -52,7 +57,7 @@
     show heading:set text(weight:"regular",size:12pt)
     show heading:set align(center)
     show heading:set block(above:0pt,below:12pt,sticky:true)
-    set par(first-line-indent:(amount:.5in,all:true),leading:12pt,spacing:12pt)
+    set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt)
     let front(name,c)={
       pagebreak(weak:true)
       heading(name)
@@ -68,7 +73,7 @@
     context{
       if query(heading.where(outlined:true)).len()>0{
         front([TABLE OF CONTENTS],{
-          set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
+          set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
           outline(title:none,depth:2)
         })
       }
@@ -95,7 +100,7 @@
     footer:if full and pn!="upper-right"{context{align(if pn=="bottom-center"{center}else{right},counter(page).display("1"))}}else{none},
     header-ascent:.5in,footer-descent:.5in)
   show:oni-academic-defaults
-  set par(leading:12pt,spacing:12pt,first-line-indent:(amount:.5in,all:true),justify:false)
+  set par(leading:15.6pt,spacing:15.6pt,first-line-indent:(amount:.5in,all:true),justify:false)
   set text(font:font,lang:"en",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set heading(numbering:if get("headings",d:"plain")=="numbered"{"1.1"}else{none},outlined:true)
   show heading:set text(size:12pt,weight:"bold")

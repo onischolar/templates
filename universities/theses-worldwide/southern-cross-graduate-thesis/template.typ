@@ -136,6 +136,7 @@
         heading(numbering:none,[References])
         render-bib(s("bibliography"),size:fs,leading:3pt,entry-spacing:6pt,hanging-indent:.5in)
       }
+      if not publication and not meta.is_blind and present(s("co-authorship")) {block(width:100%,above:6pt,below:6pt,[Statements of authorship are included in the thesis incorporating publications. Select that thesis mode.])}
       if publication and not meta.is_blind and present(s("co-authorship")){front([Appendix: Statements of Authorship],s("co-authorship"))}
       if present(s("appendix")){
         jump()

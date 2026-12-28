@@ -1,0 +1,180 @@
+{
+  "id": "millersville-university-graduate-thesis",
+  "name": {
+    "zh": "米勒斯维尔大学硕博学位论文",
+    "en": "Millersville University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于米勒斯维尔大学硕士学位论文与博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Millersville University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis & Dissertation Guidelines and Requirements, October 2025",
+    "url": "https://www.millersville.edu/gsal/files/archived/graduate-forms/thesis-diss-guidelines-rev-oct-2025.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订版式",
+        "en": "Binding"
+      },
+      "description": "Electronic submission or wider margin for binding.",
+      "setup": true,
+      "default": "digital",
+      "options": [
+        "digital",
+        "print"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子提交",
+          "en": "Electronic submission"
+        },
+        "print": {
+          "zh": "印刷装订",
+          "en": "Printed copy"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Month and year of degree conferral.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Name and credentials of the research advisor.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Approval date"
+      },
+      "description": "Date of the defense approval.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the optional copyright notice.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference title"
+      },
+      "description": "Heading appropriate to your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Select a permitted typeface.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "arial",
+        "bookman"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "bookman": {
+          "zh": "Bookman",
+          "en": "Bookman"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "introduction",
+    "body",
+    "endnotes",
+    "appendix",
+    "glossary",
+    "bibliography"
+  ]
+}

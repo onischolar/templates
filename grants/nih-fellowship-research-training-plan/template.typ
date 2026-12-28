@@ -57,4 +57,97 @@
       render-bib(s("bibliography"), size: 11pt, leading: 2pt, entry-spacing: 2pt)
     }
   }
+  if meta.at("attachment", default: "draft") in ("strategy", "aims", "candidate", "timeline", "rcr", "sponsor", "summary", "narrative", "resubmission",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+    let lang = meta.at("lang", default: "en")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "文獻表不列在此匯出稿中。請在匯出選項中選擇「參考文獻」產生。" }
+      else if code == "zh" { "文献表不列在此导出件中。请在导出选项中选择“参考文献”生成。" }
+      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « References cited » dans les options d’export." }
+      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「References cited」を選択してください。" }
+      else { "The reference list belongs in a separate export. Select “References cited” in the export options to create it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+
+  // Filled fields belonging to another official form or attachment remain in the manuscript.
+  let omitted-field-notice(keys, en, zh, tw, ko, ar, private:false) = {
+    if (not private or not meta.is_blind) and keys.any(k => slots.at(k,default:none) not in (none,"",[],[ ],())) {
+      let lang = meta.at("lang", default:"en")
+      let code = meta.at("lang_code", default:"en")
+      let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { "目前匯出稿未包含已填寫的其他欄目。" + tw }
+      else if code == "zh" { "当前导出件不包含已填写的其他栏目。" + zh }
+      else if code == "ko" and ko != en { "현재 내보내기에 다른 양식의 입력 내용이 포함되어 있지 않습니다. " + ko }
+      else if code == "ar" and ar != en { "هذا التصدير لا يتضمن محتوى النموذج الآخر. " + ar }
+      else { "Content entered for another form is not included in this export. " + en }
+      block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,breakable:true,text(notice))
+    }
+  }
+  if mode != "candidate" {
+    omitted-field-notice(
+      (
+      "overall-training-goals",
+      "candidate-preparedness",
+      "candidate-self-assessment",
+      "scientific-perspective",
+    ),
+      "Choose Candidate goals (3 pages) to review candidate statements.",
+      "请切换“候选人陈述（3页）”查看。",
+      "請切換“候選人陳述（3頁）”查看。",
+      "Choose Candidate goals (3 pages) to review candidate statements.",
+      "Choose Candidate goals (3 pages) to review candidate statements.",
+      private:true,
+    )
+  }
+  if mode != "timeline" {
+    omitted-field-notice(
+      (
+      "training-activities",
+    ),
+      "Choose Training timeline (3 pages) to review training activities.",
+      "请切换“培训与时间表（3页）”查看。",
+      "請切換“培訓與時間表（3頁）”查看。",
+      "Choose Training timeline (3 pages) to review training activities.",
+      "Choose Training timeline (3 pages) to review training activities.",
+    )
+  }
+  if mode != "aims" {
+    omitted-field-notice(
+      (
+      "specific-aims",
+    ),
+      "Choose Specific aims (1 page) to review the aims attachment.",
+      "请切换“研究目标（1页）”查看。",
+      "請切換“研究目標（1頁）”查看。",
+      "Choose Specific aims (1 page) to review the aims attachment.",
+      "Choose Specific aims (1 page) to review the aims attachment.",
+    )
+  }
+  if mode != "rcr" {
+    omitted-field-notice(
+      (
+      "responsible-conduct",
+    ),
+      "Choose RCR training (1 page) to review responsible conduct training.",
+      "请切换“科研诚信培训（1页）”查看。",
+      "請切換“科研誠信培訓（1頁）”查看。",
+      "Choose RCR training (1 page) to review responsible conduct training.",
+      "Choose RCR training (1 page) to review responsible conduct training.",
+    )
+  }
+  if mode != "sponsor" {
+    omitted-field-notice(
+      (
+      "mentoring-plan",
+      "prior-mentoring",
+      "research-training-commitment",
+      "research-training-environment",
+      "candidate-potential",
+    ),
+      "Choose Sponsor commitment (6 pages) to review mentoring and commitment sections.",
+      "请切换“导师承诺（6页）”查看导师承诺。",
+      "請切換“導師承諾（6頁）”查看導師承諾。",
+      "Choose Sponsor commitment (6 pages) to review mentoring and commitment sections.",
+      "Choose Sponsor commitment (6 pages) to review mentoring and commitment sections.",
+      private:true,
+    )
+  }
 }

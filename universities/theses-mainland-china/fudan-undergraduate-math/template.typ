@@ -22,7 +22,7 @@
 
   let cover = meta.at("cover_pdf", default: "")
   if not meta.is_blind and cover != "" {
-    oni-embed-pdf-pages(cover, pages: meta.at("cover_pages", default: (1,)))
+    oni-embed-pdf-pages(cover, pages: range(1,calc.max(1,calc.floor(meta.at("cover_pages", default: 1)))+1))
   } else {
     page(paper: "a4", margin: margins, header: none, footer: none)[
       #set par(first-line-indent: 0pt, justify: false, leading: 0.4em, spacing: 10pt)

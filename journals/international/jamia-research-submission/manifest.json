@@ -1,19 +1,19 @@
 {
   "id": "jamia-research-submission",
   "name": {
-    "zh": "Journal of the American Medical Informatics Association 投稿稿",
-    "en": "Journal of the American Medical Informatics Association Submission Manuscript"
+    "zh": "《美国医学信息学会杂志》（JAMIA）及 JAMIA Open 投稿稿",
+    "en": "JAMIA / JAMIA Open Research Manuscript"
   },
   "description": {
-    "zh": "适用于 Journal of the American Medical Informatics Association 的研究论文投稿稿件。",
-    "en": "Research submission manuscript for Journal of the American Medical Informatics Association."
+    "zh": "适用于 JAMIA 和 JAMIA Open 研究论文投稿，主稿保留供审阅附录，也可独立导出补充材料。",
+    "en": "Research manuscript for JAMIA and JAMIA Open; review-only appendices included, with a separate supplementary export option."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "elsevier-vancouver",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/jamia-research-submission/jamia-submission.csl",
   "reference": {
-    "label": "Journal of the American Medical Informatics Association – official author instructions (accessed 2026-12-27)",
+    "label": "JAMIA General Instructions",
     "url": "https://academic.oup.com/jamia/pages/General_Instructions"
   },
   "params": {
@@ -56,6 +56,91 @@
         "en": "Correspondence address"
       },
       "description": "Enter the corresponding author's full mailing address."
+    },
+    "journal_variant": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "default": "jamia",
+      "options": [
+        "jamia",
+        "open"
+      ],
+      "optionLabels": {
+        "jamia": {
+          "zh": "JAMIA",
+          "en": "JAMIA"
+        },
+        "open": {
+          "zh": "JAMIA Open",
+          "en": "JAMIA Open"
+        }
+      },
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿（文后图注）",
+          "en": "Submission manuscript (legends at end)"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料（含附录）",
+          "en": "Supplementary material (appendices)"
+        },
+        "figures-file": {
+          "zh": "独立图槽",
+          "en": "Figures slot"
+        },
+        "tables-file": {
+          "zh": "独立表槽",
+          "en": "Tables slot"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": "Main includes review appendices. Export supplementary material separately; new supplement manuscripts have independent references.",
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding phone"
+      },
+      "description": "Corresponding author telephone number, including country code."
     }
   },
   "slotOrder": [
@@ -66,27 +151,47 @@
     "abstract-results",
     "abstract-discussion",
     "abstract-conclusion",
+    "lay-summary",
     "introduction",
+    "background-significance",
+    "objective",
     "methods",
     "results",
     "body",
     "discussion",
+    "conclusion",
     "author-contributions",
     "funding",
     "competing-interests",
     "data-availability",
+    "data-availability-blind",
     "acknowledgements",
     "ethics",
+    "ethics-blind",
     "bibliography",
     "tables",
     "figure-legends",
     "figures",
-    "appendix"
+    "appendix",
+    "graphical-abstract",
+    "cover-letter",
+    "ai-disclosure"
   ],
   "review": {
     "privateFields": [
       "author_degrees",
-      "correspondence_address"
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "cover-letter",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "data-availability",
+      "ethics",
+      "competing-interests"
     ]
   },
   "requires": "0.18.4"

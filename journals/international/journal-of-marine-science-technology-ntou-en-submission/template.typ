@@ -1,5 +1,5 @@
 #import "/__oni__/bib.typ": render-bib
-#import "/__oni__/prelude.typ": latin-serif
+#import "/__oni__/prelude.typ": latin-serif, oni-parts
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta: (:), slots: (:)) = {
@@ -57,13 +57,35 @@
   show table:set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt,justify:false)
   set table(stroke:.5pt,inset:(x:4.5pt,y:4pt))
-  show table: set table(fill: (x, y) => if y == 0 { tablefill } else { none })
-  show table: it => {
-    let head = it.at("children", default: ()).at(0, default: none)
-    if head != none and head.func() == table.header {
-      show table.cell.where(y: 0): set text(fill: teal, weight: "bold")
-      it
-    } else { it }
+  let shaded-table(t)={
+    if t.func()!=table{return t}
+    let fields=t.fields()
+    let cells=fields.remove("children")
+    let idx=cells.position(c=>c.func()==table.header)
+    if idx==none{return t}
+    let head=cells.at(idx)
+    let hf=head.fields()
+    let hc=hf.remove("children")
+    let color-head(c)={
+      if c.func() in (table.hline,table.vline){c}
+      else if c.func()==table.cell{
+        let cf=c.fields()
+        let body=cf.remove("body")
+        if not cf.keys().contains("fill"){cf.insert("fill",tablefill)}
+        table.cell(..cf,text(fill:teal,weight:"bold",body))
+      }else{table.cell(fill:tablefill,text(fill:teal,weight:"bold",c))}
+    }
+    let h=table.header(..hf,..hc.map(color-head))
+    table(..fields,..cells.slice(0,idx),h,..cells.slice(idx+1))
+  }
+  show figure.where(kind:table):it=>{
+    let p=oni-parts(it)
+    if p==none{return it}
+    p.words
+    block(width:100%,sticky:true,below:5.5pt,p.captions)
+    shaded-table(p.body)
+    if p.note!=none{p.note}
+    p.footnotes
   }
   show footnote.entry:set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
   show footnote.entry:set par(leading:4pt,spacing:4pt,first-line-indent:0pt,justify:false)
@@ -125,5 +147,29 @@
       ({render-bib((slots.at("bib_manual", default: none)), hanging-indent:14.4pt, leading:3.4pt, entry-spacing:9.4pt);if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries.map(e => e + (label: "[" + str(e.index) + "]",)),mode:"hanging",hanging-indent:14.4pt,leading:3.4pt,entry-spacing:9.4pt)}})
     }
   }
-  if "appendix" in slots {slots.appendix}
+  if "appendix" in slots {
+    let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}
+    let pieces=seq(slots.appendix)
+    let is-top(c)=c.func()==heading and c.at("depth",default:1)==1
+    let cuts=pieces.enumerate().filter(pair=>is-top(pair.at(1))).map(pair=>pair.at(0))
+    counter(heading).update(0)
+    let count=calc.max(1,cuts.len())
+    for i in range(count){
+      let letter=numbering("A",i+1)
+      let start=if i==0{0}else{cuts.at(i)}
+      let end=cuts.at(i+1,default:pieces.len())
+      counter(figure.where(kind:table)).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(math.equation).update(0)
+      {
+        set heading(numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")},supplement:[Appendix])
+        show heading.where(level:1):it=>hd([Appendix #letter#if has(it.body) and it.body!=[Appendix]{[. #it.body]}],cnt:true)
+        show figure.where(kind:table):set figure(numbering:n=>numbering("A.1",i+1,n))
+        show figure.where(kind:image):set figure(numbering:n=>numbering("A.1",i+1,n))
+        set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
+        if cuts.len()==0{heading(level:1,[Appendix])}
+        pieces.slice(start,end).join()
+      }
+    }
+  }
 }

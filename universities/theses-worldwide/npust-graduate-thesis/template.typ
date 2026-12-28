@@ -78,8 +78,15 @@
     show heading:it=>block(sticky:true,below:gap,centered(it.body,size:16pt,font:face,bold:true))
     heading(t,numbering:none,outlined:listed)
   }
-  let zh-abs=if en{s("abstract-zh")}else{s("abstract")}
-  let en-abs=if en{s("abstract")}else{s("abstract-en")}
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zh-abs=if en{s("abstract-zh")}else{merge-primary("abstract-zh")}
+  let en-abs=if en{merge-primary("abstract-en")}else{s("abstract-en")}
   if zh-abs not in (none,[]) or en-abs not in (none,[]) or has("acknowledgements") or heads{
     set page(..paper,footer:folio("I"),footer-descent:28.5pt,numbering:"I")
     counter(page).update(1)
@@ -197,12 +204,7 @@
   let end(t)={pagebreak(weak:true);v(5mm);heading(t,numbering:none,outlined:true)}
   if has("bibliography"){
     end(w([References],[參考文獻]))
-    if g("style") in (none,"","china-national-standard-gb-t-7714-2015-numeric"){
-      let manual=s("bib_manual")
-      if manual not in (none,[]){manual;parbreak()}
-      let entries=slots.bib_entries.sorted(key:e=>(if e.lang=="zh"{0}else if e.lang=="ja"{1}else{2},e.at("order",default:e.index)))
-      oni-bib-default(mode:"hanging",entries:entries,hanging-indent:2em,leading:8pt,entry-spacing:8pt)
-    }else{render-bib(slots.bibliography,size:14pt,leading:8pt,entry-spacing:8pt)}
+    render-bib(slots.bibliography,size:14pt,leading:8pt,entry-spacing:8pt,hanging-indent:2em)
 
   }
   if has("symbols"){end(w([Index of Symbols],[符號索引]));s("symbols")}

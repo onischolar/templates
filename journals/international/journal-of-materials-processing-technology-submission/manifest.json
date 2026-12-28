@@ -1,0 +1,141 @@
+{
+  "id": "journal-of-materials-processing-technology-submission",
+  "name": {
+    "zh": "《材料加工技术学报》投稿稿",
+    "en": "Journal of Materials Processing Technology Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Materials Processing Technology 的研究论文、综述及短篇投稿，含匿名主稿、独立题名页、研究亮点、图形摘要及补充材料。",
+    "en": "For Journal of Materials Processing Technology research papers, reviews and short communications, with anonymous manuscript, title page, highlights, graphical abstract and supplements."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Materials Processing Technology — Guide for authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-materials-processing-technology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-materials-processing-technology-submission/citation-locator.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
+      "options": [
+        "preview",
+        "main",
+        "title",
+        "highlights",
+        "supplement",
+        "graphical-abstract",
+        "cover"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete draft"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立署名页",
+          "en": "Named title page"
+        },
+        "highlights": {
+          "zh": "独立研究亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address of the corresponding author, including the country."
+    },
+    "text_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Text size"
+      },
+      "description": "The journal permits 10 or 12 pt body text.",
+      "options": [
+        "12",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        }
+      },
+      "default": "12",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "cover-letter",
+      "data-availability"
+    ]
+  },
+  "slotOrder": [
+    "present-addresses",
+    "abstract",
+    "nomenclature",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "cover-letter"
+  ]
+}

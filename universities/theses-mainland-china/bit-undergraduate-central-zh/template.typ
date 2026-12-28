@@ -44,7 +44,7 @@
       v(5pt)
     })
     if g("signed_statement")!="" {
-      oni-embed-pdf-pages(g("signed_statement"),pages:g("statement_pages",default:(1,)))
+      oni-embed-pdf-pages(g("signed_statement"),pages:range(1,calc.max(1,calc.floor(g("statement_pages",default:1)))+1))
     } else {
       side(with-head:true,{
         set par(first-line-indent:(amount:2em,all:true),leading:3.8pt,spacing:3.8pt)

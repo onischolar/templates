@@ -103,7 +103,7 @@
   }
   set par(first-line-indent:(amount:1.5em,all:false))
   slots.body
-  if s("appendix") not in (none,[]){counter(heading).update(0);set heading(numbering:"A.1");s("appendix")}
+  if s("appendix") not in (none,[]){counter(heading).update(0);set heading(numbering:"A.1", supplement: [Appendix]);s("appendix")}
   if not blind and s("acknowledgements") not in (none,[]){heading(numbering:none,[Acknowledgments]);s("acknowledgements")}
   if s("bibliography") not in (none,[]){
     heading(numbering:none,[References])

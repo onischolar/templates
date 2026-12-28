@@ -1,0 +1,100 @@
+{
+  "id": "pnas-nexus-research-article-submission",
+  "name": {
+    "zh": "《PNAS Nexus》研究论文投稿稿",
+    "en": "PNAS Nexus Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于《PNAS Nexus》研究论文和简报投稿稿及补充信息。",
+    "en": "For PNAS Nexus research report and brief report submissions and supplementary information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Information for authors",
+    "url": "https://academic.oup.com/pnasnexus/pages/general-instructions"
+  },
+  "citationStyle": "pnas",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "文件类型",
+        "en": "Document type"
+      },
+      "description": "Main includes available supplementary text. Select Main only and Supplementary information for separate uploads.",
+      "options": [
+        "main",
+        "main-only",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿及补充信息",
+          "en": "Main and supplementary information"
+        },
+        "supplement": {
+          "zh": "补充信息",
+          "en": "Supplementary information"
+        },
+        "main-only": {
+          "zh": "仅主稿（补材另交）",
+          "en": "Main only (supplement separate)"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "学科分类",
+        "en": "Classification"
+      },
+      "description": "Enter the subject classification."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": false
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "correspondence",
+      "data-availability"
+    ]
+  },
+  "slotOrder": [
+    "correspondence",
+    "author-contributions",
+    "competing-interests",
+    "abstract",
+    "significance",
+    "opening",
+    "body",
+    "methods",
+    "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "funding",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "movie-legends",
+    "dataset-legends"
+  ]
+}

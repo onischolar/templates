@@ -1,0 +1,165 @@
+{
+  "id": "ieee-computer-society-journal-submission",
+  "name": {
+    "zh": "IEEE 计算机学会期刊投稿稿",
+    "en": "IEEE Computer Society Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE 计算机学会采用标准学会期刊版式的投稿，附录和补充材料独立导出。",
+    "en": "For IEEE Computer Society journal submissions, with the standard society layout, complete reference authors, and separate appendices and supplementary materials."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ieee-computer-society-journal-submission/citation.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "IEEE Computer Society Author Guidelines and Transactions Art Submission Guide (p. 2)",
+    "url": "https://www.computer.org/publications/author-resources"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "en": "Appendices and supplementary material",
+          "zh": "附录与补充材料"
+        }
+      },
+      "setup": true,
+      "description": "Appendices and supplemental materials are submitted separately. Choose Appendices and supplementary material to export them together."
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    },
+    "paper_size": {
+      "type": "string",
+      "default": "letter",
+      "options": [
+        "letter",
+        "trim"
+      ],
+      "setup": true,
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      },
+      "optionLabels": {
+        "letter": {
+          "en": "US Letter submission",
+          "zh": "美国信纸投稿"
+        },
+        "trim": {
+          "en": "Computer Society trim",
+          "zh": "计算机学会裁切尺寸"
+        }
+      },
+      "description": "Use US Letter for submissions. Select the trim size only if the editor requests it; text area and type size remain unchanged."
+    },
+    "journal_name": {
+      "type": "string",
+      "label": {
+        "en": "Journal running head",
+        "zh": "期刊页眉"
+      },
+      "description": "Optional periodical name for the running header, e.g. IEEE TRANSACTIONS ON SOFTWARE ENGINEERING."
+    },
+    "article_type": {
+      "type": "string",
+      "default": "regular",
+      "options": [
+        "regular",
+        "brief"
+      ],
+      "setup": true,
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "optionLabels": {
+        "regular": {
+          "zh": "常规论文",
+          "en": "Regular paper"
+        },
+        "brief": {
+          "zh": "简短通信",
+          "en": "Brief communication (TC / TSUSC)"
+        }
+      },
+      "description": "TC and TSUSC briefs exclude biographies; Complete proof retains them. TETC opt-out statements belong in Author Biographies."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability"
+    ]
+  }
+}

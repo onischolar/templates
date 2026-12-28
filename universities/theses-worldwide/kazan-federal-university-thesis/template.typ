@@ -211,10 +211,19 @@
     if has(s("bibliography")){part(tr([Список литературы],[References]),render-bib(s("bibliography"),size:14pt,leading:gap,hanging-indent:12.5mm),listed:false)}
     else if has(s("bib_manual")){part(tr([Список литературы],[References]),s("bib_manual"),listed:false)}
   }else{
-    context if query(heading.where(outlined:true)).len()>0{
-      part(tr([ОГЛАВЛЕНИЕ],[CONTENTS]),outline(title:none,depth:4,indent:12pt),listed:false)
-      pagebreak(weak:true)
+    let omitted-section-notice={
+      if named and (has(s("abstract-cover-verso")) or has(s("publications"))){block(width:100%,above:8pt,below:8pt,tr([Оборот титульного листа и список работ выводятся отдельно в режиме автореферата.],[The cover verso and publications list are exported separately in Author abstract mode.]))}
+      if not ba and has(s("abstract")) {
+        block(width:100%,above:8pt,below:8pt,tr([Автореферат не включён в этот PDF. Выберите «Автореферат» в настройках экспорта для отдельного файла.],[The author abstract is not included in this PDF. Select Author abstract in the export options to create the separate file.]))
+      }
+      if ba and has(s("abstract")) {
+        block(width:100%,above:8pt,below:8pt,tr([Аннотация не включена в текст работы этого уровня. Сохраните её отдельным документом.],[The abstract is not included in the thesis format for this degree. Keep it as a separate document.]))
+      }
     }
+    context if query(heading.where(outlined:true)).len()>0{
+      part(tr([ОГЛАВЛЕНИЕ],[CONTENTS]),{outline(title:none,depth:4,indent:12pt);omitted-section-notice},listed:false)
+      pagebreak(weak:true)
+    }else{omitted-section-notice}
     if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),owned-heading:true)}
     s("body")
     if has(s("conclusion")){part(tr([Заключение],[Conclusion]),s("conclusion"))}

@@ -76,10 +76,11 @@
     "signed_forms_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签声明、授权与AI说明PDF",
-        "en": "Signed declarations, authorization and AI-use PDF"
+        "zh": "已签声明与授权PDF",
+        "en": "Signed declarations and authorization PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "声明和授权页按顺序合成PDF。若末尾含AI说明，请开启“合并PDF含AI说明”。"
     },
     "continuous_numbering": {
       "type": "boolean",
@@ -101,9 +102,10 @@
       "type": "string",
       "kind": "asset-pdf",
       "label": {
-        "zh": "已签AI工具使用情况说明PDF",
-        "en": "Genuinely signed AI-use form PDF"
-      }
+        "zh": "已签AI说明PDF",
+        "en": "Signed AI-use form PDF"
+      },
+      "description": "可单独上传已签AI说明，优先使用此文件。"
     },
     "duplex_edition": {
       "type": "boolean",
@@ -112,6 +114,70 @@
         "en": "Mirror the binding gutter for duplex printing"
       },
       "setup": true
+    },
+    "signed_forms_pages": {
+      "type": "number",
+      "label": {
+        "zh": "声明授权页数",
+        "en": "Declaration and authorization pages"
+      },
+      "description": "不含AI说明的声明与授权共几页，例如2。",
+      "default": 2
+    },
+    "signed_ai_pages": {
+      "type": "number",
+      "label": {
+        "zh": "AI说明页数",
+        "en": "AI-use form pages"
+      },
+      "description": "已签AI说明有几页，例如1。",
+      "default": 1
+    },
+    "forms_has_ai": {
+      "type": "boolean",
+      "label": {
+        "zh": "合并PDF含AI说明",
+        "en": "Combined PDF includes AI-use form"
+      },
+      "description": "AI说明紧接声明授权页时开启；另上传AI说明则优先另传文件。",
+      "default": false
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI使用",
+        "en": "Generative AI use"
+      },
+      "description": "选择是否使用生成式人工智能。未选择时两个方框均留空。",
+      "options": [
+        "unspecified",
+        "used",
+        "not-used"
+      ],
+      "optionLabels": {
+        "used": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "not-used": {
+          "zh": "否",
+          "en": "No"
+        },
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        }
+      },
+      "default": "unspecified"
+    },
+    "ai_rows": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用明细",
+        "en": "AI use details"
+      },
+      "description": "每行填一条：工具与版本|使用范围|使用过程|章节页码。",
+      "default": ""
     }
   },
   "review": {

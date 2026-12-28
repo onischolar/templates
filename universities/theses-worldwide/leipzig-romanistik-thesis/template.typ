@@ -93,8 +93,8 @@
   show heading.where(level:2): set text(size:12pt)
   show heading.where(level:3): set text(size:12pt)
   next()
-  if has("abstract") {h0([Zusammenfassung],listed:false);slot("abstract");if meta.keywords.len()>0 {[#strong[Schlüsselwörter:] #meta.keywords]};next()}
-  if has("abstract-en") {h0([Abstract],listed:false);slot("abstract-en");if meta.keywords_en.len()>0 {[#strong[Keywords:] #meta.keywords_en]};next()}
+  if has("abstract") {h0([Zusammenfassung],listed:false);slot("abstract");if meta.keywords.len()>0 {parbreak();[#strong[Schlüsselwörter:] #meta.keywords]};next()}
+  if has("abstract-en") {h0([Abstract],listed:false);slot("abstract-en");if meta.keywords_en.len()>0 {parbreak();[#strong[Keywords:] #meta.keywords_en]};next()}
   if named and has("acknowledgements") {h0([Danksagung],listed:false);slot("acknowledgements");next()}
   context if query(heading.where(outlined:true)).len()>0 {
     h0([Inhaltsverzeichnis],listed:false)
@@ -162,6 +162,7 @@
     }
   }
   if has("ai-documentation") {part([Dokumentation verwendeter KI-Hilfsmittel],slot("ai-documentation"))}
+  if not doctor and named and (has("publications") or has("biography") or has("contribution")){block(width:100%,above:6pt,below:6pt,[Publikationsverzeichnis, Eigenanteilserklärung und Lebenslauf gehören zur Promotionsfassung. Wählen Sie die Dissertation, falls zutreffend.])}
   if doctor and named {
     if has("publications") {part([Publikationsverzeichnis],slot("publications"))}
     if has("contribution") {part([Erklärung zum Eigenanteil],slot("contribution"))}

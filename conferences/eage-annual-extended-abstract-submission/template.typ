@@ -64,6 +64,7 @@
     }
     sec([Summary],s("abstract"))
   }else{
+    if has(s("abstract")){block(above:6pt,text(style:"italic")[Summary not included in the four-page manuscript. Select Separate summary to export it for the submission portal.])}
     slots.body
     if not meta.is_blind{sec([Acknowledgements],s("acknowledgements"))}
   if has(s("appendix")) {

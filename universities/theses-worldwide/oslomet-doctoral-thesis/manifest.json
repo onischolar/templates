@@ -1,0 +1,103 @@
+{
+  "id": "oslomet-doctoral-thesis",
+  "name": {
+    "zh": "奥斯陆都市大学博士学位论文",
+    "en": "Oslo Metropolitan University (OsloMet) Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于奥斯陆都市大学博士学位论文（专著型作者稿，图书馆提供正式版权页）。OniScholar 社区模板。",
+    "en": "For doctoral dissertation at Oslo Metropolitan University (OsloMet) (monograph author manuscript; the university library supplies the publication colophon). A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Publishing PhD theses and Word doctoral template, June 18, 2025",
+    "url": "https://ansatt.oslomet.no/en/publishing-phd-theses"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select English, Norwegian Bokmål or Nynorsk.",
+      "setup": true,
+      "default": "en",
+      "options": [
+        "en",
+        "nb",
+        "nn"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "nb": {
+          "zh": "书面挪威语",
+          "en": "Norwegian Bokmål"
+        },
+        "nn": {
+          "zh": "新挪威语",
+          "en": "Norwegian Nynorsk"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Faculty or centre name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Date of thesis submission.",
+      "setup": false,
+      "default": ""
+    },
+    "colophon": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Colophon"
+      },
+      "description": "Colophon supplied by the University Library, if available.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "preface",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abstract-no",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

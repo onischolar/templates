@@ -8,7 +8,7 @@
   let names=if named{m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)}else{()}
   let deg=m("degree",d:"phd")
   let award=if has(m("degree_title")){m("degree_title")}else if deg=="phd"{"Doctor of Philosophy"}else if deg=="mphil"{"Master of Philosophy"}else if deg=="masters"{"Master by Research"}else{""}
-  let lead=if m("spacing",d:"1.5")=="2"{12pt}else{6pt}
+  let lead=if m("spacing",d:"1.5")=="2"{15.6pt}else{8.7pt}
   let fam=if m("font_family",d:"serif")=="sans"{latin-sans}else{latin-serif}
   show:oni-academic-defaults.with(repeat-caption:true,continued:(p,last)=>if p>0{block(width:100%,inset:(bottom:4pt),align(left,[(continued)]))})
   show:oni-figures

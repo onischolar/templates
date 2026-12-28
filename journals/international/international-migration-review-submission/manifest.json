@@ -1,0 +1,76 @@
+{
+  "id": "international-migration-review-submission",
+  "name": {
+    "zh": "国际移民评论投稿稿",
+    "en": "International Migration Review Submission"
+  },
+  "description": {
+    "zh": "适用于《国际移民评论》匿名主稿及独立在线附录。",
+    "en": "For International Migration Review manuscripts and a separate online appendix."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-migration-review-submission/imr-author-date.csl",
+  "reference": {
+    "label": "International Migration Review Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/MRX"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": "The anonymous review switch controls names. Choose main or online appendix. Combine all appendices and supplements in the online file.",
+      "options": [
+        "manuscript",
+        "complete",
+        "appendix"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "appendix": {
+          "zh": "独立在线附录",
+          "en": "Separate online appendix"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "author-contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "author-contributions"
+    ]
+  }
+}

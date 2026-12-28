@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let oni-export-notice(en,zh,tw)={
+    let lang=meta.at("lang",default:"en-US")
+    let code=meta.at("lang_code",default:"en")
+    text(style:"italic",if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   show:oni-academic-defaults.with(table-align:left)
   let has(x)=x not in (none,"",[],[ ])
   let s(k)=slots.at(k,default:none)
@@ -137,4 +142,6 @@
     show figure.where(kind:image):set figure(numbering:none)
     s("graphical-abstract")
   }
+  if part=="Manuscript" and has(s("highlights")) {block(width:100%,oni-export-notice("Highlights: Select “Highlights” to export the separate file.","研究亮点：请选择“研究亮点”导出独立文件。","研究亮點：請選擇「研究亮點」匯出獨立檔案。"))}
+  if part=="Manuscript" and has(s("graphical-abstract")) {block(width:100%,oni-export-notice("Graphical abstract: Select “Graphical abstract” to export the separate file.","图文摘要：请选择“图文摘要”导出独立文件。","圖文摘要：請選擇「圖文摘要」匯出獨立檔案。"))}
 }

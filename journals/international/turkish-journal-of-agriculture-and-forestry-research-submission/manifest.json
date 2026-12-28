@@ -1,0 +1,73 @@
+{
+  "id": "turkish-journal-of-agriculture-and-forestry-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《土耳其农业与林业杂志》研究论文投稿",
+    "en": "Turkish Journal of Agriculture and Forestry Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Turkish Journal of Agriculture and Forestry 原创及综述投稿。",
+    "en": "Research and review manuscripts for Turkish Journal of Agriculture and Forestry."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/turkish-journal-of-agriculture-and-forestry-research-submission/references.csl",
+  "reference": {
+    "label": "Information for Authors and Manuscript Template",
+    "url": "https://journals.tubitak.gov.tr/agriculture/styleguide.html"
+  },
+  "params": {
+    "author_surnames": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓氏",
+        "en": "Author surnames"
+      },
+      "description": "Family names in author order, separated by semicolons."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Restart line numbers on each page, as required for submission.",
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "preprint",
+    "ai-disclosure",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_surnames"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "preprint",
+      "data-availability",
+      "competing-interests",
+      "consent"
+    ]
+  }
+}

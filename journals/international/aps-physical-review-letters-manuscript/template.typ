@@ -32,11 +32,6 @@
   show heading.where(level: 5): set text(weight: "regular", style: "italic")
   show heading.where(level: 6): set text(weight: "regular", style: "italic")
   set math.equation(numbering: "(1)", supplement: [Eq.])
-  show ref: r => context {
-    if r.element != none and r.element.func() == math.equation {
-      link(r.target, [Eq. #numbering(r.element.numbering, ..counter(math.equation).at(r.element.location()))])
-    } else { r }
-  }
   show figure.where(kind: image): set figure(supplement: [FIG.])
   show figure.where(kind: table): set figure(supplement: [TABLE], numbering: "I")
   set figure(gap: 5pt)
@@ -69,14 +64,32 @@
   if not blind and has(s("acknowledgements")) {
     [#emph[Acknowledgments.—] #s("acknowledgements")]
   }
-  if has(s("appendix")) {
-    heading(numbering: none)[Appendix]
-    set heading(numbering: "A.1")
-    counter(heading).update(0)
-    s("appendix")
-  }
   if has(s("bibliography")) or has(s("bib_manual")) or slots.at("bib_entries", default: ()).len() > 0 {
     heading(numbering: none)[References]
     render-bib(s("bibliography"), size: 9pt, leading: 2pt, entry-spacing: 2pt)
+  }
+  if has(s("appendix")) {
+    heading(numbering:none)[End Matter]
+    counter(heading).update(0)
+    let ap=s("appendix")
+    let nodes=if ap.has("children"){ap.children}else{(ap,)}
+    let main=nodes.filter(x=>x.func()==heading and x.at("depth",default:1)==1)
+    set heading(numbering:(..ns)=>{
+      let n=ns.pos()
+      if n.len()==1 {
+        if main.len()==1 {[Appendix:]}
+        else {[Appendix #numbering("A",n.first()):]}
+      } else {numbering("A.1",..n)}
+    },supplement:[Appendix])
+    show heading.where(level:1): h=>{
+      counter(math.equation).update(0)
+      h
+    }
+    set math.equation(numbering:n=>[(#numbering("A",calc.max(1,counter(heading).get().first()))#n)])
+    if main.len()==0{
+      heading(level:1,numbering:none)[Appendix]
+      counter(math.equation).update(0)
+    }
+    ap
   }
 }

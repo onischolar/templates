@@ -8,6 +8,7 @@
   let ar=meta.lang_code=="ar"
   let face(a)=if a{("Traditional Arabic",)+latin-serif}else{latin-serif}
   let tr(a,e)=if ar{a}else{e}
+  let bare-app=[#tr([ملحق],[Appendix])#metadata("oni-bare-appendix")]
   let named=not meta.is_blind
   let private(k)=if named{get(k)}else{""}
   let blank(x)=if has(x){x}else{[—]}
@@ -169,7 +170,7 @@
     }
     show outline.entry:e=>link(e.element.location(),block(width:100%,above:0pt,below:single,inset:if ar{(right:(e.level - 1)*3mm)}else{(left:(e.level - 1)*3mm)},{
       grid(columns:(1fr,auto),align:(start+top,end+top),column-gutter:3pt,
-        [#if e.level==1{strong([#e.prefix() #e.body()])}else{[#e.prefix() #e.body()]} #box(width:1fr,repeat[.])],e.page())
+        [#if e.level==1{strong([#e.prefix() #if e.element.body!=bare-app{e.body()}])}else{[#e.prefix() #e.body()]} #box(width:1fr,repeat[.])],e.page())
     }))
     outline(title:none,depth:4)
   }
@@ -271,14 +272,14 @@
     {
       counter(heading).update(0)
       set heading(numbering:(..ns)=>if ns.pos().len()==1{[#tr([ملحق],[Appendix]) #numbering("A",ns.pos().first())]}else{numbering("A.1",..ns.pos())},supplement:none)
-      show heading.where(level:1):h=>block(width:100%,sticky:true,align(center,context [#counter(heading).display(h.numbering) #h.body]))
+      show heading.where(level:1):h=>block(width:100%,sticky:true,align(center,context [#counter(heading).display(h.numbering) #if h.body!=bare-app{h.body}]))
       set figure(numbering:n=>[#numbering("A",counter(heading).get().first()).#n])
       set math.equation(numbering:n=>[(#numbering("A",counter(heading).get().first()).#n)])
       for (i,(h,pre,b)) in groups(s("appendix")).enumerate(){
         if i>0{next()}
         reset()
         pre.join()
-        if h!=none{h}else{heading(level:1,[])}
+        if h!=none{h}else{heading(level:1,bare-app)}
         b.join()
       }
     }

@@ -1,0 +1,186 @@
+{
+  "id": "dental-materials-journal-submission",
+  "name": {
+    "zh": "牙科材料杂志（日本）投稿论文",
+    "en": "Dental Materials Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《牙科材料杂志（日本）》英文投稿，支持正式主稿、独立题名页、图表及补充材料。",
+    "en": "For English-language submissions to Dental Materials Journal, with main manuscript, separate title page, figures, tables and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/dental-materials-journal-submission/citation.csl",
+  "reference": {
+    "label": "Dental Materials Journal Instructions to Authors",
+    "url": "https://www.jsdmd.jp/en_journal/en_instruction_authors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Body figures and tables are automatically included in the designated output. Choose the submission file or a complete review copy.",
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "supplement",
+        "figures",
+        "cover",
+        "tables"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "正式主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author’s full postal address."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "regular",
+        "review"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "研究论文",
+          "en": "Original Paper"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "regular",
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真号码",
+        "en": "Fax"
+      },
+      "description": "Corresponding author’s fax number."
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry and trial identifier, e.g. NCT01234567."
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名知情同意",
+        "en": "Anonymous consent"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "data-availability",
+    "consent",
+    "cover-letter",
+    "abbreviations"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "cover-letter",
+      "ethics-statement",
+      "data-availability",
+      "consent"
+    ]
+  }
+}

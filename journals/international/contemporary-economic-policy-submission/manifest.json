@@ -1,0 +1,127 @@
+{
+  "id": "contemporary-economic-policy-submission",
+  "name": {
+    "zh": "当代经济政策投稿稿",
+    "en": "Contemporary Economic Policy Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Contemporary Economic Policy》的匿名投稿稿、独立题名页、图表和补充材料。",
+    "en": "For Contemporary Economic Policy manuscripts, with the journal’s recommended style, anonymous review, separate title page, artwork and supporting information."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/contemporary-economic-policy-submission/cep-references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Contemporary Economic Policy Instructions to Authors",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14657287/homepage/guide.htm"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "manuscript-separated",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "manuscript-separated": {
+          "zh": "主稿（图表另交）",
+          "en": "Main manuscript (separate artwork)"
+        },
+        "review-copy": {
+          "zh": "完整核对稿（非投稿）",
+          "en": "Complete checking copy (not for submission)"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": "Choose an export file; review controls identity. Title ≤75 chars; abstract ≤100 words; ≥3 keywords, JEL codes; separate disclosure forms.",
+      "setup": true
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL codes"
+      },
+      "description": "At least three JEL categories, principal code first. Example: D12, C91, G41."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "permitted-material",
+    "ai-declaration",
+    "cover-letter",
+    "figure-legends",
+    "abbreviations"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "permitted-material",
+      "ai-declaration",
+      "cover-letter",
+      "abbreviations"
+    ]
+  },
+  "class": "article"
+}

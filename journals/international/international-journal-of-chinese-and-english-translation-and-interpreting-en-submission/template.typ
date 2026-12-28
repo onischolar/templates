@@ -4,7 +4,7 @@
   let get(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in ("",none,(),[])
   let part=get("output_part",d:"named")
-  let blind=get("is_blind")==true or part=="anonymous"
+  let blind=meta.is_blind
   let authors=if blind{()}else{get("authors",d:())}
   let nm(a)=if has(a.at("name_en",default:"")){a.name_en}else{a.name}
   let own(a)=a.at("affiliation_list",default:()).filter(x=>has(x.name))
@@ -21,11 +21,11 @@
   set page(paper:"a4",margin:(x:72pt,top:77pt,bottom:85pt),
     header-ascent:15%,header:context{
       let i=counter(page).get().first()
-      if part!="title" or blind{
+      if part!="title"{
         set text(font:latin-sans,size:11pt,top-edge:11pt,bottom-edge:0pt)
         set par.line(numbering:none)
         if i==1{
-          grid(columns:(1fr,105pt),column-gutter:5pt,align:(top+left,top+right),emph(journal),href(home,home))
+          grid(columns:(1fr,105pt),column-gutter:5pt,align:(top+left,top+right),emph(journal),home.replace(regex("[@._+/-]"),m=>m.text+str(sym.zws)))
           v(3.3pt)
           line(length:100%,stroke:.75pt)
           v(12.7pt)
@@ -38,7 +38,7 @@
     },
     footer-descent:21%,footer:context{
       let i=counter(page).get().first()
-      if i>1 and (part!="title" or blind){align(right,sr(str(i),9pt))}
+      if i>1 and (part!="title"){align(right,sr(str(i),9pt))}
     })
   set par(justify:true,leading:lead,spacing:lead+6pt,first-line-indent:body-indent)
   let identity(a)={
@@ -69,7 +69,7 @@
       for (a,b) in bs{[#strong(nm(a)) #b];parbreak()}
     }
   }
-  if part=="title" and not blind{
+  if part=="title"{
     block(width:100%,below:12pt,sticky:true,sr(meta.title,18pt,w:"bold"))
     for a in authors{identity(a)}
     showv("Declarations and Acknowledgement:",get("named_disclosures"))

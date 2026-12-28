@@ -1,0 +1,157 @@
+{
+  "id": "infancy-submission",
+  "name": {
+    "en": "Infancy Submission",
+    "zh": "婴幼儿研究投稿稿"
+  },
+  "description": {
+    "en": "For Infancy research and registered reports, separate title pages, cover letters and supporting files.",
+    "zh": "适用于《婴幼儿研究》研究论文、注册报告、独立题名页及附件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Infancy Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15327078/homepage/forauthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
+      "options": [
+        "manuscript",
+        "separate",
+        "title",
+        "cover-letter",
+        "named",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "complete checking copy"
+        },
+        "named": {
+          "en": "Manuscript",
+          "zh": "稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "separate": {
+          "en": "Manuscript with separate displays",
+          "zh": "主稿（图表另交）"
+        },
+        "cover-letter": {
+          "en": "Separate cover letter",
+          "zh": "独立投稿附信"
+        }
+      },
+      "setup": true
+    },
+    "figure_index": {
+      "type": "number",
+      "label": {
+        "zh": "图序号",
+        "en": "Figure index"
+      },
+      "default": 0,
+      "description": "0 exports all; enter a positive figure number for one artwork file."
+    },
+    "table_index": {
+      "type": "number",
+      "label": {
+        "zh": "表序号",
+        "en": "Table index"
+      },
+      "default": 0,
+      "description": "0 exports all tables; enter a positive index to export one table."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": "Total words including title, abstract, text and references."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "anonymous-data-availability",
+    "anonymous-ethics",
+    "preregistration",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "notes",
+    "ai-disclosure",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  }
+}

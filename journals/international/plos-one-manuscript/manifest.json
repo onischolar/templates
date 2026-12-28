@@ -11,10 +11,10 @@
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "plos",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/plos-one-manuscript/plos-locator.csl",
   "reference": {
-    "label": "PLOS official shared LaTeX manuscript kit v3.8 (April 2026)",
-    "url": "https://journals.plos.org/plosone/s/latex"
+    "label": "PLOS ONE Submission Guidelines",
+    "url": "https://journals.plos.org/plosone/s/submission-guidelines"
   },
   "params": {
     "plos_submission": {
@@ -23,7 +23,7 @@
         "zh": "独立提供图件",
         "en": "Submit figures separately"
       },
-      "description": "Enable to retain image captions without embedded images. Upload original figures separately; disable for a complete review PDF.",
+      "description": "Enable to retain image captions without embedded images in the main manuscript. Upload original figures separately.",
       "default": false,
       "setup": true
     },
@@ -34,6 +34,44 @@
         "en": "Short title"
       },
       "description": "The short running title requested by the journal."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for peer review. Disable for accessible PDF.",
+      "default": true
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Complete includes supplements; Main retains captions; Supporting exports material, appendices and references separately.",
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "supporting"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supporting": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -45,7 +83,9 @@
     "acknowledgements",
     "ai-declaration",
     "bibliography",
+    "supporting-information-captions",
     "supporting-information",
     "appendix"
-  ]
+  ],
+  "requires": "0.18.4"
 }

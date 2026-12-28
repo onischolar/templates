@@ -1,0 +1,105 @@
+{
+  "id": "fmcad-conference-paper",
+  "name": {
+    "en": "International Conference on Formal Methods in Computer-Aided Design (FMCAD)",
+    "zh": "计算机辅助设计形式化方法国际会议论文"
+  },
+  "description": {
+    "en": "For FMCAD regular, tool and case-study papers. Review papers include the optional appendix; final papers omit it. Separate appendix export is available.",
+    "zh": "适用于 FMCAD 普通、工具与案例研究论文。审稿可含附录，终稿不印附录，可另行导出。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "FMCAD 2026 Call for Papers and official fmcad.cls",
+    "url": "https://fmcad.org/FMCAD26/cfp/"
+  },
+  "citationStyle": "ieee",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Enter the funding agency and grant numbers. Leave blank when there is no funding."
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript output",
+        "zh": "稿件用途"
+      },
+      "default": "review",
+      "setup": true,
+      "description": "Review includes the appendix. Final omits it; export it separately if needed.",
+      "options": [
+        "review",
+        "final",
+        "supplement"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Review with appendix",
+          "zh": "完整审稿"
+        },
+        "final": {
+          "en": "Camera-ready (no appendix)",
+          "zh": "终稿（无附录）"
+        },
+        "supplement": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      }
+    },
+    "conference_year": {
+      "type": "string",
+      "label": {
+        "en": "Conference year",
+        "zh": "会议年份"
+      },
+      "description": "Meeting year, e.g. 2026."
+    },
+    "published_doi": {
+      "type": "string",
+      "label": {
+        "en": "Publication DOI",
+        "zh": "出版 DOI"
+      },
+      "description": "Publisher-assigned article DOI, e.g. 10.34727/2026/isbn.978-3-85448-093-8_51."
+    },
+    "start_page": {
+      "type": "number",
+      "label": {
+        "en": "First printed page",
+        "zh": "出版起始页"
+      },
+      "description": "Publisher-assigned first printed page, e.g. 472."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "anonymous-acknowledgements",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-disclosure",
+    "bibliography"
+  ]
+}

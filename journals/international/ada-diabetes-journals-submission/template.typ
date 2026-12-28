@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind { (("data-availability", meta.at("anonymous_data_availability", default: "")), ("resource-availability", meta.at("anonymous_resource_availability", default: "")), ("ethical-statement", meta.at("anonymous_ethical_statement", default: ""))).filter(x => x.last() != "").fold(slots, (acc, pair) => acc + ((pair.first()): text(pair.last()))) } else { slots }
   show: oni-academic-defaults.with(table-align: left)
   let has(x) = x not in (none, "", [], [ ])
   let s(k) = slots.at(k, default: none)

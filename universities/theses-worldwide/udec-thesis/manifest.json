@@ -1,0 +1,193 @@
+{
+  "id": "udec-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es",
+  "name": {
+    "en": "Universidad de Concepción Thesis",
+    "zh": "康塞普西翁大学学位论文"
+  },
+  "description": {
+    "en": "Undergraduate, master's and doctoral theses at Universidad de Concepción. A community template by OniScholar.",
+    "zh": "适用于智利康塞普西翁大学本科、硕士和博士学位论文。OniScholar 社区模板。"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "UdeC Pauta para estructura de tesis y depósito de postgrado (2019 y 2023)",
+    "url": "https://bibliotecas.udec.cl/recursos/recepcion-de-tesis-en-repositorio-udec/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "en": "Grado",
+        "zh": "学位类型"
+      },
+      "default": "magister",
+      "options": [
+        "pregrado",
+        "magister",
+        "doctorado"
+      ],
+      "optionLabels": {
+        "pregrado": {
+          "en": "Pregrado",
+          "zh": "本科"
+        },
+        "magister": {
+          "en": "Magíster",
+          "zh": "硕士"
+        },
+        "doctorado": {
+          "en": "Doctorado",
+          "zh": "博士"
+        }
+      },
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "en": "Facultad",
+        "zh": "学院"
+      },
+      "description": {
+        "en": "Nombre completo de la facultad.",
+        "zh": "学院全名，如 Facultad de Educación。"
+      },
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "en": "Programa",
+        "zh": "专业"
+      },
+      "description": {
+        "en": "Nombre de la carrera o programa de estudio.",
+        "zh": "专业或研究生项目名称。"
+      },
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "en": "Título o grado",
+        "zh": "学位名称"
+      },
+      "description": {
+        "en": "Denominación oficial del título o grado.",
+        "zh": "准确的学位名称，如 Magíster en Educación。"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "en": "Profesor guía",
+        "zh": "指导教师"
+      },
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "en": "Profesor coguía",
+        "zh": "协同导师"
+      }
+    },
+    "advisor_orcid": {
+      "type": "string",
+      "label": {
+        "en": "ORCID del guía",
+        "zh": "导师 ORCID"
+      },
+      "description": {
+        "en": "ORCID del profesor guía de postgrado.",
+        "zh": "研究生导师的 ORCID。"
+      }
+    },
+    "coadvisor_orcid": {
+      "type": "string",
+      "label": {
+        "en": "ORCID del coguía",
+        "zh": "协同导师 ORCID"
+      }
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "en": "Mes",
+        "zh": "月份"
+      },
+      "description": {
+        "en": "Mes de presentación, por ejemplo diciembre.",
+        "zh": "提交月份，如 diciembre。"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "en": "Año",
+        "zh": "年份"
+      },
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "en": "Ciudad",
+        "zh": "城市"
+      },
+      "default": "Concepción",
+      "setup": true
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "en": "Tipografía",
+        "zh": "字体"
+      },
+      "default": "arial",
+      "options": [
+        "arial",
+        "times"
+      ],
+      "optionLabels": {
+        "arial": {
+          "en": "Arial 12",
+          "zh": "Arial 12 磅"
+        },
+        "times": {
+          "en": "Times New Roman 14",
+          "zh": "Times New Roman 14 磅"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "body",
+    "glossary",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "advisor_orcid",
+      "coadvisor_orcid"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "id": "diabetes-research-and-clinical-practice-research-submission",
+  "name": {
+    "zh": "《糖尿病研究与临床实践》研究论文",
+    "en": "Diabetes Research and Clinical Practice Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《糖尿病研究与临床实践》研究论文投稿及独立文件。",
+    "en": "Research manuscript and associated submission files for Diabetes Research and Clinical Practice."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "elsevier-vancouver",
+  "reference": {
+    "label": "Diabetes Research and Clinical Practice Author Guidelines",
+    "url": "https://www.sciencedirect.com/journal/diabetes-research-and-clinical-practice/publish/guide-for-authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "匿名由软件的匿名审稿开关控制。投稿前填写核实的伦理、资金及利益冲突声明。",
+        "en": "The anonymous review switch controls names. Complete ethics, funding and conflict statements before submission."
+      },
+      "default": "submission",
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "highlights",
+        "submission",
+        "graphical"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "highlights": {
+          "zh": "独立研究亮点",
+          "en": "Separate highlights"
+        },
+        "submission": {
+          "zh": "投稿稿",
+          "en": "Submission"
+        },
+        "graphical": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系电话。",
+        "en": "Telephone number of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现工作地址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "现地址与开展研究时的单位不同时填写。",
+        "en": "Present affiliation if different from the institution where the work was conducted."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "登记库名称、网址和登记号。",
+        "en": "Trial registry name, URL, and registration number."
+      },
+      "default": ""
+    },
+    "research_category": {
+      "type": "string",
+      "label": {
+        "zh": "研究类别",
+        "en": "Research category"
+      },
+      "description": {
+        "zh": "如临床研究。",
+        "en": "Basic Research, Clinical Research, or Epidemiology."
+      },
+      "default": "Clinical Research",
+      "options": [
+        "Basic Research",
+        "Clinical Research",
+        "Epidemiology"
+      ],
+      "optionLabels": {
+        "Basic Research": {
+          "zh": "基础研究",
+          "en": "Basic Research"
+        },
+        "Clinical Research": {
+          "zh": "临床研究",
+          "en": "Clinical Research"
+        },
+        "Epidemiology": {
+          "zh": "流行病学",
+          "en": "Epidemiology"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "highlights",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "introduction",
+    "conceptual-framework",
+    "methods",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "implications",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "conflict-of-interest",
+    "funding",
+    "data-availability",
+    "group-authorship",
+    "acknowledgements",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ethics",
+      "consent",
+      "consent-publication"
+    ]
+  },
+  "class": "article"
+}

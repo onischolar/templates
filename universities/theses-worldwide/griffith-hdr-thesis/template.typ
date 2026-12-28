@@ -12,7 +12,7 @@
   let named=not m("is_blind",d:false)
   let names=if named {m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)} else {()}
   let degree=if m("degree",d:"Doctor of Philosophy")=="Professional doctorate" {m("degree_title",d:"Professional doctorate")} else {m("degree",d:"Doctor of Philosophy")}
-  let lead=if m("spacing",d:"1.5")=="2" {12pt} else {6pt}
+  let lead=if m("spacing",d:"1.5")=="2" {15.6pt} else {8.7pt}
   let bodyfont=if m("font_family",d:"sans")=="serif" {latin-serif} else {latin-sans}
   set document(title:m("title"),author:names)
   set text(font:bodyfont,size:12pt,lang:"en",region:"AU",fill:black,top-edge:1em,bottom-edge:0pt)

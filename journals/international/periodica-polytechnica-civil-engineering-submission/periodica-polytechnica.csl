@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>Periodica Polytechnica Civil Engineering</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/periodica-polytechnica-civil-engineering-submission/periodica-polytechnica.csl</id>
+    <link rel="self" href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/periodica-polytechnica-civil-engineering-submission/periodica-polytechnica.csl"/>
+    <link rel="documentation" href="https://pp.bme.hu/ci/about/submissions"/>
+    <category citation-format="numeric"/>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" initialize-with=". " sort-separator=", " delimiter=", "/>
+      <substitute><names variable="editor"/><text variable="publisher"/></substitute>
+    </names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="editors">
+    <names variable="editor">
+      <name name-as-sort-order="all" initialize-with=". " sort-separator=", " delimiter=", "/>
+      <label form="short" prefix=" (" suffix=")"/>
+    </names>
+  </macro>
+  <macro name="pages">
+    <group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group>
+  </macro>
+  <macro name="identifier">
+    <choose>
+      <if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if>
+      <else-if variable="URL">
+        <group delimiter=" ">
+          <text value="[online] Available at:"/><text variable="URL"/>
+          <date variable="accessed" prefix="[Accessed: " suffix="]"><date-part name="day" suffix=" "/><date-part name="month" suffix=" "/><date-part name="year"/></date>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+  </citation>
+  <bibliography second-field-align="flush" entry-spacing="1" line-spacing="1">
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="] "/>
+      <group delimiter=" ">
+        <group delimiter=" " suffix=".">
+          <text macro="author"/>
+          <group delimiter=", ">
+            <text variable="title" prefix="&quot;" suffix="&quot;"/>
+            <choose>
+              <if type="article-journal article-magazine article-newspaper" match="any">
+                <text variable="container-title"/>
+                <group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group>
+                <choose><if variable="page"><text macro="pages"/></if><else><text variable="number"/></else></choose>
+                <text macro="year"/>
+              </if>
+              <else-if type="chapter paper-conference" match="any">
+                <group delimiter=" " prefix="In: "><text macro="editors"/><text variable="container-title"/></group>
+                <text variable="publisher"/><text variable="publisher-place"/><text macro="year"/><text macro="pages"/>
+              </else-if>
+              <else-if type="webpage post-weblog" match="any"><text macro="year"/></else-if>
+              <else>
+                <text variable="genre"/><text variable="publisher"/><text variable="publisher-place"/><text variable="number"/><text macro="year"/>
+              </else>
+            </choose>
+          </group>
+        </group>
+        <text variable="ISBN"/>
+        <text macro="identifier" display="block"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

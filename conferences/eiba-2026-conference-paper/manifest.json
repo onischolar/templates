@@ -1,0 +1,70 @@
+{
+  "id": "eiba-2026-conference-paper",
+  "name": {
+    "zh": "EIBA 2026 国际商务会议论文",
+    "en": "EIBA 2026 Conference Paper"
+  },
+  "description": {
+    "zh": "适用于欧洲国际商务学会 EIBA 2026 年会竞争与互动论文的匿名投稿及录用稿。",
+    "en": "For competitive and interactive research papers at the European International Business Academy (EIBA) 2026 conference."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/eiba-2026-conference-paper/eiba-2026.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "EIBA 2026 official Conference Paper Guidelines",
+    "url": "https://www.eiba2026.aau.dk/submissions/conference-paper-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择论文版式或导出文件。匿名审稿开关独立控制署名。",
+        "en": "Choose the paper layout or export file. Anonymous review controls author identity independently."
+      },
+      "setup": true,
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "审稿主稿",
+          "en": "Review manuscript"
+        },
+        "final": {
+          "zh": "录用稿",
+          "en": "accepted paper"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "notes",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts"
+    ]
+  },
+  "class": "article"
+}

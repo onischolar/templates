@@ -36,7 +36,6 @@
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:10pt,spacing:10pt,justify:true)
-  if ug and not blind and g("cover_pdf")!=""{oni-embed-pdf-pages(g("cover_pdf"),pages:(1,));back()}
   leaf({
     set par(first-line-indent:0pt,leading:5pt,justify:false)
     if g("classification")!=""{align(right,text([#g("classification")],size:16pt,font:sans,weight:"bold"))}
@@ -196,5 +195,4 @@
       slots.at("biography",default:[]);parbreak();slots.at("publications",default:[])
     })
   }
-  if ug and not blind{if g("back_pdf")!=""{oni-embed-pdf-pages(g("back_pdf"),pages:(1,))}else{leaf([])}}
 }

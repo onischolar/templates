@@ -1,6 +1,42 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -19,10 +55,10 @@
   set page(paper:"a4",margin:(x:3.18cm,y:2.54cm),numbering:"1",
     number-align:center+bottom,footer-descent:30%)
   set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt,lang:"zh")
-  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:6pt,spacing:6pt)
+  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:8.7pt,spacing:8.7pt)
   let row(c,font:zh-serif,weight:"regular",where:left)=block(width:100%,{
     set text(font:font,weight:weight)
-    set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:where==left)
+    set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:where==left)
     align(where,c)
   })
   row(meta.title,font:zh-strong,where:center,weight:"bold")
@@ -62,7 +98,7 @@
   show table:set text(size:12pt)
   show table:set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
   s("body")
-  if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if has(s("appendix")){render-appendix(s("appendix"))}
   if named and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
   if has(s("bibliography")) or slots.bib_entries.len()>0{
     heading(numbering:none)[参考文献]
@@ -71,7 +107,7 @@
       let q=ln.split("=")
       if q.len()>1 and q.first()!=""{ov.insert(q.first(),q.slice(1).join("="))}
     }
-    set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
+    set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt)
     if ov.len()>0 and slots.bib_entries.len()>0{
       slots.at("bib_manual",default:none)
       for e in slots.bib_entries{
@@ -79,7 +115,7 @@
           if e.label!=none{e.label}else{[]},
           [#par(ov.at(e.key,default:e.body))#if e.target!=none{label(e.target)}])
       }
-    }else{render-bib(slots.bibliography,size:12pt,leading:6pt)}
+    }else{render-bib(slots.bibliography,size:12pt,leading:8.7pt)}
   }
   if has(g("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0{
     v(12pt)

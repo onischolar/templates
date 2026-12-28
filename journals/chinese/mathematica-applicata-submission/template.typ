@@ -5,7 +5,8 @@
   show: oni-academic-defaults
   show: oni-figures
   let p(k,default:"")=meta.at(k,default:default)
-  let s(k)=slots.at(k,default:[])
+  let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
+  let s(k)=if k=="abstract" and meta.lang_code!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:[])}else{slots.at(k,default:[])}
   let has(x)=x not in (none,"",[],[ ])
   let en=meta.lang_code=="en"
   let L(c,e)=if en{e}else{c}
@@ -68,6 +69,7 @@
   block(inset:(x:28pt),{
     let ab=s("abstract")
     if has(ab){row([#text(font:if en{latin-serif}else{zh-sans},weight:"bold")[#L("摘要：","Abstract: ")]#ab],font:if en{latin-serif}else{zh-kai},size:if en{9pt}else{10.5pt},below:0pt)}
+    if both-zh{row([另填的中文摘要仍保留在原稿，请合并至主摘要后提交。],font:zh-serif,size:10.5pt)}
     let main-kws=if en and meta.keywords_en_list.len()>0{meta.keywords_en_list}else{meta.keywords_list}
     if main-kws.len()>0{row([#strong(L("关键词：","Key words: "))#main-kws.join("; ")],size:if en{9pt}else{10.5pt},below:0pt)}
     let clc=if has(p("clc")){[#strong(L("中图分类号：","CLC Number: "))#p("clc")]}else{[]}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="minimal">
+ <info><title>Diabetes &amp; Metabolism Journal</title><id>https://onischolar.com/styles/diabetes-and-metabolism-journal-submission</id><link href="https://onischolar.com/styles/diabetes-and-metabolism-journal-submission" rel="self"/><link href="https://e-dmj.org/file/Instructions_for_authors_2026_9_9.pdf" rel="documentation"/><author><name>OniScholar Community</name></author><category citation-format="numeric"/><category field="medicine"/><updated>2026-12-27T00:00:00+00:00</updated><rights license="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights></info>
+ <locale><terms><term name="page-range-delimiter">-</term></terms></locale>
+ <macro name="author"><names variable="author"><name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", " delimiter-precedes-et-al="always"/><substitute><names variable="editor"><name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", "/><label prefix=", "/></names></substitute></names></macro>
+ <macro name="editor"><names variable="editor"><name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", "/><label prefix=", " suffix="."/></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="edition"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></if><else><text variable="edition"/></else></choose></macro>
+ <macro name="publication"><group delimiter="; "><text variable="publisher"/><text macro="year"/></group></macro>
+ <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=","><text variable="citation-number"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></layout></citation>
+ <bibliography et-al-min="7" et-al-use-first="6" second-field-align="flush">
+  <layout suffix=".">
+    <text variable="citation-number" suffix=". "/>
+    <group delimiter=". ">
+      <text macro="author"/><text variable="title"/>
+      <choose>
+       <if type="article-journal"><group><text variable="container-title" form="short"/><group prefix=" " delimiter=";"><text macro="year"/><group delimiter=":"><group><text variable="volume"/><choose><if variable="issue"><choose><if is-numeric="issue"/><else><text variable="issue" prefix="(" suffix=")"/></else></choose></if></choose></group><text variable="page"/></group></group></group></if>
+       <else-if type="chapter paper-conference" match="any"><group delimiter=". "><group prefix="In: " delimiter=" "><text macro="editor"/><text variable="container-title"/></group><text macro="edition"/><group delimiter=". "><text macro="publication"/><text variable="page" prefix="p"/></group></group></else-if>
+       <else-if type="article" variable="genre"><group delimiter=". "><text variable="genre" prefix="[" suffix="]"/><group delimiter=" " prefix="Posted "><date variable="issued" delimiter=" "><date-part name="year"/><date-part name="month" form="short" strip-periods="true"/><date-part name="day"/></date></group><text variable="URL"/></group></else-if><else-if type="webpage post post-weblog" match="any"><group delimiter=". "><group delimiter=" "><text variable="URL" prefix="Available from: "/><group prefix="(updated of " suffix=")"><date variable="accessed" delimiter=" "><date-part name="month" form="long"/><date-part name="day" suffix=","/><date-part name="year"/></date></group></group></group></else-if>
+       <else><group delimiter=". "><text macro="edition"/><group delimiter=". "><text macro="publication"/><text variable="page" prefix="p"/></group></group></else>
+      </choose>
+      <choose><if type="article-journal" variable="volume page" match="all"/><else><text variable="DOI" prefix="https://doi.org/"/></else></choose><text variable="note"/>
+    </group>
+  </layout>
+ </bibliography>
+</style>

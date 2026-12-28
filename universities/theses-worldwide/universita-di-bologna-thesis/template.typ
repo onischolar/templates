@@ -153,7 +153,7 @@
     pagebreak(weak:true)
     appendix.update(true)
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendice])
     let a = s("appendix")
     let children = if a.has("children") { a.children } else { (a,) }
     if not children.any(x => x.func() == heading and x.fields().at("depth",default:x.fields().at("level",default:1)) == 1) {
@@ -167,4 +167,5 @@
   if doctoral and named and g("review_copy") == true and has(s("publications")) {
     section([Relazione sulle attività svolte e sulle eventuali pubblicazioni], s("publications"))
   }
+  if named and has(s("publications")) and not (doctoral and g("review_copy")==true){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",[La relazione sulle attività e pubblicazioni non è inclusa in questo formato. Selezionare Dottorato e la copia per la valutazione per esportarla.]))}
 }

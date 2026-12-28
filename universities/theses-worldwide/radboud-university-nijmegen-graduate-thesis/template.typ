@@ -21,6 +21,7 @@
   set par(justify:true,leading:lead,spacing:lead,first-line-indent:0pt)
   set page(width:if draft {210mm} else {170mm},height:if draft {297mm} else {240mm},margin:(top:if draft {25mm} else {20mm},bottom:if draft {25mm} else {20mm},inside:if draft {30mm} else {20mm},outside:if draft {25mm} else {20mm}),binding:left,numbering:none)
   show link:set text(fill:black)
+  if named and val("output")!="propositions" and has("propositions") {block(width:100%,above:6pt,below:6pt,tr([De stellingen worden afzonderlijk ingediend. Kies Stellingen bij de uitvoeropties.],[Propositions are submitted separately. Select Propositions in the export options.]))}
   if val("output")=="propositions" {
     if named {
       set par(justify:false,first-line-indent:0pt)

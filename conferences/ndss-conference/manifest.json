@@ -1,12 +1,12 @@
 {
   "id": "ndss-conference",
   "name": {
-    "zh": "NDSS 2027 会议论文",
-    "en": "NDSS Symposium 2027 Conference Manuscript"
+    "zh": "NDSS Symposium 会议论文",
+    "en": "NDSS Symposium Conference Manuscript"
   },
   "description": {
-    "zh": "适用于 NDSS Symposium 2027 主会投稿稿。 通过制品评估的稿件填 DOI 后才输出 artifact-appendix。",
-    "en": "For manuscript submissions to the main track of NDSS Symposium 2027. The artifact-appendix section is shown only for accepted, artifact-evaluated papers with a DOI."
+    "zh": "适用于 NDSS Symposium 主会投稿稿（2027 版式），含录用稿 DOI 和制品附录。",
+    "en": "For NDSS Symposium main-track submissions using the 2027 format, with an accepted-paper DOI block and artifact appendix."
   },
   "class": "article",
   "category": "journal",
@@ -24,6 +24,33 @@
         "en": "Accepted paper DOI"
       },
       "description": "Use the assigned DOI in the non-anonymous accepted paper. artifact-appendix prints only after passing artifact evaluation."
+    },
+    "meeting_year": {
+      "type": "string",
+      "label": {
+        "zh": "会议年份",
+        "en": "Meeting year"
+      },
+      "default": "2027",
+      "description": "Year of the symposium, e.g. 2027."
+    },
+    "meeting_isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "default": "978-1-970672-09-1",
+      "description": "Copy the ISBN from the official paper template for this symposium."
+    },
+    "meeting_date_place": {
+      "type": "string",
+      "label": {
+        "zh": "日期地点",
+        "en": "Dates and location"
+      },
+      "default": "22–26 March 2027, Seoul, Republic of Korea",
+      "description": "Copy the official dates and location for this symposium."
     }
   },
   "slotOrder": [
@@ -31,6 +58,7 @@
     "body",
     "acknowledgements",
     "ethics-considerations",
+    "anonymous-ethics-considerations",
     "bibliography",
     "appendix",
     "artifact-appendix"
@@ -42,7 +70,8 @@
     "privateSlots": [
       "acknowledgements",
       "author-contact",
-      "artifact-appendix"
+      "artifact-appendix",
+      "ethics-considerations"
     ]
   },
   "requires": "0.18.4"

@@ -1,0 +1,120 @@
+{
+  "id": "journal-of-peace-research-submission",
+  "name": {
+    "zh": "Journal of Peace Research 投稿稿",
+    "en": "Journal of Peace Research Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Journal of Peace Research》的匿名初稿、独立题名页、在线附录及具名核对稿。",
+    "en": "For Journal of Peace Research submissions, with anonymous manuscript, separate title page, and Online Appendix."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "PRIO Journal of Peace Research Submissions and Enquiries — 2026 OUP Guidelines",
+    "url": "https://www.prio.org/journals/JPR/submissions"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The anonymous review switch controls author visibility. Abstract 200–300 words; select main, title page, Online Appendix or checking copy.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "supplement": {
+          "zh": "在线附录",
+          "en": "Online Appendix"
+        },
+        "complete": {
+          "zh": "核对稿",
+          "en": "Checking copy"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double spacing for the reading copy.",
+      "setup": true,
+      "default": "one-half",
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Mailing address of the corresponding author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "funding",
+    "ethics-statement",
+    "ai-declaration"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "ethics-statement",
+      "data-availability"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "class": "article"
+}

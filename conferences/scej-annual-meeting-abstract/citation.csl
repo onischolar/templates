@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US">
+<info><title>SCEJ Annual Meeting</title><id>https://www.zotero.org/styles/scej-annual-meeting</id><link href="https://www.zotero.org/styles/scej-annual-meeting" rel="self"/><updated>2026-12-27T00:00:00+00:00</updated></info>
+<macro name="author"><names variable="author"><name name-as-sort-order="all" sort-separator=", " initialize-with=". " delimiter=", "/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+<macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+<citation><layout vertical-align="sup" suffix=")" delimiter=","><text variable="citation-number"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></layout></citation>
+<bibliography et-al-min="2" et-al-use-first="1" hanging-indent="true"><layout><text variable="citation-number" suffix=") "/><group delimiter=", " suffix="."><text macro="author"/><text variable="title"/><choose><if type="article-journal article-magazine article-newspaper paper-conference" match="any"><text variable="container-title" form="short"/><text variable="volume"/><text variable="page"/></if><else><text variable="publisher"/><text variable="publisher-place"/><text variable="page"/></else></choose><text macro="year" prefix="(" suffix=")"/><text variable="DOI" prefix="https://doi.org/"/><text variable="URL"/></group></layout></bibliography>
+</style>

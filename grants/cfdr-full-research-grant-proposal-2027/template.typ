@@ -18,10 +18,10 @@
   set par(first-line-indent:0pt,leading:1.8pt,spacing:7.8pt,justify:false)
   let hh=measure(block(width:468pt,text(headtext))).height
   set page(paper:"us-letter",margin:(left:72pt,right:72pt,top:calc.max(72pt,hh+32pt),bottom:72pt),header:none,
-    foreground:context {
+    foreground: context pdf.artifact({
       place(top+left,dx:72pt,dy:16pt,block(width:468pt,text(headtext)))
       place(bottom+center,dy:-36pt,counter(page).display("1"))
-    })
+    }))
   set table(align:left+top)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(above:7.8pt,below:1.8pt,sticky:true)

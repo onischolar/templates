@@ -1,0 +1,60 @@
+{
+  "id": "isa-annual-convention-paper",
+  "name": {
+    "zh": "国际研究协会 ISA 年会论文",
+    "en": "International Studies Association (ISA) Annual Convention Paper"
+  },
+  "description": {
+    "zh": "适用于 ISA 年会的个人论文、分组报告论文及独立投稿摘要。",
+    "en": "For ISA Annual Convention papers, panel papers, and individual proposal abstracts."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "ISA 2027 Call for Proposals — Papers",
+    "url": "https://www.isanet.org/Conferences/ISA2027/Call"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Proposal title up to 50 words and abstract up to 200 words; list all co-authors and use three available ISA tags.",
+      "setup": true,
+      "default": "paper",
+      "options": [
+        "paper",
+        "abstract"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "会议论文",
+          "en": "Conference paper"
+        },
+        "abstract": {
+          "zh": "投稿摘要",
+          "en": "Proposal abstract"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

@@ -109,7 +109,16 @@
     pagebreak(weak:true)
   }
   let nodes(x)=if x.has("children") {x.children} else {(x,)}
-  let full=has(primary) or has(translated) or nodes(slots.body).any(x=>x.func()==heading)
+  let full= (
+    has(primary) or has(translated) or nodes(slots.body).any(x=>x.func()==heading)
+    or has(s("abstract"))
+    or has(s("abstract-en"))
+    or has(s("abstract-ar"))
+    or has(s("bibliography"))
+    or has(s("appendix"))
+    or has(s("index"))
+    or (not meta.is_blind and (has(s("dedication")) or has(s("acknowledgements"))))
+  )
   if full {
     set page(..paper,numbering:pnum,number-align:center+bottom,header:none,footer:context align(center,counter(page).display(pnum)))
     counter(page).update(1)

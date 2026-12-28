@@ -1,0 +1,120 @@
+{
+  "id": "university-of-northampton-research-thesis",
+  "name": {
+    "zh": "北安普顿大学研究型学位论文",
+    "en": "University of Northampton Research Thesis"
+  },
+  "description": {
+    "zh": "适用于北安普顿大学研究型硕士、博士及专业博士学位论文。OniScholar 社区模板。",
+    "en": "For MPhil, doctoral and professional doctorate research theses at the University of Northampton. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Postgraduate Research Thesis and Examination Policy",
+    "url": "https://searchtundra.northampton.ac.uk/getfile.ashx?DocId=8879147490588439462&tag=b48a59ed-07f6-4e56-ae93-6506c404405b"
+  },
+  "params": {
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Year of submission, e.g. 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the optional copyright notice.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Name of the bibliography section for your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree for which the thesis is submitted.",
+      "setup": true,
+      "default": "Doctor of Philosophy",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Business Administration",
+        "Doctor of Professional Practice"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Business Administration": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration"
+        },
+        "Doctor of Professional Practice": {
+          "zh": "专业实践博士",
+          "en": "Doctor of Professional Practice"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose one-and-a-half or double spacing.",
+      "setup": true,
+      "default": "2",
+      "options": [
+        "2",
+        "1.5"
+      ],
+      "optionLabels": {
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "One-and-a-half"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "copyright",
+    "declaration",
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

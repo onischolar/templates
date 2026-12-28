@@ -13,7 +13,7 @@
   let full=choice in ("phd","mphil")
   let named=not m("is_blind",d:false)
   let names=if named{m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)}else{()}
-  let lead=if m("spacing",d:"1.5")=="2"{11pt}else{5.5pt}
+  let lead=if m("spacing",d:"1.5")=="2"{14.3pt}else{8pt}
   let body-font=if m("font_family",d:"serif")=="sans"{latin-sans}else{latin-serif}
   let left-margin=if m("binding",d:"digital")=="bound"{40mm}else{20mm}
   set document(title:m("title"),author:names)

@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "journal-of-veterinary-internal-medicine",
   "reference": {
-    "label": "Journal of Veterinary Internal Medicine – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "Journal of Veterinary Internal Medicine – official instructions",
     "url": "https://academic.oup.com/jvim/pages/author-guidelines"
   },
   "params": {
@@ -73,7 +73,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -89,22 +92,58 @@
           "zh": "完整核对稿"
         },
         "manuscript": {
-          "en": "Anonymous main manuscript",
-          "zh": "匿名投稿正文"
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         },
         "title-page": {
           "en": "Separate title page",
           "zh": "独立题名页"
         },
         "supplement": {
-          "en": "Separate supplementary material",
-          "zh": "独立补充材料"
+          "zh": "方法附录（独立文件）",
+          "en": "Methods appendix file"
         },
         "methods-appendix-file": {
           "en": "Separate detailed methods appendix",
           "zh": "独立详细方法附录"
         }
       }
+    },
+    "anonymous_institutional_animal_care_and_use_committee_approval": {
+      "type": "string",
+      "label": {
+        "zh": "匿名动物伦理审批",
+        "en": "Anonymous animal ethics approval"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_human_ethics_approval_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "匿名人体伦理审批",
+        "en": "Anonymous human ethics approval declaration"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -142,6 +181,11 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "institutional-animal-care-and-use-committee-approval",
+      "human-ethics-approval-declaration",
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

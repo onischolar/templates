@@ -96,7 +96,7 @@
         "zh": "利益冲突",
         "en": "Competing interests"
       },
-      "description": "填写作者真实利益冲突声明。"
+      "description": "填写作者利益冲突声明。"
     },
     "ai_statement": {
       "type": "string",
@@ -104,7 +104,19 @@
         "zh": "AI使用声明",
         "en": "AI disclosure"
       },
-      "description": "填写实际人工智能工具使用情况。"
+      "description": "填写人工智能工具使用情况。"
+    },
+    "anonymous_conflict_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -121,7 +133,8 @@
       "author_bio",
       "corresponding_bio",
       "citation_format",
-      "author_contributions"
+      "author_contributions",
+      "conflict_statement"
     ],
     "privateSlots": [
       "acknowledgements"

@@ -1,11 +1,13 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
+#import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta:(:),slots:(:))=context{
-  let blind=meta.is_blind
+  let short=meta.at("paper_kind",default:"full")=="short"
+  let blind=meta.is_blind and not short
   let people=if blind{()}else{meta.authors}
   let a4=meta.at("a4",default:false)
   let s(k)=slots.at(k,default:[])
+  let has(x)=x not in (none,[],[ ],"")
   let face=latin-serif
   let box-width=7in
   let units(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(x=>x!="").dedup()
@@ -67,18 +69,8 @@
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
   show figure.caption.where(position:top):set block(above:12pt,sticky:true)
   show figure.caption.where(position:bottom):set block(below:12pt)
-  set table(stroke:none,inset:(x:6pt,y:2pt))
+  set table(inset:(x:6pt,y:2pt))
   show table:set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
-  show figure.where(kind:table):f=>{
-    show table:t=>{
-      let hd=t.children.at(0,default:none)
-      if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        table(columns:t.columns,align:(x,y)=>if x==0{left}else{center},table.header(table.hline(stroke:.45pt),..hd.children,table.hline(stroke:.45pt)),
-          ..t.children.slice(1),table.hline(stroke:.45pt))
-      }else{t}
-    }
-    f
-  }
   set footnote.entry(separator:line(length:60pt,stroke:.4pt),gap:6.65pt,clearance:9pt)
   show footnote.entry:set text(size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:1pt,spacing:1pt)
@@ -86,32 +78,32 @@
   let ht=measure(title-box(),width:box-width).height
   place(top,scope:"parent",float:true,clearance:0pt,
     block(width:100%,height:if ht <= 126pt{126pt}else{auto},title-box()))
-  if s("abstract")!=[]{
+  if short{
+    if meta.keywords_list.len()>0{pad(x:9pt,{set text(size:9pt);set par(first-line-indent:0pt,justify:false);[#strong[Keywords:] #meta.keywords_list.join("; ")]});parbreak()}
+    if has(s("abstract")){s("abstract");parbreak()}
+  }else if has(s("abstract")){
     center-line([Abstract],10pt,weight:"bold")
     v(10pt)
     pad(x:9pt,{
       set text(size:9pt,top-edge:1em,bottom-edge:0pt)
       set par(first-line-indent:0pt,justify:true,leading:1pt,spacing:1pt)
       s("abstract")
-      if meta.keywords_list.len()>0{v(10pt);[#strong[Keywords:] #meta.keywords_list.join("; ")]}
+      if meta.keywords_list.len()>0{parbreak();v(10pt);[#strong[Keywords:] #meta.keywords_list.join("; ")]}
     })
     parbreak()
+  }else if meta.keywords_list.len()>0{
+    pad(x:9pt,{set text(size:9pt);set par(first-line-indent:0pt,justify:false);[#strong[Keywords:] #meta.keywords_list.join("; ")]})
+    parbreak()
   }
-  let run(c)={
-    let carry=false
-    for x in (if c.has("children"){c.children}else{(c,)}) {
-      if x.func()==heading and x.depth>=3{parbreak();v(9pt);x;carry=true}
-      else if carry and x.func() in (parbreak,linebreak){}
-      else{x;carry=false}
-    }
-  }
+  let run(c)=oni-run-in-headings(c,levels:(3,4,5,6))
   run(slots.body)
   let ai=meta.at("ai_statement",default:"")
   if ai!=""{heading[Declaration of Generative AI Use];ai;parbreak()}
   if not blind and s("acknowledgements")!=[]{heading[Acknowledgments];s("acknowledgements")}
-  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
+  if has(s("bibliography")) or has(s("bib_manual")){
     heading[References]
-    render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt,hanging-indent:9pt)
+    slots.at("bib_manual",default:none)
+    if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:9pt,leading:2pt,entry-spacing:2pt)}
   }
   if s("appendix")!=[]{heading[Appendix];run(s("appendix"))}
 }

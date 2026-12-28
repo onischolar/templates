@@ -1,16 +1,26 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   show: oni-academic-defaults
   let s(k) = slots.at(k,default:[])
   let g(k,d:"") = meta.at(k,default:d)
   let has(x) = x not in (none,"",[],[ ])
-  let authors = if meta.is_blind {()} else {meta.authors}
+  let mode=g("paper_mode",d:"ras")
+  let blinded=meta.is_blind
+  let authors = if blinded {()} else {meta.authors}
   let affiliations(a) = a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup()
   let units = authors.map(affiliations).flatten().dedup()
   let marks(a) = affiliations(a).map(u=>str(units.position(x=>x==u)+1)).join(",")
   let contacts = authors.filter(a=>a.at("corresponding",default:false))
-  set document(title:if has(meta.title){meta.title}else{"Untitled manuscript"},author:authors.map(a=>a.name))
+  set document(title:if has(meta.title){meta.title}else{none},author:authors.map(a=>a.name))
   let sec(k,title) = {
     if has(s(k)) {
       heading(level:1, numbering:none, outlined:false,title)
@@ -21,10 +31,12 @@
     if has(s("bibliography")) {
       heading(level:1,numbering:none,outlined:false)[References]
       render-bib(s("bibliography"),size:size,leading:lead,entry-spacing:lead,hanging-indent:1.5em)
+    } else if has(s("bib_manual")) {
+      heading(level:1,numbering:none,outlined:false)[References]
+      s("bib_manual")
     }
   }
 
-  let mode=g("paper_mode",d:"ras")
   set page(paper:"us-letter",margin:(x:54pt,top:54pt,bottom:54pt),columns:2,header:none,footer:none,numbering:none)
   set columns(gutter:14.4pt)
 
@@ -32,8 +44,7 @@
   set par(first-line-indent:(amount:10pt,all:true),leading:2pt,spacing:2pt,justify:true)
   set heading(numbering:none)
   show heading:set text(weight:"bold",size:10pt)
-  show heading:set block(above:12pt,below:5pt,sticky:true)
-  show heading:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
+  show heading.where(depth:2):set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
   set figure(gap:5pt)
   show figure.where(kind:image):set figure(supplement:[Fig.])
   show figure.where(kind:table):set figure(supplement:[Table])
@@ -58,25 +69,40 @@
     else{numbering("a)",n.last())}
   }
   set heading(numbering:nums)
-  show heading.where(level:1):it=>align(center,smallcaps(it))
+  let caps(c)={show regex("[a-z]+"):x=>text(size:.8em,upper(x.text));c}
+  show heading.where(level:1):it=>context block(width:100%,sticky:true,above:12pt,below:7pt,align(center,{
+    set text(weight:"regular",size:10pt)
+    set par(first-line-indent:0pt)
+    if it.numbering!=none {numbering(it.numbering,..counter(heading).at(it.location()));h(.3em)}
+    caps(it.body)
+  }))
   show heading.where(level:1):set text(weight:"regular",size:10pt)
   show heading.where(level:2):set text(style:"italic",weight:"regular")
-  show heading.where(level:3):set text(style:"italic",weight:"regular")
-  show heading:set block(above:12pt,below:7pt)
+  show heading.where(depth:3):it=>context text(size:10pt,style:"italic",weight:"regular",[
+    #if it.numbering!=none{numbering(it.numbering,..counter(heading).at(it.location()));h(.3em)}#it.body: ] )
+  show heading.where(depth:4):it=>context text(size:10pt,style:"italic",weight:"regular",[
+    #if it.numbering!=none{numbering(it.numbering,..counter(heading).at(it.location()));h(.3em)}#it.body: ] )
+  show heading.where(depth:2):set block(above:12pt,below:7pt,sticky:true)
   show figure.where(kind:table):set figure(supplement:[TABLE],numbering:"I")
   show figure.where(kind:table):set figure.caption(position:top,separator:linebreak())
-  show figure.caption.where(kind:table):set align(center)
+  show figure.caption.where(position:top):it=>context align(center,block(sticky:true,{
+    set par(first-line-indent:0pt,leading:2pt)
+    [#it.supplement #it.counter.display(it.numbering)]
+    linebreak()
+    caps(it.body)
+  }))
   show footnote.entry:set text(size:8pt)
   let front=block(width:100%,{
     set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
     v(16pt)
     if has(meta.title){block(width:100%,below:12pt,align(center,text(size:16pt,weight:"bold",meta.title)))}
+    if mode=="ral" {v(23pt)}
     if authors.len()>0 {
       block(width:100%,below:12pt,align(center,text(size:11pt,authors.map(a=>[#a.name#if marks(a)!=""{super(marks(a))}]).join(", ",last:" and "))))
     }
   })
   if has(meta.title) or authors.len()>0{place(top,scope:"parent",float:true,clearance:16pt,front)}
-  if not meta.is_blind and (units.len()>0 or authors.any(a=>has(a.at("email",default:""))) or has(s("funding"))) {
+  if not blinded and (units.len()>0 or authors.any(a=>has(a.at("email",default:""))) or has(s("funding"))) {
     footnote(numbering:n=>"",{
       if has(s("funding")){s("funding");parbreak()}
       for (i,u) in units.enumerate() {
@@ -88,10 +114,23 @@
     counter(footnote).update(0)
   }
   if has(s("abstract")){block(above:3pt,below:5pt,text(size:9pt,weight:"bold",[#emph[Abstract]—#s("abstract")]))}
-  if meta.keywords_list.len()>0{block(below:7pt,text(size:9pt,weight:"bold",[#emph[Index Terms]—#meta.keywords_list.join(", ")]))}
+  if mode!="ral" and meta.keywords_list.len()>0{block(below:7pt,text(size:9pt,weight:"bold",[#emph[Index Terms]—#meta.keywords_list.sorted(key:x=>lower(x)).join(", ")]))}
   oni-run-in-headings(slots.body,levels:(3,4))
-  if has(s("appendix")){heading(numbering:none)[Appendix];s("appendix")}
-  if not meta.is_blind{sec("acknowledgements",[Acknowledgements]);sec("author-contributions",[Author Contributions]);sec("competing-interests",[Competing Interests])}
+  if has(s("appendix")){
+    heading(numbering:none)[Appendix]
+    counter(heading).update(0)
+    set heading(numbering:"A.1",supplement:[Appendix])
+    oni-run-in-headings(s("appendix"),levels:(3,4))
+  }
+  let ai=s("ai-use")
+  let ack=if blinded{[]}else{s("acknowledgements")}
+  if has(ack) or has(ai) {
+    heading(level:1,numbering:none,outlined:false)[Acknowledgment]
+    if has(ack){ack}
+    if has(ack) and has(ai){parbreak()}
+    if has(ai){ai}
+  }
+  if not blinded{sec("author-contributions",[Author Contributions]);sec("competing-interests",[Competing Interests])}
   sec("data-availability",[Data Availability])
   bib(size:8pt,lead:2pt)
 }

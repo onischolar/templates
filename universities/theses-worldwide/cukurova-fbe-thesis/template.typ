@@ -90,6 +90,7 @@
       set text(size:10pt)
       [#strong[Not:] Bu tezde kullanılan özgün ve başka kaynaktan yapılan bildirişlerin, çizelge ve fotoğrafların kaynak gösterilmeden kullanımı, 5846 sayılı Fikir ve Sanat Eserleri Kanunundaki hükümlere tabidir.]
     }
+    if has("approval") and has("funding"){v(16pt);set text(size:10pt);s("funding")}
     next()
   }
   set heading(numbering:none)

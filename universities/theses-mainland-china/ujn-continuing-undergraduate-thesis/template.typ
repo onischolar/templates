@@ -101,6 +101,7 @@
       for (id,lab) in present{new();sec(lab);slots.at(id)}
     }else{slots.body}
   }else{
+  if not blind and ("task-sheet","research-proposal","translation","supervisor-comments","review-comments","defense-group-comments","defense-committee-opinion").any(k=>slots.at(k,default:none) not in (none,[],[ ])) {block(width:100%,above:6pt,below:6pt,[已填写的附件材料需单独导出；请选择“仅附件”输出。])}
   if "abstract" in slots{
     ctr([摘　要]);v(8pt);slots.abstract
     if meta.keywords_list.len()>0{v(8pt);align(left,block({set par(first-line-indent:0pt);[#strong([关键词：])#meta.keywords_list.join("；")]}))}

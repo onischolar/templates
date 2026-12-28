@@ -245,6 +245,7 @@
     }
     next()
   }
+  if not doctor and named and (has("publications") or has("contribution") or has("biography")){block(width:100%,above:6pt,below:6pt,[Publikationsverzeichnis, Eigenanteil und wissenschaftlicher Werdegang gehören zur Promotionsfassung. Wählen Sie die Dissertation, falls zutreffend.])}
   if doctor {
     context if query(figure.where(kind:image,outlined:true)).len()>0 {f([Abbildungsverzeichnis],outline(title:none,target:figure.where(kind:image,outlined:true)))}
     context if query(figure.where(kind:table,outlined:true)).len()>0 {f([Tabellenverzeichnis],outline(title:none,target:figure.where(kind:table,outlined:true)))}

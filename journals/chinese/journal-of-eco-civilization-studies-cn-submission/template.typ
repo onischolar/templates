@@ -7,7 +7,7 @@
   let ok(x)=x not in (none,"",[],[ ])
   let value(k)=meta.at(k,default:"")
   let section(k)=slots.at(k,default:none)
-  let private=meta.is_blind or value("output_part")=="manuscript"
+  let private=meta.is_blind
   let people=if private{()}else{meta.authors}
   let affiliations=people.map(a=>a.at("affiliation_list",default:())).flatten()
   let organizations=affiliations.map(a=>a.name).filter(ok).dedup()
@@ -29,7 +29,7 @@
     if a!=none{a.name_en}
   }).filter(ok)
   let fields=(("funding","基金项目："),("author_bio","作者简介："),("contact_address","联系方式："),("corresponding_info","通信作者："),("author_contributions","作者分工："))
-  if value("output_part")=="author-page" and not private{
+  if value("output_part")=="author-page"{
     line-row([作者信息页],font:zh-strong,size:18pt,where:center,hold:true)
     line-row([#strong[题名：]#meta.title])
     if ok(value("title_en")){line-row([#strong[英文题名：]#value("title_en")])}
@@ -110,7 +110,49 @@
     })
     set math.equation(numbering:"(1)",number-align:end)
     if ok(section("body")){section("body")}
-    if ok(section("appendix")){heading(numbering:none)[附录];section("appendix")}
+    if ok(section("appendix")){{
+      let ap-content=section("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
     if not private and ok(section("acknowledgements")){heading(numbering:none)[致谢];section("acknowledgements")}
     if theory{
       if ok(section("bib_manual")){line-row([参考文献],font:zh-strong,hold:true);section("bib_manual")}

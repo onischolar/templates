@@ -1,0 +1,68 @@
+{
+  "id": "ieee-irps-review-abstract",
+  "name": {
+    "zh": "IEEE 国际可靠性物理研讨会（IRPS）评审摘要",
+    "en": "IEEE International Reliability Physics Symposium (IRPS) Review Abstract"
+  },
+  "description": {
+    "zh": "适用于 IRPS 两页评审摘要。",
+    "en": "Two-page review abstract for IRPS; not the later full proceedings paper."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "IRPS 2027 official Abstract Template and Writing Guide",
+    "url": "https://www.irps.org/abstract-submission"
+  },
+  "params": {
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      },
+      "options": [
+        "letter",
+        "a4"
+      ],
+      "default": "letter",
+      "optionLabels": {
+        "letter": {
+          "en": "US Letter",
+          "zh": "美国信纸"
+        },
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        }
+      },
+      "description": "Use US Letter or A4 as specified in the author instructions.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter_contact",
+      "funding",
+      "presenter_name"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-biographies"
+    ]
+  }
+}

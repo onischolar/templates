@@ -109,12 +109,12 @@
       "答辩委员会决议":"Defense Committee Resolution")
     let entries(english)={
       show outline.entry: it=>context {
-        let named-entries=query(heading).filter(h=>h.numbering!=none and h.outlined and h.level<=4)
+        let named-entries=query(heading).filter(h=>h.numbering!=none and h.outlined and h.level<=4 and h.supplement!=[附录])
         let hh=it.element
         let i=named-entries.position(j=>j.location()==hh.location())
         let app=query(<buct-app>).find(a=>a.location().page()==hh.location().page() and hh.level==1)
         let t=if not english{it.body()}else if app!=none{[Appendix #app.value #appendices.at(app.value - 1,default:"")]}else if i!=none and translated.at(i,default:"")!=""{translated.at(i)}else{specials.at(if hh.body.func()==text{hh.body.text}else{""},default:it.body())}
-        link(hh.location(),it.indented(it.prefix(),[
+        link(hh.location(),it.indented(if english and app!=none{none}else{it.prefix()},[
           #text(t,font:if english{latin-serif}else if it.level==1{zh-sans}else{face},size:if it.level==1{14pt}else{12pt})
           #h(.3em)#box(width:1fr,it.fill)#h(.3em)#context pg(hh.location())
         ]))
@@ -190,7 +190,8 @@
         reset();n+=1
         if appendix{
           [#metadata(n)<buct-app>]
-          let h=heading([附录#n　#x.body],numbering:none)
+          counter(heading).update(n - 1)
+          let h=if x.body in ([],[ ]){heading([附录#n],numbering:none)}else{heading(x.body,numbering:n=>[附录#n],supplement:[附录])}
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))

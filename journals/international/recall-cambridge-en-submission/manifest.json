@@ -1,10 +1,99 @@
 {
- "id":"recall-cambridge-en-submission",
- "name":{"zh":"《ReCALL》投稿稿","en":"ReCALL Submission"},
- "description":{"zh":"适用于剑桥大学出版社《ReCALL》的研究论文投稿稿。","en":"For research articles submitted to ReCALL, published by Cambridge University Press."},
- "class":"article","category":"journal","lang":"en-GB","citationStyle":"apa",
- "reference":{"label":"ReCALL — Preparing your materials","url":"https://www.cambridge.org/core/journals/recall/information/author-instructions/preparing-your-materials"},
- "slotOrder":["abstract","body","data-availability","acknowledgements","author-contributions","funding","conflicts","ethics","genai-disclosure","bibliography","appendix","author-bio"],
- "params":{},
- "review":{"privateSlots":["acknowledgements","author-bio"],"privateFields":[]}
+  "id": "recall-cambridge-en-submission",
+  "name": {
+    "zh": "《ReCALL》投稿稿",
+    "en": "ReCALL Submission"
+  },
+  "description": {
+    "zh": "适用于剑桥大学出版社《ReCALL》的研究论文投稿稿。",
+    "en": "For research articles submitted to ReCALL, published by Cambridge University Press."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ReCALL — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/recall/information/author-instructions/preparing-your-materials"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "funding",
+    "anonymous-funding",
+    "conflicts",
+    "anonymous-conflicts",
+    "ethics",
+    "anonymous-ethics",
+    "genai-disclosure",
+    "bibliography",
+    "appendix",
+    "author-bio"
+  ],
+  "params": {
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement section",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "Declare none",
+          "zh": "无利益冲突"
+        }
+      },
+      "description": "Select Declare none only if it applies to all authors; otherwise enter the competing interests statement."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "论文稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      },
+      "description": "Enable anonymous review for the initial manuscript; turn it off to export the named title page with competing interests."
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-bio",
+      "data-availability",
+      "author-contributions",
+      "conflicts",
+      "funding",
+      "ethics"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.18.4"
 }

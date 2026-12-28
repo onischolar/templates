@@ -111,7 +111,7 @@
     if filled(part("appendix")) {
       next()
       counter(heading).update(0)
-      set heading(numbering: "A.1")
+      set heading(numbering: "A.1", supplement: [Appendix])
       prose(part("appendix"))
     }
     section([Glossary], part("glossary"))

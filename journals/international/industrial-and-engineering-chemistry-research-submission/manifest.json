@@ -1,0 +1,92 @@
+{
+  "id": "industrial-and-engineering-chemistry-research-submission",
+  "name": {
+    "zh": "《工业与工程化学研究》 投稿稿",
+    "en": "Industrial & Engineering Chemistry Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于Industrial & Engineering Chemistry Research研究论文及综述投稿，支持独立支持材料、仅供评审材料及目录图。",
+    "en": "For research and review submissions to Industrial & Engineering Chemistry Research, with separate supporting information, review-only information, and TOC graphic."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-chemical-society",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Industrial & Engineering Chemistry Research Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=iecred"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supporting",
+        "review-only",
+        "toc-graphic"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        }
+      },
+      "setup": true,
+      "description": "Choose the manuscript or separate upload. Label schemes/charts for placement at first citation. Legacy graphs are Figures."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "schemes",
+    "charts",
+    "graphs",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "author-note",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supporting-information",
+    "review-only"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

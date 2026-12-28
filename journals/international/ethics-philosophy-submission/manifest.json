@@ -1,0 +1,102 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "id": "ethics-philosophy-submission",
+  "name": {
+    "zh": "《伦理学》投稿稿",
+    "en": "Ethics Manuscript"
+  },
+  "description": {
+    "zh": "适用于《伦理学》研究论文及其投稿所需文件。",
+    "en": "For research manuscripts and associated files for Ethics."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ethics-philosophy-submission/style.csl",
+  "reference": {
+    "label": "Ethics Author Instructions",
+    "url": "https://www.journals.uchicago.edu/journals/et/ms-prep"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "accepted",
+        "abstract",
+        "bio",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Review copy"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Abstract"
+        },
+        "bio": {
+          "zh": "作者简介",
+          "en": "Author biography"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        }
+      },
+      "description": "Choose the main manuscript or one of the required separate files. Named review copy is for checking, not blinded submission.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Short running title for the separate biography file.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "figures",
+    "tables",
+    "endnotes",
+    "author-bios"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-bios"
+    ]
+  }
+}

@@ -1,5 +1,41 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:),slots: (:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   let m(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:[])
   let has(x)=x!=none and x!="" and x!=[]
@@ -30,16 +66,9 @@
   }
   set document(title:m("title"),author:people.map(a=>a.name))
   set page(paper:"a4",margin:(x:56.7pt,y:70.9pt),columns:2,footer-descent:0%,
-    header-ascent:11%,header:line(length:100%,stroke:.75pt),
-    footer:if has(funds) {
-      set par(first-line-indent:0pt,leading:3pt,spacing:0pt,justify:false)
-      set text(font:serif,size:9pt)
-      move(dy:-14.3pt,{
-        line(length:207pt,stroke:.75pt)
-        v(2pt)
-        [#text("*") #funds]
-      })
-    } else {none})
+    header-ascent:11%,header:line(length:100%,stroke:.75pt))
+  show footnote.entry:set text(font:serif,size:9pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:0pt,justify:false)
   set columns(gutter:21.2pt)
   set text(font:serif,size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt,overhang:false)
   set par(first-line-indent:(amount:2em,all:true),leading:9.4pt,spacing:9.4pt,justify:true)
@@ -58,6 +87,10 @@
     }
   })
   place(top,scope:"parent",float:true,clearance:22.9pt,title-data)
+  if has(funds) {
+    footnote(numbering:n=>[], [\* #funds])
+    counter(footnote).update(0)
+  }
   let field(title,body,en:false,size:9pt,bold:false,above:0pt,after:0pt)=if has(body) {
     block(width:100%,above:above,below:after,{
       set text(font:if en {latin} else {hei},size:size,top-edge:size,bottom-edge:0pt,
@@ -118,15 +151,6 @@
   show figure.where(kind:image): set block(above:19.9pt,below:19.9pt)
   show figure.where(kind:image): set place(clearance:19.9pt)
   set table(stroke:none,inset:(x:3pt,y:3pt),align:center+horizon)
-  show table:it=>{
-    let head=it.children.first(default:none)
-    if head!=none and head.func()==table.header and not it.children.any(c=>c.func() in (table.hline,table.vline)) {
-      let args=it.fields()
-      let body=args.remove("children")
-      table(..args,table.header(table.hline(stroke:.8pt),..head.children,table.hline(stroke:.45pt),
-        repeat:head.at("repeat",default:true)),..body.slice(1),table.hline(stroke:.8pt))
-    } else {it}
-  }
   show table:set text(font:serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
   s("body")
@@ -165,5 +189,5 @@
       })
     }
   }
-  if has(s("appendix")) {s("appendix")}
+  if has(s("appendix")) {render-appendix(s("appendix"))}
 }

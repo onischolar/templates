@@ -13,7 +13,7 @@
   let names=if named {m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)} else {()}
   let award=if m("degree",d:"phd")=="other" {m("degree_title")} else {(phd:"Doctor of Philosophy",mphil:"Master of Philosophy",other:"Other research degree",).at(m("degree",d:"phd"),default:"Doctor of Philosophy")}
   let sz=12pt
-  let lead=sz
+  let lead=sz*1.3
   let gap=lead+5pt
   let jump()=pagebreak(weak:true)
   set document(title:if has(m("title")){m("title")}else{"University of Roehampton Thesis"},author:names)
@@ -21,9 +21,9 @@
   set text(font:("Times New Roman",)+latin-serif,size:sz,lang:"en",region:"GB",fill:black,top-edge:1em,bottom-edge:0pt)
   set par(leading:lead,spacing:gap,justify:false,first-line-indent:0pt)
   show footnote.entry: set text(size:12pt)
-  show footnote.entry: set par(leading:3pt,spacing:4pt)
+  show footnote.entry: set par(leading:lead,spacing:lead)
   show quote.where(block:true):set block(inset:(left:1.5em,right:1.5em))
-  show quote.where(block:true):set par(leading:3pt,spacing:6pt)
+  show quote.where(block:true):set par(leading:lead,spacing:lead)
   set figure(gap:6pt)
   show figure.caption: set text(size:sz)
   show figure.caption: set par(leading:3pt,spacing:3pt,justify:false)

@@ -73,7 +73,7 @@
         "zh": "伦理声明",
         "en": "Ethics statement"
       },
-      "description": "涉及人或动物研究时填写实际审批机构、文号和知情同意信息。"
+      "description": "涉及人或动物研究时填写审批机构、文号和知情同意信息。"
     },
     "conflict": {
       "type": "string",
@@ -81,7 +81,7 @@
         "zh": "利益冲突",
         "en": "Conflicts of interest"
       },
-      "description": "按实披露利益冲突情况；无冲突时填写实际声明。"
+      "description": "按实披露利益冲突情况；无冲突时填写声明。"
     },
     "correspondence_en": {
       "type": "string",
@@ -106,6 +106,42 @@
         "en": "CLC number"
       },
       "description": "例如 R288。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益声明",
+        "en": "Anonymous conflict"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_conflict_en": {
+      "type": "string",
+      "label": {
+        "zh": "匿名英文利益声明",
+        "en": "Anonymous conflict en"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "review": {
@@ -114,7 +150,10 @@
       "author_bio",
       "correspondence",
       "funding_en",
-      "correspondence_en"
+      "correspondence_en",
+      "ethics",
+      "conflict",
+      "conflict_en"
     ]
   }
 }

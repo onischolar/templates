@@ -5,15 +5,15 @@
     "en": "ASME Conference Proceedings Paper"
   },
   "description": {
-    "zh": "适用于美国机械工程师学会（ASME）各会议的双栏论文，包括 IMECE、Turbo Expo、IDETC/CIE 等会议论文集。",
-    "en": "Two-column proceedings papers for ASME conferences, including IMECE, Turbo Expo and IDETC/CIE."
+    "zh": "适用于美国机械工程师学会（ASME）各会议的双栏论文，包括 IMECE、Turbo Expo、IDETC/CIE、海洋及极地工程大会（OMAE）等会议论文集。",
+    "en": "Two-column proceedings papers for ASME conferences, including IMECE, Turbo Expo and IDETC/CIE, and the International Conference on Ocean, Offshore and Arctic Engineering (OMAE)."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "american-society-of-mechanical-engineers",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/asme-conference-proceedings-submission/asme-conference.csl",
   "reference": {
-    "label": "ASME Guide to Conference Publications, Formatting the Paper (current); Formatting Final Paper v1.3, Nov 2021; ASME QNDE official sample",
+    "label": "ASME Guide to Conference Publications, Formatting the Paper (current)",
     "url": "https://www.asme.org/publications-submissions/proceedings/formatting-the-paper"
   },
   "requires": "0.18.4",
@@ -24,7 +24,7 @@
         "zh": "会议名称",
         "en": "Conference name"
       },
-      "description": "Name and abbreviation stated by the conference.",
+      "description": "Enter the official header name and subtitle on separate lines, without the conference code.",
       "setup": true
     },
     "conference_date_place": {
@@ -42,7 +42,7 @@
         "zh": "论文编号",
         "en": "Paper number"
       },
-      "description": "Full assigned identifier, e.g. IMECE2027-12345.",
+      "description": "Assigned full identifier, e.g. IMECE2027-12345 or OMAE2027-123456.",
       "setup": true
     },
     "copyright_year": {
@@ -83,6 +83,15 @@
           "en": "As entered"
         }
       }
+    },
+    "conference_code": {
+      "type": "string",
+      "label": {
+        "zh": "会议代码",
+        "en": "Conference code"
+      },
+      "description": "Official acronym and year, e.g. GT2027 or IMECE2027.",
+      "setup": false
     }
   },
   "slotOrder": [
@@ -90,6 +99,7 @@
     "symbols",
     "body",
     "acknowledgements",
+    "ai-use",
     "appendix",
     "bibliography"
   ],

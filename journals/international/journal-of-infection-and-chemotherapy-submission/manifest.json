@@ -1,0 +1,222 @@
+{
+  "id": "journal-of-infection-and-chemotherapy-submission",
+  "name": {
+    "zh": "感染与化疗杂志（日本）投稿论文",
+    "en": "Journal of Infection and Chemotherapy Submission"
+  },
+  "description": {
+    "zh": "适用于《感染与化疗杂志（日本）》英文投稿，支持主稿、题名页、图件和补充材料。",
+    "en": "For English-language submissions to Journal of Infection and Chemotherapy, with main manuscript, title page, figures and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-infection-and-chemotherapy-submission/locator.csl",
+  "reference": {
+    "label": "Journal of Infection and Chemotherapy Instructions to Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-infection-and-chemotherapy/publish/guide-for-authors"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Body figures and tables are automatically included in the designated output. Choose the submission file or a complete review copy.",
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "supplement",
+        "figures",
+        "cover",
+        "tables",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "正式主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author’s full postal address."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "regular",
+        "review",
+        "case",
+        "note",
+        "letter",
+        "committee",
+        "surveillance",
+        "guideline",
+        "editorial"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "研究论文",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case Report"
+        },
+        "note": {
+          "zh": "短文",
+          "en": "Note"
+        },
+        "letter": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        },
+        "committee": {
+          "zh": "委员会文章",
+          "en": "Committee Report"
+        },
+        "surveillance": {
+          "zh": "监测研究",
+          "en": "Surveillance"
+        },
+        "guideline": {
+          "zh": "指南论文",
+          "en": "Guideline"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        }
+      },
+      "default": "regular",
+      "setup": true
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现地址",
+        "en": "Present address"
+      },
+      "description": "List the author and present address if different from the research affiliation."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真号码",
+        "en": "Fax"
+      },
+      "description": "Corresponding author’s fax number."
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry and trial identifier, e.g. NCT01234567."
+    },
+    "authorship_statement": {
+      "type": "string",
+      "label": {
+        "zh": "作者声明",
+        "en": "Authorship statement"
+      },
+      "description": "Statement confirming all authors meet ICMJE authorship criteria."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "data-availability",
+    "consent",
+    "cover-letter",
+    "ai-declaration",
+    "declaration",
+    "graphical-abstract",
+    "abbreviations"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "present_address",
+      "authorship_statement"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "declaration",
+      "cover-letter",
+      "ethics-statement"
+    ]
+  }
+}

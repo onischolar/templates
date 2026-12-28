@@ -12,11 +12,11 @@
     "en": "For manuscript submissions to Diabetes, Diabetes Care, and Diabetes, Obesity, and Cardiometabolic CARE."
   },
   "reference": {
-    "label": "ADA Diabetes official instructions, 2 November 2026; Diabetes Care and DOCM CARE (27 August 2026) author instructions",
+    "label": "ADA Diabetes official instructions, 2 November 2026",
     "url": "https://diabetesjournals.org/diabetes/pages/instructions-for-authors"
   },
   "requires": "0.18.4",
-  "citationStyle": "american-society-for-microbiology",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ada-diabetes-journals-submission/citation.csl",
   "slotOrder": [
     "abstract",
     "abstract-objective",
@@ -173,7 +173,7 @@
         "zh": "字数",
         "en": "Word count"
       },
-      "description": "Enter the journal-defined actual manuscript word count.",
+      "description": "Enter the journal-defined manuscript word count.",
       "setup": false,
       "default": ""
     },
@@ -183,7 +183,7 @@
         "zh": "图表数量",
         "en": "Figure/table count"
       },
-      "description": "Enter the actual number of figures and tables.",
+      "description": "Enter the number of figures and tables.",
       "setup": false,
       "default": ""
     },
@@ -206,6 +206,42 @@
       "description": "For DOCM CARE, enter each author’s highest degree in author order, separated by semicolons. Leave empty positions blank.",
       "setup": false,
       "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_resource_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名资源可用性",
+        "en": "Anonymous resource availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_ethical_statement": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethical statement"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "review": {
@@ -221,7 +257,10 @@
       "funding",
       "prior-presentation",
       "ai-disclosure",
-      "equal-contribution"
+      "equal-contribution",
+      "data-availability",
+      "resource-availability",
+      "ethical-statement"
     ]
   }
 }

@@ -1,0 +1,110 @@
+{
+  "id": "wcee-conference-paper-submission",
+  "name": {
+    "zh": "世界地震工程大会（WCEE）会议论文",
+    "en": "World Conference on Earthquake Engineering (WCEE) Paper"
+  },
+  "description": {
+    "zh": "适用于 WCEE 世界地震工程大会按2024年公开版式编排的会议论文。",
+    "en": "For World Conference on Earthquake Engineering (WCEE) conference papers, based on the 18th WCEE paper format."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/wcee-conference-paper-submission/references.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "url": "https://www.wcee2024.it/wp-content/uploads/2023/08/WCEE2024-paper_template_and_guidelines-v31072023.pdf",
+    "label": "WCEE2024 Paper Template and Guidelines (31 July 2023)"
+  },
+  "params": {
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "短署名",
+        "en": "Running authors"
+      },
+      "description": "Enter surname(s) for the later-page header, e.g. Smith & Jones or Smith et al."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者邮箱",
+        "en": "Corresponding email"
+      },
+      "description": "Only the corresponding author’s email appears in the manuscript."
+    },
+    "conference_short": {
+      "type": "string",
+      "label": {
+        "zh": "会议简称",
+        "en": "Conference short name"
+      },
+      "description": "Enter the conference short name, e.g. WCEE2028.",
+      "setup": true
+    },
+    "conference_title": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Conference name"
+      },
+      "description": "Enter the conference name, e.g. 19th World Conference on Earthquake Engineering.",
+      "setup": true
+    },
+    "conference_location": {
+      "type": "string",
+      "label": {
+        "zh": "会址",
+        "en": "Conference location"
+      },
+      "description": "Enter the conference location, e.g. City, Country.",
+      "setup": true
+    },
+    "conference_date": {
+      "type": "string",
+      "label": {
+        "zh": "会期",
+        "en": "Conference dates"
+      },
+      "description": "Enter the conference dates, e.g. 10–15 July 2028.",
+      "setup": true
+    },
+    "conference_website": {
+      "type": "string",
+      "label": {
+        "zh": "会议网址",
+        "en": "Conference website"
+      },
+      "description": "Enter the conference website, e.g. https://example.org.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "ai-disclosure",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "presenter",
+      "sponsor",
+      "author_note",
+      "short_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-contact",
+      "competing-interests",
+      "contact-details",
+      "biography"
+    ]
+  },
+  "class": "article"
+}

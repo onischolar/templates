@@ -1,0 +1,192 @@
+{
+  "id": "pedagogy-in-health-promotion-research-submission",
+  "name": {
+    "zh": "《健康促进教育学》研究论文投稿稿",
+    "en": "Pedagogy in Health Promotion Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《健康促进教育学》研究论文投稿，支持题名页、完整核对稿及独立材料。",
+    "en": "Research submissions to Pedagogy in Health Promotion, with separate title page, complete checking copy and additional files."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Pedagogy in Health Promotion Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/PHP"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export mode",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Select the file; anonymity is independent. Ordinary appendices remain in the manuscript.",
+        "zh": "选择导出文件；匿名开关独立，普通附录在主稿中。"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title-page",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "supplement": {
+          "en": "Separate supplement",
+          "zh": "独立补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full institutional postal address.",
+        "zh": "通讯作者机构邮寄地址。"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone number.",
+        "zh": "通信作者电话。"
+      },
+      "default": ""
+    },
+    "author_titles": {
+      "type": "string",
+      "label": {
+        "en": "Author job titles",
+        "zh": "作者职称"
+      },
+      "description": {
+        "en": "Job titles in author order; separate them with semicolons.",
+        "zh": "按作者次序填写职务或职称，用分号隔开。"
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Main-text word count, excluding references and artwork as required.",
+        "zh": "按须知填写正文词数。"
+      },
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract word count",
+        "zh": "摘要词数"
+      },
+      "description": {
+        "en": "Number of words in the abstract.",
+        "zh": "摘要词数。"
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿要求逐行编号；核对时可关闭。",
+        "en": "Continuous line numbers required for submission; disable for a checking copy."
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "conflict-of-interest",
+    "funding",
+    "data-availability",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "conflict-of-interest",
+      "funding",
+      "cover-letter",
+      "data-availability"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_titles"
+    ]
+  },
+  "class": "article"
+}

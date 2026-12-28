@@ -1,0 +1,80 @@
+{
+  "id": "kozgazdasagi-szemle-hungarian-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "hu-HU",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/kozgazdasagi-szemle-hungarian-submission/kozgazdasagi-szemle.csl",
+  "name": {
+    "zh": "《经济评论》（匈牙利）投稿论文",
+    "en": "Közgazdasági Szemle — Hungarian Manuscript"
+  },
+  "description": {
+    "zh": "适用于匈牙利《经济评论》（Közgazdasági Szemle）研究论文投稿，包含匈英双语摘要。",
+    "en": "For Hungarian-language research manuscripts submitted to Közgazdasági Szemle, including Hungarian and English abstracts."
+  },
+  "reference": {
+    "label": "Közgazdasági Szemle — Szerzői útmutatók",
+    "url": "https://ojs3.mtak.hu/index.php/kszemle/about/submissions"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "A tanulmány címe angolul.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Angol kulcsszavak, vesszővel elválasztva.",
+      "setup": false
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类",
+        "en": "JEL-kódok"
+      },
+      "description": "A Journal of Economic Literature kódjai, például F10, F13.",
+      "setup": false
+    },
+    "occupations": {
+      "type": "string",
+      "label": {
+        "zh": "作者职务",
+        "en": "Szerzők beosztása"
+      },
+      "description": "A szerzők foglalkozása vagy beosztása, a szerzők sorrendjében.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "occupations"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest"
+    ]
+  }
+}

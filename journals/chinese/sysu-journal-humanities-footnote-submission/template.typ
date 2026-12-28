@@ -141,11 +141,44 @@
     block(above:7pt,{text([致谢：],weight:"bold");slots.acknowledgements})
   }
   if "appendix" in slots{
-    heading([附录],numbering:none);content-notes(slots.appendix)
+    let app-label = [附录]
+    let app = slots.appendix
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    content-notes(app)
   }
-  if other-style and slots.bib_entries.len() > 0 {
+  let manual-bib = slots.at("bib_manual", default:none)
+  if other-style and (slots.bib_entries.len() > 0 or manual-bib not in (none, [], [ ], "")) {
     parbreak()
-    slots.bibliography
+    slots.at("bibliography", default:none)
+  } else if not other-style and manual-bib not in (none, [], [ ], "") {
+    let lang = meta.at("lang", default:"zh-CN")
+    let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { [本刊採隨文註釋，不列文末參考文獻表。手錄書目仍保留於原稿，請將相關條目移入相應註釋。] }
+      else if meta.at("lang_code",default:"zh")=="zh" { [本刊采用随文注释，不列文末参考文献表。手录书目仍保留在原稿，请将相关条目移入相应注释。] }
+      else { [This journal uses notes rather than an end-of-text reference list. Your manually entered references remain in the manuscript; move the relevant entries into the corresponding notes before submission.] }
+    block(width:100%,above:5pt,below:5pt,text(notice))
   }
   if "abstract-en" in slots{
     v(10pt);set text(font:latin-serif,lang:"en",size:9pt)

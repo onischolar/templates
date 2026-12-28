@@ -1,0 +1,112 @@
+{
+  "id": "northeastern-state-university-oklahoma-masters-thesis",
+  "name": {
+    "zh": "俄克拉荷马州东北州立大学硕士学位论文",
+    "en": "Northeastern State University (Oklahoma) Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于俄克拉荷马州东北州立大学硕士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses at Northeastern State University in Oklahoma. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis and Capstone Formatting Guidelines",
+    "url": "https://gradcollege.nsuok.edu/THESISCAPSTONE/FormattingGuidelines.aspx"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names and departments, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "description": "Name and title.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Name of the bibliography section for your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript version"
+      },
+      "description": "Choose the guide-compliant submission with blank flyleaves, or a reading PDF without them.",
+      "setup": true,
+      "default": "print",
+      "options": [
+        "print",
+        "draft"
+      ],
+      "optionLabels": {
+        "print": {
+          "zh": "按规提交稿（含护页）",
+          "en": "Guide-compliant submission"
+        },
+        "draft": {
+          "zh": "电子审阅稿",
+          "en": "Electronic review PDF"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

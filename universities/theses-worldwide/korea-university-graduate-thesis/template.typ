@@ -165,7 +165,7 @@
     next()
     align(center, heading(numbering: none, [부록]))
     counter(heading).update(0)
-    set heading(numbering: "A.1")
+    set heading(numbering: "A.1", supplement: [부록])
     s("appendix")
   }
   if "index" in slots { part([색인], s("index")) }

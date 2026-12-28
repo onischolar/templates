@@ -79,7 +79,49 @@
     row((if ok(get("classification")){[中图分类号：#get("classification")]}else{[]},if ok(get("document_code")){[文献标识码：#get("document_code")]}else{[]}).filter(ok).join(h(2em)),fs:9pt,pitch:14pt,at:center,above:6pt,below:10pt)
   }
   sl("body")
-  if ok(sl("appendix")){heading(numbering:none)[附录];sl("appendix")}
+  if ok(sl("appendix")){{
+      let ap-content=sl("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
   if named and ok(sl("acknowledgements")){row([#strong[致谢：]#sl("acknowledgements")])}
   if ok(sl("bibliography")){
     block(sticky:true,row([参考文献：],fs:10.5pt,pitch:16pt,font:zh-strong,above:10pt,below:6pt))

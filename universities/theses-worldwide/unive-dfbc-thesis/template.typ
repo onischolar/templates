@@ -206,4 +206,5 @@
       align(center,s("pnrr-brand"))
     }
   }
+  if named and not pnrr and has(s("pnrr-brand")){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",tr([Il marchio PNRR non è incluso in questo formato. Selezionare Dottorato e il finanziamento PNRR pertinente, se applicabile.],[PNRR branding is not included in this format. Select Dottorato and the applicable PNRR funding option.])))}
 }

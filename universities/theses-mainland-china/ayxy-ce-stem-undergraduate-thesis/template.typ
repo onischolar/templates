@@ -130,7 +130,7 @@
     else if n.len()==1{[第 #txt(str(n.first()),size:16pt) 章#h(.5em)]}
     else{txt(numbering(nfmt,..n),size:if it.level==2{14pt}else{12pt})+h(.5em)}
   }}
-  context if m("toc",d:true)!=false and query(heading).any(h=>h.outlined and h.level<=3){
+  context if query(heading).any(h=>h.outlined and h.level<=3){
     v(24pt)
     majorhead([目　录])
     {

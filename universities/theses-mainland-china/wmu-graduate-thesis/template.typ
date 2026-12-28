@@ -92,7 +92,18 @@
   let marker(label)=place(top+left,{show heading:hide;heading(label,numbering:none,bookmarked:true,outlined:true)})
   if "abstract" in slots{
     marker([中文摘要]);ct(meta.title,n:16pt);v(20pt);ct([摘　要]);v(20pt)
-    {show figure:none;show image:none;show table:none;slots.abstract}
+    {show figure.where(kind: image): set figure(alt:"摘要中的图未排入。")
+      show figure.where(kind: table): set figure(alt:"摘要中的表未排入。")
+      show figure.where(kind: image): _ => block(width:100%,above:4pt,below:4pt,[此版式摘要不排图，请移至正文。])
+      show figure.where(kind: table): _ => block(width:100%,above:4pt,below:4pt,[此版式摘要不排表，请移至正文。])
+      show image: _ => block(width:100%,above:4pt,below:4pt,[此版式摘要不排图，请移至正文。]);
+      let omitted-raw-table=label("oni-abstract-raw-table-0")
+      show table: _ => [#metadata(none)#omitted-raw-table]
+      slots.abstract
+      context if query(omitted-raw-table).len()>0 {
+        block(width:100%,above:4pt,below:4pt,[此版式摘要不排无题表，请移至正文。])
+      }
+    }
     if meta.keywords_list.len()>0{v(16pt);block({set par(first-line-indent:0pt);[#strong[关键词：]#meta.keywords_list.join("；")]})}
     next()
   }
@@ -100,8 +111,17 @@
     marker([英文摘要]);if g("title_en")!=""{ct(g("title_en"),n:16pt,font:latin-serif);v(20pt)}
     ct([Abstract],font:latin-serif);v(20pt)
     set text(font:latin-serif)
-    show figure:none;show image:none;show table:none
+    show figure.where(kind: image): set figure(alt:"Figure omitted from the abstract.")
+      show figure.where(kind: table): set figure(alt:"Table omitted from the abstract.")
+      show figure.where(kind: image): _ => block(width:100%,above:4pt,below:4pt,[Figure omitted from the abstract in this format. Move it to the main text.])
+      show figure.where(kind: table): _ => block(width:100%,above:4pt,below:4pt,[Table omitted from the abstract in this format. Move it to the main text.])
+      show image: _ => block(width:100%,above:4pt,below:4pt,[Figure omitted from the abstract in this format. Move it to the main text.]);
+      let omitted-raw-table=label("oni-abstract-raw-table-1")
+      show table: _ => [#metadata(none)#omitted-raw-table]
     slots.at("abstract-en")
+    context if query(omitted-raw-table).len()>0 {
+      block(width:100%,above:4pt,below:4pt,[Uncaptioned table omitted from the abstract in this format. Move it to the main text.])
+    }
     if meta.keywords_en_list.len()>0{v(16pt);block({set par(first-line-indent:0pt);[#strong[Key Words: ]#meta.keywords_en_list.join("; ")]})}
     next()
   }

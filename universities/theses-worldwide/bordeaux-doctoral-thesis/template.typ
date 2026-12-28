@@ -160,7 +160,7 @@
   if slots.bibliography not in (none,[],[ ]){part([Références/Bibliographie :],render-bib(slots.bibliography,hanging-indent:1em))}
   if "appendix" in slots{
     part([Annexes],{
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [Annexe])
       counter(heading).update(0)
       show figure.where(kind:image):set figure(numbering:n=>[#numbering("A",counter(heading).get().first())-#n])
       show heading.where(level:1):it=>{

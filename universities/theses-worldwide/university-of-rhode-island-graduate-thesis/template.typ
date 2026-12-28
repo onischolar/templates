@@ -27,6 +27,13 @@
  let chapter-id=state("uri-chapter-id",0)
  let root-style=state("uri-phase","i")
  let flip()=pagebreak(weak:true)
+
+ let keyword-notice() = if m("keywords_list",d:()).len()>0 {
+   block(width:100%,above:6pt,below:0pt,inset:5pt,stroke:.5pt,{
+     set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
+     text(size:10pt, [#if meta.lang_code == "zh" { [关键词已保存在 PDF 文档属性中，不在论文正文排印。若提交系统要求，请在相应栏目填写。] } else { [Keywords are saved in PDF document properties, not printed in the thesis. Enter them in the electronic submission form when requested.] }])
+   })
+ }
  set document(title:title,author:names,keywords:m("keywords_list",d:()))
  set page(paper:"us-letter",margin:if joint{(left:108pt,right:108pt,top:72pt,bottom:72pt)}else{(left:1.5in,right:1in,top:1in,bottom:1in)},numbering:none,header:none,footer:none)
  set text(font:if joint{latin-serif}else{latin-sans},hyphenate:false,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt,fill:black)
@@ -86,6 +93,7 @@
  set page(margin:margins,numbering:none)
  counter(page).update(2)
  major([ABSTRACT]);s("abstract")
+ keyword-notice()
  set page(numbering:"i",footer:folio("i"),footer-descent:24pt)
  if not blind {
    for (k,label) in (("acknowledgements",[ACKNOWLEDGMENTS]),("dedication",[DEDICATION]),("preface",[PREFACE])){

@@ -6,18 +6,21 @@
   show: oni-figures
   let authors = if meta.is_blind { () } else { meta.authors }
   let aff(a) = a.affiliation_list.map(u => if u.at("name_en", default: "") != "" { u.name_en } else { u.name }).filter(x => x != "").dedup()
+  let location(a) = a.at("location", default: a.at("country", default: ""))
   let contact = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
   let groups = ()
   for a in authors {
     let units = aff(a)
-    if groups.len() > 0 and groups.last().units == units {
+    let loc = location(a)
+    if groups.len() > 0 and groups.last().units == units and groups.last().loc == loc {
       let old = groups.pop()
-      groups.push((units: units, members: old.members + (a,)))
+      groups.push((units: units, loc: loc, members: old.members + (a,)))
     } else {
-      groups.push((units: units, members: (a,)))
+      groups.push((units: units, loc: loc, members: (a,)))
     }
   }
   let conf = meta.at("conference_name", default: "")
+  let code = meta.at("conference_code", default: "")
   let date-place = meta.at("conference_date_place", default: "")
   let paper-no = meta.at("paper_number", default: "")
   let copyright-year = meta.at("copyright_year", default: "")
@@ -25,11 +28,11 @@
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "us-letter", columns: 2, margin: (top: .5in, bottom: 1in, left: .5in, right: .5in), footer: context align(center, {
     set text(font: ("Times New Roman",) + latin-serif, size: 10pt)
-    place(right, if copyright-year != "" { [© #copyright-year by ASME] })
-    counter(page).display("1")
+    move(dy: 5.15pt, grid(columns: (1fr, auto, 1fr), [], counter(page).display("1"),
+      align(right, if copyright-year != "" { [Copyright © #copyright-year ASME] })))
   }))
   set columns(gutter: .38in)
-  set text(font: ("Times New Roman",) + latin-serif, size: 10pt, lang: "en", region: "US", top-edge: .8em, bottom-edge: .2em)
+  set text(font: ("Times New Roman",) + latin-serif, size: 10pt, lang: "en", region: "US", top-edge: .8em, bottom-edge: -.2em)
   set par(first-line-indent: (amount: 18pt, all: true), leading: 1.5pt, spacing: 1.5pt, justify: true)
   set heading(numbering: "1.1")
   show heading: set text(font: ("Arial",) + latin-sans, size: 10pt, weight: "bold")
@@ -62,16 +65,23 @@
   show footnote.entry: set text(size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 2pt, spacing: 2pt)
   place(top, scope: "parent", float: true, {
-    set text(font: ("Arial",) + latin-sans, size: 10pt)
+    set text(font: ("Arial",) + latin-sans, size: 10pt, top-edge: 1em, bottom-edge: 0pt)
     set par(first-line-indent: 0pt, leading: 1.5pt, spacing: 1.5pt, justify: false)
     block(width: 100%, {
-      align(right, {
-        if conf != "" { strong(conf); linebreak() }
-        if date-place != "" { strong(date-place); linebreak() }
-        v(if conf == "" and date-place == "" { 46pt } else { 36pt })
-        if paper-no != "" { text(size: 16pt, weight: "bold", paper-no) }
-      })
-      v(25pt)
+      context {
+        let header = align(right, {
+          if conf != "" { strong(conf.split("\n").join(linebreak())); linebreak() }
+          if code != "" { strong(code); linebreak() }
+          if date-place != "" { strong(date-place) }
+        })
+        v(4.7pt)
+        header
+        if paper-no != "" {
+          v(calc.max(0pt, 78.6pt - measure(header).height))
+          align(right, text(size: 18pt, weight: "bold", paper-no))
+        } else if conf != "" or date-place != "" or code != "" { v(12pt) }
+      }
+      v(if paper-no != "" {39.5pt} else {18pt})
       align(center, text(size: 11pt, weight: "bold", if meta.at("title_case", default: "upper") == "upper" { upper(meta.title) } else { meta.title }))
       if groups.len() > 0 {
         v(18pt)
@@ -81,6 +91,7 @@
             linebreak()
             g.units.join(linebreak())
           }
+          if g.loc not in ("",none) {linebreak();g.loc}
         })
         grid(columns: range(calc.min(groups.len(), 3)).map(_ => 1fr), column-gutter: 12pt, row-gutter: 12pt, ..groups.map(author-block))
       }
@@ -111,9 +122,11 @@
     slots.symbols
   }
   slots.body
-  if "acknowledgements" in slots and not meta.is_blind {
+  let ai = slots.at("ai-use", default: none)
+  if ("acknowledgements" in slots and not meta.is_blind) or ai not in (none, [], [ ]) {
     heading(numbering: none)[Acknowledgements]
-    slots.acknowledgements
+    if not meta.is_blind { slots.at("acknowledgements", default: []) }
+    if ai not in (none, [], [ ]) { parbreak(); ai }
   }
   if "appendix" in slots {
     counter(heading).update(0)
@@ -126,5 +139,8 @@
   if slots.bibliography != none {
     heading(numbering: none)[References]
     render-bib(slots.bibliography, size: 10pt, leading: 1.5pt, entry-spacing: 1.5pt)
+  } else if slots.at("bib_manual", default: none) not in (none, [], [ ]) {
+    heading(numbering: none)[References]
+    slots.bib_manual
   }
 }

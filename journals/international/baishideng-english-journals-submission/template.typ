@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let oni-export-notice(en, zh, tw) = {
+    let lang=meta.at("lang",default:"en-US")
+    let code=meta.at("lang_code",default:"en")
+    text(style:"italic",if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   show:oni-academic-defaults.with(table-align:left)
   let has(x)=x not in (none,"",[],[ ])
   let s(k)=slots.at(k,default:none)
@@ -123,7 +128,7 @@
   if has(s("appendix")){
     heading(numbering:none,[Appendix])
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendix])
     s("appendix")
   }
   if has(s("figures")) or has(s("tables")){
@@ -141,4 +146,5 @@
     show figure.where(kind:table):set figure(numbering:n=>[S#n])
     s("supplementary")
   }
+  if art!="Case Report" and has(s("abstract-case-summary")) {block(width:100%,oni-export-notice("Case summary is a Case Report abstract field. Select “Case Report” to export it.","病例摘要栏目用于病例报告，请选择“病例报告”导出。","病例摘要欄目用於病例報告，請選擇「病例報告」匯出。"))}
 }

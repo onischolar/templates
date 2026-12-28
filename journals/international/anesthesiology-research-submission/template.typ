@@ -2,6 +2,21 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("data-availability","data-availability-blind"), ("ethics","ethics-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -17,15 +32,23 @@
   let units(a) = a.at("affiliation_list",default:()).map(affname).filter(x=>x!="").dedup()
   let all-units = authors.map(units).flatten().dedup()
   let degrees = str(get("author_degrees",default:"")).split(";")
-  let part(k, title, allow:true) = {
+  let part(k, title, allow:true, level:1) = {
     if allow and has(k) {
       let content = slot(k)
       let cs = content.fields().at("children",default:(content,))
-      if not cs.any(el=>el.func()==heading and el.fields().at("depth",default:0)==1) { heading(numbering:none,title) }
+      if not cs.any(el=>el.func()==heading and el.fields().at("depth",default:0)==1) { heading(numbering:none,level:level,title) }
       content
       parbreak()
     }
   }
+  let method-notes(level: 2) = {
+    if has("ethics") { slot("ethics"); parbreak() }
+    if has("trial-registration") { [*Trial registration:* #slot("trial-registration")]; parbreak() }
+  }
+  let method-titles = ([Methods], [METHODS], [Material and Methods], [Material and methods], [Materials and Methods], [Materials and methods], [Patients and Methods], [Patients and methods])
+  let is-method(el) = el.func() == heading and el.at("body", default: none) in method-titles
+  let body = slot("body")
+  let body-has-method = has("body") and body.at("children", default: (body,)).any(is-method)
   let field(k, title) = {
     let val=get(k,default:"")
     if val not in ("",none,[]) { [#strong(title) #val]; parbreak() }
@@ -33,7 +56,7 @@
   let sections = (("trial-registration", "Trial registration"), ("prior-presentations", "Prior presentations"), ("acknowledgements", "Acknowledgments"), ("funding", "Funding"), ("competing-interests", "Competing interests"), ("abbreviations", "Abbreviations"),)
   let abs-parts = (("abstract-background", "Background"), ("abstract-methods", "Methods"), ("abstract-results", "Results"), ("abstract-conclusions", "Conclusions"),)
   let has-abstract = has("abstract") or abs-parts.any(x=>has(x.first()))
-  let has-body = has("body") or ("introduction","methods","results","discussion","bibliography","tables","figures","appendix").any(has)
+  let has-body = has("body") or ("introduction","methods","results","discussion","ethics","bibliography","tables","figures","appendix").any(has)
   set document(title:if meta.title=="" { "Untitled manuscript" } else { meta.title },author:authors.map(a=>a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: top+right)
   set text(font: latin-serif,size:12pt,lang:"en",region: "US",top-edge:1em,bottom-edge:0pt)
@@ -66,6 +89,7 @@
       })
       if parts.translated != none { parts.translated }
       if parts.note != none { parts.note }
+      oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy (includes figures)” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿（含图）”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿（含圖）」檢視，並另行上傳原圖。")
       parts.footnotes
     }
   }
@@ -78,13 +102,27 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:18pt,gap:5pt)
+  let print-references(fresh: false, header: true, supplement: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      if header { heading(numbering: none)[References] }
+      if has("bibliography") { render-bib(slot("bibliography"), size:12pt,leading:15.6pt,entry-spacing:16pt) }
+      else { slot("bib_manual") }
+    }
+  }
   if mode == "figures-file" {
     part("figures","Figures")
   } else if mode == "tables-file" {
     part("tables","Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below:12pt,text(size:14pt,weight:"bold",meta.title)) }
-    part("appendix","Supplementary material")
+    if has("appendix") { part("appendix","Supplementary material") }
+    else {
+      if has("body") { slot("body"); parbreak() }
+      part("tables", "Tables")
+      part("figures", "Figures")
+    }
+    print-references(supplement: true)
   } else {
   if not is-main or not false {
     {
@@ -148,20 +186,39 @@
   {
     show heading.where(level:1): it => { pagebreak(weak:true); it }
   part("introduction","Introduction")
-  part("methods","Materials and Methods")
+  if has("methods") {
+    let methods = slot("methods")
+    let children = methods.at("children", default: (methods,))
+    if children.any(is-method) {
+      let inserted = false
+      for el in children {
+        el
+        if is-method(el) and not inserted { method-notes(); inserted = true }
+      }
+    } else {
+      heading(numbering: none)[Materials and Methods]
+      method-notes()
+      methods
+    }
+    parbreak()
+  }
   part("results","Results")
-  if has("body") { slot("body"); parbreak() }
+  if has("body") {
+    if body-has-method and not has("methods") {
+      let inserted = false
+      for el in body.at("children", default: (body,)) {
+        el
+        if is-method(el) and not inserted { method-notes(); inserted = true }
+      }
+    } else { body }
+    parbreak()
+  }
+  if not has("methods") and not body-has-method { method-notes(level: 1) }
   part("discussion","Discussion")
   }
-  part("ethics","Ethics approval and consent to participate")
   part("data-availability","Availability of data and materials")
   part("author-contributions","Author contributions",allow:named)
-  if has("bibliography") {
-    pagebreak(weak:true)
-
-    heading(numbering:none)[References]
-    render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
-  }
+  print-references(fresh: true)
   if has("figure-legends") { pagebreak(weak:true); part("figure-legends","Figure legends") }
   if is-main {
     show figure.where(kind:table): set figure(alt: "Caption for a separately supplied table; the table grid is intentionally omitted.")
@@ -182,7 +239,9 @@
     part("tables","Captions for separate tables")
   } else { part("tables","Tables") }
   part("figures",if is-main { "Figure legends for separate images" } else { "Figures" })
-  if not is-main { part("appendix","Supplementary material") }
+  if not is-main { part("appendix","Supplementary material") } else if has("appendix") {
+      oni-export-notice("Appendix material: Submit this separately. Select “Supplementary materials (separate file)” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料（单独文件）”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料（單獨檔案）」產生檔案。")
+    }
   }
   }
 }

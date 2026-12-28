@@ -3,18 +3,95 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
+  let s(k)=slots.at(k,default:none)
+  let has(v)=v not in (none,"",[],(),[ ])
+  let part=meta.at("document_part",default:"main")
   let authors=if meta.is_blind{()}else{meta.authors}
   let primary=authors.find(a=>a.name==get("corresponding_author"))
+  if primary==none{primary=authors.find(a=>a.at("corresponding",default:false))}
   if primary==none{primary=authors.find(a=>a.at("email",default:"")!="")}
   let journal=get("journal_name")
-  set document(title:meta.title,author:authors.map(a=>a.name))
+  set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
   set page(paper:"us-letter",margin:(x:90pt,y:72pt),header-ascent:21pt,footer-descent:22pt,numbering:none,
     header:if journal!=""{align(center,text(journal,font:("Calibri",)+latin-sans,size:12pt))}else{none},
     footer:context align(center,text(font:("Calibri",)+latin-sans,size:12pt,str(counter(page).get().first()))))
   set text(font:("Calibri",)+latin-sans,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:36pt,leading:14.5pt,spacing:14.5pt,justify:false)
-  set par.line(numbering:n=>text(font:latin-serif,size:7pt,str(n)),number-align:right,
+  set par.line(numbering:if meta.at("line_numbers",default:false){n=>text(font:latin-serif,size:7pt,str(n))}else{none},number-align:right,
     number-margin:left,number-clearance:9pt,numbering-scope:"document")
+  set heading(numbering:none)
+  show heading:set block(above:12pt,below:12pt,sticky:true)
+  show heading:set text(font:("Calibri",)+latin-sans,size:12pt,weight:"regular")
+  show heading.where(level:1):e=>block(width:100%,sticky:true,upper(e.body))
+  show heading.where(level:2):set text(weight:"bold")
+  show heading.where(level:3):set text(style:"italic")
+  show heading.where(level:4):set text(weight:"bold",style:"italic")
+  set figure(gap:7pt)
+  set figure.caption(separator:[. ])
+  show figure.where(kind:image):set figure(supplement:[Fig.])
+  show figure.where(kind:table):set figure(supplement:[Table])
+  show figure.where(kind:table):set figure.caption(position:top)
+  show figure:set block(above:8pt,below:8pt)
+  show figure:set par.line(numbering:none)
+  show figure.caption:set text(size:10pt,weight:"bold")
+  show figure.caption:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
+  show figure.caption.where(position:top):set block(sticky:true)
+  show table:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
+  show table:set par.line(numbering:none)
+  set table(stroke:.35pt,inset:3pt)
+  show footnote.entry:set par.line(numbering:none)
+  show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
+  set math.equation(numbering:"(1)",number-align:right)
+  let section(k, title, legacy: none) = if has(s(k)) or has(legacy) {
+    heading(numbering: none, title)
+    if has(legacy) { legacy; parbreak() }
+    if has(s(k)) and s(k) != legacy { s(k) }
+  }
+  let refs() = if has(s("bibliography")) or has(s("bib_manual")) {
+    heading[References]
+    if has(s("bibliography")) {
+      render-bib(s("bibliography"),size:12pt,leading:14.5pt,entry-spacing:14.5pt)
+    } else {s("bib_manual")}
+  }
+  let supporting() = {
+    if has(get("supplemental")) { get("supplemental"); parbreak() }
+    if has(s("supporting-information")) { s("supporting-information"); parbreak() }
+    if has(s("supplementary")) { s("supplementary"); parbreak() }
+  }
+  let has-support = has(get("supplemental")) or has(s("supporting-information")) or has(s("supplementary"))
+  if part == "supplement" {
+    heading[Supporting Material]
+    set figure(numbering: "S1")
+    set math.equation(numbering: "(S1)")
+    supporting()
+    refs()
+    return
+  }
+  let appendix() = if has(s("appendix")) { context {
+    let saved = (counter(heading), counter(figure.where(kind: table)), counter(figure.where(kind: image)), counter(math.equation)).map(c => (c,c.get()))
+    let ap = s("appendix")
+    let parts = ap.fields().at("children", default: (ap,))
+    let starts = range(parts.len()).filter(i => parts.at(i).func() == heading and parts.at(i).at("depth", default: 1) == 1)
+    for i in range(calc.max(1, starts.len())) {
+      let letter = numbering("A", i + 1)
+      let start = if i == 0 {0} else {starts.at(i)}
+      let stop = starts.at(i + 1, default: parts.len())
+      counter(heading).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(figure.where(kind: image)).update(0)
+      counter(math.equation).update(0)
+      {
+        set heading(supplement: [Appendix], numbering: (..n) => if n.pos().len() == 1 {letter} else {letter + "." + n.pos().slice(1).map(str).join(".")})
+        show heading.where(level: 1): h => block(width: 100%, above: 12pt, below: 12pt, sticky: true, upper([Appendix #letter.#if h.body != [Appendix] { [ #h.body] }]))
+        show figure.where(kind: table): set figure(numbering: n => numbering("A.1", i + 1, n))
+        show figure.where(kind: image): set figure(numbering: n => numbering("A.1", i + 1, n))
+        set math.equation(numbering: n => [(#numbering("A.1", i + 1, n))])
+        if starts.len() == 0 {heading(level: 1)[Appendix]}
+        parts.slice(start, stop).join()
+      }
+    }
+    for (c,n) in saved { c.update(n) }
+  } }
   block(width:100%,below:20pt,{
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
     align(center,text(meta.title,size:24pt))
@@ -40,59 +117,56 @@
       text([#text("*") #primary.name, Corresponding author],size:10pt)
     })
   }
-  set heading(numbering:none)
-  show heading:set block(above:12pt,below:12pt,sticky:true)
-  show heading:set text(font:("Calibri",)+latin-sans,size:12pt,weight:"regular")
-  show heading.where(level:1):e=>block(width:100%,sticky:true,upper(e.body))
-  show heading.where(level:2):set text(weight:"bold")
-  show heading.where(level:3):set text(style:"italic")
-  show heading.where(level:4):set text(weight:"bold",style:"italic")
-  if "abstract" in slots{
+
+  if not meta.is_blind {
+    section("acknowledgements",[Acknowledgments])
+    section("funding",[Funding],legacy:get("funding"))
+    section("competing-interests",[Conflict of Interest],legacy:get("disclosures"))
+    section("data-availability",[Data Availability Statement],legacy:get("data_availability"))
+    section("author-contributions",[Author Contributions])
+  }else{
+    if has(get("anonymous_disclosures")){heading[Conflict of Interest];get("anonymous_disclosures");parbreak()}
+    if has(get("anonymous_data_availability")){heading[Data Availability Statement];get("anonymous_data_availability");parbreak()}
+  }
+  if has(s("abstract")){
     heading[Abstract]
-    block(width:100%,{set text(size:10pt);set par(first-line-indent:0pt,leading:12.8pt,spacing:12.8pt);slots.abstract})
+    block(width:100%,{set text(size:10pt);set par(first-line-indent:0pt,leading:12.8pt,spacing:12.8pt);s("abstract")})
   }
-  set figure(gap:7pt)
-  set figure.caption(separator:[. ])
-  show figure.where(kind:image):set figure(supplement:[Fig.])
-  show figure.where(kind:table):set figure(supplement:[Table])
-  show figure.where(kind:table):set figure.caption(position:top)
-  show figure:set block(above:8pt,below:8pt)
-  show figure:set par.line(numbering:none)
-  show figure.caption:set text(size:10pt,weight:"bold")
-  show figure.caption:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
-  show figure.caption.where(position:top):set block(sticky:true)
-  show table:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
-  show table:set par.line(numbering:none)
-  set table(stroke:.35pt,inset:3pt)
-  show footnote.entry:set par.line(numbering:none)
-  show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
-  set math.equation(numbering:"(1)",number-align:right)
-  slots.body
-  if "appendix" in slots{heading[Appendix];slots.appendix}
-  if not meta.is_blind{
-    if "acknowledgements" in slots{heading[Acknowledgment];slots.acknowledgements}
-    if get("funding")!=""{heading[Funding];get("funding");parbreak()}
+  if meta.keywords_list.len()>0{
+    block(width:100%,above:6pt,below:6pt,[*Keywords:* #meta.keywords_list.join(", ")])
   }
-  let decl=if meta.is_blind{get("anonymous_disclosures")}else{get("disclosures")}
-  if decl!=""{heading[Conflict of Interest];decl;parbreak()}
-  let data=if meta.is_blind{get("anonymous_data_availability")}else{get("data_availability")}
-  if data!=""{heading[Data Availability];data;parbreak()}
-  if get("nomenclature")!=""{heading[Nomenclature];get("nomenclature");parbreak()}
-  if slots.bibliography!=none and slots.bibliography!=[]{
-    heading[References]
-    render-bib(slots.bibliography,size:12pt,leading:14.5pt,entry-spacing:14.5pt)
-  }
-  context{
-    for (kind,title,label) in ((image,[Figure Captions List],"Fig."),(table,[Table Caption List],"Table")){
-      let items=query(figure.where(kind:kind)).filter(f=>f.caption!=none)
+  section("nomenclature",[Nomenclature],legacy:get("nomenclature"))
+  s("body")
+  if not meta.is_blind{section("ethics-statement",[Ethics])}
+  section("ai-declaration",[Declaration of AI Use])
+  refs()
+  section("tables",[Tables])
+  section("figures",[Figures])
+  section("figure-legends",[Figure Captions])
+  appendix()
+  if meta.at("caption_list",default:false){context{
+    for (kind,title) in ((image,[Figure Captions List]),(table,[Table Caption List])){
+      let items=query(figure.where(kind:kind)).filter(f=>f.caption!=none and f.numbering!=none)
       if items.len()>0{
         block(width:100%,above:18pt,below:12pt,sticky:true,align(center,title))
         for f in items{
           let n=counter(figure.where(kind:kind)).at(f.location()).first()
-          block(width:100%,above:5pt,[#link(f.location(),label+" "+str(n)+".") #f.caption.body])
+          block(width:100%,above:5pt,[#link(f.location(),[#f.supplement #numbering(f.numbering,n).]) #f.caption.body])
         }
       }
     }
+  }}
+  if part=="main" and has-support{
+    block(width:100%,above:8pt,below:8pt,text(size:10pt,style:"italic")[Supporting material: Export separately using Document output → Supporting material.])
   }
-  if get("supplemental")!=""{heading[Supplemental Material];get("supplemental")}
+  if part=="preview" and has-support{
+    pagebreak(weak:true)
+    heading[Supporting Material]
+    set figure(numbering:"S1")
+    set math.equation(numbering:"(S1)")
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    supporting()
+  }
 }

@@ -1,6 +1,22 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let meta = {
+    let out = meta
+    if meta.is_blind {
+      for (key, safe) in (("data_access","anonymous_data_access"),) { out.insert(key, meta.at(safe, default: "")) }
+    }
+    out
+  }
+  let slots={
+    let out=slots
+    for (k,safe) in (("ethics-statement","ethics-statement-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
   show: oni-academic-defaults
   let s(k) = slots.at(k,default:[])
   let g(k,d:"") = meta.at(k,default:d)
@@ -89,5 +105,6 @@
     sec("competing-interests",[Declaration of competing interest])
   }
   sec("appendix",[Supplementary material])
+  sec("ai-declaration",[Declaration of generative AI and AI-assisted technologies in the manuscript preparation process])
   bib(size:10pt,lead:3pt)
 }

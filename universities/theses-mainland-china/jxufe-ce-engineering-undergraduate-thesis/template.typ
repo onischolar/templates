@@ -106,7 +106,7 @@
     grid(columns:(1fr,0pt),align:(left+horizon,horizon),
       clear(link(loc,[#h(inset)#content#h(4pt)#box(width:1fr,repeat([.],gap:0.8pt))#h(4pt)#folio(loc)])),box(width:0pt,height:32.6pt)))
   let china(..nums)=nums.pos().map(str).join(".")
-  if m("toc",default:true)!=false{
+  {
     v(12pt)
     mid(h1([目#h(2em)录]))
     v(16pt)

@@ -56,7 +56,7 @@
   })
   [#metadata(none)<shzu-front>]
   let chap(..ns)={let a=ns.pos();if a.len()==1{[第#numbering("一",a.first())章]}else{numbering("1.1",..a)}}
-  let ap(..ns)={let a=ns.pos();if a.len()==1{[附录#numbering("一",a.first())]}else{numbering("A.1",..a)}}
+  let ap(..ns)={let a=ns.pos();if a.len()==1{[附录 #numbering("A",a.first()) ]}else{numbering("A.1",..a)}}
   set heading(numbering:chap)
   show heading:it=>{
     let i=it.level

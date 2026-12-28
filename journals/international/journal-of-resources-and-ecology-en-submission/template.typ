@@ -55,7 +55,11 @@
     show table.cell:set par(first-line-indent:0pt)
     slots.body
   }
-  if has(get("synthesis")){heading(level:2)[Synthesis];get("synthesis");parbreak()}
+  let synthesis-title(title)={
+    show heading.where(level:1):set text(size:14.4pt,weight:"bold",style:"normal")
+    heading(level:1,title)
+  }
+  if has(get("synthesis")){synthesis-title([Synthesis]);get("synthesis");parbreak()}
   let ack=slots.at("acknowledgements",default:none)
   if not blind and has(ack){band("Acknowledgments");ack;parbreak()}
   let ap=slots.at("appendix",default:none)

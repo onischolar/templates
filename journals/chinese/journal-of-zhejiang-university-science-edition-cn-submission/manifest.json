@@ -56,7 +56,7 @@
         "zh": "联系方式",
         "en": "Contact details"
       },
-      "description": "填写通信联系人实际联系信息。"
+      "description": "填写通信联系人联系信息。"
     },
     "subtitle": {
       "type": "string",
@@ -80,7 +80,7 @@
         "zh": "交稿日期",
         "en": "Submission date"
       },
-      "description": "填写实际交稿日期，例如 2026-11-05。"
+      "description": "填写交稿日期，例如 2026-11-05。"
     },
     "clc": {
       "type": "string",
@@ -96,7 +96,7 @@
         "zh": "文献标识码",
         "en": "Document code"
       },
-      "description": "如编辑部已提供，填写实际标识码。"
+      "description": "如编辑部已提供，填写标识码。"
     },
     "funding_en": {
       "type": "string",
@@ -136,7 +136,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "填写各作者的实际贡献。"
+      "description": "填写各作者的贡献。"
     },
     "conflicts": {
       "type": "string",
@@ -144,7 +144,23 @@
         "zh": "利益冲突",
         "en": "Conflicts of interest"
       },
-      "description": "按实际情况说明有关利益冲突。"
+      "description": "说明有关利益冲突。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据共享",
+        "en": "Anonymous data availability"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "slotOrder": [
@@ -160,7 +176,9 @@
       "funding",
       "author_bio",
       "correspondence",
-      "contact"
+      "contact",
+      "ethics",
+      "data_availability"
     ],
     "privateSlots": [
       "acknowledgements"

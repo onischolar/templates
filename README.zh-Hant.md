@@ -41,15 +41,15 @@
 
 ## 範本分類
 
-共 4869 套範本。點開分類可以看到每套範本的引文樣式和依據的格式規範。
+共 5966 套範本。點開分類可以看到每套範本的引文樣式和依據的格式規範。
 
 | 分類 | 數量 |
 |---|---:|
 | [中文期刊](journals/chinese) | 1972 |
-| [國際期刊](journals/international) | 690 |
-| [會議論文](conferences) | 78 |
-| [內地高校學位論文](universities/theses-mainland-china) | 558 |
-| [港澳臺及海外學位論文](universities/theses-worldwide) | 1084 |
+| [國際期刊](journals/international) | 1440 |
+| [會議論文](conferences) | 288 |
+| [內地高校學位論文](universities/theses-mainland-china) | 568 |
+| [港澳臺及海外學位論文](universities/theses-worldwide) | 1211 |
 | [開題、實習與課程報告](universities/reports) | 85 |
 | [計畫申請與結案](grants) | 386 |
 | [通用範本](general) | 16 |
@@ -128,7 +128,7 @@ OniScholar 把文稿拆成幾塊（slots）交給範本，範本決定每一塊�
 | `citationStyle` | 預設引文樣式的 CSL 編號，例如 `ieee`、`gb-t-7714-2025-numeric`；留空時跟隨文稿設定 |
 | `lang` | 範本的預設語言，例如 `zh-CN`、`en-US` |
 | `version`、`updatedAt` | 範本版本與更新日期 |
-| `requires` | 範本需要的最低 OniScholar 版本，例如 `0.18.4`；用到較新的排版功能時填寫 |
+| `requires` | 範本需要的最低 OniScholar 版本，例如 `0.18.4`。目錄依範本用到的排版功能自動算出，只在需要更高版本時填寫 |
 | `reference` | 依據的格式規範：`{ "label": "...", "url": "..." }` |
 | `params` | 範本讀取的設定欄位，OniScholar 據此在文稿設定中顯示表單 |
 | `slotOrder` | 各區塊在成稿中的先後順序，必須包含 `body`；註腳等依此順序編號 |

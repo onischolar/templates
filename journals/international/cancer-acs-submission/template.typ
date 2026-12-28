@@ -2,6 +2,21 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("data-availability","data-availability-blind"), ("ethics-approval","ethics-approval-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -117,6 +132,14 @@
       }
     }
   }
+  let print-references(fresh: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      heading(numbering: none)[References]
+      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt) }
+      else { slot("bib_manual") }
+    }
+  }
   let print-supplement() = {
     if has("appendix") {
       part("appendix", "Supplementary material")
@@ -128,7 +151,18 @@
     part("tables", "Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
-    print-supplement()
+    if has("appendix") { print-supplement() }
+    else {
+      part("introduction", "Introduction")
+      part("methods", "Methods")
+      part("results", "Results")
+      if has("body") { slot("body"); parbreak() }
+      part("discussion", "Discussion")
+      part("tables", "Tables")
+      part("figure-legends", "Figure legends")
+      part("figures", "Figures")
+    }
+    print-references()
   } else if mode == "title-page" {
     print-title()
   } else {
@@ -145,13 +179,12 @@
     part("data-availability", "Data availability")
     part("ethics-approval", "Ethics approval")
     part("acknowledgements", "Acknowledgments", allow: named)
-    if has("bibliography") {
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-    }
+    print-references(fresh: false)
     part("tables", "Tables", fresh: false)
     part("figure-legends", "Figure legends", fresh: false)
     part("figures", if is-main and false { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: false)
-    if not is-main { print-supplement() }
+    if not is-main { print-supplement() } else if has("appendix") {
+      oni-export-notice("Appendix material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")
+    }
   }
 }

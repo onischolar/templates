@@ -121,9 +121,16 @@
  slots.body
  if ok(s("appendix")){cent(lab([附录]),size:11.16pt,above:10pt,below:6pt);s("appendix")}
  if not meta.is_blind and ok(s("acknowledgements")){field(lab("致谢"),s("acknowledgements"),indent:20.95pt)}
-  if other-style and slots.bib_entries.len() > 0 {
+  let manual-bib = slots.at("bib_manual", default:none)
+  if other-style and (slots.bib_entries.len() > 0 or manual-bib not in (none, [], [ ], "")) {
     parbreak()
-    slots.at("bibliography", default: none)
+    slots.at("bibliography", default:none)
+  } else if not other-style and manual-bib not in (none, [], [ ], "") {
+    let lang = meta.at("lang", default:"zh-CN")
+    let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { [本刊採隨文註釋，不列文末參考文獻表。手錄書目仍保留於原稿，請將相關條目移入相應註釋。] }
+      else if meta.at("lang_code",default:"zh")=="zh" { [本刊采用随文注释，不列文末参考文献表。手录书目仍保留在原稿，请将相关条目移入相应注释。] }
+      else { [This journal uses notes rather than an end-of-text reference list. Your manually entered references remain in the manuscript; move the relevant entries into the corresponding notes before submission.] }
+    block(width:100%,above:5pt,below:5pt,text(notice))
   }
  if ok(f("title_en")) or ok(s("abstract-en")) or meta.keywords_en_list.len()>0{
   v(21pt)

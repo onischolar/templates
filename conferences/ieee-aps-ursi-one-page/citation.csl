@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+  <info><title>IEEE AP-S and USNC-URSI one-page full inline references</title><id>https://www.onischolar.com/styles/ieee-aps-ursi-one-page</id><link rel="self" href="https://www.onischolar.com/styles/ieee-aps-ursi-one-page"/><link rel="documentation" href="https://2027.apsursi.org/call_for_papers.php"/><category citation-format="author"/><updated>2026-12-27T00:00:00+00:00</updated></info>
+  <macro name="authors"><names variable="author"><name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="always"/><substitute><names variable="editor"/></substitute></names></macro>
+  <macro name="date"><date variable="issued" delimiter=" "><date-part name="month" form="short" strip-periods="false"/><date-part name="year"/></date></macro>
+  <macro name="locator"><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></macro>
+  <citation>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <text macro="authors"/>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
+            <group delimiter=", ">
+              <text variable="title" quotes="true"/>
+              <text variable="container-title" font-style="italic"/>
+              <text variable="volume" prefix="vol. "/>
+              <text variable="issue" prefix="issue "/>
+              <text variable="page" prefix="pp. "/>
+              <text macro="date"/>
+            </group>
+          </if>
+          <else-if type="paper-conference chapter" match="any">
+            <group delimiter=", ">
+              <text variable="title" quotes="true"/>
+              <text variable="container-title" font-style="italic"/>
+              <text variable="publisher"/>
+              <text variable="publisher-place"/>
+              <text macro="date"/>
+              <text variable="page" prefix="pp. "/>
+            </group>
+          </else-if>
+          <else>
+            <group delimiter=", ">
+              <text variable="title" font-style="italic"/>
+              <text variable="publisher"/>
+              <text variable="publisher-place"/>
+              <text macro="date"/>
+            </group>
+          </else>
+        </choose>
+        <text macro="locator"/>
+        <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose>
+      </group>
+    </layout>
+  </citation>
+</style>

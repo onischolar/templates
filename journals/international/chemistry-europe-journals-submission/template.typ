@@ -59,8 +59,27 @@
   set footnote.entry(clearance: 12pt, gap: 5pt)
   if mode == "supplement" {
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
+    if has("supporting-information") or has("appendix") {
+      block(width: 100%, below: 12pt, {
+        outline(title: [Contents], depth: 3)
+      })
+    }
     part("supporting-information", "Supporting information")
     part("appendix", "Appendix")
+    if (has("supporting-information") or has("appendix")) and has("bibliography") {
+      heading(numbering: none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 2pt, entry-spacing: 3pt)
+    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
+      heading(numbering: none)[References]
+      slot("bib_manual")
+    }
+  } else if mode == "cover-letter" {
+    if named and has("cover-letter") {
+      heading(numbering:none)[Cover letter]
+      if filled(meta.title){text(size:14pt,weight:"bold",meta.title);parbreak()}
+      if authors.len()>0{authors.map(a=>a.name).join(", ");parbreak()}
+      slot("cover-letter")
+    }
   } else if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {
@@ -122,16 +141,29 @@
       if named {part("acknowledgements", "Acknowledgments")}
       if named {part("competing-interests", "Conflict of interest")}
       if named {part("funding", "Funding")}
-      if has("bibliography") {
+      if mode=="main"{
+        part("tables","Tables")
+        part("figures","Figures")
+        part("figure-legends","Figure legends")
+      }
+      if has("bibliography") or has("bib_manual") {
         heading(numbering: none)[References]
-        render-bib(slots.bibliography, size: 12pt, leading: 2pt, entry-spacing: 3pt)
+        if has("bibliography"){render-bib(slots.bibliography, size: 12pt, leading: 2pt, entry-spacing: 3pt)}else{slot("bib_manual")}
       }
       part("graphical-abstract", "Graphical abstract")
-      part("tables", "Tables")
-      part("figures", "Figures")
-      part("figure-legends", "Figure legends")
-      part("appendix", "Appendix")
-      part("supporting-information", "Supporting information")
+      if mode!="main"{
+        part("tables", "Tables")
+        part("figures", "Figures")
+        part("figure-legends", "Figure legends")
+      }
+      if mode=="main"{
+        if has("appendix") or has("supporting-information"){block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supporting information and appendices: Export separately using Export file → Separate supporting material.]))}
+        if named and has("cover-letter"){block(width:100%,above:6pt,below:6pt,text(style:"italic",[Cover letter: Export separately using Export file → Cover letter.]))}
+      }else{
+        part("appendix", "Appendix")
+        part("supporting-information", "Supporting information")
+        if named{part("cover-letter","Cover letter")}
+      }
     }
   }
 }

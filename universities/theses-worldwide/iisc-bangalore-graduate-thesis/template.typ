@@ -114,7 +114,7 @@
   if has(s("abstract")) {
     front([Abstract], {
       s("abstract")
-      if has(meta.keywords) and p("keywords_page", default: "yes") == "no" {[*Keywords:* #meta.keywords]}
+      if has(meta.keywords) and p("keywords_page", default: "yes") == "no" {parbreak();[*Keywords:* #meta.keywords]}
     })
   }
   if has(meta.keywords) and p("keywords_page", default: "yes") == "yes" {front([Keywords], meta.keywords)}

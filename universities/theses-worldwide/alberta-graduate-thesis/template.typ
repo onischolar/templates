@@ -12,7 +12,7 @@
   let sans=m("font_family",d:"serif")=="sans"
   let sz=if sans{10pt}else{12pt}
   let family=if sans{("Arial",)+latin-sans}else{latin-serif}
-  let lineheight=if m("spacing",d:"1.5")=="2"{sz*2}else{sz*1.5}
+  let lineheight=if m("spacing",d:"1.5")=="2"{sz*2.3}else{sz*1.725}
   let lead=lineheight - sz
   let preview=m("cover_mode",d:"preview")=="preview" or not (has(s("body")) or has(s("abstract")) or has(s("bibliography")) or has(s("appendix")))
   set document(title:m("title"),author:names)

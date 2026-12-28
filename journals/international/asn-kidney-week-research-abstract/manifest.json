@@ -1,0 +1,58 @@
+{
+  "id": "asn-kidney-week-research-abstract",
+  "name": {
+    "zh": "美国肾脏病学会 ASN 肾脏周研究摘要",
+    "en": "ASN Kidney Week Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 ASN 肾脏周普通研究摘要。题名、正文及图表共限2,500字符（含空格）；题名≤200，至多2图1表（每行50字符）。",
+    "en": "Research abstract for ASN Kidney Week. Title, body, figures and table share 2,500 characters including spaces; title ≤200, up to two figures and one table (50 characters per row)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ASN Kidney Week 2026 Call for Abstracts: Character Limit and Submission Fields",
+    "url": "https://www.asn-online.org/education/kidneyweek/2026/cfa.aspx"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "funding",
+    "figures"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "research_group": {
+      "type": "string",
+      "label": {
+        "zh": "研究团队",
+        "en": "Group or team name"
+      },
+      "description": "Laboratory or consortium name, e.g. Example Kidney Research Network."
+    },
+    "preprint_accession": {
+      "type": "string",
+      "label": {
+        "zh": "预印本编号",
+        "en": "Preprint accession / DOI"
+      },
+      "description": "Identifier or DOI of preprint associated with this abstract, e.g. 10.1101/2026.01.01.123456."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "research_group",
+      "preprint_accession"
+    ],
+    "privateSlots": [
+      "funding"
+    ]
+  }
+}

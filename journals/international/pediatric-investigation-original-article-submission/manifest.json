@@ -1,0 +1,216 @@
+{
+  "id": "pediatric-investigation-original-article-submission",
+  "name": {
+    "zh": "《儿科研究》原创论文投稿",
+    "en": "Pediatric Investigation Original Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Pediatric Investigation 原创研究投稿论文。",
+    "en": "Original research submission manuscript for Pediatric Investigation."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pediatric-investigation-original-article-submission/references.csl",
+  "reference": {
+    "label": "Pediatric Investigation Author Guidelines",
+    "url": "https://www.onlinelibrary.wiley.com/page/journal/25742272/homepage/forauthors.html"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "表件核对稿",
+          "en": "Table proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author postal address.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": "Main text word count (up to 4,000 words including abstract; excludes references, tables and figures.)",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验登记号",
+        "en": "Trial registration"
+      },
+      "description": "Clinical trial registration number, if applicable.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Continuous manuscript line numbers for submission. Disable for review proof without line numbers.",
+      "default": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Running title, fewer than 50 characters.",
+      "default": ""
+    },
+    "present_addresses": {
+      "type": "string",
+      "label": {
+        "zh": "现单位地址",
+        "en": "Present addresses"
+      },
+      "description": "Current addresses in author order; separate by semicolons; leave unchanged entries empty.",
+      "default": ""
+    },
+    "main_first_page": {
+      "type": "number",
+      "label": {
+        "zh": "主稿起始页码",
+        "en": "Main first page"
+      },
+      "description": "For separate main file, next page number after title page (complete copy numbers continuously).",
+      "default": 2
+    },
+    "main_first_line": {
+      "type": "number",
+      "label": {
+        "zh": "主稿起始行号",
+        "en": "Main first line"
+      },
+      "description": "For separate main file, next line number after title page; complete copy numbers automatically.",
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-importance",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-interpretation",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "credit",
+    "author-contributions",
+    "data-availability",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "collaborators",
+    "graphical-abstract",
+    "consent-publication"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "present_addresses"
+    ],
+    "privateSlots": [
+      "consent",
+      "ethics",
+      "author-contributions",
+      "competing-interests",
+      "conflict-of-interest",
+      "consent-publication",
+      "credit",
+      "data-availability",
+      "funding"
+    ]
+  },
+  "requires": "0.19.0"
+}

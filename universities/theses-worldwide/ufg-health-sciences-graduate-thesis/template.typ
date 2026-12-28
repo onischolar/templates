@@ -275,6 +275,7 @@
     let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
     if not slot-has-title{heading(level: 1)[Introdução]};slot("introduction") }
   if has("body") { slot("body") }
+  if named and has("publications") and not article {block(width:100%,above:6pt,below:6pt,[A seção de publicações é incluída no formato de tese por artigos. Selecione essa modalidade, se aplicável.])}
   if has("publications") and article { heading(level: 1)[Publicações]; slot("publications") }
   if has("conclusions") { heading(level: 1, if article { [Considerações finais] } else { [Conclusões] }); slot("conclusions") }
   if has("bibliography") or has("bib_manual") {

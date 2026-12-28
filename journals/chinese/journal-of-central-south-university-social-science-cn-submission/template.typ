@@ -6,8 +6,9 @@
   let has(x)=x not in (none,"",[],[ ])
   let val(k)=meta.at(k,default:"")
   let part(k)=slots.at(k,default:none)
-  let mode=meta.at("output_mode",default:"submission")
-  let hidden=meta.is_blind or mode=="manuscript"
+  let selected-file=meta.at("output_mode",default:"submission")
+  let mode=if selected-file=="submission" {"manuscript"} else {selected-file}
+  let hidden=meta.is_blind
   let persons=if hidden{()}else{meta.authors}
   let info=persons.map(a=>a.at("affiliation_list",default:())).flatten()
   let units=info.map(a=>a.name).filter(has).dedup()
@@ -79,7 +80,7 @@
       pagebreak()
     }
     title-line()
-    if mode=="preview" and not hidden{byline()}
+    if not hidden{byline()}
     if has(part("abstract")){field([#strong[摘要：]#part("abstract")],fs:10.5pt,sticky:meta.keywords_list.len()>0)}
     if meta.keywords_list.len()>0{field([#strong[关键词：]#meta.keywords_list.join("；")],fs:10.5pt)}
     if has(val("clc")) or has(val("document_code")){
@@ -88,7 +89,7 @@
         if has(val("document_code")){h(2em);[文献标识码：#val("document_code")]}
       },fs:10.5pt)
     }
-    if mode=="preview" and named-notes.len()>0{
+    if named-notes.len()>0{
       for (k,l) in named-notes{field([#strong[#l]#val(k)],fs:10.5pt)}
     }
     set heading(numbering:(..ns)=>{
@@ -128,8 +129,36 @@
     })
     set math.equation(numbering:"(1)",number-align:end)
     if has(part("body")){part("body")}
-    if has(part("appendix")){heading(numbering:none)[附录];part("appendix")}
-    if mode=="preview" and not hidden and has(part("acknowledgements")){heading(numbering:none)[致谢];part("acknowledgements")}
+    if has(part("appendix")){
+      let app-label = [附录]
+      let app = part("appendix")
+      let app-number(..args) = {
+        let ns = args.pos()
+        if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+      }
+      let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+      set heading(numbering: app-number, supplement: app-label)
+      counter(heading).update(0)
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      show heading.where(level: 1): h => {
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        h
+      }
+      show figure.where(kind: image): set figure(numbering: app-item-number)
+      show figure.where(kind: table): set figure(numbering: app-item-number)
+      show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+      let children = app.at("children", default: (app,))
+      if not children.any(h => h.func() == heading and h.depth == 1) {
+        heading(numbering: none, [#app-label A])
+        counter(heading).update(1)
+      }
+      app
+    }
+    if not hidden and has(part("acknowledgements")){heading(numbering:none)[致谢];part("acknowledgements")}
     context{
       let entries=query(footnote)
       if entries.len()>0{
@@ -146,7 +175,7 @@
     }
     if has(val("title_en")) or has(part("abstract-en")) or meta.keywords_en_list.len()>0{
       if has(val("title_en")){field(val("title_en"),fs:14pt,face:latin-serif,weight:"bold",where:center,sticky:true)}
-      if mode=="preview" and not hidden{byline(en:true)}
+      if not hidden{byline(en:true)}
       if has(part("abstract-en")){field([#strong[Abstract: ]#part("abstract-en")],fs:10.5pt,face:latin-serif,sticky:meta.keywords_en_list.len()>0)}
       if meta.keywords_en_list.len()>0{field([#strong[Key words: ]#meta.keywords_en_list.join("; ")],fs:10.5pt,face:latin-serif)}
     }

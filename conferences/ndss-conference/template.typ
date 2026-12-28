@@ -2,6 +2,19 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("ethics-considerations", "anonymous-ethics-considerations"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
+  let oni-export-notice(en,zh,tw)={
+    let lang=meta.at("lang",default:"en-US")
+    let code=meta.at("lang_code",default:"en")
+    text(style:"italic",if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   show:oni-academic-defaults
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
@@ -29,7 +42,7 @@
   set heading(numbering:nums)
   let caps(c)={show regex("[a-z]+"):x=>text(size:.8em,upper(x.text));c}
   let titled(h)=context{
-    if h.numbering!=none{[#nums(..counter(heading).at(h.location())) #h.body]}else{h.body}
+    if h.numbering!=none{[#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]}else{h.body}
   }
   show heading.where(depth:1):h=>block(width:100%,sticky:true,above:7pt,below:3pt,{
     set par(first-line-indent:0pt)
@@ -41,11 +54,11 @@
   })
   show heading.where(depth:3):h=>context{
     let n=counter(heading).at(h.location())
-    text(size:10pt,weight:"regular",style:"italic",[#nums(..n) #h.body: ])
+    text(size:10pt,weight:"regular",style:"italic",[#if h.numbering!=none {numbering(h.numbering,..n)} #h.body: ])
   }
   show heading.where(depth:4):it=>context{
     let n=counter(heading).at(it.location())
-    text(size:10pt,weight:"regular",style:"italic",[#nums(..n) #it.body: ])
+    text(size:10pt,weight:"regular",style:"italic",[#if it.numbering!=none {numbering(it.numbering,..n);h(.3em)}#it.body: ])
   }
   set math.equation(numbering:"(1)",number-align:end)
   set figure.caption(separator:h(.45em))
@@ -102,18 +115,20 @@
     }
   }
   let doi=if blind{""}else{meta.at("doi",default:"").replace(regex("^https?://(dx\\.)?doi\\.org/"),"")}
-  let has-doi=not blind and doi.match(regex("^10\\.14722/ndss\\.2027\\.2[34][0-9]{4}$"))!=none
+  let meeting-year=meta.at("meeting_year",default:"2027")
+  let valid-year=meeting-year.match(regex("^[0-9]{4}$"))!=none
+  let has-doi=not blind and valid-year and doi.match(regex("^10\\.14722/ndss\\."+meeting-year+"\\.2[34][0-9]{4}$"))!=none
   if has-doi{
     place(bottom+left,scope:"column",float:true,clearance:3pt,block(width:252pt,{
       set text(size:8pt)
       set par(first-line-indent:0pt,justify:false,leading:1pt,spacing:0pt)
       line(length:100%,stroke:.5pt)
       v(2pt)
-      [Network and Distributed System Security (NDSS) Symposium 2027]
+      [Network and Distributed System Security (NDSS) Symposium #meeting-year]
       linebreak()
-      [22–26 March 2027, Seoul, Republic of Korea]
+      [#meta.at("meeting_date_place",default:"22–26 March 2027, Seoul, Republic of Korea")]
       linebreak()
-      [ISBN 978-1-970672-09-1]
+      [ISBN #meta.at("meeting_isbn",default:"978-1-970672-09-1")]
       linebreak()
       let u="https://dx.doi.org/"+doi
       link(u,u)
@@ -130,6 +145,17 @@
   if not blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgment];slots.acknowledgements}
   if "ethics-considerations" in slots{heading(numbering:none)[Ethics Considerations];slots.at("ethics-considerations")}
   if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:0pt)}
-  if "appendix" in slots{heading(numbering:none)[Appendix];oni-run-in-headings(slots.appendix,levels:(3,4))}
-  if has-doi and "artifact-appendix" in slots{heading(numbering:none)[Artifact Appendix];slots.at("artifact-appendix")}
+  let app-num(..n)={
+    let ns=n.pos()
+    if ns.len()==1 {[Appendix #numbering("A",ns.first())]}else{numbering("A.1",..ns)}
+  }
+  counter(heading).update(0)
+  set heading(numbering:app-num,supplement:[Appendix])
+  if "appendix" in slots {
+    let a=slots.appendix
+    if not a.fields().at("children",default:(a,)).any(x=>x.func()==heading and x.depth==1) {heading[Supplementary Material]}
+    oni-run-in-headings(a,levels:(3,4))
+  }
+  if has-doi and "artifact-appendix" in slots{heading[Artifact Appendix];slots.at("artifact-appendix")}
+  if not has-doi and slots.at("artifact-appendix",default:none) not in (none,"",[],[ ]) {block(width:100%,oni-export-notice("Artifact appendix is included in the evaluated camera-ready paper. The content remains in your manuscript; use the assigned NDSS paper DOI for the named camera-ready copy.","制品附录用于通过制品评估的最终稿，内容仍保留在原稿；具名定稿请填写会务分配的 NDSS 论文 DOI。","製品附錄用於通過製品評估的定稿，內容仍保留在原稿；具名定稿請填寫會務分配的 NDSS 論文 DOI。"))}
 }

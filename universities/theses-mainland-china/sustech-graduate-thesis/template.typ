@@ -242,10 +242,6 @@
   set table(inset:(x:4pt,y:3pt),align:center+horizon,stroke:(_,y)=>if y==0{(top:1.5pt,bottom:1pt)})
   set math.equation(supplement:if english{[Equation]}else{[式]},numbering:n=>[(#chapter-num(n))],number-align:right)
   let numeric=g("style") in (none,"","china-national-standard-gb-t-7714-2015-numeric","china-national-standard-gb-t-7714-2025-numeric","chinese-gb7714-2005-numeric")
-  show link:it=>{
-    show regex("\\[[0-9, –-]+\\]"):x=>if numeric{super(x)}else{x}
-    it
-  }
   let reset()={
     counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0)

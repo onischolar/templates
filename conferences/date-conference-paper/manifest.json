@@ -1,0 +1,61 @@
+{
+  "id": "date-conference-paper",
+  "name": {
+    "en": "DATE Design, Automation & Test in Europe Paper",
+    "zh": "DATE 欧洲设计自动化与测试会议论文"
+  },
+  "description": {
+    "en": "For full research papers at the Design, Automation & Test in Europe (DATE) conference in its A4 two-column format.",
+    "zh": "适用于 DATE 欧洲设计自动化与测试会议专用双栏完整论文。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "Authors’ Guidelines for Camera-Ready Submission of Accepted Papers",
+    "url": "https://www.date-conference.com/author-guidelines"
+  },
+  "params": {
+    "a4": {
+      "type": "boolean",
+      "label": {
+        "zh": "使用 A4",
+        "en": "Use A4"
+      },
+      "description": "Use A4 for current DATE submissions. US Letter is only for older formats.",
+      "default": true,
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Enter the funding agency and grant number, if applicable."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact",
+      "author-contributions",
+      "funding"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

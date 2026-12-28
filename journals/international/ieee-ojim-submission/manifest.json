@@ -1,0 +1,159 @@
+{
+  "id": "ieee-ojim-submission",
+  "name": {
+    "zh": "《IEEE仪器与测量开放期刊》投稿稿",
+    "en": "IEEE Open Journal of Instrumentation and Measurement Manuscript"
+  },
+  "description": {
+    "zh": "适用于IEEE Open Journal of Instrumentation and Measurement普通研究稿及短稿，支持独立图形摘要、补充材料及会议扩展清单。",
+    "en": "For regular and short papers to IEEE Open Journal of Instrumentation and Measurement, with separate graphical abstract, supplementary material and list of extensions."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "IEEE Open Journal of Instrumentation and Measurement Information for Authors; OJIM 2025 author template",
+    "url": "https://ieee-ims.org/publication/ieee-ojim/author-information"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "extensions",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "extensions": {
+          "zh": "会议扩展清单",
+          "en": "List of extensions"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": "Main manuscript or separate files. Include all essential figures/tables in the main manuscript; export optional attachments separately."
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页说明",
+        "en": "First-page author note"
+      },
+      "description": "Optional first-page author note, e.g. present address."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Article type"
+      },
+      "options": [
+        "regular",
+        "short",
+        "comment"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "研究论文",
+          "en": "Regular paper"
+        },
+        "short": {
+          "zh": "短稿",
+          "en": "Short paper"
+        },
+        "comment": {
+          "zh": "评论",
+          "en": "Comment paper"
+        }
+      },
+      "default": "regular",
+      "setup": true,
+      "description": "Regular: at least 5 pages. Short: 3–4 pages, abstract ≤150 words, no biographies. Comment: at most 3 pages."
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Assigned DOI, if known."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "list-of-extensions",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "cover-letter",
+      "data-availability"
+    ]
+  }
+}

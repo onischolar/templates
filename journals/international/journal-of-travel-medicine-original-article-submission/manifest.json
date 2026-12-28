@@ -1,0 +1,203 @@
+{
+  "id": "journal-of-travel-medicine-original-article-submission",
+  "name": {
+    "zh": "《旅行医学杂志》原创研究投稿稿",
+    "en": "Journal of Travel Medicine Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于国际旅行医学学会 Journal of Travel Medicine 的原创研究投稿稿。",
+    "en": "Original article submission manuscript for the International Society of Travel Medicine journal Journal of Travel Medicine."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-travel-medicine-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Travel Medicine General Instructions",
+    "url": "https://academic.oup.com/jtm/pages/general_instructions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "按投稿须知分件导出；独立文献编号另建补材稿。",
+        "en": "Export submission parts separately. Create a separate supplement manuscript for independent reference numbering."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "cover-letter",
+        "figures-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正式主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者最高学位",
+        "en": "Highest academic ranks"
+      },
+      "description": {
+        "zh": "按作者顺序以分号隔开，如 MD; PhD。",
+        "en": "Highest academic rank for each author, separated by semicolons in author order."
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过69个字符（含空格）。",
+        "en": "Short title, up to 69 characters including spaces."
+      },
+      "default": ""
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名知情同意",
+        "en": "Anonymous consent"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_competing_interests": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益声明",
+        "en": "Anonymous competing interests"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-trial-registration",
+    "introduction",
+    "methods",
+    "ethics",
+    "consent",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "funding",
+    "data-availability",
+    "ai-disclosure",
+    "correspondence",
+    "prior-presentation",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "prior-presentation",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter",
+      "ethics",
+      "consent",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

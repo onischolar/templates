@@ -2,7 +2,27 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind { (("other-disclosures", meta.at("anonymous_other_disclosures", default: "")), ("ethical-approval", meta.at("anonymous_ethical_approval", default: ""))).filter(x => x.last() != "").fold(slots, (acc, pair) => acc + ((pair.first()): text(pair.last()))) } else { slots }
+  let keyword-values=(meta.keywords_list+meta.keywords_en_list).dedup()
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
+  let alt-plain(c)=if c==none {""} else if c.has("text") {c.text} else if c.func() in ([ ].func(),linebreak,parbreak) {" "} else if c.has("children") {c.children.map(alt-plain).join("")} else if c.has("body") {alt-plain(c.body)} else {""}
+  let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=alt-plain(title)).dedup()
+  let alt-line(body,title)=block(width:100%,above:4pt,align(left,[*Alt text:* #let values=meaningful-alt(body,title); #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
+  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+    p.body
+    p.captions
+    alt-line(p.body,p.title)
+    if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+    p.footnotes
+  }
+  show: oni-figures.with(layout:alt-layout)
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
@@ -41,7 +61,7 @@
   set document(title: meta.title, author: author-list.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: bottom+right)
   set text(font: (("Calibri",)+latin-sans), size: 12pt, lang: "en", region: "US", top-edge: 1em, bottom-edge: 0pt)
-  set par(first-line-indent: 0pt, justify: false, leading: 12pt, spacing: 15pt)
+  set par(first-line-indent: 0pt, justify: false, leading:15.6pt, spacing:15.6pt)
   set heading(numbering: none)
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set block(above: 19pt, below: 12pt, sticky: true)
@@ -101,8 +121,8 @@
     }
   }
   let print-keywords() = {
-    if meta.keywords_list.len() > 0 {
-      [*Keywords:* #meta.keywords_list.join("; ")]
+    if keyword-values.len() > 0 {
+      [*Keywords:* #keyword-values.join("; ")]
       parbreak()
     }
   }
@@ -113,6 +133,14 @@
       for (k,title) in abstract-parts {
         if has(k) { [#strong(title + ":") #slot(k)]; parbreak() }
       }
+    }
+  }
+  let print-references(fresh: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      heading(numbering: none)[References]
+      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading:15.6pt, entry-spacing:15.6pt) }
+      else { slot("bib_manual") }
     }
   }
   let print-supplement() = {
@@ -126,13 +154,25 @@
     part("tables", "Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
-    print-supplement()
+    if has("appendix") { print-supplement() }
+    else {
+      part("introduction", "Introduction")
+      part("methods", "Methods")
+      part("results", "Results")
+      if has("body") { slot("body"); parbreak() }
+      part("discussion", "Discussion")
+      part("tables", "Tables")
+      part("figure-legends", "Figure legends")
+      part("figures", "Figures")
+    }
+    print-references()
   } else if mode == "title-page" {
     print-title()
   } else {
     print-title()
     if (meta.title != "" or author-list.len() > 0) and (has-abstract or has-main) { pagebreak(weak: true) }
     print-abstract()
+    print-keywords()
     part("teaser-text", "Teaser text")
     if has-abstract and has-main { pagebreak(weak: true) }
     part("introduction", "Introduction")
@@ -146,14 +186,12 @@
     part("ethical-approval", "Ethical approval")
     part("disclaimers", "Disclaimers")
     part("previous-presentations", "Previous presentations")
-    if has("bibliography") {
-      pagebreak(weak: true)
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 12pt, entry-spacing: 13pt)
-    }
+    print-references(fresh: true)
     part("tables", "Tables", fresh: true)
     part("figure-legends", "Figure legends", fresh: true)
     part("figures", if is-main and false { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: true)
-    if not is-main { print-supplement() }
+    if not is-main { print-supplement() } else if has("appendix") {
+      oni-export-notice("Appendix material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")
+    }
   }
 }

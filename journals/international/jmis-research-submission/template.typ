@@ -5,7 +5,7 @@
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: bottom + center)
   set text(font: latin-serif, lang: "en", size: 12pt, top-edge: 1em, bottom-edge: 0pt)
-  set par(justify: false, first-line-indent: .5in, leading: 12pt, spacing: 12pt)
+  set par(justify: false, first-line-indent: .5in, leading: 15.6pt, spacing: 15.6pt)
   set heading(numbering: "1.1")
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set par(first-line-indent: 0pt)
@@ -38,7 +38,7 @@
     } else { it }
   }
   {
-    set par(first-line-indent: 0pt, leading: 12pt)
+    set par(first-line-indent: 0pt, leading: 15.6pt)
     block(above: 0pt, below: 12pt, sticky: true, strong(meta.title))
     if authors.len() > 0 {
       block(below: 12pt, authors.map(a => a.name).join(", ", last: " and "))
@@ -67,16 +67,18 @@
     if "appendix" in slots {
       heading(numbering: none)[Appendix]
       counter(heading).update(0)
-      { set heading(numbering: "A.1"); slots.appendix }
+      { set heading(numbering: "A.1", supplement: [Appendix]); slots.appendix }
     }
   }
   if not meta.is_blind and "acknowledgements" in slots {
     heading(numbering: none)[Acknowledgements]
     slots.acknowledgements
   }
-  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) or (slots.at("bib_manual",default:none) not in (none,[],[ ])) {
     heading(numbering: none)[References]
-    render-bib(slots.bibliography, leading: 12pt, entry-spacing: 0pt)
+    if slots.at("bibliography",default:none) not in (none,[],[ ]) {
+      render-bib(slots.bibliography, leading: 15.6pt, entry-spacing: 15.6pt)
+    } else { slots.at("bib_manual",default:none) }
   }
   context {
     let rows = query(<jmis-deferred-float>).map(m => m.value)

@@ -1,0 +1,124 @@
+{
+  "id": "university-of-southern-indiana-apa-thesis-dissertation",
+  "name": {
+    "zh": "南印第安纳大学 APA 硕士与教育博士学位论文",
+    "en": "University of Southern Indiana APA Thesis and Ed.D. Dissertation"
+  },
+  "description": {
+    "zh": "适用于南印第安纳大学 APA 格式硕士学位论文与教育博士学位论文。OniScholar 社区模板。",
+    "en": "For APA-style master’s theses and Ed.D. dissertations at the University of Southern Indiana. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate Student Resources: APA Thesis and Ed.D. Dissertation Templates",
+    "url": "https://webprod.usi.edu/graduatestudies/graduate-student-resources"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Master’s degree name, e.g. Master of Arts. The Ed.D. degree is fixed.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Department or school name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names and departments, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose the APA master’s thesis or Ed.D. dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "dissertation": {
+          "zh": "教育博士论文",
+          "en": "Ed.D. dissertation"
+        }
+      }
+    },
+    "program_director": {
+      "type": "string",
+      "label": {
+        "zh": "项目主任",
+        "en": "Program director"
+      },
+      "description": "Name of the graduate program director.",
+      "setup": false,
+      "default": ""
+    },
+    "graduate_director": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院负责人",
+        "en": "Graduate studies director"
+      },
+      "description": "Name of the director or dean.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

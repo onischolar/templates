@@ -192,7 +192,8 @@
       if root(x){
         recto();reset();n+=1
         if appendix{
-          let h=heading([附录#if not human or items.filter(root).len()>1{[#numbering("A",n)]}　#x.body],numbering:none)
+          counter(heading).update(n - 1)
+          let h=if x.body==[]{heading([附录 #numbering("A",n)],numbering:none)}else{heading(x.body,numbering:k=>[附录 #numbering("A",k)],supplement:[节])}
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))

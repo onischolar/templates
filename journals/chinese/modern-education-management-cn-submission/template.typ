@@ -77,7 +77,48 @@
   show table.cell:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
   set math.equation(numbering:"(1)",supplement:[式])
   if has(body){body}
-  if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if has(s("appendix")){
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   if named and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
   context {
     let notes=query(footnote)
@@ -99,12 +140,16 @@
     set par(justify:false)
     render-bib(refs,size:10.5pt,leading:5pt,entry-spacing:5pt)
   }
-  if has(m("title_en")) or has(s("abstract-en")){v(9pt)}
-  if has(m("title_en")){front(m("title_en"),size:14pt,font:latin-serif,weight:"bold",where:center,sticky:true,above:6pt)}
-  if has(byline(en:true)){front(byline(en:true),size:11pt,font:latin-serif,where:center,sticky:true)}
-  if orgs.any(n=>enunit(n)!=none){front([（#addresses(en:true)）],size:10.5pt,font:latin-serif,where:center)}
-  if has(s("abstract-en")){front([#strong[Abstract: ]#s("abstract-en")],size:10.5pt,font:latin-serif)}
-  if meta.keywords_en_list.len()>0{front([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],size:10.5pt,font:latin-serif)}
+  let has-english-content = (has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0
+    or meta.authors.any(a => has(a.at("name_en", default: "")) or a.affiliation_list.any(u => has(u.at("name_en", default: "")))))
+  if has-english-content {
+    if has(m("title_en")) or has(s("abstract-en")){v(9pt)}
+    if has(m("title_en")){front(m("title_en"),size:14pt,font:latin-serif,weight:"bold",where:center,sticky:true,above:6pt)}
+    if has(byline(en:true)){front(byline(en:true),size:11pt,font:latin-serif,where:center,sticky:true)}
+    if orgs.any(n=>enunit(n)!=none){front([（#addresses(en:true)）],size:10.5pt,font:latin-serif,where:center)}
+    if has(s("abstract-en")){front([#strong[Abstract: ]#s("abstract-en")],size:10.5pt,font:latin-serif)}
+    if meta.keywords_en_list.len()>0{front([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],size:10.5pt,font:latin-serif)}
+  }
   if named and has(m("corresponding_bio")){front([联系方式：#m("corresponding_bio")],size:10.5pt)}
   if named {
     let contacts=people.filter(a=>has(a.at("email",default:""))).map(a=>[#a.name：#a.email])

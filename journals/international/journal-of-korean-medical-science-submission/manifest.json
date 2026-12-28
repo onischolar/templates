@@ -11,10 +11,10 @@
     "zh": "适用于韩国医学会 Journal of Korean Medical Science 英文研究论文、综述、病例、通信等投稿稿。",
     "en": "For English manuscripts submitted to Journal of Korean Medical Science."
   },
-  "citationStyle": "https://raw.githubusercontent.com/citation-style-language/styles-distribution/master/vancouver-superscript.csl",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-korean-medical-science-submission/citation.csl",
   "requires": "0.18.4",
   "reference": {
-    "label": "Information for Contributors, 27th revision September 8, 2026; official title/text/case/CME/correction Word guides",
+    "label": "Information for Contributors, 27th revision September 8, 2026",
     "url": "https://jkms.org/index.php?main=instruction"
   },
   "slotOrder": [
@@ -32,6 +32,7 @@
     "orcid-ids",
     "ethics-approval",
     "data-availability",
+    "anonymous-data-availability",
     "ai-usage",
     "bibliography",
     "appendix",
@@ -191,6 +192,26 @@
         "en": "Korean title"
       },
       "description": "Enter the Korean title for the local author summary, if applicable."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "从正文开始连续编号。",
+        "en": "Number lines continuously from the start of the main text."
+      },
+      "default": true
     }
+  },
+  "review": {
+    "privateSlots": [
+      "data-availability",
+      "ethics-approval",
+      "funding",
+      "author-contributions"
+    ]
   }
 }

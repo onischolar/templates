@@ -1,0 +1,171 @@
+{
+  "id": "croatian-journal-of-infection-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "hr-HR",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/croatian-journal-of-infection-submission/cji.csl",
+  "name": {
+    "zh": "《克罗地亚感染学杂志》投稿论文",
+    "en": "Croatian Journal of Infection — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《克罗地亚感染学杂志》（Infektološki glasnik）克罗地亚文或英文投稿，含标题页、主稿、表格、图注、补充材料与完整稿导出。",
+    "en": "For Croatian- or English-language manuscripts submitted to the Croatian Journal of Infection, including separate title page, main text, tables, figure legends, supplementary material and complete manuscript."
+  },
+  "reference": {
+    "label": "Croatian Journal of Infection — Author Guidelines (March 2026)",
+    "url": "https://hrcak.srce.hr/upute/upute_autorima_Infektolo%C5%A1ki_glasnik.pdf"
+  },
+  "params": {
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "description": "Jezik rukopisa / Manuscript language.",
+      "setup": true,
+      "options": [
+        "hr",
+        "en"
+      ],
+      "default": "hr",
+      "optionLabels": {
+        "hr": {
+          "zh": "克罗地亚语",
+          "en": "Croatian"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Odaberite dio rukopisa / Choose which manuscript part to export.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title-page",
+        "tables",
+        "figure-legends",
+        "supplement",
+        "complete",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "figure-legends": {
+          "zh": "图注",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "cover-letter": {
+          "zh": "附信声明",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Vrsta članka / Article type.",
+      "setup": true,
+      "options": [
+        "Original Article",
+        "Review Article",
+        "Case Report",
+        "Research Letter",
+        "Letter to the Editor",
+        "Clinical Practice Guideline"
+      ],
+      "default": "Original Article"
+    },
+    "degree_list": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": "Akademski stupnjevi autora redoslijedom potpisa / Degrees in author order.",
+      "setup": false
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "description": "Broj riječi glavnog teksta, bez sažetka i literature / Main text word count.",
+      "setup": false
+    },
+    "cover_notes": {
+      "type": "string",
+      "label": {
+        "zh": "伦理与声明",
+        "en": "Ethics and declarations"
+      },
+      "description": "Etičko odobrenje, pristanak i izjave za popratno pismo / Ethics and disclosures for the cover letter.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "highlights",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "degree_list",
+      "cover_notes"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest"
+    ]
+  }
+}

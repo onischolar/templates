@@ -14,7 +14,7 @@
   let degree=m("degree",d:"Doctor of Philosophy")
   let kind=m("font_kind",d:"a")
   let face=if kind=="t" {("Tahoma",) + latin-sans} else if kind=="v" {("Verdana",) + latin-sans} else {("Arial",) + latin-sans}
-  let lead=if m("line_spacing",d:"1.5")=="2" {12pt} else {6pt}
+  let lead=if m("line_spacing",d:"1.5")=="2" {15.6pt} else {8.7pt}
   let gap=lead+4pt
   let flip()=pagebreak(weak:true)
   set document(title:if has(m("title")) {m("title")} else {"University of Wolverhampton Research Degree Thesis"},author:names)

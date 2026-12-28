@@ -15,7 +15,7 @@
   let integrated=m("integrated",d:"traditional")=="integrated"
   let binding=m("binding",d:"single")
   let margins=if binding=="double" {(inside:40mm,outside:20mm,top:20mm,bottom:20mm)} else if binding=="digital" {20mm} else {(left:40mm,right:20mm,top:20mm,bottom:20mm)}
-  let lead=if m("line_spacing",d:"1.5")=="2" {12pt} else {6pt}
+  let lead=if m("line_spacing",d:"1.5")=="2" {15.6pt} else {8.7pt}
   let gap=lead+12pt
   let flip()=pagebreak(weak:true)
   set document(title:if has(m("title")) {m("title")} else {"Bournemouth University Research Degree Thesis"},author:names)

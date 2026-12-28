@@ -2,6 +2,50 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:),slots: (:)) = {
+  let render-appendix(doc) = context {
+    let saved-headings = counter(heading).get()
+    let saved-images = counter(figure.where(kind: image)).get().first()
+    let saved-tables = counter(figure.where(kind: table)).get().first()
+    let saved-equations = counter(math.equation).get().first()
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+    counter(figure.where(kind: image)).update(saved-images)
+    counter(figure.where(kind: table)).update(saved-tables)
+    counter(math.equation).update(saved-equations)
+    counter(heading).update(saved-headings)
+  }
   show: oni-academic-defaults.with(continued:(i,last)=>if i==0{none}else{block({[（续）];v(4pt)})},repeat-caption:true)
   show: oni-figures.with(translated:(image:[Fig.],table:[Table]))
   show: oni-caption-en-above
@@ -43,11 +87,15 @@
     if has(s("abstract")){row([#text(font:zh-strong,weight:"bold")[摘要：]#s("abstract")],face:zh-serif,size:10.5pt)}
     if meta.keywords_list.len()>0{row([#text(font:zh-strong,weight:"bold")[关键词：]#meta.keywords_list.join("；")],face:zh-serif,size:10.5pt)}
     if has(m("clc")){row([中图分类号：#m("clc")],size:10.5pt)}
-    if has(m("title_en")){row(m("title_en"),face:latin-serif,size:16pt,weight:"bold",pos:center,space:8pt)}
-    if has(authors(en:true)){row(authors(en:true),face:latin-serif,size:12pt,pos:center)}
-    if has(addr(en:true)){row([(#addr(en:true))],face:latin-serif,size:12pt,pos:center)}
-    if has(s("abstract-en")){row([#strong[Abstract:] #s("abstract-en")],face:latin-serif)}
-    if meta.keywords_en_list.len()>0{row([#strong[Key words:] #meta.keywords_en_list.join("; ")],face:latin-serif)}
+    let has-english-content = (has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0
+      or meta.authors.any(a => has(a.at("name_en", default: "")) or a.affiliation_list.any(u => has(u.at("name_en", default: "")))))
+    if has-english-content {
+      if has(m("title_en")){row(m("title_en"),face:latin-serif,size:16pt,weight:"bold",pos:center,space:8pt)}
+      if has(authors(en:true)){row(authors(en:true),face:latin-serif,size:12pt,pos:center)}
+      if has(addr(en:true)){row([(#addr(en:true))],face:latin-serif,size:12pt,pos:center)}
+      if has(s("abstract-en")){row([#strong[Abstract:] #s("abstract-en")],face:latin-serif)}
+      if meta.keywords_en_list.len()>0{row([#strong[Key words:] #meta.keywords_en_list.join("; ")],face:latin-serif)}
+    }
   })
   front
   let notices=if people.len()>0{(
@@ -99,7 +147,7 @@
   set math.equation(numbering:"(1)",supplement:[式])
   body
   if people.len()>0 and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
-  if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if has(s("appendix")){render-appendix(s("appendix"))}
   let refs=if has(s("bibliography")){s("bibliography")}else{s("bib_manual")}
   if has(refs){
     row([参 考 文 献],face:zh-strong,size:10.5pt,weight:"bold",pos:center,space:6pt,sticky:true)

@@ -1,0 +1,108 @@
+{
+  "id": "environmental-science-and-technology-letters-submission",
+  "name": {
+    "zh": "《环境科学与技术快报》投稿稿",
+    "en": "Environmental Science & Technology Letters Manuscript"
+  },
+  "description": {
+    "zh": "适用于Environmental Science & Technology Letters的研究类、综述类和其他论文投稿，支持独立补充材料及目录图。",
+    "en": "For Environmental Science & Technology Letters research, review and other article submissions, with separate supporting information and TOC graphic."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environmental-science-and-technology-letters-submission/citation.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Environmental Science & Technology Letters Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=estlcu"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supporting",
+        "review-only",
+        "toc-graphic",
+        "biography"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "biography": {
+          "zh": "独立作者简介",
+          "en": "Author biography"
+        }
+      },
+      "setup": true,
+      "description": "Choose the manuscript or a separate upload. Define abbreviations at first use; no separate abbreviation list."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter the word count per the journal limits. Reviews up to 7,500 words; Global Perspectives 3,000–5,000."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "key-messages",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "author-note",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supporting-information",
+    "review-only",
+    "author-biographies"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "competing-interests",
+      "author-biographies",
+      "data-availability",
+      "ethics-statement"
+    ]
+  }
+}

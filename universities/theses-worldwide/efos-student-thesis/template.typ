@@ -141,11 +141,12 @@
     }
     next()
   }
+  let primary-abstract=if has(s("abstract")){s("abstract")}else{s(if en{"abstract-en"}else{"abstract-hr"})}
   if seminar{
-    summary(english:en,s("abstract"),meta.keywords_list)
+    summary(english:en,primary-abstract,meta.keywords_list)
   }else{
-    summary(english:false,s(if en{"abstract-hr"}else{"abstract"}),if en{p("keywords_hr").split(regex("\s*;\s*")).filter(x=>x!="")}else{meta.keywords_list})
-    summary(english:true,s(if en{"abstract"}else{"abstract-en"}),if en{meta.keywords_list}else{meta.keywords_en_list})
+    summary(english:false,if en{s("abstract-hr")}else{primary-abstract},if en{p("keywords_hr").split(regex("\s*;\s*")).filter(x=>x!="")}else{meta.keywords_list})
+    summary(english:true,if en{primary-abstract}else{s("abstract-en")},if en{meta.keywords_list}else{meta.keywords_en_list})
   }
   set heading(numbering:none)
   show heading:set par(first-line-indent:0pt,justify:false)

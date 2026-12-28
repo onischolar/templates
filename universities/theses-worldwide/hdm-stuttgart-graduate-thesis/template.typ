@@ -96,14 +96,14 @@
       heading(level:1,numbering:none,[Kurzfassung])
       de-abs
       let keys=if val("keywords_de")!="" {val("keywords_de")}else if not en {meta.keywords}else{none}
-      if keys not in (none,"",[],[ ]) { [#strong[Schlagwörter:] #keys] }
+      if keys not in (none,"",[],[ ]) { parbreak(); [#strong[Schlagwörter:] #keys] }
     }
     if en-abs not in (none,[],[ ]) {
       if de-abs in (none,[],[ ]) {v(32pt,weak:false)}
       heading(level:1,numbering:none,[Abstract])
       en-abs
       let keys=if val("keywords_en")!="" {val("keywords_en")}else if en {meta.keywords}else{none}
-      if keys not in (none,"",[],[ ]) {[#strong[Keywords:] #keys]}
+      if keys not in (none,"",[],[ ]) {parbreak();[#strong[Keywords:] #keys]}
     }
     if de-abs not in (none,[],[ ]) or en-abs not in (none,[],[ ]) {pagebreak(weak:true)}
     context if has("body") and query(heading.where(outlined:true)).len()>0 {

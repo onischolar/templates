@@ -2,13 +2,19 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
   let get(k, default: "") = meta.at(k, default: default)
-  let slot(k) = slots.at(k, default: none)
+  let slot(k) = slots.at(if meta.is_blind and k in ("consent","ethics") {k+"-blind"} else {k}, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let filled(v) = v not in ("", none, [], [ ])
   let mode = get("document_mode", default: "review-copy")
-  let named = not meta.is_blind and mode != "anonymous-main"
+  let named = not meta.is_blind
   let authors = if named {meta.authors} else {()}
   let affname(u) = if u.at("name_en", default: "") != "" {u.name_en} else {u.at("name", default: "")}
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
@@ -63,8 +69,21 @@
   set footnote.entry(clearance: 12pt, gap: 5pt)
   if mode == "supplement" {
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
-    part("supporting-information", "Supporting information")
-    part("appendix", "Appendix")
+    if has("supporting-information") or has("appendix") {
+      part("supporting-information", "Supporting information")
+      part("appendix", "Appendix")
+    } else {
+      if has("body") { slot("body"); parbreak() }
+      part("tables", "Tables")
+      part("figures", "Figures")
+    }
+    if has("bibliography") {
+      heading(numbering: none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)
+    } else if has("bib_manual") {
+      heading(numbering: none)[References]
+      slot("bib_manual")
+    }
   } else if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {
@@ -143,8 +162,14 @@
       part("tables", "Tables")
       part("figure-legends", "Figure legends")
       part("figures", "Figures")
-      part("appendix", "Appendix")
-      part("supporting-information", "Supporting information")
+      if mode == "manuscript" {
+        if has("appendix") or has("supporting-information") {
+          block(width: 100%, above: 8pt, oni-export-notice("Supporting information and appendix material: Submit this separately. Select “Separate supporting material” under Export file to create it. For an independent reference list, create a separate supplement manuscript containing only that material and its references.", "支持材料及附录需另交。请在“导出文件”中选择“补充材料”生成文件。 如需独立文献表，请新建补充材料稿件，仅放该部分及其参考文献。", "支援材料及附錄須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。 如需獨立文獻表，請新增補充材料稿件，只放該部分及其參考文獻。"))
+        }
+      } else {
+        part("appendix", "Appendix")
+        part("supporting-information", "Supporting information")
+      }
     }
   }
 }

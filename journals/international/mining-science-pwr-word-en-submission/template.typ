@@ -57,16 +57,8 @@
   }
   show table:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)
-  set table(stroke:none,inset:(x:5.4pt,y:2pt),align:center)
-  show table:it=>{
-    let f=it.fields()
-    let cells=f.remove("children")
-    let head=cells.at(0,default:none)
-    if head!=none and head.func()==table.header and it.stroke==none and not cells.any(c=>c.func() in (table.hline,table.vline)) {
-      table(..f,table.header(repeat:head.fields().at("repeat",default:true),table.hline(stroke:.5pt),
-        ..head.children,table.hline(stroke:.5pt)),..cells.slice(1),table.hline(stroke:.5pt))
-    } else {it}
-  }
+  set table(stroke: (_, y) => if y == 0 { (top: .5pt, bottom: .5pt) }, inset:(x:5.4pt,y:2pt),align:center)
+  show table: it => block(breakable: true, stroke: (bottom: .5pt), it)
   set math.equation(numbering:"(1)",number-align:right+bottom)
   show footnote.entry:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,spacing:4pt,leading:4pt)

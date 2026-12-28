@@ -42,6 +42,7 @@
   else{f([#if id!=" "{[#{if id!=none{numbering(id,1)}}#h(.35em)]}#note-body(e.note.body)],9pt)}
  }
  let people=if meta.is_blind{()}else{meta.authors}
+ set document(title:meta.at("title",default:""),author:people.map(a=>a.name))
  let al(a)=a.affiliation_list.filter(u=>ok(u.name))
  let zh-unit=people.map(al).flatten().map(u=>u.name).dedup()
  let en-unit=people.map(al).flatten().filter(u=>ok(u.at("name_en",default:none))).fold((),(r,u)=>if r.any(v=>v.name==u.name){r}else{r+(u,)}).map(u=>u.name_en)
@@ -106,8 +107,15 @@
   if ok(s("appendix")){mid(f([附录],14pt,bold:true));s("appendix")}
   if not meta.is_blind and "acknowledgements" in slots{slots.acknowledgements}
  }
-  if other-style and slots.bib_entries.len() > 0 {
+  let manual-bib = slots.at("bib_manual", default:none)
+  if other-style and (slots.bib_entries.len() > 0 or manual-bib not in (none, [], [ ], "")) {
     parbreak()
-    slots.at("bibliography", default: none)
+    slots.at("bibliography", default:none)
+  } else if not other-style and manual-bib not in (none, [], [ ], "") {
+    let lang = meta.at("lang", default:"zh-CN")
+    let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { [本刊採隨文註釋，不列文末參考文獻表。手錄書目仍保留於原稿，請將相關條目移入相應註釋。] }
+      else if meta.at("lang_code",default:"zh")=="zh" { [本刊采用随文注释，不列文末参考文献表。手录书目仍保留在原稿，请将相关条目移入相应注释。] }
+      else { [This journal uses notes rather than an end-of-text reference list. Your manually entered references remain in the manuscript; move the relevant entries into the corresponding notes before submission.] }
+    block(width:100%,above:5pt,below:5pt,text(notice))
   }
 }

@@ -6,7 +6,6 @@
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ],())
-  let mode=m("document_part",d:"dmp")
   set document(title:if has(m("title")){m("title")}else{"Canada Tri-Agency Data Management Plan"})
   set page(paper:"us-letter",margin:1in,numbering:none,number-align:right+bottom)
   set text(font:("Times New Roman",)+latin-serif,size:11pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
@@ -26,7 +25,7 @@
 
   title()
   sec("abstract","Project overview")
-  sec("responsibility","Introductory context \u2014 responsibilities and resources")
+  sec("responsibility","Introductory context — responsibilities and resources")
   sec("ethics","Ethical, legal, and commercial considerations")
   sec("indigenous","Indigenous data governance")
   sec("collection","Data collection")

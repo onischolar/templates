@@ -1,6 +1,13 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let keyword-notice(en,zh,tw)=block(width:100%,above:6pt,text(style:"italic",if meta.at("lang",default:"en-US") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.at("lang_code",default:"en")=="zh"{zh}else{en}))
+  let keyword-values=(meta.keywords_list+meta.keywords_en_list).dedup()
+  let oni-export-notice(en, zh, tw) = {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    text(style:"italic", if lang in ("zh-TW","zh-HK","zh-Hant") { tw } else if code=="zh" { zh } else { en })
+  }
   show: oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
@@ -15,7 +22,7 @@
   let section(c,k)={
     if available(k){heading(numbering:none,c);s(k);parbreak()}
   }
-  let refs(lead:12pt,gap:12pt)={
+  let refs(lead:15.6pt,gap:15.6pt)={
     if available("bibliography"){
       pagebreak(weak:true)
       heading(numbering:none)[References]
@@ -29,12 +36,16 @@
   let flow(x,levels:())={
     if has(x){if levels.len()>0{oni-run-in-headings(x,levels:levels)}else{x}}
   }
-  set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set page(paper:"us-letter",margin:1in,numbering:none)
-  set par(first-line-indent:(amount:.5in,all:true),leading:12pt,spacing:12pt,justify:false)
+  set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
-  show heading:set block(width:100%,above:18pt,below:6pt,sticky:true)
+  show heading.where(level:1):set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:2):set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:3):set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:1):set block(width:100%,above:18pt,below:6pt,sticky:true)
+  show heading.where(level:2):set block(width:100%,above:18pt,below:6pt,sticky:true)
+  show heading.where(level:3):set block(width:100%,above:18pt,below:6pt,sticky:true)
   show heading:set text(size:12pt,weight:"bold")
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:7pt)
@@ -48,8 +59,10 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show raw.where(block:true):oni-raw-block
 
-  let part=g("output_part",d:"manuscript")
-  let named=part=="title" and not meta.is_blind
+  let selected-file=g("output_part",d:"manuscript")
+
+  let part=selected-file
+  let named=not meta.is_blind and part in ("title","manuscript")
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
   set page(numbering:if part=="title"{none}else{"1"},number-align:bottom+center)
   if part=="title"{
@@ -60,9 +73,10 @@
       if has(g("running_title")){[Running title: #g("running_title")];parbreak()}
       section([Acknowledgment],"acknowledgements")
       section([Financial Conflict of Interest],"conflicts")
+      section([Other Disclaimers],"author-note")
       section([Data Availability Statement],"data-availability")
       if has(g("jel")){[JEL Classifications: #g("jel")];parbreak()}
-      if meta.keywords_list.len()>0{[Keywords: #meta.keywords_list.join(", ")];parbreak()}
+      if keyword-values.len()>0{[Keywords: #keyword-values.join(", ")];parbreak()}
       if has(g("supplement_note")){g("supplement_note")}
     }
     return
@@ -86,6 +100,7 @@
     return
   }
   first-title()
+  if named{for a in authors{describe-a(a);parbreak()}}
   if available("abstract"){[#strong[ABSTRACT:] #s("abstract")];parbreak()}
   if available("ai-disclosure"){section([Declaration of Generative AI and AI-Assisted Technologies in the Writing Process],"ai-disclosure")}
   let markers=false
@@ -135,4 +150,7 @@
   deferred(image)
   deferred(table)
   if available("appendix"){pagebreak(weak:true);heading(numbering:none)[APPENDIX];flow(s("appendix"),levels:(4,5,6))}
+  if part=="manuscript" and available("data-availability") {block(width:100%,oni-export-notice("Data availability statement: Select “Separate title page” to export this statement.","数据可用性声明：请选择“独立标题页”导出。","資料可用性聲明：請選擇「獨立標題頁」匯出。"))}
+
+  if part=="manuscript" and keyword-values.len()>0 {keyword-notice("Keywords belong to the final title page. Select “Separate title page” to export them.","关键词属于录用稿题名页，请选择“独立标题页”导出。","關鍵詞屬於錄用稿題名頁，請選擇「獨立標題頁」匯出。")}
 }

@@ -4,7 +4,7 @@
   show:oni-academic-defaults
   set page(paper:"us-letter",margin:1in,header:none)
   set text(font:latin-serif,size:12pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:0pt,leading:12pt,spacing:18pt,justify:false)
+  set par(first-line-indent:0pt,leading:15.6pt,spacing:18pt,justify:false)
   set table(align:left+top)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(above:18pt,below:12pt,sticky:true)

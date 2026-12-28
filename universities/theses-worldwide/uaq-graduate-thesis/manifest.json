@@ -1,0 +1,190 @@
+{
+  "id": "uaq-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Universidad Autónoma de Querétaro Master's and Doctoral Thesis",
+    "zh": "克雷塔罗自治大学硕博学位论文"
+  },
+  "description": {
+    "en": "Research-oriented master's and doctoral theses in natural and exact sciences, social sciences and humanities at Universidad Autónoma de Querétaro. A community template by OniScholar.",
+    "zh": "适用于墨西哥克雷塔罗自治大学自然与精确科学、社会科学与人文学科的研究型硕博学位论文。OniScholar 社区模板。"
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UAQ Guías para escritura de tesis de maestría y doctorado, enero 2019",
+    "url": "https://siip.uaq.mx/index.php/es/cposgrado/registro-del-protocolo-de-investigacion-del-estudiante-de-posgrado"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "en": "Grado",
+        "zh": "学位类型"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "en": "Maestría",
+          "zh": "硕士"
+        },
+        "doctor": {
+          "en": "Doctorado",
+          "zh": "博士"
+        }
+      }
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "en": "Facultad",
+        "zh": "学院"
+      },
+      "setup": true,
+      "description": {
+        "en": "Nombre de la facultad, por ejemplo Ingeniería.",
+        "zh": "学院名称，如 Ingeniería。"
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "en": "Programa",
+        "zh": "专业"
+      },
+      "setup": true,
+      "description": {
+        "en": "Nombre del programa, por ejemplo Ciencias de la Educación.",
+        "zh": "研究生项目名称。"
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "en": "Área del grado",
+        "zh": "学位专业"
+      },
+      "setup": true,
+      "description": {
+        "en": "Campo del grado después de Maestro o Doctor en.",
+        "zh": "填写 Maestro 或 Doctor en 之后的专业名。"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "en": "Director",
+        "zh": "导师"
+      },
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "en": "Codirector",
+        "zh": "协同导师"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "en": "Sínodo",
+        "zh": "答辩委员会"
+      },
+      "description": {
+        "en": "Separe nombres por punto y coma, en orden presidente, secretario, vocal y dos suplentes.",
+        "zh": "姓名用分号隔开；顺序为主席、秘书、委员、两名候补。"
+      }
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "en": "Fecha de aprobación",
+        "zh": "批准日期"
+      },
+      "setup": true,
+      "description": {
+        "en": "Mes y año de aprobación, por ejemplo diciembre de 2026.",
+        "zh": "批准月份和年份，如 diciembre de 2026。"
+      }
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "en": "Tipografía",
+        "zh": "字体"
+      },
+      "setup": true,
+      "default": "arial",
+      "options": [
+        "arial",
+        "times"
+      ],
+      "optionLabels": {
+        "arial": {
+          "en": "Arial 12",
+          "zh": "Arial 12 磅"
+        },
+        "times": {
+          "en": "Times New Roman 12",
+          "zh": "Times New Roman 12 磅"
+        }
+      }
+    },
+    "outer_cover": {
+      "type": "string",
+      "label": {
+        "en": "Portada externa",
+        "zh": "装订外封面"
+      },
+      "setup": true,
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "en": "Sólo portada interna",
+          "zh": "仅内封面"
+        },
+        "yes": {
+          "en": "Incluir portada de encuadernación",
+          "zh": "含装订封面"
+        }
+      },
+      "description": {
+        "en": "Para empastado, la cubierta física debe ser negra con escudo y letras dorados.",
+        "zh": "装订时实体封面按校方要求为黑底金字。"
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "ieee-ispass-conference-paper",
+  "name": {
+    "en": "IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)",
+    "zh": "IEEE 系统与软件性能分析国际研讨会论文"
+  },
+  "description": {
+    "en": "For ISPASS research manuscripts, including numbered review pages and full reference author lists.",
+    "zh": "适用于 ISPASS 研究论文，评审稿带页码，参考文献列全作者。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "ISPASS 2027 Submission Guidelines",
+    "url": "https://ispass.org/2027/submission/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-ispass-conference-paper/references.csl",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Enter the funding agency and grant numbers. Leave blank when there is no funding."
+    },
+    "funding_location": {
+      "type": "string",
+      "label": {
+        "zh": "资助位置",
+        "en": "Funding placement"
+      },
+      "options": [
+        "first-page",
+        "end"
+      ],
+      "optionLabels": {
+        "first-page": {
+          "en": "First-page note",
+          "zh": "首页脚注"
+        },
+        "end": {
+          "en": "Acknowledgment",
+          "zh": "文末致谢"
+        }
+      },
+      "description": "Standard first-page funding note or IECON-style acknowledgment before references.",
+      "default": "first-page",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact"
+    ]
+  },
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "anonymous-acknowledgements",
+    "bibliography"
+  ]
+}

@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:),slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   show: oni-figures.with(translated:(image:[Fig.],table:[Tab.]))
   let m(k)=meta.at(k,default:"")
@@ -60,11 +96,15 @@
     if named and has(m("doi")){[DOI：#m("doi")]},
   ).filter(has)
   if codes.len()>0{front(codes.join(h(2em)))}
-  if has(m("title_en")){front(m("title_en"),size:16pt,font:latin-serif,weight:"bold",where:left,sticky:true,above:8pt)}
-  if has(byline(en:true)){front(byline(en:true),font:latin-serif,where:left,sticky:true)}
-  if orgs.any(n=>enunit(n)!=none){front([（#addresses(en:true)）],font:latin-serif,where:left)}
-  if has(s("abstract-en")){front([#strong[Abstract: ]#s("abstract-en")],font:latin-serif)}
-  if meta.keywords_en_list.len()>0{front([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],font:latin-serif)}
+  let has-english-content = (has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0
+    or meta.authors.any(a => has(a.at("name_en", default: "")) or a.affiliation_list.any(u => has(u.at("name_en", default: "")))))
+  if has-english-content {
+    if has(m("title_en")){front(m("title_en"),size:16pt,font:latin-serif,weight:"bold",where:left,sticky:true,above:8pt)}
+    if has(byline(en:true)){front(byline(en:true),font:latin-serif,where:left,sticky:true)}
+    if orgs.any(n=>enunit(n)!=none){front([（#addresses(en:true)）],font:latin-serif,where:left)}
+    if has(s("abstract-en")){front([#strong[Abstract: ]#s("abstract-en")],font:latin-serif)}
+    if meta.keywords_en_list.len()>0{front([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],font:latin-serif)}
+  }
   let body = s("body")
   let heads = if body == none { () } else { body.fields().at("children", default: (body,)).filter(c => c.func() == heading) }
   let first = heads.at(0, default: none)
@@ -97,10 +137,9 @@
   set table(align:left+top,stroke:.4pt)
   show table.cell:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show table.cell:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
-  show cite: it => super(it)
   set math.equation(numbering:"(1)",supplement:[式])
   if has(body){body}
-  if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if has(s("appendix")){render-appendix(s("appendix"))}
   if named and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
   let refs=if has(s("bibliography")){s("bibliography")}else{s("bib_manual")}
   if has(refs){

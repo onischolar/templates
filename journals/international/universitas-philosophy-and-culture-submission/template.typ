@@ -1,6 +1,50 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta: (:),slots: (:))={
+  let render-appendix(doc, appendix-label: "附录") = context {
+    let saved-headings = counter(heading).get()
+    let saved-images = counter(figure.where(kind: image)).get().first()
+    let saved-tables = counter(figure.where(kind: table)).get().first()
+    let saved-equations = counter(math.equation).get().first()
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { appendix-label + " " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: text(appendix-label))
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+    counter(figure.where(kind: image)).update(saved-images)
+    counter(figure.where(kind: table)).update(saved-tables)
+    counter(math.equation).update(saved-equations)
+    counter(heading).update(saved-headings)
+  }
   let en=meta.lang_code=="en"
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({if en{[(Continued)]}else{[（續）]};v(4pt)})},repeat-caption:true)
   show: oni-caption-en-above
@@ -81,7 +125,7 @@
   }
   if has(m("ai_disclosure")){row([#strong(label([AI使用說明：],[AI disclosure:])) #m("ai_disclosure")])}
   if has(s("bibliography")){heading(numbering:none)[#label([參考文獻],[References])];s("bibliography")}
-  if has(s("appendix")){heading(numbering:none)[#label([附錄],[Appendix])];s("appendix")}
+  if has(s("appendix")){render-appendix(s("appendix"), appendix-label: if en{"Appendix"}else{"附錄"})}
   if has(s("figures")){s("figures")}
   if has(s("tables")){s("tables")}
 }

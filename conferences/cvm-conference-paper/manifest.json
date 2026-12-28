@@ -1,0 +1,116 @@
+{
+  "id": "cvm-conference-paper",
+  "name": {
+    "zh": "国际计算视觉媒体会议（CVM）论文",
+    "en": "Computational Visual Media Conference Paper"
+  },
+  "description": {
+    "zh": "适用于国际计算视觉媒体会议（CVM）双栏审稿和定稿论文。",
+    "en": "For review and camera-ready papers submitted to the Computational Visual Media Conference (CVM)."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/cvm-conference-paper/references.csl",
+  "reference": {
+    "label": "CVM 2027 Official Paper Submission Template",
+    "url": "https://iccvm.org/2027/submission.htm"
+  },
+  "params": {
+    "paper_stage": {
+      "type": "string",
+      "label": {
+        "zh": "论文版式",
+        "en": "Paper layout"
+      },
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "审稿排版",
+          "en": "Review layout"
+        },
+        "final": {
+          "zh": "定稿排版",
+          "en": "Camera-ready layout"
+        }
+      },
+      "description": {
+        "zh": "审稿版含页边标尺；匿名开关只控制身份。",
+        "en": "Review layout includes margin rulers. The anonymity switch controls author identity."
+      },
+      "setup": true
+    },
+    "paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "稿件编号",
+        "en": "Paper ID"
+      },
+      "description": {
+        "zh": "投稿系统提供的稿件编号，例如 1234。",
+        "en": "Paper identifier assigned by the submission system, e.g. 1234."
+      },
+      "setup": true
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export content"
+      },
+      "default": "paper",
+      "options": [
+        "paper",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "description": {
+        "zh": "主稿含正文、参考文献及附录；补充材料另交。",
+        "en": "The manuscript includes text, references and appendices. Supplementary material is uploaded separately."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "supplementary-references"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability"
+    ]
+  }
+}

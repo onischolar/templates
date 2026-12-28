@@ -254,4 +254,6 @@
       for j in range(calc.max(0,sec.pages - used)){pagebreak();v(1pt)}
     }
   }
+  if early and has(s("challenge-significance")) { block(above:5pt, inset:5pt, stroke:.5pt, if en {[Challenge significance belongs to a Challenging Research form. Select the corresponding form to review it.]}else{[挑戦的研究の意義は挑戦的研究様式で出力してください。]}) }
+  if (not pioneer or outline or info.len() < 5) and (has(s("prior-project-results")) or has(s("early-application-reason"))) { block(above:5pt, inset:5pt, stroke:.5pt, if en {[Previous project results and early application reasons belong to the Pioneering full form. Select that form to review them.]}else{[前年度応募に関する記述は挑戦的研究（開拓）の計画調書を選択して確認してください。]}) }
 }

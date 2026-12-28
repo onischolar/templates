@@ -6,11 +6,11 @@
   let s(k)=slots.at(k,default:none)
   let ok(x)=x not in ("",none,[])
   let mode=meta.at("output",default:"preview")
-  let named=not meta.is_blind and mode!="manuscript"
+  let named = not meta.is_blind and ((mode!="manuscript") or mode in ("manuscript",))
   let au=if named{meta.authors}else{()}
   set document(title:meta.title,author:if mode=="title-page"{au.map(a=>a.name)}else{()})
   let margins=(x:1.25in,y:1in)
-  set text(font:("STIX Two Text",)+latin-serif,size:11pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
+  set text(font:latin-serif,size:11pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:19pt,spacing:25pt,justify:false)
   let row(c,n:11pt,lead:3pt,above:0pt,below:0pt,sticky:false,a:left)=block(width:100%,above:above,below:below,sticky:sticky,{
     set text(size:n)
@@ -57,6 +57,7 @@
       disclosure([Abstract],s("abstract"))
       if ok(kw){author-note([Keywords]);row(kw,n:12pt)}
       disclosure([Brief Biographical Notes (optional)],s("biography"))
+      disclosure([Acknowledgements],s("acknowledgements"))
       author-note([Contributor Roles Taxonomy (CRediT)])
       table(columns:(1fr,1fr),
         table.header(strong([Role]),strong([Author(s) (initials)])),
@@ -121,17 +122,29 @@
       set table(stroke:(x,y)=>if y==0{(top:.95pt,bottom:.45pt)}else{none},align:left+top,inset:5pt)
       show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
       if ok(s("body")){s("body")}
+
       if ai in ("yes","no") or ok(g("ai_brief")){
         heading(level:1)[Declaration on the Use of Artificial Intelligence (AI)]
         if ai=="no"{row([Generative AI or large language models used: No.])}
         if ai=="yes"{row([Generative AI or large language models used: Yes.])}
         if ok(g("ai_brief")){g("ai_brief")}
       }
-      if (slots.at("bibliography", default: none) not in (none, [], [ ])){
+      if ok(s("bibliography")) or ok(s("bib_manual")){
         heading(level:1,numbering:none)[References]
-        render-bib(s("bibliography"),size:11pt,leading:19pt,hanging-indent:0.5in,entry-spacing:19pt)
+        if ok(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:19pt,hanging-indent:0.5in,entry-spacing:19pt)}
+        else{s("bib_manual")}
       }
-      if ok(s("appendix")){heading(level:1,numbering:none)[Appendix];s("appendix")}
+      if ok(s("appendix")){
+        let a=s("appendix")
+        counter(heading).update(0)
+        let app-num(..n)={
+          let ns=n.pos()
+          if ns.len()==1 {[Appendix #numbering("A",ns.first())]}else{numbering("A.1",..ns)}
+        }
+        set heading(numbering:app-num,supplement:[Appendix])
+        if not a.fields().at("children",default:(a,)).any(x=>x.func()==heading and x.depth==1) {heading(numbering:none)[Appendix]}
+        a
+      }
       [#metadata(none)#last]
     })
   }

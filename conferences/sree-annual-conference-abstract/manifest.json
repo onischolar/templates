@@ -1,0 +1,120 @@
+{
+  "id": "sree-annual-conference-abstract",
+  "name": {
+    "zh": "教育成效研究学会 SREE 年会结构式摘要",
+    "en": "Society for Research on Educational Effectiveness (SREE) Conference Abstract"
+  },
+  "description": {
+    "zh": "适用于 SREE 年会论文、海报及专题研讨的结构式摘要和独立多元视角陈述。",
+    "en": "For SREE conference structured abstracts, symposia, and the separate perspectives statement."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "SREE 2026 Call for Papers, Submission Procedures",
+    "url": "https://www.sree.org/call-for-papers"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Export the review abstract or the separately submitted perspectives statement.",
+      "setup": true,
+      "default": "abstract",
+      "options": [
+        "abstract",
+        "perspectives",
+        "proof"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "投稿摘要",
+          "en": "Review abstract"
+        },
+        "perspectives": {
+          "zh": "多元视角陈述",
+          "en": "Perspectives statement"
+        },
+        "proof": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "session_type": {
+      "type": "string",
+      "label": {
+        "zh": "提案类型",
+        "en": "Submission type"
+      },
+      "description": "Abstracts: up to 1,000 words per paper excluding references and displays. Moderated discussion is not masked.",
+      "setup": true,
+      "default": "paper",
+      "options": [
+        "paper",
+        "poster",
+        "pipeline",
+        "symposium",
+        "integrated",
+        "moderated"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "论文",
+          "en": "Individual paper"
+        },
+        "poster": {
+          "zh": "海报",
+          "en": "General poster"
+        },
+        "pipeline": {
+          "zh": "进行中海报",
+          "en": "In-the-pipeline poster"
+        },
+        "symposium": {
+          "zh": "专题研讨",
+          "en": "Symposium"
+        },
+        "integrated": {
+          "zh": "综合研讨",
+          "en": "Integrated symposium"
+        },
+        "moderated": {
+          "zh": "主持讨论",
+          "en": "Moderated discussion"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "session-justification",
+    "background",
+    "purpose",
+    "setting",
+    "population",
+    "intervention",
+    "research-design",
+    "data-analysis",
+    "findings",
+    "conclusions",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "perspectives",
+    "acknowledgements"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

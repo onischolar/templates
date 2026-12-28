@@ -1,0 +1,104 @@
+{
+  "id": "cadernos-de-saude-publica-submission",
+  "name": {
+    "zh": "《公共卫生研究》投稿稿（巴西）",
+    "en": "Cadernos de Saúde Pública (CSP) Manuscript"
+  },
+  "description": {
+    "zh": "适用于巴西《公共卫生研究》（Cadernos de Saúde Pública）投稿稿，正文、投稿信息、表格、图题和补充材料独立导出。",
+    "en": "For Cadernos de Saúde Pública manuscripts; main text, submission metadata, tables, figure legends and supplemental material as separate exports."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "Cadernos de Saúde Pública — Instruções para os autores",
+    "url": "https://www.scielo.br/journal/csp/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cadernos-de-saude-publica-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Texto e referências separados dos metadados, tabelas, figuras, legendas e material suplementar.",
+      "options": [
+        "main",
+        "metadata",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Main text"
+        },
+        "metadata": {
+          "zh": "投稿信息",
+          "en": "Submission metadata"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "图件核对稿",
+          "en": "Figures proof"
+        },
+        "legends": {
+          "zh": "图题与说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "ethics",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "preprint",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "preprint",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

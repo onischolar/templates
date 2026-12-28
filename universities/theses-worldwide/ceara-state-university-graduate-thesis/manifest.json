@@ -1,0 +1,242 @@
+{
+  "id": "ceara-state-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "塞阿拉州立大学硕博士学位论文",
+    "en": "State University of Ceará Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于塞阿拉州立大学硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s dissertations and doctoral theses at Universidade Estadual do Ceará. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Guia de normalização de trabalhos acadêmicos da UECE, 5ª edição, 2024",
+    "url": "https://www.uece.br/ppcclis/wp-content/uploads/sites/55/2024/09/GUIA-UECE-2024-Atualizado-1.pdf"
+  },
+  "slotOrder": [
+    "partner-logo",
+    "catalogue-card",
+    "errata",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-fr",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "requires": "0.19.0",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Grau"
+      },
+      "description": "Selecione a titulação.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ]
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Programa"
+      },
+      "description": "Programa de pós-graduação, p. ex. Educação.",
+      "default": "",
+      "setup": true
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Unidade"
+      },
+      "description": "Nome do centro, instituto ou faculdade.",
+      "default": "",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Área do título"
+      },
+      "description": "Área da titulação, p. ex. Letras.",
+      "default": "",
+      "setup": true
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Área de concentração"
+      },
+      "description": "Área de concentração do programa.",
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Orientador(a)"
+      },
+      "description": "Nome e titulação do orientador.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Coorientador(a)"
+      },
+      "description": "Nome e titulação do coorientador.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "Cidade"
+      },
+      "description": "Local da defesa ou depósito.",
+      "default": "Fortaleza – Ceará",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Ano"
+      },
+      "description": "Ano de depósito, p. ex. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Data da defesa"
+      },
+      "description": "Data por extenso, p. ex. 12 de março de 2026.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Banca examinadora"
+      },
+      "description": "Nome e titulação | vínculo institucional, separados por ponto e vírgula.",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtítulo"
+      },
+      "description": "Subtítulo, quando houver.",
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "Keywords"
+      },
+      "description": "Termos em inglês, separados por ponto e vírgula.",
+      "default": ""
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷次",
+        "en": "Volume"
+      },
+      "description": "Número do volume, p. ex. v. 2.",
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Palabras clave"
+      },
+      "description": "Términos en español, separados por punto y coma.",
+      "default": ""
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Fonte"
+      },
+      "description": "Selecione Times New Roman ou Arial.",
+      "default": "Times New Roman",
+      "options": [
+        "Times New Roman",
+        "Arial"
+      ],
+      "setup": true
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Exportação"
+      },
+      "description": "Trabalho principal ou arquivo de errata separado.",
+      "default": "principal",
+      "options": [
+        "principal",
+        "errata"
+      ]
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语关键词",
+        "en": "Mots-clés"
+      },
+      "description": "Mots-clés en français, séparés par des points-virgules.",
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "catalogue-card",
+      "dedication",
+      "acknowledgements",
+      "approval"
+    ]
+  }
+}

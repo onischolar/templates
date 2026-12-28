@@ -14,7 +14,7 @@
   let choice = m("degree", d: "Doctor of Philosophy")
   let degree = if choice in ("other-thesis", "other-dissertation") { m("degree_other") } else { choice }
   let word = if choice in ("Master of Philosophy", "Master by Research", "Doctor of Education", "other-dissertation") { "dissertation" } else { "thesis" }
-  let lead = if m("line_spacing", d: "1.5") == "2" { 12pt } else { 6pt }
+  let lead = if m("line_spacing", d: "1.5") == "2" { 15.6pt } else { 8.7pt }
   let kws = m("keywords")
   set document(title: m("title"), author: names)
   set text(font: ("Arial",) + latin-sans, size: 12pt, fill: black, lang: "en", region: "GB", top-edge: 1em, bottom-edge: 0pt)

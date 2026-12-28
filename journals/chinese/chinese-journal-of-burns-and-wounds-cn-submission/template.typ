@@ -67,8 +67,14 @@
       let val=s("abstract-"+(if en{"en"}else{"zh"})+"-"+k)
       if has(val){[#strong(tag) #val]}
     }).filter(has)
-    if results.len()>0{results.join([　])}
-    else{s(if en{"abstract-en"}else{"abstract"})}
+    let whole=s(if en{"abstract-en"}else{"abstract"})
+    if results.len()>0 {
+      results.join([　])
+      if has(whole) {
+        linebreak()
+        [当前使用分项摘要；清空分项后可改用整段摘要。]
+      }
+    } else { whole }
   }
   let chinese-abstract={
     field([【摘要】],structured())

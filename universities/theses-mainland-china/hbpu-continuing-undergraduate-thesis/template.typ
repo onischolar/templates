@@ -109,7 +109,7 @@
     let ns=nums.pos()
     if ns.len()==1 {[第 #ns.first() 章]}else{ns.map(str).join(".")}
   }
-  if m("toc",default:true)!=false{
+  {
     v(23.8pt)
     mid(h1([目#h(4em)录]))
     v(54pt)

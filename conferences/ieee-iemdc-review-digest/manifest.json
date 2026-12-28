@@ -1,0 +1,56 @@
+{
+  "id": "ieee-iemdc-review-digest",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "IEEE 国际电机与驱动会议（IEMDC）评审摘要",
+    "en": "IEEE International Electric Machines and Drives Conference (IEMDC) Review Digest"
+  },
+  "description": {
+    "zh": "适用于 IEMDC 会议的匿名五页评审摘要（含参考文献）。",
+    "en": "Anonymous review digest for IEEE International Electric Machines and Drives Conference (IEMDC). Final proceedings papers use the IEEE conference format."
+  },
+  "reference": {
+    "label": "IEMDC 2027 Digest Submission Guidelines",
+    "url": "https://epapers2.org/iemdc2027/ESR/authorinfo1.php"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "a4": {
+      "type": "boolean",
+      "label": {
+        "zh": "A4 纸张",
+        "en": "A4 paper"
+      },
+      "default": false,
+      "setup": true,
+      "description": "Choose A4 instead of US Letter."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "conclusion",
+    "appendix",
+    "figures",
+    "tables",
+    "anonymous-acknowledgements",
+    "ai-use",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-note",
+      "author-contributions",
+      "contact-details"
+    ],
+    "privateFields": [
+      "funding",
+      "correspondence"
+    ]
+  }
+}

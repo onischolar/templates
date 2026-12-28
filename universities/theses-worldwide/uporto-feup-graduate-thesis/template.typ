@@ -140,6 +140,7 @@
   let summary(k,english,kws)=if has(k) {
     front(if english {[Abstract]}else{[Resumo]},{
       text(lang:if english {"en"}else{"pt"},region:if english {"GB"}else{"PT"},s(k))
+      if not english and not en and has("abstract") and has("abstract-pt"){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",tr([O resumo em português já utiliza o campo Resumo. Reúna os textos num só resumo.],[The Portuguese abstract already uses the primary Abstract field. Combine both texts into one abstract.])))}
       if kws not in (none,"",[]) {
         v(12pt)
         [#strong(if english {[Keywords:]}else{[Palavras-chave:]}) #kws]
@@ -150,7 +151,7 @@
     summary("abstract",true,meta.keywords)
     summary("abstract-pt",false,g("keywords_pt"))
   } else {
-    summary("abstract",false,meta.keywords)
+    summary(if has("abstract"){"abstract"}else{"abstract-pt"},false,meta.keywords)
     summary("abstract-en",true,g("keywords_en"))
   }
   if has("sdg") {front(tr([Objetivos de Desenvolvimento Sustentável],[UN Sustainable Development Goals]),s("sdg"))}
@@ -260,4 +261,5 @@
   appendix("appendix",tr([Apêndice],[Appendix]))
   appendix("annex",tr([Anexo],[Annex]))
   if has("glossary") {next();front-h(tr([Glossário],[Glossary]));s("glossary")}
+  if named and not doctor and has("funding"){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",tr([A página de informação e financiamento pertence ao formato de doutoramento. No mestrado, inclua a informação de financiamento nos agradecimentos ou selecione doutoramento se for esse o grau.],[The separate information and funding page belongs to the doctoral format. For a master’s dissertation, place the funding details in the acknowledgements, or select the doctoral degree when appropriate.])))}
 }

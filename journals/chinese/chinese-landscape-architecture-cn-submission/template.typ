@@ -2,6 +2,24 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+
+  // Preserve any note supplied in the abstract as a parenthetical note;
+  // the spanning abstract cannot retain a page-bottom footnote.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
+
  show: oni-academic-defaults
  let a=if meta.is_blind{()}else{meta.authors}
  let f(k)=meta.at(k,default:none)
@@ -49,7 +67,7 @@
   block(sticky:true,above:2pt,below:2pt,{
    set par(first-line-indent:0pt,leading:12.55pt,spacing:12.55pt)
    text(font:zh-sans,weight:if x.level==1{"bold"}else{"regular"},size:z,top-edge:z,bottom-edge:0pt,[
-    #counter(heading).display("1.1.1")#h(1em)#x.body
+    #if x.numbering != none { numbering(x.numbering, ..counter(heading).at(x.location())) }#h(1em)#x.body
    ])
   })
  }
@@ -81,7 +99,7 @@
  let abstract(x,label,lang:zh-serif,leading:6.75pt)=if p(x){
   set text(font:lang,size:mini,top-edge:mini,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:leading,spacing:leading,justify:true)
-  par([#strong(label)#x])
+  [#strong(label)#x]
  }
  place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,{
   v(36.75pt)
@@ -124,7 +142,43 @@
     }else{f}
    }
    s("body")
-   if p(s("appendix")){block(sticky:true,above:8pt,black[附录]);s("appendix")}
+   let render-appendix(doc, lab: "附录", formula-label: [式], flow: x => x, heading-style: none) = {
+     counter(heading).update(0)
+     set heading(supplement: lab, numbering: (..args) => {
+       let ns = args.pos()
+       if ns.len() == 1 { lab + " " + numbering("A", ns.first()) }
+       else { numbering("A.1", ..ns) }
+     })
+     show heading.where(level: 1): h => if heading-style == none { h } else { context {
+       let n = if h.numbering == none { [] } else { numbering(h.numbering, ..counter(heading).at(h.location())) }
+       heading-style(if n == [] { h.body } else { [#n #h.body] })
+     }}
+     let nodes = doc.fields().at("children", default: (doc,))
+     let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+     let part(content, letter) = {
+       for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+       counter(math.equation).update(0)
+       let num(n) = letter + str(n)
+       show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+       show math.equation.where(block: true): set math.equation(numbering: n => "(" + num(n) + ")", supplement: formula-label)
+       flow(content)
+     }
+     if cuts.len() == 0 {
+       heading(numbering: none)[#lab A]
+       counter(heading).update((1,))
+       part(doc, "A")
+     } else {
+       for (i, start) in cuts.enumerate() {
+         let stop = cuts.at(i + 1, default: nodes.len())
+         nodes.at(start)
+         let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+         part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+       }
+     }
+   }
+   if p(s("appendix")){
+     render-appendix(s("appendix"),heading-style:v=>block(sticky:true,above:8pt,black(v)))
+   }
   }
   if not meta.is_blind and p(s("acknowledgements")){block(sticky:true,above:8pt,black[致谢]);s("acknowledgements")}
   if not meta.is_blind and p(f("image_credit")){abstract(f("image_credit"),[注：])}

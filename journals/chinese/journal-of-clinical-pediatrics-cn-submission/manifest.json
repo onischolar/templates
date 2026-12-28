@@ -64,7 +64,7 @@
         "zh": "试验注册",
         "en": "Trial registration"
       },
-      "description": "填写注册机构和真实注册号；无则留空。"
+      "description": "填写注册机构和注册号；无则留空。"
     },
     "contribution": {
       "type": "string",
@@ -72,7 +72,7 @@
         "zh": "作者贡献",
         "en": "Authors contribution"
       },
-      "description": "逐位说明作者实际贡献。"
+      "description": "逐位说明作者贡献。"
     },
     "conflict": {
       "type": "string",
@@ -88,7 +88,7 @@
         "zh": "伦理说明",
         "en": "Ethics statement"
       },
-      "description": "填写真实批准号、知情同意或动物权利说明。"
+      "description": "填写批准号、知情同意或动物权利说明。"
     },
     "ai_disclosure": {
       "type": "string",
@@ -129,6 +129,22 @@
         "en": "CLC number"
       },
       "description": "例如 R72。"
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict of interests"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理说明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "slotOrder": [
@@ -146,7 +162,9 @@
       "funding",
       "author_bio",
       "correspondence",
-      "contribution"
+      "contribution",
+      "conflict",
+      "ethics"
     ],
     "privateSlots": [
       "acknowledgements"

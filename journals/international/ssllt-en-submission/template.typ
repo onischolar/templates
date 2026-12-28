@@ -6,7 +6,7 @@
   let s(k)=slots.at(k,default:none)
   let ok(x)=x not in ("",none,[])
   let mode=meta.at("output",default:"preview")
-  let named=not meta.is_blind and mode!="manuscript"
+  let named = not meta.is_blind and ((mode!="manuscript") or mode in ("manuscript",))
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:if mode=="title-page"{people.map(a=>a.name)}else{()})
   set text(font:latin-serif,size:12pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
@@ -54,6 +54,7 @@
         }
       }
       if ok(s("biography")){row(strong([Notes on Contributors]),a:center,sticky:true);s("biography")}
+      if ok(s("acknowledgements")){row(strong([Acknowledgments]),a:center,sticky:true);s("acknowledgements")}
     })
   }
   if mode!="title-page" or meta.is_blind{
@@ -92,6 +93,7 @@
       set table(stroke:(x,y)=>if y==0{(top:.95pt,bottom:.45pt)}else{none},align:left+top,inset:5pt)
       show table.cell:set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
       if ok(s("body")){oni-run-in-headings(s("body"))}
+
       if ok(s("bibliography")){
         pagebreak(weak:true)
         heading(level:1)[References]

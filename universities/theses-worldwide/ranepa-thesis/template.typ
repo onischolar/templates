@@ -197,13 +197,21 @@
     if has(s("conclusion")){s("conclusion")}
     bib()
   }else{
+    let omitted-section-notice={
+      if research and has(s("abstract")) {
+        block(width:100%,above:8pt,below:8pt,tr([Аннотация не включена в этот PDF. Выберите «Русская аннотация» или «Английская аннотация» в настройках экспорта.],[The abstract is not included in this PDF. Select Russian abstract or English abstract in the export options.]))
+      }
+      if not research and has(s("abstract")) {
+        block(width:100%,above:8pt,below:8pt,tr([Аннотация не включена в текст работы этого уровня. Сохраните её отдельным документом.],[The abstract is not included in the thesis format for this degree. Keep it as a separate document.]))
+      }
+    }
     context if query(heading.where(outlined:true)).len()>0{
       part(tr([Содержание],[Contents]),{
         set par(first-line-indent:0pt)
-        outline(title:none,depth:3,indent:12pt)
+        {outline(title:none,depth:3,indent:12pt);omitted-section-notice}
       },listed:false)
       pagebreak(weak:true)
-    }
+    }else{omitted-section-notice}
     if has(s("abbreviations")){part(tr([Обозначения и сокращения],[Abbreviations]),s("abbreviations"))}
     if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),owned-heading:true)}
     s("body")

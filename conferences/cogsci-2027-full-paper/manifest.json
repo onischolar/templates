@@ -1,20 +1,20 @@
 {
   "id": "cogsci-2027-full-paper",
   "name": {
-    "zh": "CogSci 2027 完整会议论文",
-    "en": "CogSci 2027 Full Paper"
+    "zh": "CogSci 认知科学年会论文与两页提案",
+    "en": "CogSci Conference Paper and Two-Page Proposal"
   },
   "description": {
-    "zh": "适用于 2027 年认知科学学会年会（CogSci 2027）完整论文的匿名投稿稿及具名终稿。",
-    "en": "For anonymous full-paper submissions and named final manuscripts for CogSci 2027."
+    "zh": "适用于认知科学学会年会（CogSci）的完整研究论文，以及专题研讨会、工作坊和教程的两页提案。",
+    "en": "For CogSci full research papers and two-page symposium, workshop and tutorial proposals."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "apa",
   "reference": {
-    "label": "Cognitive Science Society 2027 full paper author kit",
-    "url": "https://github.com/neilbramley/cogscisoc"
+    "label": "Cognitive Science Society full paper and two-page short summary author kit",
+    "url": "https://cognitivesciencesociety.org/submissions/"
   },
   "params": {
     "a4": {
@@ -32,7 +32,31 @@
         "zh": "AI声明",
         "en": "AI statement"
       },
-      "description": "Declare actual generative AI use, including tool name, version if applicable, and purpose.Omit identifying details in anonymous submissions."
+      "description": "Tool, version (if known) and purpose of AI use; exclude identifying details in anonymous papers."
+    },
+    "paper_kind": {
+      "type": "string",
+      "default": "full",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Submission type"
+      },
+      "options": [
+        "full",
+        "short"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整研究论文",
+          "en": "Full research paper"
+        },
+        "short": {
+          "zh": "两页提案",
+          "en": "Two-page proposal"
+        }
+      },
+      "description": "Select the two-page proposal for symposia, workshops and tutorials; use named export and put the summary in the main text.",
+      "setup": true
     }
   },
   "review": {
@@ -47,5 +71,6 @@
     "acknowledgements",
     "bibliography",
     "appendix"
-  ]
+  ],
+  "requires": "0.18.4"
 }

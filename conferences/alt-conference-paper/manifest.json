@@ -1,0 +1,125 @@
+{
+  "id": "alt-conference-paper",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "算法学习理论国际会议（ALT）投稿论文",
+    "en": "International Conference on Algorithmic Learning Theory (ALT) Paper"
+  },
+  "description": {
+    "zh": "适用于算法学习理论国际会议的匿名审稿和具名终稿，采用官方 PMLR/JMLR 单栏稿型。",
+    "en": "For anonymous submissions and named camera-ready papers at the International Conference on Algorithmic Learning Theory, using its PMLR/JMLR manuscript format."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/alt-conference-paper/references.csl",
+  "reference": {
+    "label": "ALT 2027 submission instructions and official LaTeX sample",
+    "url": "https://algorithmiclearningtheory.org/alt2027/submission-instructions/"
+  },
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-use",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "conference_name": {
+      "type": "string",
+      "label": {
+        "en": "Conference name",
+        "zh": "会议全称"
+      }
+    },
+    "event_year": {
+      "type": "string",
+      "label": {
+        "en": "Conference year",
+        "zh": "会议年份"
+      }
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "en": "Volume",
+        "zh": "卷号"
+      }
+    },
+    "article_pages": {
+      "type": "string",
+      "label": {
+        "en": "Article page range",
+        "zh": "出版页码范围"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Short running title",
+        "zh": "页眉短题名"
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "en": "Short author running head",
+        "zh": "页眉作者简写"
+      }
+    },
+    "editors": {
+      "type": "string",
+      "label": {
+        "en": "Editors",
+        "zh": "编辑"
+      }
+    },
+    "copyright_line": {
+      "type": "string",
+      "label": {
+        "en": "Copyright line",
+        "zh": "版权说明"
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 pt",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        }
+      },
+      "default": "11",
+      "setup": true,
+      "description": "The official ALT class defaults to 11 pt and also supports 10 and 12 pt."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "short_authors",
+      "editors",
+      "copyright_line"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

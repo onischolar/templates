@@ -1,0 +1,161 @@
+{
+  "id": "archives-of-hellenic-medicine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "el-GR",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/archives-of-hellenic-medicine-submission/ahm.csl",
+  "name": {
+    "zh": "《希腊医学档案》投稿论文",
+    "en": "Archives of Hellenic Medicine — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《希腊医学档案》希腊语或英语论文投稿，双语题名页与摘要。",
+    "en": "For Greek- or English-language submissions, with bilingual title-page information and abstracts."
+  },
+  "reference": {
+    "label": "Αρχεία Ελληνικής Ιατρικής — Οδηγίες προς τους συγγραφείς",
+    "url": "https://www.mednet.gr/ipoboli-ergasiwn"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the article type.",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "education",
+        "case",
+        "brief"
+      ],
+      "default": "research",
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "education": {
+          "zh": "继续医学教育文章",
+          "en": "Continuing medical education"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Short communication"
+        }
+      }
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Other-language title"
+      },
+      "description": "Title in Greek or English, opposite to the main text.",
+      "setup": false
+    },
+    "authors_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种作者",
+        "en": "Other-language authors"
+      },
+      "description": "Author names in the other language, initials and surnames.",
+      "setup": false
+    },
+    "affiliations_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种单位",
+        "en": "Other-language affiliations"
+      },
+      "description": "Institutions in the other language, with matching indices.",
+      "setup": false
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种关键词",
+        "en": "Other-language keywords"
+      },
+      "description": "Two to five keywords in the other language.",
+      "setup": false
+    },
+    "contact_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种通讯信息",
+        "en": "Other-language correspondence"
+      },
+      "description": "Postal address and telephone in the other language.",
+      "setup": false
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址及电话",
+        "en": "Correspondence address and telephone"
+      },
+      "description": "Postal address and phone of corresponding author.",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": "Short running title, up to 40 characters.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-other",
+    "abstract-other-objective",
+    "abstract-other-methods",
+    "abstract-other-results",
+    "abstract-other-conclusions",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "ethics-statement",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "authors_other",
+      "affiliations_other",
+      "contact_other",
+      "contact_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

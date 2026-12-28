@@ -1,0 +1,167 @@
+{
+  "id": "ieee-transactions-on-antennas-and-propagation-submission",
+  "name": {
+    "zh": "IEEE 天线与传播汇刊投稿稿",
+    "en": "IEEE Transactions on Antennas and Propagation Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE Transactions on Antennas and Propagation 的论文、简讯和评论投稿。",
+    "en": "For IEEE Transactions on Antennas and Propagation Papers, Communications and Comments."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "IEEE Transactions on Antennas and Propagation Manuscript Author Guidelines",
+    "url": "https://ieeeaps.org/ieee-tap/for-authors/how-to-prepare-your-submission"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Initial submission embeds figures and tables in the manuscript. Supplementary files can be exported separately.",
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "cover-letter",
+        "response",
+        "marked-manuscript"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "逐条回复",
+          "en": "Response to reviewers"
+        },
+        "marked-manuscript": {
+          "zh": "标注修订稿",
+          "en": "Marked-up manuscript"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional first-page manuscript history. Mark exactly one corresponding author in the author list."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Papers use 10 pt body and 24 pt title; communications/comments use 9 pt body and 16 pt title.",
+      "options": [
+        "regular",
+        "communication",
+        "comment",
+        "survey"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "研究论文",
+          "en": "Paper"
+        },
+        "communication": {
+          "zh": "简讯",
+          "en": "Communication"
+        },
+        "comment": {
+          "zh": "评论",
+          "en": "Comment"
+        },
+        "survey": {
+          "zh": "综述",
+          "en": "Review paper"
+        }
+      },
+      "default": "regular",
+      "setup": true
+    },
+    "paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "稿件编号",
+        "en": "Manuscript ID"
+      },
+      "description": "Paper identification number, if assigned by the journal."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "figures",
+    "cover-letter",
+    "response-to-reviewers",
+    "marked-manuscript"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "cover-letter",
+      "response-to-reviewers",
+      "marked-manuscript",
+      "data-availability"
+    ]
+  }
+}

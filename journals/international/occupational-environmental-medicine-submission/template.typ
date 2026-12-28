@@ -2,6 +2,20 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"), ("ethics-approval", "anonymous-ethics-approval"), ("patient-consent-for-publication","anonymous-patient-consent-for-publication"),("competing-interests","anonymous-competing-interests")) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -116,10 +130,44 @@
       }
     }
   }
+  let print-references(fresh: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      heading(numbering: none)[References]
+      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt) }
+      else { slot("bib_manual") }
+    }
+  }
   let print-supplement() = {
     if has("appendix") {
       part("appendix", "Supplementary material")
     }
+  }
+  let paragraphs(c,art:false)=c.at("children",default:(c,)).fold(([],),(out,el)=>if el.func()==parbreak {out+([],)} else if art and ((el.has("child") and el.child.func()==(context none).func()) or el.func() in (figure,table)) {out.slice(0,-1)+(out.last()+el,[],)} else {out.slice(0,-1)+(out.last()+el,)}).filter(c=>c!=[])
+  let references(c)={
+    if c.func()==ref {return (c.target,)}
+    let children=c.at("children",default:())
+    if c.has("body") {children.push(c.body)}
+    if c.has("child") {children.push(c.child)}
+    children.map(references).flatten()
+  }
+  let table-chunk(i,c)={
+    show figure.where(kind:table):f=>[#if f.has("label"){pdf.artifact([#metadata((i,f.label))<table-position>])}#f]
+    c
+    parbreak()
+  }
+  let place-tables(c)=context {
+    let chunks=if has("tables") {paragraphs(slot("tables"),art:true).enumerate().map(((i,c))=>table-chunk(i,c))} else {()}
+    let labels=query(<table-position>).map(m=>m.value)
+    let used=()
+    for paragraph in paragraphs(c) {
+      paragraph
+      parbreak()
+      let next=references(paragraph).map(t=>labels.filter(m=>m.last()==t).map(m=>m.first()).dedup().filter(i=>labels.filter(m=>m.last()==t).map(m=>m.first()).dedup().len()==1)).flatten().dedup().filter(i=>i not in used)
+      for i in next {chunks.at(i)}
+      used+=next
+    }
+    for (i,chunk) in chunks.enumerate().filter(((i,c))=>i not in used) {chunk}
   }
   if mode == "figures-file" {
     part("figures", "Figures")
@@ -127,7 +175,18 @@
     part("tables", "Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
-    print-supplement()
+    if has("appendix") { print-supplement() }
+    else {
+      part("introduction", "Introduction")
+      part("methods", "Methods")
+      part("results", "Results")
+      if has("body") { slot("body"); parbreak() }
+      part("discussion", "Discussion")
+      part("tables", "Tables")
+      part("figure-legends", "Figure legends")
+      part("figures", "Figures")
+    }
+    print-references()
   } else if mode == "title-page" {
     print-title()
   } else {
@@ -137,25 +196,25 @@
     part("what-is-already-known-on-this-topic", "What is already known on this topic")
     part("what-this-study-adds", "What this study adds")
     part("how-this-study-might-affect-research-practice-or-policy", "How this study might affect research, practice or policy")
+    place-tables({
     part("introduction", "Introduction")
     part("methods", "Methods")
     part("results", "Results")
     if has("body") { slot("body"); parbreak() }
     part("discussion", "Discussion")
+    })
     part("acknowledgements", "Acknowledgements", allow: named)
     part("author-contributions", "Author contributions", allow: named)
     part("funding", "Funding", allow: named)
-    part("competing-interests", "Competing interests", allow: named)
+    part("competing-interests", "Competing interests")
     part("ethics-approval", "Ethics approval")
     part("patient-consent-for-publication", "Patient consent for publication")
     part("data-availability", "Data availability")
-    if has("bibliography") {
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-    }
-    part("tables", "Tables", fresh: false)
+    print-references(fresh: false)
     part("figure-legends", "Figure legends", fresh: false)
     part("figures", if is-main and false { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: false)
-    if not is-main { print-supplement() }
+    if not is-main { print-supplement() } else if has("appendix") {
+      oni-export-notice("Appendix material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")
+    }
   }
 }

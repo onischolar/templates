@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let oni-export-notice(en, zh, tw) = {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    text(style:"italic", if lang in ("zh-TW","zh-HK","zh-Hant") { tw } else if code=="zh" { zh } else { en })
+  }
   show: oni-academic-defaults
   show: oni-figures
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
@@ -57,4 +62,8 @@
     sec("budget","Justification of Budget")
     refs("References")
   }
+  if mode=="plan" and has(s("response")) {block(width:100%,oni-export-notice("Response to prior review: Select “Reply to previous review” to export it.","前次评审回复：请选择“前次评审回复”导出。","前次審查回覆：請選擇「前次審查回覆」匯出。"))}
+
+  if mode=="plan" and has(s("budget")) {block(width:100%,oni-export-notice("Budget justification: Select “Budget justification” to export it.","预算说明：请选择“预算说明”导出。","預算說明：請選擇「預算說明」匯出。"))}
+
 }

@@ -11,7 +11,7 @@
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "ieee",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/cvf-conference-paper/references.csl",
   "reference": {
     "label": "CVPR 2027 official author kit and guidelines",
     "url": "https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines"
@@ -24,16 +24,41 @@
         "en": "Conference"
       },
       "default": "cvpr-2027",
-      "description": "Venue: cvpr-2027, wacv-2027 or iccv-2025"
+      "description": "Choose the conference; for other editions enter the conference year below.",
+      "options": [
+        "cvpr-2027",
+        "wacv-2027",
+        "iccv-2025",
+        "3dv"
+      ],
+      "optionLabels": {
+        "cvpr-2027": {
+          "en": "CVPR",
+          "zh": "CVPR"
+        },
+        "wacv-2027": {
+          "en": "WACV",
+          "zh": "WACV"
+        },
+        "iccv-2025": {
+          "en": "ICCV",
+          "zh": "ICCV"
+        },
+        "3dv": {
+          "en": "3DV",
+          "zh": "3DV 三维视觉"
+        }
+      },
+      "setup": true
     },
     "paper_id": {
       "type": "string",
       "label": {
         "zh": "稿号",
-        "en": "Paper ID (WACV / ICCV only)"
+        "en": "Paper ID"
       },
       "default": "",
-      "description": "Enter Paper ID (WACV / ICCV only)."
+      "description": "Assigned review number for WACV, ICCV or 3DV, e.g. 123."
     },
     "wacv_track": {
       "type": "string",
@@ -61,6 +86,14 @@
         "en": "One-page anonymous author response"
       },
       "default": false
+    },
+    "cvf_year": {
+      "type": "string",
+      "label": {
+        "en": "Conference year",
+        "zh": "会议年份"
+      },
+      "description": "Review-copy year, e.g. 2027. For 3DV, enter the current edition year."
     }
   }
 }

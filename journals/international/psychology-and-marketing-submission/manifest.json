@@ -1,0 +1,111 @@
+{
+  "id": "psychology-and-marketing-submission",
+  "name": {
+    "zh": "心理学与市场营销投稿稿",
+    "en": "Psychology & Marketing Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Psychology & Marketing 的匿名研究论文投稿、独立题名页及补充材料。",
+    "en": "For Psychology & Marketing anonymous research submissions, separate title page and supporting information."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/psychology-and-marketing-submission/psychology-and-marketing.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Psychology & Marketing Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15206793/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        }
+      },
+      "description": {
+        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
+        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Running title of fewer than 40 characters."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "present-address",
+    "anonymous-data-availability",
+    "anonymous-acknowledgements"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "present-address"
+    ]
+  },
+  "class": "article"
+}

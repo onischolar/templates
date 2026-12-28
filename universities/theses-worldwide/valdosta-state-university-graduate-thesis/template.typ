@@ -39,7 +39,8 @@
   let front-slot(k,title,outlined:true) = if has(at(k)) {front-heading(title,at(k),outlined:outlined)}
   let cover-title = upper(meta.title)
   let folio(n) = context align.with(center)(counter(page).display(n))
-  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()})
+  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()},keywords:keys)
+  let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
   show: oni-academic-defaults
   set page(paper:"us-letter",margin:1in,header:none,footer:none)
   set text(font:("Times New Roman",)+latin-serif,size:sz,top-edge:sz,bottom-edge:0pt,lang:meta.lang_code)
@@ -72,7 +73,7 @@
     pagebreak(weak:true)
     set page(numbering:"i",footer:folio("i"),footer-descent:36pt-sz)
     counter(page).update(1)
-    if has(abs){front-heading([ABSTRACT],{set par(first-line-indent:0pt,leading:lead,spacing:lead);abs})}
+    if has(abs){front-heading([ABSTRACT],{set par(first-line-indent:0pt,leading:lead,spacing:lead);abs;keyword-note})}
     front-heading([TABLE OF CONTENTS],{
       set par(first-line-indent:0pt,leading:single,spacing:single)
       show outline.entry:e=>block(width:100%,above:if e.level==1 {lead} else {single},below:0pt,sticky:e.level==1,link(e.element.location(),e.indented(
@@ -144,6 +145,7 @@
       }
       if chunk.len()>0 {oni-run-in-headings(chunk.join())}
     }
+    if not has(abs) {keyword-note}
     if has(at("bibliography")) {
       front-heading("REFERENCES",{
         set par(first-line-indent:0pt,leading:single,spacing:lead)
@@ -162,5 +164,5 @@
       if not app.any(is-top) {heading(level:1,[Supplementary Material])}
       for node in app {if is-top(node) {pagebreak(weak:true) };node}
     }
-  }
+  } else {keyword-note}
 }

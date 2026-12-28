@@ -1,0 +1,154 @@
+{
+  "id": "economic-record-submission",
+  "name": {
+    "zh": "经济学纪事投稿稿",
+    "en": "Economic Record Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Economic Record》的匿名投稿稿、独立题名页、图表和补充材料。",
+    "en": "For Economic Record manuscripts, with anonymous review, a named title page, separate artwork and supporting information."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "harvard-cite-them-right",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Economic Record Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14754932/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "manuscript-separated",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "manuscript-separated": {
+          "zh": "主稿（图表另交）",
+          "en": "Main manuscript (separate artwork)"
+        },
+        "review-copy": {
+          "zh": "完整核对稿（非投稿）",
+          "en": "Complete checking copy (not for submission)"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL codes"
+      },
+      "description": "JEL classification codes, principal code first. Example: D12, C91, G41."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review",
+        "book-review"
+      ],
+      "default": "research",
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Original research (structured abstract)"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review (unstructured abstract)"
+        },
+        "book-review": {
+          "zh": "书评",
+          "en": "Book review (no abstract)"
+        }
+      },
+      "description": "Original research: structured abstract; review: unstructured abstract; book review: no abstract.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "permitted-material",
+    "ai-declaration",
+    "cover-letter",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "permitted-material",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

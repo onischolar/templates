@@ -1,0 +1,193 @@
+{
+  "id": "xmu-graduate-thesis",
+  "name": {
+    "zh": "厦门大学硕士、博士学位论文",
+    "en": "Xiamen University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于厦门大学研究生院通用硕士、博士学位论文格式。OniScholar 社区模板。",
+    "en": "For master's and doctoral theses using Xiamen University's general graduate format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "厦门大学研究生学位论文规范（厦大研字〔2005〕28号，研究生院2025年6月更新）",
+    "url": "https://gs.xmu.edu.cn/info/1631/53641.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master's"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科类别",
+        "en": "Discipline"
+      },
+      "default": "stem",
+      "options": [
+        "stem",
+        "humanities"
+      ],
+      "optionLabels": {
+        "stem": {
+          "zh": "理工医科",
+          "en": "STEM and medicine"
+        },
+        "humanities": {
+          "zh": "人文社科",
+          "en": "Humanities and social sciences"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true,
+      "description": "导师姓名及职称。"
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "setup": true,
+      "description": "如 2026年4月。"
+    },
+    "defended": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      }
+    },
+    "conferred": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Conferral date"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期",
+        "en": "Cover date"
+      },
+      "setup": true
+    },
+    "project": {
+      "type": "string",
+      "label": {
+        "zh": "课题组",
+        "en": "Research project"
+      },
+      "description": "原创性声明使用的课题或课题组名称；无可不填。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "经费资助",
+        "en": "Funding"
+      }
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "实验室",
+        "en": "Laboratory"
+      }
+    },
+    "secret_until": {
+      "type": "string",
+      "label": {
+        "zh": "解密日期",
+        "en": "Declassification date"
+      },
+      "description": "经学校保密委员会认定为涉密学位论文时填写；否则留空。"
+    },
+    "headings_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文目录译名",
+        "en": "English contents titles"
+      },
+      "description": "依正文标题顺序逐行填写英文标题，不含编号。"
+    },
+    "print_duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "双面打印",
+        "en": "Duplex print"
+      },
+      "default": false
+    },
+    "colored_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "显示封面底色",
+        "en": "Colored cover"
+      },
+      "default": false,
+      "description": "打印在指定颜色封面纸上时关闭；电子预览可显示按学位类别对应底色。"
+    }
+  }
+}

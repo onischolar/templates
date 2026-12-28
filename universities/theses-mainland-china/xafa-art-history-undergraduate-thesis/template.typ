@@ -44,13 +44,13 @@
     v(22pt)
     if has("abstract"){
       ha("[摘要]"); s("abstract")
-      if kw("keywords")!=""{[ #ha("[关键词]")#h(4pt)#kw("keywords") ]}
+      if kw("keywords")!=""{parbreak();[ #ha("[关键词]")#h(4pt)#kw("keywords") ]}
     }
     if has("abstract-en"){
       set text(font:latin-serif,lang:"en")
       v(12pt)
       en("〔Abstract〕"); s("abstract-en")
-      if kw("keywords_en")!=""{[ #en("〔Keywords〕")#h(4pt)#kw("keywords_en") ]}
+      if kw("keywords_en")!=""{parbreak();[ #en("〔Keywords〕")#h(4pt)#kw("keywords_en") ]}
     }
     pagebreak(weak:true)
   }

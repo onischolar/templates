@@ -152,6 +152,7 @@
       ns.slice(first + 1).join()
     } else { heading(level: 1)[Anhang]; a }
   }
+  if not doctoral and named and (has("publications") or has("biography") or has("declaration")){block(width:100%,above:6pt,below:6pt,[Publikationsverzeichnis, Lebenslauf und diese eidesstattliche Erklärung gehören zur Dissertation. Wählen Sie bei Bedarf die Promotionsfassung; für Bachelor- und Masterarbeiten gelten die jeweiligen Abgabeerklärungen.])}
   if doctoral and named and has("publications") { part([Publikationsverzeichnis], s("publications")) }
   if doctoral and named and has("biography") { part([Lebenslauf], s("biography")) }
   if doctoral and named {

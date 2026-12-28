@@ -1,0 +1,110 @@
+{
+  "id": "security-dialogue-submission",
+  "name": {
+    "zh": "Security Dialogue 投稿稿",
+    "en": "Security Dialogue Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Security Dialogue》的研究论文、投稿信息、匿名审阅稿及独立补充材料。",
+    "en": "For Security Dialogue submissions, with anonymous manuscript, submission information, supplementary material and named checking copy."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Security Dialogue Author Guidelines (OUP, 2026) and PRIO Submissions",
+    "url": "https://academic.oup.com/sd/pages/author-guidelines"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The anonymous review switch controls names. Abstract 150–200 words (OUP max 250). Choose main, details, supplement or checking copy.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "details",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "details": {
+          "zh": "投稿信息",
+          "en": "Submission information"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "核对稿",
+          "en": "Checking copy"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double spacing for the reading copy.",
+      "setup": true,
+      "default": "one-half",
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "interviews",
+    "appendix",
+    "supplementary",
+    "biography",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "ethics-statement"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "biography",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "ethics-statement",
+      "data-availability"
+    ]
+  },
+  "class": "article"
+}

@@ -1,0 +1,146 @@
+{
+  "id": "journal-of-endodontics-original-research-submission",
+  "name": {
+    "zh": "牙髓病学杂志原创研究论文投稿",
+    "en": "Journal of Endodontics Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于《Journal of Endodontics》临床及基础研究论文。250词结构化摘要、括号编号引文、独立补材及投稿信。",
+    "en": "Original clinical and basic research submissions to Journal of Endodontics. Structured 250-word abstract, parenthetical numeric citations, separate supporting material and cover letter."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-endodontics-original-research-submission/citation.csl",
+  "reference": {
+    "label": "AAE Guidelines for Publishing Papers in the JOE",
+    "url": "https://www.aae.org/specialty/publications-research/journal-of-endodontics/joe-authors/guidelines-publishing-papers-joe/"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "主稿、完整预览、投稿信或独立补材；独立自动书目请另建补材稿。",
+        "en": "Main manuscript, full preview, cover letter or supplementary material. Create a new supplement manuscript for independent references."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "cover-letter",
+        "supplement",
+        "figures-file"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figures-file": {
+          "zh": "图件稿",
+          "en": "Figures file"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者邮寄地址。",
+        "en": "Postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册编号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验注册平台、编号和日期。",
+        "en": "Clinical trial registry, identifier and date."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "ai-disclosure",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "author-contributions",
+    "credit"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "conflict-of-interest",
+      "cover-letter",
+      "author-contributions",
+      "credit",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "ethics"
+    ]
+  }
+}

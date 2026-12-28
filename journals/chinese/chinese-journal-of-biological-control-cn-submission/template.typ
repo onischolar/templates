@@ -156,7 +156,48 @@
   show heading.where(level:3):it=>context h(-21pt) + text(font:zh-fangsong,[#numbering(it.numbering,..counter(heading).at(it.location()))#h(.6em)#it.body]) + h(2em)
   oni-run-in-headings(body,levels:(3,))
   if ok(g("ethics")){row([#strong[伦理说明：]#g("ethics")],at:left)}
-  if ok(sl("appendix")){heading(numbering:none)[附录];oni-run-in-headings(sl("appendix"),levels:(3,))}
+  if ok(sl("appendix")){
+    let appendix-content = sl("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        oni-run-in-headings(appendix-content,levels:(3,))
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   if not blind and ok(sl("acknowledgements")){row([#strong[致谢：]#sl("acknowledgements")],at:left,above:8pt)}
   if slots.bib_entries.len()>0 or sl("bibliography") not in (none,[],[ ]){
     block(width:100%,sticky:true,above:15.6pt,below:5.1pt,align(center,text(font:hei,size:10.5pt)[参 考 文 献]))

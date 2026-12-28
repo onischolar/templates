@@ -1,0 +1,62 @@
+{
+  "id": "asee-annual-conference-paper",
+  "name": {
+    "zh": "美国工程教育学会 ASEE 年会论文",
+    "en": "ASEE Annual Conference & Exposition Paper"
+  },
+  "description": {
+    "zh": "适用于美国工程教育学会年会初审及正式投稿论文，另可导出 NEMO 投稿信息。",
+    "en": "For ASEE Annual Conference draft and final papers, with a separate NEMO submission-information output."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "ASEE 2027 Author’s Kit",
+    "url": "https://aseecmsprod.azureedge.net/aseecmsprod/asee/media/2027-author-s-kit/2027-author-s-kit.pdf"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Output"
+      },
+      "default": "paper",
+      "options": [
+        "paper",
+        "metadata"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "投稿论文",
+          "en": "Submission paper"
+        },
+        "metadata": {
+          "zh": "投稿信息",
+          "en": "Submission information"
+        }
+      },
+      "description": "The paper omits author identities and biographies; export NEMO information separately.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "author-bio"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "author-bio"
+    ]
+  }
+}

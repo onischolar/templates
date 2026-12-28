@@ -67,7 +67,11 @@
     local("limitations")
   }
   if not blind and local("acknowledgements") not in (none,[]){
-    heading(numbering:none,level:3,[Acknowledgments])
+    {
+      show heading.where(level:1):set text(size:10pt)
+      show heading.where(level:1):set block(above:8pt,below:4pt)
+      heading(numbering:none,level:1,[Acknowledgments])
+    }
     local("acknowledgements")
   }
   if local("bibliography") not in (none,[]){
@@ -76,7 +80,7 @@
   }
   if local("appendix") not in (none,[]){
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendix])
     local("appendix")
   }
 }

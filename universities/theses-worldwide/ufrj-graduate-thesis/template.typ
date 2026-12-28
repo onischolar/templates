@@ -214,10 +214,15 @@
   context if query(heading.where(outlined: true)).len() > 0 {
     page-title([SUMÁRIO])
     set par(first-line-indent: 0pt, justify: false)
+    let numbered = query(heading.where(outlined: true)).filter(h => h.numbering != none and not (h.depth == 1 and h.supplement in ([APÊNDICE], [ANEXO])))
+    let widths = numbered.map(h => measure(styl(h, numbering(h.numbering, ..counter(heading).at(h.location())))).width)
+    let prefix-width = if widths.len() > 0 { calc.max(..widths) } else { 0pt }
     show outline.entry: e => {
       let h = e.element
-      let pref = if h.depth == 1 and h.supplement in ([APÊNDICE], [ANEXO]) { [#h.supplement #e.prefix() –] } else { e.prefix() }
-      link(h.location(), e.indented(pref, [#styl(h, e.body()) #box(width: 1fr, e.fill) #e.page()]))
+      let appendix = h.depth == 1 and h.supplement in ([APÊNDICE], [ANEXO])
+      let prefix = if h.numbering != none and not appendix { styl(h, e.prefix()) } else { [] }
+      let title = if appendix { styl(h, [#upper(h.supplement) #e.prefix() – #e.body()]) } else { styl(h, e.body()) }
+      link(h.location(), grid(columns: (prefix-width, 1fr), column-gutter: 3pt, align: left + top, prefix, [#title #box(width: 1fr, e.fill) #e.page()]))
     }
     outline(title: none, depth: 5, indent: 0pt)
     next()

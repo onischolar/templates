@@ -194,7 +194,8 @@
         if appendix{
           let prefix=if idx==first{items.slice(0,idx)}else{()}
           if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-          let h=heading([附录#if items.filter(root).len()>1{[ #n]}　#x.body],numbering:none)
+          counter(heading).update(n - 1)
+          let h=if x.body==[]{heading([附录 #numbering("A",n)],numbering:none)}else{heading(x.body,numbering:k=>[附录 #numbering("A",k)],supplement:[节])}
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))

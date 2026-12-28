@@ -1,0 +1,176 @@
+{
+  "id": "universiti-kebangsaan-malaysia-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ms-MY",
+  "citationStyle": "universiti-kebangsaan-malaysia",
+  "name": {
+    "zh": "马来西亚国立大学硕博士学位论文（Gaya UKM）",
+    "en": "Universiti Kebangsaan Malaysia Master’s and Doctoral Thesis (Gaya UKM)"
+  },
+  "description": {
+    "zh": "适用于马来西亚国立大学英语与马来语硕士、博士学位论文（Gaya UKM）。OniScholar 社区模板。",
+    "en": "For English and Malay master’s and doctoral theses at Universiti Kebangsaan Malaysia using Gaya UKM. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Panduan Penulisan Tesis Gaya UKM, Cetakan Ketiga (2015)",
+    "url": "https://www.ukm.my/angkasa/wp-content/uploads/2016/01/Penulisan-tesis-gaya-UKM-2015.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree level.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Full name of the degree, e.g. Sarjana Sains (Master of Science).",
+      "setup": true
+    },
+    "award_mode": {
+      "type": "string",
+      "label": {
+        "zh": "完成方式",
+        "en": "Fulfilment"
+      },
+      "description": "Select full or partial fulfilment.",
+      "setup": true,
+      "default": "full",
+      "options": [
+        "full",
+        "partial"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全部满足",
+          "en": "Full fulfilment"
+        },
+        "partial": {
+          "zh": "部分满足",
+          "en": "Partial fulfilment"
+        }
+      }
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official faculty, institute or centre name.",
+      "setup": true
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校区",
+        "en": "Campus"
+      },
+      "description": "Campus where the candidate is registered.",
+      "setup": true,
+      "default": "Bangi",
+      "options": [
+        "Bangi",
+        "Kuala Lumpur"
+      ]
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Year of final thesis submission.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Date of the declaration."
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Registration number on the declaration."
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Malay title for the second title page of English theses, or English title for the translated abstract of Malay theses."
+    },
+    "programme_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语学位名称",
+        "en": "Malay degree title"
+      },
+      "description": "Full degree title in Malay for the translated title page of English theses."
+    },
+    "faculty_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语学院名称",
+        "en": "Malay faculty name"
+      },
+      "description": "Malay faculty or institute name for the translated title page."
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": "Keywords in the other abstract’s language."
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "acknowledgements",
+    "abstract",
+    "abstract-ms",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "nomenclature",
+    "glossary",
+    "cases",
+    "statutes",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "iciap-conference-paper",
+  "name": {
+    "zh": "ICIAP 国际图像分析与处理会议论文",
+    "en": "International Conference on Image Analysis and Processing (ICIAP) Paper"
+  },
+  "description": {
+    "zh": "适用于 ICIAP 图像分析与处理会议匿名审稿及具名终稿。",
+    "en": "For anonymized review and camera-ready papers at ICIAP."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/iciap-conference-paper/references.csl",
+  "reference": {
+    "label": "ICIAP 2027 official Author Kit and example manuscript",
+    "url": "https://iciap2027.unimore.it/author-kit.html"
+  },
+  "params": {
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Short running title"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者短名",
+        "en": "Short author names"
+      }
+    },
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "combined",
+        "supplement"
+      ],
+      "default": "main",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "combined": {
+          "zh": "完整核对稿",
+          "en": "Combined checking copy"
+        },
+        "supplement": {
+          "zh": "独立材料留档",
+          "en": "Separate material for records"
+        }
+      },
+      "description": "ICIAP does not accept supplementary material. Combined and separate copies are for authors’ records only. Use the review switch."
+    },
+    "paper_stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Paper stage"
+      },
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名审稿",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "具名终稿",
+          "en": "Camera-ready paper"
+        }
+      },
+      "description": "Select review or final. Final LNCS papers require a Disclosure of Interests statement."
+    },
+    "event_year": {
+      "type": "string",
+      "label": {
+        "zh": "会议年份",
+        "en": "Conference year"
+      },
+      "description": "Name of the current review version, e.g. 2027."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-use",
+    "acknowledgements",
+    "competing-interests",
+    "appendix",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.18.4"
+}

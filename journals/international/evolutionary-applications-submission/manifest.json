@@ -1,0 +1,118 @@
+{
+  "id": "evolutionary-applications-submission",
+  "name": {
+    "zh": "《进化应用》投稿稿",
+    "en": "Evolutionary Applications Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于进化应用研究论文投稿，含主稿及相关独立材料。",
+    "en": "Research manuscript submission for Evolutionary Applications, with separate document outputs where required."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Evolutionary Applications — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17524571/homepage/forauthors.html"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "独立支持材料"
+        },
+        "title": {
+          "en": "Named title page",
+          "zh": "具名标题页"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Short title under 70 characters."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Continuous review line numbers; turn off for accessible proofreading.",
+      "default": true
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "en": "Anonymous data statement",
+        "zh": "匿名数据声明"
+      },
+      "description": "Non-identifying data archive statement, e.g. Data will be made publicly available upon acceptance."
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "correspondence",
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement"
+    ]
+  },
+  "slotOrder": [
+    "correspondence",
+    "present-addresses",
+    "acknowledgements",
+    "funding",
+    "abstract",
+    "body",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ethics-statement",
+    "ai-declaration",
+    "appendix",
+    "supporting-note",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "supplementary"
+  ],
+  "requires": "0.18.4"
+}

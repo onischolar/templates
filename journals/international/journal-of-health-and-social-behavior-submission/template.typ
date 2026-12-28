@@ -1,13 +1,19 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
   let g(k,d:"") = meta.at(k,default:d)
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover","biography")
+  let named = not meta.is_blind and mode in ("title","review-copy","cover","biography","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -96,15 +102,15 @@
       [#metadata((index:i,body:it.body))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
     }
   }
-  let endnotes() = context {
+  let endnotes(include-manual:true) = context {
     let entries = query(<submission-endnote>).map(e => e.value)
-    if entries.len()>0 or available("notes") {
-      pagebreak(weak:true)
+    if entries.len()>0 or (include-manual and available("notes")) {
+      if include-manual {pagebreak(weak:true)}
       heading(numbering:none)[NOTES]
       for e in entries {
         block(width:100%,[#metadata(none)#label("submission-endnote-"+str(e.index))#super(str(e.index)) #e.body])
       }
-      if available("notes") {s("notes")}
+      if include-manual and available("notes") {s("notes")}
     }
   }
 
@@ -112,7 +118,7 @@
   let dest(k,n) = label("submission-display-"+(if k==table{"table"}else{"image"})+"-"+str(n))
   show ref: r => context {
     let f = r.element
-    if f!=none and f.func()==figure and f.kind in (image,table) and query(<submission-deferred>).any(x => x.value.origin==f.location()) {
+    if f!=none and f.func()==figure and f.kind in (image,table) and query(<submission-deferred>).any(x => x.value.at("origin",default:none)==f.location()) {
       let name = if r.supplement==auto { f.supplement } else {r.supplement}
       link(dest(f.kind,fnum(f)),[#if name!=none{[#name ]}#numbering(f.numbering,fnum(f))])
     } else {r}
@@ -129,13 +135,15 @@
     let p = oni-parts(f)
     if p==none { return f }
     let n=fnum(f)
-    pdf.artifact([#metadata((origin:f.location(),kind:f.kind,n:n,lab:numbering(f.numbering,n),body:p.body,title:p.title,translated:p.translated,note:p.note,supplement:f.supplement,alt:alt-list(p.body)))<submission-deferred>])
+    pdf.artifact([#metadata((origin:f.location(),kind:f.kind,n:n,lab:numbering(f.numbering,n),body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes,supplement:f.supplement,alt:alt-list(p.body)))<submission-deferred>])
+    block(width:100%,above:6pt,below:6pt,align(center,[#f.supplement #numbering(f.numbering,n) about here]))
   }
+  let mark-table(t)=pdf.artifact([#metadata((kind:table,n:none,lab:none,body:t,title:none,translated:none,note:none,footnotes:none,supplement:[Table],alt:()))<submission-deferred> #block(width:100%,above:6pt,below:6pt,align(center,[Uncaptioned table about here]))])
   let deferred(k) = context {
     for item in query(<submission-deferred>).map(x=>x.value).filter(x => x.kind==k) {
       pagebreak(weak:true)
       set par(first-line-indent:0pt)
-      [#metadata(none)#dest(k,item.n)]
+      if item.n!=none{[#metadata(none)#dest(k,item.n)]}
       let caption() = {
         if item.title!=none {
           block(width:100%,above:0pt,below:8pt,sticky:k==table,strong([#item.supplement #item.lab]))
@@ -150,6 +158,7 @@
       if k==image {v(8pt); caption()}
       if item.translated!=none {block(above:6pt,item.translated)}
       if item.note!=none {block(above:5pt,item.note)}
+      if item.footnotes!=none{item.footnotes}
     }
   }
 
@@ -174,6 +183,7 @@
     {
       show figure.where(kind:image): mark
       show figure.where(kind:table): mark
+      show table: mark-table
       show heading.where(level:1): it=>if intro and it.body in ([Introduction],[INTRODUCTION]) {first-title()}else{it}
       flow(s("body"),levels:())
     }
@@ -184,7 +194,11 @@
     deferred(table)
     deferred(image)
     appendix()
-    if mode=="review-copy" {section("Supplementary material","supplement")}
+    if mode=="review-copy" {section("Supplementary material","supplement")} else if s("supplement") not in (none, [], [ ]) {
+      block(width:100%,above:4pt,below:4pt,oni-export-notice("Supplementary material: Submit this separately. Select “Supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补材”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。"))
+    }
 
   }
+  if mode not in ("manuscript","review-copy") {endnotes(include-manual:false)}
+  if mode=="supplement" and (available("supplement") or available("appendix")){refs()}
 }

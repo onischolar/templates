@@ -5,11 +5,11 @@
   let get(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",(),[])
   let part=get("document_part",d:"preview")
-  let blind=get("is_blind")==true or part=="main"
+  let blind=meta.is_blind
   let au=if blind{()}else{get("authors",d:())}
   let names=au.map(a=>if has(a.at("name_en",default:"")){a.name_en}else{a.name})
   let own(a)=a.at("affiliation_list",default:()).filter(u=>has(u.name)).dedup(key:u=>u.name)
-  let has-cover=not blind and au.len()>0 and part!="main"
+  let has-cover=not blind and (au.len()>0 or part=="title-page" or has(slots.at("acknowledgements",default:none)) or has(get("funding_statement")))
   let abs=slots.at("abstract",default:none)
   let keys=get("keywords_list",d:()).sorted()
   let jel=get("jel_classification")
@@ -18,8 +18,6 @@
   let lead=15.6pt
   let band(s)=block(width:100%,above:9pt,below:lead,sticky:true,strong(s))
   let href(u,s)=link(u,s.replace(regex("[@._/+:-]"),m=>m.text+str(sym.zws)))
-    set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
-    show footnote.entry: e=>{}
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:30mm,header:none,footer:none)
   set text(font:latin-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"en")
@@ -60,10 +58,21 @@
       if has(note){note;parbreak()}
     }
     if has(get("conflict_statement")){band("Disclosure Statement");get("conflict_statement");parbreak()}
-    if part=="preview"{pagebreak(weak:true)}
+    if part in ("preview","main"){pagebreak(weak:true)}
   }
   if part=="title-page" and not has-cover{title();abstract-data()}
   if part!="title-page"{
+    let comments=counter("author-comments")
+    set footnote(numbering:"1")
+    set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
+    show footnote.entry: e=>{}
+    show footnote:n=>context{
+      comments.step()
+      context{
+        let i=comments.get().first()
+        [#metadata((index:i, body:n.body)) <cwe-comment>#link(label("cwe-note-"+str(i)),super(str(i)))]
+      }
+    }
     title()
     abstract-data()
     set heading(numbering:none)
@@ -76,16 +85,7 @@
     show figure.caption:c=>block(sticky:c.kind == table,width:100%,strong([#if c.numbering!=none{[#c.supplement #c.counter.display(c.numbering). ]}#c.body]))
     set table(stroke:(x:none,y:.45pt),inset:(x:5pt,y:3pt))
     set math.equation(numbering:"(1)",number-align:right)
-    let comments=counter("author-comments")
-    set footnote(numbering:"1")
     {
-    show footnote:n=>context{
-      comments.step()
-      context{
-        let i=comments.get().first()
-        [#metadata((index:i, body:n.body)) <cwe-comment>#link(label("cwe-note-"+str(i)),super(str(i)))]
-      }
-    }
     set par(first-line-indent:(amount:18pt,all:true))
     show heading:set par(first-line-indent:0pt)
     show figure.caption:set par(first-line-indent:0pt)

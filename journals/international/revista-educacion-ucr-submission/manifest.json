@@ -1,0 +1,72 @@
+{
+  "id": "revista-educacion-ucr-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Educación (Universidad de Costa Rica) Research Article",
+    "zh": "哥斯达黎加大学《教育杂志》研究论文投稿"
+  },
+  "description": {
+    "en": "Research and review article manuscripts for Revista Educación of the University of Costa Rica, with bilingual abstracts and separate CV and originality statement exports.",
+    "zh": "适用于哥斯达黎加大学《教育杂志》研究论文和综述投稿，支持双语摘要、简历和原创声明独立导出。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-educacion-ucr-submission/citation.csl",
+  "reference": {
+    "label": "Revista Educación – Guía para la presentación de artículos y plantilla 2026",
+    "url": "https://revistas.ucr.ac.cr/index.php/reducacion/about/submissions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "cv",
+        "originality",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscrito",
+          "zh": "投稿稿"
+        },
+        "complete": {
+          "en": "Documento completo",
+          "zh": "完整稿"
+        },
+        "cv": {
+          "en": "Currículum vitae",
+          "zh": "作者简历"
+        },
+        "originality": {
+          "en": "Declaración jurada",
+          "zh": "原创声明"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-bio",
+    "originality"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-bio",
+      "originality"
+    ]
+  }
+}

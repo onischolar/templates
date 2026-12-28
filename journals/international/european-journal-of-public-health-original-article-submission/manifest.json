@@ -1,0 +1,129 @@
+{
+  "id": "european-journal-of-public-health-original-article-submission",
+  "name": {
+    "zh": "《欧洲公共卫生杂志》原创研究投稿稿",
+    "en": "European Journal of Public Health Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于欧洲公共卫生协会 European Journal of Public Health 的原创研究投稿稿。",
+    "en": "Original research submission manuscript for European Journal of Public Health (European Public Health Association)."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-public-health-original-article-submission/citation.csl",
+  "reference": {
+    "label": "European Journal of Public Health Author Guidelines",
+    "url": "https://academic.oup.com/eurpub/pages/author-guidelines"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "按投稿须知分件导出；独立文献编号另建补材稿。",
+        "en": "Export submission parts separately. Create a separate supplement manuscript for independent reference numbering."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "cover-letter",
+        "figures-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正式主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-trial-registration",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "funding",
+    "data-availability",
+    "ethics",
+    "consent",
+    "ai-disclosure",
+    "key-messages",
+    "disclaimers",
+    "correspondence",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "cover-letter",
+      "disclaimers",
+      "competing-interests"
+    ]
+  }
+}

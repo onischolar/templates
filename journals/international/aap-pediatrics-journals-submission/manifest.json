@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "american-medical-association",
   "reference": {
-    "label": "Pediatrics – official author instructions (accessed 2026-12-27)",
+    "label": "Pediatrics – official author instructions",
     "url": "https://publications.aap.org/pediatrics/pages/author-instructions"
   },
   "params": {
@@ -63,7 +63,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Text manuscript includes numbered figure legends; upload original figure files separately. Full review copy retains images.",
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
       "setup": true,
       "options": [
         "manuscript",
@@ -72,8 +75,8 @@
       ],
       "optionLabels": {
         "manuscript": {
-          "en": "Main manuscript (anonymous; upload title and figures separately)",
-          "zh": "匿名正文（题名页及图另附）"
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         },
         "review-copy": {
           "en": "Complete review copy (includes figures)",
@@ -95,6 +98,30 @@
       "description": "Number manuscript lines for editorial review.",
       "default": true,
       "setup": true
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -130,6 +157,10 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "ethics",
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

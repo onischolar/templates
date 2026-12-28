@@ -1,6 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
-  let other-style = meta.at("style", default: none) not in (none, "", "chicago-notes-bibliography")
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89.csl")
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
@@ -28,11 +28,11 @@
     align(center,text(font:face,weight:"bold",size:size,top-edge:size,bottom-edge:0pt,v)))
  }
  set page(width:612.28pt,height:824.88pt,margin:(x:75.1pt,top:106.2pt,bottom:76.8pt),
-   header:counter(footnote).update(0),footer:none,numbering:none)
+   header:none,footer:none,numbering:none)
  set document(title:meta.title,author:a.map(x=>x.name))
  set text(font:(latin-serif,zh-serif).flatten(),lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
  set par(leading:5.25pt,spacing:5.25pt,first-line-indent:(amount:2em,all:true),justify:true)
- set footnote(numbering:"①")
+ set footnote(numbering: page-footnotes("(1)"))
  set footnote.entry(separator:line(length:27%,stroke:.45pt),clearance:7pt,gap:3pt,indent:16pt)
  show footnote.entry:set text(font:(latin-serif,zh-serif).flatten(),size:8pt,top-edge:8pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
@@ -79,7 +79,6 @@
   align(center,block(width:100%,sticky:true,above:36pt,below:32.5pt,
     text(font:zh-kai,size:14pt,top-edge:14pt,bottom-edge:0pt,
      [#people#footnote(numbering:n=>[],note)])))
-  counter(footnote).update(0)
  }
  if ok(s("abstract")) or meta.keywords_list.len()>0{
   block(width:100%,inset:(x:22.7pt),below:15.75pt)[
@@ -89,10 +88,59 @@
   ]
  }
  slots.body
- if ok(s("appendix")){heading(numbering:none)[附录];s("appendix")}
-  if other-style and slots.bib_entries.len() > 0 {
+ if ok(s("appendix")){{
+      let ap-content=s("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
+  let manual-bib=slots.at("bib_manual",default:none)
+  if other-style and (manual-bib not in (none,[],[ ],"") or slots.bib_entries.len()>0) {
     parbreak()
-    slots.bibliography
+    slots.at("bibliography",default:none)
+  } else if not other-style and manual-bib not in (none,[],[ ],"") {
+    let lang=meta.at("lang",default:"zh-CN")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant"){[本刊採隨文註釋，不列文末參考文獻表。手錄書目仍保留於原稿，請將相關條目移入相應註釋。]}
+      else if meta.at("lang_code",default:"zh")=="zh"{[本刊采用随文注释，不列文末参考文献表。手录书目仍保留在原稿，请将相关条目移入相应注释。]}
+      else{[This journal uses notes rather than an end-of-text reference list. Your manually entered references remain in the manuscript; move the relevant entries into the corresponding notes before submission.]}
+    block(width:100%,above:5pt,below:5pt,text(notice))
   }
  {
   set text(font:latin-serif,lang:"en")

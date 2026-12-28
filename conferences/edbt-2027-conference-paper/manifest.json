@@ -1,0 +1,106 @@
+{
+  "id": "edbt-2027-conference-paper",
+  "name": {
+    "zh": "EDBT 2027 国际数据库技术扩展会议论文",
+    "en": "EDBT 2027 Conference Paper"
+  },
+  "description": {
+    "zh": "适用于 International Conference on Extending Database Technology（EDBT 2027）研究论文的具名评审稿、会议出版终稿。",
+    "en": "For named submissions and final papers of the International Conference on Extending Database Technology (EDBT 2027)."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/edbt-2027-conference-paper/references.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "url": "https://edbticdt2027.github.io/contents/EDBT_CFP.html",
+    "label": "EDBT 2027 Research Papers Call for Papers"
+  },
+  "params": {
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件用途",
+        "en": "Document mode"
+      },
+      "description": "Research papers: 12 pages; short or vision papers: 6 pages; references and Artifacts section are excluded.",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "评审稿",
+          "en": "Named review"
+        },
+        "final": {
+          "zh": "出版稿",
+          "en": "Final paper"
+        }
+      },
+      "default": "review",
+      "setup": true
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉署名",
+        "en": "Short authors"
+      },
+      "description": "E.g. Smith et al.; enter a concise running author line."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "description": "Short running title, if needed."
+    },
+    "publication_line": {
+      "type": "string",
+      "label": {
+        "zh": "版权行",
+        "en": "Copyright line"
+      },
+      "description": "Enter the publisher-approved OpenProceedings copyright, ISBN and ISSN line for the assigned volume."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "setup": true,
+      "label": {
+        "zh": "审稿行号",
+        "en": "Review line numbers"
+      },
+      "description": "Show review line numbers; turn off for tagged PDF export."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "artifacts",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "presenter",
+      "sponsor",
+      "author_note",
+      "short_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-contact",
+      "competing-interests",
+      "contact-details",
+      "biography"
+    ]
+  },
+  "class": "article"
+}

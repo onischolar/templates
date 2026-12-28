@@ -154,20 +154,21 @@
     next()
   }
   if has("epigraph") {v(3fr);block(inset:(left:8cm),align(right,s("epigraph")));v(1fr);next()}
-  let abstract(k,english,kws)=if has(k) {
+  let abstract(k,english,kws,other:none)=if has(k) or (other!=none and has(other)) {
+    let c = if has(k) and other!=none and has(other) and s(k)!=s(other) { [#s(k)#parbreak()#s(other)] } else if has(k) { s(k) } else { s(other) }
     head(if english {[ABSTRACT]}else{[RESUMO]})
     {
       set par(first-line-indent:0pt)
-      text(lang:if english {"en"}else{"pt"},region:if english {"GB"}else{"BR"},s(k))
+      text(lang:if english {"en"}else{"pt"},region:if english {"GB"}else{"BR"},c)
     }
     if kws not in ("",none,[]) {v(lead);[#if english {[Keywords:]}else{[Palavras-chave:]} #kws]}
     next()
   }
   if en {
     abstract("abstract-pt",false,g("keywords_pt"))
-    abstract("abstract",true,meta.keywords)
+    abstract("abstract",true,meta.keywords,other:"abstract-en")
   }else{
-    abstract("abstract",false,meta.keywords)
+    abstract("abstract",false,meta.keywords,other:"abstract-pt")
     abstract("abstract-en",true,g("keywords_en"))
   }
   context if query(figure.where(kind:image)).len()+query(figure.where(kind:"quadro")).len()>1 {
@@ -185,13 +186,19 @@
   context if query(heading.where(outlined:true)).len()>0 {
     head(tr([SUMÁRIO],[CONTENTS]))
     {
-      show outline.entry.where(level:1):set text(weight:"bold")
-      show outline.entry.where(level:1):it=>{show text:t=>upper(t);it}
-      show outline.entry.where(level:2):set text(weight:"bold")
-      show outline.entry.where(level:4):it=>{show text:underline;it}
-      show outline.entry.where(level:5):set text(style:"italic")
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
-      outline(title:none,depth:5,indent:1em)
+      let fmt(h,c) = if h.depth == 1 { strong(upper(c)) } else if h.depth == 2 { strong(c) } else if h.depth == 4 { underline(c) } else if h.depth == 5 { emph(c) } else { c }
+      let special(h) = h.depth == 1 and h.supplement in (tr([APÊNDICE],[APPENDIX]),tr([ANEXO],[ANNEX]))
+      let numbered = query(heading.where(outlined:true)).filter(h => h.numbering != none and not special(h))
+      let widths = numbered.map(h => measure(fmt(h,numbering(h.numbering,..counter(heading).at(h.location())))).width)
+      let prefix-width = if widths.len() > 0 { calc.max(..widths) } else { 0pt }
+      show outline.entry: e => {
+        let h = e.element
+        let prefix = if h.numbering != none and not special(h) { fmt(h,e.prefix()) } else { [] }
+        let title = if special(h) { fmt(h,[#e.prefix() #e.body()]) } else { fmt(h,e.body()) }
+        link(h.location(),grid(columns:(prefix-width,1fr),column-gutter:3pt,align:left+top,prefix,[#title #box(width:1fr,e.fill) #e.page()]))
+      }
+      outline(title:none,depth:5,indent:0pt)
     }
     next()
   }
@@ -254,4 +261,8 @@
   }
   endmatter("appendix",tr([APÊNDICE],[APPENDIX]))
   endmatter("annex",tr([ANEXO],[ANNEX]))
+
+  if (g("license",default:"unset")=="unset") and ("cc-icon",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(if meta.lang_code == "pt" { "O ícone Creative Commons não está incluído sem uma licença selecionada. Escolha a licença aplicável em Licença." } else { "The Creative Commons icon is not included without a selected license. Choose the applicable license in the License option." }))
+  }
 }

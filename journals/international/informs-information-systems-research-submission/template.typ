@@ -1,13 +1,19 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let g(k,d:"") = meta.at(k,default:d)
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover")
+  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover", "manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -92,13 +98,13 @@
   let appendix() = {if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}}
 
   if mode=="title" {first-title(); if named {ident();private()}}
-  else if mode=="supplement" {suppl()}
+  else if mode=="supplement" {suppl();if available("supplement"){refs()}}
   else if mode=="cover" {
     first-title(t:[Cover letter])
     first-title()
     if named {
       ident()
-      section("Cover letter","cover-letter")
+      if available("cover-letter") {s("cover-letter");parbreak()}
       section("Contribution to research","contribution-literature")
       section("Contribution to practice, policy or society","contribution-practice")
       section("Paper provenance","paper-provenance")
@@ -107,7 +113,7 @@
     }
   }
   else if mode=="spotlights" {first-title(t:[Research Spotlights]);s("research-spotlights")}
-  else if mode=="vitae" {first-title(t:[Author biographies]);if named{section("Author biographies","biography")}}
+  else if mode=="vitae" {first-title(t:[Author biographies]);if named{if available("biography") {s("biography");parbreak()}}}
   else {
     first-title()
     if named{ident()}
@@ -116,6 +122,10 @@
     if named{private()}
     refs()
     appendix()
-    if mode=="review-copy" {section("Supplementary material","supplement")}
+    if mode=="review-copy" {section("Supplementary material","supplement")} else if mode == "manuscript" {
+      if slots.at("supplement", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补材”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。")))
+    }
+    }
   }
 }

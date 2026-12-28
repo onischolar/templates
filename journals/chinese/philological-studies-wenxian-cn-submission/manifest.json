@@ -27,7 +27,7 @@
       "label": {
         "zh": "基金项目"
       },
-      "description": "具名稿题注的课题来源和实际批准编号"
+      "description": "具名稿题注的课题来源和批准编号"
     },
     "details": {
       "type": "string",
@@ -40,7 +40,8 @@
     "documents": {
       "type": "string",
       "label": {
-        "zh": "具名稿内容"
+        "zh": "输出内容",
+        "en": "Document output"
       },
       "options": [
         "both",
@@ -63,13 +64,23 @@
         }
       },
       "setup": true,
-      "description": "具名排版内容（匿名模式始终只输出审稿正文）"
+      "description": "选择正文、作者介绍或完整稿，匿名审稿开关控制身份信息。"
     }
   },
   "slotOrder": [
     "abstract",
     "body",
-    "appendix"
+    "appendix",
+    "bibliography"
   ],
-  "class": "article"
+  "class": "article",
+  "review": {
+    "privateFields": [
+      "funding",
+      "details"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
 }

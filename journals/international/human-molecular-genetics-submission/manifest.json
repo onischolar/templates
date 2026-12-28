@@ -11,9 +11,9 @@
   "class": "article",
   "category": "journal",
   "lang": "en-GB",
-  "citationStyle": "human-molecular-genetics",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/human-molecular-genetics-submission/citation.csl",
   "reference": {
-    "label": "Human Molecular Genetics – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "Human Molecular Genetics – official instructions",
     "url": "https://academic.oup.com/hmg/pages/author-guidelines"
   },
   "params": {
@@ -55,7 +55,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "description": {
+        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
+        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -96,6 +99,7 @@
     "acknowledgements",
     "competing-interests",
     "data-availability",
+    "data-availability-blind",
     "bibliography",
     "tables",
     "figure-legends",
@@ -108,6 +112,9 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

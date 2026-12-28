@@ -23,7 +23,9 @@
  let folio(style)=context align(right,box(counter(page).display(style)))
  let phase=state("marquette-folio","i")
  let flip()=pagebreak(weak:true)
- set document(title:title,author:names,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:names,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:bm,numbering:none,header:none,footer:none)
  set text(font:latin-serif,size:12pt,lang:"en",region:"US",fill:black,hyphenate:false,top-edge:1em,bottom-edge:0pt)
  set par(justify:false,leading:15.6pt,spacing:15.6pt,first-line-indent:(amount:36pt,all:true))
@@ -82,6 +84,7 @@
    v(17.28pt,weak:false);sample(if year=="" {[Marquette University]}else{[Marquette University, #year]})
    v(31.92pt,weak:false)
    {set text(font:latin-sans);set par(leading:2.64pt,spacing:14.64pt);s("abstract")}
+   keyword-note
  }
  if phd{synopsis(listed:false)}
  set page(numbering:"i",footer:folio("i"),footer-descent:24pt)

@@ -1,0 +1,181 @@
+{
+  "id": "journal-of-patient-experience-research-submission",
+  "name": {
+    "zh": "《患者体验杂志》研究论文",
+    "en": "Journal of Patient Experience Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《患者体验杂志》研究论文的投稿稿、题名页及独立投稿文件。",
+    "en": "Research manuscript, separate title page and associated submission files for Journal of Patient Experience."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-patient-experience-research-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Patient Experience Instructions for Authors",
+    "url": "https://journals.sagepub.com/author-instructions/jpx"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title-page",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover",
+        "plain-language"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "plain-language": {
+          "zh": "通俗摘要资料",
+          "en": "Plain language summary for submission system"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系电话。",
+        "en": "Telephone number of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现工作地址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "现地址与开展研究时的单位不同时填写。",
+        "en": "Present affiliation if different from the institution where the work was conducted."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "登记库名称、网址和登记号。",
+        "en": "Trial registry name, URL, and registration number."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "plain-language-title",
+    "plain-language-summary",
+    "introduction",
+    "conceptual-framework",
+    "methods",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "implications",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "conflict-of-interest",
+    "funding",
+    "data-availability",
+    "acknowledgements",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "anonymous-human-animal-rights",
+    "anonymous-informed-consent-statement",
+    "anonymous-ethical-approval",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "ethics",
+      "consent",
+      "consent-publication"
+    ]
+  },
+  "class": "article"
+}

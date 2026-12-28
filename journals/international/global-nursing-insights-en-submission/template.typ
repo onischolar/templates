@@ -125,6 +125,10 @@
       }
       if ok(s("tables")){objects(s("tables"))}
       if ok(g("figure_legends")){head([Figure Legends]);row(g("figure_legends"),size:8pt)}
+      if ok(s("appendix")) {
+        if output=="preview" {head([Appendix]);objects(s("appendix"))}
+        else {head([Supplementary Material]);row([The appendix is not included in this manuscript. Choose Output → Separate supplement (appendix) to export it.],size:8pt)}
+      }
     })
   }
 }

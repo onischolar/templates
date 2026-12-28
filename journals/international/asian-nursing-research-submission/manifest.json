@@ -1,0 +1,179 @@
+{
+  "id": "asian-nursing-research-submission",
+  "name": {
+    "zh": "亚洲护理研究投稿论文",
+    "en": "Asian Nursing Research Submission"
+  },
+  "description": {
+    "zh": "适用于亚洲护理研究的英文投稿，支持匿名主稿、独立题名页及补充材料。",
+    "en": "For submissions to Asian Nursing Research, with anonymized manuscript, title page and supplementary material exports."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Asian Nursing Research Guide for Authors",
+    "url": "https://kan.or.kr/eng/sub_journal/anr_board.php"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asian-nursing-research-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the article category; the abstract and keyword rules follow that category.",
+      "options": [
+        "original",
+        "review",
+        "editorial",
+        "commentary",
+        "letter"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "letter": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select the anonymized main manuscript, separate title page or supplement. Complete proof retains all supplied content.",
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "正式主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full correspondence mailing address."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author’s fax number."
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验登记号",
+        "en": "Trial registration"
+      },
+      "description": "Study registration number and date, e.g. NCT01234567, 10 May 2026."
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "作者学历与职称",
+        "en": "Author degrees and titles"
+      },
+      "description": "Highest degrees and academic positions, e.g. Mei Chen, PhD, Professor."
+    },
+    "correspondence_orcid": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者 ORCID",
+        "en": "Corresponding ORCID"
+      },
+      "description": "ORCID, e.g. 0000-0002-1825-0097."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "declaration",
+    "data-availability",
+    "consent",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "qualifications",
+      "correspondence_orcid"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "declaration"
+    ]
+  }
+}

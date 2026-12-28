@@ -32,6 +32,15 @@
   }
   if has(slot("abstract")){pad(x:12pt,row([#text(font:zh-strong)[摘　要：]#slot("abstract")],fs:11pt))}
   if meta.keywords_list.len()>0{pad(x:12pt,row([#text(font:zh-strong)[关 键 词：]#meta.keywords_list.join("；")],fs:11pt))}
+  if has(slot("graphical-abstract")) {
+    block(width:100%,above:6pt,below:6pt,{
+      set par(first-line-indent:0pt)
+      row([图文摘要],fs:11pt,face:zh-strong,weight:"bold")
+      show figure.where(kind:image):set figure(numbering:none)
+      slot("graphical-abstract")
+    })
+    counter(figure.where(kind:image)).update(0)
+  }
   if has(get("classification")){pad(x:12pt,row([中图分类号：#get("classification")],fs:10.5pt))}
   if not meta.is_blind and (funded or has(get("author_bio")) or has(get("corresponding"))){
     place(bottom,float:true,clearance:9pt,block(width:100%,{
@@ -64,7 +73,43 @@
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   slot("body")
-  if has(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+  if has(slot("appendix")){render-appendix(slot("appendix"), bare:{heading(numbering:none)[附录]})}
   if has(slot("bib_manual")) or has(slot("bibliography")){
     heading(numbering:none)[参考文献（References）：]
     if has(slot("bib_manual")) and slots.at("bib_entries",default:()).len()==0{slot("bib_manual")}

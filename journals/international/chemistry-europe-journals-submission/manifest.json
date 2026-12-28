@@ -11,7 +11,7 @@
   "class": "article",
   "lang": "en-GB",
   "category": "journal",
-  "citationStyle": "springer-vancouver-brackets",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chemistry-europe-journals-submission/citation.csl",
   "reference": {
     "label": "Chemistry Europe Notices to Authors, Chemistry – A European Journal and Chemistry–Methods September 2026",
     "url": "https://chemistry-europe.onlinelibrary.wiley.com/hub/journal/15213765/notice-to-authors"
@@ -47,15 +47,17 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "The complete copy retains all content. For individual exports, use the matching slots; separate supporting material includes appendices.",
+      "description": "Main includes figures, tables and TOC. Export supporting information (including appendix) and cover letter separately.",
       "setup": true,
       "default": "review-copy",
       "options": [
         "review-copy",
+        "main",
         "supplement",
         "figures-file",
         "tables-file",
-        "legends-file"
+        "legends-file",
+        "cover-letter"
       ],
       "optionLabels": {
         "review-copy": {
@@ -77,6 +79,14 @@
         "legends-file": {
           "zh": "独立图说明",
           "en": "Separate figure legends"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
         }
       }
     }
@@ -100,7 +110,8 @@
     "figures",
     "figure-legends",
     "appendix",
-    "supporting-information"
+    "supporting-information",
+    "cover-letter"
   ],
   "requires": "0.18.4",
   "review": {
@@ -113,7 +124,8 @@
       "funding",
       "author-contributions",
       "competing-interests",
-      "ai-disclosure"
+      "ai-disclosure",
+      "cover-letter"
     ]
   }
 }

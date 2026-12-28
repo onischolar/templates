@@ -20,8 +20,8 @@
   let sz=int(m("font_size",d:"12"))*1pt
   let family=if m("typeface",d:"serif")=="sans"{latin-sans}else{latin-serif}
   let single=.2*sz
-  let lead=sz
-  let pitch=2*sz
+  let lead=sz*1.3
+  let pitch=2.3*sz
   let margins=(top:108pt,left:108pt,right:72pt,bottom:72pt)
   let fresh()=pagebreak(weak:true)
   let folio(fmt)=context align(center,counter(page).display(fmt))

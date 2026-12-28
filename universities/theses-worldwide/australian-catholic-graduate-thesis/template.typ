@@ -125,6 +125,9 @@
       }
       if not publication and not meta.is_blind and present(s("publications")){front([Additional Publications and Presentations],s("publications"))}
       if publication and not meta.is_blind and present(s("research-portfolio")){front([Research Portfolio Appendix],s("research-portfolio"))}
+      if not publication and not meta.is_blind and present(s("research-portfolio")) {
+        block(width:100%,above:6pt,below:6pt,[The Research Portfolio Appendix is part of the PhD with Publication format. Choose Publication mode if that is your approved thesis format.])
+      }
       if present(s("appendix")){
         jump()
         counter(heading).update(0)

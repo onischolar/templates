@@ -2,6 +2,20 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let get(k, default: "") = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -53,9 +67,9 @@
   show table.cell: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:"(1)")
   show math.equation.where(block:true): set block(above:12pt,below:12pt)
-  show footnote.entry: set text(size:10pt)
-  show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
-  set footnote.entry(clearance:14pt,gap:5pt)
+  show footnote.entry: set text(size:12pt)
+  show footnote.entry: set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
+  set footnote.entry(clearance:14pt,gap:15.6pt)
   show figure.where(kind:image): set figure(alt:"Legend for separately supplied figure; image omitted in this export.") if is-main
   show figure.where(kind:image): it => context {
     if not is-main { it } else {
@@ -72,7 +86,7 @@
           p.body
         }
         if p.translated!=none {block(width:100%,sticky:p.note!=none,above:4pt,p.translated)}
-        if p.note!=none {block(width:100%,above:4pt,text(size:.85em,p.note))}
+        if p.note!=none {block(width:100%,above:4pt,text(size:12pt,p.note))}
         p.footnotes
       }
     }
@@ -81,6 +95,13 @@
     if meta.title!="" {block(below:12pt,text(size:14pt,weight:"bold",meta.title))}
     part("supporting-information","Supporting information")
     part("appendix","Appendix")
+    if (has("supporting-information") or has("appendix")) and has("bibliography") {
+      heading(numbering:none)[References]
+      render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16.6pt)
+    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
+      heading(numbering:none)[References]
+      slot("bib_manual")
+    }
   } else if mode == "figures-file" {
     show figure.where(kind:image):it=>{pagebreak(weak:true);it}
     slot("figures")
@@ -156,8 +177,16 @@
     pagebreak(weak:true)
     if is-main {slot("figures")}else{show figure.where(kind:image):it=>{pagebreak(weak:true);it};slot("figures")}
   }
-  if has("appendix") and not is-main {part("appendix","Appendix")}
-  if not is-main {part("supporting-information","Supporting information")}
+  if has("appendix") and not is-main {part("appendix","Appendix")} else if mode == "manuscript" {
+    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supporting material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+    }
+  }
+  if not is-main {part("supporting-information","Supporting information")} else if mode == "manuscript" {
+    if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+    }
+  }
   }
   }
 }

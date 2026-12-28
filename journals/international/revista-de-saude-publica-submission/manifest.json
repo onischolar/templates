@@ -1,0 +1,157 @@
+{
+  "id": "revista-de-saude-publica-submission",
+  "name": {
+    "zh": "《巴西公共卫生杂志》投稿稿",
+    "en": "Revista de Saúde Pública (RSP) Manuscript"
+  },
+  "description": {
+    "zh": "适用于《巴西公共卫生杂志》研究论文投稿稿。按须知自动将图表置于参考文献后。",
+    "en": "Submission manuscript for Revista de Saúde Pública; tables and figures follow references as required by the journal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "Revista de Saúde Pública — Instruções aos autores",
+    "url": "https://www.scielo.br/journal/rsp/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-saude-publica-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "简称",
+        "en": "Short title"
+      },
+      "description": "Título abreviado; até 45 caracteres."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Nome, endereço postal e e-mail do autor para correspondência."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "O manuscrito inclui as tabelas e figuras no final; a exportação do material para repositório é uma cópia separada.",
+      "options": [
+        "main",
+        "cover",
+        "appendix",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "cover": {
+          "zh": "投稿附信",
+          "en": "Cover letter"
+        },
+        "appendix": {
+          "zh": "存储库材料",
+          "en": "Repository materials"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Espaçamento do corpo do manuscrito.",
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "one-half",
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Arial ou Times New Roman.",
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      },
+      "default": "times",
+      "setup": true
+    },
+    "repository_url": {
+      "type": "string",
+      "label": {
+        "zh": "材料存储库链接",
+        "en": "Repository URL"
+      },
+      "description": "DOI ou link público para os apêndices, anexos ou materiais suplementares."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "cover-letter",
+      "preprint",
+      "author-note"
+    ]
+  }
+}

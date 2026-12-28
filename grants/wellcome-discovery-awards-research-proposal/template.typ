@@ -40,7 +40,7 @@
     title()
     if has(s("additional-information")){narrative(s("additional-information"))}else if has(s("body")){narrative(s("body"))}
   }else if mode=="references"{
-    if has(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:3pt,entry-spacing:3pt,hanging-indent:10mm)}else{title()}
+    if (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0){render-bib(s("bibliography"),size:11pt,leading:3pt,entry-spacing:3pt,hanging-indent:10mm)}else{title()}
   }else if mode=="outputs"{
     title()
     if ("output-types","output-metadata","output-timing","output-repository","output-access","output-limits",).any(k=>has(s(k))){
@@ -73,5 +73,34 @@
     if has(s("bibliography")){heading("Draft references");render-bib(s("bibliography"),size:11pt,leading:3pt,entry-spacing:3pt,hanging-indent:8mm)}
   }else if mode=="summary"{
     if has(s("abstract")){narrative(s("abstract"))}else if has(s("body")){narrative(s("body"))}else{title()}
+  }
+  if mode in ("vision",) and slots.at("abstract", default: none) not in (none, "", [], [ ], ()) {
+    let lang = meta.at("lang", default: "en-GB")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "此匯出件不包含摘要，提交前請切換至「研究摘要文本」查看並依申請規定處理。" }
+      else if code == "zh" { "此导出件不包含摘要，提交前请切换至“研究摘要文本”查看并按申请规定处理。" }
+      else if code == "ja" { "この出力には要約が含まれていません。提出前に「Research summary text」へ切り替えて確認してください。" }
+      else if code == "fr" { "Résumé ne figure pas dans cet export — choisissez Research summary text pour le vérifier avant soumission." }
+      else { "Abstract not included in this export — choose Research summary text to review it before submission." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,breakable:true,text(weight:"bold",notice))
+  }
+  let omitted(msg, cn, tw, ja, fr) = {
+    let lang = meta.at("lang", default: "en")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+      else if code == "zh" { cn }
+      else if code == "ja" { ja }
+      else if code == "fr" { fr }
+      else { msg }
+    block(width: 100%, above: 5pt, below: 3pt, inset: 5pt, stroke: .5pt, text(notice))
+  }
+  if mode in ("vision", "additional", "summary",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+    omitted("References are submitted separately. Select “References text” in the export options to create the reference list.", "参考文献需另交，请在导出选项中选择“参考文献文本”生成文献表。", "參考文獻須另行提交，請在匯出選項中選擇「參考文獻文本」產生文獻表。", "参考文献は別途提出します。出力設定で「References text」を選択してください。", "Les références sont à fournir séparément. Sélectionnez « References text » dans les options d’export pour créer la liste.")
+  }
+  if mode in ("vision",) and (has(s("additional-information"))) {
+    omitted("This section is submitted separately. Select “Additional information PDF” in the export options to create it.", "此部分需另交，请在导出选项中选择“补充材料PDF”生成。", "此部分須另行提交，請在匯出選項中選擇「補充材料 PDF」產生。", "この部分は別途提出します。出力設定で「Additional information PDF」を選択してください。", "Cette section est à fournir séparément. Sélectionnez « Additional information PDF » dans les options d’export.")
+  }
+  if mode in ("vision",) and (("output-types","output-metadata","output-timing","output-repository","output-access","output-limits","output-materials","output-people","output-storage","output-costs","output-preservation","output-ip","output-protection","output-health").any(k=>has(s(k)))) {
+    omitted("This section is submitted separately. Select “Outputs management plan text” in the export options to create it.", "此部分需另交，请在导出选项中选择“产出管理计划文本”生成。", "此部分須另行提交，請在匯出選項中選擇「產出管理計畫文本」產生。", "この部分は別途提出します。出力設定で「Outputs management plan text」を選択してください。", "Cette section est à fournir séparément. Sélectionnez « Outputs management plan text » dans les options d’export.")
   }
 }

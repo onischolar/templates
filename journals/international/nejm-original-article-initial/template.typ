@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let document-type = meta.at("document_type", default: "full")
   let supplement-only = document-type == "supplement"
@@ -25,7 +31,7 @@
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: top + right)
   set text(font: latin-serif, size: 12pt, lang: "en", region: "US", top-edge: 1em, bottom-edge: 0pt)
-  set par(first-line-indent: (amount: 12pt, all: false), justify: false, leading: 12pt, spacing: 12pt)
+  set par(first-line-indent: (amount: 12pt, all: false), justify: false, leading: 15.6pt, spacing: 15.6pt)
   set heading(numbering: none)
   show heading: set block(sticky: true, above: 12pt, below: 6pt)
   show heading: set text(size: 12pt, weight: "bold")
@@ -36,7 +42,7 @@
   show figure.caption: set par(first-line-indent: 0pt)
   set table(inset: (x: 2pt, y: 3pt))
   show table: set text(size: 10.5pt)
-  show table: set par(leading: 10.5pt, first-line-indent: 0pt)
+  show table: set par(leading: 15.6pt, first-line-indent: 0pt)
   set math.equation(numbering: "(1)")
   show figure.where(kind: image): f => block(f)
   show regex("[!-~]{56,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
@@ -81,10 +87,15 @@
   }
   if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(outlined: false)[References]
-    render-bib(slots.bibliography, size: 12pt, leading: 12pt, entry-spacing: 7pt)
+    render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 15.6pt)
   }
   show-part("figure-legends", [Figure Legends])
   show-part("tables", [Tables])
+  }
+  if document-type == "article" {
+    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supplement” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+    }
   }
   if document-type == "full" { show-part("appendix", [Supplementary Appendix]) }
   if supplement-only {
@@ -98,7 +109,7 @@
     if "appendix" in slots { slots.appendix } else { slots.body }
     if slots.at("bibliography", default: none) not in (none, [], [ ]) {
       heading(outlined: false)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 12pt, entry-spacing: 7pt)
+      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 15.6pt)
     }
   }
 }

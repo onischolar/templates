@@ -126,9 +126,11 @@
     }
     if not meta.is_blind and has("preface"){front(tr([AVANT-PROPOS],[FOREWORD]),s("preface"))}
     if not meta.is_blind and has("dedication"){front(tr([DÉDICACE],[DEDICATION]),s("dedication"))}
-    if not meta.is_blind and has("acknowledgements"){front(tr([REMERCIEMENTS],[ACKNOWLEDGMENTS]),s("acknowledgements"))}
-    let fr=if has("abstract-fr"){s("abstract-fr")}else if not en{s("abstract")}
-    let eng=if has("abstract-en"){s("abstract-en")}else if en{s("abstract")}
+    let combined(xs)={let ys=xs.filter(x=>x not in(none,[],[ ])).dedup();if ys.len()>0{ys.join(parbreak())}else{none}}
+    let thanks=combined((s("acknowledgements"),s("acknowledgements-en")))
+    if not meta.is_blind and thanks!=none{front(tr([REMERCIEMENTS],[ACKNOWLEDGMENTS]),thanks)}
+    let fr=combined((if not en{s("abstract")}else{none},s("abstract-fr"),s("extended-abstract")))
+    let eng=combined((if en{s("abstract")}else{none},s("abstract-en")))
     let pre(t)={
       strong(t)
       if candidate!=""{v(12pt);candidate}

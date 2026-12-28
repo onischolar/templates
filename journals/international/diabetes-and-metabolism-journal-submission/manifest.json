@@ -4,18 +4,18 @@
   "category": "journal",
   "lang": "en",
   "name": {
-    "zh": "Diabetes & Metabolism Journal 投稿稿",
+    "zh": "糖尿病与代谢杂志投稿论文",
     "en": "Diabetes & Metabolism Journal Submission"
   },
   "description": {
-    "zh": "适用于 Diabetes & Metabolism Journal 英文投稿主稿、题名页和图文摘要。",
-    "en": "For English manuscripts, title pages and graphical abstracts submitted to Diabetes & Metabolism Journal."
+    "zh": "适用于《糖尿病与代谢杂志》英文投稿，支持匿名主稿、独立题名页、图件与补充材料。",
+    "en": "For Diabetes & Metabolism Journal submissions, with blinded main manuscript, title page, artwork, highlights and supplementary material."
   },
   "reference": {
-    "label": "Current official instructions file, September 9, 2026; official Title Page and Original Article Word templates",
+    "label": "Current official instructions file, September 9, 2026",
     "url": "https://e-dmj.org/file/Instructions_for_authors_2026_9_9.pdf"
   },
-  "citationStyle": "elsevier-vancouver",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/diabetes-and-metabolism-journal-submission/citation.csl",
   "requires": "0.18.4",
   "slotOrder": [
     "abstract",
@@ -36,7 +36,12 @@
     "figures",
     "supplementary",
     "graphical-abstract",
-    "highlights"
+    "highlights",
+    "ethics-statement",
+    "consent",
+    "data-availability",
+    "ai-declaration",
+    "declaration"
   ],
   "params": {
     "article_type": {
@@ -84,7 +89,10 @@
         "zh": "文件类型",
         "en": "Document part"
       },
-      "description": "Export the anonymous main manuscript or independent title page for submission; complete manuscript is for preparation.",
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
       "setup": true,
       "default": "Complete manuscript",
       "options": [
@@ -92,7 +100,9 @@
         "Blinded main manuscript",
         "Title page",
         "Graphical abstract",
-        "Highlights"
+        "Highlights",
+        "Separate figures",
+        "Supplementary material"
       ],
       "optionLabels": {
         "Complete manuscript": {
@@ -100,8 +110,8 @@
           "en": "Complete manuscript"
         },
         "Blinded main manuscript": {
-          "zh": "匿名主稿",
-          "en": "Blinded main manuscript"
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         },
         "Title page": {
           "zh": "题名页",
@@ -114,6 +124,14 @@
         "Highlights": {
           "zh": "研究亮点",
           "en": "Highlights"
+        },
+        "Separate figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "Supplementary material": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
         }
       }
     },
@@ -133,11 +151,11 @@
       "optionLabels": {
         "a4": {
           "zh": "A4",
-          "en": "a4"
+          "en": "A4"
         },
         "us-letter": {
           "zh": "美国信纸",
-          "en": "us-letter"
+          "en": "US Letter"
         }
       }
     },
@@ -171,7 +189,7 @@
         "zh": "试验注册号",
         "en": "Trial registration"
       },
-      "description": "Enter the actual clinical trial registry and registration number, if applicable."
+      "description": "Enter the clinical trial registry and registration number, if applicable."
     },
     "line_numbers": {
       "type": "boolean",
@@ -179,9 +197,60 @@
         "en": "Line numbers",
         "zh": "行号"
       },
-      "description": "Keep line numbers for official submission; disable only for a separate accessible reading copy.",
-      "default": true,
+      "description": "Show continuous manuscript line numbers for review when requested.",
+      "default": false,
       "setup": false
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    },
+    "anonymous_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名知情同意",
+        "en": "Anonymous consent"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_degree",
+      "correspondence_address",
+      "correspondence_phone",
+      "running_title"
+    ],
+    "privateSlots": [
+      "conflict-of-interest",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "equal-contribution",
+      "declaration",
+      "ethics-statement",
+      "consent",
+      "data-availability"
+    ]
   }
 }

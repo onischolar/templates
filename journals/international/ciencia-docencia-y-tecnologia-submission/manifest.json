@@ -1,0 +1,88 @@
+{
+  "id": "ciencia-docencia-y-tecnologia-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-AR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Ciencia, Docencia y Tecnología – Research Article",
+    "zh": "《科学、教学与技术》研究论文投稿"
+  },
+  "description": {
+    "en": "Research article for Ciencia, Docencia y Tecnología in Spanish or Portuguese, with translated metadata and separate tables and figures export.",
+    "zh": "适用于阿根廷《科学、教学与技术》西班牙语或葡萄牙语研究论文投稿，支持译题摘要及图表独立导出。"
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Ciencia, Docencia y Tecnología – Directrices para autores",
+    "url": "https://pcient.uner.edu.ar/index.php/cdyt/es/about/submissions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "tables",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscrito",
+          "zh": "主稿"
+        },
+        "tables": {
+          "en": "Tablas / Tabelas",
+          "zh": "表格文件"
+        },
+        "figures": {
+          "en": "Figuras",
+          "zh": "图件"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Título traducido al español para un manuscrito en portugués.",
+        "zh": "葡萄牙语主稿的西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Hasta cinco palabras clave en español, separadas por comas.",
+        "zh": "葡萄牙语主稿的西语关键词，最多5个，逗号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

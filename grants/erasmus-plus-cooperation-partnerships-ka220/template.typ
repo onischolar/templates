@@ -108,6 +108,20 @@
     kv([National Agency],vmeta("agency"))
     kv([Language used in the form],vmeta("application_language"))
     kv([Project lump sum (EUR)],vmeta("lump_sum"))
+    let summary(answer)=if ("abstract","summary-objectives","summary-implementation","summary-results","project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en").any(k=>has(s(k))) {
+      major([Project summary])
+      if has(s("abstract")) { answer-content("abstract") }
+      answer([Objectives],"summary-objectives")
+      answer([Implementation],"summary-implementation")
+      answer([Results],"summary-results")
+      if ("project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en").any(k=>has(s(k))){
+        heading(level:2,[English translation])
+        if has(s("project-summary-en")) and s("project-summary-en")!=s("abstract"){answer-content("project-summary-en")}
+        answer([Objectives],"summary-objectives-en")
+        answer([Implementation],"summary-implementation-en")
+        answer([Results],"summary-results-en")
+      }
+    }
     if small {
       let answer(label,k)=if has(s(k)){
         block(width:100%,fill:luma(230),inset:(x:4pt,y:4pt),sticky:true,above:6pt,below:4pt,label)
@@ -171,40 +185,13 @@
         answer([Long-term development and continued use],"impact-sustainability")
         answer([Sharing and use of results],"impact-sharing")
       }
-      if ("abstract","summary-objectives","summary-implementation","summary-results","project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en").any(k=>has(s(k))) {
-        major([Project summary])
-        if has(s("abstract")) { answer-content("abstract") }
-        answer([Objectives],"summary-objectives")
-        answer([Implementation],"summary-implementation")
-        answer([Results],"summary-results")
-        if ("project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en").any(k=>has(s(k))){
-          heading(level:2,[English translation])
-          if has(s("project-summary-en")) and s("project-summary-en")!=s("abstract"){answer-content("project-summary-en")}
-          answer([Objectives],"summary-objectives-en")
-          answer([Implementation],"summary-implementation-en")
-          answer([Results],"summary-results-en")
-        }
-      }
+      summary(answer)
     } else {
-    let sumkeys=("abstract","summary-objectives","summary-implementation","summary-results","project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en")
-    if sumkeys.any(k=>has(s(k))) {
-      major([Project summary])
-      let answer(label,k)=if has(s(k)){
-        block(width:100%,fill:rgb("#d9d9d9"),inset:3pt,sticky:true,label)
-        answer-content(k)
-      }
-      if has(s("abstract")){answer-content("abstract")}
-      answer([Objectives],"summary-objectives")
-      answer([Implementation],"summary-implementation")
-      answer([Results],"summary-results")
-      if ("project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en").any(k=>has(s(k))){
-        heading(level:2,numbering:none,[English translation])
-        if has(s("project-summary-en")) and s("project-summary-en")!=s("abstract"){answer-content("project-summary-en")}
-        answer([Objectives],"summary-objectives-en")
-        answer([Implementation],"summary-implementation-en")
-        answer([Results],"summary-results-en")
-      }
+    let summary-answer(label,k)=if has(s(k)){
+      block(width:100%,fill:rgb("#d9d9d9"),inset:3pt,sticky:true,label)
+      answer-content(k)
     }
+    summary(summary-answer)
     if not blind and has(s("partnership-composition")){
       major([Partnership composition])
       answer-content("partnership-composition")
@@ -255,5 +242,11 @@
       major([References])
       render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:3pt)
     }
+  }
+  if not small and ("small-objectives","small-target-groups","small-motivation","small-organisational-needs","small-transnational","small-horizontal","small-partnership-formation","small-management","small-platforms","small-tasks","activity-targets","activity-objectives","activity-results","activity-cost","impact-evaluation","impact-sustainability","impact-sharing").any(k=>has(s(k))) {
+    let notice=if meta.at("lang",default:"en") in ("zh-TW","zh-HK","zh-Hant") {[這些欄目屬於KA210小規模合作夥伴計畫，請選擇相應KA210項目查看。]}
+      else if meta.at("lang_code",default:"en")=="zh" {[这些栏目属于KA210小规模合作伙伴项目，请选择相应KA210项目查看。]}
+      else {[These fields are for a KA210 small-scale partnership. Select the appropriate KA210 action to review them.]}
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
   }
 }

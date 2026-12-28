@@ -99,6 +99,7 @@
       if has(s("approval")) { s("approval") }
     }
     if not blind {
+      if not phd and has(s("declaration")) {block(width:100%,above:6pt,below:6pt,[The declaration is included in the doctoral thesis format. Select PhD in the degree settings.])}
       if phd {
         front([Declaration], s("declaration"))
         front([Authorization], s("authorization"))

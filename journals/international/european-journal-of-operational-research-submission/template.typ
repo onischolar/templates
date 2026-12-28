@@ -1,6 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("data-availability","data-availability-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
   show: oni-academic-defaults
   let s(k) = slots.at(k, default: [])
   let g(k, d: "") = meta.at(k, default: d)
@@ -82,7 +91,7 @@
     if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
     if has(g("word_count")){block(width:100%,text(size:11pt,[Word count: #g("word_count")]))}
     s("body")
-    if not meta.is_blind {sec("acknowledgements",[Acknowledgements]);sec("funding",[Funding]);sec("author-contributions",[CRediT authorship contribution statement])}
+    if not meta.is_blind {sec("funding",[Funding]);sec("author-contributions",[CRediT authorship contribution statement])}
     sec("competing-interests",[Declaration of competing interest])
     sec("data-availability",[Data availability])
     sec("ai-declaration",[Declaration of generative AI and AI-assisted technologies])
@@ -100,16 +109,37 @@
         counter(math.equation).update(0)
         {
           set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
-          show heading.where(level:1): h=>block(width:100%,above:13pt,below:8pt,sticky:true,strong([Appendix #letter. #h.body]))
+          show heading.where(level:1): h=>block(width:100%,above:13pt,below:8pt,sticky:true,strong([Appendix #letter. #if h.body!=[Appendix]{h.body}]))
           show figure.where(kind:table): set figure(numbering:n=>numbering("A.1",i+1,n))
           show figure.where(kind:image): set figure(numbering:n=>numbering("A.1",i+1,n))
           set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
-          if starts.len()==0{heading(level:1,[])}
+          if starts.len()==0{heading(level:1,[Appendix])}
           pieces.slice(start,stop).join()
         }
       }
     }
+    if not meta.is_blind {sec("acknowledgements",[Acknowledgements])}
     bib([References],11pt,8pt)
+  }
+  if part == "main" {
+    if has(s("highlights")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: Not included in this submission — export Document output → Highlights.]))
+    }
+    if has(s("graphical-abstract")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Graphical abstract: Not included in this submission — export Document output → Graphical abstract.]))
+    }
+    if has(s("supplementary")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: Not included in this submission — export Document output → Supplementary material.]))
+    }
+    if has(s("figure-legends")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Separate figure captions: Not included in this submission — export Document output → Separate figure captions.]))
+    }
+    if not meta.is_blind and has(s("cover-letter")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Cover letter: Not included in this submission — export Document output → Cover letter.]))
+    }
+    if not meta.is_blind and has(s("reviewer-response")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Response to reviewers: Not included in this submission — export Document output → Response to reviewers.]))
+    }
   }
   if part=="highlights" or (part=="preview" and has(s("highlights"))) {
     if part=="preview"{pagebreak(weak:true)}
@@ -122,6 +152,7 @@
   if part=="supplement" or (part=="preview" and has(s("supplementary"))) {
     if part=="preview"{pagebreak(weak:true)}
     sec("supplementary",[Supplementary material])
+    if part=="supplement" and has(s("supplementary")) {bib([References],11pt,8pt)}
   }
   if part=="captions" or (part=="preview" and has(s("figure-legends"))) {
     if part=="preview" {pagebreak(weak:true)}

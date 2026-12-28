@@ -133,13 +133,16 @@
         i+=1
         counter(math.equation).update(0);counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)
         if app{
-          let h=heading([附录#numbering("一",i)：#x.body],level:2,numbering:none)
+          counter(heading).update(i - 1)
+          let h=heading(x.body,numbering:k=>[附录 #numbering("A",k)：],level:1,supplement:[节])
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
+          counter(heading).update((i,0))
         }else{x}
       }else{
         let j=calc.max(i,1)
         let f=if app{"A-1"}else{"1-1"}
+        set heading(numbering:if app{"A.1"}else{chapter})
         set math.equation(numbering:k=>[（#numbering(f,j,k)）])
         set figure(numbering:k=>numbering(f,j,k))
         x

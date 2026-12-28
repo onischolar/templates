@@ -1,0 +1,62 @@
+{
+  "id": "revista-argentina-de-investigacion-educativa-submission",
+  "category": "journal",
+  "class": "article",
+  "lang": "es-AR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista Argentina de Investigación Educativa Research Article",
+    "zh": "《阿根廷教育研究杂志》研究论文投稿"
+  },
+  "description": {
+    "en": "Research article manuscript for Revista Argentina de Investigación Educativa, including the separate author-identification cover page.",
+    "zh": "适用于《阿根廷教育研究杂志》的研究论文投稿，支持独立作者信息封面。"
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "RAIE – Directrices para autores/as",
+    "url": "https://portalrevistas.unipe.edu.ar/index.php/raie/about/submissions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscrito",
+          "zh": "主稿"
+        },
+        "cover": {
+          "en": "Portada",
+          "zh": "封面"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "author-bio",
+    "acknowledgements",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-bio",
+      "acknowledgements",
+      "conflict-of-interest"
+    ]
+  }
+}

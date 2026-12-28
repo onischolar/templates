@@ -1,0 +1,162 @@
+{
+  "id": "economics-of-education-review-submission",
+  "name": {
+    "en": "Economics of Education Review Submission",
+    "zh": "教育经济学评论投稿稿"
+  },
+  "description": {
+    "en": "Research articles, reviews and short communications for Economics of Education Review, with named manuscript and separate supporting files.",
+    "zh": "适用于《教育经济学评论》研究论文、综述、简报投稿，支持具名主稿及独立补充材料。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/economics-of-education-review-submission/apa7-website-access.csl",
+  "reference": {
+    "label": "Economics of Education Review Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/economics-of-education-review/publish/guide-for-authors"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "named",
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
+      "options": [
+        "manuscript",
+        "initial-full",
+        "title",
+        "named",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "complete",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "named": {
+          "en": "Named submission manuscript",
+          "zh": "具名投稿主稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "initial-full": {
+          "zh": "投稿稿含图表",
+          "en": "Submission with artwork"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "研究亮点"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        }
+      },
+      "setup": true
+    },
+    "figure_index": {
+      "type": "number",
+      "label": {
+        "zh": "图序号",
+        "en": "Figure index"
+      },
+      "default": 0,
+      "description": "0 exports all; enter a positive figure number for one artwork file."
+    },
+    "table_index": {
+      "type": "number",
+      "label": {
+        "zh": "表序号",
+        "en": "Table index"
+      },
+      "default": 0,
+      "description": "0 exports all tables; enter a positive index to export one table."
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "en": "JEL codes",
+        "zh": "JEL 分类号"
+      },
+      "description": "JEL classification codes, for example I22, I24."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "notes",
+    "ai-disclosure",
+    "group-authorship",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "group-authorship"
+    ]
+  }
+}

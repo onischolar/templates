@@ -1,0 +1,163 @@
+{
+  "id": "conservation-letters-submission",
+  "name": {
+    "zh": "《保护科学快报》投稿稿",
+    "en": "Conservation Letters Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于保护科学快报研究论文投稿，含主稿及相关独立材料。",
+    "en": "Research manuscript submission for Conservation Letters, with separate document outputs where required."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Conservation Letters — Author Guidelines",
+    "url": "https://conbio.onlinelibrary.wiley.com/hub/journal/1755263x/homepage/forauthors.html"
+  },
+  "citationStyle": "conservation-letters",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "graphical-abstract",
+        "postable-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "独立支持材料"
+        },
+        "graphical-abstract": {
+          "en": "Social media image",
+          "zh": "社交媒体配图"
+        },
+        "postable-abstract": {
+          "en": "Social media summary",
+          "zh": "社交媒体摘要"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": "Choose manuscript or a separate upload. Complete proof retains the supplied contents."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Short title under 70 characters."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "description": "Letters, Review, or Policy Perspective."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Abstract words",
+        "zh": "摘要字数"
+      },
+      "description": "Word count of abstract."
+    },
+    "manuscript_word_count": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript words",
+        "zh": "正文字数"
+      },
+      "description": "Words from Abstract through Acknowledgments, excluding references."
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "en": "Reference count",
+        "zh": "文献数量"
+      },
+      "description": "Number of references."
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "en": "Figure count",
+        "zh": "插图数量"
+      },
+      "description": "Number of figures."
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "en": "Table count",
+        "zh": "表格数量"
+      },
+      "description": "Number of tables."
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding phone",
+        "zh": "通讯电话"
+      },
+      "description": "Telephone including country code."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement"
+    ]
+  },
+  "slotOrder": [
+    "correspondence",
+    "present-addresses",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ethics-statement",
+    "ai-declaration",
+    "postable-abstract",
+    "appendix",
+    "supporting-note",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "supporting-information",
+    "supplementary"
+  ],
+  "requires": "0.18.4"
+}

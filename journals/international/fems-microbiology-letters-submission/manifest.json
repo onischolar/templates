@@ -47,12 +47,15 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Complete copy keeps all content. Use separate table, figure and legend slots. Main text marks displays for separate submission.",
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
         "review-copy",
-        "anonymous-main",
+        "manuscript",
         "title-page",
         "supplement",
         "figures-file",
@@ -63,10 +66,6 @@
         "review-copy": {
           "zh": "完整审阅稿",
           "en": "Complete review copy"
-        },
-        "anonymous-main": {
-          "zh": "匿名正文（图表另交）",
-          "en": "Anonymous text (separate displays)"
         },
         "title-page": {
           "zh": "独立题名页",
@@ -87,6 +86,10 @@
         "legends-file": {
           "zh": "独立图说明",
           "en": "Separate figure legends"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         }
       }
     },
@@ -115,6 +118,7 @@
     "body",
     "discussion",
     "data-availability",
+    "data-availability-blind",
     "bibliography",
     "tables",
     "figure-legends",
@@ -135,7 +139,8 @@
       "funding",
       "author-contributions",
       "competing-interests",
-      "ai-disclosure"
+      "ai-disclosure",
+      "data-availability"
     ]
   }
 }

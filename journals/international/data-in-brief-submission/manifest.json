@@ -73,6 +73,18 @@
         "en": "Related research article"
       },
       "description": "Enter related research article."
+    },
+    "anonymous_data_access": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据声明",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "匿名稿的数据来源和获取条件，不含作者识别信息。",
+        "en": "Data access and availability without author-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -83,24 +95,29 @@
     "experimental-methods",
     "limitations",
     "ethics-statement",
+    "ethics-statement-blind",
     "cr-edit",
     "acknowledgements",
     "funding",
     "competing-interests",
     "appendix",
+    "ai-declaration",
     "bibliography"
   ],
   "review": {
     "privateFields": [
       "correspondence",
       "repository_url",
-      "archive_url"
+      "archive_url",
+      "data_access"
     ],
     "privateSlots": [
       "author-contact",
       "acknowledgements",
       "funding",
-      "author-contributions"
+      "author-contributions",
+      "ethics-statement",
+      "competing-interests"
     ]
   }
 }

@@ -136,7 +136,7 @@
   }
   if "appendix" in slots{
     part([Annexes],{
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [Annexe])
       counter(heading).update(0)
       set par(spacing:lead,first-line-indent:12pt)
       s("appendix")

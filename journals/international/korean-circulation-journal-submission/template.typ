@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let oni-export-notice(en,zh,tw)={
+    let lang=meta.at("lang",default:"en-US")
+    let code=meta.at("lang_code",default:"en")
+    text(style:"italic",if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   show:oni-academic-defaults.with(table-align:left)
   let has(x)=x not in (none,"",[],[ ])
   let s(k)=slots.at(k,default:none)
@@ -11,7 +16,7 @@
   let part=m("document_part",default:"Complete manuscript")
   let article=m("article_type",default:"Original Research")
   let erratum=article=="Erratum"
-  let blind=m("is_blind",default:false) or part=="Blinded main manuscript"
+  let blind=meta.is_blind
   let authors=if blind{()}else{m("authors",default:())}
   let degrees=m("author_degrees").split(";")
   let units=authors.map(a=>{
@@ -171,4 +176,5 @@
       }
     }
   }
+  if not erratum and part!="Title page" and (has(s("erratum-before")) or has(s("erratum-after"))) {block(width:100%,oni-export-notice("Correction fields are for an Erratum. Select “Erratum” as the article type to export them.","更正前后栏目用于勘误稿，请将稿件类型选择为“勘误”导出。","更正前後欄目用於勘誤稿，請將稿件類型選擇為「勘誤」匯出。"))}
 }

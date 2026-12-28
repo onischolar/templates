@@ -14,7 +14,7 @@
   let degree=if chosen=="phd"{tr("Doctor of Philosophy","Dochtúir Fealsúnachta")}else if chosen=="md"{tr("Doctor of Medicine","Dochtúir Leighis")}else if chosen=="ma"{tr("Master of Arts","Máistir Ealaíon")}else if chosen=="msc"{tr("Master of Science","Máistir Eolaíochta")}else if chosen=="mlitt"{tr("Master of Letters","Máistir Litríochta")}else{m("degree_title")}
   let named=not m("is_blind",d:false)
   let names=if named{m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)}else{()}
-  let lead=if m("spacing",d:"1.5")=="1"{0pt}else{6pt}
+  let lead=if m("spacing",d:"1.5")=="1"{1.8pt}else{8.7pt}
   set document(title:m("title"),author:names)
   set text(font:latin-serif,size:12pt,lang:if ga{"ga"}else{"en"},region:"IE",fill:black,top-edge:1em,bottom-edge:0pt)
   set page(paper:"a4",margin:(left:40mm,right:25mm,top:25mm,bottom:25mm),numbering:none)

@@ -36,7 +36,7 @@
   let doctoral=selected=="Doctor of Philosophy" or (selected=="Other degree" and m("degree_level",d:"doctoral")=="doctoral")
   let work=if doctoral{"Dissertation"}else{"Thesis"}
   let sz=int(m("body_size",d:"12"))*1pt
-  let lead=if m("spacing",d:"2")=="1"{0pt}else if m("spacing",d:"2")=="1.5"{sz*.5}else{sz}
+  let lead=if m("spacing",d:"2")=="1"{1.8pt}else if m("spacing",d:"2")=="1.5"{sz*.725}else{sz*1.3}
   let body-font=if m("font_family",d:"serif")=="serif"{latin-serif}else{latin-sans}
   set document(title:m("title"),author:names)
   set text(font:body-font,size:sz,lang:"en",region:"US",fill:black,top-edge:1em,bottom-edge:0pt)

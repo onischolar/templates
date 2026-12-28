@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let document-type = meta.at("document_type", default: "full")
   let supplement-only = document-type == "supplement"
@@ -85,13 +91,24 @@
     statement("author-contributions", "Author contributions")
     statement("competing-interests", "Competing interests")
   }
-  statement("data-availability", "Data and materials availability")
+  statement(if meta.is_blind{"data-availability-blind"}else{"data-availability"}, "Data and materials availability")
   if "supplement-list" in slots {
     heading(level: 1, outlined: false)[Supplementary materials]
     slots.at("supplement-list")
   }
   }
-  if document-type != "article" and (supplement-only or "supplement-list" in slots or "materials-and-methods" in slots or "appendix" in slots) {
+  if document-type == "article" {
+    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supplement” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+    }
+    if slots.at("materials-and-methods", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Materials and Methods: Submit this separately. Select “Separate supplement” under Export file to create it.", "材料与方法需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "材料與方法須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+    }
+    if slots.at("separate-supplement", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Separate supplement” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+    }
+  }
+  if document-type != "article" and (supplement-only or "supplement-list" in slots or "materials-and-methods" in slots or "appendix" in slots or "separate-supplement" in slots) {
     if not supplement-only { pagebreak(weak: true) }
     set page(numbering: "S1")
     counter(page).update(1)
@@ -122,8 +139,7 @@
     if "appendix" in slots { slots.appendix }
     else if supplement-only and "materials-and-methods" not in slots { slots.body }
     if supplement-only and slots.at("bibliography", default: none) not in (none, [], [ ]) {
-      block(sticky: true, below: 10pt, text(size: 17.2pt, weight: "bold")[References and Notes])
-      render-bib(slots.bibliography, size: 12pt, leading: 9.7pt, entry-spacing: 10pt)
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [References and Notes are in the main manuscript.]))
     }
   }
 }

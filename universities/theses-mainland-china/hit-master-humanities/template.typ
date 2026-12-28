@@ -42,7 +42,7 @@
     return new-cover(align(center + horizon, stack(dir: ttb, spacing: 16mm, upright(meta.title), upright("哈尔滨工业大学"+degree+"学位论文"))))
   }
   if get("cover_pdf") != "" and not meta.is_blind {
-    oni-embed-pdf-pages(get("cover_pdf"), pages: meta.at("cover_pages", default: (1,)))
+    oni-embed-pdf-pages(get("cover_pdf"), pages: range(1,calc.max(1,calc.floor(meta.at("cover_pages", default: 1)))+1))
   } else {
     new-cover({
       set par(justify: false, first-line-indent: 0pt)

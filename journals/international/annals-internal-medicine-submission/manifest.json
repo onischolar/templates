@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "annals-of-internal-medicine",
   "reference": {
-    "label": "Annals of Internal Medicine Information for Authors, June 27, 2024, § II.B and Original Research article appendix (ACP official PDF, archived copy)",
+    "label": "Annals of Internal Medicine Information for Authors, June 27, 2024",
     "url": "https://pubrica.com/wp-content/uploads/2025/05/Annals-of-Internal-Medicine_Information-for-Authors.pdf"
   },
   "params": {
@@ -63,7 +63,7 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Review copy includes supplementary materials. Select Supplementary materials to export the separate supporting file.",
+      "description": "For independently numbered references, create a separate supplement manuscript with only its own content and references.",
       "setup": true,
       "options": [
         "manuscript",
@@ -85,6 +85,30 @@
         }
       },
       "default": "review-copy"
+    },
+    "anonymous_role_funding_source": {
+      "type": "string",
+      "label": {
+        "zh": "匿名资助方角色",
+        "en": "Anonymous role funding source"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -123,6 +147,10 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "role-funding-source",
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

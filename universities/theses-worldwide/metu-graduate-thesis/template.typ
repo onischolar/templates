@@ -255,6 +255,7 @@
     if not ns.any(x=>x.func()==heading and x.fields().at("depth",default:x.fields().at("level",default:1))==1){heading(level:1)[Appendix]}
     a
   }
+  if not phd and named and has("biography"){block(width:100%,above:6pt,below:6pt,[The curriculum vitae is included in the doctoral dissertation format. Select Doctorate if applicable.])}
   if phd and named and has("biography"){
     odd()
     front([CURRICULUM VITAE])

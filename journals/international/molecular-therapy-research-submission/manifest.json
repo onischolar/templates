@@ -1,0 +1,159 @@
+{
+  "id": "molecular-therapy-research-submission",
+  "name": {
+    "en": "Molecular Therapy Research Manuscript",
+    "zh": "《分子治疗》（Molecular Therapy）论文投稿稿"
+  },
+  "description": {
+    "en": "For original research submissions to the Molecular Therapy family of journals.",
+    "zh": "适用于 Molecular Therapy 系列期刊的原创研究论文投稿。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "cell",
+  "reference": {
+    "label": "Information for Authors",
+    "url": "https://els-jbs-prod-cdn.jbs.elsevierhealth.com/pb-assets/journals/society/molecular-therapy/multimedia_files-Authors_MT-1579871426183.pdf"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": "Select main text, complete proof, supplement, graphical abstract, cover letter or separate eTOC synopsis.",
+      "default": "review-copy",
+      "setup": true,
+      "options": [
+        "review-copy",
+        "submission",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter",
+        "etoc"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review PDF",
+          "zh": "完整核对稿"
+        },
+        "submission": {
+          "en": "Submission text (upload source images separately)",
+          "zh": "投稿正文（原图另传）"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "graphical-abstract": {
+          "en": "Separate graphical abstract",
+          "zh": "独立图形摘要"
+        },
+        "cover-letter": {
+          "en": "Separate cover letter",
+          "zh": "独立投稿信"
+        },
+        "etoc": {
+          "en": "Separate eTOC synopsis",
+          "zh": "独立目录简介"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Enter the running title or short title, if used."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Enter the corresponding author’s full postal address."
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": "Corresponding author telephone, if requested."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Continuous review line numbers are required; disable only for an accessible reading copy.",
+      "default": true,
+      "setup": true
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "en": "Fax",
+        "zh": "传真"
+      },
+      "description": "Corresponding author fax number if available."
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "correspondence",
+    "equal-contribution",
+    "author-note",
+    "abstract",
+    "introduction",
+    "results",
+    "body",
+    "discussion",
+    "methods",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "etoc-synopsis",
+    "graphical-summary",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "author-note",
+      "equal-contribution",
+      "cover-letter",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "consent",
+      "data-availability",
+      "ethics-statement"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

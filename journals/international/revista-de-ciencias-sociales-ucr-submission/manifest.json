@@ -1,0 +1,97 @@
+{
+  "id": "revista-de-ciencias-sociales-ucr-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista de Ciencias Sociales (Universidad de Costa Rica) – Research Article",
+    "zh": "《社会科学杂志》（哥斯达黎加大学）研究论文投稿"
+  },
+  "description": {
+    "en": "Research article for Revista de Ciencias Sociales (Universidad de Costa Rica) with bilingual titles and abstracts, journal-specific figures and references, and separate author information.",
+    "zh": "适用于《社会科学杂志》（哥斯达黎加大学）研究论文投稿，支持双语题名、摘要、图表及参考文献、独立作者信息页。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-ciencias-sociales-ucr-submission/citation.csl",
+  "reference": {
+    "label": "Revista de Ciencias Sociales (Universidad de Costa Rica) – Directrices para autores/as",
+    "url": "https://revistas.ucr.ac.cr/index.php/rsociales/about/submissions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title and author information",
+          "zh": "标题及作者信息"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Título en español",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for an English or Portuguese manuscript.",
+        "zh": "英、葡语主稿的西语译题。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Palabras clave",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，使用逗号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "research-note",
+    "body",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "ethics",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "author-bio"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "research-note",
+      "funding",
+      "author-bio"
+    ]
+  }
+}

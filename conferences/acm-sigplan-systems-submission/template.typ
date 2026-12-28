@@ -1,16 +1,33 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("ethics-considerations", "ethics-considerations-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
   show:oni-academic-defaults
   let b=meta.is_blind
+  let venue=meta.at("venue",default:"standard")
+  let export-file=meta.at("export_file",default:"standard")
+  let supplement=export-file=="supplement"
+  let include-appendix=export-file=="complete" or venue not in ("ppopp","cgo","cc","eurosys","ismm")
+  let paper-type=meta.at("paper_type",default:"standard")
+  let title-prefix=if venue in ("cgo","cc") and b { if paper-type=="tool" {"Tool: "} else if paper-type=="practical" {if venue=="cc" {"Practice: "} else {"Practical: "}} else {""} } else {""}
+  let paper-title=if meta.title!="" {if venue=="lctes" and paper-type=="wip" and not meta.title.ends-with("(WIP)") {meta.title+" (WIP)"} else if title-prefix!="" and not meta.title.starts-with(title-prefix) {title-prefix+meta.title} else {meta.title}} else {""}
   let g(k)=meta.at(k,default:"")
   let review=b or g("review_copy")==true
-  let a4=g("a4")==true
+  let a4=g("a4")==true and venue!="sigcomm"
   let pid=g("sigcomm_paper_id")
-  let sigcomm=pid!="" or g("sigcomm_experience")==true
-  let title=if g("sigcomm_experience")==true and not meta.title.starts-with("Experience:"){[Experience: #meta.title]}else{meta.title}
-  let width=if a4{210mm}else{8.5in}
-  let height=if a4{297mm}else{11in}
+  let sigcomm=venue=="sigcomm" or pid!="" or g("sigcomm_experience")==true
+  let title=if g("sigcomm_experience")==true and not meta.title.starts-with("Experience:"){[Experience: #meta.title]}else{paper-title}
+  let width=if a4 and not sigcomm{210mm}else{8.5in}
+  let height=if a4 and not sigcomm{297mm}else{11in}
+  let body-height=if sigcomm{9.25in}else{9in}
   let authors=if b{()}else{meta.authors}
   let names=authors.map(a=>a.name)
   let units=authors.map(a=>a.at("affiliation",default:"")).dedup()
@@ -24,9 +41,9 @@
       if calc.odd(here().page()){g("meeting_line")}else{aif})
   }
   let fol=context if review or not b{align(center,text(counter(page).display("1"),size:7pt))}
-  let face=latin-serif.slice(3)
+  let face=if venue=="atc"{latin-serif}else if venue=="systor"{("Linux Libertine O",)+latin-serif}else{latin-serif.slice(3)}
   set document(title:title,author:names)
-  set page(width:width,height:height,margin:(x:(width - 7in)/2,y:(height - 9in)/2),columns:2,header:hline,header-ascent:15pt,footer:fol,footer-descent:8pt,numbering:none)
+  set page(width:width,height:height,margin:(x:(width - 7in)/2,y:(height - body-height)/2),columns:2,header:if venue in ("atc","systor"){none}else{hline},header-ascent:15pt,footer:fol,footer-descent:8pt,numbering:none)
   set columns(gutter:.33in)
   set text(font:face,size:10pt,lang:"en",hyphenate:true,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:10pt,leading:2pt,spacing:2pt,justify:true)
@@ -36,12 +53,14 @@
     if g("subtitle")!=""{v(5pt);align(center,text(g("subtitle"),size:12pt,font:latin-sans))}
     v(12pt)
     if b{
-      if pid!=""{align(center,text(size:11pt,context {
+      if venue=="atc" {
+        if g("atc_paper_id")!="" { align(center,text([Paper \##g("atc_paper_id")],size:12pt)) }
+      } else if pid!=""{align(center,text(size:11pt,context {
         let end=query(<sigcomm-main-end>).first().location().page()
         let total=counter(page).final().first()
         [Paper \##pid, #end pages body, #total pages total]
       }))}
-      else{align(center,text([Anonymous Author(s)],size:12pt))}
+      else if venue!="systor"{align(center,text([Anonymous Author(s)],size:12pt))}
     }
     else if units.len()>0{
       let cards=units.map(u=>align(center,block({
@@ -59,8 +78,10 @@
     if not b and "teaser" in slots{slots.at("teaser")}
     if b and "teaser-blind" in slots{slots.at("teaser-blind")}
   }
-  place(top+left,scope:"parent",float:true,clearance:6pt,block(width:100%,front))
-  set par.line(numbering:if g("review_copy")==true or (sigcomm and b){n=>text(str(n),size:6pt,fill:red)}else{none},number-clearance:16pt,numbering-scope:"document")
+  if not supplement { place(top+left,scope:"parent",float:true,clearance:6pt,block(width:100%,front)) }
+  let line-pref=meta.at("line_numbers",default:"default")
+  let line-numbers=if line-pref=="off"{false}else if line-pref=="on"{true}else{g("review_copy")==true or (sigcomm and b) or (b and venue in ("asplos","cgo","cc","lctes","sle","ismm"))}
+  set par.line(numbering:if line-numbers and not supplement{n=>text(str(n),size:6pt,fill:red)}else{none},number-clearance:16pt,numbering-scope:"document")
   show table:set text(size:10pt)
   show table:set par.line(numbering:none)
   show footnote.entry:set par.line(numbering:none)
@@ -80,6 +101,7 @@
     }
   }
   let section(t,x)={heading(t,numbering:none);x}
+  if not supplement {
   if "abstract" in slots{section([Abstract],slots.abstract)}
   if g("ccs_concepts")!=""{section([CCS Concepts],g("ccs_concepts"))}
   if meta.keywords_list.len()>0{section([Keywords],meta.keywords_list.join(", "))}
@@ -91,6 +113,7 @@
       line(length:36pt,stroke:.4pt)
       g("publication_footer")
     }))
+  }
   }
   show figure.caption:set text(size:10pt,weight:"bold")
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
@@ -106,13 +129,26 @@
       else if not h or x.func() not in (parbreak,linebreak){x;h=false}
     }
   }
+  if supplement {
+    if paper-title!="" { align(center,text(paper-title,size:14pt,weight:"bold")) }
+    if slots.at("appendix",default:[])!=[] {
+      set heading(numbering:"A.1", supplement: [Appendix])
+      counter(heading).update(0)
+      slots.appendix
+    }
+    if slots.at("bibliography",default:none) not in (none,[],[ ]) {section([References],render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
+    else if slots.at("bib_manual",default:none) not in (none,[],[ ]) {section([References],slots.bib_manual)}
+  } else {
   run(slots.body)
+  if slots.at("ethics-considerations",default:[])!=[] { section([Ethical Considerations],slots.at("ethics-considerations")) }
   if "ai-use" in slots{section([AI Use],slots.at("ai-use"))}
   if not b and "acknowledgements" in slots{section([Acknowledgments],slots.acknowledgements)}
   [#metadata(none)<sigcomm-main-end>]
   if (slots.at("bibliography",default:none) not in (none,[],[ ])){section([References],render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
-  if "appendix" in slots{
-    set heading(numbering:"A.1");counter(heading).update(0)
+  if include-appendix and "appendix" in slots{
+    set heading(numbering:"A.1", supplement: [Appendix]);counter(heading).update(0)
     slots.appendix
+  }
+  if not include-appendix and slots.at("appendix",default:none) not in (none,[],[ ]) { block(width:100%,above:6pt,text(style:"italic",if venue=="ismm"{[ISMM requires appendices as supplementary material. Select Separate appendix to export it, or Complete reading copy to inspect everything.]}else{[Appendix not included in this venue submission. Select Complete reading copy to inspect it, or Separate appendix where permitted.]})) }
   }
 }

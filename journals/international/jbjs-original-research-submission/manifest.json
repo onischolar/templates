@@ -73,7 +73,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose complete or separate files. In main, put tables and figures in their own slots. Use named or full Body sections, not both.",
+      "description": {
+        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
+        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -130,6 +133,7 @@
     "acknowledgements",
     "funding",
     "ethics-statement",
+    "anonymous-ethics-statement",
     "competing-interests",
     "bibliography",
     "tables",
@@ -141,6 +145,11 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "ethics-statement",
+      "competing-interests",
+      "funding"
     ]
   },
   "requires": "0.18.4"

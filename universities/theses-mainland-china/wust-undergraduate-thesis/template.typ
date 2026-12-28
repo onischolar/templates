@@ -118,7 +118,7 @@
     s("symbols")
     pagebreak(weak:true)
   }
-  if work or has("bibliography") or has("appendix") or has("acknowledgements") or (medical and has("review")){
+  if work or has("bibliography") or has("appendix") or has("acknowledgements") or (medical and (has("review") or has("review-bibliography"))){
     if m("print_sides")=="double"{pagebreak(to:"odd",weak:true)}
     set page(..sheet,header:hdr,header-ascent:2mm,numbering:"1",footer:folio("1"),footer-descent:5mm)
     counter(page).update(1)
@@ -231,5 +231,9 @@
       endhead([综述参考文献])
       s("review-bibliography")
     }
+  }
+
+  if (not medical) and ("review", "review-bibliography",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(if meta.lang_code == "zh" { "综述及综述参考文献不在当前学科版式中，请切换“学科－医学”查看。" } else { "The review and its references are for the medical format. Choose Medicine under Discipline to review them." }))
   }
 }

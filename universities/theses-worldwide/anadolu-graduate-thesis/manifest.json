@@ -130,7 +130,7 @@
         "zh": "AI使用",
         "en": "Generative AI use"
       },
-      "description": "Choose the truthful declaration and supply the actual uses if applicable.",
+      "description": "Choose the truthful declaration and supply the uses if applicable.",
       "setup": true,
       "default": "undecided",
       "options": [
@@ -231,7 +231,7 @@
         "zh": "答辩日期",
         "en": "Defense date"
       },
-      "description": "Enter the actual approval date."
+      "description": "Enter the approval date."
     },
     "committee": {
       "type": "string",
@@ -263,7 +263,7 @@
         "zh": "AI工具",
         "en": "AI tools"
       },
-      "description": "Enter the actual generative AI tools."
+      "description": "Enter the generative AI tools."
     },
     "ai_purpose": {
       "type": "string",
@@ -288,8 +288,22 @@
         "zh": "提交方式",
         "en": "Submission version"
       },
-      "description": "Enter digital for the national repository or print for institute submission; signatures are never fabricated.",
-      "default": "digital"
+      "description": "Digital omits private biography; print includes it.",
+      "default": "digital",
+      "options": [
+        "digital",
+        "print"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "国家论文库电子版",
+          "en": "National repository (digital)"
+        },
+        "print": {
+          "zh": "学院纸本",
+          "en": "Institute submission (print)"
+        }
+      }
     }
   },
   "review": {

@@ -1,0 +1,60 @@
+{
+  "id": "aag-annual-meeting-abstract",
+  "name": {
+    "zh": "美国地理学家协会 AAG 年会摘要",
+    "en": "American Association of Geographers (AAG) Annual Meeting Abstract"
+  },
+  "description": {
+    "zh": "适用于 AAG 年会论文、线上报告和海报投稿摘要，以及供参会者阅读的论文或讲义。",
+    "en": "For AAG Annual Meeting paper, virtual paper and poster abstracts, with an optional paper or handout for attendees."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "2027 AAG Annual Meeting — Submission Guidelines, Abstract Guidelines",
+    "url": "https://aag.secure-platform.com/aag2027/page/submissions/guidelines"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Abstract: 250 words, purpose, methods and conclusions. Plain text, no lists, bold, italics or superscripts. Separate keywords with commas.",
+      "setup": true,
+      "default": "abstract",
+      "options": [
+        "abstract",
+        "proof"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "投稿摘要",
+          "en": "Submission abstract"
+        },
+        "proof": {
+          "zh": "参会论文或讲义",
+          "en": "Conference paper or handout"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

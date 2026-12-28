@@ -155,6 +155,7 @@
     }
     if ug{publication();originality()}else{originality();publication()}
     if not ug and has(s("publications")){front([PERNYATAAN PUBLIKASI]);s("publications");mysign();next()}
+  if ug and has(s("publications")){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",[Pernyataan publikasi ini tidak disertakan dalam format S1. Pilih S2 atau S3 untuk mengekspornya pada format yang sesuai.]))}
   }
   let summary(en:false)={
     let a=s(if en{"abstract-en"}else{"abstract"})

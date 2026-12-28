@@ -1,0 +1,244 @@
+{
+  "id": "university-of-alaska-anchorage-monograph-thesis",
+  "name": {
+    "zh": "阿拉斯加大学安克雷奇分校硕博学位论文（专著式）",
+    "en": "University of Alaska Anchorage Monograph Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于阿拉斯加大学安克雷奇分校硕博学位论文（专著式）。OniScholar 社区模板。",
+    "en": "For monograph thesis and dissertation at University of Alaska Anchorage. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis Formatting Handbook",
+    "url": "https://www.uaa.alaska.edu/academics/graduate-school/students/_documents/Thesis%20Formatting%20Handbook_AY%202022-2023.docx.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official award name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Official academic program name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Degree award month and year, e.g. May 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "prior_degree": {
+      "type": "string",
+      "label": {
+        "zh": "原学位",
+        "en": "Prior degree"
+      },
+      "description": "Highest previous degree initials, e.g. B.S.",
+      "setup": false,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Full name and degree, e.g. Jane Smith, Ph.D.",
+      "setup": true,
+      "default": ""
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席",
+        "en": "Committee co-chair"
+      },
+      "description": "Optional co-chair name and degree.",
+      "setup": false,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Other members’ names and degrees, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "department_head": {
+      "type": "string",
+      "label": {
+        "zh": "项目负责人",
+        "en": "Program director"
+      },
+      "description": "Name and degree of the program director.",
+      "setup": false,
+      "default": ""
+    },
+    "college_dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "College dean"
+      },
+      "description": "Dean name and degree.",
+      "setup": false,
+      "default": ""
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Full official college name, e.g. College of Arts and Sciences.",
+      "setup": false,
+      "default": ""
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate school dean"
+      },
+      "description": "Name and degree of the graduate school dean.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional registration year, e.g. 2027.",
+      "setup": false,
+      "default": ""
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Both 1.5 and 2 are allowed; use your approved discipline style.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Text size"
+      },
+      "description": "Choose a consistent permitted font size.",
+      "setup": false,
+      "default": "12",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "preface",
+    "dedication",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateParams": [
+      "advisor",
+      "cochair",
+      "committee",
+      "department_head",
+      "college_dean",
+      "graduate_dean"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "preface",
+      "approval"
+    ]
+  }
+}

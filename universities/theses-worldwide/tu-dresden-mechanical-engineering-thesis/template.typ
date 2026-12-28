@@ -200,6 +200,7 @@
     }
   }
   if has("ai-documentation") { part([Dokumentation verwendeter KI-Hilfsmittel],slot("ai-documentation")) }
+  if not doctor and named and (has("publications") or has("contribution") or has("biography")){block(width:100%,above:6pt,below:6pt,[Wissenschaftliche Beiträge, Eigenanteilserklärung und Lebenslauf gehören zur Promotionsfassung. Wählen Sie die Dissertation, falls zutreffend.])}
   if doctor and named {
     if has("publications") { part([Wissenschaftliche Beiträge],slot("publications")) }
     if has("contribution") { part([Erklärung zum Eigenanteil],slot("contribution")) }

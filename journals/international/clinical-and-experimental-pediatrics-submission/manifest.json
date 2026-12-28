@@ -12,10 +12,10 @@
     "en": "For English manuscripts, separate title pages and graphical abstracts submitted to Clinical and Experimental Pediatrics."
   },
   "reference": {
-    "label": "Instructions for Authors, revised June 18, 2026; official February 25, 2025 Word templates",
+    "label": "Instructions for Authors, revised June 18, 2026",
     "url": "https://www.e-cep.org/file/CEP_guideline_for_authors.pdf"
   },
-  "citationStyle": "https://raw.githubusercontent.com/citation-style-language/styles-distribution/master/vancouver-superscript.csl",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clinical-and-experimental-pediatrics-submission/citation.csl",
   "requires": "0.18.4",
   "slotOrder": [
     "abstract",
@@ -114,7 +114,10 @@
         "zh": "文件类型",
         "en": "Document part"
       },
-      "description": "Select the full manuscript, anonymous main document, separate title page, or independent graphical abstract.",
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
       "setup": true,
       "default": "Complete manuscript",
       "options": [
@@ -129,8 +132,8 @@
           "en": "Complete manuscript"
         },
         "Blinded main manuscript": {
-          "zh": "匿名主稿",
-          "en": "Blinded main manuscript"
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         },
         "Title page": {
           "zh": "题名页",
@@ -180,7 +183,7 @@
         "zh": "电话",
         "en": "Telephone"
       },
-      "description": "Enter the corresponding author’s actual telephone number."
+      "description": "Enter the corresponding author’s telephone number."
     },
     "video_url": {
       "type": "string",
@@ -188,7 +191,7 @@
         "zh": "视频链接",
         "en": "Video URL"
       },
-      "description": "Enter the actual URL of the separately submitted video, if applicable."
+      "description": "Enter the URL of the separately submitted video, if applicable."
     }
   }
 }

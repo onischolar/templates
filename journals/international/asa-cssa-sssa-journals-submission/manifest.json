@@ -5,16 +5,16 @@
     "en": "ASA/CSSA/SSSA Journal Submission Manuscript"
   },
   "description": {
-    "zh": "适用于 Agronomy Journal、Crop Science、Soil Science Society of America Journal、Agricultural & Environmental Letters、Agrosystems, Geosciences & Environment、Crop, Forage & Turfgrass Management、Journal of Environmental Quality、Journal of Plant Registrations、Natural Sciences Education、The Plant Genome、The Plant Phenome Journal、Urban Agriculture & Regional Food Systems、Vadose Zone Journal 共同投稿格式。",
-    "en": "For common submission formatting in Agronomy Journal, Crop Science, Soil Science Society of America Journal, Agricultural & Environmental Letters, Agrosystems, Geosciences & Environment, Crop, Forage & Turfgrass Management, Journal of Environmental Quality, Journal of Plant Registrations, Natural Sciences Education, The Plant Genome, The Plant Phenome Journal, Urban Agriculture & Regional Food Systems, and Vadose Zone Journal."
+    "zh": "适用于采用 ASA、CSSA、SSSA 共用格式的农学、作物和土壤科学期刊投稿稿。",
+    "en": "For submissions to agronomy, crop and soil science journals using the common ASA, CSSA and SSSA format."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "apa",
   "reference": {
-    "label": "ASA/CSSA/SSSA Publications Handbook and Style Manual, February 2024; current 2026 author instructions and official AJ, CS, SSSAJ manuscript DOCX and checklist",
-    "url": "https://www.agronomy.org/files/publications/style/style-manual.pdf"
+    "label": "ASA, CSSA, SSSA Publications Handbook and Style Manual",
+    "url": "https://www.sciencesocieties.org/publications/journals/author-resources/style-manual"
   },
   "requires": "0.18.4",
   "params": {
@@ -24,12 +24,14 @@
         "zh": "文件类型",
         "en": "File type"
       },
-      "description": "For double-blind journals, export the manuscript anonymously and a separate named title page.",
+      "description": "For double-blind review, export anonymous manuscript plus named title page. Export supplements separately or choose complete reading copy.",
       "setup": true,
       "default": "manuscript",
       "options": [
         "manuscript",
-        "title-page"
+        "title-page",
+        "complete",
+        "supplemental"
       ],
       "optionLabels": {
         "manuscript": {
@@ -39,6 +41,14 @@
         "title-page": {
           "zh": "单独题名页",
           "en": "Separate title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplemental": {
+          "zh": "独立补充材料",
+          "en": "Supplemental material"
         }
       }
     },
@@ -87,7 +97,7 @@
         "zh": "利益冲突",
         "en": "Conflict of interest"
       },
-      "description": "State actual conflicts, or state if there are none. Identifying details belong in the named title page."
+      "description": "State conflicts, or state if there are none. Identifying details belong in the named title page."
     },
     "author_contributions": {
       "type": "string",
@@ -111,7 +121,7 @@
         "zh": "生成式 AI 声明",
         "en": "Generative AI declaration"
       },
-      "description": "List actual AI tools, version and reasons, and your human review if applicable."
+      "description": "List AI tools, version and reasons, and your human review if applicable."
     },
     "funding": {
       "type": "string",
@@ -128,6 +138,31 @@
         "en": "Anonymous conflict statement"
       },
       "description": "For anonymous review, enter a non-identifying conflict statement only."
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": "Remove author, institution and identifying links for anonymous review."
+    },
+    "anonymous_supplemental_material": {
+      "type": "string",
+      "label": {
+        "zh": "匿名补充材料说明",
+        "en": "Anonymous supplemental statement"
+      },
+      "description": "Remove author, institution and identifying links for anonymous review."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Keep on for submission; turn off for an accessible reading copy.",
+      "default": true
     }
   },
   "slotOrder": [
@@ -136,13 +171,16 @@
     "body",
     "appendix",
     "acknowledgements",
-    "bibliography"
+    "bibliography",
+    "supplemental-content"
   ],
   "review": {
     "privateFields": [
       "author_contributions",
       "funding",
-      "conflict_of_interest"
+      "conflict_of_interest",
+      "data_availability",
+      "supplemental_material"
     ],
     "privateSlots": [
       "acknowledgements"

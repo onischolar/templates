@@ -14,7 +14,7 @@
   let degree=m("degree",d:"Doctor of Philosophy")
   let printed=m("binding",d:"electronic")=="printed"
   let cover-name=if has(m("cover_author")) and named {m("cover_author")} else {names.join(", ")}
-  let lead=if m("line_spacing",d:"1.5")=="2" {12pt} else {6pt}
+  let lead=if m("line_spacing",d:"1.5")=="2" {15.6pt} else {8.7pt}
   let gap=lead+8pt
   let flip()=pagebreak(weak:true)
   set document(title:if has(m("title")) {m("title")} else {"Kingston University Research Degree Thesis"},author:names)

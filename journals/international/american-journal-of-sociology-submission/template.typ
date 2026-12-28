@@ -48,7 +48,7 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show raw.where(block:true):oni-raw-block
 
-  let named-manuscript=false
+  let named-manuscript=g("document_part",d:"manuscript")=="manuscript"
 
   let mode=g("document_part",d:"manuscript")
   let named=not meta.is_blind and (mode in ("title","review-copy","accepted") or named-manuscript)
@@ -85,7 +85,7 @@
     first-title([Supplementary material])
     if named {for a in authors{block(a.name)}}
     first-title()
-    section("Supplementary material","supplement")
+    if available("supplement") {s("supplement");parbreak()}
     if available("appendix"){section("Appendix","appendix")}
   }
 
@@ -130,7 +130,7 @@
   }
 
   if mode=="title"{first-title();if named{ident();private()}}
-  else if mode=="supplement"{suppl()}
+  else if mode=="supplement"{suppl();if available("supplement") or available("appendix"){refs(lead:15.6pt,gap:15.6pt)}}
   else {
     first-title()
     if named{ident()}
@@ -148,5 +148,12 @@
     deferred(image)
     if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}
     if mode=="review-copy"{section("Supplementary material","supplement")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
   }
 }

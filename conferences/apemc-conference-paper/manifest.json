@@ -1,0 +1,52 @@
+{
+  "id": "apemc-conference-paper",
+  "name": {
+    "zh": "亚太电磁兼容国际研讨会 APEMC 论文",
+    "en": "APEMC Conference Paper and Review Abstract"
+  },
+  "description": {
+    "zh": "适用于 APEMC 三至四页全文与一页评审摘要。",
+    "en": "For the full-length paper and one-page reviewed abstract at APEMC."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "APEMC 2027 Full-length Paper and One-page Abstract Templates",
+    "url": "https://apemc2027.org/paper-submission/"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "投稿类型",
+        "en": "Submission type"
+      },
+      "default": "full",
+      "options": [
+        "full",
+        "abstract"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全文",
+          "en": "Full paper"
+        },
+        "abstract": {
+          "zh": "评审摘要",
+          "en": "Reviewed abstract"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

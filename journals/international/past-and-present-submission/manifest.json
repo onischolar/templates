@@ -1,0 +1,109 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "id": "past-and-present-submission",
+  "name": {
+    "zh": "《过去与现在》投稿稿",
+    "en": "Past & Present Manuscript"
+  },
+  "description": {
+    "zh": "适用于《过去与现在》研究论文投稿及相应独立文件。",
+    "en": "For research manuscripts and accompanying files for Past & Present."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/past-and-present-submission/style.csl",
+  "reference": {
+    "label": "Past & Present Author Instructions",
+    "url": "https://academic.oup.com/past/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "accepted",
+        "review-copy",
+        "supplement",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        }
+      },
+      "description": "Choose the main manuscript or one of the required separate files. Named review copy is for checking, not blinded submission.",
+      "setup": true
+    },
+    "text_words": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "default": "",
+      "description": "Text word count."
+    },
+    "notes_words": {
+      "type": "string",
+      "label": {
+        "zh": "注释词数",
+        "en": "Notes word count"
+      },
+      "default": "",
+      "description": "Notes word count."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "supplement",
+    "figures",
+    "tables",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts"
+    ]
+  }
+}

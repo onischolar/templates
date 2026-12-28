@@ -1,0 +1,149 @@
+{
+  "id": "oncogene-research-submission",
+  "name": {
+    "en": "Oncogene Research Manuscript",
+    "zh": "《癌基因》（Oncogene）研究论文投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscripts for Oncogene and journals using the same research manuscript format.",
+    "zh": "适用于 Oncogene 及采用相同研究论文投稿版式的期刊。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oncogene-research-submission/citation.csl",
+  "reference": {
+    "label": "Guide to Authors",
+    "url": "https://www.nature.com/onc/authors-and-referees/gta"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": "Select manuscript text with separate source images, complete proof, supplement, graphical abstract or cover letter.",
+      "default": "review-copy",
+      "setup": true,
+      "options": [
+        "review-copy",
+        "submission",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review PDF",
+          "zh": "完整核对稿"
+        },
+        "submission": {
+          "en": "Submission text (upload source images separately)",
+          "zh": "投稿正文（原图另传）"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "graphical-abstract": {
+          "en": "Separate graphical abstract",
+          "zh": "独立图形摘要"
+        },
+        "cover-letter": {
+          "en": "Separate cover letter",
+          "zh": "独立投稿信"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Enter the running title or short title, if used."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Enter the corresponding author’s full postal address."
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": "Corresponding author telephone, if requested."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the total manuscript word count."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Continuous review line numbers are required; disable only for an accessible reading copy.",
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "correspondence",
+    "equal-contribution",
+    "author-note",
+    "abstract",
+    "introduction",
+    "results",
+    "body",
+    "discussion",
+    "methods",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ethics-statement",
+    "anonymous-ethics-statement",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "graphical-summary",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "author-note",
+      "equal-contribution",
+      "cover-letter",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

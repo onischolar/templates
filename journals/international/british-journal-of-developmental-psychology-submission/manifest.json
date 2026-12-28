@@ -1,0 +1,169 @@
+{
+  "id": "british-journal-of-developmental-psychology-submission",
+  "name": {
+    "en": "British Journal of Developmental Psychology Submission",
+    "zh": "英国发展心理学杂志投稿稿"
+  },
+  "description": {
+    "en": "For British Journal of Developmental Psychology research manuscripts, title pages and separate files.",
+    "zh": "适用于《英国发展心理学杂志》论文投稿、题名页和独立附件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "British Journal of Developmental Psychology Author Guidelines",
+    "url": "https://bpspsychub.onlinelibrary.wiley.com/hub/journal/2044835X/homepage/ForAuthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "graphical-final",
+        "graphical-abstract",
+        "contribution",
+        "revision",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revised manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "contribution": {
+          "zh": "独立贡献声明",
+          "en": "Separate statement of contribution"
+        },
+        "graphical-abstract": {
+          "zh": "独立图文摘要",
+          "en": "Separate graphical abstract"
+        },
+        "graphical-final": {
+          "zh": "具名图文摘要",
+          "en": "Named graphical abstract"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Running title under 40 characters.",
+      "default": ""
+    },
+    "figure_index": {
+      "type": "number",
+      "label": {
+        "zh": "图序号",
+        "en": "Figure index"
+      },
+      "default": 0,
+      "description": "0 exports all; enter a positive figure number for one artwork file."
+    },
+    "table_index": {
+      "type": "number",
+      "label": {
+        "zh": "表序号",
+        "en": "Table index"
+      },
+      "description": "0 exports all tables; enter a positive number for one table file.",
+      "default": 0
+    },
+    "preregistration": {
+      "type": "string",
+      "label": {
+        "zh": "预注册匿名链接",
+        "en": "Anonymous preregistration URL"
+      },
+      "default": "",
+      "description": "Anonymous preregistration URL required for systematic reviews."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "contribution-known",
+    "contribution-adds",
+    "graphical-abstract",
+    "graphical-abstract-legend",
+    "ai-disclosure"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-disclosure"
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   let has(v)=v not in ("",none,(),[])
   let blind=get("is_blind")==true
   let mode=get("paper_part",d:"proof")
-  let masked=blind or mode!="proof"
+  let masked=blind
   let authors=if masked {()}else{get("authors",d:())}
   let nm(a)=if has(a.at("name_en",default:"")){a.name_en}else{a.name}
   let units=authors.map(a=>a.at("affiliation_list",default:())).flatten().filter(u=>has(u.name))

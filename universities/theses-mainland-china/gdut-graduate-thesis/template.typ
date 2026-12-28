@@ -247,12 +247,18 @@
       counter(heading).update(0)
       set heading(numbering:(..ns)=>{
         let n=ns.pos()
-        if n.len()==1{[附录 #n.first()]}else{numbering("A.1",..n)}
+        if n.len()==1{[附录 #numbering("A",n.first())]}else{numbering("A.1",..n)}
       })
+          show heading.where(level:1):it=>{
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      it
+    }
       show figure.where(kind:image):set figure(numbering:appfnum)
       show figure.where(kind:table):set figure(numbering:appfnum)
       set math.equation(numbering:n=>[(#appenum(n))])
-      if not seq(s("appendix")).any(x=>x.func()==heading and x.at("depth",default:1)==1){heading([附录 1],numbering:none)}
+      if not seq(s("appendix")).any(x=>x.func()==heading and x.at("depth",default:1)==1){heading([附录 A],numbering:none);counter(heading).update(1)}
       oni-run-in-headings(content(s("appendix")),levels:(4,5,6))
     }
   }

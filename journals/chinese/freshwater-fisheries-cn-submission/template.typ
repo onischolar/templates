@@ -2,10 +2,46 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   show: oni-figures.with(translated: (image: [Fig.], table: [Tab.]))
   let value(k) = meta.at(k, default: "")
-  let part(k) = slots.at(k, default: none)
+  let part(k) = slots.at(if meta.is_blind and k in ("ethics-statement",) {k+"-blind"} else {k}, default: none)
   let has(k) = part(k) not in (none, [])
   let authors = if meta.is_blind { () } else { meta.authors }
   let units = authors.map(a => a.affiliation_list).flatten()
@@ -103,8 +139,7 @@
   set math.equation(numbering: "(1)", supplement: [式])
   body
   if has("appendix") {
-    heading(numbering: none)[附录]
-    part("appendix")
+    render-appendix(part("appendix"))
   }
   if has("ethics-statement") {
     heading(numbering: none)[伦理声明]

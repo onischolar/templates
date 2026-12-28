@@ -185,4 +185,34 @@
       put("implementation", parent: 1)
     }
   }
+  if (topic=="open" and not combined) and ("challenge-alignment","challenge-impact","challenge","step-impact","step",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "挑戰主題或STEP欄目未列入此開放主題稿。請選擇相應挑戰主題檢視。" }
+      else if code=="zh" { "挑战主题或STEP栏目未列入此开放主题稿。请选择相应挑战主题查看。" }
+      else if code=="ja" { "Challenge/STEP content is not part of this Open proposal. Select the corresponding Challenge topic to include it." }
+      else if code=="de" { "Challenge/STEP content is not part of this Open proposal. Select the corresponding Challenge topic to include it." }
+      else { "Challenge/STEP content is not part of this Open proposal. Select the corresponding Challenge topic to include it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (funding!="grant") and ("commercialisation",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "僅贈款的產業化欄目未列入此融資型別。請選擇僅贈款檢視。" }
+      else if code=="zh" { "仅赠款的产业化栏目未列入此融资类型。请选择仅赠款查看。" }
+      else if code=="ja" { "The grant-only commercialisation section is not part of this funding mode. Select Grant only to include it." }
+      else if code=="de" { "The grant-only commercialisation section is not part of this funding mode. Select Grant only to include it." }
+      else { "The grant-only commercialisation section is not part of this funding mode. Select Grant only to include it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (not implementation and not combined) and ("implementation",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "實施計劃須另交。請在階段選項中選擇“實施計劃（獨立附件）”生成。" }
+      else if code=="zh" { "实施计划须另交。请在阶段选项中选择“实施计划（独立附件）”生成。" }
+      else if code=="ja" { "The implementation plan is a separate attachment. Select “Implementation plan (10 pages)” in the stage options to create it." }
+      else if code=="de" { "The implementation plan is a separate attachment. Select “Implementation plan (10 pages)” in the stage options to create it." }
+      else { "The implementation plan is a separate attachment. Select “Implementation plan (10 pages)” in the stage options to create it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

@@ -2,6 +2,13 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind { (("data-availability", meta.at("anonymous_data_availability", default: "")), ("ethics", meta.at("anonymous_ethics", default: ""))).filter(x => x.last() != "").fold(slots, (acc, pair) => acc + ((pair.first()): text(pair.last()))) } else { slots }
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -66,6 +73,7 @@
       })
       if parts.translated != none { parts.translated }
       if parts.note != none { parts.note }
+      oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy (includes figures)” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿（含图）”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿（含圖）」檢視，並另行上傳原圖。")
       parts.footnotes
     }
   }
@@ -85,6 +93,10 @@
   } else if mode == "supplement" {
     if meta.title != "" { block(below:12pt,text(size:14pt,weight:"bold",meta.title)) }
     part("appendix","Supplementary material")
+    if has("appendix") and has("bibliography") {
+      heading(numbering:none)[References]
+      render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
+    }
   } else {
   if not is-main or not false {
     {

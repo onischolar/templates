@@ -16,7 +16,7 @@
   set document(title: m("title"), author: authors)
   set page(paper: "a4", margin: (left: 23mm, right: 25mm, top: 25mm, bottom: 25mm), numbering: none)
   set text(font: if m("face", d: "serif") == "sans" { latin-sans } else { latin-serif }, size: 12pt, lang: "en", region: "GB", fill: black, top-edge: 12pt, bottom-edge: 0pt)
-  set par(justify: true, leading: 6pt, spacing: 14pt)
+  set par(justify: true, leading: 8.7pt, spacing: 14pt)
   {
     set text(font: ("Calibri",) + latin-sans, weight: "regular")
     set par(justify: false, leading: 8pt, spacing: 8pt)
@@ -118,7 +118,7 @@
     if has(s("appendix")) {
       next()
       counter(heading).update(0)
-      set heading(numbering: "A.1")
+      set heading(numbering: "A.1", supplement: [Appendix])
       s("appendix")
     }
     if award != "Published Works" and named { front([Appendix: Associated Publications], s("publications")) }

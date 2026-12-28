@@ -1,0 +1,121 @@
+{
+  "id": "biotechnology-and-bioengineering-submission",
+  "name": {
+    "zh": "《生物技术与生物工程》投稿稿",
+    "en": "Biotechnology and Bioengineering Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于生物技术与生物工程研究论文投稿，含主稿及相关独立材料。",
+    "en": "Research manuscript submission for Biotechnology and Bioengineering, with separate document outputs where required."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Biotechnology and Bioengineering — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10970290/homepage/forauthors.html"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "appendix",
+        "graphical-abstract",
+        "graphical-abstract-text"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "独立支持材料"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "graphical-abstract-text": {
+          "en": "Graphical abstract caption",
+          "zh": "图摘说明"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": "Choose manuscript or a separate upload. Complete proof retains the supplied contents."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Running title, no more than 45 characters."
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding phone",
+        "zh": "通讯电话"
+      },
+      "description": "Telephone including country code, e.g. +1 212 555 0100."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement"
+    ]
+  },
+  "slotOrder": [
+    "correspondence",
+    "present-addresses",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ethics-statement",
+    "ai-declaration",
+    "notation",
+    "appendix",
+    "supporting-note",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "supporting-information",
+    "supplementary",
+    "graphical-abstract-text"
+  ],
+  "requires": "0.18.4"
+}

@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "chest",
   "reference": {
-    "label": "CHEST – official author instructions (accessed 2026-12-27)",
+    "label": "CHEST – official author instructions",
     "url": "https://journal.chestnet.org/authinfo_prep"
   },
   "params": {
@@ -63,28 +63,28 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Text manuscript includes numbered figure legends; upload original figure files separately. Full review copy retains images.",
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
       "setup": true,
       "options": [
         "manuscript",
-        "review-copy",
-        "title-page"
+        "title-page",
+        "review-copy"
       ],
       "optionLabels": {
         "manuscript": {
-          "en": "Main manuscript (anonymous; upload title and figures separately)",
-          "zh": "匿名正文（题名页及图另附）"
+          "zh": "主稿",
+          "en": "Main manuscript"
         },
         "review-copy": {
           "en": "Complete review copy (includes figures)",
           "zh": "完整核对稿（含图）"
         },
         "title-page": {
-          "en": "Separate title page",
-          "zh": "独立题名页"
+          "zh": "独立题名页",
+          "en": "Separate title page"
         }
       },
-      "default": "review-copy"
+      "default": "manuscript"
     }
   },
   "slotOrder": [
@@ -109,6 +109,7 @@
     "body",
     "discussion",
     "data-availability",
+    "data-availability-blind",
     "bibliography",
     "tables",
     "figure-legends",
@@ -119,6 +120,13 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "ethics",
+      "funding"
     ]
   },
   "requires": "0.18.4"

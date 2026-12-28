@@ -1,0 +1,149 @@
+{
+  "id": "journal-of-personality-submission",
+  "name": {
+    "zh": "人格心理学期刊投稿稿",
+    "en": "Journal of Personality Submission"
+  },
+  "description": {
+    "zh": "适用于《人格心理学期刊》研究论文的投稿稿、题名页及独立补充文件。",
+    "en": "For Journal of Personality research manuscripts, title pages and separate submission files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Journal of Personality Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14676494/homepage/forauthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": "Select the main manuscript, separate submission files or a complete checking copy.",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "formatted",
+        "appendix",
+        "figures",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "具名初投稿",
+          "en": "Named initial manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "formatted": {
+          "zh": "规范化具名稿",
+          "en": "Formatted named manuscript"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "abstract_introduction": {
+      "type": "string",
+      "label": {
+        "zh": "引言",
+        "en": "Introduction"
+      },
+      "default": "",
+      "description": "Introduction in the structured abstract."
+    },
+    "abstract_methods": {
+      "type": "string",
+      "label": {
+        "zh": "方法",
+        "en": "Methods"
+      },
+      "default": "",
+      "description": "Methods in the structured abstract."
+    },
+    "abstract_results": {
+      "type": "string",
+      "label": {
+        "zh": "结果",
+        "en": "Results"
+      },
+      "default": "",
+      "description": "Results in the structured abstract."
+    },
+    "abstract_conclusion": {
+      "type": "string",
+      "label": {
+        "zh": "结论",
+        "en": "Conclusion"
+      },
+      "default": "",
+      "description": "Conclusion in the structured abstract."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "consent-participate",
+    "consent-publication",
+    "ai-declaration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "consent-participate",
+      "consent-publication",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

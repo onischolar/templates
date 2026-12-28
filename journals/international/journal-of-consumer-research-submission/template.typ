@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let oni-export-notice(en,zh,tw) = {
+    let lang=meta.at("lang",default:"en-US")
+    let code=meta.at("lang_code",default:"en")
+    text(style:"italic", if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   show: oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
@@ -15,11 +20,13 @@
   let section(c,k)={
     if available(k){heading(numbering:none,c);s(k);parbreak()}
   }
-  let refs(lead:12pt,gap:12pt)={
-    if available("bibliography"){
+  let refs(lead:15.6pt,gap:15.6pt)={
+    if available("bibliography") or available("bib_manual"){
       pagebreak(weak:true)
       heading(numbering:none)[References]
-      render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:gap)
+      if available("bibliography") {
+        render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:gap)
+      } else { s("bib_manual") }
     }
   }
   let first-title(..args)={
@@ -31,7 +38,7 @@
   }
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set page(paper:"us-letter",margin:1in,numbering:none)
-  set par(first-line-indent:(amount:.5in,all:true),leading:12pt,spacing:12pt,justify:false)
+  set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
   show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
   show heading:set block(width:100%,above:18pt,below:6pt,sticky:true)
@@ -53,8 +60,8 @@
   let web=part=="web"
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if accepted{authors.map(a=>a.name)}else{()})
   set page(numbering:if accepted{"1"}else{none},number-align:top+right)
-  show heading.where(level:1):h=>block(width:100%,above:24pt,below:24pt,sticky:true,align(center,strong(upper(h.body))))
-  show heading.where(level:2):set block(above:24pt,below:24pt)
+  show heading.where(level:1):h=>block(width:100%,above:27.6pt,below:27.6pt,sticky:true,align(center,strong(upper(h.body))))
+  show heading.where(level:2):set block(above:27.6pt,below:27.6pt)
   show heading.where(level:3):h=>emph([#h.body. ])
   show heading.where(level:4):h=>emph([#h.body. ])
   show heading.where(level:5):h=>emph([#h.body. ])
@@ -133,4 +140,6 @@
       }
     }
   }
+  if part in ("new","revision") and available("data-collection") {block(width:100%,oni-export-notice("Data collection statement belongs to the accepted manuscript. Select “Named accepted manuscript” to export it.","数据收集声明用于录用稿，请选择“具名录用稿”导出。","資料蒐集聲明用於錄用稿，請選擇「具名錄用稿」匯出。"))}
+  if part!="web" and available("supplement-summary") {block(width:100%,oni-export-notice("Web Appendix summary: Select “Separate Web Appendix” to export it.","网络附录摘要：请选择“独立网络附录”导出。","網路附錄摘要：請選擇「獨立網路附錄」匯出。"))}
 }

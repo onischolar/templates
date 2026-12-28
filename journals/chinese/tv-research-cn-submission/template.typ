@@ -81,7 +81,7 @@
   }
   set heading(numbering:nfmt)
   show heading:h=>context{
-    let n=if h.numbering==none{[]}else{nfmt(..counter(heading).at(h.location()))}
+    let n=if h.numbering==none{[]}else if h.numbering==nfmt {nfmt(..counter(heading).at(h.location()))} else {[#numbering(h.numbering,..counter(heading).at(h.location())) ]}
     block(width:100%,above:lead,below:lead,sticky:true,{
       set par(first-line-indent:0pt,leading:lead,spacing:lead)
       pad(left:2em,text(font:if h.level==1{zh-sans}else{zh-kai},weight:"bold",[#n#h.body]))
@@ -142,7 +142,35 @@
   }
 
   s("body")
-  if has("appendix"){heading(numbering:none)[附录];s("appendix")}
+  if has("appendix"){
+    let app-label = [附录]
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = numbering("A", calc.max(1, counter(heading).get().at(0, default: 1))) + str(n)
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+  }
   context{
     let floats=query(<tvr-float-note>).map(x=>x.value)
     let notes=query(<tvr-note>).filter(x=>x.value.at(2) not in floats)

@@ -288,8 +288,4 @@
     thanks()
   }
   [#metadata(none)<ynu-last>]
-  if ug and p("back_cover_pdf")!=""{new();one("back_cover_pdf")}
-  else if ug and not blind and g("omit_back_cover")!=true{
-    new();page(paper:"a4",margin:0pt,header:none,footer:none,numbering:none,background:image("back-cover.png",width:100%,height:100%,fit:"contain"),[])
-  }
 }

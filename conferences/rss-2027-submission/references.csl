@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+ <info>
+  <title>Robotics: Science and Systems numeric plainnat</title>
+  <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/rss-2027-submission/references.csl</id>
+  <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/rss-2027-submission/references.csl" rel="self"/>
+  <link href="https://roboticsconference.org/information/cfp/" rel="documentation"/>
+  <author><name>OniScholar Community</name></author>
+  <category citation-format="numeric"/><category field="engineering"/>
+  <updated>2026-12-28T00:00:00+00:00</updated>
+ </info>
+ <macro name="author"><names variable="author"><name initialize="false" and="text" delimiter=", " delimiter-precedes-last="contextual"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+ <macro name="year"><date variable="issued" date-parts="year" form="text"/></macro>
+ <macro name="publication">
+  <choose>
+   <if type="article-journal article-magazine article-newspaper" match="any">
+    <group delimiter=", ">
+     <text variable="container-title" font-style="italic"/>
+     <group delimiter=":"><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group>
+     <text macro="year"/>
+    </group>
+   </if>
+   <else-if type="chapter paper-conference" match="any">
+    <group delimiter=", ">
+     <group delimiter=" "><text value="In"/><names variable="editor"><name initialize="false" and="text"/><label form="short" prefix=", " /></names><text variable="container-title" font-style="italic"/></group>
+     <text variable="volume" prefix="volume "/><text variable="page" prefix="pages "/><text variable="publisher-place"/><text variable="publisher"/><text macro="year"/>
+    </group>
+   </else-if>
+   <else><group delimiter=", "><text variable="edition" suffix=" edition"/><text variable="genre"/><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/></group></else>
+  </choose>
+ </macro>
+ <citation collapse="citation-number">
+  <sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+ </citation>
+ <bibliography entry-spacing="0" second-field-align="flush">
+  <sort><key variable="author"/><key macro="year"/><key variable="title"/></sort>
+  <layout suffix=".">
+   <text variable="citation-number" prefix="[" suffix="]"/>
+   <group delimiter=". ">
+    <text macro="author"/><choose><if type="book" ><text variable="title" font-style="italic"/></if><else><text variable="title"/></else></choose>
+    <text macro="publication"/>
+    <text variable="DOI" prefix="doi: "/><text variable="URL" prefix="URL "/>
+   </group>
+  </layout>
+ </bibliography>
+</style>

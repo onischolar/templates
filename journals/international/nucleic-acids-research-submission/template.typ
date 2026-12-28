@@ -2,7 +2,32 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("data-availability","data-availability-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
+  let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=number-text(title)).dedup()
+  let alt-line(values)=block(width:100%,above:4pt,align(left,[*Alt text:* #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
+  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+    oni-figure-layout((..p,note:none,footnotes:none))
+    alt-line(meaningful-alt(p.body,p.title))
+    if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+    p.footnotes
+  }
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
+  show: oni-figures.with(layout:alt-layout)
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
@@ -64,6 +89,13 @@
   } else if mode == "supplement" {
     if meta.title != "" { block(below:12pt,text(size:14pt,weight:"bold",meta.title)) }
     part("appendix","Supplementary material")
+    if has("appendix") and has("bibliography") {
+      heading(numbering:none)[References]
+      render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
+    } else if has("appendix") and has("bib_manual") {
+      heading(numbering:none)[References]
+      slot("bib_manual")
+    }
   } else {
   if not is-main or not false {
     {
@@ -133,7 +165,11 @@
   part("tables","Tables")
   part("figure-legends","Figure legends")
   part("figures","Figures")
-  if not is-main { part("appendix","Supplementary material") }
+  if not is-main { part("appendix","Supplementary material") } else if mode == "manuscript" {
+    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Supplementary materials (separate file)” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“补充材料（单独文件）”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「補充材料（單獨檔案）」產生檔案。")))
+    }
+  }
   }
   }
 }

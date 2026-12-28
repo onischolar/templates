@@ -1,0 +1,127 @@
+{
+  "id": "polish-journal-of-veterinary-sciences-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/polish-journal-of-veterinary-sciences-submission/pjvs.csl",
+  "name": {
+    "zh": "《波兰兽医科学杂志》投稿论文",
+    "en": "Polish Journal of Veterinary Sciences — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《波兰兽医科学杂志》研究论文、简报及综述投稿。",
+    "en": "For original research, short communications and reviews submitted to the Polish Journal of Veterinary Sciences."
+  },
+  "reference": {
+    "label": "Polish Journal of Veterinary Sciences — Article Types and Requirements and Sample Article",
+    "url": "https://pjvsci.uwm.edu.pl/article-types-and-requirements/"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the article type.",
+      "setup": true,
+      "options": [
+        "research",
+        "review",
+        "brief"
+      ],
+      "default": "research",
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Short communication"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Show consecutive line numbers throughout the manuscript.",
+      "default": true,
+      "setup": false
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址及电话",
+        "en": "Correspondence address and telephone"
+      },
+      "description": "Postal address and optional telephone or fax.",
+      "setup": false
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the complete manuscript, separate tables or the figure and table legends.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "tables",
+        "legends"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "完整主稿",
+          "en": "Complete manuscript"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "legends": {
+          "zh": "图表题及注释",
+          "en": "Figure and table legends"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "review-summary",
+    "review-experience",
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "ethics-statement",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "contact_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "review-experience"
+    ]
+  }
+}

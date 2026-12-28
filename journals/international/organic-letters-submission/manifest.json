@@ -1,0 +1,71 @@
+{
+  "id": "organic-letters-submission",
+  "name": {
+    "zh": "《有机化学快报》短通讯投稿稿",
+    "en": "Organic Letters (Org. Lett.) Letter Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Organic Letters（Org. Lett.）双栏无节标题短通讯投稿及独立支持材料。",
+    "en": "For Organic Letters short Letters with separate supporting information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-chemical-society",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=orlef7"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose Supporting Information for an independent SI file with S-numbered pages, figures and tables.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "supplement": {
+          "zh": "独立支持材料",
+          "en": "Supporting Information"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "toc-graphic",
+    "body",
+    "data-availability",
+    "data-availability-blind",
+    "supporting-information-summary",
+    "author-information",
+    "notes",
+    "biography",
+    "acknowledgements",
+    "abbreviations",
+    "appendix",
+    "bibliography",
+    "supporting-information"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-information",
+      "notes",
+      "biography",
+      "acknowledgements",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4"
+}

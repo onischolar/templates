@@ -7,10 +7,10 @@
   let ok(x)=x not in ("",none,[])
   let mode=g("output")
   let combined=mode in ("","preview")
-  let named=not meta.is_blind and (combined or mode=="title-page")
+  let named=not meta.is_blind and (combined or mode in ("title-page","manuscript"))
   let people=if named{meta.authors}else{()}
-  let notes=not meta.is_blind and ok(s("declaration")) and (combined or mode=="statements")
-  set document(title:meta.title,author:if mode=="title-page"{people.map(a=>a.name)}else{()})
+  let notes=not meta.is_blind and (ok(s("declaration")) or ok(s("acknowledgements"))) and (combined or mode=="statements")
+  set document(title:meta.title,author:people.map(a=>a.name))
   set text(font:latin-serif,size:12pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
   let double=15.6pt
   let single=1.8pt
@@ -99,6 +99,7 @@
       }
       show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none {link(r.target,r.element.body)} else {r}
       if ok(s("body")){oni-run-in-headings(format-notes(s("body")), levels:(4,5))}
+
       if ok(s("bibliography")){
         pagebreak(weak:true)
         heading(level:1)[References]
@@ -115,7 +116,8 @@
     page(paper:"us-letter",margin:1in,{
       row(strong(meta.title),n:14pt,sticky:true)
       row(strong([Author Statements]),sticky:true)
-      if notes{s("declaration")}
+      if notes and ok(s("declaration")){s("declaration")}
+      if notes and ok(s("acknowledgements")){row(strong([Acknowledgment]),sticky:true);s("acknowledgements")}
     })
   }
 }

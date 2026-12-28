@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>Journal of Money, Credit and Banking</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-money-credit-and-banking-submission/jmcb.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-money-credit-and-banking-submission/jmcb.csl" rel="self"/>
+    <link href="https://economics.osu.edu/about-us/journal-money-credit-banking/submission-instructions" rel="documentation"/>
+    <category citation-format="author-date"/><category field="social_science"/>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0</rights>
+  </info>
+  <macro name="author-short">
+    <names variable="author"><name form="short" and="text" delimiter=", "/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names>
+  </macro>
+  <macro name="author-full">
+    <names variable="author"><name and="text" name-as-sort-order="first" sort-separator=", " delimiter=", " initialize="false" delimiter-precedes-last="always"/><substitute><names variable="editor"/><text variable="title"/></substitute></names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date><text variable="year-suffix"/></macro>
+  <macro name="locator"><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></macro>
+  <macro name="publisher"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="title"><choose><if type="book report thesis" match="any"><text variable="title" font-style="italic" text-case="title"/></if><else><text variable="title" quotes="true" text-case="title"/></else></choose></macro>
+  <macro name="publication">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=", "><group delimiter=" "><text variable="container-title" font-style="italic"/><text variable="volume"/></group><text variable="page"/></group>
+      </if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter=". "><group delimiter=", "><group delimiter=" "><text value="In"/><text variable="container-title" font-style="italic"/></group><names variable="editor"><label form="verb" suffix=" "/><name and="text" initialize="false" delimiter=", "/></names><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></group><text macro="publisher"/></group>
+      </else-if>
+      <else><group delimiter=", "><text macro="publisher"/><text variable="genre"/><text variable="number"/></group></else>
+    </choose>
+  </macro>
+  <citation disambiguate-add-year-suffix="true" disambiguate-add-names="true" et-al-min="4" et-al-use-first="1" collapse="year">
+    <sort><key macro="author-short"/><key variable="issued"/></sort>
+    <layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><group delimiter=" "><text macro="author-short"/><text macro="year"/></group><text macro="locator"/></group></layout>
+  </citation>
+  <bibliography hanging-indent="true">
+    <sort><key variable="author"/><key variable="issued"/><key variable="title"/></sort>
+    <layout suffix="."><group delimiter=". "><text macro="author-full"/><text macro="year" prefix="(" suffix=")"/><group delimiter=" "><text macro="title"/><choose><if type="book" variable="edition" match="all"><group delimiter=" " prefix="(" suffix=")"><number variable="edition" form="ordinal"/><label variable="edition" form="short"/></group></if></choose></group><text macro="publication"/><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL"/></else-if></choose></group></layout>
+  </bibliography>
+</style>

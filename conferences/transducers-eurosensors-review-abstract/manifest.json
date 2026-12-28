@@ -1,0 +1,62 @@
+{
+  "id": "transducers-eurosensors-review-abstract",
+  "name": {
+    "zh": "Transducers/EUROSENSORS 双盲评审摘要",
+    "en": "Transducers–EUROSENSORS Conference Review Abstract"
+  },
+  "description": {
+    "zh": "适用于 Transducers 与 EUROSENSORS 联合会议的两页双盲评审摘要，第二页为图表栏目。",
+    "en": "For two-page double-blind review abstracts for the joint Transducers–EUROSENSORS conference, with a separate Figures section on page two."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Transducers 2027 Abstract Guidelines and Sample Abstract",
+    "url": "https://www.transducers-eurosensors2027.org/authors/abstract_guidelines.html"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "params": {
+    "category": {
+      "type": "string",
+      "label": {
+        "zh": "选题分类",
+        "en": "Technical category"
+      },
+      "description": "Category code and title, e.g. 3.06 Nanobiotechnology."
+    },
+    "abstract_id": {
+      "type": "string",
+      "label": {
+        "zh": "摘要编号",
+        "en": "Abstract reference number"
+      },
+      "description": "Four-digit number assigned by the submission website."
+    },
+    "poster": {
+      "type": "boolean",
+      "label": {
+        "zh": "海报报告",
+        "en": "Poster preference"
+      },
+      "default": false
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Count the technical text only; exclude title, section headings and references."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-disclosure",
+    "bibliography",
+    "figures",
+    "appendix"
+  ]
+}

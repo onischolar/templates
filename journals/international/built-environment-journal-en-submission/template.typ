@@ -21,7 +21,7 @@
     at(226.55pt,73.10pt,image("/__tpl__/uitm-press-mark.png",width:78.8pt))
     at(82.3pt,117.25pt,text(size:6pt,[e-ISSN: 2637-0395]))
     at(238.6pt,96.95pt,text(size:7pt,[Available online at]))
-    at(206.1pt,104.95pt,text(size:7pt,link("https://journal.uitm.edu.my/index.php/BEJ","journal.uitm.edu.my/index.php/BEJ")))
+    at(206.1pt,104.95pt,text(size:7pt,"journal.uitm.edu.my/index.php/BEJ"))
     at(378.5pt,70.05pt,line(length:95.6pt,stroke:1.5pt))
     at(378.5pt,137.05pt,line(length:95.6pt,stroke:1.5pt))
     at(378.5pt,90.73pt,block(width:95.6pt,align(center,box(text(font:latin-sans,size:11pt,weight:"bold",[Built Environment])))))
@@ -78,16 +78,17 @@
     if cap.numbering!=none [#cap.supplement #context cap.counter.display(cap.numbering). ]
     cap.body
   }))
-  show figure.where(kind:table): it=>{
-    show figure.caption: cap=>block(sticky:true,breakable:false,cap)
-    it
-  }
+
   set list(marker:range(1,16).map(i=>[(#numbering("i",i))]),indent:34.8pt,body-indent:9pt)
-  set table(stroke:none,inset:(x:4pt,y:2.5pt))
-  show table: it=>{
-    set text(size:8pt,top-edge:7.4pt)
-    set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
-    set par.line(numbering:none)
+  set table(stroke:(_,y)=>(top:if y==0{.5pt},bottom:if y==0{.5pt}),inset:(x:4pt,y:2.5pt))
+  show table: set text(size:8pt,top-edge:7.4pt)
+  show table: set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
+  show table: set par.line(numbering:none)
+  show table: t=>{
+    if t.children.any(c=>c.func()==table.hline or c.func()==table.vline){t}
+    else {block(width:auto,breakable:true,stroke:(bottom:.5pt),t)}
+  }
+  let ruled(it)={
     let cs=it.children
     let n=it.columns.len()
     let rules=cs.any(c=>c.func()==table.hline or c.func()==table.vline)
@@ -99,8 +100,17 @@
       let _=a.remove("children")
       if has-header {let _=a.insert("stroke",(_,y)=>(bottom:if y==0{.5pt}));table(..a,table.hline(y:0,stroke:.5pt),..cs,table.hline(stroke:.5pt))}
       else if simple and cs.len()>=n {let _=a.insert("stroke",(_,y)=>(bottom:if y==0{.5pt}));table(..a,table.hline(y:0,stroke:.5pt),table.header(..cs.slice(0,n)),..cs.slice(n),table.hline(stroke:.5pt))}
-      else {table(..a,table.hline(y:0,stroke:.5pt),..cs,table.hline(stroke:.5pt))}
+      else {let _=a.insert("stroke",none);table(..a,table.hline(y:0,stroke:.5pt),..cs,table.hline(stroke:.5pt))}
     }
+  }
+  show figure.where(kind:table): f=>{
+    show figure.caption: cap=>block(sticky:true,breakable:false,cap)
+    let parts=oni-parts(f)
+    parts.captions
+    v(figure.gap,weak:true)
+    align(center,ruled(parts.body))
+    parts.note
+    parts.footnotes
   }
   if named and (only or au.len()>0 or ("acknowledgements" in slots) or ("author_biographies","funding","coi","contributions","ethics").any(k=>get(meta,k)!="")) {
     set page(width:544.3pt,height:742.7pt,margin:(left:59.55pt,right:59.55pt,top:74pt,bottom:70.9pt),header-ascent:18pt,header:mast(1),footer:none,numbering:none)
@@ -141,7 +151,7 @@
     context {
       let first=counter(page).get().first()
       set page(width:544.3pt,height:742.7pt,margin:(left:59.55pt,right:59.55pt,top:74pt,bottom:70.9pt),header-ascent:18pt,header:mast(first),footer:none,numbering:none)
-      set par.line(numbering:n=>text(font:latin-serif,size:10pt,str(n)),numbering-scope:"document",number-margin:left,number-clearance:13.5pt)
+      set par.line(numbering:if meta.at("line_numbers",default:true) {n=>text(font:latin-serif,size:10pt,str(n))} else {none},numbering-scope:"document",number-margin:left,number-clearance:13.5pt)
       show heading: h=>{
         if h.level>3 {desc(emph(h.body))}
         else {

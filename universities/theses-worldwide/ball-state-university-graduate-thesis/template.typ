@@ -91,6 +91,14 @@
     }
     if visible and has(at("dedication")){front([DEDICATION],at("dedication"))}
     if visible and has(at("acknowledgements")){front([ACKNOWLEDGEMENTS],at("acknowledgements"))}
+    let omitted-section-notice={
+    if output=="body" and has(at("abstract")){
+      block(width:100%,above:8pt,below:8pt,{
+        set par(first-line-indent:0pt,leading:single,spacing:single)
+        [The abstract is not included in this PDF. Select Abstract in the export options to create the separate submission file.]
+      })
+    }
+    }
     if output=="preview" and has(at("abstract")){
       pagebreak(weak:true)
       show heading:set heading(outlined:true)
@@ -103,12 +111,13 @@
           show outline.entry:set block(above:double,below:double)
           show outline.entry: e=>{
             if e.element.supplement==[Appendix] and e.level==1{
-              link(e.element.location(),e.indented([Appendix #e.prefix():],[#e.body() #box(width:1fr,repeat([.],gap:.08em)) #e.page()]))
+              link(e.element.location(),e.indented([Appendix #e.prefix():],[#e.body() #box(width:1fr,e.fill) #e.page()]))
             }else{e}
           }
           outline(title:none,depth:3,indent:24pt)
+          omitted-section-notice
         })
-      }
+      }else{omitted-section-notice}
       if query(figure.where(kind:table)).len()>0{
         front([List of Tables],{
           set par(first-line-indent:0pt,leading:double,spacing:double)

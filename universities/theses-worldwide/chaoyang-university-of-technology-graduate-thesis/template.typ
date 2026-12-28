@@ -101,8 +101,15 @@
   }
   let nodes(x)=if x.has("children"){x.children}else{(x,)}
   let chapters=nodes(slots.body).any(x=>x.func()==heading)
-  let abszh=if en{s("abstract-zh")}else{s("abstract")}
-  let absen=if en{s("abstract")}else{s("abstract-en")}
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let abszh=if en{s("abstract-zh")}else{merge-primary("abstract-zh")}
+  let absen=if en{merge-primary("abstract-en")}else{s("abstract-en")}
   if has(abszh) or has(absen) or chapters or has(s("symbols")) or (not meta.is_blind and has(s("acknowledgements"))){
     set page(..sheet,numbering:"I",number-align:center+bottom,background:watermark,header:none)
     counter(page).update(1)

@@ -153,8 +153,15 @@
       s("acknowledgements")
     })
   }
-  let kor=if en{s("abstract-ko")}else{s("abstract")}
-  let eng=if en{s("abstract")}else{s("abstract-en")}
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let kor=if en{s("abstract-ko")}else{merge-primary("abstract-ko")}
+  let eng=if en{merge-primary("abstract-en")}else{s("abstract-en")}
   if chapters or has(kor) or has(s("abbreviations")){
     set page(..sheet,numbering:"i",number-align:center+bottom,header:none,footer-descent:18mm)
     counter(page).update(1)

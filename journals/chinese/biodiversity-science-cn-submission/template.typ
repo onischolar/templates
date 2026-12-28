@@ -163,10 +163,46 @@
         if has(s("figures")) {s("figures");place.flush()}
       }
     }
-    if has(s("appendix")) {
-      pagebreak(weak:true)
-      heading(numbering:none)[附录 1 Appendix 1]
-      s("appendix")
+    let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + str(ns.first()) + " " }
+      else { numbering("1.1",..ns) + " " }
+    },supplement:[节])
+    show heading.where(level:1):hd=>context {
+      block(width:100%,sticky:true,above:7pt,below:5.25pt,text(font:zh-serif,size:10.5pt,weight:"bold",
+        [附录 #counter(heading).at(hd.location()).first() #h(1em) Appendix #counter(heading).at(hd.location()).first() #h(1em) #hd.body]))
     }
+    let part(run)=if run.len()>0{context{
+      let idx=calc.max(1,counter(heading).get().first())
+      let num(n)="附"+str(idx)+"-"+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+    if has(s("appendix")) {pagebreak(weak:true);render-appendix(s("appendix"), bare:{heading(numbering:none)[附录 1 Appendix 1]})}
   }
 }

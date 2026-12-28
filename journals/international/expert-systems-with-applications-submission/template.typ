@@ -1,12 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("data-availability", "data-availability-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
   show: oni-academic-defaults
   let s(k) = slots.at(k, default: [])
   let g(k, d: "") = meta.at(k, default: d)
   let has(x) = x not in (none, "", [], (), [ ])
   let part = g("document_part",d:"main")
-  let named = not meta.is_blind and part in ("title-page","working")
+  let named = not meta.is_blind and part in ("title-page", "working", "main",)
   let a = if named { meta.authors } else { () }
   let title = meta.title
   set document(title: title, author: a.map(x => x.name))
@@ -101,16 +110,24 @@
         counter(math.equation).update(0)
         {
           set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
-          show heading.where(level:1): h=>block(width:100%,above:12pt,below:6pt,sticky:true,strong([Appendix #letter. #h.body]))
+          show heading.where(level:1): h=>block(width:100%,above:12pt,below:6pt,sticky:true,strong([Appendix #letter. #if h.body!=[Appendix]{h.body}]))
           show figure.where(kind:table): set figure(numbering:n=>numbering("A.1",i+1,n))
           show figure.where(kind:image): set figure(numbering:n=>numbering("A.1",i+1,n))
           set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
-          if starts.len()==0{heading(level:1,[])}
+          if starts.len()==0{heading(level:1,[Appendix])}
           pieces.slice(start,stop).join()
         }
       }
     }
     bib([References],11pt,4pt)
+  }
+  if part == "main" {
+    if has(s("highlights")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Anonymous highlights: Not included in this submission — export Document output → Anonymous highlights.]))
+    }
+    if has(s("supplementary")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Anonymous supplementary material: Not included in this submission — export Document output → Anonymous supplementary material.]))
+    }
   }
   if part=="highlights" or (part=="working" and has(s("highlights"))) {
     if part=="working"{pagebreak(weak:true)}
@@ -119,5 +136,6 @@
   if part=="supplement" or (part=="working" and has(s("supplementary"))) {
     if part=="working"{pagebreak(weak:true)}
     sec("supplementary",[Supplementary material])
+    if part=="supplement" and has(s("supplementary")){bib([References],11pt,4pt)}
   }
 }

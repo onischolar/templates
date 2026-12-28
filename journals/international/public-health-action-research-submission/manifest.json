@@ -1,0 +1,211 @@
+{
+  "id": "public-health-action-research-submission",
+  "name": {
+    "en": "Public Health Action Research Article",
+    "zh": "公共卫生行动研究论文"
+  },
+  "description": {
+    "en": "Research article submission for Public Health Action.",
+    "zh": "适用于《公共卫生行动》的研究论文投稿。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/public-health-action-research-submission/citation.csl",
+  "reference": {
+    "url": "https://theunion.org/sites/default/files/2025-06/PHA%20Instructions%20to%20Authors%202025%20Updated%202.pdf",
+    "label": "Public Health Action Instructions for Authors"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export mode",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Select the file; anonymity is independent. Ordinary appendices remain in the manuscript.",
+        "zh": "选择导出文件；匿名开关独立，普通附录在主稿中。"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title-page",
+        "complete",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "supplement": {
+          "en": "Separate supplement",
+          "zh": "独立补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full institutional postal address.",
+        "zh": "通讯作者机构邮寄地址。"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone number.",
+        "zh": "通信作者电话。"
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "正文词数"
+      },
+      "description": {
+        "en": "Main-text word count, excluding references and artwork as required.",
+        "zh": "按须知填写正文词数。"
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿要求逐行编号；核对时可关闭。",
+        "en": "Continuous line numbers required for submission; disable for a checking copy."
+      },
+      "default": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Up to 45 letters and spaces.",
+        "zh": "最多45个字母及空格。"
+      },
+      "default": ""
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "en": "Line spacing",
+        "zh": "行距"
+      },
+      "description": {
+        "en": "Select 1.5 or double spacing.",
+        "zh": "可选1.5倍或双倍。"
+      },
+      "default": "double",
+      "options": [
+        "one-and-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-and-half": {
+          "en": "1.5 lines",
+          "zh": "1.5倍"
+        },
+        "double": {
+          "en": "Double",
+          "zh": "双倍"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-setting",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "data-quality",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "conflict-of-interest",
+    "funding",
+    "data-availability",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "conflict-of-interest",
+      "funding",
+      "cover-letter",
+      "data-availability"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "class": "article"
+}

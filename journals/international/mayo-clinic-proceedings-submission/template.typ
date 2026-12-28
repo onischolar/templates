@@ -2,6 +2,14 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -73,7 +81,7 @@
   show figure.where(kind: image): set figure(alt: "Legend for a separately supplied figure; the source image is omitted.") if is-main
   show figure.where(kind: image): it => context {
     let parts = if is-main { oni-parts(it) } else { none }
-    if parts == none { if is-main and it.caption != none { it.caption } else { it } } else {
+    if parts == none { if is-main and it.caption != none { it.caption; block(above:3pt,text(size:10pt,style:"italic")[Source image not included in the main manuscript; upload the original figure separately.]) } else { it } } else {
       block(width: 100%, above: 8pt, below: 8pt, sticky: parts.body.func() == grid or parts.translated != none or parts.note != none, align(left, {
         if parts.number != none { parts.number }
         if parts.title != none {
@@ -89,6 +97,7 @@
       if parts.translated != none { block(width: 100%, above: 0.35em, sticky: parts.note != none, align(left, parts.translated)) }
       if parts.note != none { block(width: 100%, above: 0.35em, align(left, text(size: 0.85em, parts.note))) }
       parts.footnotes
+      block(above:3pt,text(size:10pt,style:"italic")[Source image not included in the main manuscript; upload the original figure separately.])
     }
   }
   let print-title(details: true) = {
@@ -147,6 +156,14 @@
       }
     }
   }
+  let print-references(fresh: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      heading(numbering: none)[References]
+      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt) }
+      else { slot("bib_manual") }
+    }
+  }
   let print-supplement() = {
     if has("appendix") {
       part("appendix", "Supplementary material")
@@ -158,7 +175,18 @@
     part("tables", "Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 12pt, weight: "bold", meta.title)) }
-    print-supplement()
+    if has("appendix") { print-supplement() }
+    else {
+      part("introduction", "Introduction")
+      part("methods", "Methods")
+      part("results", "Results")
+      if has("body") { slot("body"); parbreak() }
+      part("discussion", "Discussion")
+      part("tables", "Tables")
+      part("figure-legends", "Figure legends")
+      part("figures", "Figures")
+    }
+    print-references()
   } else if mode == "title-page" {
     print-title()
   } else {
@@ -176,14 +204,11 @@
     part("acknowledgements", "Acknowledgments", allow: named)
     part("author-contributions", "Author contributions", allow: named)
     part("data-availability", "Data availability")
-    if has("bibliography") {
-      pagebreak(weak: true)
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-    }
+    print-references(fresh: true)
     part("figure-legends", "Figure legends", fresh: true)
     part("tables", "Tables", fresh: true)
     part("figures", if is-main and true { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: true)
     if not is-main { print-supplement() }
+    else if has("appendix") {block(above:6pt,text(style:"italic")[Supplementary material not included in the main manuscript. Select Separate supplementary material to export it, or Complete review copy to inspect it.])}
   }
 }

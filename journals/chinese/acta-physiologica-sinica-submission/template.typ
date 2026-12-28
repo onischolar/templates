@@ -31,10 +31,10 @@
   set document(title:main-title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:(x:31.7mm,y:25.4mm),numbering:"1",number-align:center+bottom)
   set text(font:zh-serif,size:12pt,lang:if en {"en"}else{"zh"},top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:if en {1em}else{2em},all:true),leading:6pt,spacing:6pt,justify:true)
+  set par(first-line-indent:(amount:if en {1em}else{2em},all:true),leading:8.7pt,spacing:8.7pt,justify:true)
   let row(c,size:12pt,font:zh-serif,weight:"regular",where:left,above:0pt,below:6pt,sticky:false)=block(width:100%,above:above,below:below,sticky:sticky,{
     set text(font:font,size:size,weight:weight)
-    set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:where==left)
+    set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:where==left)
     align(where,c)
   })
   if not en {row([题名页],weight:"bold",where:center,sticky:true)}
@@ -94,12 +94,12 @@
   show figure.where(kind:table):set figure.caption(position:top)
   set figure.caption(separator:h(.5em))
   show figure.caption:set text(font:zh-serif,size:12pt)
-  show figure.caption:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show figure.caption:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   show figure.caption:set align(left)
   show figure:set block(above:6pt,below:6pt)
   set table(align:left+top)
   show table:set text(font:latin-serif,size:12pt)
-  show table:set par(first-line-indent:0pt,leading:6pt,justify:false)
+  show table:set par(first-line-indent:0pt,leading:8.7pt,justify:false)
   if has(s("body")) {
     if en {s("body")}
     else {
@@ -110,13 +110,54 @@
   if named and has(s("acknowledgements")) {
     row([#strong(L("致谢：","ACKNOWLEDGEMENTS: "))#s("acknowledgements")])
   }
-  if has(s("appendix")) {
-    heading(numbering:none)[#L("附录","Appendix")]
-    s("appendix")
+  let render-appendix(doc, bare:none, transform:x=>x) = context {
+    let saved-headings = counter(heading).get()
+    let saved-images = counter(figure.where(kind: image)).get().first()
+    let saved-tables = counter(figure.where(kind: table)).get().first()
+    let saved-equations = counter(math.equation).get().first()
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { (if en{"Appendix "}else{"附录 "}) + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:if en{[Section]}else{[节]})
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:if en{[Equation]}else{[式]})
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none,if en{[Appendix]}else{[附录]})}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+    counter(figure.where(kind: image)).update(saved-images)
+    counter(figure.where(kind: table)).update(saved-tables)
+    counter(math.equation).update(saved-equations)
+    counter(heading).update(saved-headings)
   }
+  if has(s("appendix")) {render-appendix(s("appendix"), bare:{heading(numbering:none)[#L("附录","Appendix")]})}
   if has(s("bibliography")) or has(s("bib_manual")){
     row(strong(L("参考文献","REFERENCES")),where:center,above:6pt,sticky:true)
-    render-bib(s("bibliography"),size:12pt,leading:6pt,hanging-indent:1.4em)
+    render-bib(s("bibliography"),size:12pt,leading:8.7pt,hanging-indent:1.4em)
   }
   if has(s("figures")){pagebreak(weak:true);s("figures")}
   if has(s("tables")){pagebreak(weak:true);s("tables")}

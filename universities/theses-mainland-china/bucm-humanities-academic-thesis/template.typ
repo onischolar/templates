@@ -191,6 +191,7 @@
     counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0)
     counter(math.equation).update(0)
+    set heading(numbering:"1.1")
     set figure(numbering:i=>[附 #i])
     set math.equation(numbering:i=>[（附#i）])
     let xs=nodes(slots.appendix)
@@ -202,7 +203,10 @@
       for x in xs{
         if x.func()==heading and x.depth==1{
           i+=1
-          sec([附录 #i　#x.body],[],source:x)
+          new()
+          counter(heading).update(i - 1)
+          preserve-heading(x,heading(x.body,numbering:n=>[附录 #n],supplement:[节]))
+          counter(heading).update((i,0))
         }else{x}
       }
     }

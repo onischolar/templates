@@ -1,0 +1,79 @@
+{
+  "id": "isij-meeting-abstract",
+  "name": {
+    "zh": "日本铁钢协会春秋讲演大会概要",
+    "en": "ISIJ Spring and Autumn Meeting Abstract"
+  },
+  "description": {
+    "zh": "适用于日本铁钢协会春秋讲演大会的《材料とプロセス》一般、共同、讨论及国际会议概要。",
+    "en": "For CAMP-ISIJ spring and autumn meeting summaries, including regular, joint, discussion and international sessions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "ja-JP",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/isij-meeting-abstract/citation.csl",
+  "reference": {
+    "label": "材料とプロセス講演概要の書き方（2026.02）",
+    "url": "https://www.isij.or.jp/meeting/2027spring/data/how-to-write193.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title, e.g. Microstructure of Steel."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Japanese subtitle."
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题",
+        "en": "English subtitle"
+      },
+      "description": "English subtitle."
+    },
+    "presenter-index": {
+      "type": "string",
+      "label": {
+        "zh": "报告人序号",
+        "en": "Presenter number"
+      },
+      "description": "Position of the presenter in the author list, e.g. 1.",
+      "default": "1"
+    },
+    "presenter-address": {
+      "type": "string",
+      "label": {
+        "zh": "报告人英文联系行",
+        "en": "Presenter address"
+      },
+      "description": "English name, affiliation and address, e.g. Taro Yamada (University of Tokyo, Tokyo, Japan)."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter-index",
+      "presenter-address"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

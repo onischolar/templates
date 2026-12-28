@@ -197,6 +197,7 @@
     }
   }
   if referat{
+    if has(s("abbreviations")) or has(s("glossary")) or has(s("illustrations")){block(width:100%,above:8pt,below:8pt,tr([Списки сокращений, терминов и иллюстраций выводятся в полной диссертации.],[The abbreviation, glossary and illustration lists are exported with the full dissertation.]))}
     if named and has(s("abstract-cover-verso")){s("abstract-cover-verso");pagebreak(weak:true)}
     if has(s("abstract")){part([I Общая характеристика работы],s("abstract"),listed:false)}
     part([II Основное содержание работы],s("body"),listed:false,new-page:false)
@@ -204,13 +205,27 @@
     if has(s("publications")){part([IV Список работ, опубликованных по теме диссертации],s("publications"),listed:false,new-page:false)}
     bib()
   }else{
+    let omitted-section-notice={
+      if named and (has(s("abstract-cover-verso")) or has(s("publications"))){
+        block(width:100%,above:8pt,below:8pt,tr([Оборот титульного листа и список работ относятся к автореферату. Выберите степень кандидата или доктора и режим автореферата.],[The cover verso and publication list belong to the author abstract. Choose Candidate/Doctor and Author abstract output.]))
+      }
+      if not research and (has(s("abbreviations")) or has(s("glossary")) or has(s("illustrations"))){
+        block(width:100%,above:8pt,below:8pt,tr([Отдельный список сокращений, словарь и список иллюстраций предусмотрены в кандидатской или докторской диссертации. Для других работ разместите необходимые сведения в тексте или приложении.],[Separate abbreviation, glossary and illustration lists are provided in Candidate/Doctor dissertations. For other degrees, put necessary material in the text or appendix.]))
+      }
+      if research and has(s("abstract")) {
+        block(width:100%,above:8pt,below:8pt,tr([Автореферат не включён в этот PDF. Выберите «Автореферат» в настройках экспорта для отдельного файла.],[The author abstract is not included in this PDF. Select Author abstract in the export options to create the separate file.]))
+      }
+      if not research and has(s("abstract")) {
+        block(width:100%,above:8pt,below:8pt,tr([Аннотация не включена в текст работы этого уровня. Сохраните её отдельным документом.],[The abstract is not included in the thesis format for this degree. Keep it as a separate document.]))
+      }
+    }
     context if query(heading.where(outlined:true)).len()>0{
       part(if research{tr([Оглавление],[Contents])}else{tr([Содержание],[Contents])},{
         set par(first-line-indent:0pt)
-        outline(title:none,depth:3,indent:12pt)
+        {outline(title:none,depth:3,indent:12pt);omitted-section-notice}
       },listed:false)
       pagebreak(weak:true)
-    }
+    }else{omitted-section-notice}
     if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),owned-heading:true)}
     s("body")
     if has(s("conclusion")){part(tr([Заключение],[Conclusion]),s("conclusion"))}

@@ -1,0 +1,83 @@
+{
+  "id": "theoretical-computer-science-review-manuscript",
+  "name": {
+    "zh": "STOC / FOCS 理论计算机科学会议审稿稿",
+    "en": "STOC / FOCS Theory Conference Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACM Symposium on Theory of Computing（STOC）与 IEEE Symposium on Foundations of Computer Science（FOCS）正稿评审阶段单栏完整论文。",
+    "en": "For full-length review submissions to the ACM Symposium on Theory of Computing (STOC) and IEEE Symposium on Foundations of Computer Science (FOCS)."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "url": "https://acm-stoc.org/stoc2027/stoc2027-cfp.html",
+    "label": "STOC 2027 Call for Papers"
+  },
+  "params": {
+    "toc": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录",
+        "en": "Contents"
+      },
+      "description": "Show an optional contents page after the title page.",
+      "default": false,
+      "setup": true
+    },
+    "review_guidance": {
+      "type": "string",
+      "label": {
+        "zh": "会议",
+        "en": "Conference"
+      },
+      "description": "Select the conference. Use the anonymity setting required by its current call for papers.",
+      "options": [
+        "stoc",
+        "focs"
+      ],
+      "optionLabels": {
+        "stoc": {
+          "zh": "STOC",
+          "en": "STOC"
+        },
+        "focs": {
+          "zh": "FOCS",
+          "en": "FOCS"
+        }
+      },
+      "default": "stoc",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "ai-disclosure",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "presenter",
+      "sponsor",
+      "author_note",
+      "short_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-contact",
+      "competing-interests",
+      "contact-details",
+      "biography"
+    ]
+  },
+  "class": "article"
+}

@@ -1,0 +1,295 @@
+{
+  "id": "computer-physics-communications-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《计算机物理通讯》投稿稿",
+    "en": "Computer Physics Communications Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Computer Physics Communications 研究稿、计算程序论文和新版程序公告，支持程序摘要、独立亮点和补充材料。",
+    "en": "For Computer Physics Communications research and software papers, including program summaries, new version announcements and separate supplementary files."
+  },
+  "reference": {
+    "label": "Computer Physics Communications Guide for Authors",
+    "url": "https://www.elsevier.com/journals/computer-physics-communications/0010-4655/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/computer-physics-communications-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Submit highlights and supplementary files separately; the complete proof includes all parts.",
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "supplement"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Correspondence"
+      },
+      "description": "Name, postal address and contact e-mail of the corresponding author."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现地址",
+        "en": "Present address"
+      },
+      "description": "Current address if an author has moved; include the author name."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Program papers need Program Summary. New version papers and announcements include revision information.",
+      "options": [
+        "research",
+        "program",
+        "revised",
+        "nva"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "计算物理论文",
+          "en": "Computational Physics Paper"
+        },
+        "program": {
+          "zh": "新程序论文",
+          "en": "Computer Programs in Physics"
+        },
+        "revised": {
+          "zh": "新版程序论文",
+          "en": "Revised Computer Programs in Physics"
+        },
+        "nva": {
+          "zh": "新版程序公告",
+          "en": "New Version Announcement"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "program_title": {
+      "type": "string",
+      "label": {
+        "zh": "程序名",
+        "en": "Program title"
+      },
+      "description": "For example, SimulationKit."
+    },
+    "library_link": {
+      "type": "string",
+      "label": {
+        "zh": "程序库链接",
+        "en": "CPC Library link"
+      },
+      "description": "Leave empty until supplied by the Technical Editor."
+    },
+    "repository_link": {
+      "type": "string",
+      "label": {
+        "zh": "代码仓库",
+        "en": "Developer repository"
+      },
+      "description": "Repository URL, e.g. https://github.com/organization/project."
+    },
+    "program_license": {
+      "type": "string",
+      "label": {
+        "zh": "许可证",
+        "en": "License"
+      },
+      "description": "Choose an approved software license, e.g. MIT.",
+      "options": [
+        "unset",
+        "MIT",
+        "Apache-2.0",
+        "BSD 3-Clause",
+        "BSD 2-Clause",
+        "GPLv3",
+        "GPLv2",
+        "LGPL",
+        "MPL-2.0",
+        "CeCILL",
+        "CeCILL-B",
+        "CC BY 4.0",
+        "CC0 1.0",
+        "CC BY-NC 3.0"
+      ],
+      "optionLabels": {
+        "MIT": {
+          "zh": "MIT",
+          "en": "MIT"
+        },
+        "Apache-2.0": {
+          "zh": "Apache-2.0",
+          "en": "Apache-2.0"
+        },
+        "BSD 3-Clause": {
+          "zh": "BSD 3-Clause",
+          "en": "BSD 3-Clause"
+        },
+        "BSD 2-Clause": {
+          "zh": "BSD 2-Clause",
+          "en": "BSD 2-Clause"
+        },
+        "GPLv3": {
+          "zh": "GPLv3",
+          "en": "GPLv3"
+        },
+        "GPLv2": {
+          "zh": "GPLv2",
+          "en": "GPLv2"
+        },
+        "LGPL": {
+          "zh": "LGPL",
+          "en": "LGPL"
+        },
+        "MPL-2.0": {
+          "zh": "MPL-2.0",
+          "en": "MPL-2.0"
+        },
+        "CeCILL": {
+          "zh": "CeCILL",
+          "en": "CeCILL"
+        },
+        "CeCILL-B": {
+          "zh": "CeCILL-B",
+          "en": "CeCILL-B"
+        },
+        "CC BY 4.0": {
+          "zh": "CC BY 4.0",
+          "en": "CC BY 4.0"
+        },
+        "CC0 1.0": {
+          "zh": "CC0 1.0",
+          "en": "CC0 1.0"
+        },
+        "CC BY-NC 3.0": {
+          "zh": "CC BY-NC 3.0",
+          "en": "CC BY-NC 3.0"
+        },
+        "unset": {
+          "zh": "未选",
+          "en": "Not selected"
+        }
+      },
+      "default": "unset"
+    },
+    "program_language": {
+      "type": "string",
+      "label": {
+        "zh": "编程语言",
+        "en": "Programming language"
+      },
+      "description": "For example, Python, Fortran or C++."
+    },
+    "program_supplement": {
+      "type": "string",
+      "label": {
+        "zh": "附加材料",
+        "en": "Supplementary material"
+      },
+      "description": "List supplementary files or manuals."
+    },
+    "supersedes": {
+      "type": "string",
+      "label": {
+        "zh": "替代旧版",
+        "en": "Supersedes previous version"
+      },
+      "description": "Select whether this version supersedes the previous one.",
+      "options": [
+        "unset",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "unset": {
+          "zh": "未选",
+          "en": "Not selected"
+        }
+      },
+      "default": "unset"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "previous-version",
+    "revision-reasons",
+    "revision-summary",
+    "nature-of-problem",
+    "solution-method",
+    "program-comments",
+    "program-references",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "present_address",
+      "repository_link",
+      "library_link"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

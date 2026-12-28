@@ -1,0 +1,52 @@
+{
+  "id": "microwave-symposia-ims-rfic-eumw-paper",
+  "name": {
+    "zh": "国际微波会议 IMS/RFIC/EuMW 论文",
+    "en": "IMS, RFIC and European Microwave Week Paper"
+  },
+  "description": {
+    "zh": "适用于 IMS、RFIC 和 European Microwave Week 的定制微波会议版式。",
+    "en": "For IMS, RFIC and European Microwave Week papers using their dedicated microwave conference layout."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "IMS Paper Template V8 / RFIC V6 / EuMW V6（2027）",
+    "url": "https://ims-ieee.org/authortools2027"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "params": {
+    "meeting": {
+      "type": "string",
+      "label": {
+        "zh": "会议版式",
+        "en": "Meeting format"
+      },
+      "default": "ims",
+      "options": [
+        "ims",
+        "eumw"
+      ],
+      "optionLabels": {
+        "ims": {
+          "zh": "IMS / RFIC",
+          "en": "IMS / RFIC (US Letter)"
+        },
+        "eumw": {
+          "zh": "EuMW",
+          "en": "EuMW (A4)"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

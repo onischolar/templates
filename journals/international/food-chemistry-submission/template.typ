@@ -2,13 +2,19 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
-  let slot(k) = slots.at(k, default: none)
+  let slot(k) = slots.at(if meta.is_blind and k in ("data-availability",) {k+"-blind"} else {k}, default: none)
   let get(k, default: "") = meta.at(k, default: default)
   let filled(v) = v not in (none, [], [ ], "")
   let has(k) = filled(slot(k))
   let mode = get("document_mode", default: "review-copy")
-  let named = not meta.is_blind and mode != "anonymous-main"
+  let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en", default: "") != "" {
     u.name_en
@@ -101,7 +107,13 @@
     set figure(numbering: "S1")
     set math.equation(numbering: "(S1)")
     slot("supporting-information")
-    
+    if has("bibliography") {
+      heading(numbering: none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 5pt, entry-spacing: 6pt)
+    } else if has("bib_manual") {
+      heading(numbering: none)[References]
+      slot("bib_manual")
+    }
   } else if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {
@@ -111,7 +123,9 @@
   } else if mode == "highlights" {
     part("highlights", "Highlights")
   } else if mode == "graphical-abstract" {
-    part("graphical-abstract", "Graphical abstract")
+    set page(width:13cm,height:auto,margin:0pt,numbering:none)
+    show figure:it=>it.body
+    slot("graphical-abstract")
   } else {
     title-line()
     author-line()
@@ -132,12 +146,12 @@
       if has("body") {slot("body");parbreak()}
       part("discussion", "Discussion")
       part("conclusion", "Conclusion")
-      if named {part("acknowledgements", "Acknowledgments")}
       if named {part("funding", "Funding")}
       if named {part("author-contributions", "Author Contributions")}
       if named {part("competing-interests", "Conflict of Interest")}
       part("data-availability", "Data Availability Statement")
       part("ai-disclosure", "Disclosure of AI Use")
+      if named {part("acknowledgements", "Acknowledgments")}
       if has("bibliography") {
         heading(numbering:none)[References]
         render-bib(slots.bibliography, size: 12pt, leading: 5.0pt, entry-spacing: 6.0pt)
@@ -146,13 +160,16 @@
       part("figure-legends", "Figure Legends")
       part("figures", "Figures")
       if has("appendix") {
-        set heading(numbering: "Appendix A.1", supplement: [Appendix])
+        set heading(numbering: "A.1", supplement: [Appendix])
         counter(heading).update(0)
         show heading.where(level:1): h => {
           counter(figure.where(kind:image)).update(0)
           counter(figure.where(kind:table)).update(0)
           counter(math.equation).update(0)
-          h
+          context {
+            let n=counter(heading).at(h.location()).first()
+            block(width:100%,sticky:true,[Appendix #numbering("A",n)#if h.body != [Appendix] {[. #h.body]}])
+          }
         }
         let appendix-number(n) = [#numbering("A",counter(heading).get().first()).#n]
         set figure(numbering: appendix-number)
@@ -164,9 +181,26 @@
         }
         content
       }
-      if mode == "review-copy" {part("highlights","Highlights")}
-      if mode == "review-copy" {part("graphical-abstract","Graphical abstract")}
-      if mode == "review-copy" {part("supporting-information", "Supporting Information")}
+      if mode == "review-copy" {part("highlights","Highlights")} else if mode == "manuscript" {
+        if slots.at("highlights", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Highlights: Submit this separately. Select “Highlights” under Export file to create it.", "研究亮点需另交。请在“导出文件”中选择“研究亮点”生成文件。", "研究亮點須另行提交。請在「匯出檔案」中選擇「研究亮點」產生檔案。")))
+    }
+      }
+      if mode == "review-copy" {
+        {
+          show figure: f => f.body
+          part("graphical-abstract","Graphical abstract")
+        }
+      } else if mode == "manuscript" {
+        if slots.at("graphical-abstract", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Graphical abstract: Submit this separately. Select “Graphical abstract” under Export file to create it.", "图文摘要需另交。请在“导出文件”中选择“图形摘要”生成文件。", "圖文摘要須另行提交。請在「匯出檔案」中選擇「圖形摘要」產生檔案。")))
+    }
+      }
+      if mode == "review-copy" {part("supporting-information", "Supporting Information")} else if mode == "manuscript" {
+        if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting Information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补材”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。")))
+    }
+      }
     }
   }
 }

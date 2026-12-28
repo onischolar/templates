@@ -12,10 +12,10 @@
     "en": "For English manuscripts, separate title pages and synopses submitted to Journal of Gynecologic Oncology."
   },
   "reference": {
-    "label": "Current October 2026 online Instructions for Author; February 24, 2025 official Manuscript Format Example",
+    "label": "Current October 2026 online Instructions for Author",
     "url": "https://www.ejgo.org/index.php?body=instructions"
   },
-  "citationStyle": "elsevier-vancouver",
+  "citationStyle": "journal-of-gynecologic-oncology",
   "requires": "0.18.4",
   "slotOrder": [
     "synopsis",
@@ -47,7 +47,7 @@
         "zh": "稿件类型",
         "en": "Article type"
       },
-      "description": "Select the actual JGO article category; cooperative groups use the dedicated category.",
+      "description": "Select the JGO article category; cooperative groups use the dedicated category.",
       "setup": true,
       "default": "Original Article",
       "options": [
@@ -126,7 +126,10 @@
         "zh": "文件类型",
         "en": "Document part"
       },
-      "description": "Use separate title page, synopsis and anonymous main manuscript for submission; complete manuscript is for preparation.",
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
       "setup": true,
       "default": "Complete manuscript",
       "options": [
@@ -143,8 +146,8 @@
           "en": "Complete manuscript"
         },
         "Blinded main manuscript": {
-          "zh": "匿名主稿",
-          "en": "Blinded main manuscript"
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         },
         "Title page": {
           "zh": "题名页",
@@ -194,7 +197,7 @@
         "zh": "试验注册号",
         "en": "Trial registration"
       },
-      "description": "Enter the actual clinical trial registry and registration number, if applicable."
+      "description": "Enter the clinical trial registry and registration number, if applicable."
     },
     "presentation": {
       "type": "string",
@@ -210,7 +213,7 @@
         "zh": "预印本",
         "en": "Preprint"
       },
-      "description": "Enter the actual preprint DOI or URL, if applicable."
+      "description": "Enter the preprint DOI or URL, if applicable."
     },
     "disclaimers": {
       "type": "string",
@@ -218,7 +221,7 @@
         "zh": "免责声明",
         "en": "Disclaimers"
       },
-      "description": "Enter actual disclaimers, if applicable."
+      "description": "Enter disclaimers, if applicable."
     },
     "video_url": {
       "type": "string",

@@ -40,7 +40,7 @@
   if not meta.is_blind and outer-cover != "" { oni-embed-pdf-pages(outer-cover) }
   let official-cover = meta.at("cover_pdf", default: "")
   if not meta.is_blind and official-cover != "" {
-    oni-embed-pdf-pages(official-cover, pages: meta.at("cover_pages", default: (1,)))
+    oni-embed-pdf-pages(official-cover, pages: range(1,calc.max(1,calc.floor(meta.at("cover_pages", default: 1)))+1))
   } else {
     page(paper: "a4", margin: margins, header: none, footer: none)[
       #set par(first-line-indent: 0pt, justify: false, leading: 0.35em, spacing: 10pt)
@@ -50,7 +50,7 @@
         #v(22pt)
         #text(font: zh-sans, size: 56pt)[本科毕业论文]
         #v(18pt)
-        #image("seal.png", width: 4.6cm)
+        #image("seal.png", width: 4.6cm, alt: "中国科学技术大学校徽")
         #v(0.7fr)
         #text(font: zh-sans, size: 26pt, weight: "bold", meta.title)
         #v(0.55fr)
@@ -93,7 +93,7 @@
 
   if not meta.is_blind {
     let agreement = meta.at("statement_pdf", default: "")
-    if agreement != "" { oni-embed-pdf-pages(agreement, pages: meta.at("statement_pages", default: (1,))) }
+    if agreement != "" { oni-embed-pdf-pages(agreement, pages: range(1,calc.max(1,calc.floor(meta.at("statement_pages", default: 1)))+1)) }
     else {
       page(paper: "a4", margin: margins, header: ughead, footer: none)[
         #heading(numbering: none, outlined: false)[中国科学技术大学本科毕业论文学术诚信承诺书]

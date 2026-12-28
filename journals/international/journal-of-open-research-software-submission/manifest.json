@@ -12,10 +12,10 @@
   "category": "journal",
   "lang": "en-US",
   "reference": {
-    "label": "JORS author guidelines (2026 current) and linked software paper Word template v0.2",
+    "label": "Journal of Open Research Software Submission Guidelines",
     "url": "https://openresearchsoftware.metajnl.com/about/submissions"
   },
-  "citationStyle": "vancouver",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-open-research-software-submission/jors-vancouver.csl",
   "requires": "0.18.4",
   "params": {
     "correspondence": {
@@ -25,6 +25,30 @@
         "en": "Correspondence"
       },
       "description": "Enter correspondence name and email if required."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿（图单独上传）",
+          "en": "Submission (figures separately)"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        }
+      },
+      "description": "The main file includes figure legends and alt text. Upload original figure files separately; the reading copy shows all figures.",
+      "setup": true
     }
   },
   "slotOrder": [
@@ -46,6 +70,7 @@
     "acknowledgements",
     "funding",
     "competing-interests",
+    "anonymous-competing-interests",
     "notes",
     "bibliography",
     "appendix"
@@ -62,7 +87,8 @@
       "acknowledgements",
       "author-contributions",
       "author-contact",
-      "contributors"
+      "contributors",
+      "competing-interests"
     ]
   }
 }

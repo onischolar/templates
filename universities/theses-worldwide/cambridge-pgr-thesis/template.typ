@@ -15,9 +15,7 @@
     let selector = figure.where(kind: kind)
     if query(selector).any(x => x.outlined) { front(t, outline(title: none, target: selector)) }
   }
-  let declaration = slots.at("declaration", default: [
-    #link(checklist)[Insert the exact Cambridge declaration and confirm it before submission.]
-  ])
+  let declaration = slots.at("declaration", default: [])
   let details = {
     if has("preface") { slots.preface; parbreak() }
     for (name, key) in (("Collaboration", "collaboration"), ("Use of Generative AI", "genai-disclosure"),
@@ -32,7 +30,7 @@
   set document(title: meta.title, author: names)
   set page(paper: "a4", margin: 25mm, numbering: none, footer-descent: 20pt)
   set text(font: latin-serif + zh-serif, lang: meta.lang_code, size: 12pt, top-edge: 1em, bottom-edge: 0pt)
-  set par(leading: 6pt, spacing: 9pt)
+  set par(leading: 8.7pt, spacing: 9pt)
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 2pt)
   show figure.where(kind: table): set figure.caption(position: top)
@@ -52,7 +50,7 @@
   pagebreak(weak: true)
   set page(numbering: "i", number-align: center + bottom)
   counter(page).update(1)
-  if named {
+  if named and (has("declaration") or has("preface") or ("collaboration","genai-disclosure","ethics-review").any(has)) {
     // Both electronic stages use the identical front matter; this opening preface leaf is only the required declaration.
     h("Preface"); declaration; details
   }

@@ -1,6 +1,42 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show:oni-academic-defaults
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
@@ -78,7 +114,7 @@
     set par(first-line-indent:0pt,leading:2.1pt,justify:false)
     let n=if it.numbering==none{[]}else{context {
       let vs=counter(heading).at(it.location())
-      if not (intro and it.depth==1 and vs.first()==1){[#numbering(it.numbering,..vs)#h(.5em)]}
+      if not (intro and it.depth==1 and vs.first()==1 and it.supplement!=[附录]){[#numbering(it.numbering,..vs)#h(.5em)]}
     }}
     align(left,text(font:zh-strong,size:if it.level==1{12pt}else{10.5pt},weight:"bold",[#n#it.body]))
   })
@@ -101,7 +137,7 @@
   front()
   v(8pt)
     body
-    if ok(sl("appendix")){heading(numbering:none)[附录];sl("appendix")}
+    if ok(sl("appendix")){render-appendix(sl("appendix"))}
     if named and ok(sl("acknowledgements")){row([#text(font:zh-strong)[致谢：]#sl("acknowledgements")],fs:9pt,pitch:14pt,font:zh-kai)}
     if ok(sl("bibliography")){
       block(sticky:true,row([参考文献：],fs:9pt,pitch:15pt,font:zh-strong,above:15.25pt))

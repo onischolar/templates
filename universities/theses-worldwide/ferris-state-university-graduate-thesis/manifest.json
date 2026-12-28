@@ -1,0 +1,166 @@
+{
+  "id": "ferris-state-university-graduate-thesis",
+  "name": {
+    "zh": "费里斯州立大学硕士与博士学位论文",
+    "en": "Ferris State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于费里斯州立大学硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For theses and dissertations at Ferris State University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Formatting Policy, approved October 5, 2021",
+    "url": "https://www.ferris.edu/graduatestudies/documents/Policy-Formatting_Policy_Theses_Dissertations_and_Capstone_Projects.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Department or school name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names and departments, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the optional copyright notice.",
+      "setup": false,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Name of the college.",
+      "setup": true,
+      "default": ""
+    },
+    "program_director": {
+      "type": "string",
+      "label": {
+        "zh": "项目主任",
+        "en": "Program director"
+      },
+      "description": "Name and title of the approving director.",
+      "setup": false,
+      "default": ""
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Choose a preferred font in the formatting policy.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "calibri",
+        "arial"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman 12pt",
+          "en": "Times New Roman 12pt"
+        },
+        "calibri": {
+          "zh": "Calibri 12pt",
+          "en": "Calibri 12pt"
+        },
+        "arial": {
+          "zh": "Arial 10pt",
+          "en": "Arial 10pt"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "illustrations",
+    "abbreviations",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "index"
+  ]
+}

@@ -189,10 +189,15 @@
         s("abstract")
       },listed:false)
     }
-    context if query(heading.where(outlined:true)).len()>0{
-      part(tr([СОДЕРЖАНИЕ],[CONTENTS]),outline(title:none,depth:4,indent:12pt),listed:false)
-      pagebreak(weak:true)
+    let omitted-section-notice={
+      if research and has(s("abstract")) {
+        block(width:100%,above:8pt,below:8pt,tr([Автореферат не включён в этот PDF. Выберите «Автореферат» в настройках экспорта для отдельного файла.],[The author abstract is not included in this PDF. Select Author abstract in the export options to create the separate file.]))
+      }
     }
+    context if query(heading.where(outlined:true)).len()>0{
+      part(tr([СОДЕРЖАНИЕ],[CONTENTS]),{outline(title:none,depth:4,indent:12pt);omitted-section-notice},listed:false)
+      pagebreak(weak:true)
+    }else{omitted-section-notice}
     if not research and has(s("graphic-materials")){part([ПЕРЕЧЕНЬ ГРАФИЧЕСКИХ МАТЕРИАЛОВ],s("graphic-materials"))}
     if not research and has(s("glossary")){part([ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ],s("glossary"))}
     if not research and has(s("abbreviations")){part([ПЕРЕЧЕНЬ СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ],s("abbreviations"))}
@@ -225,4 +230,5 @@
       a
     }
   }
+  if named and not referat and (has(s("abstract-cover-verso")) or has(s("publications"))){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",tr([Оборот обложки автореферата и отдельный список публикаций не включены в этот формат. Для их экспорта выберите кандидатскую или докторскую степень и автореферат.],[The abstract cover verso and separate publications list are not included in this format. Select the Candidate or Doctor degree and dissertation abstract to export them.])))}
 }

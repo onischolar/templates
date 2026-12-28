@@ -35,7 +35,7 @@
   set page(..sheet,footer:folio("i"),footer-descent:13mm)
   counter(page).update(2)
   set text(font:faces,size:12pt,top-edge:1em,bottom-edge:0pt,lang:"en")
-  set par(first-line-indent:(amount:2em,all:true),leading:12pt,spacing:12pt,justify:false)
+  set par(first-line-indent:(amount:2em,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   let nodes(x)=if x.func()==[].func(){x.children}else{(x,)}
   let root(x)=x.func()==heading and x.depth==1
   let body=nodes(slots.body)

@@ -35,17 +35,30 @@
  show figure.where(kind:image):it=>context{if it.placement==none{block(above:12pt,below:12pt,it)}else{set place(clearance:calc.max(12pt.to-absolute(),place.clearance.to-absolute()));it}}
  show figure.where(kind:table):set align(left)
  show figure.where(kind:table):set block(above:12pt,below:12pt,breakable:true)
- set table(stroke:none,inset:(x:4pt,y:2pt),align:left+top)
+ set table(stroke:(_,y)=>if y==0{(top:.6pt,bottom:.45pt)},inset:(x:4pt,y:2pt),align:left+top)
  show table:set text(size:8pt)
  show table:set par(justify:false,first-line-indent:0pt)
- show table:it=>{
-   let hd=it.children.at(0,default:none);
-   if hd!=none and hd.func()==table.header and not it.children.any(v=>v.func()==table.hline or v.func()==table.footer){
-     table(columns:it.columns,align:left+top,stroke:none,inset:(x:4pt,y:2pt),
-       table.header(table.hline(stroke:.6pt),..hd.children,table.hline(stroke:.45pt)),
-       ..it.children.slice(1),
-       table.footer(table.hline(stroke:.6pt)))
-   } else {it}
+ let ruled-table(t)={
+   if t.func()!=table{return t}
+   let (children,..fields)=t.fields()
+   let hd=children.at(0,default:none)
+   if hd!=none and hd.func()==table.header and not children.any(v=>v.func()==table.hline or v.func()==table.footer){
+     let (children:cells,..header-fields)=hd.fields()
+     table(..fields,stroke:none,table.header(..header-fields,table.hline(stroke:.6pt),..cells,table.hline(stroke:.45pt)),..children.slice(1),table.footer(table.hline(stroke:.6pt)))
+   }else{t}
+ }
+ show figure.where(kind:table):it=>{
+   let p=oni-parts(it)
+   if p==none{return it}
+   block(above:12pt,below:12pt,breakable:true,{
+     set par(first-line-indent:0pt)
+     p.words
+     p.captions
+     v(figure.gap,weak:true)
+     align(left,ruled-table(p.body))
+     if p.note!=none{block(above:.35em,align(left,text(size:.85em,p.note)))}
+     p.footnotes
+   })
  }
  set math.equation(numbering:"(1)",number-align:right)
  show math.equation.where(block:true):it=>pad(x:1cm,it)

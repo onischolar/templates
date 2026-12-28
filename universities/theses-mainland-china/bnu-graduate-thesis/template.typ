@@ -108,7 +108,7 @@
   let key(k,ws,en:false)=if ws.len()>0 {
     v(if en{36pt}else{20pt})
     block({set par(first-line-indent:0pt);text(k,font:if en{latin-serif}else{zh-sans},weight:"bold")
-      h(5pt);(if en{ws.map(v=>upper(v.slice(0,1))+v.slice(1))}else{ws}).join(if en{", "}else{"，"})})
+      h(5pt);(if en{ws.map(v=>(if v.len()>0 {upper(v.clusters().first())+v.clusters().slice(1).join()} else {v}))}else{ws}).join(if en{", "}else{"，"})})
   }
   if "abstract" in slots {
     pagebreak(weak:true);mark([摘　要])

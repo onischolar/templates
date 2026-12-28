@@ -14,32 +14,19 @@
   let margin = if meta.at("margins", default: "sample") == "minimum" { 15mm } else { 25mm }
   let offset = if part == "b2" { int(meta.at("b1_pages", default: 0)) } else { 0 }
   let add = if part == "b1" { int(meta.at("b2_pages", default: 0)) } else { 0 }
-  // Earlier and alternate draft section names share one official destination.
   let base-aliases = ("organisations": ("participants",), "nonacademic-organisations": ("nonacademic",), "excellence-objectives": ("objectives",), "excellence-methodology": ("methods",), "excellence-training": ("training",), "excellence-supervision": ("supervision",), "impact-structuring": ("structuring",), "impact-careers": ("careers",), "impact-dissemination": ("dissemination",), "impact-magnitude": ("impact",), "implementation-workplan": ("work-plan",), "implementation-participants": ("capacity",), "dc-table": ("doctoral-candidates",), "project-risks": ("risks",), "environmental": ("environment",),)
-  // The rejected draft used organisations for B2, whereas the published
-  // version uses the same name for the B1 organisation list. Its explicit
-  // document_part field disambiguates imported manuscripts.
+  // Imported document_part disambiguates the old B2 organisations slot from the B1 list.
   let src(k) = {
-    let keys = if legacy-part != "" and k == "organisations" {
-      ("participants",)
-    } else if legacy-part != "" and k == "participating-organisations" {
-      ("participating-organisations", "organisations")
-    } else {
-      (k,) + base-aliases.at(k, default: ())
-    }
-    let values = keys.map(key => slots.at(key, default: none))
-    let unique = ()
-    for value in values {
-      if value not in (none, "", [], [ ]) and not unique.contains(value) {
-        unique.push(value)
-      }
-    }
+    let keys = if legacy-part != "" and k == "organisations" { ("participants",) }
+      else if legacy-part != "" and k == "participating-organisations" { ("participating-organisations", "organisations") }
+      else { (k,) + base-aliases.at(k, default: ()) }
+    let unique = keys.map(key => slots.at(key, default: none)).filter(v => v not in (none, "", [], [ ])).dedup()
     if unique.len() == 0 { none } else { unique.join(parbreak()) }
   }
   let present(k) = src(k) not in (none, "", [], [ ])
+  let manual-reference()=if slots.at("bib_manual",default:none)!=none{footnote(slots.bib_manual)}
   let callname = if call == "HORIZON-RAISE-2026-01-MSCA" { "RAISE Doctoral Networks" } else { "MSCA Doctoral Networks" }
   let put(k, parent: 1) = if present(k) {
-    // User-authored headings are relative to the enclosing form section.
     set heading(offset: parent)
     src(k)
     parbreak()
@@ -66,12 +53,7 @@
   show heading: set text(size: 11pt, weight: "bold")
   show heading: set block(above: 9pt, below: 5pt, sticky: true)
   show heading.where(level: 3): set text(style: "italic")
-  show heading.where(level: 4): set text(weight: "regular", style: "italic")
-  show heading.where(level: 5): set text(weight: "regular", style: "italic")
-  show heading.where(level: 6): set text(weight: "regular", style: "italic")
-  show heading.where(level: 7): set text(weight: "regular", style: "italic")
-  show heading.where(level: 8): set text(weight: "regular", style: "italic")
-  show heading.where(level: 9): set text(weight: "regular", style: "italic")
+  show heading.where(level:4).or(heading.where(level:5).or(heading.where(level:6).or(heading.where(level:7).or(heading.where(level:8).or(heading.where(level:9)))))): set text(weight: "regular", style: "italic")
   show link: set text(fill: black)
   set table(align: left + top, stroke: 0.45pt + luma(100), inset: (x: 3pt, y: 3pt))
   show table.cell: set text(size: 11pt, hyphenate: true)
@@ -103,7 +85,6 @@
   let data(key, fields, cols: auto, rows: 2, rotate-cols: ()) = if present(key) { put(key) } else { gridform(fields, cols: cols, rows: rows, rotate-cols: rotate-cols) }
   let form-title(it) = block(sticky: true, width: 100%, above: 8pt, below: 5pt, text(weight: "bold", it))
   let cover(which) = {
-    // Original V6.0 cover typography: 14pt, mode statement 11pt.
     align(center, {
       set text(size: 14pt)
       v(100pt - margin)
@@ -119,6 +100,25 @@
       v(37.4mm)
       text(size: 11pt, weight: "bold", [This proposal is to be evaluated as: \ #mode])
     })
+  }
+  let omissions() = {
+    let notices = (
+      (part=="b2", ("abstract",), ("Abstract — Part B1", "摘要－B1", "摘要－B1", "Résumé — Part B1"), false),
+      (part=="b2", ("acknowledgements",), ("Acknowledgements — Part B1", "致谢－B1", "致謝－B1", "Remerciements — Part B1"), true),
+      (part=="b2" or mode=="DN", ("joint-supervision",), ("Joint supervision — Part B1, DN-ID or DN-JD", "联合指导－B1，产业博士或联合博士", "聯合指導－B1，產業博士或聯合博士", "Supervision conjointe — Part B1, DN-ID ou DN-JD"), false),
+      (part=="b2" or mode!="DN-JD", ("joint-procedures",), ("Joint admission and assessment — Part B1, DN-JD", "联合培养程序－B1，联合博士", "聯合培養程序－B1，聯合博士", "Admission et évaluation conjointes — Part B1, DN-JD"), false),
+      (part=="b1", ("recruitment","network","supervisory-board","environmental","environment","other"), ("Network and operations — Part B2", "网络及实施－B2", "網絡及實施－B2", "Réseau et fonctionnement — Part B2"), false),
+      (part=="b1", ("participating-organisations",), ("Participating organisations — Part B2", "参与机构－B2", "參與機構－B2", "Organismes participants — Part B2"), true),
+      (part=="b1" or mode!="DN-JD", ("pre-agreement",), ("Pre-agreement letters — Part B2, DN-JD", "预协议－B2，联合博士", "預協議－B2，聯合博士", "Lettres de préaccord — Part B2, DN-JD"), true),
+      (part=="b1" or call!="HORIZON-RAISE-2026-01-MSCA", ("raise-scope",), ("RAISE DN — Part B2, HORIZON-RAISE-2026-01-MSCA", "RAISE DN－B2，征集 HORIZON-RAISE-2026-01-MSCA", "RAISE DN－B2，徵集 HORIZON-RAISE-2026-01-MSCA", "RAISE DN — Part B2, HORIZON-RAISE-2026-01-MSCA"), false),
+    )
+    let li = if meta.at("lang",default:"en") in ("zh-TW","zh-HK","zh-Hant"){2}else{(zh:1,fr:3).at(meta.lang_code,default:0)}
+    let intro = ("Content entered for another form is not included in this export. Choose ", "当前导出件不包含已填写的其他栏目。请切换：", "目前匯出稿未包含已填寫的其他欄目。請切換：", "Le contenu saisi pour un autre formulaire ne figure pas dans cet export. Choisissez ").at(li)
+    for (skip, keys, labels, private) in notices {
+      if skip and (not private or not meta.is_blind) and keys.any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+        block(width:100%,above:5pt,inset:5pt,stroke:.5pt,breakable:true,text(intro+labels.at(li)))
+      }
+    }
   }
   let b1 = {
     cover("START PAGE")
@@ -209,9 +209,9 @@
     if present("third-country-funding") { required([Funding of non-associated third countries], "third-country-funding") }
     if not meta.at("is_blind", default: false) { put("acknowledgements") }
     put("appendix")
-    // Official references are notes rather than an independent bibliography.
-    let manual = slots.at("bib_manual", default: none)
-    if manual != none { footnote(manual) }
+    // Official references are notes, not a separate bibliography.
+    manual-reference()
+    omissions()
   }
   let b2 = {
     h1("4. Recruitment strategy (including how the project will strive to adhere to the Code of Conduct for the recruitment of researchers)")
@@ -245,13 +245,14 @@
     if call == "HORIZON-RAISE-2026-01-MSCA" { h1("11. RAISE DN"); put("raise-scope") }
     if part == "b2" {
       put("appendix")
-      let manual = slots.at("bib_manual", default: none)
-      if manual != none { footnote(manual) }
+      manual-reference()
     }
+    if part == "b2" { omissions() }
     pagebreak()
     cover("END PAGE")
   }
   if part == "b1" { b1 }
   else if part == "b2" { b2 }
   else { b1; pagebreak(); b2 }
+
 }

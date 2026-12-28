@@ -1,5 +1,19 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    set heading(numbering: (..args) => "附录" + numbering("1.1", ..args.pos()), supplement: [附录])
+    show figure.where(kind: image): set figure(supplement: [附图], numbering: "1")
+    show figure.where(kind: table): set figure(supplement: [附表], numbering: "1")
+    set math.equation(numbering: n => "（A" + str(n) + "）", supplement: [式])
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    if not items.any(it => it.func() == heading and it.depth == 1) { heading[ ] }
+    doc
+  }
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
   let cn=zh-serif+latin-serif
@@ -113,7 +127,7 @@
   }
   if "graphical-abstract" in slots{slots.at("graphical-abstract")}
   oni-run-in-headings(slots.at("body",default:[]),levels:(3,))
-  if "appendix" in slots{heading(numbering:none)[附录];slots.appendix}
+  if "appendix" in slots{render-appendix(slots.appendix)}
   if not meta.is_blind and "acknowledgements" in slots{heading(numbering:none)[致谢];slots.acknowledgements}
   let bib=slots.at("bib_entries",default:())
   if slots.at("bibliography",default:none) not in (none,[]){

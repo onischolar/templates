@@ -13,7 +13,7 @@
   let names = if named { m("authors", d: ()).map(a => a.at("name", default: "")).filter(has) } else { () }
   let degree = m("degree", d: "Doctor of Philosophy")
   if degree == "Other" { degree = m("other_degree") }
-  let lead = 6pt
+  let lead = 8.7pt
   set document(title: m("title"), author: names)
   set text(font: latin-serif, size: 12pt, fill: black, lang: "en", region: "GB", top-edge: 1em, bottom-edge: 0pt)
   set page(paper: "a4", margin: (inside: 30mm, outside: 20mm, top: 20mm, bottom: 20mm), binding: left, numbering: "i", number-align: center + bottom)

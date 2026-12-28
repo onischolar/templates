@@ -13,7 +13,7 @@
   let names=if named {m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)}else{()}
   let degree=m("degree",d:"Doctor of Philosophy")
   if degree=="Other" {degree=m("other_degree")}
-  let lead=6pt
+  let lead=8.7pt
   let roman=m("front_numbering",d:"roman")=="roman"
   set document(title:m("title"),author:names)
   set text(font:latin-serif,size:12pt,lang:"en",region:"GB",fill:black,top-edge:1em,bottom-edge:0pt)
@@ -104,7 +104,7 @@
     show table.cell:set text(size:11pt)
     show table.cell:set par(leading:4pt,spacing:4pt,justify:false)
     show footnote.entry:set text(size:10pt)
-    show footnote.entry:set par(leading:0pt,spacing:0pt)
+    show footnote.entry:set par(leading:7.25pt,spacing:7.25pt)
     if has(s("body")) {s("body")}
     if has(s("appendix")) {
       counter(heading).update(0)

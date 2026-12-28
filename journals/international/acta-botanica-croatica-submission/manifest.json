@@ -1,0 +1,112 @@
+{
+  "id": "acta-botanica-croatica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-botanica-croatica-submission/abc.csl",
+  "name": {
+    "zh": "《克罗地亚植物学报》投稿论文",
+    "en": "Acta Botanica Croatica — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《克罗地亚植物学报》研究论文和简报，含附信与单独补充材料导出。",
+    "en": "For research papers and short communications submitted to Acta Botanica Croatica, including cover letter and supplementary materials."
+  },
+  "reference": {
+    "label": "Acta Botanica Croatica — Instructions for Authors",
+    "url": "https://hrcak.srce.hr/upute/guide_authors_Acta_Botanica_Croatica.pdf"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the article, cover letter or online supplementary material.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "cover-letter",
+        "supplement"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿附信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "在线补充材料",
+          "en": "Online supplement"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Short title, up to 50 characters excluding spaces.",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select a research paper or short communication.",
+      "setup": true,
+      "options": [
+        "research",
+        "short"
+      ],
+      "default": "research",
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research paper"
+        },
+        "short": {
+          "zh": "简报",
+          "en": "Short communication"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "ai-declaration",
+    "ethics-statement",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter"
+    ]
+  }
+}

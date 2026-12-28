@@ -97,19 +97,6 @@
       }
     })}
     if ug and "ai-disclosure" in slots{leaf({cen([AI工具使用情况],n:16pt,f:sans,w:"bold");v(18pt);slots.at("ai-disclosure")})}
-    if ug{
-      if g("task_pdf")!=""{oni-embed-pdf-pages(g("task_pdf"),pages:(1,))}
-      else{leaf({
-        cen([浙 江 工 业 大 学],n:18pt,f:sans,w:"bold");v(13pt)
-        cen([本科生毕业论文（设计）任务书],n:18pt,f:sans,w:"bold");v(18pt)
-        txt([专 业：#major　班 级：#p("class_name")　学生姓名/学号：#name / #p("student_id")]);v(14pt)
-        for (key,label) in (("task_title","一．论文（设计）题目"),("task_goals","二．主要任务与目标"),("task_content","三．主要内容与基本要求"),("task_schedule","四．计划进度"),("task_refs","五．主要参考文献")){
-          txt([#label：#(if key=="task_title"{meta.title}else{g(key)})]);v(16pt)
-        }
-        txt([任务书下发日期　　年　　月　　日#linebreak()论文（设计）工作自　　年　　月　　日至　　年　　月　　日]);v(30pt)
-        txt([论文（设计）指导教师（签名）　　　学科（方向）负责人（签名）#linebreak()主管院长（签名）])
-      })}
-    }
   }
   if not ug{
     if not blind and g("title_pdf")!=""{oni-embed-pdf-pages(g("title_pdf"),pages:(1,))}
@@ -237,13 +224,13 @@
     for x in items{
       if root(x){
         if n>0 or app{new()};reset();n+=1
-        if app{let h=heading([附录#n　#x.body],numbering:none);let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]};counter(heading).update((n,0))}
+        if app{counter(heading).update(n - 1);let h=heading(x.body,numbering:k=>[附录 #numbering("A",k)],supplement:[节]);let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]};counter(heading).update((n,0))}
         else{x}
       }else{
         let q=calc.max(1,n)
-        set heading(numbering:if app{(..ys)=>numbering("1.1",..ys.pos())}else{chapter})
-        set figure(numbering:k=>if app{[附#(q)-#k]}else{numbering("1-1",q,k)})
-        set math.equation(numbering:k=>if app{[（附#(q)-#k）]}else{[（#(q)-#k）]})
+        set heading(numbering:if app{(..ys)=>numbering("A.1",..ys.pos())}else{chapter})
+        set figure(numbering:k=>if app{[#numbering("A-1",q,k)]}else{numbering("1-1",q,k)})
+        set math.equation(numbering:k=>if app{[（#numbering("A-1",q,k)）]}else{[（#(q)-#k）]})
         x
       }
     }

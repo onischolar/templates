@@ -1,0 +1,248 @@
+{
+  "id": "santa-catarina-state-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/santa-catarina-state-university-graduate-thesis/citation.csl",
+  "name": {
+    "zh": "圣卡塔琳娜州立大学硕博士学位论文",
+    "en": "State University of Santa Catarina Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于圣卡塔琳娜州立大学硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s dissertations and doctoral theses at Universidade do Estado de Santa Catarina. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Manual para elaboração de trabalhos acadêmicos da Udesc, 10ª edição, 2025",
+    "url": "https://www.udesc.br/arquivos/udesc/id_cpmenu/9731/MANUAL_ESCRITA_UDESC_07_2025_17540643936632_9731.pdf"
+  },
+  "slotOrder": [
+    "catalogue-card",
+    "errata",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-fr",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "requires": "0.19.0",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Grau"
+      },
+      "description": "Selecione a titulação.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ]
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Programa"
+      },
+      "description": "Programa de pós-graduação, p. ex. Educação.",
+      "default": "",
+      "setup": true
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Unidade"
+      },
+      "description": "Nome do centro, instituto ou faculdade.",
+      "default": "",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Área do título"
+      },
+      "description": "Área da titulação, p. ex. Letras.",
+      "default": "",
+      "setup": true
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Área de concentração"
+      },
+      "description": "Área de concentração do programa.",
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Orientador(a)"
+      },
+      "description": "Nome e titulação do orientador.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Coorientador(a)"
+      },
+      "description": "Nome e titulação do coorientador.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "Cidade"
+      },
+      "description": "Local da defesa ou depósito.",
+      "default": "Florianópolis",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Ano"
+      },
+      "description": "Ano de depósito, p. ex. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Data da defesa"
+      },
+      "description": "Data por extenso, p. ex. 12 de março de 2026.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Banca examinadora"
+      },
+      "description": "Nome e titulação | vínculo institucional, separados por ponto e vírgula.",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtítulo"
+      },
+      "description": "Subtítulo, quando houver.",
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "Keywords"
+      },
+      "description": "Termos em inglês, separados por ponto e vírgula.",
+      "default": ""
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷次",
+        "en": "Volume"
+      },
+      "description": "Número do volume, p. ex. v. 2.",
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Palabras clave"
+      },
+      "description": "Términos en español, separados por punto y coma.",
+      "default": ""
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Fonte"
+      },
+      "description": "Selecione Times New Roman ou Arial.",
+      "default": "Times New Roman",
+      "options": [
+        "Times New Roman",
+        "Arial"
+      ],
+      "setup": true
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语关键词",
+        "en": "Mots-clés"
+      },
+      "description": "Mots-clés en français, séparés par des points-virgules.",
+      "default": ""
+    },
+    "advisor_institution": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Instituição do orientador"
+      },
+      "description": "Nome da instituição de origem do orientador.",
+      "default": ""
+    },
+    "coadvisor_institution": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师单位",
+        "en": "Instituição do coorientador"
+      },
+      "description": "Nome da instituição de origem do coorientador.",
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "committee",
+      "advisor_institution",
+      "coadvisor_institution"
+    ],
+    "privateSlots": [
+      "catalogue-card",
+      "dedication",
+      "acknowledgements",
+      "approval"
+    ]
+  }
+}

@@ -5,11 +5,11 @@
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let present(x)=x not in (none,"",[])
-  let mode=g("output")
-  let cover=not meta.is_blind and mode!="manuscript"
-  let paper=mode!="title-page" or meta.is_blind
-  let people=if cover{meta.authors}else{()}
-  set document(title:meta.title,author:if paper{()}else{people.map(a=>a.name)})
+  let mode = g("output")
+  let cover=mode=="title-page" or mode=="preview" and not meta.is_blind
+  let paper=mode!="title-page"
+  let people=if not meta.is_blind{meta.authors}else{()}
+  set document(title:meta.title,author:people.map(a=>a.name))
   let blue=rgb("#32618e")
   let quiet=rgb("#5a6472")
   let ink=rgb("#222222")
@@ -40,7 +40,7 @@
       if first{
         v(53.3pt)
         grid(columns:(1fr,150pt),align:(left+top,right+top),
-          [#text(size:13pt,fill:blue,strong([Journal of Ethnic and Cultural Studies (JECS)]))#linebreak()#if is-cover{[Title page – not sent to reviewers]}else{[Blinded manuscript]}],
+          [#text(size:13pt,fill:blue,strong([Journal of Ethnic and Cultural Studies (JECS)]))#linebreak()#if is-cover{[Title page – not sent to reviewers]}else if meta.is_blind{[Blinded manuscript]}else{[Manuscript]}],
           [
             #if present(g("manuscript_id")){[#strong([Manuscript ID:]) #g("manuscript_id")#linebreak()]}
             #if present(g("submission_date")){[Submission date: #g("submission_date")#linebreak()]}
@@ -51,7 +51,7 @@
         
       }else{
         grid(columns:(1fr,1fr),align:(left+top,right+top),
-          emph(if is-cover{[JECS – Title Page]}else{[JECS – Blinded manuscript]}),
+          emph(if is-cover{[JECS – Title Page]}else if meta.is_blind{[JECS – Blinded manuscript]}else{[JECS – Manuscript]}),
           emph(running))
         line(length:100%,stroke:.35pt+quiet)
       }
@@ -115,6 +115,7 @@
   }
   set text(font:("Noto Serif",)+latin-serif,lang:"en",size:10pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:6.35pt,spacing:12.35pt,justify:true)
+  if mode=="title-page" and meta.is_blind {framed(row(strong(meta.title),size:14pt,font:sans),true);return}
   if cover{
     framed({
       v(42pt)
@@ -145,7 +146,7 @@
         ).map(((label,value))=>(
           text(size:8.5pt,font:sans,strong(label)),text(size:8.5pt,font:sans,value)
         )).flatten())
-      declarations(true)
+      declarations(not meta.is_blind)
       if present(s("biography")){
         section([Notes on Contributors])
         s("biography")
@@ -167,6 +168,7 @@
       v(42pt)
       line-head([ARTICLE TYPE: #upper(article)])
       row(strong(meta.title),size:14pt,font:sans,fill:rgb("#111111"),above:0pt,below:12pt,keep:true)
+      if not meta.is_blind and mode=="manuscript" and people.len()>0 {row(people.map(a=>a.name).join(", "),font:sans);for u in units{row(u,font:sans)}}
       if present(s("abstract")){
         row(strong([ABSTRACT]),size:10pt,font:sans,fill:blue,above:3pt,below:3pt,keep:true)
         row(s("abstract"),size:9pt,lead:3.85pt,above:2pt,below:2pt)
@@ -180,7 +182,7 @@
         tier([#n #h.body],h.depth)
       }
       if present(s("body")){objects(s("body"))}
-      declarations(false)
+      declarations(not meta.is_blind)
       if slots.at("bib_entries",default:()).len()>0 or present(s("bibliography")){
         section([References])
         render-bib(s("bibliography"),size:10pt,leading:5pt,hanging-indent:28.35pt,entry-spacing:9pt)

@@ -47,7 +47,7 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Full copy retains all content. Select main or separate files for submission.",
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
       "options": [
         "review-copy",
         "anonymous-main",
@@ -63,12 +63,8 @@
           "en": "Complete review copy"
         },
         "anonymous-main": {
-          "zh": "匿名正文",
-          "en": "Anonymous manuscript"
-        },
-        "title-page": {
-          "zh": "独立题名页",
-          "en": "Separate title page"
+          "zh": "主稿",
+          "en": "Main manuscript"
         },
         "supplement": {
           "zh": "独立补材",
@@ -85,10 +81,14 @@
         "legends-file": {
           "zh": "独立图说明",
           "en": "Separate figure legends"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
         }
       },
       "setup": true,
-      "default": "review-copy"
+      "default": "anonymous-main"
     },
     "line_numbers": {
       "type": "boolean",
@@ -125,6 +125,7 @@
     "conclusion",
     "bibliography",
     "data-availability",
+    "data-availability-blind",
     "tables",
     "figure-legends",
     "figures",
@@ -143,7 +144,8 @@
       "author-contributions",
       "competing-interests",
       "ethics",
-      "consent"
+      "consent",
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

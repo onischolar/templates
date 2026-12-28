@@ -115,4 +115,14 @@
   pagebreak()
   continue-title([【４】研究遂行力の自己分析の続き])
   content-part("self-analysis-cont")
+  if (not pd) and ("host-laboratory",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "接收研究室選擇理由屬於PD申請，請選擇PD檢視。" }
+      else if code=="zh" { "接收研究室选择理由属于PD申请，请选择PD查看。" }
+      else if code=="ja" { "受入研究室の選定理由はPD申請の項目です。申請種別でPDを選択して確認してください。" }
+      else if code=="de" { "The host laboratory selection statement belongs to the PD application. Select PD to include it." }
+      else { "The host laboratory selection statement belongs to the PD application. Select PD to include it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

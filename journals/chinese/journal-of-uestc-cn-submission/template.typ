@@ -1,6 +1,42 @@
 
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:),slots: (:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   let m(key,default:"")=meta.at(key,default:default)
   let s(key)=slots.at(key,default:[])
   let has(x)=x!=none and x!="" and x!=[]
@@ -140,7 +176,7 @@
   let (figures-en,tables-en)=(rows("figure_titles_en"),rows("table_titles_en"))
   show figure.caption:it=>context {
     let tab=it.kind==table
-    let n=if it.numbering==none {""} else {str(it.counter.get().first())}
+    let n=if it.numbering==none {""} else {str(numbering(it.numbering,..it.counter.get()))}
     let english=row-value(if tab {tables-en} else {figures-en},n)
     block(width:100%,sticky:tab,align(center,{
       set par(first-line-indent:0pt,leading:4pt,spacing:0pt,justify:false)
@@ -186,7 +222,7 @@
         parbreak()
       }
     }
-    if has(s("appendix")) {s("appendix")}
+    if has(s("appendix")) {render-appendix(s("appendix"))}
   }
   show footnote.entry:set text(font:serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt,justify:false)

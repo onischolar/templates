@@ -1,0 +1,426 @@
+{
+  "id": "university-of-wales-trinity-saint-david-research-thesis",
+  "name": {
+    "zh": "威尔士三一圣大卫大学研究学位论文",
+    "en": "University of Wales Trinity Saint David Research Thesis"
+  },
+  "description": {
+    "zh": "适用于威尔士三一圣大卫大学研究型硕士和博士论文，不含出版成果型博士。OniScholar 社区模板。",
+    "en": "For research master’s and doctoral theses at the University of Wales Trinity Saint David, excluding PhD by Publication. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Code of Practice for Research Degrees 2024–25",
+    "url": "https://www.uwtsd.ac.uk/sites/default/files/2025-03/Code-of-Practice-for-Research-Degrees-2024-25%20.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the research degree.",
+      "setup": true,
+      "default": "Doctor of Philosophy",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "MA by Research",
+        "MSc by Research"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "MA by Research": {
+          "zh": "研究型文学硕士",
+          "en": "MA by Research"
+        },
+        "MSc by Research": {
+          "zh": "研究型理学硕士",
+          "en": "MSc by Research"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose one-and-a-half or double spacing.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Qualifications"
+      },
+      "description": "Prior degrees or qualifications, e.g. BSc, MSc.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师团队",
+        "en": "Supervisors"
+      },
+      "description": "Names of all members of the supervisory team.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Submission year, e.g. 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Collaborating institution"
+      },
+      "description": "Name of the collaborating institution, if any.",
+      "setup": false,
+      "default": ""
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Date of signature, e.g. 12 May 2027.",
+      "setup": false,
+      "default": ""
+    },
+    "access": {
+      "type": "string",
+      "label": {
+        "zh": "开放权限",
+        "en": "Access status"
+      },
+      "description": "Select open access or an approved embargo.",
+      "setup": false,
+      "default": "open",
+      "options": [
+        "open",
+        "embargo"
+      ],
+      "optionLabels": {
+        "open": {
+          "zh": "开放",
+          "en": "Open access"
+        },
+        "embargo": {
+          "zh": "限期保密",
+          "en": "Approved embargo"
+        }
+      }
+    },
+    "embargo_date": {
+      "type": "string",
+      "label": {
+        "zh": "解禁日期",
+        "en": "Embargo expiry"
+      },
+      "description": "Expiry date of approved access restriction.",
+      "setup": false,
+      "default": ""
+    },
+    "page_layout": {
+      "type": "string",
+      "label": {
+        "zh": "页面格式",
+        "en": "Page layout"
+      },
+      "description": "Choose single-sided or mirrored margins for printing.",
+      "setup": false,
+      "default": "single",
+      "options": [
+        "single",
+        "duplex"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single-sided"
+        },
+        "duplex": {
+          "zh": "双面",
+          "en": "Mirrored"
+        }
+      }
+    },
+    "awarding_body": {
+      "type": "string",
+      "label": {
+        "zh": "授予单位",
+        "en": "Awarding body"
+      },
+      "description": "Choose your degree-awarding university.",
+      "setup": false,
+      "default": "uwtsd",
+      "options": [
+        "uwtsd",
+        "wales"
+      ],
+      "optionLabels": {
+        "uwtsd": {
+          "zh": "威尔士三一圣大卫大学",
+          "en": "University of Wales Trinity Saint David"
+        },
+        "wales": {
+          "zh": "威尔士大学",
+          "en": "University of Wales"
+        }
+      }
+    },
+    "ai_research": {
+      "type": "string",
+      "label": {
+        "zh": "AI辅助研究",
+        "en": "AI research"
+      },
+      "description": "Use of AI for research, bibliography searching, summaries or analysis.",
+      "setup": false,
+      "default": "blank",
+      "options": [
+        "blank",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "ai_structure": {
+      "type": "string",
+      "label": {
+        "zh": "AI结构辅助",
+        "en": "AI structure"
+      },
+      "description": "Use of AI for thesis structuring, arguments or headings.",
+      "setup": false,
+      "default": "blank",
+      "options": [
+        "blank",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "ai_proofreading": {
+      "type": "string",
+      "label": {
+        "zh": "AI校对",
+        "en": "AI proofreading"
+      },
+      "description": "Use of AI for proofreading, translation or rephrasing.",
+      "setup": false,
+      "default": "blank",
+      "options": [
+        "blank",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "ai_writing": {
+      "type": "string",
+      "label": {
+        "zh": "AI写作",
+        "en": "AI writing"
+      },
+      "description": "Use of AI to create text for submission.",
+      "setup": false,
+      "default": "blank",
+      "options": [
+        "blank",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "ai_creative": {
+      "type": "string",
+      "label": {
+        "zh": "AI创作",
+        "en": "AI creative"
+      },
+      "description": "Use of AI to produce creative material, such as images.",
+      "setup": false,
+      "default": "blank",
+      "options": [
+        "blank",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "ai_programming": {
+      "type": "string",
+      "label": {
+        "zh": "AI编程",
+        "en": "AI programming"
+      },
+      "description": "Use of AI to create or check code.",
+      "setup": false,
+      "default": "blank",
+      "options": [
+        "blank",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "ai_none": {
+      "type": "string",
+      "label": {
+        "zh": "未使用AI",
+        "en": "No AI use"
+      },
+      "description": "No generative AI support of any kind.",
+      "setup": false,
+      "default": "blank",
+      "options": [
+        "blank",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "ai-declaration",
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

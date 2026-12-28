@@ -13,7 +13,7 @@
   let named=not meta.is_blind
   let authors=if named{meta.authors.map(a=>a.name)}else{()}
   let author=authors.join(", ")
-  set document(title:meta.title,author:authors)
+  set document(title:meta.title,author:authors,keywords:meta.keywords_list)
   set text(font:latin-serif,size:14pt,lang:tr("ru","en"),top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:10.15pt,spacing:10.15pt,justify:false)
   set page(paper:"a4",margin:(top:20mm,bottom:20mm,left:if phd{25mm}else{30mm},right:if phd{10mm}else{14mm}),numbering:none,header:none,footer:none)
@@ -155,17 +155,23 @@
       body
     }
   }
+    let omitted-section-notice={
+      if has(s("abstract")) or has(s("abstract-en")) or meta.keywords_list.len()>0 or has(p("keywords_en")) {
+        block(width:100%,above:8pt,below:8pt,tr([Аннотация и ключевые слова не включены в этот PDF. Выберите «Резюме» в настройках экспорта для отдельного файла.],[The summary and keywords are not included in this PDF. Select Summary in the export options to create the separate file.]))
+      }
+    }
     context if query(heading.where(outlined:true)).len()>0{
       part(tr([Оглавление],[Contents]),{
         show outline.entry.where(level:1):e=>upper(e)
-        outline(title:none,depth:3,indent:auto)
+        {outline(title:none,depth:3,indent:auto);omitted-section-notice}
       },listed:false)
       pagebreak(weak:true)
-    }
+    }else{omitted-section-notice}
     if named and has(s("acknowledgements")){part(tr([Благодарности],[Acknowledgments]),s("acknowledgements"),listed:false)}
     if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),owned-heading:true)}
     s("body")
     if has(s("conclusion")){part(tr([Заключение],[Conclusion]),s("conclusion"))}
+    if not phd and (has(s("abbreviations")) or has(s("glossary"))) {block(width:100%,above:6pt,below:6pt,tr([Список сокращений и словарь терминов включаются в полную научную диссертацию. Выберите соответствующую научную степень.],[The list of abbreviations and glossary are included in the full research dissertation. Select the applicable research degree.]))}
     if phd and has(s("abbreviations")){part(tr([Список сокращений и условных обозначений],[List of abbreviations]),s("abbreviations"))}
     if phd and has(s("glossary")){part(tr([Словарь терминов],[Glossary]),s("glossary"))}
     let bt=tr([Список использованной литературы],[List of References])

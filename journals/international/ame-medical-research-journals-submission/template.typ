@@ -9,7 +9,7 @@
     if x==none{default}else{x}
   }
   let part=m("document_part",default:"Complete manuscript")
-  let blind=m("is_blind",default:false) or part=="Anonymous manuscript"
+  let blind=meta.is_blind
   let authors=if blind{()}else{m("authors",default:())}
   let units=authors.map(a=>{
     let us=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has)
@@ -44,7 +44,7 @@
   show footnote.entry:set par.line(numbering:none)
   set math.equation(numbering:"(1)")
   let field(label,value)=if has(value){block(width:100%,[#strong(label) #value])}
-  let title-page=part in ("Complete manuscript","Title page") and not blind
+  let title-page=not blind
   if title-page and (has(m("title")) or authors.len()>0 or (m("correspondence_degree"),m("correspondence_address"),m("correspondence_phone")).any(has)){
     block(sticky:true,strong([TITLE PAGE]))
     field("Title:",m("title"))

@@ -65,7 +65,7 @@
   front([Abstract],slot("abstract"))
   front([Translated abstract],slot("abstract-other"))
   if named { front([Acknowledgements],slot("acknowledgements")) }
-  if published { front([Works submitted for the award],slot("submitted-works")) }
+  if published and named { front([Works submitted for the award],slot("submitted-works")) }
   context if query(heading.where(outlined:true)).len()>0 {
     next()
     front-title([Table of Contents],listed:false)
@@ -123,9 +123,13 @@
     if has(slot("appendix")) {
       next()
       counter(heading).update(0)
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [Appendix])
       slot("appendix")
     }
     front([Other publications],slot("publications"))
+  }
+
+  if (not published) and not meta.is_blind and ("submitted-works", "contribution", "other-awards", "training",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text("The by-publication sections are not part of this award format. Choose DPhil by publication or MPhil by publication to review them."))
   }
 }

@@ -22,7 +22,7 @@
   set document(title:m("title"),author:names)
   set text(font:body-font,size:12pt,lang:"en",region:"US",fill:black,top-edge:1em,bottom-edge:0pt)
   set page(paper:"us-letter",margin:margin,numbering:none,header-ascent:margin - 46pt,footer-descent:30%)
-  set par(leading:12pt,spacing:12pt,justify:true,first-line-indent:.5in)
+  set par(leading:15.6pt,spacing:15.6pt,justify:true,first-line-indent:.5in)
   let fresh()=pagebreak(weak:true)
   let front-title(x,listed:true)={
     set heading(numbering:none,outlined:listed,bookmarked:true)
@@ -30,7 +30,7 @@
     heading(x)
   }
   align(center,{
-    set par(leading:12pt,spacing:12pt,first-line-indent:0pt,justify:false)
+    set par(leading:15.6pt,spacing:15.6pt,first-line-indent:0pt,justify:false)
     if has(m("title")){
       block(width:100%,{
         set par(leading:0pt,spacing:0pt,first-line-indent:0pt)
@@ -95,7 +95,7 @@
   context if query(heading.where(outlined:true)).len()>0{
     fresh()
     front-title([Table of Contents],listed:false)
-    set par(leading:12pt,spacing:12pt,first-line-indent:0pt,justify:false)
+    set par(leading:15.6pt,spacing:15.6pt,first-line-indent:0pt,justify:false)
     outline(title:none,target:heading.where(outlined:true),indent:1.5em)
   }
   context for (kind,label) in ((table,[List of Tables]),(image,[List of Figures])){
@@ -126,8 +126,8 @@
     show figure.where(kind:table):set figure.caption(position:top)
     show figure.where(kind:image):set figure.caption(position:bottom)
     show table.cell:set par(leading:3pt,spacing:3pt,first-line-indent:0pt,justify:false)
-    show footnote.entry:set par(leading:0pt,spacing:0pt,first-line-indent:0pt)
-    show quote.where(block:true):set par(leading:0pt,spacing:0pt)
+    show footnote.entry:set par(leading:1.53pt,spacing:1.53pt,first-line-indent:0pt)
+    show quote.where(block:true):set par(leading:1.8pt,spacing:1.8pt)
     let seq(c)=if c.has("children"){c.children}else{(c,)}
     let major(x)=x.func()==heading and (x.fields().at("level",default:auto)==1 or (x.fields().at("level",default:auto)==auto and x.fields().at("depth",default:1)==1))
     let flow(c)={for x in seq(c){if major(x){fresh()};x}}
@@ -147,7 +147,7 @@
     if has(s("bibliography")){
       fresh()
       front-title([References])
-      render-bib(s("bibliography"),size:12pt,leading:12pt,entry-spacing:12pt,hanging-indent:.5in)
+      render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt,hanging-indent:.5in)
     }
     if has(s("abstract")){
       fresh()

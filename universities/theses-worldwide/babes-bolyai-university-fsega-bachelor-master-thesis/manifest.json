@@ -1,0 +1,77 @@
+{
+  "id": "babes-bolyai-university-fsega-bachelor-master-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ro-RO",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/babes-bolyai-university-fsega-bachelor-master-thesis/fsega.csl",
+  "name": {
+    "zh": "巴贝什-博雅伊大学经济与工商管理学院学士与硕士论文",
+    "en": "Babeș-Bolyai University FSEGA Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于巴贝什-博雅伊大学经济与工商管理学院（FSEGA）本科及硕士毕业论文，罗马尼亚语及英语。OniScholar 社区模板。",
+    "en": "For Romanian or English bachelor’s and master’s theses of the Faculty of Economics and Business Administration (FSEGA), Babeș-Bolyai University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "FSEGA Ghid template lucrare de licență / disertație (6 octombrie 2020; sesiunile 2026–2027)",
+    "url": "https://econ.ubbcluj.ro/n1.php?id_m=14&m=Examen+finalizare+studi"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Alegeți lucrare de licență sau disertație.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "default": "bachelor"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Denumirea completă a programului de studii.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Gradul didactic, prenumele și numele coordonatorului.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Year"
+      },
+      "description": "Anul susținerii lucrării, de exemplu 2026.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor"
+    ]
+  }
+}

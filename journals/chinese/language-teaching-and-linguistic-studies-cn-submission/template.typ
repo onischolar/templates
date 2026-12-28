@@ -34,7 +34,7 @@
   }
   set heading(numbering:num)
   show heading:h=>context{
-    let n=if h.numbering==none{[]}else{num(..counter(heading).at(h.location()))}
+    let n=if h.numbering==none{[]}else{numbering(h.numbering,..counter(heading).at(h.location()))}
     block(width:100%,sticky:true,above:lead,below:lead,{
       set par(first-line-indent:0pt,leading:lead,spacing:lead)
       align(if h.level==1{center}else{left},pad(left:if h.level==1{0pt}else{2em},
@@ -101,10 +101,47 @@
     set par(hanging-indent:2em)
     render-bib(s("bibliography"),size:9pt,leading:4.8pt,hanging-indent:2em)
   }
+  let render-appendix(doc, lab: "附录", formula-label: [式], flow: x => x, heading-style: none) = {
+    set text(font: zh-serif, size: 9pt, top-edge: 9pt)
+    heading-style([附录])
+    counter(heading).update(0)
+    set heading(supplement: lab, numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    show heading.where(level: 1): h => if heading-style == none { h } else { context {
+      let n = if h.numbering == none { [] } else { numbering(h.numbering, ..counter(heading).at(h.location())) }
+      heading-style(if n == [] { h.body } else { [#n #h.body] })
+    }}
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      show math.equation.where(block: true): set math.equation(numbering: n => "(" + num(n) + ")", supplement: formula-label)
+      flow(content)
+    }
+    if cuts.len() == 0 {
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        if cuts.len() == 1 {
+          show heading.where(level: 1): set heading(numbering: none)
+          nodes.at(start)
+          counter(heading).update((1,))
+        } else { nodes.at(start) }
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
+  }
   if has("appendix"){
-    block(width:100%,sticky:true,above:pitch,below:lead,text(font:zh-sans,size:9pt)[附录])
-    set text(size:9pt)
-    s("appendix")
+    render-appendix(s("appendix"),heading-style:v=>block(width:100%,sticky:true,above:pitch,below:lead,text(font:zh-sans,size:9pt,v)))
   }
   if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
     set text(font:latin-serif,size:fs,top-edge:fs)

@@ -3,7 +3,11 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let blind=meta.is_blind
-  let authors=if blind{()}else{meta.authors}
+  let review=blind or meta.at("review_copy",default:false)
+  let venue=meta.at("venue",default:"icme")
+  let part=meta.at("document_part",default:"complete")
+  let supp=part=="supplement"
+  let authors=if blind or supp{()}else{meta.authors}
   let s(k)=slots.at(k,default:none)
   let units(a)={let raw=authors.map(b=>b.at("affiliation_list",default:())).flatten();a.at("affiliation_list",default:()).map(u=>{let key=u.at("name",default:"");let v=raw.find(x=>x.at("name",default:"")==key and x.at("name_en",default:"") not in ("",none));if v!=none{v.name_en}else{key}}).filter(v=>v not in ("",none)).dedup()}
   let aff=authors.map(units).flatten().dedup()
@@ -12,33 +16,27 @@
   set page(paper:"us-letter",margin:(x:17.3mm,top:16.5mm,bottom:26.5mm),columns:2,header:none,footer:none)
   set columns(gutter:4.2mm)
   set text(font:latin-serif,size:10pt,lang:"en",top-edge:.76em,bottom-edge:.16em)
-  set par(justify:true,leading:2.8pt,spacing:2.8pt,first-line-indent:(amount:1em,all:false))
+  set par(justify:true,leading:4.35pt,spacing:4.35pt,first-line-indent:(amount:1em,all:false))
   set heading(numbering:"1.1.")
   show heading:set text(font:latin-serif,size:10pt,weight:"bold")
   show heading:set par(justify:false,first-line-indent:0pt)
-  show heading:set block(above:7pt,below:4pt)
+  show heading:set block(above:7pt,below:4pt,sticky:true)
   show heading.where(level:1):set text(size:14pt)
   show heading.where(level:1):set block(above:9pt,below:6pt)
-  show heading.where(level:3):set text(style:"italic",weight:"regular")
+  show heading.where(level:3):it=>context{
+    let n=counter(heading).at(it.location())
+    set text(size:10pt,style:"italic",weight:"regular")
+    if it.numbering!=none{[#numbering(it.numbering,..n) ]}
+    it.body
+    [: ]
+  }
   set math.equation(numbering:"(1)")
   set footnote.entry(clearance:8pt,gap:3pt)
   show footnote.entry:set text(size:8pt)
   show figure.where(kind:image):set figure(supplement:[Fig.])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(scope:"parent",placement:auto): f=>{
-    let label=if f.kind==table{[Table]}else{[Fig.]}
-    let cap=if f.caption==none{[]}else{context{
-      set par(justify:false,first-line-indent:0pt)
-      align(center,text(size:8pt,[#label #numbering(f.numbering,..f.caption.counter.at(f.location())): #f.caption.body]))
-    }}
-    if f.kind==table{pagebreak(weak:true)}
-    place(top,scope:"parent",float:true,clearance:8pt,block(width:100%,{
-      if f.kind==table{cap;v(4pt)}
-      align(center,f.body)
-      if f.kind!=table{v(4pt);cap}
-    }))
-    place.flush()
-  }
+  set figure.caption(separator:[: ])
+  show figure.where(kind:table):set figure(supplement:[Table])
   show figure.caption:set text(size:8pt)
   show figure.caption:set align(center)
   show figure.caption:set par(justify:false,first-line-indent:0pt)
@@ -51,43 +49,77 @@
   let front={
     set par(justify:false,leading:5pt,first-line-indent:0pt)
     set par.line(numbering:none)
-    v(8.5mm)
+    v(3.15mm)
     align(center,text(size:20pt,weight:"regular",top-edge:.85em,bottom-edge:.15em,meta.title))
-    v(10pt)
-    if blind{align(center,text(size:12pt,style:"italic")[Anonymous ICME Submission])}
+    v(14pt)
+    if supp {align(center,text(size:12pt,weight:"bold")[Supplementary Material])}
+    else if blind and venue=="icme"{align(center,text(size:12pt,style:"italic")[Anonymous ICME Submission])}
+    else if blind {}
     else{
       if authors.len()>0{align(center,text(size:12pt,authors.map(person).join([, ])))}
       if aff.len()>0{
-        v(5pt)
-        align(center,text(size:12pt,aff.enumerate().map(((i,u))=>[#super(str(i+1))#h(.25em)#u]).join(linebreak())))
+        v(14pt)
+        for group in aff.enumerate().chunks(2) {
+          let entries=group.map(((i,u))=>[#super(str(i+1))#h(.25em)#u])
+          context {
+            let joined=entries.join(h(12pt))
+            if measure(text(size:12pt,joined),width:1000pt).width < 181.4mm {
+              align(center,text(size:12pt,joined))
+            } else {
+              align(center,text(size:12pt,entries.join(linebreak())))
+            }
+          }
+        }
       }
       if emails.len()>0{
         v(3pt)
         align(center,text(size:10pt,emails.map(e=>link("mailto:"+e,e)).join(", ")))
       }
     }
-    v(10pt)
+    v(15pt)
   }
   place(top+left,scope:"parent",float:true,clearance:0pt,block(width:100%,front))
-  if not blind and s("funding") not in (none,[]){footnote(numbering:n=>[],s("funding"));counter(footnote).update(0)}
-  set par.line(numbering:n=>text(font:latin-sans,size:5pt,str(n))) if blind
+  if not review and not supp and s("funding") not in (none,[]){footnote(numbering:n=>[],s("funding"));counter(footnote).update(0)}
+  set par.line(numbering:n=>text(font:latin-sans,size:5pt,str(n)),numbering-scope:"document") if review
+  show figure.caption:set par.line(numbering:none)
+  show table:set par.line(numbering:none)
+  show footnote.entry:set par.line(numbering:none)
+  if not supp {
   if s("abstract") not in (none,[]){
-    align(center,text(size:10pt,weight:"bold")[Abstract])
-    block(width:100%,below:3pt,{set par(first-line-indent:0pt);slots.abstract})
-    if meta.keywords_list.len()>0{parbreak();[*Index Terms—* #meta.keywords_list.join(", ")]}
+    block(width:100%,sticky:true,below:6pt,align(center,text(size:14pt,weight:"bold")[Abstract]))
+    block(width:100%,below:3pt,{set par(first-line-indent:(amount:10pt,all:true));slots.abstract})
   }
-  slots.body
-  if not blind and s("acknowledgements") not in (none,[]){
-    heading(numbering:none,[Acknowledgments]);slots.acknowledgements
+  if meta.keywords_list.len()>0{parbreak();[*Index Terms—* #meta.keywords_list.join(", ")]}
+  oni-run-in-headings(slots.body,levels:(3,))
+  if s("ethical-compliance") not in (none,[],[ ]) {heading(numbering:none,[Compliance with Ethical Standards]);s("ethical-compliance")}
+  let anonymous-ack=s("anonymous-acknowledgements")
+  let ai=s("ai-use")
+  if (not review and (s("acknowledgements") not in (none,[],[ ]) or s("competing-interests") not in (none,[],[ ]))) or anonymous-ack not in (none,[],[ ]) or ai not in (none,[],[ ]) {
+    heading(numbering:none,[Acknowledgments])
+    if not review and s("acknowledgements") not in (none,[],[ ]){s("acknowledgements");parbreak()}
+    if not review and s("competing-interests") not in (none,[],[ ]){s("competing-interests");parbreak()}
+    if anonymous-ack not in (none,[],[ ]){anonymous-ack;parbreak()}
+    if ai not in (none,[],[ ]){ai}
   }
-  if s("bibliography") not in (none,[]){
-    heading(numbering:none,[References])
-    render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt)
+  if part=="main" and s("appendix") not in (none,[],[ ]){block(width:100%,above:6pt,text(style:"italic")[Appendix not included in this main paper. Select Complete manuscript for inline appendices, or Separate supplement if permitted.])}
+  if s("supplementary-material") not in (none,[],[ ]){block(width:100%,above:6pt,text(style:"italic")[Supplementary material is not included here. Select Separate supplement to export it.])}
+  } else {
+    if s("supplementary-material") not in (none,[],[ ]){oni-run-in-headings(s("supplementary-material"),levels:(3,))}
   }
-  if s("appendix") not in (none,[]){
+  let refs() = {
+    if s("bibliography") not in (none,[],[ ]) {
+      heading(numbering:none,[References])
+      render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt)
+    } else if s("bib_manual") not in (none,[],[ ]) {
+      heading(numbering:none,[References]);s("bib_manual")
+    }
+  }
+  if not supp {refs()}
+  if part!="main" and s("appendix") not in (none,[],[ ]) {
     heading(numbering:none,[Appendix])
     counter(heading).update(0)
-    set heading(numbering:"A.1.")
-    s("appendix")
+    set heading(numbering:"A.1",supplement:[Appendix])
+    oni-run-in-headings(s("appendix"),levels:(3,))
   }
+  if supp {refs()}
 }

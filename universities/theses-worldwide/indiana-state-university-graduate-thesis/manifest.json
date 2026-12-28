@@ -1,0 +1,128 @@
+{
+  "id": "indiana-state-university-graduate-thesis",
+  "name": {
+    "zh": "印第安纳州立大学硕士与博士学位论文",
+    "en": "Indiana State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于印第安纳州立大学硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Indiana State University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis and Dissertation Handbook",
+    "url": "https://www.indstate.edu/sites/default/files/media/graduate/pdfs/handbook-dissertation_02.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose the degree manuscript type.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系或专业",
+        "en": "Department/program"
+      },
+      "description": "Official program or department name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业时间",
+        "en": "Graduation"
+      },
+      "description": "Award month and year, or term and year as required.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Committee chair"
+      },
+      "description": "Committee chair or major advisor’s full name.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Other committee member names, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional copyright year, e.g. 2026.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "vita",
+    "committee-members",
+    "abstract",
+    "preface",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateParams": [
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "vita",
+      "committee-members"
+    ]
+  }
+}

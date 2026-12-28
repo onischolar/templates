@@ -13,7 +13,12 @@
   let justify=get("paragraph_alignment")=="justified"
   let lead=15.6pt
   let single=1.8pt
-  let full=has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography"))
+    or has(at("abbreviations"))
+    or has(at("symbols"))
+    or (not meta.is_blind and (has(at("vita")) or has(at("dedication")) or has(at("acknowledgements"))))
+  )
   let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}
   let is-top(c)=c.func()==heading and {let l=c.fields().at("level",default:auto);if l==auto{c.fields().at("depth",default:1)==1}else{l==1}}
   let app-nodes=if has(at("appendix")){seq(at("appendix"))}else{()}

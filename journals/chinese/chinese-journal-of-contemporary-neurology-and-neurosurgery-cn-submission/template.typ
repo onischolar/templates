@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind { (("ethics", meta.at("anonymous_ethics", default: "")), ("conflict-of-interest", meta.at("anonymous_conflict_of_interest", default: ""))).filter(x => x.last() != "").fold(slots, (acc, pair) => acc + ((pair.first()): text(pair.last()))) } else { slots }
   show: oni-academic-defaults.with(table-align: left)
   show: oni-figures.with(translated: (image: [Figure], table: [Table]))
   let v(k) = meta.at(k, default: "")

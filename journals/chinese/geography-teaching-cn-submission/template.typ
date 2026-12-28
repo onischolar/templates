@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   let named = not meta.is_blind
   let authors = if named {meta.authors} else {()}
@@ -72,12 +108,16 @@
   if meta.keywords_list.len()>0 {tag([关键词：],meta.keywords_list.join("；"));v(12.6pt)}
   show quote.where(block:true):set text(font:zh-kai)
   slots.body
-  if "appendix" in slots {heading(numbering:none)[附录];slots.appendix}
+  if "appendix" in slots {render-appendix(slots.appendix)}
   if named and "acknowledgements" in slots {heading(numbering:none)[致谢];slots.acknowledgements}
-  if "article-notes" in slots {heading(level:2,numbering:none)[注释：];text(font:zh-kai,slots.at("article-notes"))}
+  let independent-title(title)={
+    show heading.where(level:1):set text(size:10.5pt)
+    heading(level:1,numbering:none,title)
+  }
+  if "article-notes" in slots {independent-title([注释：]);text(font:zh-kai,slots.at("article-notes"))}
   let manual=slots.at("bib_manual", default: none)
   if manual not in (none,[],[ ],"") or slots.bib_entries.len()>0 {
-    heading(level:2,numbering:none)[参考文献：]
+    independent-title([参考文献：])
     {
       set text(font:zh-kai,size:10.5pt)
       if slots.bib_entries.len()>0 {

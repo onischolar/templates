@@ -1,0 +1,125 @@
+{
+  "id": "lapland-university-of-applied-sciences-thesis",
+  "name": {
+    "zh": "拉普兰应用科学大学学位论文",
+    "en": "Lapland University of Applied Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于拉普兰应用科学大学英语本科及硕士论文，含芬兰语摘要。OniScholar 社区模板。",
+    "en": "For English-language bachelor’s and master’s theses at Lapland University of Applied Sciences, including a Finnish abstract. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis writing guide 2027",
+    "url": "https://lucit.sharepoint.com/:w:/s/Julkisettiedostot/IQD9ubhpTuvjRpVmBm237_kmAbh11MhqYhFsl2wJfyTGri8?e=8CM2jU"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Select the type of UAS degree.",
+      "setup": true,
+      "default": "bachelor",
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree awarded, e.g. Bachelor of Business Administration.",
+      "setup": true,
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of completion, e.g. 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Subtitle, if applicable.",
+      "setup": false,
+      "default": ""
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree programme"
+      },
+      "description": "Degree programme name.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor name(s).",
+      "setup": false,
+      "default": ""
+    },
+    "commissioner": {
+      "type": "string",
+      "label": {
+        "zh": "委托方",
+        "en": "Commissioner"
+      },
+      "description": "Name of sponsoring organization.",
+      "setup": false,
+      "default": ""
+    },
+    "other_information": {
+      "type": "string",
+      "label": {
+        "zh": "其他信息",
+        "en": "Other information"
+      },
+      "description": "Additional abstract information.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fi",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

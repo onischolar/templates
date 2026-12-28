@@ -26,6 +26,7 @@
       "setup": true,
       "default": "preview",
       "options": [
+        "main",
         "preview",
         "title-page"
       ],
@@ -37,7 +38,15 @@
         "title-page": {
           "zh": "作者页",
           "en": "Title Page"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         }
+      },
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
       }
     },
     "corresponding": {
@@ -97,7 +106,7 @@
         "zh": "匿名作者贡献",
         "en": "Anonymous Author Contributions"
       },
-      "description": "Enter only the actual statement, without identifying information."
+      "description": "Enter the statement, without identifying information."
     },
     "conflict": {
       "type": "string",
@@ -112,7 +121,7 @@
         "zh": "匿名利益冲突",
         "en": "Anonymous Conflict of Interest"
       },
-      "description": "Enter only the actual statement, without identifying information."
+      "description": "Enter the statement, without identifying information."
     },
     "welfare": {
       "type": "string",
@@ -127,7 +136,7 @@
         "zh": "匿名动物福利",
         "en": "Anonymous Animal Welfare"
       },
-      "description": "Enter only the actual statement, without identifying information."
+      "description": "Enter the statement, without identifying information."
     },
     "human_rights": {
       "type": "string",
@@ -142,7 +151,7 @@
         "zh": "匿名人体伦理",
         "en": "Anonymous Human Rights"
       },
-      "description": "Enter only the actual statement, without identifying information."
+      "description": "Enter the statement, without identifying information."
     },
     "funding": {
       "type": "string",
@@ -157,7 +166,7 @@
         "zh": "匿名资助",
         "en": "Anonymous Funding"
       },
-      "description": "Enter only the actual statement, without identifying information."
+      "description": "Enter the statement, without identifying information."
     },
     "data_availability": {
       "type": "string",
@@ -172,7 +181,7 @@
         "zh": "匿名数据可用性",
         "en": "Anonymous Data Availability"
       },
-      "description": "Enter only the actual statement, without identifying information."
+      "description": "Enter the statement, without identifying information."
     },
     "ai_use": {
       "type": "string",
@@ -187,7 +196,16 @@
         "zh": "匿名AI声明",
         "en": "Anonymous AI Disclosure"
       },
-      "description": "Enter only the actual statement, without identifying information."
+      "description": "Enter the statement, without identifying information."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Line numbers"
+      },
+      "default": true,
+      "description": "Continuous line numbers for submission; turn off for an accessible proof."
     }
   }
 }

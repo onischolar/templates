@@ -1,0 +1,65 @@
+{
+  "id": "hellenic-journal-of-nuclear-medicine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/hellenic-journal-of-nuclear-medicine-submission/hjnm.csl",
+  "name": {
+    "zh": "《希腊核医学杂志》投稿论文",
+    "en": "Hellenic Journal of Nuclear Medicine — Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《希腊核医学杂志》英文研究论文及综述投稿。",
+    "en": "For English-language research and review manuscripts submitted to the Hellenic Journal of Nuclear Medicine."
+  },
+  "reference": {
+    "label": "Hellenic Journal of Nuclear Medicine — Instructions to Authors (1 January 2021)",
+    "url": "https://nuclmed.gr/wp-content/uploads/2025/12/Instructions-to-authors-and-the-aim-of-the-Journal-1-1-21.pdf"
+  },
+  "params": {
+    "degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": "Degrees in author order, e.g. MD; PhD.",
+      "setup": false
+    },
+    "postal": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address of the corresponding author.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "degrees",
+      "postal"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest"
+    ]
+  }
+}

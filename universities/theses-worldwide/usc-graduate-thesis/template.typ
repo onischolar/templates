@@ -23,7 +23,7 @@
   let faculty = if mode=="phd" {"GRADUATE SCHOOL"} else if mode=="edd" {"ROSSIER SCHOOL OF EDUCATION"} else {school}
   let month = if get("month") in ("","unspecified") {""} else {get("month")}
   let size = if get("body_size")=="11" {11pt} else {12pt}
-  let lead = size
+  let lead = size*1.3
   let line = 2*size
   let single = 1.5pt
   let page-align = bottom + if get("folio_align")=="right" {right} else {center}

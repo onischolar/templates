@@ -1,0 +1,77 @@
+{
+  "id": "microtas-conference-abstract",
+  "name": {
+    "zh": "MicroTAS 国际微全分析系统会议两页摘要",
+    "en": "MicroTAS Conference Two-Page Abstract"
+  },
+  "description": {
+    "zh": "适用于国际微全分析系统会议（MicroTAS）的两页技术摘要。正文最多500词，图表使用第二页图表栏目。",
+    "en": "For MicroTAS two-page technical abstracts, with up to 500 words on the text page and figures/tables in their dedicated second-page slots."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/microtas-conference-abstract/citation.csl",
+  "reference": {
+    "label": "MicroTAS 2026 Abstract Template and Instructions",
+    "url": "https://www.microtas2026.org/authors/MicroTAS2026_AbstractTemplate.pdf"
+  },
+  "params": {
+    "topic": {
+      "type": "string",
+      "label": {
+        "zh": "投稿方向",
+        "en": "Topic"
+      },
+      "description": "The submission topic from the conference topic list."
+    },
+    "word-count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "description": "Number of words in the text page, e.g. 450."
+    },
+    "references-page": {
+      "type": "string",
+      "label": {
+        "zh": "文献位置",
+        "en": "References page"
+      },
+      "description": "Place references on the text or figure page.",
+      "default": "figures",
+      "options": [
+        "figures",
+        "text"
+      ],
+      "optionLabels": {
+        "figures": {
+          "zh": "图表页",
+          "en": "Figure page"
+        },
+        "text": {
+          "zh": "正文页",
+          "en": "Text page"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

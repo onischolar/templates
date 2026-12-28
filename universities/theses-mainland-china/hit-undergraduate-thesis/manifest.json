@@ -1,0 +1,102 @@
+{
+  "id": "hit-undergraduate-thesis",
+  "name": {
+    "zh": "哈尔滨工业大学本科毕业设计（论文）",
+    "en": "Harbin Institute of Technology Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于哈尔滨工业大学本科生毕业设计和学位论文校级通用格式。OniScholar 社区模板。",
+    "en": "For undergraduate graduation projects and theses using Harbin Institute of Technology's general format. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "哈尔滨工业大学本科生毕业论文撰写规范",
+    "url": "https://civil.hit.edu.cn/2018/0417/c8473a204530/page.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "conclusion",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "院（系）",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "如 2026 年 6 月。",
+      "setup": true
+    },
+    "preprinted_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "预印封皮",
+        "en": "Preprinted cover"
+      },
+      "default": false,
+      "description": "已使用教务处印制封皮时，隐藏封皮的校名及论文类型，只印填写信息。"
+    },
+    "statement": {
+      "type": "boolean",
+      "label": {
+        "zh": "原创性声明",
+        "en": "Declaration"
+      },
+      "default": true
+    },
+    "toc_depth": {
+      "type": "string",
+      "label": {
+        "zh": "目录层级",
+        "en": "Contents depth"
+      },
+      "default": "3",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  }
+}

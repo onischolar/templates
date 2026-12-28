@@ -1,0 +1,91 @@
+{
+  "id": "ieee-aerospace-conference-paper",
+  "name": {
+    "en": "IEEE Aerospace Conference Paper",
+    "zh": "IEEE 航空航天会议论文"
+  },
+  "description": {
+    "en": "Papers for the IEEE Aerospace Conference, including the contents list and author biographies.",
+    "zh": "适用于 IEEE 航空航天会议论文，包含目录与作者简介。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "2027 Author’s Instructions for the IEEE Aerospace Conference",
+    "url": "https://aeroconf.org/paper-submission"
+  },
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "params": {
+    "copyright_kind": {
+      "type": "string",
+      "label": {
+        "en": "Copyright notice type",
+        "zh": "版权声明类型"
+      },
+      "description": "Choose an official 2027 notice only for that edition; for another year, select Custom and enter the assigned wording.",
+      "options": [
+        "custom",
+        "us-government",
+        "crown-2027",
+        "eu-2027",
+        "ieee-2027"
+      ],
+      "default": "custom",
+      "setup": true,
+      "optionLabels": {
+        "custom": {
+          "en": "Custom / other year",
+          "zh": "自填（含其他年份）"
+        },
+        "us-government": {
+          "en": "All authors: US Government (no year)",
+          "zh": "全体作者为美国政府雇员（不含年份）"
+        },
+        "crown-2027": {
+          "en": "All authors: Crown Government (2027)",
+          "zh": "全体作者为英联邦政府雇员（2027）"
+        },
+        "eu-2027": {
+          "en": "All authors: European Union (2027)",
+          "zh": "全体作者为欧盟雇员（2027）"
+        },
+        "ieee-2027": {
+          "en": "Other authors (IEEE 2027)",
+          "zh": "其他作者（IEEE 2027）"
+        }
+      }
+    },
+    "copyright_notice": {
+      "type": "string",
+      "label": {
+        "en": "Copyright notice",
+        "zh": "版权声明"
+      },
+      "description": "Required for Custom: paste the exact notice assigned by the current conference, including its year and identifier.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "ai-use",
+    "bibliography",
+    "biography",
+    "author-bio"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-bio"
+    ],
+    "privateFields": [
+      "copyright_kind",
+      "copyright_notice"
+    ]
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "id": "dong-a-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "name": {
+    "zh": "韩国东亚大学硕士与博士学位论文",
+    "en": "Dong-A University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于韩国东亚大学普通研究生院韩文、英文学位论文，硕士和博士可选。OniScholar 社区模板。",
+    "en": "For Dong-A University Graduate School master’s and doctoral theses in Korean or English. A community template by OniScholar."
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "학위논문 작성지침",
+    "url": "https://dms.donga.ac.kr/sites/gra/download/2023/20230913_%ED%95%99%EC%9C%84%EB%85%BC%EB%AC%B8%20%EC%9E%91%EC%84%B1%EC%A7%80%EC%B9%A8%20%EA%B5%AD%EB%AC%B8%2823-2%ED%95%99%EA%B8%B0%29.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree Level"
+      },
+      "description": "Master’s or doctoral degree.",
+      "default": "Master",
+      "setup": true,
+      "options": [
+        "Master",
+        "Doctor"
+      ]
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位门类",
+        "en": "Degree Field"
+      },
+      "description": "e.g. 공학 or 경영학.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Name of department in Korean.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Supervisor’s name.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Co-supervisor’s name, if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "degree_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业学年度",
+        "en": "Academic Year"
+      },
+      "description": "e.g. 2026학년도.",
+      "default": "",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审查年月",
+        "en": "Approval Date"
+      },
+      "description": "e.g. 2026년 12월.",
+      "default": "",
+      "setup": false
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean Title"
+      },
+      "description": "Korean title for an English manuscript.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English Title"
+      },
+      "description": "English title; use title case for substantive words.",
+      "default": "",
+      "setup": false
+    },
+    "author_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文姓名",
+        "en": "Korean Name"
+      },
+      "description": "e.g. 김길동.",
+      "default": "",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "Romanized Name"
+      },
+      "description": "e.g. Kil-Dong, Kim.",
+      "default": "",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文院系",
+        "en": "English Department"
+      },
+      "description": "e.g. Dept. of Business Administration.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Chair and members, one name per line.",
+      "default": "",
+      "setup": false
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Main Text Language"
+      },
+      "description": "Choose Korean or English.",
+      "default": "Korean",
+      "setup": true,
+      "options": [
+        "Korean",
+        "English"
+      ]
+    },
+    "numbering_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading Numbering"
+      },
+      "description": "Roman/chapter or decimal heading hierarchy.",
+      "default": "Roman",
+      "setup": true,
+      "options": [
+        "Roman",
+        "Decimal"
+      ]
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "交付版本",
+        "en": "Edition"
+      },
+      "description": "Final size, A4 editing sheet or gray soft binding.",
+      "default": "Electronic",
+      "setup": true,
+      "options": [
+        "Electronic",
+        "A4 editing",
+        "Softcover"
+      ]
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle, if approved by school.",
+      "default": "",
+      "setup": false
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文正式学位",
+        "en": "Degree in English"
+      },
+      "description": "e.g. Doctor of Philosophy or Master of Science.",
+      "default": "",
+      "setup": false
+    },
+    "submission_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文提交年月",
+        "en": "Submission Date in English"
+      },
+      "description": "e.g. December 2026.",
+      "default": "",
+      "setup": false
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Text Size"
+      },
+      "description": "Choose 10–12 points.",
+      "default": "11",
+      "setup": false,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ]
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-ko",
+    "abstract-en",
+    "publication-confirmation",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

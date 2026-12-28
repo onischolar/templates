@@ -107,13 +107,14 @@
     set text(lang: if english { "en" } else { "sr" })
     front-h(if english { [Abstract] } else { sr([Сажетак], [Sažetak]) })
     body
+    if not english and not en and has(s("abstract")) and has(s("abstract-sr")){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",tr([Сажетак на српском већ користи главно поље за сажетак. Обједините оба текста у један сажетак.],[Sažetak na srpskom već koristi glavno polje za sažetak. Objedinite oba teksta u jedan sažetak.],[The Serbian abstract already uses the primary Abstract field. Combine both texts into one abstract.])))}
     if keywords.len() > 0 {
       v(pitch)
       [#strong(if english { [Key words:] } else { sr([Кључне речи:], [Ključne reči:]) }) #keywords.join(", ")]
     }
     next()
   }
-  abstract-page(en, s("abstract"), meta.keywords_list)
+  abstract-page(en, if not en and not has(s("abstract")) {s("abstract-sr")}else{s("abstract")}, meta.keywords_list)
   abstract-page(not en, if en { s("abstract-sr") } else { s("abstract-en") }, if en { get("keywords_sr").split(",").filter(x => x != "") } else { meta.keywords_en_list })
   front-h(tr([Садржај], [Sadržaj], [Contents]))
   {

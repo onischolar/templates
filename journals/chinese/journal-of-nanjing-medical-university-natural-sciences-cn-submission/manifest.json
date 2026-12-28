@@ -96,7 +96,7 @@
         "zh": "通信作者ORCID",
         "en": "Corresponding author ORCID"
       },
-      "description": "填写通信作者真实ORCID号，例如0000-0000-0000-0000。"
+      "description": "填写通信作者ORCID号，例如0000-0000-0000-0000。"
     },
     "corresponding_info": {
       "type": "string",
@@ -112,7 +112,7 @@
         "zh": "伦理声明",
         "en": "Ethics statement"
       },
-      "description": "根据研究实际填写伦理审批机构、编号等信息。"
+      "description": "根据研究填写伦理审批机构、编号等信息。"
     },
     "consent": {
       "type": "string",
@@ -120,7 +120,7 @@
         "zh": "知情同意",
         "en": "Informed consent"
       },
-      "description": "根据研究实际填写知情同意说明。"
+      "description": "根据研究填写知情同意说明。"
     },
     "conflict": {
       "type": "string",
@@ -128,7 +128,7 @@
         "zh": "利益冲突",
         "en": "Conflict of interests"
       },
-      "description": "按实际情况填写；没有利益冲突可明确声明。"
+      "description": "填写；没有利益冲突可明确声明。"
     },
     "conflict_en": {
       "type": "string",
@@ -161,6 +161,22 @@
         "en": "Accepted date"
       },
       "description": "填写编辑部确认的录用日期。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名知情同意",
+        "en": "Anonymous informed consent"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "slotOrder": [
@@ -182,7 +198,9 @@
       "conflict_en",
       "contributions",
       "contributions_en",
-      "accepted_date"
+      "accepted_date",
+      "ethics",
+      "consent"
     ],
     "privateSlots": [
       "acknowledgements"

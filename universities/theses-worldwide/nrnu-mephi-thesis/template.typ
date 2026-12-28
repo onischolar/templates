@@ -214,19 +214,28 @@
         s("abstract")
       },listed:false)
     }
+    let omitted-section-notice={
+      if research and has(s("abstract")) {
+        block(width:100%,above:8pt,below:8pt,tr([Автореферат не включён в этот PDF. Выберите «Автореферат» в настройках экспорта для отдельного файла.],[The author abstract is not included in this PDF. Select Author abstract in the export options to create the separate file.]))
+      }
+    }
     context if query(heading.where(outlined:true)).len()>0{
       part(tr([Оглавление],[Contents]),{
         set par(first-line-indent:0pt)
-        outline(title:none,depth:3,indent:12pt)
+        {outline(title:none,depth:3,indent:12pt);omitted-section-notice}
       },listed:false)
       pagebreak(weak:true)
-    }
+    }else{omitted-section-notice}
     if not research and has(s("abbreviations")){part([Перечень сокращений],s("abbreviations"))}
     if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),owned-heading:true)}
     s("body")
     if has(s("conclusion")){part(tr([Заключение],[Conclusion]),s("conclusion"))}
     if research and has(s("abbreviations")){part(tr([Перечень используемых сокращений],[Abbreviations]),s("abbreviations"))}
     if research and has(s("glossary")){part(tr([Словарь терминов],[Glossary]),s("glossary"))}
+    if not research and has(s("glossary")) {block(width:100%,above:6pt,below:6pt,tr([Словарь терминов включается в диссертацию на степень кандидата или доктора наук. Выберите соответствующую степень.],[The glossary is included in a Candidate or Doctor of Sciences dissertation. Select the applicable degree.]))}
+    if not research and has(s("illustrations")) {block(width:100%,above:6pt,below:6pt,tr([Список иллюстративного материала включается в научную диссертацию. Выберите соответствующую степень.],[The list of illustrations is included in a research dissertation. Select the applicable degree.]))}
+    if named and has(s("abstract-cover-verso")) {block(width:100%,above:6pt,below:6pt,tr([Оборот титульного листа автореферата не входит в этот PDF. Выберите научную степень и вывод «Автореферат».],[The reverse of the abstract title page is not included in this PDF. Select a research degree and Author’s abstract output.]))}
+    if named and has(s("publications")) {block(width:100%,above:6pt,below:6pt,tr([Список публикаций по теме диссертации выводится в автореферате: выберите научную степень и вывод «Автореферат».],[The list of publications is included in the author’s abstract. Select a research degree and Author’s abstract output.]))}
     bib()
     if research and has(s("illustrations")){part(tr([Список иллюстративного материала],[Illustrations]),s("illustrations"))}
     if has(s("appendix")){

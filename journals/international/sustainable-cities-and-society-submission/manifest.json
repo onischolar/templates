@@ -1,0 +1,101 @@
+{
+  "id": "sustainable-cities-and-society-submission",
+  "name": {
+    "zh": "《可持续城市与社会》投稿稿",
+    "en": "Sustainable Cities and Society Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Sustainable Cities and Society 的研究论文、综述和短篇投稿，含匿名主稿、独立题名页、研究亮点及补充材料。",
+    "en": "For Sustainable Cities and Society research articles, reviews and short communications, with anonymous manuscript, separate title page, highlights and supplementary material exports."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Sustainable Cities and Society — Guide for authors",
+    "url": "https://www.sciencedirect.com/journal/sustainable-cities-and-society/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/sustainable-cities-and-society-submission/apa7-website-access.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Upload the anonymous manuscript, named title page, highlights and supplementary material separately. Use the review switch.",
+      "options": [
+        "preview",
+        "main",
+        "title",
+        "highlights",
+        "supplement"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete draft"
+        },
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立署名页",
+          "en": "Title page"
+        },
+        "highlights": {
+          "zh": "独立研究亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address of the corresponding author, including the country."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability"
+    ]
+  },
+  "slotOrder": [
+    "present-addresses",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "author-contributions",
+    "highlights",
+    "supplementary"
+  ]
+}

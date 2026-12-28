@@ -18,7 +18,13 @@
   let sz=if size-key=="10"{10pt}else if size-key=="11"{11pt}else{12pt}
   let lead=sz*1.3
   let single=sz*.15
-  let full=has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography"))
+    or has(at("preface"))
+    or has(at("illustrations"))
+    or has(at("software_specifications"))
+    or (not meta.is_blind and (has(at("dedication")) or has(at("acknowledgements")) or has(at("vita"))))
+  )
   let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}
   let is-top(c)=c.func()==heading and {let l=c.fields().at("level",default:auto);if l==auto{c.fields().at("depth",default:1)==1}else{l==1}}
   let reference-title=if get("bibliography_heading")=="bibliography"{[Bibliography]}else if get("bibliography_heading")=="works-cited"{[Works Cited]}else{[References]}
@@ -170,6 +176,7 @@
       }
       c
     }
+    if not doc and not meta.is_blind and has(at("vita")){block(width:100%,above:6pt,below:6pt,[The curriculum vitae is included in the dissertation or Doctoral Research Project format. Choose the appropriate document kind.])}
     if doc {
       for (k,n) in (("dedication",[DEDICATION]),("acknowledgements",[ACKNOWLEDGEMENTS]),("preface",[PREFACE]),("vita",[CURRICULUM VITAE])){
         if has(at(k)) and (k not in ("dedication","acknowledgements","vita") or not meta.is_blind){major(n,at(k))}

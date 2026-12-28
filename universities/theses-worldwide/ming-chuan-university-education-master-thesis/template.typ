@@ -145,8 +145,15 @@
   show heading.where(level: 3): set text(size: 14pt, weight: "bold")
   show heading.where(level: 3): set block(above: baseline - 14pt, below: lead)
   let h0(t, listed: true) = heading(level: 1, numbering: none, outlined: listed, t)
-  let zh-abs = if en { s("abstract-zh") } else { s("abstract") }
-  let en-abs = if en { s("abstract") } else { s("abstract-en") }
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zh-abs = if en { s("abstract-zh") } else { merge-primary("abstract-zh") }
+  let en-abs = if en { merge-primary("abstract-en") } else { s("abstract-en") }
   if zh-abs not in (none, []) {
     set par(first-line-indent: 0pt, leading: lead, spacing: lead)
     c(text(size: 16pt, weight: "bold", zh(zh-title)))
@@ -251,7 +258,7 @@
     next()
     counter(heading).update(0)
     {
-      set heading(numbering: (..n) => if n.pos().len() == 1 { tr([附錄#numbering("一", n.pos().first())], [Appendix #numbering("A", n.pos().first())]) } else { numbering("A.1", ..n.pos()) }, supplement: tr([附錄], [Appendix]))
+      set heading(numbering: (..n) => if n.pos().len() == 1 { tr([附錄 #numbering("A", n.pos().first())], [Appendix #numbering("A", n.pos().first())]) } else { numbering("A.1", ..n.pos()) }, supplement: tr([附錄], [Appendix]))
       show heading.where(level: 1): hd => context {
         ap.update(numbering("A", counter(heading).get().first()))
         counter(figure.where(kind: image)).update(0)

@@ -1,0 +1,62 @@
+{
+  "id": "periodica-polytechnica-civil-engineering-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/periodica-polytechnica-civil-engineering-submission/periodica-polytechnica.csl",
+  "name": {
+    "zh": "《理工学报：土木工程》投稿论文",
+    "en": "Periodica Polytechnica Civil Engineering — Research Article"
+  },
+  "description": {
+    "zh": "适用于 Periodica Polytechnica Civil Engineering（土木工程理工学报）研究论文与综述投稿。",
+    "en": "For research and review articles submitted to Periodica Polytechnica Civil Engineering."
+  },
+  "reference": {
+    "label": "Periodica Polytechnica Civil Engineering — Author Guidelines",
+    "url": "https://pp.bme.hu/ci/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the manuscript or supplementary material for separate submission.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "supplement"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "abbreviations",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

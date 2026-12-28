@@ -20,7 +20,9 @@
  let margins=(top:1in,bottom:1in,left:if binding {1.5in}else{1in},right:1in)
  let measure-width=if binding {6in}else{6.5in}
  let flip()=pagebreak(weak:true)
- set document(title:title,author:people,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:people,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties. Enter them in the K-REx submission form.] }) }
  set page(paper:"us-letter",margin:margins,numbering:none,header:none,footer:none)
  set text(font:latin-serif,lang:"en",region:"US",size:12pt,top-edge:1em,bottom-edge:0pt,fill:black)
  set par(first-line-indent:(amount:36pt,all:true),justify:false,leading:15.6pt,spacing:15.6pt)
@@ -81,6 +83,7 @@
  }
  initial-header([Abstract],listed:false)
  s("abstract")
+ keyword-note
  set page(numbering:"i",footer-descent:36.2pt,footer:context align(center,counter(page).display("i")))
  initial-header([Table of Contents],listed:false)
  single(outline(title:none,depth:5,indent:12pt))

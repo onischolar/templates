@@ -39,7 +39,8 @@
   let front-slot(k,title,outlined:true) = if has(at(k)) {front-heading(title,at(k),outlined:outlined)}
   let cover-title = meta.title
   let folio(n) = context align.with(center)(counter(page).display(n))
-  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()})
+  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()},keywords:keys)
+  let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Les mots-clés sont enregistrés dans les propriétés du PDF ; ils ne figurent pas dans le résumé de ce gabarit.] }) }
   show: oni-academic-defaults
   set page(paper:"us-letter",margin:(left:35mm,right:25mm,top:25mm,bottom:25mm),header:none,footer:none)
   set text(font:("Arial",)+latin-sans,size:sz,top-edge:sz,bottom-edge:0pt,lang:"fr")
@@ -59,7 +60,7 @@
   if has(at("body")) or has(abs) or has(at("bibliography")) or has(at("appendix")) or has(at("symbols")) or has(at("abbreviations")) or has(at("dedication")) or has(at("acknowledgements")) or has(at("preface")) or has(at("introduction")) or has(at("conclusion")) or has(at("ethics_statement")) or has(at("index")) {
     pagebreak(weak:true)
     set page(numbering:"i",footer:folio("i"),footer-descent:36pt-sz,header:none)
-    if has(abs) {front-heading([RÉSUMÉ],{set par(first-line-indent:(amount:1cm,all:true),leading:single,spacing:single,justify:true);abs})}
+    if has(abs) {front-heading([RÉSUMÉ],{set par(first-line-indent:(amount:1cm,all:true),leading:single,spacing:single,justify:true);abs;keyword-note})}
     front-heading([TABLE DES MATIÈRES],{
       set par(first-line-indent:0pt,leading:single,spacing:single)
       show outline.entry:e=>block(width:100%,above:if e.level==1 {lead} else {single},below:0pt,sticky:e.level==1,link(e.element.location(),e.indented(
@@ -123,6 +124,7 @@
         node
       }
     }
+    if not has(abs) {keyword-note}
     front-slot("conclusion",[CONCLUSION])
     if has(at("bibliography")) {
       front-heading("LISTE DE RÉFÉRENCES",{
@@ -144,5 +146,5 @@
       for node in app {if is-top(node) {pagebreak(weak:true) };node}
     }
     front-slot("index",[INDEX])
-  }
+  } else {keyword-note}
 }

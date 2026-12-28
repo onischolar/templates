@@ -5,13 +5,13 @@
     "en": "American Economic Review Submission"
   },
   "description": {
-    "zh": "适用于《American Economic Review》的论文投稿。 正式附录随正文，额外补充附录另建稿并切换独立补充附录选项。",
-    "en": "For manuscript submissions to the American Economic Review. Use a separate manuscript and Separate supplemental appendix for additional supporting material."
+    "zh": "适用于 American Economic Review 及其共通 AEA 期刊格式的论文投稿与接收稿。正式附录随正文，额外补充附录另导出。",
+    "en": "Manuscripts and accepted articles using the American Economic Review and common AEA format. In-paper appendices stay with the text; supplemental appendices export separately."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "chicago-author-date",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/aer-research-submission/aea-author-date.csl",
   "reference": {
     "label": "AER Submission Guidelines and AEA Templates",
     "url": "https://www.aeaweb.org/journals/aer/submissions"
@@ -27,12 +27,14 @@
       "options": [
         "manuscript",
         "title",
-        "supplement"
+        "supplement",
+        "accepted",
+        "accepted_supplement"
       ],
       "optionLabels": {
         "manuscript": {
-          "zh": "匿名正文",
-          "en": "Anonymous manuscript"
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         },
         "title": {
           "zh": "具名标题页",
@@ -41,10 +43,21 @@
         "supplement": {
           "zh": "独立补充附录",
           "en": "Separate supplemental appendix"
+        },
+        "accepted": {
+          "zh": "具名接收稿",
+          "en": "Accepted manuscript"
+        },
+        "accepted_supplement": {
+          "zh": "具名补充附录",
+          "en": "Accepted supplemental appendix"
         }
       },
       "setup": true,
-      "description": "Export the anonymous manuscript and named title page. For the separate supplemental Appendix, use a new manuscript and select Supplement."
+      "description": {
+        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
+        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+      }
     }
   },
   "slotOrder": [

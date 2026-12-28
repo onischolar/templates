@@ -291,6 +291,9 @@
       v(lead)
       signer([NGƯỜI NHẬN XÉT],private("supervisor"))
     }
+    if not project and has("integrity_report"){
+      block(width:100%,above:6pt,below:6pt,[Mục liêm chính học thuật này được xuất trong định dạng đề án tốt nghiệp thạc sĩ. Chọn loại đề án khi phù hợp.])
+    }
     if project{
       section("institution_confirmation",[Ý KIẾN CỦA CƠ QUAN, ĐƠN VỊ VỀ ĐỀ ÁN TỐT NGHIỆP])
       section("integrity_report",[LIÊM CHÍNH HỌC THUẬT])

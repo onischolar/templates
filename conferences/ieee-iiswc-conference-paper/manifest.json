@@ -1,0 +1,116 @@
+{
+  "id": "ieee-iiswc-conference-paper",
+  "name": {
+    "en": "IEEE International Symposium on Workload Characterization (IISWC)",
+    "zh": "IEEE 工作负载表征国际研讨会论文"
+  },
+  "description": {
+    "en": "For IISWC regular and tools submissions, using the official IISWC Computer Society format and alphabetical full-author references.",
+    "zh": "适用于 IISWC 普通研究和工具论文，采用计算机学会双栏格式及按作者排序的全作者书目。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "IISWC 2026 Submission Guidelines and official manuscript kit",
+    "url": "https://iiswc.org/iiswc2026/submit.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-iiswc-conference-paper/references.csl",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Enter the funding agency and grant numbers. Leave blank when there is no funding."
+    },
+    "funding_location": {
+      "type": "string",
+      "label": {
+        "zh": "资助位置",
+        "en": "Funding placement"
+      },
+      "options": [
+        "first-page",
+        "end"
+      ],
+      "optionLabels": {
+        "first-page": {
+          "en": "First-page note",
+          "zh": "首页脚注"
+        },
+        "end": {
+          "en": "Acknowledgment",
+          "zh": "文末致谢"
+        }
+      },
+      "description": "Standard first-page funding note or IECON-style acknowledgment before references.",
+      "default": "first-page",
+      "setup": true
+    },
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "en": "Paper type",
+        "zh": "论文类型"
+      },
+      "options": [
+        "regular",
+        "tools",
+        "final"
+      ],
+      "optionLabels": {
+        "regular": {
+          "en": "Regular",
+          "zh": "研究论文"
+        },
+        "tools": {
+          "en": "Tools",
+          "zh": "工具论文"
+        },
+        "final": {
+          "en": "Final without prefix",
+          "zh": "无前缀终稿"
+        }
+      },
+      "default": "regular",
+      "setup": true
+    },
+    "paper_id": {
+      "type": "string",
+      "label": {
+        "en": "Paper ID",
+        "zh": "稿件编号"
+      },
+      "description": "Submission number, e.g. 42."
+    },
+    "conference_year": {
+      "type": "string",
+      "label": {
+        "en": "Conference year",
+        "zh": "会议年份"
+      },
+      "description": "Conference year, e.g. 2026."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact"
+    ]
+  },
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "anonymous-acknowledgements",
+    "bibliography"
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "id": "university-of-wisconsin-la-crosse-graduate-thesis",
+  "name": {
+    "zh": "威斯康星大学拉克罗斯分校硕士与博士学位论文",
+    "en": "University of Wisconsin–La Crosse Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于威斯康星大学拉克罗斯分校硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For thesis and dissertation at University of Wisconsin–La Crosse. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University Thesis and Dissertation Guidelines (May 2021)",
+    "url": "https://www.uwlax.edu/gel/graduate-education/thesis-and-dissertation/"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select the degree document type.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Academic program name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Month and year, e.g. May 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Full name of committee chair.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "College name, e.g. College of Science and Health.",
+      "setup": true,
+      "default": ""
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "方向",
+        "en": "Concentration"
+      },
+      "description": "Clinical area or concentration, if applicable.",
+      "setup": false,
+      "default": ""
+    },
+    "degree_abbr": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Abbreviation, e.g. MS or Ed.D.",
+      "setup": false,
+      "default": ""
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Dean"
+      },
+      "description": "Name and credentials of Dean.",
+      "setup": false,
+      "default": ""
+    },
+    "thesis_style": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Thesis style"
+      },
+      "description": "Select manuscript style or chapter style.",
+      "setup": true,
+      "default": "chapter",
+      "options": [
+        "chapter",
+        "manuscript"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "章节式",
+          "en": "Chapter style"
+        },
+        "manuscript": {
+          "zh": "稿件式",
+          "en": "Manuscript style"
+        }
+      }
+    },
+    "abstract_name": {
+      "type": "string",
+      "label": {
+        "zh": "摘要署名",
+        "en": "Abstract name"
+      },
+      "description": "Surname and initials, e.g. Example, A.B.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "class": "thesis"
+}

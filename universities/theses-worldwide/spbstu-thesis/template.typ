@@ -179,6 +179,7 @@
     counter(page).update(7)
   }
   set page(numbering:"1",header:if research{context align(center,counter(page).display("1"))}else{none},footer:if research{none}else{context align(center,counter(page).display("1"))})
+  if named and not referat and has(s("abstract-cover-verso")) {block(width:100%,above:6pt,below:6pt,tr([Оборот титульного листа автореферата выводится отдельно. Выберите научную степень и вывод «Автореферат».],[The reverse of the abstract title page is exported separately. Select a research degree and Author’s abstract output.]))}
   if referat and has(s("abstract-cover-verso")){
     s("abstract-cover-verso")
     pagebreak(weak:true)
@@ -239,10 +240,15 @@
   set footnote(numbering:"1)")
   show footnote.entry:set text(size:10pt)
   if not referat{
-    context if query(heading.where(outlined:true)).len()>0{
-      part(tr(if research{[Оглавление]}else{[СОДЕРЖАНИЕ]},[CONTENTS]),outline(title:none,depth:4,indent:12pt),listed:false)
-      pagebreak(weak:true)
+    let omitted-section-notice={
+      if research and not referat and (has(s("abstract")) or has(s("abstract-en"))) {
+        block(width:100%,above:8pt,below:8pt,tr([Автореферат не включён в этот PDF. Выберите «Автореферат» в настройках экспорта для отдельного файла.],[The author abstract is not included in this PDF. Select Author abstract in the export options to create the separate file.]))
+      }
     }
+    context if query(heading.where(outlined:true)).len()>0{
+      part(tr(if research{[Оглавление]}else{[СОДЕРЖАНИЕ]},[CONTENTS]),{outline(title:none,depth:4,indent:12pt);omitted-section-notice},listed:false)
+      pagebreak(weak:true)
+    }else{omitted-section-notice}
   }
   if not research and has(s("glossary")){part(tr([ОПРЕДЕЛЕНИЯ],[DEFINITIONS]),s("glossary"))}
   if not research and has(s("abbreviations")){part(tr([ОБОЗНАЧЕНИЯ И СОКРАЩЕНИЯ],[SYMBOLS AND ABBREVIATIONS]),s("abbreviations"))}

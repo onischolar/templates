@@ -1,6 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let alt-required(values,title)={
+    let cap=number-text(title)
+    let missing(x)=x==none or x=="" or x==cap
+    let a=values.filter(x=>not missing(x)).dedup()
+    if a.len()>0{block(width:100%,above:3pt,below:3pt,[#strong[Alt text:] #a.join("; ")])}
+    if values.len()==0 or values.any(missing){block(width:100%,above:3pt,below:3pt,[#strong[Alt text:] Add a description of this image for accessibility.])}
+  }
+
   show: oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
@@ -63,6 +71,7 @@
     first-title([SUPPLEMENTARY MATERIAL])
     if available("supplement"){flow(s("supplement"))}
     if available("appendix"){flow(s("appendix"))}
+    if available("supplement") or available("appendix"){refs(lead:15.6pt,gap:15.6pt)}
   }else{
     {
       set par(first-line-indent:0pt)
@@ -105,7 +114,7 @@
   let dest(k,n)=label("final-display-"+(if k==table{"table"}else{"image"})+"-"+str(n))
   show ref:r=>context{
     let f=r.element
-    if f!=none and f.func()==figure and f.kind in (image,table) and query(<deferred-display>).any(x=>x.value.origin==f.location()){
+    if f!=none and f.func()==figure and f.kind in (image,table) and query(<deferred-display>).any(x=>x.value.at("origin",default:none)==f.location()){
       let name=if r.supplement==auto{f.supplement}else{r.supplement}
       link(dest(f.kind,fnum(f)),[#if name!=none{[#name ]}#flabel(f)])
     }else{r}
@@ -117,26 +126,42 @@
     if markers{
       block(width:100%,above:12pt,below:12pt,align(center,link(dest(f.kind,n),[Insert #f.supplement #flabel(f) about here])))
     }
-    [#metadata((origin:f.location(),kind:f.kind,n:n,lab:flabel(f),body:parts.body,title:parts.title,translated:parts.translated,note:parts.note,supplement:f.supplement))<deferred-display>]
+    [#metadata((origin:f.location(),kind:f.kind,n:n,lab:flabel(f),body:parts.body,title:parts.title,translated:parts.translated,note:parts.note,supplement:f.supplement,raw:false,footnotes:parts.footnotes))<deferred-display>]
+  }
+  let record-table(t)=pdf.artifact([
+    #metadata((kind:table,raw:true,body:t))<deferred-display>
+    #if markers{block(width:100%,above:12pt,below:12pt,align(center,[Insert table about here]))}
+  ])
+  let graphic-alt(c) = {
+    if c==none {return ()}
+    if c.func()==image {return (c.at("alt",default:none),)}
+    let out=()
+    for child in c.at("children",default:()){out+=graphic-alt(child)}
+    if c.has("body"){out+=graphic-alt(c.body)}
+    out
   }
   let deferred(k)=context{
     for item in query(<deferred-display>).map(x=>x.value).filter(x=>x.kind==k){
       pagebreak(weak:true)
+      if item.at("raw",default:false){item.body;continue}
       let content-caption=if item.title==none{none}else{[ #item.title ]}
       if content-caption!=none{
         block(width:100%,above:0pt,below:7pt,sticky:true,align(center,strong([#item.supplement #item.lab])))
         block(width:100%,below:7pt,sticky:true,align(center,item.title))
       }
+      if k==image{alt-required(graphic-alt(item.body),item.title)}
       [#metadata(none)#dest(k,item.n)]
       item.body
       if item.translated!=none{block(above:6pt,item.translated)}
       if item.note!=none{block(above:5pt,text(size:10pt,item.note))}
+      if item.at("footnotes",default:none)!=none{item.footnotes}
     }
   }
 
     {
       show figure.where(kind:image):mark
       show figure.where(kind:table):mark
+      show table:record-table
       set heading(numbering:"I.A.1.")
       flow(s("body"))
       if authors.len()>0{
@@ -159,5 +184,12 @@
     deferred(table)
     deferred(image)
     if mode=="review-copy" and available("supplement"){pagebreak(weak:true);section("Supplementary material","supplement")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
   }
 }

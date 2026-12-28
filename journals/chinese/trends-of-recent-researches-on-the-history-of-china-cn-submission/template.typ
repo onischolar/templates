@@ -93,7 +93,48 @@
   show figure.caption: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
   set math.equation(numbering: "(1)", number-align: right)
   slots.body
-  if has(s("appendix")) { heading(numbering: none)[附录]; s("appendix") }
+  if has(s("appendix")) {
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   if named and has(s("acknowledgements")) { field([致谢：], s("acknowledgements")) }
   if named{field([基金项目：],g("funding"))}
   english-byline
@@ -110,12 +151,24 @@
     field([联系电话：],g("telephone"))
     field([电子邮箱：],g("correspondence_en"))
   }
-  if meta.at("reference_sheet",default:false) {
+  let bib-mode=meta.at("submission_part",default:"auto")
+  if bib-mode=="with-references" or (bib-mode=="auto" and (meta.at("reference_sheet",default:false) or has(s("bib_manual")))) {
     let manual=s("bib_manual")
-    if has(manual) {
+    if has(manual) or has(s("bibliography")) {
       pagebreak(weak:true)
       line-row([文献资料页],fs:14pt,font:zh-strong,weight:"bold",edge:center)
-      render-bib(manual,size:10.5pt,leading:5.1pt,entry-spacing:5.1pt,hanging-indent:21pt)
+      let references=if has(s("bibliography")){s("bibliography")}else{manual}
+      render-bib(references,size:10.5pt,leading:5.1pt,entry-spacing:5.1pt,hanging-indent:21pt)
     }
+  }
+  if meta.at("submission_part", default: "auto") in ("submission",) and slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) {
+    let lang = meta.at("lang", default: "zh-CN")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "手錄文獻資料未列入此匯出稿，請在匯出選項中選擇「附文獻资料頁」查看。" }
+      else if code == "zh" { "手录文献资料不包含在本导出件中，请在导出选项中选择“附文献资料页”查看。" }
+      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « With reference records » dans les options d’export." }
+      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「With reference records」を選択してください。" }
+      else { "The reference records are not included in this export. Select “With reference records” in the export options to review them." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
   }
 }

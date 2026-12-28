@@ -9,7 +9,7 @@
   let kind=if doc{"dissertation"}else{"thesis"}
   let font=if get("body_font",d:"times")=="arial"{("Arial",)+latin-sans}else{("Times New Roman",)+latin-serif}
   let sz=int(get("body_size",d:"12"))*1pt
-  let lead=sz
+  let lead=sz*1.3
   let single=.15*sz
   let covers=false
   let chfmt=get("chapter_format",d:"I")

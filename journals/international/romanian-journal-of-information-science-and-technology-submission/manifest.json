@@ -1,0 +1,65 @@
+{
+  "id": "romanian-journal-of-information-science-and-technology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/romanian-journal-of-information-science-and-technology-submission/romjist.csl",
+  "name": {
+    "zh": "《罗马尼亚信息科学与技术杂志》投稿论文",
+    "en": "Romanian Journal of Information Science and Technology — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《罗马尼亚信息科学与技术杂志》研究论文投稿，含独立元数据页与完整稿。",
+    "en": "For research manuscripts submitted to the Romanian Journal of Information Science and Technology, including a separate metadata sheet and complete manuscript."
+  },
+  "reference": {
+    "label": "ROMJIST — Key Information for Authors and MS Word Example",
+    "url": "https://www.romjist.ro/info-for-authors.html"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose manuscript or the separate author/abstract information sheet.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "metadata"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "metadata": {
+          "zh": "独立元数据页",
+          "en": "Metadata sheet"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration"
+    ]
+  }
+}

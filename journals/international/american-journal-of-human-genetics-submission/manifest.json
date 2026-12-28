@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "american-medical-association",
   "reference": {
-    "label": "The American Journal of Human Genetics – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "The American Journal of Human Genetics – official instructions",
     "url": "https://academic.oup.com/ajhg/pages/author-guidelines"
   },
   "params": {
@@ -73,13 +73,14 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "description": "Choose a manuscript or separate files. Separate figures automatically collects all manuscript images.",
       "setup": true,
       "default": "review-copy",
       "options": [
         "review-copy",
         "manuscript",
-        "supplement"
+        "supplement",
+        "figures-file"
       ],
       "optionLabels": {
         "review-copy": {
@@ -93,6 +94,10 @@
         "supplement": {
           "en": "Separate supplementary material",
           "zh": "独立补充材料"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
         }
       }
     }
@@ -111,6 +116,7 @@
     "competing-interests",
     "funding",
     "data-availability",
+    "anonymous-data-availability",
     "author-contributions",
     "acknowledgements",
     "bibliography",
@@ -124,6 +130,12 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "funding"
     ]
   },
   "requires": "0.18.4"

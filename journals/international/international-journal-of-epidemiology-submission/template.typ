@@ -2,7 +2,25 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
+  let alt-plain(c)=if c==none {""} else if c.has("text") {c.text} else if c.func() in ([ ].func(),linebreak,parbreak) {" "} else if c.has("children") {c.children.map(alt-plain).join("")} else if c.has("body") {alt-plain(c.body)} else {""}
+  let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=alt-plain(title)).dedup()
+  let alt-line(body,title)=block(width:100%,above:4pt,align(left,[*Alt text:* #let values=meaningful-alt(body,title); #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
+  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+    p.body
+    p.captions
+    alt-line(p.body,p.title)
+    if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+    p.footnotes
+  }
+  show: oni-figures.with(layout:alt-layout)
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
@@ -59,11 +77,25 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:18pt,gap:5pt)
+  let print-references(fresh: false, header: true, supplement: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      if header { heading(numbering: none)[References] }
+      if has("bibliography") { render-bib(slot("bibliography"), size:12pt,leading:15.6pt,entry-spacing:16pt) }
+      else { slot("bib_manual") }
+    }
+  }
   if mode == "tables-file" {
     part("tables","Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below:12pt,text(size:14pt,weight:"bold",meta.title)) }
-    part("appendix","Supplementary material")
+    if has("appendix") { part("appendix","Supplementary material") }
+    else {
+      if has("body") { slot("body"); parbreak() }
+      part("tables", "Tables")
+      part("figures", "Figures")
+    }
+    print-references(supplement: true)
   } else {
   if not is-main or not false {
     {
@@ -129,16 +161,13 @@
   part("competing-interests","Competing interests",allow:named)
   part("funding","Funding",allow:named)
   part("data-availability","Availability of data and materials")
-  if has("bibliography") {
-    pagebreak(weak:true)
-
-    heading(numbering:none)[References]
-    render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
-  }
+  print-references(fresh: true)
   if has("tables") { pagebreak(weak:true); part("tables","Tables") }
   if has("figure-legends") { pagebreak(weak:true); part("figure-legends","Figure legends") }
   if has("figures") { pagebreak(weak:true); part("figures","Figures") }
-  if not is-main { part("appendix","Supplementary material") }
+  if not is-main { part("appendix","Supplementary material") } else if has("appendix") {
+      oni-export-notice("Appendix material: Submit this separately. Select “Supplementary materials (separate file)” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料（单独文件）”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料（單獨檔案）」產生檔案。")
+    }
   }
   }
 }

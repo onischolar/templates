@@ -1,10 +1,20 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let meta=if meta.is_blind{
+    let result=meta
+    for (field,anonymous) in (
+      ("data_availability","anonymous_data_availability"),
+    ){
+      result.insert(field,meta.at(anonymous,default:""))
+    }
+    result
+  }else{meta}
   show:oni-academic-defaults
   set footnote(numbering: page-footnotes("①"))
   let g(k)=meta.at(k,default:"")
-  let s(k)=slots.at(k,default:[])
+  let both-zh=g("manuscript_language")!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
+  let s(k)=if k=="abstract" and g("manuscript_language")!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:[])}else{slots.at(k,default:[])}
   let has(x)=x not in (none,"",[],[ ])
   let named=not meta.is_blind
   let en=g("manuscript_language")=="en"
@@ -52,6 +62,7 @@
     let ab=s(if english==en{"abstract"}else if english{"abstract-en"}else{"abstract-zh"})
     if has(ab){row([#strong(if english{[Abstract:]}else{[摘要：]}) #ab],
       size:12pt,pitch:24pt,font:if english{latin-serif}else{zh-serif})}
+    if not english and not en and both-zh{row([另填的中文摘要仍保留在原稿，请合并至主摘要后提交。],size:10.5pt)}
     let keys=if english==en{meta.keywords_list}else if english{meta.keywords_en_list}else{g("keywords_zh").split("；").filter(has)}
     if keys.len()>0{row([#strong(if english{[Keywords:]}else{[关键词：]}) #keys.join(if english{"; "}else{"；"})],
       size:12pt,pitch:24pt,font:if english{latin-serif}else{zh-serif})}
@@ -119,7 +130,7 @@
     }else{r}
   }
   {
-    show figure:f=>if moving(f){[]}else{f}
+    show figure:f=>if moving(f){pdf.artifact([#metadata(none)])}else{f}
     s("body")
     if has(s("appendix")){heading(numbering:none)[#if en{[Appendix]}else{[附录]}];s("appendix")}
     s("tables")

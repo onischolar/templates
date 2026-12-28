@@ -1,0 +1,177 @@
+{
+  "id": "journal-of-behavioral-decision-making-submission",
+  "name": {
+    "en": "Journal of Behavioral Decision Making Submission",
+    "zh": "行为决策杂志投稿稿"
+  },
+  "description": {
+    "en": "For Journal of Behavioral Decision Making research manuscripts, author information, artwork and supporting files.",
+    "zh": "适用于《行为决策杂志》论文投稿及配套作者信息、图件和独立附件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-behavioral-decision-making-submission/journal-of-behavioral-decision-making.csl",
+  "reference": {
+    "label": "Journal of Behavioral Decision Making Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10990771/homepage/guide.htm"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": "Use the software anonymous-review setting for masked review. Tables follow references; figures are separate.",
+      "options": [
+        "manuscript",
+        "title",
+        "figures",
+        "appendix",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Submission manuscript"
+        },
+        "title": {
+          "zh": "独立作者信息",
+          "en": "Separate author information"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Running title, up to 70 characters.",
+      "default": ""
+    },
+    "figure_index": {
+      "type": "number",
+      "label": {
+        "zh": "图序号",
+        "en": "Figure index"
+      },
+      "default": 0,
+      "description": "0 exports all; enter a positive figure number for one artwork file."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": "Total manuscript word count, maximum 10,000."
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "onehalf",
+      "options": [
+        "single",
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "default": "",
+      "description": "Correspondence phone with international country code."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "default": "",
+      "description": "Correspondence fax with international country code."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "notes",
+    "ai-disclosure",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-disclosure",
+      "biography"
+    ]
+  }
+}

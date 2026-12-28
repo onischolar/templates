@@ -1,0 +1,72 @@
+{
+  "id": "acsm-annual-meeting-abstract",
+  "name": {
+    "zh": "美国运动医学会 ACSM 年会摘要",
+    "en": "American College of Sports Medicine (ACSM) Annual Meeting Abstract"
+  },
+  "description": {
+    "zh": "适用于 ACSM 年会科研及临床病例摘要，含 ePoster。题名少于15词，正文≤2000字符（不计空格），每幅图表计300字符；科研摘要用 PURPOSE、METHODS、RESULTS、CONCLUSION。",
+    "en": "Scientific and clinical case abstracts for ACSM Annual Meeting, including ePosters. Title <15 words; body ≤2,000 non-space characters, each graphic counts 300. Scientific text uses PURPOSE, METHODS, RESULTS and CONCLUSION."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ACSM Annual Meeting Abstract Submission and Format Expectations",
+    "url": "https://acsm.org/events-general/annual-meeting/abstracts/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-discussion",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "sponsor",
+    "funding",
+    "conflict-of-interest",
+    "ai-disclosure",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "conflict-of-interest",
+      "ai-disclosure",
+      "sponsor"
+    ]
+  },
+  "params": {
+    "abstract_type": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类型",
+        "en": "Abstract type"
+      },
+      "default": "scientific",
+      "options": [
+        "scientific",
+        "clinical-case"
+      ],
+      "optionLabels": {
+        "scientific": {
+          "zh": "科研摘要",
+          "en": "Scientific abstract"
+        },
+        "clinical-case": {
+          "zh": "临床病例",
+          "en": "Clinical case"
+        }
+      },
+      "description": "Scientific: purpose/methods/results/conclusion. Clinical: history/exam/differential/tests/diagnosis/treatment.",
+      "setup": true
+    }
+  }
+}

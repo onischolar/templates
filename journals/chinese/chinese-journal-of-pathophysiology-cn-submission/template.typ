@@ -92,21 +92,18 @@
   show figure.caption:set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:false)
   show figure.caption:set align(center)
   show figure.where(kind:table):set text(font:zh-serif,size:10.5pt)
-  set table(stroke:none,align:center+top,inset:(x:3pt,y:2pt))
+  set table(stroke:(_,y)=>if y==0{(top:.8pt,bottom:.5pt)},align:center+top,inset:(x:3pt,y:2pt))
   show table.cell:set text(font:latin-serif,size:12pt)
   show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not h.children.any(x=>x.func()==table.hline or x.func()==table.vline) and not t.children.any(x=>x.func()==table.hline or x.func()==table.vline){
-      table(columns:t.columns,align:t.at("align",default:center+top),inset:t.at("inset",default:(x:3pt,y:2pt)),stroke:none,
-        table.header(table.hline(stroke:.8pt),..h.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:.8pt))
-    }else{t}
-  }
+  show table:t=>block(breakable:true,stroke:(bottom:.8pt),t)
   let mark=<cjpp-endmatter-start>
   let dest=<cjpp-endmatter-target>
   let moving(f)=f.kind in (table,image)
-  let num(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
+  let num(f)={
+    let n=counter(figure.where(kind:f.kind)).at(f.location()).first()
+    if f.numbering=="1" or f.numbering==none{n}
+    else{numbering("A",calc.max(1,counter(heading).at(f.location()).first()))+str(n)}
+  }
   let caption-text(f)=[#if f.kind==table{[表]}else{[图]}#num(f)#if f.caption!=none{h(.6em);f.caption.body}]
   show ref:r=>context{
     if r.element!=none and r.element.func()==figure and moving(r.element){
@@ -156,9 +153,50 @@
   counter(page).update(1)
   set page(numbering:"1",number-align:center)
   {
-    show figure:f=>if moving(f){[]}else{f}
+    show figure:f=>if moving(f){pdf.artifact([#metadata(none)])}else{f}
     oni-run-in-headings(body,levels:(2,3))
-    if ok(sl("appendix")){heading(numbering:none)[附录];oni-run-in-headings(sl("appendix"),levels:(2,3))}
+    if ok(sl("appendix")){
+    let appendix-content = sl("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        oni-run-in-headings(appendix-content,levels:(2,3))
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   }
   if not blind and ok(sl("acknowledgements")){row([#strong[致谢：]#sl("acknowledgements")],fs:12pt,pitch:27.6pt)}
   if ok(sl("bibliography")){
@@ -175,7 +213,7 @@
     oni-bib-default(entries:entries,leading:15.6pt)
   }
   {
-    show figure:f=>if moving(f){[]}else{f}
+    show figure:f=>if moving(f){pdf.artifact([#metadata(none)])}else{f}
     sl("figures")
     sl("tables")
   }

@@ -159,6 +159,7 @@
     next()
   }
   let info(rows)=grid(columns:(auto,auto,1fr),align:left+top,column-gutter:6pt,row-gutter:2pt,..rows.map(((a,b))=>(a,[:],b)).flatten())
+  if not ug and named and has(s("originality")){block(width:100%,above:6pt,below:6pt,[Formulir orisinalitas ini digunakan pada format tugas/proyek akhir. Untuk tesis atau disertasi, ikuti format pernyataan yang berlaku di program studi.])}
   if ug and named {
     front-t([PERNYATAAN ORISINALITAS])
     [Yang bertanda tangan di bawah ini:]

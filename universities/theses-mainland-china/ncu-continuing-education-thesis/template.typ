@@ -72,33 +72,6 @@
     rows(if sce{(("教 学 点：",p("study_center")),("学　　号：",p("student_id")),("学生姓名：",name),("专　　业：",g("major")),("指导教师：",[ #advisor　职称：#advisor-rank]))}
       else{(("学　　院：",[ #p("department")　系 #p("division")]),("专业班级：",g("major")),("学生姓名：",[ #name　学号：#p("student_id")]),("指导教师：",[ #advisor　职称：#advisor-rank]),("起讫日期：",def))})
   },m:(top:23mm,bottom:18mm,x:39mm))}
-  if not blind and not sce{
-    if g("declaration_pdf")!=""{oni-embed-pdf-pages(g("declaration_pdf"),pages:(1,))}
-    else{leaf({
-      v(18pt)
-      if grad{cen([一、学位论文独创性声明],n:18pt,f:zh-fangsong,w:"bold")}
-      else{cen([南 昌 大 学],n:18pt);v(10pt);cen([学士学位论文原创性申明],n:18pt,f:zh-serif,w:"bold")}
-      v(18pt)
-      if grad{[本人声明所呈交的学位论文是本人在导师指导下进行的研究工作及取得的研究成果。据我所知，除了文中特别加以标注和致谢的地方外，论文中不包含其他人已经发表或撰写过的研究成果，也不包含为获得南昌大学或其他教育机构的学位或证书而使用过的材料。与我一同工作的同志对本研究所做的任何贡献均已在论文中作了明确的说明并表示谢意。]}
-      else{[本人郑重申明：所呈交的论文是本人在导师的指导下独立进行研究所取得的研究成果。除了文中特别加以标注引用的内容外，本论文不包含任何其他个人或集体已经发表或撰写的成果。对本文的研究作出重要贡献的个人和集体，均已在文中以明确方式表明。本人完全意识到本申明的法律后果由本人承担。]}
-      v(12pt);txt([#(if grad{"学位论文作者签名（手写）"}else{"作者签名"})：　　　　　　　日期：　　年　月　日]);v(20pt)
-      cen(if grad{[二、学位论文版权使用授权书]}else{[学位论文版权使用授权书]},n:18pt,f:if grad{zh-fangsong}else{zh-serif},w:"bold");v(12pt)
-      [本学位论文作者完全了解#(if grad{school}else{"学校"})有关保留、使用学位论文的规定，#(if grad{"同意学校有权"}else{"同意学校"})保留并向国家有关部门或机构送交论文的复印件和电子版，允许论文被查阅和借阅。本人授权南昌大学可以将本学位论文的全部或部分内容编入有关数据库进行检索，可以采用影印、缩印或扫描等复制手段保存和汇编本学位论文。]
-      if grad{
-        [同时授权北京万方数据股份有限公司和中国学术期刊（光盘版）电子杂志社将本学位论文收录到《中国学位论文全文数据库》和《中国优秀博硕士学位论文全文数据库》中全文发表，并通过网络向社会公众提供信息服务，同意按“章程”规定享受相关权益。]
-        v(12pt);txt([学位论文作者签名（手写）：　　　　　导师签名（手写）：#linebreak()签字日期：　　年　月　日　　　　　签字日期：　　年　月　日])
-        v(12pt)
-        table(columns:(auto,1fr,auto,1fr,auto,1fr),inset:3pt,stroke:.4pt,
-          [论文题目],table.cell(colspan:5,ct),[姓名],name,[学号],p("student_id"),[论文级别],degree,
-          [院/系/所],p("department"),[专业],table.cell(colspan:3,g("major")),
-          [E_mail],table.cell(colspan:5,p("author_email")),[备注],table.cell(colspan:5,g("confidentiality")))
-        txt([□公开　□保密（向校学位办申请获批准为“保密”，　　 年　月后公开）],n:10.5pt)
-      }else{
-        v(10pt);txt([本学位论文属于：　保密□，在　年解密后适用本授权书。#linebreak()　　　　　　　　不保密□。#linebreak()（请在以上相应方框内打“√”）])
-        v(10pt);txt([作者签名：　　　　　　　　　日期：#linebreak()导师签名：　　　　　　　　　日期：])
-      }
-    },m:(top:24mm,bottom:16mm,x:32mm))}
-  }
   let section(t,c,key:none,listed:true)={
     new()
     [#metadata(if key==none{t}else{key})<ncu-head>]

@@ -67,6 +67,14 @@
   counter(page).update(1)
   mid(blk(16pt,title))
   v(12pt)
+  show footnote:it=>{
+    nt.step()
+    context{
+      let n=nt.get().first()
+      [#metadata((n:n,c:it.body))#refs]
+      super(link(label("cynu-note-"+str(n)),[#n]))
+    }
+  }
   if has("abstract"){
     no([#blk(12pt,[摘　要：])#tx(12pt,zh-kai,s("abstract"))])
   }
@@ -88,14 +96,6 @@
   show figure.caption.where(kind:image):set text(font:zh-kai)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
   set math.equation(numbering:fnum,number-align:right)
-  show footnote:it=>{
-    nt.step()
-    context{
-      let n=nt.get().first()
-      [#metadata((n:n,c:it.body))#refs]
-      super(link(label("cynu-note-"+str(n)),[#n]))
-    }
-  }
   s("body")
   context{
     let notes=query(refs)

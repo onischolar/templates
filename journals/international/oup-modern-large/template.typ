@@ -1,12 +1,24 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
-#let mode = "modern"
 #let scale-name = "large"
 #let dims = (w:210mm,h:276mm,inside:17mm,outside:15mm,gutter:6mm,top:27pt,bottom:56pt)
 #let oni-template(meta: (:), slots: (:))={
-  let modern=mode=="modern"
-  let traditional=mode=="traditional"
+  let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=number-text(title)).dedup()
+  let alt-line(values)=block(width:100%,above:4pt,align(left,[*Alt text:* #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
+  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+    oni-figure-layout((..p,note:none,footnotes:none))
+    alt-line(meaningful-alt(p.body,p.title))
+    if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+    p.footnotes
+  }
+  let bio-format=meta.at("bioinformatics_format",default:"general")
+  let bio=bio-format in ("bioinformatics","bioinformatics-advances")
+  let bio-part=if bio{meta.at("bioinformatics_document",default:"main")}else{"proof"}
+  let has(x)=x not in (none,[],[ ],"")
+  let at(k)=slots.at(k,default:none)
+  let modern=true
+  let traditional=false
   let contemporary=not modern and not traditional; let small=scale-name=="small"
   let medium=scale-name=="medium"; let two=not small
   let named=not meta.is_blind; let au=if named {meta.authors} else {()}
@@ -19,11 +31,11 @@
   let place-of(a)=a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")
   let addresses=au.map(place-of).flatten().dedup()
   let mail=au.filter(a=>a.at("corresponding",default:false) and a.at("email",default:"")!="")
-  let journal=meta.at("journal",default:""); let short=if named {meta.at("short_title",default:meta.title)} else {meta.title}
-  let role=meta.at("article_type",default:""); let repo=if named {meta.at("doi",default:"")} else {""}
-  let pub=meta.at("publication_year",default:""); let vol=meta.at("journal_volume",default:""); let iss=meta.at("journal_issue",default:"")
-  let history=if named {meta.at("public_status",default:"")} else {""}; let date-fields=("received_date","revised_date","accepted_date").filter(x=>named and x in meta)
-  let copyright=if named {slots.at("copyright",default:[])} else {[]}
+  let journal=if bio{if bio-format=="bioinformatics"{ "Bioinformatics" }else{"Bioinformatics Advances"}}else{meta.at("journal",default:"")}; let short=if named {meta.at("short_title",default:meta.title)} else {meta.title}
+  let role=meta.at("article_type",default:""); let repo=if named and not bio {meta.at("doi",default:"")} else {""}
+  let pub=if bio{""}else{meta.at("publication_year",default:"")}; let vol=if bio{""}else{meta.at("journal_volume",default:"")}; let iss=if bio{""}else{meta.at("journal_issue",default:"")}
+  let history=if named and not bio {meta.at("public_status",default:"")} else {""}; let date-fields=("received_date","revised_date","accepted_date").filter(x=>named and not bio and x in meta)
+  let copyright=if named and not bio {slots.at("copyright",default:[])} else {[]}
   let public=if journal=="" {[]} else {[#journal#if pub!="" {[, #pub]}#if vol!="" {[, Volume #vol]}#if iss!="" {[, Issue #iss]}]}
   set document(title:meta.title,author:au.map(a=>a.name))
   set columns(gutter:dims.gutter)
@@ -55,7 +67,7 @@
   let pitch=if contemporary {10.5pt} else if modern {if small {12pt} else if medium {11.5pt} else {11pt}} else if small {12.5pt} else if medium {10pt} else {11.5pt}; let lead=pitch - .8 * sz
   set par(leading:lead,spacing:lead,first-line-indent:(amount:12pt,all:false),justify:true)
   show regex("\\S{33,}"): t=>t.text.clusters().chunks(6).map(c=>c.join("")).join(sym.zws)
-  let secnums=meta.at("number_sections",default:false); set heading(numbering:if secnums {"1.1"} else {none})
+  let secnums=bio or meta.at("number_sections",default:false); set heading(numbering:if secnums {"1.1"} else {none})
   show heading: set text(font:frontfont,size:if contemporary or (modern and small) {11pt} else if traditional and medium {9pt} else {10pt},weight:"bold"); show heading: set par(first-line-indent:0pt,justify:false)
   show heading: set block(above:16pt,below:if contemporary {5pt} else if traditional and not small {if medium {6.5pt} else {3pt}} else {4pt},sticky:true); show heading: set align(if traditional {center} else {left})
   show heading.where(level:2): set text(size:if modern {9pt} else if traditional and not small and not medium {11pt} else {10pt},weight:if modern {"regular"} else {"bold"})
@@ -68,6 +80,7 @@
     if e!=none and e.func()==math.equation {link(e.location(),numbering(e.numbering,..counter(math.equation).at(e.location())))}
     else {it}
   }
+  show: oni-figures.with(layout: p=>if bio and p.kind==image and bio-part!="supplement" {alt-layout(p)} else {oni-figure-layout(p)})
   show figure.where(kind:table): set figure.caption(position:top)
   show figure.caption: set text(font:if traditional {serif} else {sans},size:if contemporary {7.5pt} else {8pt})
   show figure.caption: set par(first-line-indent:0pt,leading:3.5pt,justify:false)
@@ -125,14 +138,9 @@
       if role!="" {block(strong(role))}
     }
     let badge=slots.at("society-logo",default:[])
-    if contemporary {
-      block(width:100%,stroke:(left:3pt+gray),inset:(left:9pt),{
-        grid(columns:(1fr,55pt),gutter:8pt,data,badge)
-      })
-    } else {
-      grid(columns:(1fr,55pt),gutter:8pt,data,badge)
-      v(5pt);rule()
-    }
+    grid(columns:(1fr,55pt),gutter:8pt,data,badge)
+    v(5pt)
+    rule()
   }
   let authorline(a)={
     let ids=place-of(a).map(x=>str(addresses.position(v=>v==x)+1)).join(",")
@@ -175,50 +183,77 @@
       let headers=("received_date":"Received","revised_date":"Revised","accepted_date":"Accepted")
       v(5pt);align(if modern {left} else {center},text(size:7.2pt,date-fields.map(f=>headers.at(f)+": "+str(meta.at(f))).join("; ")))
     }
-    if contemporary {v(8pt);rule(stroke:(dash:"dotted",paint:gray,thickness:.55pt))}
-    if "abstract" in slots {v(if contemporary {8pt} else {17pt});brief([Abstract],slots.abstract)}
+    let abs-sections=(("abstract-motivation",[Motivation]),("abstract-results",[Results]),("abstract-availability",[Availability and Implementation]),("abstract-contact",[Contact]),("abstract-supplementary-information",[Supplementary Information]))
+    let filled-sections=abs-sections.filter(x=>has(at(x.first())))
+    if "abstract" in slots or filled-sections.len()>0 {
+      v(if contemporary {8pt} else {17pt})
+      let sections=filled-sections.map(((key,label))=>[#strong[#label:] #at(key)])
+      let initial=if has(at("abstract")) {(at("abstract"),)} else {()}
+      brief([Abstract],(initial + sections).join(parbreak()))
+    }
     if meta.keywords_list.len()>0 {v(6pt);block(text(size:8pt)[#strong[Keywords:] #meta.keywords_list.join(", ")])}
     if "abbreviations" in slots {block(text(size:8pt)[#strong[Abbreviations:] #slots.abbreviations])}
     for (s,t) in (("lay-summary",[Lay summary]),("abstract-en",[Translated abstract]),("graphical-abstract",[Graphical abstract])) {
       if s in slots {v(if contemporary {14pt} else {12pt});brief(t,slots.at(s))}
     }
     if "key-messages" in slots {if not small {v(11pt)};block(width:100%,stroke:.55pt,inset:7pt,[#strong[Key Messages]#parbreak()#slots.at("key-messages")])}
-    if contemporary {v(8pt);rule(stroke:(dash:"dotted",paint:gray,thickness:.55pt))}
     v(if small {if modern {10pt} else {12pt}} else {25pt})
   }
-  if two {
-    context {
+  let print-refs(manual:false)={
+    let contents = if slots.bibliography!=none {
+      render-bib(slots.bibliography,size:sz,leading:4pt,entry-spacing:3pt)
+    } else if manual and has(at("bib_manual")) {at("bib_manual")} else {none}
+    if contents!=none {
+      heading(numbering:none)[References]
+      contents
+    }
+  }
+  if bio-part!="supplement" {
+  context {
       if measure(front,width:bodyw).height>dims.h - dims.top - dims.bottom - 80pt {
         set page(columns:1)
         front
       } else {place(top+left,scope:"parent",float:true,clearance:0pt,block(width:100%,front))}
-    }
-  } else {front}
+  }
   if "epigraph" in slots {block(inset:(left:12pt),text(style:"italic",slots.epigraph))}
   {
     set par.line(numbering:"1",number-align:right,number-margin:left,number-clearance:6pt) if meta.at("line_numbers",default:false)
     slots.body
   }
   let sec(h,k,private:false)={
-    if k in slots and (not private or named) {heading(numbering:none,h);slots.at(k)}
+    let values=k.map(at).filter(has).dedup()
+    if values.len()>0 and (not private or named) {heading(numbering:none,h);values.join(parbreak())}
   }
-  sec([Conflicts of interest],"competing-interests")
-  sec([Funding],"funding",private:true)
-  sec([Data availability],"data-availability")
-  sec([Author contributions statement],"author-contribution",private:true)
-  sec([Acknowledgments],"acknowledgements",private:true)
-  sec([Supplementary material],"supplementary-material")
-  sec([AI use disclosure],"ai-declaration")
-  if slots.bibliography!=none {
-    heading(numbering:none)[References]
-    render-bib(slots.bibliography,size:sz,leading:4pt,entry-spacing:3pt)
+  sec([Conflicts of interest],("competing-interests",))
+  if not bio {sec([Funding],("funding",),private:true)}
+  sec([Data availability],("data-availability",))
+  sec([Author contributions statement],("author-contribution","author-contributions"),private:true)
+  sec([Acknowledgments],("acknowledgements",),private:true)
+  if bio {sec([Funding],("funding",),private:true)}
+  if not bio or bio-part=="proof" {
+    sec([Supplementary material],("supplementary-material","supplementary"))
+  } else if has(at("supplementary-material")) or has(at("supplementary")) or has(at("appendix")) {
+    block(width:100%,above:5pt,text(style:"italic",if meta.at("lang",default:"en-US")=="zh-TW" {"補充材料：請選擇「獨立補充材料」匯出獨立檔案。"}else if meta.at("lang_code",default:"en")=="zh" {"补充材料：请选择“独立补充材料”导出独立文件。"}else{"Supplementary material: Select “Supplementary file” to export the separate attachment."}))
   }
-  sec([Author biography],"biography",private:true)
-  if "appendix" in slots {counter(heading).update(0);set heading(numbering:if secnums {"A.1"} else {none});slots.appendix}
+  sec([AI use disclosure],("ai-declaration",))
+  print-refs()
+  sec([Author biography],("biography",),private:true)
+  if "appendix" in slots and (not bio or bio-part=="proof") {counter(heading).update(0);set heading(numbering:if secnums {"A.1"} else {none});slots.appendix}
   if "landscape" in slots {context {
     let tall=dims.h - dims.top - dims.bottom; let doc=slots.landscape
     if measure(block(width:tall,doc),width:tall).height<=bodyw {
       page(columns:1,align(center+horizon,rotate(-90deg,reflow:true,block(width:tall,doc))))
     } else {page(flipped:true,columns:1,doc)}
   }}
+  } else {
+    place(top+left,scope:"parent",float:true,clearance:7pt,block(width:100%,text(font:frontfont,weight:"bold",size:16pt,[Supplementary material: #meta.title])))
+    if has(at("supplementary-material")) {at("supplementary-material")}
+    if has(at("supplementary")) {at("supplementary")}
+    if has(at("appendix")) {
+      counter(heading).update(0)
+      set heading(numbering:"A.1",supplement:[Appendix])
+      at("appendix")
+    }
+    print-refs(manual:true)
+  }
 }

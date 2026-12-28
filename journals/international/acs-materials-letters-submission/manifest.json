@@ -1,0 +1,140 @@
+{
+  "id": "acs-materials-letters-submission",
+  "name": {
+    "zh": "ACS 材料快报与物理化学快报投稿稿",
+    "en": "ACS Materials Letters / JPC Letters Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACS Materials Letters 和 The Journal of Physical Chemistry Letters 快报投稿，含独立支持材料与目录图。",
+    "en": "Letter manuscripts for ACS Materials Letters and The Journal of Physical Chemistry Letters, with separate supporting information and TOC graphic."
+  },
+  "lang": "en-US",
+  "class": "article",
+  "category": "journal",
+  "reference": {
+    "label": "ACS Materials Letters Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=amlcef"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-materials-letters-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Choose the manuscript or separate upload. Label schemes/charts for placement at first citation. Legacy graphs are Figures.",
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "review-only",
+        "toc-graphic"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供审稿材料",
+          "en": "Supporting information for review only"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "review_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Double spacing for manuscript review, or compact spacing if preferred.",
+      "options": [
+        "double",
+        "single"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍行距",
+          "en": "Double"
+        },
+        "single": {
+          "zh": "单倍行距",
+          "en": "Single"
+        }
+      },
+      "default": "double",
+      "setup": true
+    },
+    "journal_name": {
+      "type": "string",
+      "label": {
+        "zh": "投稿期刊",
+        "en": "Target journal"
+      },
+      "description": "Select the journal; the Supporting Information statement is positioned automatically.",
+      "options": [
+        "materials",
+        "jpc"
+      ],
+      "optionLabels": {
+        "materials": {
+          "zh": "ACS Materials Letters",
+          "en": "ACS Materials Letters"
+        },
+        "jpc": {
+          "zh": "The Journal of Physical Chemistry Letters",
+          "en": "The Journal of Physical Chemistry Letters"
+        }
+      },
+      "default": "materials",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "toc-graphic",
+    "body",
+    "experimental-methods",
+    "schemes",
+    "charts",
+    "graphs",
+    "appendix",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "supporting-note",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "supplementary-information",
+    "supporting-review-only"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "data-availability",
+      "competing-interests"
+    ]
+  }
+}

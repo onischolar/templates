@@ -11,7 +11,6 @@
   let title = meta.at("title", default: "")
   let local = val("language") == "fi"
   let tr(a,b) = if local { b } else { a }
-  let mode = val("original_type")
   let work = ("body","abstract","abstract-en","abstract-fi","acknowledgements","bibliography","appendix","ai_statement","original_publications","contribution","article-title-pages","abbreviations","summary","dedication").any(has)
   show: oni-academic-defaults
   set document(title: if title in (none,"",[]) { [Thesis] } else { title }, author:names)

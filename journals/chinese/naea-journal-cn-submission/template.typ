@@ -1,6 +1,42 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
  show: oni-academic-defaults
  let named=not meta.is_blind
  let authors=if named{meta.authors}else{()}
@@ -18,7 +54,7 @@
  show heading:it=>context{
   let ns=counter(heading).at(it.location())
   let three=query(heading.where(level:3)).len()>0
-  let prefix=if it.level==1{numbering("一、",ns.last())}
+  let prefix=if it.supplement==[附录] {numbering(it.numbering,..ns)} else if it.level==1{numbering("一、",ns.last())}
    else if it.level==2 and three{numbering("（一）",ns.last())}
    else if it.level<=3{numbering("1.",ns.last())}
    else{numbering("（1）",ns.last())}
@@ -69,7 +105,7 @@
  }
  v(5pt)
  slots.body
- if has(S("appendix")){sec[附录];S("appendix")}
+ if has(S("appendix")){render-appendix(S("appendix"))}
  if slots.at("bibliography",default:none) not in (none,[]){
   sec[参考文献]
   set par(leading:4pt,spacing:4pt,first-line-indent:0pt,hanging-indent:1em)

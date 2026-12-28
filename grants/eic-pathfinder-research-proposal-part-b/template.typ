@@ -176,4 +176,24 @@
     heading(level: 1, "References")
     render-bib(slots.bibliography, size: 11pt, leading: 2pt, entry-spacing: 3pt)
   }
+  if (not short) and ("global-problem","global-solution",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "全球問題與解決方案屬於Open首輪短提案。請選擇該階段檢視。" }
+      else if code=="zh" { "全球问题与解决方案属于Open首轮短提案。请选择该阶段查看。" }
+      else if code=="ja" { "The global problem and solution fields belong to Open stage 1. Select that stage to review them." }
+      else if code=="de" { "The global problem and solution fields belong to Open stage 1. Select that stage to review them." }
+      else { "The global problem and solution fields belong to Open stage 1. Select that stage to review them." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (not challenge) and ("challenge-objectives","novelty","plausibility","potential-impact","innovation-potential",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "挑戰主題欄目未列入當前Open申請稿。請選擇“Challenges”檢視。" }
+      else if code=="zh" { "挑战主题栏目未列入当前Open申请稿。请选择“Challenges”查看。" }
+      else if code=="ja" { "These Challenge fields are not part of the selected Open proposal. Select “Challenges (30 pages)” to review them." }
+      else if code=="de" { "These Challenge fields are not part of the selected Open proposal. Select “Challenges (30 pages)” to review them." }
+      else { "These Challenge fields are not part of the selected Open proposal. Select “Challenges (30 pages)” to review them." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

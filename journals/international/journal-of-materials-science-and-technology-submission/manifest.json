@@ -1,0 +1,150 @@
+{
+  "id": "journal-of-materials-science-and-technology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《材料科学技术（英文）》投稿稿",
+    "en": "Journal of Materials Science & Technology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 JMST 英文研究论文、综述与短篇投稿，提供匿名主稿、具名题名页、独立亮点和图形摘要及补充材料。",
+    "en": "For JMST research articles, reviews and letters, with an anonymous manuscript, separate named title page, highlights, graphical abstract and supplementary material."
+  },
+  "reference": {
+    "label": "Journal of Materials Science & Technology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-materials-science-and-technology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-materials-science-and-technology-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author and full postal contact details."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter manuscript word count including title, abstract, text and references."
+    },
+    "technical_title": {
+      "type": "string",
+      "label": {
+        "zh": "技术职称",
+        "en": "Technical title"
+      },
+      "description": "Enter the corresponding author’s academic or technical position."
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": "Enter the corresponding author’s telephone including country code."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "abbreviations",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "technical_title",
+      "phone"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

@@ -154,6 +154,15 @@
       body
     }
   }
+    let omitted-section-notice={
+    if has(s("abstract")) or has(s("abstract-en")){
+      block(width:100%,above:8pt,below:8pt,tr(
+        [Il riassunto non è incluso in questo PDF. Selezionare «Abstract separato» nelle opzioni di esportazione per creare il documento separato.],
+        [The abstract is not included in this PDF. Select “Abstract separato” in the export options to create the separate file.]
+      ))
+    }
+    }
+    omitted-section-notice
     if named and has(s("acknowledgements")){part(tr([Ringraziamenti],[Acknowledgments]),s("acknowledgements"))}
     if has(s("introduction")){part(tr([Introduzione],[Introduction]),s("introduction"),listed:true,owned-heading:true)}
     s("body")
@@ -180,7 +189,7 @@
     }
   
     context if query(heading.where(outlined:true)).len()>0{
-      part(tr([Indice sommario],[Table of contents]),outline(title:none,depth:3))
+      part(tr([Indice sommario],[Table of contents]),{outline(title:none,depth:3)})
     }
     
   }

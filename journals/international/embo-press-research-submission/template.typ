@@ -2,6 +2,21 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("data-availability", "data-availability-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -136,7 +151,11 @@
   part("tables","Tables")
   part("figure-legends","Figure legends")
   part("figures","Figures")
-  if not is-main { part("appendix","Supplementary material") }
+  if not is-main { part("appendix","Supplementary material") } else if mode == "manuscript" {
+    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Supplementary materials (separate file)” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“补充材料（单独文件）”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「補充材料（單獨檔案）」產生檔案。")))
+    }
+  }
   }
   }
 }

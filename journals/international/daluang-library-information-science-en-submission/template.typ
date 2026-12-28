@@ -96,7 +96,7 @@
    for (k,label) in parts{let z=g(k);if ok(z){row([#strong(label) #z],n:11pt,just:true,lead:1.65pt)}}
   }else{row(s("abstract"),n:11pt,just:true,lead:1.65pt)}
  }
- if meta.keywords_list.len()>0{row([#strong[Keywords:] #meta.keywords_list.sorted().join("; ")],n:11pt,above:5pt,sticky:true)}
+ if meta.keywords_list.len()>0{row([#strong[Keywords:] #meta.keywords_list.sorted(key: lower).join("; ")],n:11pt,above:5pt,sticky:true)}
  if ok(s("body")){
   set par(first-line-indent:(amount:14.2pt,all:false))
   s("body")

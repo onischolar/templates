@@ -1,0 +1,113 @@
+{
+  "id": "acm-imc-2027-submission",
+  "name": {
+    "zh": "ACM IMC 互联网测量会议论文投稿稿",
+    "en": "ACM IMC 2027 Internet Measurement Conference Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACM IMC 2027 长文（13页）、短文（6页）与可复现研究轨道；参考文献、伦理、开放科学及生成式 AI 附录另计。",
+    "en": "For IMC 2027 full (13 pages), short (6 pages), and replicability papers; references and Ethics, Open Science and Generative AI appendices are excluded from the limit."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "association-for-computing-machinery",
+  "reference": {
+    "label": "ACM IMC 2027 Submission Instructions",
+    "url": "https://conferences.sigcomm.org/imc/2027/submission-instructions/"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export mode",
+        "zh": "导出模式"
+      },
+      "description": "Enable anonymous review for submission. Fill the Ethics, Open Science, and Generative AI appendix sections required by IMC.",
+      "setup": true,
+      "default": "complete",
+      "options": [
+        "complete",
+        "anonymous",
+        "camera-ready"
+      ],
+      "optionLabels": {
+        "complete": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "anonymous": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "camera-ready": {
+          "en": "Camera-ready manuscript",
+          "zh": "具名终稿"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      }
+    },
+    "ccs_concepts": {
+      "type": "string",
+      "label": {
+        "en": "ACM CCS concepts",
+        "zh": "ACM CCS分类"
+      },
+      "description": "Use the official ACM CCS terms."
+    },
+    "reference_format": {
+      "type": "string",
+      "label": {
+        "en": "Reference format",
+        "zh": "推荐引用格式"
+      },
+      "description": "Enter the ACM reference-format text for the named final version."
+    },
+    "publication_footer": {
+      "type": "string",
+      "label": {
+        "en": "Publication footer",
+        "zh": "出版页脚"
+      },
+      "description": "Enter organizer-approved copyright, DOI and ISBN information for the final version."
+    },
+    "paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "投稿编号",
+        "en": "Submission ID"
+      },
+      "description": "Optional paper number assigned by HotCRP; printed in the anonymous byline with the page count."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "ethics-considerations",
+    "ethics-considerations-blind",
+    "open-science",
+    "open-science-blind",
+    "generative-ai",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "reference_format",
+      "publication_footer"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "open-science",
+      "ethics-considerations"
+    ]
+  }
+}

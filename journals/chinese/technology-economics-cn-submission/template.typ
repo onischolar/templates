@@ -58,10 +58,14 @@
   })
  }
  set math.equation(numbering:"(1)",number-align:right,supplement:[式])
+ let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+ let appendix-eq(n) = "("+appendix-item-number(n)+")"
  show ref: r=>context {
    let el=r.element
    if el!=none and el.func()==math.equation and el.numbering!=none {
-    link(el.location(),[式#numbering(el.numbering,..counter(math.equation).at(el.location()))])
+    let n=counter(math.equation).at(el.location()).first()
+     let q=if el.numbering==appendix-eq { "("+numbering("A",calc.max(1,counter(heading).at(el.location()).first()))+str(n)+")" }else{numbering(el.numbering,n)}
+     link(el.location(),[式#q])
    }else{r}
  }
  set figure(placement:none,numbering:"1")
@@ -99,7 +103,48 @@
   set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
   { {set par(first-line-indent:0pt,leading:4pt,spacing:4pt);(slots.at("bib_manual", default: none))};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4pt,entry-spacing:4pt)}}
  }
- if has(slots.at("appendix",default:none)){slots.appendix}
+ if has(slots.at("appendix",default:none)){
+    let appendix-content = slots.appendix
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:appendix-eq)
+        show math.equation.where(block:true):set math.equation(numbering:appendix-eq)
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
  if has(val("title_en")) {centerline(tx(12pt,val("title_en"),font:latin-serif,weight:"bold"),above:13pt,below:7.5pt)}
  if not has(val("title_en")) and au.any(a=>has(get(a,"name_en"))) {v(13pt)}
  byline(english:true)

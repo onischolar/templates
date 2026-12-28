@@ -102,7 +102,7 @@
         "zh": "利益冲突声明",
         "en": "Conflict of interests"
       },
-      "description": "填写全部作者的实际中文声明。"
+      "description": "填写全部作者的中文声明。"
     },
     "conflict_en": {
       "type": "string",
@@ -110,7 +110,31 @@
         "zh": "英文利益冲突声明",
         "en": "Conflict of interests (English)"
       },
-      "description": "填写实际英文声明。"
+      "description": "填写英文声明。"
+    },
+    "anonymous_conflict_zh": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_conflict_en": {
+      "type": "string",
+      "label": {
+        "zh": "匿名英文利益冲突",
+        "en": "Anonymous conflict statement (English)"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -129,7 +153,9 @@
       "first_bio",
       "corresponding",
       "received_date",
-      "accepted_date"
+      "accepted_date",
+      "conflict_zh",
+      "conflict_en"
     ],
     "privateSlots": [
       "acknowledgements"

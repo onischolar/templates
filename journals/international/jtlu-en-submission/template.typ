@@ -6,7 +6,7 @@
   let s(k)=slots.at(k,default:none)
   let intact(x)=x not in (none,"",[])
   let mode=meta.at("output",default:"working")
-  let named=mode=="working" and not meta.is_blind
+  let named = not meta.is_blind and mode in ("working","manuscript")
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(person=>person.name))
   set text(font:latin-serif,size:11pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
@@ -87,6 +87,11 @@
     if intact(s("bibliography")){
       head([References],1)
       render-bib(s("bibliography"),size:11pt,leading:2.8pt,hanging-indent:14.4pt,entry-spacing:2.8pt)
+    }
+    if mode == "manuscript" {
+      if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Appendix: Not included in this submission — export Output → Separate appendix.]))
+      }
     }
     if mode=="working" and intact(s("appendix")){
       pagebreak(weak:true);head([Appendix],1);render-objects(s("appendix"))

@@ -1,0 +1,144 @@
+{
+  "id": "journal-of-the-american-chemical-society-submission",
+  "name": {
+    "zh": "《美国化学会志》（JACS）投稿稿",
+    "en": "Journal of the American Chemical Society Manuscript"
+  },
+  "description": {
+    "zh": "适用于《美国化学会志》研究论文、通讯和展望，支持独立支持材料和评审材料。",
+    "en": "Articles, Communications and Perspectives for the Journal of the American Chemical Society, with separate supporting and review-only information."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-american-chemical-society-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=jacsat",
+    "label": "Journal of the American Chemical Society Author Guidelines"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supporting",
+        "review-only",
+        "toc-graphic"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        }
+      },
+      "description": "Choose the manuscript or separate upload. Label schemes/charts for placement at first citation. Legacy graphs are Figures.",
+      "setup": true
+    },
+    "review_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "default": "onehalf",
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "description": "Choose 1.5 or double line spacing for the review manuscript.",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "communication",
+        "perspective"
+      ],
+      "default": "article",
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "perspective": {
+          "zh": "展望",
+          "en": "Perspective"
+        },
+        "communication": {
+          "zh": "通讯",
+          "en": "Communication"
+        }
+      },
+      "description": "Communications use continuous prose without section headings; Articles and Perspectives retain headings.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "experimental-methods",
+    "schemes",
+    "charts",
+    "graphs",
+    "supporting-note",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "toc-graphic",
+    "appendix",
+    "supporting-information",
+    "review-only"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

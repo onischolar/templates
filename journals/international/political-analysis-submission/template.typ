@@ -86,12 +86,12 @@
     first-title([Supplementary material])
     if named {for a in authors{block(a.name)}}
     first-title()
-    section("Supplementary material","supplement")
+    if available("supplement") {s("supplement");parbreak()}
     if available("appendix"){{set math.equation(numbering:n=>[(A#n)]);counter(math.equation).update(0);section("Appendix","appendix")}}
   }
 
   if mode=="title"{first-title();if named{ident();private()}}
-  else if mode=="supplement"{suppl()}
+  else if mode=="supplement"{suppl();if available("supplement") or available("appendix"){refs(lead:15.6pt,gap:15.6pt)}}
   else {
     first-title()
     if named{ident()}
@@ -106,5 +106,12 @@
     refs(lead:15.6pt,gap:15.6pt)
     if available("appendix"){pagebreak(weak:true);{set math.equation(numbering:n=>[(A#n)]);counter(math.equation).update(0);section("Appendix","appendix")}}
     if mode=="review-copy"{section("Supplementary material","supplement")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
   }
 }

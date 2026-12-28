@@ -13,13 +13,13 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:names)
   set text(font:font,size:12pt,top-edge:1em,bottom-edge:0pt,lang:"en")
-  set par(first-line-indent:(amount:.5in,all:true),justify:false,leading:12pt,spacing:12pt)
+  set par(first-line-indent:(amount:.5in,all:true),justify:false,leading:15.6pt,spacing:15.6pt)
   if not blind{
     page(..base,header:none,footer:none,numbering:none,{
-      set par(first-line-indent:0pt,leading:12pt,spacing:12pt,justify:false)
+      set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:false)
       v(2.55in);ctr(t(title));v(1in)
       for v0 in (names.join(", "),g("course"),g("instructor"),g("institution"),g("due_date")).filter(s=>s!=""){
-        ctr(v0);v(12pt)
+        ctr(v0);v(15.6pt)
       }
     })
   }
@@ -28,8 +28,8 @@
   show heading:hd=>{
     let n=hd.level
     let c=hd.body
-    block(width:100%,sticky:true,above:24pt,below:12pt,{
-      set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+    block(width:100%,sticky:true,above:27.6pt,below:15.6pt,{
+      set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:false)
       align(if n<=2{center}else{left},text(c,font:font,size:12pt,
         weight:if n in (1,3){"bold"}else{"regular"},
         style:if n in (2,4){"italic"}else{"normal"}))

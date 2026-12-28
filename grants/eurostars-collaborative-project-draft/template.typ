@@ -105,4 +105,14 @@
     sec("technical-context","Technical supporting information")
     refs("References")
   }
+  if (mode=="application") and ("technical-context",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "技術支援資訊在獨立技術附件中，請選擇“獨立技術附件”匯出。" }
+      else if code=="zh" { "技术支持信息在独立技术附件中，请选择“独立技术附件”导出。" }
+      else if code=="ja" { "Technical supporting information is in the separate Technical annex. Select that document part to export it." }
+      else if code=="de" { "Technical supporting information is in the separate Technical annex. Select that document part to export it." }
+      else { "Technical supporting information is in the separate Technical annex. Select that document part to export it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

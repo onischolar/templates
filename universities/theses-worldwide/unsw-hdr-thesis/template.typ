@@ -25,7 +25,7 @@
   set document(title: meta.title, author: names)
   set page(paper: "a4", margin: 25mm, numbering: none)
   set text(font: latin-serif + zh-serif, size: 12pt, top-edge: 1em, bottom-edge: 0pt, lang: meta.lang_code)
-  let lead = if flag("compact_spacing") { 1.8pt } else { 6pt }
+  let lead = if flag("compact_spacing") { 3.87pt } else { 8.7pt }
   set par(leading: lead, spacing: 8pt)
   show footnote.entry: set text(size: 10pt)
   align(center, {

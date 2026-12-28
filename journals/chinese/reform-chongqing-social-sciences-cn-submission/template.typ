@@ -25,11 +25,11 @@
   }
   set heading(numbering:nfmt)
   show heading:hd=>context{
-    let n=if hd.numbering==none or hd.body in ([引言],[结语]){[]}else{
+    let n=if hd.numbering==none or (hd.numbering==nfmt and hd.body in ([引言],[结语])){[]}else{
       let counts=counter(heading).at(hd.location())
       let heads=query(heading.where(level:1)).filter(h=>h.numbering!=none)
-      if counts.len()>0 and heads.len()>0 and heads.first().body==[引言]{counts.at(0)=calc.max(1,counts.first()-1)}
-      nfmt(..counts)
+      if hd.numbering==nfmt and counts.len()>0 and heads.len()>0 and heads.first().body==[引言]{counts.at(0)=calc.max(1,counts.first()-1)}
+      numbering(hd.numbering,..counts)
     }
     block(width:100%,sticky:true,above:pitch,below:lead,align(left,{
       set par(first-line-indent:(amount:2em,all:true),leading:lead,spacing:lead)
@@ -91,7 +91,48 @@
   show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   s("body")
-  if has("appendix"){heading(numbering:none)[附录];s("appendix")}
+  if has("appendix"){
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   if not meta.is_blind and has("acknowledgements"){full([致谢：#s("acknowledgements")],where:left)}
   if has("bibliography"){
     block(width:100%,sticky:true,above:pitch,below:lead,text(font:zh-sans,size:size)[参考文献：])

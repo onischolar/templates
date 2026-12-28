@@ -17,7 +17,7 @@
   let names=if named{m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)}else{()}
   let selected=m("degree",d:"Doctor of Philosophy")
   let degree=if selected=="Other degree" and has(m("degree_title")){m("degree_title")}else{selected}
-  let lead=6pt
+  let lead=8.7pt
   let body-font=(m("body_font",d:"Times New Roman"),)+latin-serif
   let heading-font=(m("heading_font",d:"Arial"),)+latin-sans
   set document(title:m("title"),author:names)

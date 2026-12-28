@@ -1,18 +1,18 @@
 {
   "id": "ieee-icra-iros-submission",
   "name": {
-    "zh": "IEEE RAS ICRA / IROS / RA-L 会议初稿",
-    "en": "IEEE RAS ICRA / IROS / RA-L Initial Manuscript"
+    "zh": "IEEE ICRA / IROS / RA-L 控制与机器人论文",
+    "en": "IEEE ICRA / IROS / RA-L Robotics and Control Paper"
   },
   "description": {
-    "zh": "适用于采用 RAS PaperCept ieeeconf 的 ICRA、IROS、RA-L 初投稿，不含 RA-L 录用后的正式期刊版。",
-    "en": "For ICRA and IROS conference papers and initial RA-L submissions using the RAS PaperCept ieeeconf format, not RA-L accepted journal proofs."
+    "zh": "适用于 IEEE ICRA、IROS、RA-L 及采用同类版式的控制与机器人研究论文。",
+    "en": "Robotics and control research papers for IEEE ICRA, IROS, RA-L and related venues using the same layout."
   },
   "class": "article",
   "category": "general",
   "lang": "en-US",
   "reference": {
-    "label": "IEEE ICRA 2027 official call and RAS PaperCept ieeeconf.zip official root.pdf sample (2013/2016)",
+    "label": "IEEE RAS Author Information and PaperCept Paper Format",
     "url": "https://ras.papercept.net/conferences/support/tex.php"
   },
   "citationStyle": "ieee",
@@ -24,19 +24,24 @@
         "zh": "稿件模式",
         "en": "Paper mode"
       },
-      "description": "RA-L initial and RAS conference use the RAS PaperCept format; choose a named author version or anonymous review in the manuscript settings.",
+      "description": "Select PaperCept conference, RA-L, or RoboSoft anonymous review. RoboSoft. Use the software anonymous review switch for anonymous submission",
       "options": [
         "ras",
-        "ral"
+        "ral",
+        "robosoft-review"
       ],
       "optionLabels": {
         "ras": {
-          "zh": "ICRA / IROS",
-          "en": "ICRA / IROS"
+          "en": "ICRA / IROS / CDC / ACC / ECC / ICUAS / ICARM",
+          "zh": "ICRA / IROS / CDC / ACC / ECC / ICUAS / ICARM"
         },
         "ral": {
           "zh": "RA-L 初稿",
           "en": "RA-L initial"
+        },
+        "robosoft-review": {
+          "en": "RoboSoft anonymous contributed paper",
+          "zh": "RoboSoft 匿名论文"
         }
       },
       "default": "ras",
@@ -49,9 +54,11 @@
     "appendix",
     "funding",
     "acknowledgements",
+    "ai-use",
     "author-contributions",
     "competing-interests",
     "data-availability",
+    "anonymous-data-availability",
     "bibliography"
   ],
   "review": {
@@ -64,7 +71,9 @@
       "acknowledgements",
       "author-contributions",
       "author-contact",
-      "funding"
+      "funding",
+      "data-availability",
+      "competing-interests"
     ]
   }
 }

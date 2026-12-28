@@ -1,0 +1,188 @@
+{
+  "id": "bowie-state-university-graduate-thesis",
+  "name": {
+    "zh": "鲍伊州立大学硕博学位论文",
+    "en": "Bowie State University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于鲍伊州立大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Bowie State University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis & Dissertation Handbook",
+    "url": "https://bowiestate.edu/academics/the-graduate-school/graduate-research-center/dissertation-and-thesis-handbook.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Department or school name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names and departments, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the optional copyright notice.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Name of the bibliography section for your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "description": "Name of the graduate dean.",
+      "setup": false,
+      "default": ""
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font"
+      },
+      "description": "Choose a scholarly typeface.",
+      "setup": true,
+      "default": "times",
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Text size"
+      },
+      "description": "Body type size in points.",
+      "setup": true,
+      "default": "12",
+      "options": [
+        "12",
+        "11",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "dedication",
+    "copyright",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "endnotes"
+  ]
+}

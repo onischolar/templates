@@ -123,7 +123,7 @@
         let k=plain(raw)
         let title=if en {fixed.at(k,default:heading-lang(raw,en:true))}
           else {heading-lang(raw)}
-        let prefix=if e.element.numbering==none{none}else{e.prefix()}
+        let prefix=if e.element.numbering==none{none}else if e.element.supplement==[附录]{if en{[Appendix #counter(heading).at(e.element.location()).first()]}else{[附录 #counter(heading).at(e.element.location()).first()]}}else{e.prefix()}
         link(e.element.location(),e.indented(prefix,[
           #title#h(.4em)#box(width:1fr,repeat[·])#h(.4em)#e.page()
         ]))
@@ -244,10 +244,18 @@
           if head!=none {v(15pt);title(heading-lang(head))}
           v(30pt)
         }
-        let pair=if head==none{[附录 #n | Appendix #n]}else{[附录 #n　#heading-lang(head) | Appendix #n　#heading-lang(head,en:true)]}
-        labeled(heading(level:1,numbering:none,outlined:true,pair),target:target)
+        let pair=if head==none{[附录 #n | Appendix #n]}else{head}
+        if head!=none{counter(heading).update(n - 1)}
+        labeled(heading(level:1,numbering:if head==none{none}else{"1"},supplement:[附录],outlined:true,pair),target:target)
       }
-      show heading: e=>block(width:100%,above:7.5pt,below:7.5pt,sticky:true,text(font:zh-sans,size:14pt,heading-lang(e.body)))
+      counter(heading).update((n,0))
+      set heading(numbering:(..xs)=>numbering("1.1",..xs.pos()),supplement:[节])
+      show heading: e=>context {
+        let l=e.level
+        let prefix=if e.numbering==none{[]}else{[#numbering(e.numbering,..counter(heading).at(e.location()))#h(1em)]}
+        block(width:100%,above:if l==2{15pt}else{7.5pt},below:if l==2{7.5pt}else{0pt},sticky:true,
+          pad(left:if l < 3{0pt}else{24pt},text(font:zh-sans,size:if l==2{15pt}else if l==3{14pt}else{12pt},weight:"bold",prefix+heading-lang(e.body))))
+      }
       items.join()
     }
     let head=none

@@ -1,5 +1,41 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
  show:oni-academic-defaults
  let a=if meta.is_blind{()}else{meta.authors}
@@ -10,9 +46,9 @@
  let g=7.6pt
  let main-font=(..latin-serif,..zh-serif)
  let number-head=("一、","（一）","1.","（1）")
- let mode=if meta.is_blind{"article"}else{f("documents")}
- let authorsheet=mode!="article" and (a.len()>0 or p(f("details")))
- set document(title:meta.title,author:if mode=="author"{a.map(x=>x.name)}else{()})
+ let mode=f("documents")
+ let authorsheet=mode!="article" and (mode=="author" or a.len()>0 or p(f("details")))
+ set document(title:meta.title,author:a.map(x=>x.name))
  set page(width:485pt,height:726pt,margin:(x:65pt,top:70pt,bottom:60pt),header:counter(footnote).update(0),footer:none,numbering:none)
  set text(font:main-font,size:z,top-edge:z,bottom-edge:0pt,lang:"zh")
  set par(first-line-indent:(amount:2em,all:true),leading:g,spacing:g,justify:true)
@@ -57,6 +93,7 @@
   title([#meta.title#if not meta.is_blind and p(f("funding")){footnote(numbering:_=>text("*"),[课题来源：#f("funding")])}],15pt,zh-serif,below:17pt)
   if not meta.is_blind and p(f("funding")){counter(footnote).update(0)}
   if p(f("subtitle")){title(f("subtitle"),12pt,zh-serif,below:12pt)}
+  if a.len()>0{title(a.map(x=>x.name).join("　"),12pt,zh-serif,below:12pt)}
   if p(s("abstract")){
    set text(font:zh-fangsong)
    par([#text(font:zh-sans,weight:"bold",[内容摘要：])#s("abstract")])
@@ -64,10 +101,14 @@
   if meta.keywords_list.len()>0{par([#text(font:zh-sans,weight:"bold",[关键词：])#meta.keywords_list.join("　")])}
   v(13pt)
   s("body")
-  if p(s("appendix")){title([附录],11pt,zh-sans,above:9pt,below:7pt,weight:"bold");s("appendix")}
-  if other-style and slots.bib_entries.len() > 0 {
+  if p(s("appendix")){render-appendix(s("appendix"))}
+  if other-style and slots.at("bibliography", default: none) not in (none, [], [ ]) {
     parbreak()
-    slots.bibliography
+    slots.at("bibliography", default: none)
+  } else if not other-style and slots.at("bib_manual", default: none) not in (none, [], [ ]) {
+    block(width: 100%, above: 6pt, below: 6pt, [
+      本刊采用注释体；文末手录参考文献不单独列出。请将这些文献移入正文对应的脚注或尾注。
+    ])
   }
  }
  if authorsheet{
@@ -78,6 +119,6 @@
    let units=au.affiliation_list.map(y=>y.name).filter(p).dedup()
    par([#strong(au.name)#if units.len()>0{[　#units.join("；")]}])
   }
-  if p(f("details")){for ln in f("details").split("\n"){if p(ln){par(text(ln))}}}
+  if not meta.is_blind and p(f("details")){for ln in f("details").split("\n"){if p(ln){par(text(ln))}}}
  }
 }

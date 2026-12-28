@@ -13,7 +13,11 @@
   let roman=get("chapter_numbering",d:"arabic")=="roman"
   let chapterwise=get("figure_numbering",d:"continuous")=="chapter"
   let ieee=get("figure_format",d:"apa")=="ieee"
-  let full=has(slot("abstract")) or has(slot("body")) or has(slot("bibliography")) or has(slot("appendix")) or has(slot("abbreviations"))
+  let full= (
+    has(slot("abstract")) or has(slot("body")) or has(slot("bibliography")) or has(slot("appendix")) or has(slot("abbreviations"))
+    or has(slot("bib_manual"))
+    or (not meta.is_blind and (has(slot("dedication")) or has(slot("acknowledgements"))))
+  )
   let normal-margin=(left:1.5in,right:1in,top:1in,bottom:1in)
   let single=1.8pt
   let double=15.6pt

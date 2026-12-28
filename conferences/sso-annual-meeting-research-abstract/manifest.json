@@ -1,0 +1,109 @@
+{
+  "id": "sso-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国外科肿瘤学会年会研究摘要",
+    "en": "SSO Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国外科肿瘤学会年会研究摘要，含完整预览与独立投稿正文。",
+    "en": "SSO Annual Meeting Research Abstract for portal preparation and full review."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "vancouver",
+  "reference": {
+    "label": "SSO 2027 Abstract Submission Guidelines",
+    "url": "https://surgonc.org/wp-content/uploads/2026/06/SSO-2027-Abstract-Submission-Guidelines.pdf"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "完整预览保留全部；独立图表PDF自动收集正文及专用栏目的图表。",
+        "en": "Figures and tables PDF automatically collects displays from the body and dedicated slots."
+      },
+      "default": "preview",
+      "setup": true,
+      "options": [
+        "preview",
+        "abstract-body",
+        "artwork"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "abstract-body": {
+          "zh": "投稿正文",
+          "en": "Abstract text"
+        },
+        "artwork": {
+          "zh": "独立图表 PDF",
+          "en": "Figures and tables PDF"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者资历",
+        "en": "Author credentials"
+      },
+      "description": {
+        "zh": "按作者顺序填写，用分号分隔。",
+        "en": "Credentials in author order, separated by semicolons."
+      },
+      "default": ""
+    },
+    "learning_objectives": {
+      "type": "string",
+      "label": {
+        "zh": "学习目标",
+        "en": "Learning objectives"
+      },
+      "description": {
+        "zh": "填写2–3个学习目标，另填至投稿系统。",
+        "en": "Enter 2–3 objectives for the separate portal field."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "body",
+    "ai-disclosure",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "acknowledgements",
+    "funding"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "conflict-of-interest",
+      "competing-interests",
+      "correspondence",
+      "cover-letter",
+      "author-bio"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-GB" page-range-format="expanded">
+ <info><title>Bulgarian Chemical Communications</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bulgarian-chemical-communications-submission/bcc.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bulgarian-chemical-communications-submission/bcc.csl" rel="self"/><link href="https://www.bcc.bas.bg/BCC_Volumes/Volume_58_Number_3_2026/BCC-58-3-2026-411-412-Instructions.pdf" rel="documentation"/><category citation-format="numeric"/><updated>2026-12-28T00:00:00+00:00</updated></info>
+ <macro name="author"><names variable="author"><name initialize-with=". " delimiter=", "/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="editor"><names variable="editor"><name initialize-with=". " delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names></macro>
+ <macro name="pub"><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/></group></macro>
+ <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+ <bibliography second-field-align="flush" entry-spacing="0"><layout suffix="."><text variable="citation-number" suffix=". "/>
+ <choose>
+ <if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=", "><text macro="author"/><text variable="container-title" form="short" font-style="italic"/><text variable="volume" font-weight="bold"/><group delimiter=" "><text variable="page-first"/><text macro="year" prefix="(" suffix=")"/></group></group></if>
+ <else-if type="chapter paper-conference" match="any"><group delimiter=", "><text macro="author"/><text variable="container-title" prefix="in: "/><text macro="editor"/><text variable="volume" prefix="vol. "/><text macro="pub"/><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></group></else-if>
+ <else-if type="thesis"><group delimiter=", "><text macro="author"/><text variable="genre"/><text macro="pub"/><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></group></else-if>
+ <else-if type="patent"><group delimiter=", "><text macro="author"/><group delimiter=" "><text variable="authority"/><text variable="number"/><text macro="year" prefix="(" suffix=")"/></group></group></else-if>
+ <else-if type="webpage" match="any"><text variable="URL"/></else-if>
+ <else><group delimiter=", "><text macro="author"/><text variable="title"/><text macro="pub"/></group></else>
+ </choose></layout></bibliography>
+</style>

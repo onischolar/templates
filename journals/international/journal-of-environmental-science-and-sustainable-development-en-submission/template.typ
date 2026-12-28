@@ -6,10 +6,11 @@
   let s(k)=slots.at(k,default:none)
   let ok(v)=v not in (none,"",[])
   let aa=if meta.is_blind {()}else{meta.authors}
-  let mode=if meta.is_blind{"review"}else{g("output")}
+  let mode=g("output")
+  let named=not meta.is_blind
   let cover=mode!="review"
   let main=mode!="title-page"
-  set document(title:meta.title,author:if cover{aa.map(a=>a.name)}else{()})
+  set document(title:meta.title,author:aa.map(a=>a.name))
   set text(font:latin-serif,lang:"en",size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(justify:true,leading:2pt,spacing:4pt,first-line-indent:0pt)
   let r(v,n:12pt,a:left,above:0pt,below:0pt,keep:false,j:false,lead:2pt)=block(width:100%,above:above,below:below,sticky:keep,{
@@ -19,6 +20,7 @@
   if cover{
     set page(paper:"a4",margin:2cm)
     r(strong(meta.title),a:center,above:8pt,below:12pt,keep:true)
+    if named{
     let ca=g("corresponding_author")
     let unit(u)=if ok(u.at("name_en",default:"")){u.name_en}else{u.name}
     let each=aa.map(a=>a.affiliation_list.map(unit).filter(ok).dedup())
@@ -49,6 +51,7 @@
     for (k,l) in (("contributions",[Author Contribution]),("funding",[Funding]),("ethics",[Ethical Clearance Number]),("consent",[Informed Consent Statement]),("data_availability",[Data Availability Statement]),("conflict",[Conflicts of Interest])){
       if ok(g(k)){r(strong(l),above:8pt,below:4pt,keep:true);r(g(k),j:true)}
     }
+    }
   }
   if main{
     if cover{pagebreak(weak:true)}
@@ -57,8 +60,12 @@
     if cover{counter(par.line).update(0)}
     v(35pt,weak:false)
     r(strong(meta.title),a:center,below:10pt,keep:true)
+    if named and not cover{
+      r(strong(aa.map(a=>a.name).join(", ")),a:center,below:6pt)
+      for u in aa.map(a=>a.affiliation_list.map(x=>if ok(x.at("name_en",default:"")){x.name_en}else{x.name})).flatten().filter(ok).dedup(){r(u,a:center,below:3pt)}
+    }
     if ok(s("abstract")){r(strong[Abstract],below:4pt,keep:true);r(s("abstract"),j:true,below:4pt)}
-    if meta.keywords_list.len()>0{r([*Keywords:* #meta.keywords_list.sorted().join("; ")],below:6pt)}
+    if meta.keywords_list.len()>0{r([*Keywords:* #meta.keywords_list.sorted(key: lower).join("; ")],below:6pt)}
     set heading(numbering:"1.1.")
     show heading:h=>context{
       let t=if h.numbering==none{h.body}else{[#counter(heading).display(h.numbering) #h.body]}

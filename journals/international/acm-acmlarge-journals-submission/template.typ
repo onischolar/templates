@@ -14,8 +14,9 @@
   let body-font=("Linux Libertine O",)+latin-serif
   let head-font=("Linux Biolinum O",)+latin-sans
   let sz=if large{10pt}else{9pt}
-  let lead=if large{2pt}else{2pt}
+  let lead=if large{2pt}else{4.7pt}
   let title=m("title")
+  let submission-id=if blind{m("submission_id")}else{""}
   let running=m("running_title")
   let short-authors=if authors.len()==0{""}else{
     let words=authors.first().at("name",default:"").split(" ").filter(has)
@@ -29,9 +30,9 @@
       if n>1 and (has(title) or has(s("body"))) {
         set text(font:head-font,size:8pt)
         if calc.odd(n) {
-          align(right, [#if has(running){running} #h(1em) #n])
+          align(right, [#if has(submission-id){[Submission ID: #submission-id];h(1em)} #if has(running){running} #h(1em) #n])
         } else {
-          align(left,[#n #h(1em) #short-authors])
+          align(left,[#n #h(1em) #if has(submission-id){[Submission ID: #submission-id]}else{short-authors}])
         }
       }
     },
@@ -41,7 +42,7 @@
     })
   set text(font:body-font,size:sz,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:10pt,all:false),leading:lead,spacing:lead,justify:true)
-  set par.line(numbering:if large{none}else{n=>text(str(n),size:6pt,fill:red)},number-clearance:17pt,numbering-scope:"document")
+  set par.line(numbering:if large or m("line_numbers",default:"auto")=="off"{none}else{n=>text(str(n),size:6pt,fill:red)},number-clearance:17pt,numbering-scope:"document")
   show table:set par.line(numbering:none)
   show footnote.entry:set par.line(numbering:none)
   show figure.caption:set par.line(numbering:none)
@@ -49,6 +50,7 @@
     let xs=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has)
     if xs.len()>0{xs}else if has(a.at("affiliation",default:"")){(a.affiliation,)}else{()}
   }
+  if has(submission-id) {block(width:100%,below:6pt,text(size:8pt,[Submission ID: #submission-id]))}
   if has(title) {
     block(width:100%,below:12pt,text(font:head-font,size:if large{14.4pt}else{12pt},weight:"bold",title))
   }
@@ -89,9 +91,9 @@
   }
   show footnote.entry:set text(size:8pt)
   set heading(numbering:"1.1")
-  show heading:set text(font:head-font,weight:"bold",size:if large{11pt}else{10.5pt})
+  show heading:set text(font:head-font,weight:"bold",size:if large{11pt}else{9pt})
   show heading.where(level:1).or(heading.where(level:2)):set par(first-line-indent:0pt,justify:false,leading:2pt)
-  show heading.where(level:1).or(heading.where(level:2)):set block(above:9pt,below:4pt,sticky:true)
+  show heading.where(level:1).or(heading.where(level:2)):set block(above:if large{9pt}else{10pt},below:if large{4pt}else{5pt},sticky:true)
   show heading.where(level:3):it=>context emph[#if it.numbering!=none {counter(heading).display(it.numbering)} #it.body. ]
   show heading.where(level:4):set heading(numbering:none)
   show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set heading(numbering:none)
@@ -99,7 +101,8 @@
   show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):it=>emph[#it.body. ]
   set figure(gap:7pt)
   set figure.caption(separator:[. ])
-  show figure.caption:set text(size:9pt)
+  show figure.caption:set text(size:if large{9pt}else{8pt})
+  show figure.where(kind:image):set figure(supplement:[Fig.]) if not large
   show figure.caption:set par(first-line-indent:0pt,leading:2pt,justify:false)
   show figure.caption:set align(center)
   show figure:set block(above:9pt,below:9pt)
@@ -107,13 +110,16 @@
   if has(s("body")){oni-run-in-headings(s("body"),levels:(3,4,5,6,7,8,9))}
   if not blind and has(s("author-contributions")){heading(numbering:none,[Author Contributions]);s("author-contributions")}
   if not blind and has(s("acknowledgements")){heading(numbering:none,[Acknowledgments]);s("acknowledgements")}
+  if has(s("ai-use")){heading(numbering:none,[AI Use Disclosure]);s("ai-use")}
   if has(s("bibliography")){
     heading(numbering:none,[References])
-    render-bib(s("bibliography"),size:8pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt)
+    render-bib(s("bibliography"),size:8pt,leading:if large{2pt}else{4.45pt},entry-spacing:if large{2pt}else{4.45pt},hanging-indent:14pt)
+  }else if has(s("bib_manual")){
+    heading(numbering:none,[References]);s("bib_manual")
   }
   if has(s("appendix")){
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1",supplement:[Appendix])
     oni-run-in-headings(s("appendix"),levels:(3,4,5,6,7,8,9))
   }
 }

@@ -14,7 +14,7 @@
   let degree=m("degree",d:"Doctor of Philosophy (PhD)")
   let sans=m("font_kind",d:"serif")=="sans"
   let fs=if m("font_size",d:"12")=="11" {11pt} else {12pt}
-  let lead=fs
+  let lead=fs*1.3
   let gap=lead+4pt
   let flip()=pagebreak(weak:true)
   set document(title:if has(m("title")) {m("title")} else {"Keele University Research Degree Thesis"},author:names)

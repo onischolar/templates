@@ -79,10 +79,10 @@
   }
   let prefix(it)=if it.numbering!=none{context numbering(it.numbering,..counter(heading).at(it.location()))}else{[]}
   let alternate=state("just-alternative-titles",())
-  let sec(t,n:16pt,shown:true,english:none,source:none)={
+  let sec(t,n:16pt,shown:true,english:none,source:none,num-style:none)={
     if shown and english!=none{alternate.update(x=>x+((t,english),))}
-    show heading:h=>block(width:100%,sticky:true,above:0pt,below:23pt,cen(h.body,n:n,font:hei,w:"bold"))
-    keep-label(source,heading(t,numbering:none,outlined:shown))
+    show heading:h=>block(width:100%,sticky:true,above:0pt,below:23pt,cen(if h.numbering==none{h.body}else{context [#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]},n:n,font:hei,w:"bold"))
+    keep-label(source,heading(t,numbering:num-style,outlined:shown))
   }
   let marker(m)=query(m).first().location().page()
   let hdr(m)=context{
@@ -242,15 +242,19 @@
     for e in ix{
       if root(e){
         count+=1;br();[#metadata(none)<just-appendix>]
-        let a=[Appendix #count #lookup("title_translations","A"+str(count),e.body)]
-        sec([附录 #count　#e.body],english:a,source:e)
-      }else{e}
+        let a=[Appendix #numbering("A",count) #lookup("title_translations","A"+str(count),e.body)]
+        counter(heading).update(count - 1)
+        counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+        sec(e.body,english:a,source:e,num-style:n=>[附录 #numbering("A",n)])
+        counter(heading).update((count,0))
+      }else{set heading(numbering:"A.1");show figure.where(kind:image):set figure(numbering:n=>numbering("A.1",calc.max(count,1),n));show figure.where(kind:table):set figure(numbering:n=>numbering("A.1",calc.max(count,1),n));set math.equation(numbering:n=>[(#numbering("A.1",calc.max(count,1),n))]);e}
     }
   }
   if blind and s("publications-blind")!=[]{br();sec([攻读学位期间发表的学术论文]);s("publications-blind")}
   if not blind and s("publications")!=[]{br();sec([攻读学位期间发表的学术论文]);s("publications")}
   if not blind and s("acknowledgements")!=[]{br();sec([致谢]);s("acknowledgements")}
   if s("index")!=[]{br();sec([索引]);s("index")}
+  if not blind and g("equivalent")!=true and s("biography")!=[]{block(width:100%,above:6pt,below:6pt,[个人简历仅在同等学力学位论文版式中输出；适用时请选择同等学力。])}
   if not blind and g("equivalent")==true and s("biography")!=[]{br();sec([个人简历]);s("biography")}
   if not blind and g("spine")==true{bare({align(center,rotate(90deg,origin:center,[
     #rp(title,n:14pt) #h(2em) #rp(person,n:14pt) #h(2em) #rp(school,n:14pt)

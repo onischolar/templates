@@ -1,0 +1,84 @@
+{
+  "id": "npj-series-research-submission",
+  "name": {
+    "zh": "npj 系列研究论文投稿稿",
+    "en": "npj Series Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于已核对的 npj 系列期刊研究论文投稿，含独立补充材料和投稿信。",
+    "en": "Research manuscripts for participating npj Series journals, with separate supplementary information and cover letter exports."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "npj Computational Materials — Submission guidelines and Article content type",
+    "url": "https://www.nature.com/npjcompumats/for-authors-and-referees/submission-guidelines"
+  },
+  "citationStyle": "nature",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Use Main manuscript for submission and export the supplementary information as a separate file.",
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete draft"
+        },
+        "main": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary Information"
+        },
+        "cover": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "cover-letter",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "slotOrder": [
+    "present-addresses",
+    "abstract",
+    "body",
+    "methods",
+    "code-availability",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "supplementary-information",
+    "cover-letter"
+  ]
+}

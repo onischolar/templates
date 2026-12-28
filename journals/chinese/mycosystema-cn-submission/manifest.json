@@ -104,7 +104,7 @@
         "zh": "通信作者",
         "en": "Corresponding author"
       },
-      "description": "填写通信作者姓名及实际邮箱。"
+      "description": "填写通信作者姓名及邮箱。"
     },
     "cofirst": {
       "type": "string",
@@ -120,7 +120,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "填写每位作者的实际贡献。"
+      "description": "填写每位作者的贡献。"
     },
     "conflict": {
       "type": "string",
@@ -128,7 +128,7 @@
         "zh": "利益冲突声明",
         "en": "Conflict of interest"
       },
-      "description": "按实际情况说明利益冲突，不自动生成。"
+      "description": "说明利益冲突，不自动生成。"
     },
     "received": {
       "type": "string",
@@ -145,6 +145,18 @@
         "en": "Accepted date"
       },
       "description": "编辑部确认的日期，例如2026-09-25。"
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
     }
   },
   "review": {
@@ -156,7 +168,8 @@
       "orcid",
       "correspondence",
       "cofirst",
-      "author_contribution"
+      "author_contribution",
+      "conflict"
     ],
     "privateSlots": [
       "acknowledgements"

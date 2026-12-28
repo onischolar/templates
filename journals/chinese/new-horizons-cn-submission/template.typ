@@ -1,6 +1,42 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
@@ -130,7 +166,7 @@
     show footnote:note-render
     show table.cell:c=>if has-note(c.body){endnoted(c.body)}else{c}
     if has(s("body")){endnoted(s("body"))}
-    if has(s("appendix")){heading(numbering: none)[附录]; endnoted(s("appendix"))}
+    if has(s("appendix")){render-appendix(endnoted(s("appendix")))}
     if not meta.is_blind and has(s("acknowledgements")){field([致谢：],endnoted(s("acknowledgements")))}
   }
   if named { field([利益冲突：], g("conflict")); field([作者贡献：], g("contributions")) }
@@ -150,9 +186,20 @@
 
   line-row(g("title_en"),fs:14pt,font:latin-serif,en:true,weight:"bold",edge:center,gap:8pt)
   english-abstract
-  if g("submission_part")=="with-references" and has(s("bib_manual")){
+  if (meta.at("submission_part",default:"auto")=="with-references" or (meta.at("submission_part",default:"auto")=="auto" and has(s("bib_manual")))) and (has(s("bib_manual")) or has(s("bibliography"))){
     pagebreak(weak:true)
     line-row([文献资料页],fs:14pt,font:zh-strong,weight:"bold",edge:center)
-    render-bib(s("bib_manual"),size:12pt,leading:8pt,entry-spacing:8pt,hanging-indent:2em)
+    let references=if has(s("bibliography")){s("bibliography")}else{s("bib_manual")}
+    render-bib(references,size:12pt,leading:8pt,entry-spacing:8pt,hanging-indent:2em)
+  }
+  if meta.at("submission_part", default: "auto") in ("submission",) and slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) {
+    let lang = meta.at("lang", default: "zh-CN")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "手錄文獻資料未列入此匯出稿，請在匯出選項中選擇「附文獻资料」查看。" }
+      else if code == "zh" { "手录文献资料不包含在本导出件中，请在导出选项中选择“附文献资料”查看。" }
+      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « With reference notes » dans les options d’export." }
+      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「With reference notes」を選択してください。" }
+      else { "The reference records are not included in this export. Select “With reference notes” in the export options to review them." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
   }
 }

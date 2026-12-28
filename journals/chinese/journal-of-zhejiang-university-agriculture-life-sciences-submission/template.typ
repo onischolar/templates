@@ -35,7 +35,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:(left:25mm,right:30mm,top:25mm,bottom:25mm),numbering:"1",number-align:center+bottom)
   set text(font:if en{latin-serif}else{zh-serif},lang:if en{"en"}else{"zh"},size:12pt,top-edge:12pt,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
   set footnote.entry(separator:line(length:32%,stroke:.5pt),clearance:6pt,gap:3pt,indent:0pt)
   show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
@@ -99,9 +99,37 @@
   set math.equation(numbering:"(1)")
   slot("body")
   if not meta.is_blind and has(slot("acknowledgements")){heading(numbering:none)[#if en{[Acknowledgements]}else{[致谢]}];slot("acknowledgements")}
-  if has(slot("appendix")){heading(numbering:none)[#if en{[Appendix]}else{[附录]}];slot("appendix")}
+  if has(slot("appendix")){
+    let app-label = if en { [Appendix] } else { [附录] }
+    let app = slot("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+  }
   if has(slot("bib_manual")) or has(slot("bibliography")){
     heading(numbering:none)[#if en{[References]}else{[参考文献]}]
-    render-bib(slot("bibliography"),size:10.5pt,leading:5.25pt)
+    render-bib(slot("bibliography"),size:10.5pt,leading:7.6pt)
   }
 }

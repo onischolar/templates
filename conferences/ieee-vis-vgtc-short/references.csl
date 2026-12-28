@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>IEEE VGTC Conference (alphabetical numeric, DOI)</title>
+    <id>https://onischolar.com/styles/vgtc-conference-doi</id>
+    <link href="https://onischolar.com/styles/vgtc-conference-doi" rel="self"/>
+    <link href="https://tc.computer.org/vgtc/publications/conference/" rel="documentation"/>
+    <author><name>OniScholar</name></author>
+    <category citation-format="numeric"/>
+    <updated>2026-12-27T00:00:00+00:00</updated>
+    <rights license="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0; original CSL implementation of official VGTC bibliography guidance and example output.</rights>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="contextual" delimiter-precedes-et-al="never"/>
+      <substitute>
+        <names variable="editor"><name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="contextual"/><label form="short" prefix=", "/></names>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="editors">
+    <names variable="editor"><name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="contextual"/><label form="short" prefix=", "/></names>
+  </macro>
+  <macro name="date">
+    <date variable="issued" delimiter=" ">
+      <date-part name="month" form="short"/><date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/><text macro="date"/></group>
+  </macro>
+  <macro name="volume">
+    <group delimiter=":">
+      <group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group>
+      <text variable="page"/>
+    </group>
+  </macro>
+  <macro name="doi">
+    <choose>
+      <if variable="DOI"><text variable="DOI" prefix="doi: "/></if>
+      <else-if variable="URL"><text variable="URL"/></else-if>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", "><text variable="citation-number"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></layout>
+  </citation>
+  <bibliography entry-spacing="0" second-field-align="flush">
+    <sort><key variable="author"/><key variable="issued"/><key variable="title"/></sort>
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=". ">
+        <text macro="author"/>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
+            <group delimiter=". ">
+              <text variable="title"/>
+              <group delimiter=", ">
+                <text variable="container-title" font-style="italic"/>
+                <text macro="volume"/>
+                <text macro="date"/>
+              </group>
+            </group>
+          </if>
+          <else-if type="paper-conference chapter" match="any">
+            <group delimiter=". ">
+              <text variable="title"/>
+              <group prefix="In " delimiter=", ">
+                <text macro="editors"/>
+                <text variable="container-title" font-style="italic"/>
+                <choose>
+                  <if variable="number"><text variable="number" prefix="art. no. "/><group delimiter=" "><text variable="number-of-pages"/><label variable="page" form="short" plural="always"/></group></if>
+                  <else><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></else>
+                </choose>
+              </group>
+              <text macro="publisher"/>
+            </group>
+          </else-if>
+          <else-if type="book">
+            <group delimiter=". "><text variable="title" font-style="italic"/><text macro="publisher"/></group>
+          </else-if>
+          <else-if type="thesis">
+            <group delimiter=". "><text variable="title"/><group delimiter=", "><text variable="genre"/><text variable="publisher"/><text variable="publisher-place"/><text macro="date"/></group></group>
+          </else-if>
+          <else>
+            <group delimiter=", "><text variable="title"/><text variable="publisher"/><text macro="date"/></group>
+          </else>
+        </choose>
+        <text macro="doi"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

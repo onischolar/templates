@@ -1,0 +1,101 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "id": "antiquity-submission",
+  "name": {
+    "zh": "《古物》投稿稿",
+    "en": "Antiquity Manuscript"
+  },
+  "description": {
+    "zh": "适用于《古物》研究论文投稿及相应独立文件。",
+    "en": "For research manuscripts and accompanying files for Antiquity."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/antiquity-submission/style.csl",
+  "reference": {
+    "label": "Antiquity Submission Guidelines, November 2026",
+    "url": "https://www.antiquity.ac.uk/sites/default/files/2026-12/Antiquity%20submission%20guidelines%20Nov%202026.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        }
+      },
+      "description": "Choose the submission file or review copy. Enter funding and competing interests in their slots, including none if applicable.",
+      "setup": true
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "zh": "图表序号",
+        "en": "Display index"
+      },
+      "description": "0 exports all; a positive number selects one figure or table.",
+      "default": 0,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "supplement",
+    "figures",
+    "tables",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ai-declaration",
+      "data-availability"
+    ]
+  }
+}

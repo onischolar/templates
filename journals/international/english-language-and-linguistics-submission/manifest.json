@@ -1,0 +1,106 @@
+{
+  "id": "english-language-and-linguistics-submission",
+  "name": {
+    "zh": "《英语语言与语言学》投稿稿",
+    "en": "English Language & Linguistics Manuscript"
+  },
+  "description": {
+    "zh": "《英语语言与语言学》研究论文投稿、独立题页和补充材料。",
+    "en": "Research manuscripts, an accompanying title page, and supplementary material for English Language & Linguistics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/english-language-and-linguistics-submission/style.csl",
+  "reference": {
+    "label": "English Language & Linguistics Author Guidelines",
+    "url": "https://www.cambridge.org/core/journals/english-language-and-linguistics/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select the anonymous main manuscript, named title page, complete review copy, or supplement. Use the review switch.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Select none only when the authors have declared no competing interests. Otherwise provide the declaration.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "ethics",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "ethics",
+      "conflicts",
+      "data-availability"
+    ]
+  }
+}

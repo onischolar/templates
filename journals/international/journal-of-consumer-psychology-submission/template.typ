@@ -1,13 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let locale-notice(en,zh,tw)=if meta.at("lang",default:"en") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.at("lang_code",default:"en")=="zh"{zh}else{en}
   show: oni-academic-defaults
   let g(k,d:"") = meta.at(k,default:d)
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover")
+  let named = not meta.is_blind and mode in ("title","review-copy","data-sheet","vitae","cover","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -38,8 +39,8 @@
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set text(hyphenate:false)
   set heading(numbering:none)
-  show heading: set par(first-line-indent:0pt, justify:false,leading:10pt)
-  show heading: set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:1).or(heading.where(level:2).or(heading.where(level:6))): set par(first-line-indent:0pt, justify:false,leading:10pt)
+  show heading.where(level:1).or(heading.where(level:2).or(heading.where(level:6))): set block(width:100%,above:24pt,below:15.6pt,sticky:true)
   show heading: set text(size:12pt,weight:"bold")
   show heading.where(level:1): set align(center)
   show heading.where(level:2): set align(left)
@@ -99,9 +100,6 @@
   let private() = {
     section("Acknowledgments","acknowledgements")
     section("Author contributions","author-contributions")
-    if false and (available("ethics") or available("consent-participate") or available("consent-publication") or available("conflicts") or available("funding") or available("data-availability")) {
-      heading(numbering:none)[Statements and Declarations]
-    }
     section("Ethical considerations","ethics")
     section("Consent to participate","consent-participate")
     section("Consent for publication","consent-publication")
@@ -127,15 +125,15 @@
       [#metadata((index:i,body:it.body))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
     }
   }
-  let endnotes() = context {
+  let endnotes(include-manual:true) = context {
     let entries = query(<submission-endnote>).map(e => e.value)
-    if entries.len()>0 or available("notes") {
-      pagebreak(weak:true)
+    if entries.len()>0 or (include-manual and available("notes")) {
+      if include-manual {pagebreak(weak:true)}
       heading(numbering:none)[Endnotes]
       for e in entries {
         block(width:100%,[#metadata(none)#label("submission-endnote-"+str(e.index))#super(str(e.index)) #e.body])
       }
-      if available("notes") {s("notes")}
+      if include-manual and available("notes") {s("notes")}
     }
   }
 
@@ -215,8 +213,8 @@
         set figure(numbering:n=>numbering("A.1",i+1,n))
         set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
         set heading(supplement:[Appendix],numbering:(..nums)=>if nums.pos().len()==1{letter}else{letter+"."+nums.pos().slice(1).map(str).join(".")})
-        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if has(h.body){[. #h.body]}]))
-        if cuts.len()==0 {heading(level:1,[])}
+        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if has(h.body) and h.body!=[Appendix]{[. #h.body]}]))
+        if cuts.len()==0 {heading(level:1,[Appendix])}
         pieces.slice(start,end).join()
       }
     }
@@ -247,5 +245,14 @@
       section("Methodological Detail Appendix","methodological-detail")
     }
     if mode=="review-copy" {section("Supplementary material","supplement");section("Highlights","highlights")}
+  }
+  if mode not in ("manuscript","review-copy") {endnotes(include-manual:false)}
+  if mode=="supplement" and (available("supplement")){refs()}
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice(locale-notice("Supplementary material: Submit this separately. Select “Supplementary material” under Export file to create it.","补充材料需另交。请在“导出文件”中选择“独立补材”生成文件。","補充材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。"))}
   }
 }

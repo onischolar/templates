@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      show math.equation.where(block: true): set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   set footnote(numbering: page-footnotes("①"))
   let exists(v) = v not in (none, "", [], [ ])
@@ -120,15 +156,19 @@
   show math.equation.where(block: true): set block(above: 6pt, below: 6pt)
   docpart("body")
   if exists(docpart("appendix")) {
-    heading(numbering: none)[附录]
-    docpart("appendix")
+    render-appendix(docpart("appendix"))
+  }
+  let back-heading(title)={
+    show heading.where(level:1):set text(size:10.5pt)
+    show heading.where(level:1):set pad(left:2em)
+    heading(numbering:none,level:1,title)
   }
   if not meta.is_blind and exists(docpart("acknowledgements")) {
-    heading(numbering: none, level: 2)[致谢]
+    back-heading([致谢])
     docpart("acknowledgements")
   }
   if exists(docpart("bibliography")) {
-    heading(numbering: none, level: 2)[参考文献：]
+    back-heading([参考文献：])
     set par(justify: false)
     render-bib(docpart("bibliography"), size: 9pt, leading: 5pt, entry-spacing: 5pt)
   }

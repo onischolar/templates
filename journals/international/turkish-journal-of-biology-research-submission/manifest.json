@@ -1,0 +1,109 @@
+{
+  "id": "turkish-journal-of-biology-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《土耳其生物学杂志》研究论文投稿",
+    "en": "Turkish Journal of Biology Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Turkish Journal of Biology 结构式摘要研究论文投稿，支持独立题名页。",
+    "en": "Structured abstract research manuscripts and separate title-page export for Turkish Journal of Biology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/turkish-journal-of-biology-research-submission/references.csl",
+  "reference": {
+    "label": "Information for Authors and Manuscript Template",
+    "url": "https://journals.tubitak.gov.tr/biology/styleguide.html"
+  },
+  "params": {
+    "author_surnames": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓氏",
+        "en": "Author surnames"
+      },
+      "description": "Family names in author order, separated by semicolons."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Restart line numbers on each page, as required for submission.",
+      "default": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the main manuscript, title page, or complete checking copy. Privacy is controlled by the anonymous switch.",
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "正文",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "preprint",
+    "ai-disclosure",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "appendix",
+    "ethics",
+    "ethics-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "author_surnames"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "preprint",
+      "data-availability",
+      "competing-interests",
+      "consent",
+      "ethics"
+    ]
+  }
+}

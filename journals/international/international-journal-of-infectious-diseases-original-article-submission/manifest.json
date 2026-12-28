@@ -1,0 +1,134 @@
+{
+  "id": "international-journal-of-infectious-diseases-original-article-submission",
+  "name": {
+    "zh": "国际传染病杂志原创论文投稿",
+    "en": "International Journal of Infectious Diseases Original Article Submission"
+  },
+  "description": {
+    "zh": "国际传染病研究原创论文，12点双倍行距、结构摘要、关键词、方括号引文和独立亮点、图表、补材。",
+    "en": "Original research for International Journal of Infectious Diseases: double-spaced 12-point text, structured abstract, numbered references and separate highlights, tables, figures and supplements."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-infectious-diseases-original-article-submission/citation.csl",
+  "reference": {
+    "label": "International Journal of Infectious Diseases Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/international-journal-of-infectious-diseases/publish/guide-for-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "按投稿须知分件导出；补材独立编号时另建仅含补材和文献的稿件。",
+        "en": "Export submission parts separately. Create a new supplement manuscript if supplemental references require independent numbering."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "highlights-file",
+        "graphical-abstract-file",
+        "legend-file"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights-file": {
+          "zh": "独立亮点",
+          "en": "Highlights file"
+        },
+        "graphical-abstract-file": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "legend-file": {
+          "zh": "独立图注",
+          "en": "Figure captions file"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "highlights",
+    "graphical-abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ethics",
+    "data-availability",
+    "author-contributions",
+    "ai-disclosure",
+    "correspondence",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-references"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests"
+    ]
+  }
+}

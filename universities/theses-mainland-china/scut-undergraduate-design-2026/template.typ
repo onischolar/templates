@@ -61,7 +61,7 @@
   })
   if not review and g("declaration")!="" {
     set page(paper:"a3",flipped:true)
-    oni-embed-pdf-pages(g("declaration"),pages:g("declaration_pages",default:(1,)))
+    oni-embed-pdf-pages(g("declaration"),pages:range(1, calc.max(1, calc.floor(g("declaration_pages", default: 1))) + 1))
   } else {
     statement([学位论文原创性声明],{
       [本人郑重声明：所呈交的论文是本人在导师的指导下独立进行研究所取得的研究成果。除了文中特别加以标注引用的内容外，本论文不包含任何其他个人或集体已经发表或撰写的成果作品。对本文的研究做出重要贡献的个人和集体，均已在文中以明确方式标明。本人完全意识到本声明的法律后果由本人承担。]
@@ -207,12 +207,12 @@
     let items=if doc.func()==[].func(){doc.children}else{(doc,)}
     let lvl1(x)=x.func()==heading and x.depth==1 and x.at("outlined",default:true)
     let put(run,i) = {
-      let f(n)=numbering("1-1",i,n)
+      let f(n)=numbering(if app{"A-1"}else{"1-1"},i,n)
       set heading(numbering:(..a)=>{
         let suffix=a.pos().slice(1)
         if humanity and suffix.len()==1 { [（#numbering("一",suffix.last())）] }
         else if humanity and suffix.len()>1 { [#suffix.last()、] }
-        else { numbering("1.1",i,..suffix) }
+        else { numbering(if app{"A.1"}else{"1.1"},i,..suffix) }
       })
       show figure.where(kind:image):set figure(numbering:f,supplement:[图])
       show figure.where(kind:table):set figure(numbering:f,supplement:[表])
@@ -228,14 +228,14 @@
       }
     }
     let run=();let i=0
-    if not items.any(lvl1) and app { i=1;counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);tick([附录 1]);heading(numbering:none,[附录 1]);counter(heading).update((1,0)) }
+    if not items.any(lvl1) and app { i=1;counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);tick([附录 A]);heading(numbering:none,[附录 A]);counter(heading).update((1,0)) }
     for x in items {
       if lvl1(x) {
         put(run,calc.max(1,i));run=()
         let concluding=not app and plain(x.body)=="结论"
         if not concluding {i+=1}
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
-        body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[],source:x)
+        if app{pagebreak(weak:true);tick([附录 #numbering("A",i)　#x.body]);v(9pt);counter(heading).update(i - 1);{let h=heading(x.body,numbering:k=>[附录 #numbering("A",k)],supplement:[节]);let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]}}}else{body-section(if concluding {x.body} else if app {[附录 #numbering("A",i)　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[],source:x)}
         if not concluding {counter(heading).update((i,0))}
       } else {run.push(x)}
     }

@@ -1,0 +1,130 @@
+{
+  "id": "university-of-wisconsin-whitewater-doctoral-dissertation",
+  "name": {
+    "zh": "威斯康星大学怀特沃特分校博士论文",
+    "en": "University of Wisconsin-Whitewater Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于威斯康星大学怀特沃特分校博士学位论文。OniScholar 社区模板。",
+    "en": "Doctoral dissertations at the University of Wisconsin-Whitewater. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Dissertation Guidelines (2020, current Graduate School policy page)",
+    "url": "https://www.uww.edu/documents/colleges/graduate-studies/DissertationGuidelines.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names and departments, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the optional copyright notice.",
+      "setup": false,
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短标题",
+        "en": "Running title"
+      },
+      "description": "Short title no more than 50 characters, including spaces.",
+      "setup": false,
+      "default": ""
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "description": "Choose an APA 7 font and matching size.",
+      "setup": false,
+      "default": "tnr",
+      "options": [
+        "tnr",
+        "calibri",
+        "arial",
+        "lucida",
+        "georgia"
+      ],
+      "optionLabels": {
+        "tnr": {
+          "zh": "Times New Roman 12",
+          "en": "Times New Roman 12"
+        },
+        "calibri": {
+          "zh": "Calibri 11",
+          "en": "Calibri 11"
+        },
+        "arial": {
+          "zh": "Arial 11",
+          "en": "Arial 11"
+        },
+        "lucida": {
+          "zh": "Lucida Sans Unicode 10",
+          "en": "Lucida Sans Unicode 10"
+        },
+        "georgia": {
+          "zh": "Georgia 11",
+          "en": "Georgia 11"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "requires": "0.18.4"
+}

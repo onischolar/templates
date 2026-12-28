@@ -41,4 +41,18 @@
     }
     section([ACKNOWLEDGEMENTS],s("acknowledgements"))
   }
+  if (m("document_part",d:"description")!="capability" or m("scheme",d:"dp27")!="dp27") and ("capability",).any(k=>slots.at(k,default:none) not in (none, "", [], [ ], ())) {
+    let lang=meta.at("lang",default:"en")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant") { "能力陳述屬於Discovery Projects DP27的C2，請切換對應型別與C2能力／支援信匯出。" }
+      else if meta.at("lang_code",default:"en")=="zh" { "能力陈述属于Discovery Projects DP27的C2，请切换对应类型与C2能力／支持信导出。" }
+      else { "The capability statement belongs to Discovery Projects DP27 / C2 Capability. Select these options to export it." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (not meta.at("is_blind",default:false) and (m("document_part",d:"description")!="capability" or m("scheme",d:"dp27")!="de27")) and ("support-letter",).any(k=>slots.at(k,default:none) not in (none, "", [], [ ], ())) {
+    let lang=meta.at("lang",default:"en")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant") { "機構支援信屬於DECRA DE27的C2，請切換對應型別和C2能力／支援信匯出。" }
+      else if meta.at("lang_code",default:"en")=="zh" { "机构支持信属于DECRA DE27的C2，请切换对应类型和C2能力／支持信导出。" }
+      else { "The support letter belongs to DECRA DE27 / C2 Support letter. Select these options to export it." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

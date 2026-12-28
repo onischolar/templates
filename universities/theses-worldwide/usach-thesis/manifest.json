@@ -1,0 +1,204 @@
+{
+  "id": "usach-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Universidad de Santiago de Chile Thesis",
+    "zh": "智利圣地亚哥大学学位论文"
+  },
+  "description": {
+    "en": "Undergraduate, master's and doctoral theses at Universidad de Santiago de Chile. A community template by OniScholar.",
+    "zh": "适用于智利圣地亚哥大学本科、硕士及博士学位论文。OniScholar 社区模板。"
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "USACH Manual para la Normalización de Tesis, 2014",
+    "url": "https://guiaweb.usach.cl/sites/default/files/manual_tesis_versin_final_2014.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "en": "Grado",
+        "zh": "学位类型"
+      },
+      "setup": true,
+      "default": "master",
+      "options": [
+        "undergrad",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "undergrad": {
+          "en": "Pregrado",
+          "zh": "本科"
+        },
+        "master": {
+          "en": "Magíster",
+          "zh": "硕士"
+        },
+        "doctor": {
+          "en": "Doctorado",
+          "zh": "博士"
+        }
+      }
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "en": "Facultad",
+        "zh": "学院"
+      },
+      "setup": true
+    },
+    "academic_unit": {
+      "type": "string",
+      "label": {
+        "en": "Unidad académica",
+        "zh": "学术单位"
+      },
+      "setup": true,
+      "description": {
+        "en": "Nombre completo del departamento o escuela.",
+        "zh": "系或学校的完整名称。"
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "en": "Título o grado",
+        "zh": "学位名称"
+      },
+      "setup": true,
+      "description": {
+        "en": "Denominación exacta del título o grado.",
+        "zh": "校方登记的学位名称。"
+      }
+    },
+    "protocol": {
+      "type": "string",
+      "label": {
+        "en": "Protocolo de titulación",
+        "zh": "学位申请语"
+      },
+      "description": {
+        "en": "Texto del protocolo aprobado por la unidad académica.",
+        "zh": "学院确定的学位申请语。"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtítulo",
+        "zh": "副标题"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "en": "Profesor guía",
+        "zh": "导师"
+      },
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "en": "Ciudad",
+        "zh": "城市"
+      },
+      "default": "Santiago",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "en": "Año",
+        "zh": "年份"
+      },
+      "setup": true
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "en": "Derechos de autor",
+        "zh": "版权许可"
+      },
+      "setup": true,
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "reserved",
+        "by",
+        "by-nc",
+        "by-sa",
+        "by-nd",
+        "by-nc-sa",
+        "by-nc-nd"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Sin seleccionar",
+          "zh": "未选择"
+        },
+        "reserved": {
+          "en": "Todos los derechos reservados",
+          "zh": "保留全部权利"
+        },
+        "by": {
+          "en": "CC BY Chile 3.0",
+          "zh": "CC BY 智利 3.0"
+        },
+        "by-nc": {
+          "en": "CC BY-NC Chile 3.0",
+          "zh": "CC BY-NC 智利 3.0"
+        },
+        "by-sa": {
+          "en": "CC BY-SA Chile 3.0",
+          "zh": "CC BY-SA 智利 3.0"
+        },
+        "by-nd": {
+          "en": "CC BY-ND Chile 3.0",
+          "zh": "CC BY-ND 智利 3.0"
+        },
+        "by-nc-sa": {
+          "en": "CC BY-NC-SA Chile 3.0",
+          "zh": "CC BY-NC-SA 智利 3.0"
+        },
+        "by-nc-nd": {
+          "en": "CC BY-NC-ND Chile 3.0",
+          "zh": "CC BY-NC-ND 智利 3.0"
+        }
+      },
+      "description": {
+        "en": "Seleccione la licencia acordada con su unidad académica.",
+        "zh": "选择与学院协商确认的版权许可。"
+      }
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "glossary",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor"
+    ],
+    "privateSlots": [
+      "approval",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

@@ -37,7 +37,7 @@
   })
   if not blind and g("statement_pdf")!="" {
     set page(paper:"a4",margin:margin)
-    oni-embed-pdf-pages(g("statement_pdf"),pages:g("statement_pages",d:(1,)))
+    oni-embed-pdf-pages(g("statement_pdf"),pages:range(1,calc.max(1,calc.floor(g("statement_pages",d:1)))+1))
   } else {
     side({
       set text(size:12pt,top-edge:.82em,bottom-edge:.18em)

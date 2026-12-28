@@ -48,7 +48,7 @@
         "zh": "基金项目",
         "en": "Funding"
       },
-      "description": "填写实际中文基金名和编号，多个用分号。"
+      "description": "填写中文基金名和编号，多个用分号。"
     },
     "funding_en": {
       "type": "string",
@@ -56,7 +56,7 @@
         "zh": "英文基金项目",
         "en": "Funding in English"
       },
-      "description": "填写实际英文基金名称和编号。"
+      "description": "填写英文基金名称和编号。"
     },
     "ethics": {
       "type": "string",
@@ -64,7 +64,7 @@
         "zh": "伦理声明",
         "en": "Ethics statement"
       },
-      "description": "填写真实伦理审批机构、编号及知情同意情况。"
+      "description": "填写伦理审批机构、编号及知情同意情况。"
     },
     "registration": {
       "type": "string",
@@ -72,7 +72,7 @@
         "zh": "试验注册",
         "en": "Trial registration"
       },
-      "description": "填写实际试验注册平台和编号。"
+      "description": "填写试验注册平台和编号。"
     },
     "conflict": {
       "type": "string",
@@ -96,7 +96,31 @@
         "zh": "数据可用性",
         "en": "Data availability"
       },
-      "description": "填写实际研究数据共享情况。"
+      "description": "填写研究数据共享情况。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflicts of interest"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "slotOrder": [
@@ -115,7 +139,10 @@
       "correspondence_en",
       "funding",
       "funding_en",
-      "contributions"
+      "contributions",
+      "ethics",
+      "conflict",
+      "data_availability"
     ],
     "privateSlots": [
       "acknowledgements"

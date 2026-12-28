@@ -83,4 +83,63 @@
       sec("other-expenses","Other expenses")
     }
   }
+
+  // Filled fields belonging to another official form or attachment remain in the manuscript.
+  let omitted-field-notice(keys, en, zh, tw, ko, ar, private:false) = {
+    if (not private or not meta.is_blind) and keys.any(k => slots.at(k,default:none) not in (none,"",[],[ ],())) {
+      let lang = meta.at("lang", default:"en")
+      let code = meta.at("lang_code", default:"en")
+      let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { "目前匯出稿未包含已填寫的其他欄目。" + tw }
+      else if code == "zh" { "当前导出件不包含已填写的其他栏目。" + zh }
+      else if code == "ko" and ko != en { "현재 내보내기에 다른 양식의 입력 내용이 포함되어 있지 않습니다. " + ko }
+      else if code == "ar" and ar != en { "هذا التصدير لا يتضمن محتوى النموذج الآخر. " + ar }
+      else { "Content entered for another form is not included in this export. " + en }
+      block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,breakable:true,text(notice))
+    }
+  }
+  if part not in ("cv","draft") {
+    omitted-field-notice(
+      (
+      "lead-cv",
+      "employment",
+      "education",
+      "awards",
+      "publications",
+    ),
+      "Choose Lead applicant CV or Combined working draft to review the lead applicant CV.",
+      "请切换“申请人简历”或“合并工作稿”查看。",
+      "請切換“申請人簡歷”或“合併工作稿”查看。",
+      "Choose Lead applicant CV or Combined working draft to review the lead applicant CV.",
+      "Choose Lead applicant CV or Combined working draft to review the lead applicant CV.",
+      private:true,
+    )
+  }
+  if part not in ("co-cv","draft") {
+    omitted-field-notice(
+      (
+      "co-cv",
+    ),
+      "Choose Co-applicant CV or Combined working draft to review the co-applicant CV.",
+      "请切换“共同申请人简历”或“合并工作稿”查看。",
+      "請切換“共同申請人簡歷”或“合併工作稿”查看。",
+      "Choose Co-applicant CV or Combined working draft to review the co-applicant CV.",
+      "Choose Co-applicant CV or Combined working draft to review the co-applicant CV.",
+      private:true,
+    )
+  }
+  if part != "draft" {
+    omitted-field-notice(
+      (
+      "case-support",
+      "career-benefit",
+      "expenditure",
+      "other-expenses",
+    ),
+      "Choose Combined working draft to review the online application working notes.",
+      "请切换“合并工作稿”查看在线申请工作说明。",
+      "請切換“合併工作稿”查看在線申請工作說明。",
+      "Choose Combined working draft to review the online application working notes.",
+      "Choose Combined working draft to review the online application working notes.",
+    )
+  }
 }

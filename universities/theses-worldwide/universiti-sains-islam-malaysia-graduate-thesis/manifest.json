@@ -1,0 +1,131 @@
+{
+  "id": "universiti-sains-islam-malaysia-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-MY",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/universiti-sains-islam-malaysia-graduate-thesis/usim-author-date.csl",
+  "name": {
+    "zh": "马来西亚伊斯兰科学大学英文学位论文",
+    "en": "Universiti Sains Islam Malaysia English-Language Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于马来西亚伊斯兰科学大学英文学位论文（硕士、博士），含马来文、英文及阿拉伯文摘要。OniScholar 社区模板。",
+    "en": "For English-language master’s and doctoral theses at Universiti Sains Islam Malaysia, with Malay, English and Arabic abstracts. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Guidelines for Thesis Writing & Preparation in English, April 2018",
+    "url": "https://fsu.usim.edu.my/wp-content/uploads/2021/01/GUIDELINES-FOR-THESIS-WRITING-ENGLISH-Apr-2018.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree level.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Full name of the degree, e.g. Sarjana Sains (Master of Science).",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission; e.g. November 2026.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Matriculation number on the author declaration."
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Date signed by the candidate."
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "地址",
+        "en": "Address"
+      },
+      "description": "Candidate address on the author declaration, where required."
+    },
+    "fulfilment": {
+      "type": "string",
+      "label": {
+        "zh": "完成方式",
+        "en": "Fulfilment"
+      },
+      "description": "Select full or partial fulfilment as specified for the degree.",
+      "default": "partial",
+      "setup": true,
+      "options": [
+        "partial",
+        "full"
+      ],
+      "optionLabels": {
+        "partial": {
+          "zh": "部分满足",
+          "en": "Partial fulfilment"
+        },
+        "full": {
+          "zh": "全部满足",
+          "en": "Full fulfilment"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "acknowledgements",
+    "abstract-ms",
+    "abstract",
+    "abstract-en",
+    "abstract-ar",
+    "cases",
+    "statutes",
+    "units",
+    "symbols",
+    "equations",
+    "transliterations",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ]
+}

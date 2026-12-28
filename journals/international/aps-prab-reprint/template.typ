@@ -206,6 +206,10 @@
     let n=parts.filter(p=>p.func()==heading and p.depth==1).len()
     let i=0
     counter(heading).update(0)
+    if n==0{
+      heading(supplement:[Appendix],numbering:none)[Appendix]
+      counter(math.equation).update(0)
+    }
     for p in parts {
       if p.func()==heading and p.depth==1 {
         i+=1

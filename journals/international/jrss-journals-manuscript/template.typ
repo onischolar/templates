@@ -1,6 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   show: oni-academic-defaults
   let s(k) = slots.at(k,default:[])
   let g(k,d:"") = meta.at(k,default:d)
@@ -45,8 +53,8 @@
   show table:set text(size:12pt)
   show table:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   set math.equation(numbering:"(1)")
-  show footnote.entry:set text(size:8pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
+  show footnote.entry:set text(size:12pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:13pt,spacing:13pt)
 
   // 28 lines across the 247 mm text area, pitch approximately 25pt.
   set par(leading:13pt,spacing:13pt,first-line-indent:0pt)
@@ -57,6 +65,7 @@
   show table:set par(leading:7pt,spacing:7pt)
   set enum(numbering:"(a)")
   // Visual alt text is an explicit author-submission requirement, not invented.
+  let meaningful-alt(values,title)=values.filter(a=>a not in (none,"") and a.replace(regex("[[:space:]]+")," ")!=number-text(title).replace(regex("[[:space:]]+")," ")).dedup()
   let alt-of(c) = {
     if c.func()==image {
       let a=c.at("alt",default:none)
@@ -70,8 +79,8 @@
     if p.kind==image {
       p.body
       p.captions
-      let alts=alt-of(p.body)
-      if alts.len()>0{block(above:4pt,align(left,text(size:12pt,[*Alt text:* #alts.join("; ")])))}
+      let alts=meaningful-alt(alt-of(p.body),p.title)
+      block(above:4pt,align(left,text(size:12pt,[*Alt text:* #if alts.len()>0{alts.join("; ")}else{[Please add a description of this figure for readers who cannot see it.]}])))
       if p.note!=none{block(above:4pt,align(left,p.note))}
       p.footnotes
     } else {
@@ -92,7 +101,7 @@
   }
 
   if has(s("abstract")){heading(numbering:none,outlined:false)[Abstract];s("abstract")}
-  if meta.keywords_list.len()>0{block(above:6pt,[*Keywords:* #meta.keywords_list.sorted().join(", ")])}
+  if meta.keywords_list.len()>0{block(above:6pt,[*Keywords:* #meta.keywords_list.sorted(key: lower).join(", ")])}
   slots.body
   if has(s("tables")){sec("tables",[Tables])}
   sec("data-availability",[Data Availability])
@@ -103,6 +112,6 @@
     set heading(numbering:"A.1")
     s("appendix")
   }
-  bib(size:12pt,lead:10pt)
+  bib(size:12pt,lead:13pt)
   sec("supplementary-material",[Supplementary material])
 }

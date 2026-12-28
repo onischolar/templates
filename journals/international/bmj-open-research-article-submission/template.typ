@@ -1,17 +1,31 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots=if meta.is_blind {
+    let out=slots
+    for k in ("patient-public-involvement","ethics","consent-publication","data-availability","competing-interests",) {out.insert(k,slots.at(k+"-blind",default:none))}
+    out
+  } else {
+    let out=slots
+    for k in ("ethics","consent-publication","data-availability") {
+      if out.at(k,default:none) in (none,[],[ ]) {out.insert(k,slots.at(k+"-blind",default:none))}
+    }
+    out
+  }
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
-
   let mode = get("document_mode", default: "review-copy")
   let is-title = false
   let is-main = mode == "manuscript"
   let named = not meta.is_blind
-
   let authors = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en",default:"") != "" { u.name_en } else { u.at("name",default:"") }
   let units(a) = a.at("affiliation_list",default:()).map(affname).filter(x=>x!="").dedup()
@@ -66,7 +80,7 @@
   show figure.where(kind:image): it => context {
     let parts = if is-main { oni-parts(it) } else { none }
     if parts == none {
-      if is-main and it.caption != none { it.caption } else { it }
+      if is-main and it.caption != none { it.caption; oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy (includes figures)” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿（含图）”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿（含圖）」檢視，並另行上傳原圖。") } else { it }
     } else {
       block(width: 100%, above: 8pt, below: 8pt, sticky: parts.body.func() == grid or parts.translated != none or parts.note != none, align(left, {
         if parts.number != none { parts.number }
@@ -83,8 +97,35 @@
       }
       if parts.translated != none { block(width: 100%, above: 0.35em, sticky: parts.note != none, align(left, parts.translated)) }
       if parts.note != none { block(width: 100%, above: 0.35em, align(left, text(size: 0.85em, parts.note))) }
+      oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy (includes figures)” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿（含图）”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿（含圖）」檢視，並另行上傳原圖。")
       parts.footnotes
     }
+  }
+  let paragraphs(c,art:false)=c.at("children",default:(c,)).fold(([],),(out,el)=>if el.func()==parbreak {out+([],)} else if art and ((el.has("child") and el.child.func()==(context none).func()) or el.func() in (figure,table)) {out.slice(0,-1)+(out.last()+el,[],)} else {out.slice(0,-1)+(out.last()+el,)}).filter(c=>c!=[])
+  let references(c)={
+    if c.func()==ref {return (c.target,)}
+    let children=c.at("children",default:())
+    if c.has("body") {children.push(c.body)}
+    if c.has("child") {children.push(c.child)}
+    children.map(references).flatten()
+  }
+  let table-chunk(i,c)={
+    show figure.where(kind:table):f=>[#if f.has("label"){pdf.artifact([#metadata((i,f.label))<table-position>])}#f]
+    c
+    parbreak()
+  }
+  let place-tables(c)=context {
+    let chunks=if has("tables") {paragraphs(slot("tables"),art:true).enumerate().map(((i,c))=>table-chunk(i,c))} else {()}
+    let labels=query(<table-position>).map(m=>m.value)
+    let used=()
+    for paragraph in paragraphs(c) {
+      paragraph
+      parbreak()
+      let next=references(paragraph).map(t=>labels.filter(m=>m.last()==t).map(m=>m.first()).dedup().filter(i=>labels.filter(m=>m.last()==t).map(m=>m.first()).dedup().len()==1)).flatten().dedup().filter(i=>i not in used)
+      for i in next {chunks.at(i)}
+      used+=next
+    }
+    for (i,chunk) in chunks.enumerate().filter(((i,c))=>i not in used) {chunk}
   }
   if not is-main or not false {
     {
@@ -136,26 +177,26 @@
   }
   if meta.keywords_list.len()>0 { [*Keywords:* #meta.keywords_list.join(", ")]; parbreak() }
   part("strengths-limitations","Strengths and limitations of this study")
+  place-tables({
   part("introduction","Introduction")
   part("methods","Methods")
   part("patient-public-involvement","Patient and public involvement")
   part("results","Results")
   if has("body") { slot("body"); parbreak() }
   part("discussion","Discussion")
+  })
   part("author-contributions","Author contributions",allow:named)
   part("funding","Funding",allow:named)
-  part("competing-interests","Competing interests",allow:named)
+  part("competing-interests","Competing interests")
   part("ethics","Ethics approval and consent to participate")
   part("consent-publication","Consent for publication")
   part("data-availability","Availability of data and materials")
   part("acknowledgements","Acknowledgments",allow:named)
   if has("bibliography") {
-
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
   }
   part("figure-legends","Figure legends")
-  part("tables","Tables")
   part("figures","Figures")
   part("appendix","Supplementary material")
   }

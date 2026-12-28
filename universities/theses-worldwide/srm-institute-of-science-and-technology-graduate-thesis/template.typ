@@ -29,7 +29,7 @@
   set document(title:if filled(title){title}else{[PhD Thesis]},author:if filled(candidate){(candidate,)}else{()})
   set page(paper:"a4",margin:(top:27mm,bottom:27mm,left:37mm,right:23mm),header-ascent:34pt,numbering:none,header:none,footer:none)
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:12pt,bottom-edge:0pt,hyphenate:false)
-  set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:true)
+  set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:true)
   let centered(body,size:12pt,bold:false)=align(center,text(size:size,weight:if bold{"bold"}else{"regular"},body))
   {
     set par(first-line-indent:0pt,leading:7pt,spacing:7pt,justify:false)
@@ -170,7 +170,7 @@
     counter(page).update(1)
   }
   set page(numbering:if have{"1"}else{none},header:if have{folio("1")}else{none})
-  set par(first-line-indent:20mm,justify:true,leading:6pt,spacing:24pt)
+  set par(first-line-indent:20mm,justify:true,leading:8.7pt,spacing:24pt)
   show quote.where(block:true):set block(inset:(left:15mm,right:15mm))
   show quote.where(block:true):set par(leading:0pt,spacing:0pt)
   set figure(numbering:n=>[#counter(heading).get().first().#n],gap:8pt)

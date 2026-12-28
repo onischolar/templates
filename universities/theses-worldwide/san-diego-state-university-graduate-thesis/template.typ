@@ -35,7 +35,7 @@
     if p.note!=none{block(above:5pt,align(left,text(size:10pt,p.note)))}
     p.footnotes
   })
-  set document(title:if has(m("title")){m("title")}else{"Thesis"},author:if has(who){(who,)}else{()})
+  set document(title:if has(m("title")){m("title")}else{"Thesis"},author:if has(who){(who,)}else{()},keywords:meta.keywords_list)
   set page(paper:"us-letter",margin:(left:1.25in,right:1in,y:1in),numbering:none,header:none,footer:none,footer-descent:20pt)
   set text(font:family,size:12pt,fill:black,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
   set par(leading:lead,spacing:lead,first-line-indent:(amount:.5in,all:true),justify:false)

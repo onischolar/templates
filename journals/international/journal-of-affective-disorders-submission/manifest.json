@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "journal-of-affective-disorders",
   "reference": {
-    "label": "Journal of Affective Disorders – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "Journal of Affective Disorders – official instructions",
     "url": "https://www.sciencedirect.com/journal/journal-of-affective-disorders/publish/guide-for-authors"
   },
   "params": {
@@ -63,7 +63,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "description": {
+        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
+        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -136,6 +139,11 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding"
     ]
   },
   "requires": "0.18.4"

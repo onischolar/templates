@@ -4,11 +4,11 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let get(k, default: "") = meta.at(k, default: default)
-  let slot(k) = slots.at(k, default: none)
+  let slot(k) = slots.at(if meta.is_blind and k in ("data-availability",) {k+"-blind"} else {k}, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let filled(v) = v not in ("", none, [], [ ])
   let mode = get("document_mode", default: "review-copy")
-  let named = not meta.is_blind and mode != "anonymous-main"
+  let named = not meta.is_blind
   let authors = if named {meta.authors} else {()}
   let affname(u) = if u.at("name_en", default: "") != "" {u.name_en} else {u.at("name", default: "")}
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
@@ -79,8 +79,8 @@
         set figure(numbering:n=>numbering("A.1",i+1,n))
         set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
         set heading(supplement:[Appendix],numbering:(..nums)=>if nums.pos().len()==1{letter}else{letter+"."+nums.pos().slice(1).map(str).join(".")})
-        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if filled(h.body){[. #h.body]}]))
-        if cuts.len()==0 {heading(level:1,[])}
+        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if filled(h.body) and h.body!=[Appendix]{[. #h.body]}]))
+        if cuts.len()==0 {heading(level:1,[Appendix])}
         pieces.slice(start,end).join()
       }
     }
@@ -90,10 +90,20 @@
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
     part("supporting-information", "Supporting information")
     part("appendix", "Appendix")
+    if (has("supporting-information") or has("appendix")) and has("bibliography") {
+      heading(numbering: none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)
+    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
+      heading(numbering: none)[References]
+      slot("bib_manual")
+    }
   } else if mode == "highlights" {
     part("highlights","Highlights")
   } else if mode == "graphical-abstract" {
-    part("graphical-abstract","Graphical abstract")
+    set page(width:13cm,height:auto,margin:0pt,numbering:none)
+    set par.line(numbering:none)
+    show figure:it=>it.body
+    slot("graphical-abstract")
   } else if mode == "environmental-implication" {
     part("environmental-implication","Environmental implication")
   } else if mode == "figures-file" {

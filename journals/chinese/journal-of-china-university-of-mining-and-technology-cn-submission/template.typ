@@ -1,6 +1,5 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta:(:),slots:(:)) = {
   let val(k)=meta.at(k,default:none)
   let part(k)=slots.at(k,default:none)
@@ -176,8 +175,33 @@
     block(sticky:true,below:gap,run([致谢],caption-size,font:zh-sans,weight:"bold"))
     part("acknowledgements")
   }
-  if has(part("appendix")){part("appendix")}
-  if has(part("bibliography")){
+  if has(part("appendix")){{
+      let ap-content=part("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let starts=ap-items.enumerate().filter(pair=>pair.last().func()==heading and pair.last().depth==1).map(pair=>pair.first())
+      let bounds=(0,)+starts.slice(calc.min(1,starts.len()))+(ap-items.len(),)
+      counter(heading).update(0)
+      set heading(numbering:(..ns)=>{
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      },supplement:[附录])
+      if starts.len()==0 {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+      }
+      for index in range(bounds.len()-1) {
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index+1,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        ap-items.slice(bounds.at(index),bounds.at(index+1)).join()
+      }
+    }}
+  if has(part("bibliography")) or has(part("bibliography-en")){
     block(sticky:true,above:gap,below:4pt,run([参考文献：],10.5pt,font:zh-sans,weight:"bold"))
     set text(font:zh-serif+latin-serif,size:caption-size,top-edge:caption-size,bottom-edge:0pt)
     let rows=slots.at("bib_entries",default:())
@@ -200,6 +224,15 @@
         if e.target==none{entry}else{[#entry#label(e.target)]}
       }
     }else{render-bib(part("bibliography"),size:caption-size,leading:4pt,entry-spacing:4pt)}
+    let matched=rows.map(e=>{
+      let key=e.key+" = "
+      let separator=if english.any(v=>v.starts-with(key)){key}else{" "+key}
+      if e.lang!="en" and e.type=="article-journal" and e.key!=""{english.find(v=>v.starts-with(separator) and v.len()>separator.len())}
+    })
+    let unmatched=english.filter(v=>v not in (""," ") and v not in matched)
+    if unmatched.len()>0{
+      block(above:4pt, [未匹配的英文译文（请核对引文键）：#unmatched.map(v=>text(v)).join(linebreak())])
+    }
   }
   }
   context{

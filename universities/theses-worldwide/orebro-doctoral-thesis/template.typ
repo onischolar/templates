@@ -78,9 +78,10 @@
       if val("isbn_pdf")!="" {[ISBN: #val("isbn_pdf") (pdf)]}
     }
     pagebreak(weak:true)
-    if has("abstract") {
+    if has("abstract") or (not local and has("abstract-en")) {
       heading(numbering:none,outlined:false,tr([Abstract],[Sammanfattning]))
-      s("abstract")
+      if has("abstract"){s("abstract")}else{s("abstract-en")}
+      if not local and has("abstract") and has("abstract-en"){parbreak();s("abstract-en")}
       if meta.keywords not in (none,"",[]) {v(6pt);[#strong(tr([Keywords:],[Nyckelord:])) #meta.keywords]}
       pagebreak(weak:true)
     }

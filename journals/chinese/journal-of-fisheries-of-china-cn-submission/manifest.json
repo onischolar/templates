@@ -17,30 +17,6 @@
     "url": "https://www.china-fishery.com/uploadfile/news_images/scxuebao/2026-04-09/%E6%B0%B4%E4%BA%A7%E5%AD%A6%E6%8A%A5%E6%A8%A1%E6%9D%BF.pdf"
   },
   "params": {
-    "article_type": {
-      "type": "string",
-      "label": {
-        "zh": "稿件类型",
-        "en": "Manuscript type"
-      },
-      "description": "研究论文中文摘要约500字、英文长摘要约1000实词；综述英文长摘要必填，中文摘要如实际提供则保留。",
-      "options": [
-        "research",
-        "review"
-      ],
-      "optionLabels": {
-        "research": {
-          "zh": "研究论文",
-          "en": "Research article"
-        },
-        "review": {
-          "zh": "综述",
-          "en": "Review"
-        }
-      },
-      "default": "research",
-      "setup": true
-    },
     "importance": {
       "type": "string",
       "label": {
@@ -63,7 +39,7 @@
         "zh": "作者同意",
         "en": "Author consent"
       },
-      "description": "经全体作者确认后填写真实投稿同意声明，模板不替作者承诺。"
+      "description": "经全体作者确认后填写投稿同意声明，模板不替作者承诺。"
     },
     "originality": {
       "type": "string",
@@ -103,7 +79,7 @@
         "zh": "通信作者及邮箱",
         "en": "Corresponding author and email"
       },
-      "description": "填写实际姓名与邮箱。"
+      "description": "填写姓名与邮箱。"
     },
     "phone": {
       "type": "string",
@@ -125,7 +101,7 @@
         "zh": "论文字数",
         "en": "Word count"
       },
-      "description": "填写实际论文字数，图表数量自动从稿件计数。"
+      "description": "填写论文字数，图表数量自动从稿件计数。"
     },
     "translated_refs": {
       "type": "string",
@@ -133,7 +109,7 @@
         "zh": "英文题录",
         "en": "Translated references"
       },
-      "description": "每行引用键=真实英文题录；中文条目同一序号后列英文。严格刊式可手录。"
+      "description": "每行引用键=英文题录；中文条目同一序号后列英文。严格刊式可手录。"
     },
     "received": {
       "type": "string",
@@ -169,7 +145,31 @@
         "zh": "动物伦理",
         "en": "Animal ethics"
       },
-      "description": "研究论文说明是否涉及动物伦理；涉及者填写真实审批单位、审批号和遵守的规范。"
+      "description": "研究论文说明是否涉及动物伦理；涉及者填写审批单位、审批号和遵守的规范。"
+    },
+    "anonymous_author_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名作者同意",
+        "en": "Anonymous author consent"
+      },
+      "description": {
+        "zh": "匿名稿的全体作者投稿同意声明，不含姓名或签名。",
+        "en": "Authors’ agreement to submit, without names or signatures."
+      },
+      "default": ""
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": {
+        "zh": "匿名稿使用的伦理审批及知情同意说明，不含作者识别信息。",
+        "en": "Ethics and consent for masked review, without author-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -188,7 +188,9 @@
       "phone",
       "funding",
       "contact_en",
-      "funding_en"
+      "funding_en",
+      "author_consent",
+      "ethics"
     ],
     "privateSlots": [
       "acknowledgements"

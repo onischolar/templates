@@ -120,6 +120,7 @@
     if ug{v(6mm);compact([Tanggal disahkan: #g("approval_date")])}
     s("approval")
     next()
+    if not ug and has(s("examination")) {block(width:100%,above:6pt,below:6pt,[Lembar pemeriksaan yang diisi ini khusus skripsi S1. Untuk tesis atau disertasi gunakan lembar persetujuan.])}
     if ug{
       [Skripsi ini telah diuji dan dipertahankan di depan Sidang Panitia Ujian Sarjana Fakultas Pertanian Universitas Andalas, pada tanggal #g("defense_date").]
       v(12mm)

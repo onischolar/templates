@@ -16,7 +16,7 @@
   let next()=pagebreak(weak:true)
   let front-title(x,outlined:true,alignment:left)=align(alignment,heading(level:1,numbering:none,outlined:outlined,x))
   let title-page()=align(center,{
-    set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
+    set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
     v(if doctoral{67pt}else{122pt})
     if has(meta.title){block(upper(meta.title))}
     if names.len()>0{
@@ -37,7 +37,7 @@
   set document(title:if has(meta.title){meta.title}else{kind},author:names)
   set page(paper:"us-letter",margin:(left:1.5in,right:1in,top:1in,bottom:1in),numbering:none)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
-  set par(leading:12pt,spacing:12pt,first-line-indent:(amount:0.5in,all:true),justify:false)
+  set par(leading:15.6pt,spacing:15.6pt,first-line-indent:(amount:0.5in,all:true),justify:false)
   show heading:set text(size:14pt,weight:"bold")
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(first-line-indent:0pt)
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(above:24pt,below:10pt,sticky:true)
@@ -197,7 +197,7 @@
     if has(s("bibliography")){
       next()
       front-title([References])
-      render-bib(s("bibliography"),size:12pt,leading:0pt,entry-spacing:12pt,hanging-indent:0.5in)
+      render-bib(s("bibliography"),size:12pt,leading:0pt,entry-spacing:15.6pt,hanging-indent:0.5in)
     }
     if has(s("index")){
       next()

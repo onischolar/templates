@@ -15,7 +15,7 @@
   let section(c,k)={
     if available(k){heading(numbering:none,c);s(k);parbreak()}
   }
-  let refs(lead:12pt,gap:12pt)={
+  let refs(lead:15.6pt,gap:15.6pt)={
     if available("bibliography"){
       pagebreak(weak:true)
       heading(numbering:none)[References]
@@ -31,7 +31,7 @@
   }
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set page(paper:"us-letter",margin:1in,numbering:none)
-  set par(first-line-indent:(amount:.5in,all:true),leading:12pt,spacing:12pt,justify:false)
+  set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
   show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
   show heading:set block(width:100%,above:18pt,below:6pt,sticky:true)
@@ -108,7 +108,7 @@
     show figure.where(kind:table):mark
     flow(s("body"),levels:(3,4,5,6))
   }
-  refs(lead:if g("reference_spacing",d:"single")=="single"{3pt}else{12pt},gap:if g("reference_spacing",d:"single")=="single"{3pt}else{12pt})
+  refs(lead:if g("reference_spacing",d:"single")=="single"{1.8pt}else{15.6pt},gap:if g("reference_spacing",d:"single")=="single"{1.8pt}else{15.6pt})
   deferred(table)
   deferred(image)
   if available("appendix"){

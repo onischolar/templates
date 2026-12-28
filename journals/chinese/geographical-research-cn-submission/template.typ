@@ -161,7 +161,32 @@
     f
   }
   slots.body
-  if s("appendix")!=[]{s("appendix")}
+  if s("appendix")!=[]{{
+      let ap=s("appendix")
+      let items=ap.fields().at("children",default:(ap,))
+      let has-title=items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      set heading(numbering:(..ns)=>{
+        let nums=ns.pos()
+        if nums.len()==1 {[附录#nums.first()]}else{numbering("1.1",..nums)}
+      },supplement:[附录])
+      show figure.where(kind:image):set figure(supplement:[附录图],numbering:"1")
+      show figure.where(kind:table):set figure(supplement:[附录表],numbering:"1")
+      show figure.caption:c=>if c.supplement in ([附录图],[附录表]) {
+        block(width:100%,sticky:c.position==top,align(center,[
+          #if c.kind==table{[表]}else{[图]}#if c.numbering!=none{c.counter.display(c.numbering)}#h(.5em)#c.body
+        ]))
+      }else{c}
+      set math.equation(numbering:"(1)",supplement:[附录式])
+      if not has-title{
+        heading(numbering:none)[附录1]
+        counter(heading).update(1)
+      }
+      ap
+    }}
   if not blind and s("acknowledgements")!=[]{
     block(above:5pt,{
       set par(first-line-indent:0pt,leading:10pt,spacing:10pt)

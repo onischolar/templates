@@ -1,0 +1,75 @@
+{
+  "id": "jsai-annual-conference-paper",
+  "name": {
+    "zh": "日本人工智能学会全国大会论文",
+    "en": "JSAI Annual Conference Paper"
+  },
+  "description": {
+    "zh": "适用于日本人工智能学会全国大会的日文、英文讲演论文。",
+    "en": "For Japanese or English papers at the Japanese Society for Artificial Intelligence Annual Conference."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "ja-JP",
+  "reference": {
+    "label": "2027年度人工知能学会全国大会 原稿執筆案内",
+    "url": "https://conf.ai-gakkai.or.jp/jsai2027/author-guideline/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/jsai-annual-conference-paper/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "paper_language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Paper language"
+      },
+      "default": "ja",
+      "options": [
+        "ja",
+        "en"
+      ],
+      "optionLabels": {
+        "ja": {
+          "zh": "日文",
+          "en": "Japanese"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "Name, affiliation, address, phone and e-mail if applicable."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

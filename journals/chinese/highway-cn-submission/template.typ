@@ -62,11 +62,15 @@
   if origins.len()>0{front([（#addresses()）],size:7.5pt,where:center,sticky:true,below:12pt)}
   if has(s("abstract")){front([#text(font:zh-strong)[摘　要：]#s("abstract")],indent:2em)}
   if meta.keywords_list.len()>0{front([#text(font:zh-strong)[关键词：]#meta.keywords_list.join("；")],indent:2em)}
-  if has(m("title_en")){front(m("title_en"),size:24pt,font:latin-serif,where:center,sticky:true,above:14pt,below:12pt)}
-  if has(byline(en:true)){front(byline(en:true),size:14pt,font:zh-kai,where:center,sticky:true)}
-  if origins.any(n=>english-unit(n)!=none){front([（#addresses(en:true)）],size:7.5pt,font:latin-serif,where:center,below:12pt)}
-  if has(s("abstract-en")){front([#strong[Abstract：]#s("abstract-en")],font:latin-serif,indent:2em)}
-  if meta.keywords_en_list.len()>0{front([#strong[Key words：]#meta.keywords_en_list.join("; ")],font:latin-serif,indent:2em,below:10pt)}
+  let has-english-content = (has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0
+    or meta.authors.any(a => has(a.at("name_en", default: "")) or a.affiliation_list.any(u => has(u.at("name_en", default: "")))))
+  if has-english-content {
+    if has(m("title_en")){front(m("title_en"),size:24pt,font:latin-serif,where:center,sticky:true,above:14pt,below:12pt)}
+    if has(byline(en:true)){front(byline(en:true),size:14pt,font:zh-kai,where:center,sticky:true)}
+    if origins.any(n=>english-unit(n)!=none){front([（#addresses(en:true)）],size:7.5pt,font:latin-serif,where:center,below:12pt)}
+    if has(s("abstract-en")){front([#strong[Abstract：]#s("abstract-en")],font:latin-serif,indent:2em)}
+    if meta.keywords_en_list.len()>0{front([#strong[Key words：]#meta.keywords_en_list.join("; ")],font:latin-serif,indent:2em,below:10pt)}
+  }
   set heading(numbering:"1.1.1")
   show heading:set text(font:zh-serif,size:10.5pt,weight:"regular")
   show heading.where(level:1):set text(font:zh-strong)
@@ -107,7 +111,35 @@
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:"(1)",supplement:[式])
   if has(s("body")){s("body")}
-  if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if has(s("appendix")){
+    let app-label = [附录]
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+  }
   if named and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
   let refs=if has(s("bibliography")){s("bibliography")}else{s("bib_manual")}
   if has(refs){

@@ -131,6 +131,15 @@
         s("acknowledgements")
       })
     }
+    let omitted-section-notice={
+    if m("edition") != "personal" and has(s("acknowledgements")) and not meta.is_blind {
+      block(width:100%,above:8pt,below:8pt,if en {
+        [Acknowledgements are omitted from the submission edition. Select the personal edition to export them.]
+      }else{
+        [제출용 논문에는 감사의 글을 넣지 않습니다. 개인소장용을 선택하여 출력할 수 있습니다.]
+      })
+    }
+    }
     set page(..sheet, numbering: "i", footer: folio("i"), footer-descent: 10mm, header: none)
     counter(page).update(1)
     show outline: set par(justify: false, first-line-indent: 0pt, leading: 7.7pt, spacing: 7.7pt)
@@ -140,7 +149,7 @@
         numbering(if marker != none and it.element.location().page() >= marker.location().page() { "1" } else { "i" }, ..counter(page).at(it.element.location()))
       }
     ]))
-    if chapters { front(words.toc, outline(title: none, depth: 4, indent: 1em)) }
+    if chapters { front(words.toc, {outline(title: none, depth: 4, indent: 1em);omitted-section-notice}) }else{omitted-section-notice}
     context if query(figure.where(kind: image)).any(x => x.outlined) { front(words.fig, outline(title: none, target: figure.where(kind: image))) }
     context if query(figure.where(kind: table)).any(x => x.outlined) { front(words.tab, outline(title: none, target: figure.where(kind: table))) }
     if has(s("glossary")) { front(words.gloss, s("glossary")) }

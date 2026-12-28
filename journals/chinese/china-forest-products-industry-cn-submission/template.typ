@@ -29,7 +29,7 @@
   set document(title:meta.title,author:aa.map(a=>a.name))
   set page(paper:"a4",margin:(x:25.4mm,top:25.4mm,bottom:25.4mm),numbering:"1",number-align:center+bottom,footer-descent:18pt)
   set text(font:face,size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:10.5pt,spacing:10.5pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:13.65pt,spacing:13.65pt,justify:true)
   set footnote.entry(separator:line(length:40mm,stroke:.5pt),clearance:8pt,gap:4pt,indent:0pt)
   show footnote.entry:set text(size:8pt,font:face,top-edge:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2.5pt,spacing:2.5pt,justify:false)
@@ -122,7 +122,49 @@
   if has(s("body")){
     s("body")
   }
-  if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if has(s("appendix")){{
+      let ap-content=s("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
   if named and has(s("acknowledgements")){title-row([致谢：#s("acknowledgements")],aligning:left)}
   if has(s("bibliography")){
     block(width:100%,sticky:true,above:8pt,below:8pt,align(center,text(font:sans,size:10.5pt,weight:"bold")[参考文献]))

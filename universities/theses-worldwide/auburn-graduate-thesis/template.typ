@@ -72,19 +72,19 @@
  }
  set page(numbering:"1",footer-descent:7.7pt,footer:context align(center,move(dx:if binding {-18pt}else{0pt},box(counter(page).display("1")))))
  frontpart([Abstract],s("abstract"))
- flip()
  let ai=m("ai-use",d:"draft")
+ if ai=="not-used" or has("ai-disclosure") or m("ai-disclosure")!="" {
+ flip()
  frontpart([Artificial Intelligence (AI) Use Disclosure Statement],{
    if ai=="not-used" [In the preparation of this #noun, no Artificial Intelligence (AI) tools were used.]
-   else if ai=="disclosed" and (has("ai-disclosure") or m("ai-disclosure")!="") {if has("ai-disclosure"){s("ai-disclosure")}else{m("ai-disclosure")}}
-   else {emph([Draft: complete the required AI-use disclosure before submission.])}
- })
+   else if has("ai-disclosure") or m("ai-disclosure")!="" {if has("ai-disclosure"){s("ai-disclosure")}else{m("ai-disclosure")}}
+ })}
+ if has("accessibility-disclosure") or m("accessibility-disclosure")!="" {
  flip()
  frontpart([Digital Accessibility Disclosure Statement],{
    if has("accessibility-disclosure"){s("accessibility-disclosure")}
    else if m("accessibility-disclosure")!=""{m("accessibility-disclosure")}
-   else {emph([Draft: add your disclosure after completing the accessibility checks.])}
- })
+ })}
  if not blind and has("acknowledgements"){
    flip()
    frontpart([Acknowledgments],s("acknowledgements"))

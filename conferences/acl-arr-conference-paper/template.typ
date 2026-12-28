@@ -1,16 +1,26 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("ethics", "anonymous-ethics"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   show:oni-academic-defaults
+  let venue=meta.at("venue_mode",default:"arr")
   let blind=meta.is_blind
+  let mandatory=venue in ("arr","coling-review","coling-final","conll-review","conll-final")
   let au=if blind{()}else{meta.authors}
   let s(k)=slots.at(k,default:none)
   let groups=au.map(a=>a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")).dedup()
   set document(title:meta.title,author:au.map(a=>a.name))
   set page(paper:"a4",columns:2,margin:25mm,numbering:if blind{"1"}else{none},header:none)
   set columns(gutter:6mm)
-  set text(font:latin-serif,size:11pt,lang:"en",top-edge:.75em,bottom-edge:.17em)
-  set par(justify:true,first-line-indent:(amount:1em,all:false),leading:3.1pt,spacing:3.1pt)
+  set text(font:latin-serif,size:11pt,lang:"en",top-edge:1em,bottom-edge:0pt)
+  set par(justify:true,first-line-indent:(amount:1em,all:false),leading:2.6pt,spacing:2.6pt)
   set heading(numbering:"1.1")
   show heading:set text(font:latin-serif,size:11pt,weight:"bold")
   show heading:set par(justify:false,first-line-indent:0pt)
@@ -76,15 +86,22 @@
       align(center,text(size:12pt,weight:"bold")[Abstract])
       block(width:100%,inset:(left:6mm,right:6mm),{
         set text(size:10pt)
-        set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
+        set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
         slots.abstract
       })
     }
     slots.body
-    if s("limitations") not in (none,[]){heading(numbering:none,[Limitations]);s("limitations")}
+    if mandatory or s("limitations") not in (none,[],[ ]) {
+      if s("limitations") not in (none,[],[ ]) {heading(numbering:none,[Limitations]);s("limitations")}
+    }
     if s("ethics") not in (none,[]){heading(numbering:none,[Ethical Considerations]);s("ethics")}
-    if not blind and s("acknowledgements") not in (none,[]){heading(numbering:none,[Acknowledgments]);s("acknowledgements")}
-    if s("bibliography") not in (none,[]){heading(numbering:none,[References]);render-bib(slots.bibliography,size:10pt,leading:3pt,entry-spacing:3pt)}
+    if s("ai-use") not in (none,[]) or (not blind and s("acknowledgements") not in (none,[])){
+      heading(numbering:none,[Acknowledgments])
+      if s("ai-use") not in (none,[]){s("ai-use")}
+      if not blind and s("acknowledgements") not in (none,[]){s("acknowledgements")}
+    }
+    if s("bibliography") not in (none,[]){heading(numbering:none,[References]);render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt)}
+    else if s("bib_manual") not in (none,[],[ ]) {heading(numbering:none,[References]);s("bib_manual")}
     if s("sources-of-examples") not in (none,[]){heading(numbering:none,[Sources of Attested Examples]);s("sources-of-examples")}
-    if s("appendix") not in (none,[]){counter(heading).update(0);set heading(numbering:"A.1");s("appendix")}
+    if s("appendix") not in (none,[]){counter(heading).update(0);set heading(numbering:"A.1", supplement: [Appendix]);s("appendix")}
 }

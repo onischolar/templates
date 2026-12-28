@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta: (:),slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附錄 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附錄])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({[（續）];v(4pt)})},repeat-caption:true)
   show: oni-figures
   let m(k)=meta.at(k,default:"")
@@ -14,15 +50,15 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:27mm,numbering:"1",number-align:bottom+center)
   set text(font:zh-serif,size:12pt,lang:"zh",region:"TW",top-edge:12pt,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
   set footnote(numbering:"1")
   set footnote.entry(separator:line(length:45mm,stroke:.5pt),gap:3pt,clearance:7pt)
   show footnote.entry:set text(font:zh-serif,size:10pt,top-edge:10pt,bottom-edge:0pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:7.25pt,spacing:7.25pt)
   let row(c,face:zh-serif,size:12pt,weight:"regular",pos:left,above:6pt,below:6pt,sticky:false,indent:0pt)=if has(c){
     block(width:100%,above:above,below:below,sticky:sticky,{
       set text(font:face,size:size,weight:weight,top-edge:size,bottom-edge:0pt)
-      set par(first-line-indent:(amount:indent,all:true),leading:6pt,spacing:6pt,justify:pos==left)
+      set par(first-line-indent:(amount:indent,all:true),leading:8.7pt,spacing:8.7pt,justify:pos==left)
       align(pos,c)
     })
   }
@@ -77,16 +113,16 @@
     set figure.caption(separator:h(.5em))
     show figure.caption:c=>block(width:100%,sticky:c.position==top,{
       set text(size:10pt)
-      set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
+      set par(first-line-indent:0pt,leading:7.25pt,spacing:7.25pt,justify:false)
       align(center,c)
       if c.position==top{v(4pt)}
     })
     set table(align:(x,y)=>if y==0{center+top}else{left+top})
     show table.cell:set text(size:10pt)
-    show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
+    show table.cell:set par(first-line-indent:0pt,leading:7.25pt,spacing:7.25pt,justify:false)
     set math.equation(numbering:"(1)",supplement:[式])
     s("body")
-    if has(s("appendix")){heading(numbering:none)[附錄];s("appendix")}
+    if has(s("appendix")){render-appendix(s("appendix"))}
     if has(s("notes")){s("notes")}
     if signed {
       let units=authors.map(a=>a.at("affiliation_list",default:()).map(u=>u.name).filter(has)).flatten().dedup()
@@ -101,7 +137,7 @@
       row([引 用 書 目],size:18pt,weight:"bold",pos:center,above:12pt,below:18pt,sticky:true)
       if has(manual){manual}
       if slots.bib_entries.any(e=>e.label!=none){
-        oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:1em,leading:6pt,entry-spacing:6pt)
+        oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:1em,leading:8.7pt,entry-spacing:8.7pt)
       }else{
         let sort(e)={
           let a=wanted.position(k=>k==e.key or k==e.id)
@@ -115,11 +151,11 @@
           let articles=es.filter(e=>not book(e))
           if books.len()>0{
             if articles.len()>0{row([（一）專書],weight:"bold",sticky:true)}
-            oni-bib-default(mode:"hanging",entries:books.sorted(key:sort),hanging-indent:1em,leading:6pt,entry-spacing:6pt)
+            oni-bib-default(mode:"hanging",entries:books.sorted(key:sort),hanging-indent:1em,leading:8.7pt,entry-spacing:8.7pt)
           }
           if articles.len()>0{
             if books.len()>0{row([（二）論文],weight:"bold",sticky:true)}
-            oni-bib-default(mode:"hanging",entries:articles.sorted(key:sort),hanging-indent:1em,leading:6pt,entry-spacing:6pt)
+            oni-bib-default(mode:"hanging",entries:articles.sorted(key:sort),hanging-indent:1em,leading:8.7pt,entry-spacing:8.7pt)
           }
         }
       }

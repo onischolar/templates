@@ -73,7 +73,6 @@
   })
   back()
   let asset(k,pages:1)=if p(k)!=""{oni-embed-pdf-pages(p(k),pages:range(1,calc.max(1,pages)+1))}
-  if not grad and not anonymous and p("process_pdf")!=""{asset("process_pdf",pages:meta.at("process_pages",default:1))}
   if phd{
     leaf({
       ident();v(18mm);cen([博 士 学 位 论 文],n:22pt,font:latin-serif.slice(0, -2) + zh-sans,w:"bold")
@@ -270,5 +269,4 @@
   }
   if grad and not anonymous and "publications" in slots{title([攻读学位期间的学术活动及成果清单],slots.publications)}
   if grad and not anonymous and p("classified_approval_pdf")!=""{new();asset("classified_approval_pdf")}
-  if not grad and not anonymous and p("defense_pdf")!=""{new();asset("defense_pdf",pages:meta.at("defense_pages",default:1))}
 }

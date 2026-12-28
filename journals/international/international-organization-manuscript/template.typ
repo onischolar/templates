@@ -1,6 +1,13 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let keyword-values=(meta.keywords_list+meta.keywords_en_list).dedup()
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
@@ -50,8 +57,8 @@
 
   let named-manuscript=false
 
-  let mode=g("document_part",d:"manuscript")
-  let named=not meta.is_blind and (mode in ("title","review-copy","accepted") or named-manuscript)
+  let mode = g("document_part",d:"manuscript")
+  let named=not meta.is_blind and (mode in ("title","review-copy","accepted", "manuscript") or named-manuscript)
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
   set page(numbering:"1",number-align:top+right)
   let ident()={
@@ -79,28 +86,35 @@
   }
   let abstract()={
     if available("abstract"){section("Abstract","abstract")}
-    if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join("; ")])}
+    if keyword-values.len()>0{block([Keywords: #keyword-values.join("; ")])}
   }
   let suppl()={
     first-title([Supplementary material])
     if named {for a in authors{block(a.name)}}
     first-title()
-    section("Supplementary material","supplement")
+    if available("supplement") {s("supplement");parbreak()}
     if available("appendix"){section("Appendix","appendix")}
   }
 
   if mode=="title"{first-title();if named{ident();private()}}
   else if mode=="abstract"{first-title();abstract();if g("word_count")!=""{[Word count: #g("word_count")]}}
-  else if mode=="supplement"{suppl()}
+  else if mode=="supplement"{suppl();if available("supplement") or available("appendix"){refs(lead:15.6pt,gap:15.6pt)}}
   else {
     first-title()
     if named{ident()}
     if mode=="review-copy"{abstract()}
+    else if mode == "manuscript" and (available("abstract") or keyword-values.len()>0) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Abstract and keywords: Select “Separate abstract and word count” under Export file to export them.", "摘要和关键词需另交。请在“导出文件”中选择“摘要文件”生成文件。", "摘要與關鍵詞須另行提交。請在「匯出檔案」中選擇「摘要檔案」產生檔案。")))
+    }
     flow(s("body"))
     public()
     if named{private()}
     refs(lead:15.6pt,gap:15.6pt)
     if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}
-    if mode=="review-copy"{section("Supplementary material","supplement")}
+    if mode=="review-copy"{section("Supplementary material","supplement")} else if mode == "manuscript" {
+      if slots.at("supplement", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+    }
+    }
   }
 }

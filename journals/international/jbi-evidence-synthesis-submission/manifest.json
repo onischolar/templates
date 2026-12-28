@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "jbi-evidence-synthesis",
   "reference": {
-    "label": "JBI 2025 author guidance, archived official Manuscript Style guide; JBI Manual 2024",
+    "label": "JBI Evidence Synthesis: Author guidance",
     "url": "https://jbi.global/jbi-evidence-synthesis"
   },
   "params": {
@@ -65,9 +65,9 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose complete or separate files. In main, put tables and figures in their own slots. Use named or full Body sections, not both.",
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
       "setup": true,
-      "default": "review-copy",
+      "default": "manuscript",
       "options": [
         "review-copy",
         "manuscript",
@@ -82,12 +82,8 @@
           "zh": "完整核对稿"
         },
         "manuscript": {
-          "en": "Main manuscript (put tables/figures in separate slots)",
-          "zh": "投稿正文（图表写入独立槽）"
-        },
-        "title-page": {
-          "en": "Separate title page",
-          "zh": "独立题名页"
+          "zh": "主稿",
+          "en": "Main manuscript"
         },
         "figures-file": {
           "en": "Figures proof (source uploads separately)",
@@ -100,6 +96,10 @@
         "supplement": {
           "en": "Separate supplementary material",
           "zh": "独立补充材料"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
         }
       }
     }
@@ -143,6 +143,12 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "funding"
     ]
   },
   "requires": "0.18.4"

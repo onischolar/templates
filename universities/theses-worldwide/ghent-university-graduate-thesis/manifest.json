@@ -14,7 +14,7 @@
     "en": "Doctoral thesis for the Faculty of Engineering and Architecture of Ghent University, including joint doctorates and printable interiors. A community template by OniScholar."
   },
   "reference": {
-    "label": "FEA Design Requirements for Doctoral Dissertations, Version 5 November 2025 (currently linked in 2026)",
+    "label": "FEA Design Requirements for Doctoral Dissertations (5 November 2025)",
     "url": "https://www.ugent.be/ea/en/for-phd-candidates-and-students/styleguide.pdf"
   },
   "params": {
@@ -24,21 +24,21 @@
         "zh": "稿件类型",
         "en": "Manuscript version"
       },
-      "description": "Printed interior includes the required blank end leaves; review draft omits the binding leaves.",
+      "description": "Choose review PDF without protective sheets, or printed interior with one blank sheet (two pages) at both ends.",
       "setup": true,
-      "default": "print",
+      "default": "draft",
       "options": [
         "print",
         "draft"
       ],
       "optionLabels": {
         "print": {
-          "zh": "印刷内页",
-          "en": "Printed interior"
+          "zh": "印刷内页（含护页）",
+          "en": "Printed interior (with protective sheets)"
         },
         "draft": {
-          "zh": "审阅稿",
-          "en": "Review draft"
+          "zh": "电子审阅稿",
+          "en": "Electronic review PDF"
         }
       }
     },
@@ -197,6 +197,14 @@
           "en": "Shared supervision"
         }
       }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if the thesis has one."
     }
   },
   "slotOrder": [

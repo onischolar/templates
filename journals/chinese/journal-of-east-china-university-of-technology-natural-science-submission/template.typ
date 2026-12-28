@@ -6,7 +6,8 @@
   show: oni-figures
   show: oni-caption-en-above
   let m(k)=meta.at(k,default:"")
-  let s(k)=slots.at(k,default:none)
+  let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
+  let s(k)=if k=="abstract" and meta.lang_code!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:none)}else{slots.at(k,default:none)}
   let has(x)=x not in (none,"",[],[ ])
   let en=meta.lang_code=="en"
   let label(zh,en-text)=if en{en-text}else{zh}
@@ -44,6 +45,7 @@
     if has(m("postal")){row(m("postal"),size:10.5pt,pos:center,above:0pt,below:2pt)}
   }
   if has(s("abstract")){row([#strong(label([摘要：],[Abstract:])) #s("abstract")],size:10.5pt,font:if en{latin-serif}else{zh-kai})}
+  if both-zh{row([另填的中文摘要仍保留在原稿，请合并至主摘要后提交。],font:zh-serif,size:10.5pt)}
   if meta.keywords_list.len()>0{row([#strong(label([关键词：],[Keywords:])) #meta.keywords_list.join(if en{"; "}else{"；"})],size:10.5pt,font:if en{latin-serif}else{zh-serif})}
   if has(m("clc")){row([中图分类号：#m("clc")],size:10.5pt)}
   }
@@ -92,7 +94,43 @@
   show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
   set math.equation(numbering:"(1)",supplement:label([式],[Equation]))
   s("body")
-  if has(s("appendix")){heading(numbering:none)[#label([附录],[Appendix])];s("appendix")}
+  if has(s("appendix")){ context {
+    let saved-headings = counter(heading).get()
+    let saved-images = counter(figure.where(kind: image)).get().first()
+    let saved-tables = counter(figure.where(kind: table)).get().first()
+    let saved-equations = counter(math.equation).get().first()
+    let app-label = label([附录],[Appendix])
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+    counter(figure.where(kind: image)).update(saved-images)
+    counter(figure.where(kind: table)).update(saved-tables)
+    counter(math.equation).update(saved-equations)
+    counter(heading).update(saved-headings)
+  } }
   if has(s("figures")){s("figures")}
   if has(s("tables")){s("tables")}
   if not meta.is_blind and has(s("acknowledgements")){heading(numbering:none)[#label([致谢],[Acknowledgments])];s("acknowledgements")}

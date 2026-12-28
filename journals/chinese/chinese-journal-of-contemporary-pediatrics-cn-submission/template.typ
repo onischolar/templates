@@ -1,6 +1,16 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let meta=if meta.is_blind{
+    let result=meta
+    for (field,anonymous) in (
+      ("ethics","anonymous_ethics"),
+      ("conflicts","anonymous_conflicts"),
+    ){
+      result.insert(field,meta.at(anonymous,default:""))
+    }
+    result
+  }else{meta}
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -27,7 +37,7 @@
   set page(paper:"a4",margin:(x:25mm,y:25mm),numbering:"1",
     number-align:center+bottom,footer-descent:25%)
   set text(font:zh-serif,lang:"zh",size:10.5pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:5.25pt,spacing:5.25pt)
+  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:7.6pt,spacing:7.6pt)
   let row(c,fs:10.5pt,pitch:16pt,font:zh-serif,weight:"regular",style:"normal",where:left)=block(width:100%,{
     set text(font:font,size:fs,weight:weight,style:style,top-edge:fs,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:pitch - fs,spacing:pitch - fs,justify:where==left)
@@ -45,7 +55,7 @@
   if has(g("article_type")){row(g("article_type"),fs:10.5pt,font:zh-strong)}
   row(meta.title,fs:18pt,pitch:24pt,where:center)
   if authors.len()>0{row(authors.map(a=>aname(a)).join("　"),fs:12pt,pitch:18pt,where:center)}
-  if units.len()>0{row(unitline(),fs:10.5pt,pitch:15.75pt,where:center)}
+  if units.len()>0{row(unitline(),fs:10.5pt,pitch:18.1pt,where:center)}
   v(8pt)
   let abst(en:false)={
     let keys=("objective","methods","results","conclusion")
@@ -58,7 +68,7 @@
     else{s(if en{"abstract-en"}else{"abstract"})}
   }
   if has(abst()){
-    row([#strong[【摘要】] #abst()],fs:10.5pt,pitch:15.75pt)
+    row([#strong[【摘要】] #abst()],fs:10.5pt,pitch:18.1pt)
   }
   if meta.keywords_list.len()>0{
     row([#strong[【关键词】] #meta.keywords_list.join("　")],fs:10.5pt)
@@ -79,7 +89,7 @@
     row([#strong[Corresponding author:] #g("correspondence_en")],font:latin-serif)
   }
   if has(abst(en:true)){
-    row([#strong[Abstract] #abst(en:true)],font:latin-serif,fs:10.5pt,pitch:15.75pt)
+    row([#strong[Abstract] #abst(en:true)],font:latin-serif,fs:10.5pt,pitch:18.1pt)
   }
   if meta.keywords_en_list.len()>0{
     row([#strong[Keywords] #meta.keywords_en_list.join("; ")],font:latin-serif)
@@ -141,7 +151,7 @@
     set text(size:10.5pt,font:zh-serif)
     set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt)
     if slots.bib_entries.len()>0 and ov.len()>0{
-      render-bib(slots.at("bib_manual",default:none),size:10.5pt,leading:5.25pt)
+      render-bib(slots.at("bib_manual",default:none),size:10.5pt,leading:7.6pt)
       let entries=slots.bib_entries.enumerate().map(((i,e))=>{
         if ov.at(e.key,default:none)!=none{
           if e.label==none{e.insert("label",[\[#(i+1)\]])}
@@ -149,7 +159,7 @@
         }
         e
       })
-      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,leading:5.25pt)
-    }else{render-bib(slots.bibliography,size:10.5pt,leading:5.25pt)}
+      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,leading:7.6pt)
+    }else{render-bib(slots.bibliography,size:10.5pt,leading:7.6pt)}
   }
 }

@@ -25,7 +25,9 @@
  let margins=(left:left-margin,right:1in,top:1in,bottom:1in)
  let prelim=(left:1.25in,right:1in,top:1in,bottom:1in)
  let flip()=pagebreak(weak:true)
- set document(title:title,author:names,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:names,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:prelim,numbering:none,header:none,footer:none)
  set text(font:latin-serif,hyphenate:false,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt,fill:black)
  set par(justify:false,leading:15.6pt,spacing:15.6pt,first-line-indent:(amount:36pt,all:true))
@@ -98,6 +100,7 @@
  if chair!="" {v(27.6pt);ctl([#(if phd {"Dissertation Committee Chairperson"}else{"Chairperson"}): #chair])}
  v(29.4pt,weak:false)
  s("abstract")
+ keyword-note
  if not blind {
    for (k,label) in (("acknowledgements",[Acknowledgments]),("dedication",[Dedication])){
      if has(k){flip();pre(label);s(k)}

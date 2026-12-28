@@ -1,0 +1,113 @@
+{
+  "id": "fort-hays-state-university-masters-thesis",
+  "name": {
+    "zh": "福特海斯州立大学硕士学位论文",
+    "en": "Fort Hays State University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于福特海斯州立大学硕士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses at Fort Hays State University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis Guidelines",
+    "url": "https://www.fhsu.edu/academic/gradschl/documents/thesis-guidelines.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full master’s degree name.",
+      "setup": true,
+      "default": ""
+    },
+    "prior_degree": {
+      "type": "string",
+      "label": {
+        "zh": "先前学位",
+        "en": "Previous degree"
+      },
+      "description": "Degree and institution, e.g. B.S., Fort Hays State University.",
+      "setup": false,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Major professor"
+      },
+      "description": "Name and title.",
+      "setup": true,
+      "default": ""
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "description": "Name and title.",
+      "setup": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Date of approval.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names, separated by semicolons, if a separate committee page is required.",
+      "setup": false,
+      "default": ""
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订",
+        "en": "Binding"
+      },
+      "description": "Choose electronic or bound left margin.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "bound"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子版",
+          "en": "Electronic"
+        },
+        "bound": {
+          "zh": "装订版",
+          "en": "Bound"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "author-agreement"
+  ]
+}

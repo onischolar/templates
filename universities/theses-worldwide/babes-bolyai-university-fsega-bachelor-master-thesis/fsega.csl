@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" page-range-format="expanded" demote-non-dropping-particle="never">
+ <info><title>FSEGA Babeș-Bolyai University – author-date</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/babes-bolyai-university-fsega-bachelor-master-thesis/fsega.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/babes-bolyai-university-fsega-bachelor-master-thesis/fsega.csl" rel="self"/><link href="https://econ.ubbcluj.ro/n1.php?id_m=14&amp;m=Examen+finalizare+studi" rel="documentation"/><category citation-format="author-date"/><updated>2026-12-28T00:00:00+00:00</updated></info>
+ <locale xml:lang="ro"><terms><term name="and">și</term><term name="et-al">et al.</term></terms></locale>
+ <macro name="author"><names variable="author"><name name-as-sort-order="all" sort-separator=", " initialize-with="." and="text" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+ <macro name="author-short"><names variable="author"><name form="short" and="text" delimiter=", " delimiter-precedes-last="never" et-al-subsequent-min="3" et-al-subsequent-use-first="1"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+ <macro name="year"><group><date variable="issued"><date-part name="year"/></date><text variable="year-suffix"/></group></macro>
+ <macro name="editor"><names variable="editor"><name name-as-sort-order="all" sort-separator=", " initialize-with="." and="text" delimiter=", "/><label form="short" prefix=" (" suffix=")"/></names></macro>
+ <citation disambiguate-add-year-suffix="true" collapse="year"><sort><key macro="author-short"/><key macro="year"/></sort><layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><text macro="author-short"/><text macro="year"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+ <bibliography hanging-indent="true"><sort><key macro="author"/><key macro="year"/></sort><layout suffix="."><text macro="author"/><text macro="year" prefix=" (" suffix="), "/>
+ <choose>
+ <if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=", "><text variable="title"/><text variable="container-title" font-style="italic"/><text variable="volume"/><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></group></if>
+ <else-if type="chapter paper-conference" match="any"><group delimiter=", "><text variable="title"/><text variable="container-title" font-style="italic"/><text macro="editor"/><text variable="publisher"/><text variable="publisher-place"/><text variable="page"/></group></else-if>
+ <else-if type="webpage post-weblog" match="any"><group delimiter=", "><text variable="title"/><text variable="URL"/></group></else-if>
+ <else><group delimiter=", "><text variable="title" font-style="italic"/><text variable="publisher"/><text variable="publisher-place"/><text variable="URL"/></group></else>
+ </choose></layout></bibliography>
+</style>

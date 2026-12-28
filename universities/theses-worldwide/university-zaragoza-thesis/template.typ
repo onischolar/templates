@@ -222,4 +222,5 @@
       if has(k){nxt();heading(level:1,numbering:none,lab);s(k)}
     }
   }
+  if doctor and ("specifications","measurements","budget","drawings").any(has){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",[El pliego de condiciones, las mediciones, el presupuesto y los planos no se incluyen en el formato de tesis doctoral. Seleccione el tipo de trabajo de grado o máster correspondiente para exportar esos documentos.]))}
 }

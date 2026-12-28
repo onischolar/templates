@@ -49,14 +49,39 @@
   show figure.caption:set text(size:10pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
   show figure.caption:c=>block(width:100%,sticky:c.kind==table,align(center,c))
-  set table(stroke:none,inset:(x:3pt,y:2pt),align:center)
+  set table(stroke:(_,y)=>(top:if y==0 {.9pt},bottom:if y==0 {.5pt}),inset:(x:3pt,y:2pt),align:center)
   show table:set text(size:10pt)
   show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
+  // Rebuild the ruled table outside its own show rule, preserving PDF/UA table semantics.
+  let ruled(t)={
+    let h=t.children.at(0,default:none)
+    if h!=none and h.func()==table.header and not t.children.any(k=>k.func()==table.hline){
+      let fields=t.fields()
+      let children=fields.remove("children")
+      fields.insert("stroke",none)
+      table(..fields,table.header(table.hline(stroke:.9pt),..h.children,table.hline(stroke:.5pt)),..children.slice(1),table.hline(stroke:.9pt))
+    }else{t}
+  }
+  // A Markdown table without a caption is a bare table, not a figure.
+  // Keep its native table and add the last rule outside the table semantics.
   show table:t=>{
     let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.9pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.9pt))
+    if h!=none and h.func()==table.header and not t.children.any(k=>k.func()==table.hline){
+      align(center,block(breakable:true,stroke:(bottom:.9pt),t))
     }else{t}
+  }
+  show figure.where(kind:table): f=>{
+    let parts=oni-parts(f)
+    if parts==none or parts.body.func()!=table {return f}
+    let content=block(width:100%,breakable:true,{
+      if parts.captions!=none {parts.captions}
+      v(figure.gap,weak:true)
+      align(center,ruled(parts.body))
+      if parts.note!=none {parts.note}
+      parts.footnotes
+    })
+    if f.placement==none {content}
+    else {place(f.placement,scope:f.scope,float:true,content)}
   }
   set math.equation(numbering:"(1)",number-align:end,supplement:[Eq.])
   set footnote.entry(separator:line(length:45%,stroke:.45pt),clearance:7pt,gap:4pt)
@@ -91,7 +116,29 @@
   {
     show super:x=>{let q=content-text(x.body);if q.starts-with("[") and q.ends-with("]") and q.match(regex("[0-9]"))!=none{q.replace(regex(",\\s*"),", ")}else{x}}
     s("body")
-    if p(s("appendix")){heading(numbering:none)[Appendix];s("appendix")}
+    if p(s("appendix")){
+    let ap=s("appendix")
+    let nodes=if ap.has("children"){ap.children}else{(ap,)}
+    let titled=nodes.any(x=>x.func()==heading and x.at("depth",default:1)==1)
+    counter(heading).update(0)
+    set heading(numbering:(..ns)=>{
+      let n=ns.pos()
+      if n.len()==1 {[Appendix #numbering("A",n.first()):]}
+      else {numbering("A.1",..n)}
+    },supplement:[Appendix])
+    show heading.where(level:1): h=>{
+      counter(math.equation).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      h
+    }
+    let app-number(n)=numbering("A.1",calc.max(1,counter(heading).get().first()),n)
+    show figure.where(kind:image):set figure(numbering:app-number)
+    show figure.where(kind:table):set figure(numbering:app-number)
+    set math.equation(numbering:n=>[(#app-number(n))])
+    if not titled{heading(level:1,numbering:none)[Appendix A]}
+    ap
+  }
   }
   if named and (p(s("acknowledgements")) or p(f("funding"))){
     heading(numbering:none)[Acknowledgements]

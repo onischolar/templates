@@ -74,5 +74,8 @@
     if not meta.is_blind{sec([Acknowledgments],s("acknowledgements"))}
     // Extra material is not discarded: include author-supplied appendix in the manuscript.
     if has(s("appendix")) {sec([Appendix],s("appendix"))}
+    if has(s("bibliography")) or has(s("bib_manual")) {
+      block(width:100%,above:6pt,text(style:"italic")[References not included in the abstract manuscript. Select Separate references for the list to enter in the submission portal.])
+    }
   }
 }

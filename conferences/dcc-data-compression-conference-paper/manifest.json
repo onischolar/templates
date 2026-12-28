@@ -1,0 +1,67 @@
+{
+  "id": "dcc-data-compression-conference-paper",
+  "name": {
+    "zh": "IEEE 数据压缩会议（DCC）论文",
+    "en": "IEEE Data Compression Conference (DCC) Paper"
+  },
+  "description": {
+    "zh": "适用于 IEEE 数据压缩会议（DCC）单栏论文及录用海报摘要。",
+    "en": "Single-column Data Compression Conference (DCC) submissions and accepted poster summaries."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "2027 DCC Information for Authors and official manuscript template",
+    "url": "https://datacompressionconference.org/information-for-authors/"
+  },
+  "params": {
+    "section_numbering": {
+      "type": "boolean",
+      "label": {
+        "zh": "标题编号",
+        "en": "Section numbering"
+      },
+      "description": "DCC permits numbered or unnumbered headings.",
+      "default": true,
+      "setup": true
+    },
+    "center_headings": {
+      "type": "boolean",
+      "label": {
+        "zh": "标题居中",
+        "en": "Center headings"
+      },
+      "description": "DCC permits centered or left-aligned section headings.",
+      "default": false,
+      "setup": true
+    },
+    "postal_addresses": {
+      "type": "string",
+      "label": {
+        "zh": "单位邮寄地址",
+        "en": "Affiliation addresses"
+      },
+      "description": "Street addresses in affiliation order, separated by semicolons.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "ai-use",
+    "bibliography"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "postal_addresses"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

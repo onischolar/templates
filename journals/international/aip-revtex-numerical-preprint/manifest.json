@@ -5,22 +5,22 @@
     "en": "AIP REVTeX Numerical Preprint Submission"
   },
   "description": {
-    "zh": "适用于《Journal of Applied Physics》等采用 AIP REVTeX 单栏顺序编码制版式的期刊研究论文初次投稿。 补充材料正文放 supplementary-content，另选独立补材输出。",
-    "en": "For initial research article submissions to Journal of Applied Physics and other AIP journals using the single-column numbered REVTeX preprint format. The supplementary-content section is exported only in Separate supplement PDF mode."
+    "zh": "适用于 Journal of Applied Physics（JAP）与 Applied Physics Letters（APL、Appl. Phys. Lett.）等 AIP REVTeX 单栏顺序编码制初投稿；APL Letter 正文无节标题。",
+    "en": "For Journal of Applied Physics (JAP), Applied Physics Letters (APL, Appl. Phys. Lett.) and other AIP single-column numbered REVTeX preprints. APL Letters use a continuous body without section headings."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "reference": {
-    "label": "AIP general author instructions and REVTeX 4.2 preprint",
-    "url": "https://pubs.aip.org/pages/author-instructions/"
+    "label": "AIP Publishing Author Instructions",
+    "url": "https://pubs.aip.org/pages/author-instructions"
   },
-  "citationStyle": "nature-no-et-al",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/aip-revtex-numerical-preprint/citation.csl",
   "params": {
     "preprint_identifier": {
       "type": "string",
       "label": {
-        "zh": "预印本内部稿件编号（如有）",
+        "zh": "预印本内部稿件编号",
         "en": "Preprint manuscript identifier, if applicable"
       }
     },
@@ -41,6 +41,16 @@
       },
       "description": "Put the file content in supplementary-content; enable to export it alone. For independent references use a separate manuscript.",
       "setup": true
+    },
+    "letter_format": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "短通讯",
+        "en": "Letter format"
+      },
+      "description": "For APL Letters, use continuous prose without body section headings.",
+      "setup": true
     }
   },
   "review": {
@@ -52,7 +62,9 @@
       "author-notes",
       "acknowledgements",
       "competing-interests",
-      "author-contributions"
+      "author-contributions",
+      "data-availability",
+      "ethics-approval"
     ]
   },
   "slotOrder": [
@@ -65,10 +77,13 @@
     "acknowledgements",
     "competing-interests",
     "ethics-approval",
+    "ethics-approval-blind",
     "author-contributions",
     "data-availability",
+    "data-availability-blind",
     "appendix",
     "bibliography",
     "supplementary-content"
-  ]
+  ],
+  "requires": "0.19.0"
 }

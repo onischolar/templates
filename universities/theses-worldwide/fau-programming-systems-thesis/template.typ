@@ -291,4 +291,8 @@
     if has("biography") {odd();metadata("fau-content");v(50pt);h0([Lebenslauf]);slot("biography")}
     if has("declaration") {odd();metadata("fau-content");v(50pt);h0([Selbstständigkeitserklärung]);slot("declaration")}
   }
+
+  if (not doctor) and not meta.is_blind and ("publications", "contribution", "biography",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(if meta.lang_code == "de" { "Publikationen, Erklärung zum Eigenanteil und Lebenslauf gehören zur Dissertation. Wählen Sie Doktorarbeit, um diese Abschnitte zu prüfen." } else { "These publication, contribution and biography sections belong to the doctoral format. Choose Doctorate to review them." }))
+  }
 }

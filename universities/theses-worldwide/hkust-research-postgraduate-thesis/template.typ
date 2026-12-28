@@ -14,14 +14,14 @@
   let pb()=pagebreak(weak:true)
   set document(title:meta.title,author:names)
   set text(font:(..latin-serif,..zh-serif),size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
-  set par(leading:6pt,spacing:6pt,justify:true)
+  set par(leading:8.7pt,spacing:8.7pt,justify:true)
   set heading(numbering:"1.1")
   set page(paper:"a4",margin:margin,numbering:"i",number-align:center+bottom)
   show quote.where(block:true):set par(leading:0pt,spacing:0pt)
   show footnote.entry:set par(leading:0pt,spacing:0pt)
-  show figure.caption:set par(leading:6pt,spacing:6pt)
+  show figure.caption:set par(leading:8.7pt,spacing:8.7pt)
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set par(leading:6pt,spacing:6pt,justify:false)
+  show heading:set par(leading:8.7pt,spacing:8.7pt,justify:false)
   let start(t,b,listed:true)={pb();align(center,heading(t,numbering:none,outlined:listed));b}
   align(center,{
     v(.35fr);block(meta.title)
@@ -98,5 +98,5 @@
   if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     start([Bibliography and References],render-bib(s("bibliography"),size:12pt,leading:6pt,entry-spacing:6pt))
   }
-  if has("appendix"){start([Appendix],{set heading(numbering:"A.1");counter(heading).update(0);s("appendix")})}
+  if has("appendix"){start([Appendix],{set heading(numbering:"A.1", supplement: [Appendix]);counter(heading).update(0);s("appendix")})}
 }

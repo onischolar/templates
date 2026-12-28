@@ -1,0 +1,152 @@
+{
+  "id": "hfes-aspire-proceedings-submission",
+  "name": {
+    "zh": "HFES ASPIRE 人因与工效学年会论文集",
+    "en": "HFES ASPIRE Annual Meeting Proceedings"
+  },
+  "description": {
+    "zh": "适用于 HFES ASPIRE 年会完整论文与扩展摘要的匿名出版预审、具名终稿和完整核对稿。",
+    "en": "For HFES ASPIRE full proceedings papers and extended abstracts, including anonymous pre-publication and named final manuscript modes."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "HFES ASPIRE 2026 Proceedings Publication Template",
+    "url": "https://www.hfes.org/Events/ASPIRE-International-Annual-Meeting/Presenter-Resources"
+  },
+  "params": {
+    "paper_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Paper type"
+      },
+      "default": "full",
+      "options": [
+        "full",
+        "extended"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "full": {
+          "zh": "完整论文",
+          "en": "Full paper"
+        },
+        "extended": {
+          "zh": "扩展摘要",
+          "en": "Extended abstract"
+        }
+      },
+      "description": "Full paper: 5 pages; extended abstract: 2 pages. Both exclude references from the limit."
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "review",
+      "options": [
+        "review",
+        "final",
+        "complete",
+        "artwork"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "review": {
+          "zh": "出版预审版",
+          "en": "Pre-publication review"
+        },
+        "final": {
+          "zh": "终稿版",
+          "en": "Final manuscript"
+        },
+        "complete": {
+          "zh": "完整具名核对稿",
+          "en": "Complete named proof"
+        },
+        "artwork": {
+          "zh": "图表核对稿",
+          "en": "Artwork and table proof"
+        }
+      },
+      "description": "Use anonymous review for pre-publication review. Upload original figure and table files; artwork proof is for checking only."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "Complete the required declaration, or select No conflict if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "无",
+          "en": "No conflict"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      },
+      "description": "Complete the required funding section, or select No funding if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "无",
+          "en": "No funding"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "conflicts",
+    "funding",
+    "anonymous-conflicts",
+    "anonymous-funding",
+    "acknowledgements",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateSlots": [
+      "conflicts",
+      "funding",
+      "acknowledgements",
+      "author-contact"
+    ],
+    "privateFields": [
+      "conflict_status",
+      "funding_status"
+    ]
+  }
+}

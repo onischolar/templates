@@ -2,13 +2,19 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let mode = get("document_mode", default: "review-copy")
   let is-main = mode == "manuscript"
-  let named = not meta.is_blind and mode in ("review-copy", "title-page")
+  let named = not meta.is_blind and mode in ("review-copy","title-page","manuscript")
   let author-list = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en", default: "") != "" { u.name_en } else { u.at("name", default: "") }
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
@@ -67,7 +73,7 @@
   show figure.where(kind: image): set figure(alt: "Legend for a separately supplied figure; the source image is omitted.") if is-main
   show figure.where(kind: image): it => context {
     let parts = if is-main { oni-parts(it) } else { none }
-    if parts == none { if is-main and it.caption != none { it.caption } else { it } } else {
+    if parts == none { if is-main and it.caption != none { it.caption; oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿」檢視，並另行上傳原圖。") } else { it } } else {
       block(width: 100%, above: 8pt, below: 8pt, sticky: parts.body.func() == grid or parts.translated != none or parts.note != none, align(left, {
         if parts.number != none { parts.number }
         if parts.title != none {
@@ -82,6 +88,7 @@
       }
       if parts.translated != none { block(width: 100%, above: 0.35em, sticky: parts.note != none, align(left, parts.translated)) }
       if parts.note != none { block(width: 100%, above: 0.35em, align(left, text(size: 0.85em, parts.note))) }
+      oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿」檢視，並另行上傳原圖。")
       parts.footnotes
     }
   }
@@ -139,6 +146,14 @@
       if has("no-patient-or-public-contribution") { [*No Patient or Public Contribution:* #slot("no-patient-or-public-contribution")]; parbreak() }
     }
   }
+  let print-references(fresh: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      heading(numbering: none)[References]
+      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt) }
+      else { slot("bib_manual") }
+    }
+  }
   let print-supplement() = {
     if has("appendix") {
       part("appendix", "Supplementary material")
@@ -150,11 +165,22 @@
     part("tables", "Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
-    print-supplement()
+    if has("appendix") { print-supplement() }
+    else {
+      part("introduction", "Introduction")
+      part("methods", "Methods")
+      part("results", "Results")
+      if has("body") { slot("body"); parbreak() }
+      part("discussion", "Discussion")
+      part("tables", "Tables")
+      part("figure-legends", "Figure legends")
+      part("figures", "Figures")
+    }
+    print-references()
   } else if mode == "title-page" {
     print-title()
   } else {
-    print-title(details: not is-main)
+    print-title(details:named)
     print-abstract()
     print-keywords()
     part("introduction", "Introduction")
@@ -163,7 +189,7 @@
     part("methods", "Methods")
     part("participants", "Participants", level: 2)
     part("data-collection", "Data collection", level: 2)
-    part("ethical-considerations", "Ethical considerations", level: 2)
+    part(if not meta.is_blind {"ethical-considerations"} else {"anonymous-ethical-considerations"}, "Ethical considerations", level: 2)
     part("data-analysis", "Data analysis", level: 2)
     part("results", "Results")
     if has("body") { slot("body"); parbreak() }
@@ -172,10 +198,7 @@
     part("conclusion", "Conclusion")
     part("implications-for-practice", "Implications for practice")
     part("data-availability", "Data availability")
-    if has("bibliography") {
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-    }
+    print-references(fresh: false)
     if is-main {
       show figure.where(kind: table): set figure(alt: "Caption for a separately supplied table; the grid is omitted.")
       show figure.where(kind: table): it => context {
@@ -193,6 +216,8 @@
     } else { part("tables", "Tables", fresh: false) }
     part("figure-legends", "Figure legends", fresh: false)
     part("figures", if is-main and true { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: false)
-    if not is-main { print-supplement() }
+    if not is-main { print-supplement() } else if has("appendix") {
+      oni-export-notice("Appendix material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")
+    }
   }
 }

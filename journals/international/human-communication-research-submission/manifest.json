@@ -1,0 +1,112 @@
+{
+  "id": "human-communication-research-submission",
+  "name": {
+    "zh": "《人类传播研究》投稿",
+    "en": "Human Communication Research Submission"
+  },
+  "description": {
+    "zh": "适用于《人类传播研究》匿名论文投稿及具名核对稿。",
+    "en": "For Human Communication Research anonymous manuscript submissions and named checking copies."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Human Communication Research Author Instructions",
+    "url": "https://academic.oup.com/hcr/pages/General_Instructions"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": "Short title for running head, e.g. COMMUNICATION RESEARCH."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "public-significance",
+    "body",
+    "data-availability-blind",
+    "appendix",
+    "bibliography",
+    "notes",
+    "tables",
+    "figures",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "ai-declaration",
+    "biography",
+    "data-availability",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "ai-declaration",
+      "biography",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

@@ -1,0 +1,129 @@
+{
+  "id": "university-of-nebraska-at-kearney-masters-thesis",
+  "name": {
+    "zh": "内布拉斯加大学卡尼分校硕士学位论文",
+    "en": "University of Nebraska at Kearney Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于内布拉斯加大学卡尼分校硕士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses at the University of Nebraska at Kearney. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Guidelines for the Preparation of Your Master’s Thesis, April 15, 2025",
+    "url": "https://www.unk.edu/academics/gradstudies/admissions/grad-files/Grad%20Files/thesis-guide.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Department or school name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Name | department; separate members with semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the optional copyright notice.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Name of the bibliography section for your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "pagination": {
+      "type": "string",
+      "label": {
+        "zh": "正文页码",
+        "en": "Body page numbers"
+      },
+      "description": "Choose the page-number position prescribed by your style.",
+      "setup": true,
+      "default": "upper",
+      "options": [
+        "upper",
+        "lower-center",
+        "lower-right"
+      ],
+      "optionLabels": {
+        "upper": {
+          "zh": "右上",
+          "en": "Upper right"
+        },
+        "lower-center": {
+          "zh": "底部居中",
+          "en": "Bottom center"
+        },
+        "lower-right": {
+          "zh": "右下",
+          "en": "Lower right"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

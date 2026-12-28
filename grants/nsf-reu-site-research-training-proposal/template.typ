@@ -81,4 +81,14 @@
     sec("student-details","Pre-selected student details (if applicable)")
     refs("References")
   }
+  if meta.at("document_part", default: "site") in ("site", "summary", "supplement",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "文獻表不列在此匯出稿中。請在匯出選項中選擇「參考文獻」產生。" }
+      else if code == "zh" { "文献表不列在此导出件中。请在导出选项中选择“参考文献”生成。" }
+      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « References Cited » dans les options d’export." }
+      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「References Cited」を選択してください。" }
+      else { "The reference list belongs in a separate export. Select “References Cited” in the export options to create it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

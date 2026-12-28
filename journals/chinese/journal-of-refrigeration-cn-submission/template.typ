@@ -1,6 +1,22 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Notes in the front matter remain readable without relying on page-bottom
+  // placement inside a floating full-width block.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -60,6 +76,10 @@
   let fields=entries.filter(((k,t))=>has(s("abstract-en-"+k))).map(((k,t))=>
     row([#strong(t) #s("abstract-en-"+k)],font:latin-serif))
   let summary-end=block(width:100%,{
+    let other=if g("article_type")=="review"{("objective","methods","results","conclusions")}else{("significance","progress","prospect")}
+    if other.any(k=>has(s("abstract-en-"+k))){
+      row([另填的英文结构摘要栏目不属于当前论文类型，原稿内容仍保留；请在稿件设置中选择对应论文类型，或合并至当前类型的摘要栏目。])
+    }
     if meta.keywords_en_list.len()>0{
       row([#strong[Keywords] #meta.keywords_en_list.join("; ")],font:latin-serif)
     }
@@ -164,7 +184,42 @@
   show table:set text(size:8.82pt)
   show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   s("body")
-  if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if has(s("appendix")){context{
+    let heading-before=counter(heading).get()
+    let image-before=counter(figure.where(kind:image)).get()
+    let table-before=counter(figure.where(kind:table)).get()
+    let equation-before=counter(math.equation).get()
+    {
+      let app=s("appendix")
+      let items=app.fields().at("children",default:(app,))
+      let starts=items.enumerate().filter(pair=>pair.last().func()==heading and pair.last().depth==1).map(pair=>pair.first())
+      let bounds=(0,)+starts.slice(calc.min(1,starts.len()))+(items.len(),)
+      counter(heading).update(0)
+      set heading(numbering:(..nums)=>{
+        let ns=nums.pos()
+        if ns.len()==1 {"附录 "+numbering("A",ns.first())}
+        else {numbering("A.1",..ns)}
+      },supplement:[附录])
+      if starts.len()==0{
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+      }
+      for index in range(bounds.len()-1){
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let appendix-item-number(n)=numbering("A1",index+1,n)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        show math.equation.where(block:true):set math.equation(numbering:n=>[(#appendix-item-number(n))])
+        items.slice(bounds.at(index),bounds.at(index+1)).join()
+      }
+    }
+    counter(heading).update(heading-before)
+    counter(figure.where(kind:image)).update(image-before)
+    counter(figure.where(kind:table)).update(table-before)
+    counter(math.equation).update(equation-before)
+  }}
   if named and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
   if named and has(g("local_funding")){row(g("local_funding"))}
   if named and has(g("local_funding_en")){row(g("local_funding_en"),font:latin-serif)}
@@ -194,12 +249,11 @@
       }
     }else{render-bib(slots.bibliography,size:8.82pt,leading:4.5pt)}
   }
-  if named and has(g("corresponding_bio")){
-    block(sticky:true,row([通信作者简介],font:zh-strong))
-    row(g("corresponding_bio"))
-  }
-  if named and has(g("corresponding_bio_en")){
-    block(sticky:true,row([About the corresponding author],font:latin-serif,weight:"bold"))
-    row(g("corresponding_bio_en"),font:latin-serif)
+  let bios=(("corresponding_bio",[通信作者简介],zh-strong,zh-serif,"regular"),("corresponding_bio_en",[About the corresponding author],latin-serif,latin-serif,"bold"))
+  for (key,title,head-font,body-font,weight) in bios {
+    if named and has(g(key)){
+      block(sticky:true,row(title,font:head-font,weight:weight))
+      row(g(key),font:body-font)
+    }
   }
 }

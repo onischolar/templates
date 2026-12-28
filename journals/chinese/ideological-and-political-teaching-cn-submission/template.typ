@@ -76,10 +76,59 @@
     if meta.keywords_en_list.len()>0{plain([#strong[Keywords:] #meta.keywords_en_list.join("; ")]);parbreak()}
   }
   slot("body")
-  if p(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
-  if other-style and slots.bib_entries.len() > 0 {
+  if p(slot("appendix")){{
+      let ap-content=slot("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
+  let manual-bib=slots.at("bib_manual",default:none)
+  if other-style and (manual-bib not in (none,[],[ ],"") or slots.bib_entries.len()>0) {
     parbreak()
-    slots.at("bibliography", default: none)
+    slots.at("bibliography",default:none)
+  } else if not other-style and manual-bib not in (none,[],[ ],"") {
+    let lang=meta.at("lang",default:"zh-CN")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant"){[本刊採隨文註釋，不列文末參考文獻表。手錄書目仍保留於原稿，請將相關條目移入相應註釋。]}
+      else if meta.at("lang_code",default:"zh")=="zh"{[本刊采用随文注释，不列文末参考文献表。手录书目仍保留在原稿，请将相关条目移入相应注释。]}
+      else{[This journal uses notes rather than an end-of-text reference list. Your manually entered references remain in the manuscript; move the relevant entries into the corresponding notes before submission.]}
+    block(width:100%,above:5pt,below:5pt,text(notice))
   }
   if named{
     if p(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}

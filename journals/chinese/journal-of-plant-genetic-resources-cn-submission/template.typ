@@ -167,6 +167,9 @@
     field([Key words: ],meta.at("keywords_en_list",default:()).join("；"),font:latin-serif)
   }
   part("body")
+  if has(part("appendix")) {
+    block(width:100%,above:gap,below:gap,run([附录未排入正文稿。请在「导出文件」中选择「独立附加材料（附录）」另存。],caption-size))
+  }
   if named and has(part("acknowledgements")){
     block(sticky:true,below:gap,run([致谢],caption-size,font:zh-sans,weight:"bold"))
     part("acknowledgements")

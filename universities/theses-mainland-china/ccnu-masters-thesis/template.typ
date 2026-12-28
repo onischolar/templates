@@ -211,13 +211,16 @@
       if root(x){
         new();reset();k+=1
         if app{
-          let h=heading([附录#k　#x.body],numbering:none)
+          counter(heading).update(k - 1)
+          let h=heading(x.body,numbering:n=>[附录#n],supplement:[节])
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
+          counter(heading).update((k,0))
         }else{x}
       }else{
         let j=calc.max(1,k)
-        let fmt(n)=[#j#(".")#n]
+        let fmt(n)=if app{numbering("A1",j,n)}else{[#j#(".")#n]}
+        set heading(numbering:if app{"1.1"}else{chapter})
         set figure(numbering:fmt)
         set math.equation(numbering:n=>[（#fmt(n)）])
         x

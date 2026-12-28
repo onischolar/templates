@@ -1,0 +1,139 @@
+{
+  "id": "british-journal-of-sociology-submission",
+  "name": {
+    "zh": "《英国社会学杂志》投稿",
+    "en": "The British Journal of Sociology Submission"
+  },
+  "description": {
+    "zh": "适用于《英国社会学杂志》匿名投稿、具名题名页及独立图表文件。",
+    "en": "For The British Journal of Sociology research submissions, with anonymous manuscript, separate named title page and display export."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "the-british-journal-of-sociology",
+  "reference": {
+    "label": "The British Journal of Sociology Submission Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14684446/homepage/forauthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "title",
+        "review-copy",
+        "displays",
+        "abstract",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "首稿含图表",
+          "en": "Initial submission with displays"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "displays": {
+          "zh": "独立图表（可选单件）",
+          "en": "Separate displays (individual index)"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Count the complete manuscript, including abstract, notes, bibliography and appendix.",
+      "default": ""
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "default": "",
+      "description": "Date of submission or last revision, e.g. 12 December 2026."
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "zh": "图表序号",
+        "en": "Display index"
+      },
+      "default": 0,
+      "description": "In the separate displays file, use 0 for all or a 1-based index for one display."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "permissions",
+    "author-contributions",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "permissions",
+      "author-contributions",
+      "ai-declaration"
+    ]
+  }
+}

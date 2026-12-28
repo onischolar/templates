@@ -68,7 +68,7 @@
   show heading.where(level:2):head=>block(width:100%,sticky:true,inset:(left:24pt),head)
   show heading.where(level:3):head=>context{
     set text(font:zh-kai,size:12pt,weight:"regular")
-    if head.numbering!=none{hnum(..counter(heading).at(head.location()));h(.5em)}
+    if head.numbering!=none{numbering(head.numbering, ..counter(heading).at(head.location()));h(.5em)}
     head.body
     h(.5em)
   }
@@ -102,7 +102,35 @@
   if ok(funding()){place(bottom,float:true,clearance:10pt,funding())}
   front()
   oni-run-in-headings(body,levels:(3,))
-  if ok(sl("appendix")){heading(numbering:none)[附录];sl("appendix")}
+  if ok(sl("appendix")){
+    let app-label = [附录]
+    let app = sl("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+  }
   if not blind and ok(sl("acknowledgements")){row([#strong[致谢：]#sl("acknowledgements")],fs:12pt,pitch:20.7pt)}
   if slots.bib_entries.len()>0 or ok(sl("bibliography")){
     block(sticky:true,row([参考文献],fs:12pt,pitch:20.7pt,weight:"bold",at:center,above:8.7pt))

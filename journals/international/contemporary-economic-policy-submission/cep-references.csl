@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+  <info>
+    <title>Contemporary Economic Policy — manuscript references</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/contemporary-economic-policy-submission/cep-references.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/contemporary-economic-policy-submission/cep-references.csl" rel="self"/>
+    <link href="http://www.zotero.org/styles/harvard-cite-them-right" rel="template"/>
+    <link href="http://www.zotero.org/styles/harvard-cite-them-right-11th-edition" rel="template"/>
+    <link href="https://onlinelibrary.wiley.com/page/journal/14657287/homepage/guide.htm" rel="documentation"/>
+    <author>
+      <name>Patrick O'Brien</name>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="generic-base"/>
+    <summary>Harvard according to Cite Them Right, 11th edition.</summary>
+    <updated>2026-12-07T10:42:48+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+<macro name="author"><names variable="author"><name name-as-sort-order="first" sort-separator=", " initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="always"/><substitute><names variable="editor"/></substitute></names></macro>
+<macro name="author-short"><names variable="author"><name form="short" and="text" delimiter=", " delimiter-precedes-last="always"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+<macro name="editor"><names variable="editor"><label form="verb" suffix=" "/><name initialize-with=". " and="text" delimiter=", "/></names></macro>
+<macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+<macro name="publisher"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+<macro name="edition"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></if><else><text variable="edition"/></else></choose></macro>
+<macro name="link"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose></macro>
+<citation et-al-min="4" et-al-use-first="1" disambiguate-add-year-suffix="true" disambiguate-add-names="true" collapse="year"><sort><key macro="author"/><key macro="year"/></sort><layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><group delimiter=" "><text macro="author-short"/><text macro="year"/></group><text variable="locator"/></group></layout></citation>
+<bibliography hanging-indent="true" entry-spacing="0"><sort><key macro="author"/><key macro="year"/><key variable="title"/></sort><layout suffix="."><group delimiter=". "><text macro="author"/><choose>
+<if type="article-journal article-magazine article-newspaper" match="any"><text variable="title" quotes="true"/><group delimiter=", "><text variable="container-title" font-style="italic"/><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text macro="year"/><text variable="page"/></group></if>
+<else-if type="book"><text variable="title" font-style="italic"/><text macro="edition"/><group delimiter=", "><text macro="publisher"/><text macro="year"/></group></else-if>
+<else-if type="chapter paper-conference" match="any"><group delimiter=", "><text variable="title" quotes="true"/><text variable="container-title" prefix="in " font-style="italic"/><text macro="editor"/></group><group delimiter=", "><text macro="publisher"/><text macro="year"/><text variable="page"/></group></else-if>
+<else-if type="thesis report" match="any"><text variable="title" quotes="true"/><group delimiter=", "><text variable="genre"/><text variable="number"/><text variable="publisher"/><text macro="year"/></group></else-if>
+<else><text variable="title" quotes="true"/><text variable="container-title"/><text macro="year"/></else></choose><text macro="link"/></group></layout></bibliography>
+</style>

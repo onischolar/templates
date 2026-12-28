@@ -1,0 +1,177 @@
+{
+  "id": "business-and-society-submission",
+  "name": {
+    "zh": "商业与社会投稿稿",
+    "en": "Business & Society Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Business & Society 的匿名研究论文投稿、独立题名页及补充材料。",
+    "en": "For Business & Society anonymous research submissions, separate title page and supporting information."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Business & Society Author Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/BAS"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        }
+      },
+      "description": "The anonymous review switch controls names. Submit main and title page separately; supplement and artwork have separate exports.",
+      "setup": true
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "options": [
+        "unspecified",
+        "not-required"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Enter statement"
+        },
+        "not-required": {
+          "zh": "无需审批",
+          "en": "Not required"
+        }
+      },
+      "description": "Select Not required if applicable; otherwise enter the ethics approval statement in the Ethical considerations section."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Enter statement"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflict"
+        }
+      },
+      "description": "Select No conflict if applicable; otherwise enter the disclosure in Declaration of conflicting interest."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "研究资助",
+        "en": "Funding"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Enter statement"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      },
+      "description": "Select No funding if applicable; otherwise enter the support details in Funding statement."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "trial-registration",
+    "ai-ideas",
+    "ai-literature",
+    "ai-data",
+    "ai-language",
+    "ai-other",
+    "ai-manuscript"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "ai-ideas",
+      "ai-literature",
+      "ai-data",
+      "ai-language",
+      "ai-other"
+    ]
+  },
+  "class": "article"
+}

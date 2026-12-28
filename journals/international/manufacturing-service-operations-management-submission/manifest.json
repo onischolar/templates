@@ -1,0 +1,96 @@
+{
+  "id": "manufacturing-service-operations-management-submission",
+  "name": {
+    "zh": "制造与服务运营管理投稿稿",
+    "en": "Manufacturing & Service Operations Management Manuscript"
+  },
+  "description": {
+    "zh": "适用于《制造与服务运营管理》匿名投稿主稿与独立在线附录，以及具名录用稿。",
+    "en": "For Manufacturing & Service Operations Management anonymous submissions, online appendix and accepted named manuscript."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "institute-for-operations-research-and-the-management-sciences",
+  "reference": {
+    "label": "Manufacturing & Service Operations Management Author Guidelines",
+    "url": "https://pubsonline.informs.org/page/msom/submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "appendix"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "具名录用稿",
+          "en": "Named accepted manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        }
+      },
+      "description": {
+        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
+        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-problem",
+    "abstract-methodology",
+    "abstract-implications",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "data-availability",
+    "ai-declaration",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "data-availability",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.18.4"
+}

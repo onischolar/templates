@@ -29,7 +29,7 @@
   set document(title: meta.title, author: names)
   set page(paper: "a4", margin: 28mm, numbering: "1", number-align: center + bottom, footer-descent: 18pt)
   set text(font: latin-serif + zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
-  set par(leading: if meta.at("double_spacing", default: false) { 12pt } else { 6pt }, spacing: 10pt)
+  set par(leading: if meta.at("double_spacing", default: false) {15.6pt}else{8.7pt}, spacing: 10pt)
   show quote.where(block: true): set par(leading: 0pt)
   show footnote.entry: set par(leading: 0pt)
   show footnote.entry: set text(size: 10pt)

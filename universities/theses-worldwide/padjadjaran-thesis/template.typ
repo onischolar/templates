@@ -255,6 +255,7 @@
   if article and has(s("abbreviations")){front([DAFTAR SINGKATAN]);single(s("abbreviations"));next()}
   if has(s("symbols")){front(if article {[DAFTAR NOTASI]}else{[DAFTAR LAMBANG]});single(s("symbols"));next()}
   if not article and has(s("abbreviations")){front([DAFTAR SINGKATAN]);single(s("abbreviations"));next()}
+  if not article and has(s("terms")) {block(width:100%,above:6pt,below:6pt,[Daftar istilah dicetak dalam mode Disertasi Kumpulan Artikel. Pilih mode tersebut pada jenis naskah.])}
   if article and has(s("terms")){front([DAFTAR ISTILAH]);single(s("terms"));next()}
   list-appendix()
   phase.update(2)
@@ -305,6 +306,7 @@
     s("body")
   }
   if has(s("bibliography")){next();front([DAFTAR PUSTAKA]);render-bib(s("bibliography"),size:12pt,leading:1.8pt,hanging-indent:1cm)}
+  if named and (not phd or article) and has(s("dalil")) {block(width:100%,above:6pt,below:6pt,[Dalil dicetak pada disertasi doktor dalam format monograf. Pilih jenis disertasi tersebut.])}
   if named and phd and not article and has(s("dalil")){next();front([DALIL]);s("dalil")}
   if has(s("appendix")){
     next()

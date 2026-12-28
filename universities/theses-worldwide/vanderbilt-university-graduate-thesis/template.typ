@@ -239,4 +239,8 @@
       }
     }
   }
+
+  if (not admin) and ("abstract",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text("The abstract is a separate administrative document at Vanderbilt and is not included in the bound thesis. Choose Administrative file in Output mode to export the signed title page and abstract."))
+  }
 }

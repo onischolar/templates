@@ -112,8 +112,9 @@
       show heading.where(level:2): set block(above:lead + sz/2)
       get("body")
     }
-    section("abstract",tr([Zusammenfassung],[Summary]))
+    section(if de and not has("abstract"){"summary-de"}else{"abstract"},tr([Zusammenfassung],[Summary]))
     if not de {section("summary-de",[Zusammenfassung],language:"de")}
+  if de and has("abstract") and has("summary-de"){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",tr([Die deutsche Zusammenfassung wird bereits aus dem Feld Abstract übernommen. Führen Sie die Texte in einer einzigen Zusammenfassung zusammen.],[The German summary already uses the primary Abstract field. Combine both texts into one summary.])))}
     if has("bibliography") {
       heading(level:1,numbering:none,tr([Literaturverzeichnis],[References]))
       render-bib(get("bibliography"),size:sz,leading:0pt,entry-spacing:3pt,hanging-indent:18pt)

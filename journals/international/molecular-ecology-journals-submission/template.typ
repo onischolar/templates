@@ -52,6 +52,17 @@
   show figure: set block(above: 11.7pt, below: 11.7pt)
   set table(align: left+top, inset: (x: 4pt, y: 5pt))
   show table.cell: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
+  let has-note(v)=v.func()==footnote or v.fields().at("children",default:()).any(has-note) or (v.has("body") and has-note(v.body))
+  show table:t=>if has-note(t){context{
+    let first=counter(footnote).get().first()
+    set footnote(numbering:n=>{
+      let local=calc.max(1,n - first)
+      ("†","‡","§","¶").at(calc.rem(local - 1,4))+if local>4{str(calc.floor((local - 1)/4)+1)}else{""}
+    })
+    t
+    counter(footnote).update(first)
+  }}else{t}
+
   set math.equation(numbering: "(1)", number-align: right)
   show math.equation.where(block: true): set block(above: 10pt, below: 10pt)
   show footnote.entry: set text(size: 9pt)
@@ -61,6 +72,13 @@
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
     part("supporting-information", "Supporting information")
     part("appendix", "Appendix")
+    if (has("supporting-information") or has("appendix")) and has("bibliography") {
+      heading(numbering: none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)
+    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
+      heading(numbering: none)[References]
+      slot("bib_manual")
+    }
   } else if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {
@@ -124,8 +142,18 @@
         heading(numbering: none)[References]
         render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)
       }
-      part("data-accessibility", "Data accessibility")
-      part("benefit-sharing", "Benefit sharing")
+      if has("data-accessibility") or has("benefit-sharing"){
+        heading(numbering:none)[Data Accessibility and Benefit-Sharing]
+        if has("data-accessibility"){
+          heading(level:2,numbering:none)[Data Accessibility Statement]
+          slot("data-accessibility")
+        }
+        if has("benefit-sharing"){
+          heading(level:2,numbering:none)[Benefit-Sharing Statement]
+          slot("benefit-sharing")
+          parbreak()
+        }
+      }
       if named {part("author-contributions", "Author contributions")}
       part("tables", "Tables")
       part("figures", "Figures")

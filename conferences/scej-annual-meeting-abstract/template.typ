@@ -53,13 +53,13 @@
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: (top: 23mm, bottom: 23mm, left: 19mm, right: 19mm), columns: columns-count, numbering: none)
   set columns(gutter: 6mm)
-  set text(font: zh-serif, lang: meta.lang_code, size: 9.8pt, top-edge: 1em, bottom-edge: 0pt)
+  set text(font: zh-serif, lang: meta.lang_code, size: 10pt, top-edge: 1em, bottom-edge: 0pt)
   set par(leading: 4.7pt, spacing: 4.7pt, first-line-indent: (amount: 1em, all: true), justify: true)
   set heading(numbering: "1.1")
   show heading: set text(font: zh-strong, size: 10pt, weight: "bold")
-  show heading.where(level: 2): set text(size: 9.8pt)
-  show heading.where(level: 3): set text(size: 9.8pt)
-  show heading.where(level: 4): set text(size: 9.8pt)
+  show heading.where(level: 2): set text(size: 10pt)
+  show heading.where(level: 3): set text(size: 10pt)
+  show heading.where(level: 4): set text(size: 10pt)
   show heading: set par(first-line-indent: 0pt, justify: false)
   show heading: set block(above: 7pt, below: 4pt, sticky: true)
   set math.equation(numbering: "(1)")
@@ -76,7 +76,7 @@
   show footnote.entry: set par(leading: 3pt, first-line-indent: 0pt)
   let first-page = {
     set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
-    if has(meta.title) { block(width: 100%, inset: (left: 31mm), below: 9pt, align(left, text(font: zh-strong, size: 12pt, weight: "bold", meta.title))) }
+    if has(meta.title) { block(width: 100%, inset: (left: 31mm), below: 9pt, align(left, text(font: zh-strong, size: 14pt, weight: "bold", meta.title))) }
     if authors.len() > 0 {
       block(width: 100%, inset: (left: 31mm), below: 10pt, align(right, text(size: 10pt, authors.enumerate().map(((i, a)) => {
         let unit = units(a).map(z => z.name).join("/")
@@ -95,7 +95,7 @@
   }
   if has(s("bibliography")) {
     heading(numbering: none, outlined: false, if local { [参考文献] } else { [References] })
-    render-bib(s("bibliography"), size: 8.8pt, leading: 3pt, entry-spacing: 3pt, hanging-indent: 10pt)
+    render-bib(s("bibliography"), size: 10pt, leading: 3pt, entry-spacing: 3pt, hanging-indent: 10pt)
   }
   if has(s("appendix")) {
     counter(heading).update(0)

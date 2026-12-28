@@ -1,0 +1,106 @@
+{
+  "id": "srcd-biennial-meeting-submission",
+  "name": {
+    "zh": "儿童发展研究学会 SRCD 双年会摘要与图表",
+    "en": "Society for Research in Child Development (SRCD) Biennial Meeting Submission"
+  },
+  "description": {
+    "zh": "适用于 SRCD 双年会海报、专题研讨、圆桌与专业发展会的在线摘要草稿及匿名图表 PDF。",
+    "en": "For SRCD Biennial Meeting abstract drafts, session descriptions, and anonymous graphics submissions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "SRCD 2027 Call for Submissions (Final v2, August 2026), pp. 6–12",
+    "url": "https://www.srcd.org/sites/default/files/2026-08/SRCD27%20Call%20for%20Submissions_Final_v2.pdf"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Abstract text is copied into the portal; graphics are uploaded together in one anonymous PDF.",
+      "setup": true,
+      "default": "abstract",
+      "options": [
+        "abstract",
+        "graphics",
+        "description",
+        "proof"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "在线摘要",
+          "en": "Abstract draft"
+        },
+        "graphics": {
+          "zh": "独立图表PDF",
+          "en": "Graphics PDF"
+        },
+        "description": {
+          "zh": "会议描述",
+          "en": "Session description"
+        },
+        "proof": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "session_type": {
+      "type": "string",
+      "label": {
+        "zh": "提案类型",
+        "en": "Submission type"
+      },
+      "description": "Poster abstracts ≤500 words; symposium per paper ≤500; roundtable and professional development descriptions ≤1,000.",
+      "setup": true,
+      "default": "poster",
+      "options": [
+        "poster",
+        "symposium",
+        "roundtable",
+        "development"
+      ],
+      "optionLabels": {
+        "poster": {
+          "zh": "海报",
+          "en": "Individual poster"
+        },
+        "symposium": {
+          "zh": "专题研讨",
+          "en": "Paper symposium"
+        },
+        "roundtable": {
+          "zh": "圆桌",
+          "en": "Conversation roundtable"
+        },
+        "development": {
+          "zh": "专业发展",
+          "en": "Professional development"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "integrative-statement",
+    "abstract",
+    "body",
+    "session-description",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

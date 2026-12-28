@@ -109,6 +109,7 @@
     }
     next()
   }
+  if named and approval-mode=="approval" and has("defence-record") {block(width:100%,above:6pt,below:6pt,[A ata de defesa é incluída nas opções Ata ou Ambas. Selecione a modalidade de aprovação correspondente.])}
   if named and approval-mode != "approval" and has("defence-record") {
     slot("defence-record")
     next()

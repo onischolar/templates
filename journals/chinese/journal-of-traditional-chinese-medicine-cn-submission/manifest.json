@@ -72,6 +72,30 @@
         "en": "Corresponding author biography"
       },
       "description": "填写通讯作者姓名及电话号码；电子信箱在作者信息中填写。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -96,7 +120,9 @@
     "privateSlots": [
       "competing-interests",
       "author-contributions",
-      "acknowledgements"
+      "acknowledgements",
+      "ethics",
+      "data-availability"
     ]
   }
 }

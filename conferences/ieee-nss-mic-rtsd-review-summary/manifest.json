@@ -1,0 +1,65 @@
+{
+  "id": "ieee-nss-mic-rtsd-review-summary",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "IEEE 核科学、医学成像与室温半导体探测器会议评审摘要",
+    "en": "IEEE NSS/MIC/RTSD Review Summary and Abstract Proof"
+  },
+  "description": {
+    "zh": "适用于 IEEE 核科学研讨会、医学成像会议及室温半导体探测器会议（NSS/MIC/RTSD）的两页评审稿和出版摘要校对稿。",
+    "en": "For the two-page IEEE NSS/MIC/RTSD review summary and publication abstract proof."
+  },
+  "reference": {
+    "label": "IEEE NSS/MIC/RTSD 2026 Abstract and Summary Guidelines",
+    "url": "https://nssmic.ieee.org/2026/abstract/"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document output"
+      },
+      "default": "summary",
+      "options": [
+        "summary",
+        "abstract-proof"
+      ],
+      "optionLabels": {
+        "summary": {
+          "zh": "两页评审稿",
+          "en": "Review summary (maximum two pages)"
+        },
+        "abstract-proof": {
+          "zh": "出版摘要校对稿",
+          "en": "Publication abstract proof (portal generates final PDF)"
+        }
+      },
+      "description": "Abstract <2,000 characters; no citations, notes, tables or display math. Summary: ≤2 pages. Portal generates the final abstract PDF.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "funding",
+    "author-note",
+    "acknowledgements",
+    "ai-use",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "author-note",
+      "acknowledgements"
+    ]
+  }
+}

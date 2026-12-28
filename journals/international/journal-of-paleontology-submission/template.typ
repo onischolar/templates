@@ -2,6 +2,14 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   show: oni-academic-defaults
   let get(k, default: "") = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -75,6 +83,13 @@
     if filled(meta.title) {block(below: 12pt, text(size: 16pt, weight: "bold", meta.title))}
     part("supporting-information", "Supporting information")
     part("appendix", "Appendix")
+    if (has("supporting-information") or has("appendix")) and has("bibliography") {
+      heading(numbering: none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
+    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
+      heading(numbering: none)[References]
+      slot("bib_manual")
+    }
   } else if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {
@@ -136,8 +151,13 @@
       part("discussion", "Discussion")
       part("conclusion", "Conclusion")
       if named {part("acknowledgements", "Acknowledgments")}
-      if named {part("competing-interests", "Conflict of interest")}
       if named {part("author-contributions", "Author contributions")}
+      let disclosure=if meta.is_blind {"anonymous-competing-interests"} else {"competing-interests"}
+      if has(disclosure) {part(disclosure, "Declaration of competing interests")}
+      else if meta.at("conflict_status",default:"unspecified")=="none" {
+        heading(numbering:none)[Declaration of competing interests]
+        [The author(s) declare none.]
+      }
       part("data-availability", "Data availability")
       if has("bibliography") {
         heading(numbering: none)[References]

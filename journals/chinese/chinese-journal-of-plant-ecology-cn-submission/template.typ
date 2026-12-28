@@ -2,6 +2,53 @@
 
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  show ref: r => context {
+    let target = r.element
+    if target != none and target.func() == figure and r.form == "normal" and r.supplement == auto {
+      let h = query(selector(heading.where(level: 1)).before(target.location())).last(default: none)
+      if h != none and h.supplement == [附录] and h.numbering != none and target.numbering != none {
+        let prefix = numbering(h.numbering, ..counter(heading).at(h.location()))
+        let n = numbering(target.numbering, ..target.counter.at(target.location()))
+        link(r.target, [#prefix#target.supplement#n])
+      } else { r }
+    } else { r }
+  }
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录" + numbering("I", ns.first()) }
+      else { "附录" + numbering("I.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: "A")
+      show figure.where(kind: table): set figure(numbering: "1")
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show:oni-academic-defaults
   let p(x)=x not in (none,[],[ ],"")
   let get(k)=meta.at(k,default:none)
@@ -149,7 +196,7 @@
   set math.equation(numbering:"(1)",number-align:end)
   let main()={
     body
-    if p(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
+    if p(slot("appendix")){render-appendix(slot("appendix"))}
     if named and p(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}
     let bib=slot("bibliography")
     if p(bib){block(width:100%,sticky:true,above:8pt,below:5pt,align(left,text(font:zh-sans,size:10.5pt)[参考文献]));set par(hanging-indent:12pt);render-bib(bib,size:9pt,leading:5.5pt,entry-spacing:5.5pt,hanging-indent:12pt)}

@@ -1,9 +1,111 @@
 {
-  "id":"ieee-sps-ieeeconf-icme",
-  "name":{"zh":"IEEE ICME 2027 会议论文","en":"IEEE ICME 2027 conference paper"},
-  "description":{"zh":"适用于采用新版 IEEE SPS 版式的 ICME 2027 匿名投稿稿及具名终稿。","en":"For anonymous submissions and named final manuscripts for ICME 2027 using the IEEE Signal Processing Society format."},
-  "class":"article","category":"journal","lang":"en-US","citationStyle":"ieee",
-  "reference":{"label":"ICME 2027 Initial Author Instructions and IEEE SPS conference template","url":"https://2027.ieeeicme.org/authors/initial-author-instructions"},
-  "slotOrder":["abstract","body","acknowledgements","bibliography","appendix","funding"],
-  "review":{"privateFields":[],"privateSlots":["acknowledgements","funding"]}
+  "id": "ieee-sps-ieeeconf-icme",
+  "name": {
+    "zh": "IEEE SPS 新版双栏会议论文（ICME、ICIP）",
+    "en": "IEEE SPS Conference Manuscript (ICME, ICIP)"
+  },
+  "description": {
+    "zh": "适用于采用新版 IEEE SPS ieeeconf 双栏版式的 ICME、ICIP 等信号处理会议论文。",
+    "en": "For ICME, ICIP and other conferences that specify the new IEEE SPS ieeeconf two-column format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "IEEE SPS Conference & Workshop Template v1.1 (2026-11-02)",
+    "url": "https://signalprocessingsociety.org/events/conference-workshop-author-resources"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethical-compliance",
+    "acknowledgements",
+    "anonymous-acknowledgements",
+    "competing-interests",
+    "ai-use",
+    "bibliography",
+    "appendix",
+    "supplementary-material",
+    "funding"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  },
+  "params": {
+    "venue": {
+      "type": "string",
+      "default": "icme",
+      "options": [
+        "icme",
+        "icip",
+        "sps"
+      ],
+      "label": {
+        "zh": "会议",
+        "en": "Conference"
+      },
+      "optionLabels": {
+        "icme": {
+          "zh": "ICME 多媒体会议",
+          "en": "ICME"
+        },
+        "icip": {
+          "zh": "ICIP 图像处理会议",
+          "en": "ICIP"
+        },
+        "sps": {
+          "zh": "其他新版 SPS 会议",
+          "en": "Other new SPS format"
+        }
+      },
+      "description": "Use ICME for the Anonymous ICME Submission byline, ICIP for the new SPS format, or Other for other venues.",
+      "setup": true
+    },
+    "review_copy": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "单匿名审稿",
+        "en": "Single-anonymous review"
+      },
+      "description": "Enable line numbers on a named review copy; use manuscript anonymity for double-anonymous review.",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "supplement"
+      ],
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "主论文",
+          "en": "Main paper"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        }
+      },
+      "description": "ICME: select Main paper or Separate supplement PDF for a ZIP submission; Complete keeps appendices in the manuscript.",
+      "setup": true
+    }
+  },
+  "requires": "0.18.4"
 }

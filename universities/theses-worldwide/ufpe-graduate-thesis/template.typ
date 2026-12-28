@@ -206,11 +206,17 @@
   context if query(heading.where(outlined: true)).len() > 0 {
     page-title([SUMÁRIO])
     set par(first-line-indent: 0pt, justify: false)
+    let special(h) = h.depth == 1 and h.supplement in ([APÊNDICE], [ANEXO])
+    let visible(h) = not (article-mode and h.depth > 1 and article-group.at(h.location()) != none)
+    let numbered = query(heading.where(outlined: true)).filter(h => h.numbering != none and not special(h) and visible(h))
+    let widths = numbered.map(h => measure(numbering(h.numbering, ..counter(heading).at(h.location()))).width)
+    let prefix-width = if widths.len() > 0 { calc.max(..widths) } else { 0pt }
     show outline.entry: e => {
       let h = e.element
-      if article-mode and h.depth > 1 and article-group.at(h.location()) != none { return [] }
-      let pref = if h.depth == 1 and h.supplement in ([APÊNDICE], [ANEXO]) { [#h.supplement #e.prefix() –] } else { e.prefix() }
-      link(h.location(), e.indented(pref, [#styl(h, e.body()) #box(width: 1fr) #e.page()]))
+      if not visible(h) { return [] }
+      let prefix = if h.numbering != none and not special(h) { e.prefix() } else { [] }
+      let title = if special(h) { [#h.supplement #e.prefix() – #e.body()] } else { e.body() }
+      link(h.location(), grid(columns: (prefix-width, 1fr), column-gutter: 3pt, align: left + top, prefix, [#styl(h,title) #box(width: 1fr) #e.page()]))
     }
     outline(title: none, depth: 5, indent: 0pt)
     next()

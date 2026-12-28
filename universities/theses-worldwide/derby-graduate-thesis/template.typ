@@ -12,7 +12,7 @@
   let named=not m("is_blind",d:false)
   let names=if named {m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)} else {()}
   let degree=m("degree",d:"Doctor of Philosophy")
-  let lead=6pt
+  let lead=8.7pt
   let gap=lead+8pt
   let flip()=pagebreak(weak:true)
   set document(title:if has(m("title")) {m("title")} else {"University of Derby Research Degree Thesis"},author:names)

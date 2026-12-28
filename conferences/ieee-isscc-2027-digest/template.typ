@@ -83,6 +83,16 @@
     s("body")
     if mode == "draft" { bib(size: 12pt, lead: 15.5pt); s("appendix") }
     if mode == "text" { block(above: 15.5pt, [\[Placeholder for Acknowledgments\]]) }
+    if mode=="text" {
+      if has(s("appendix")) {
+        block(above:6pt,text(style:"italic")[Appendix not included in the anonymous text PDF. Select Combined draft to inspect it.])
+      }
+      if has(s("bibliography")) or has(s("bib_manual")) {
+        block(above:6pt,text(style:"italic")[References not included in the anonymous text PDF. Select Combined draft to inspect them.])
+      }
+      if has(s("abstract")){block(above:6pt,text(style:"italic")[Abstract not included in this text PDF. Select Separate abstract to export it.])}
+      if keys.any(k=>filled(k)) or extras.any(k=>filled(k)){block(above:6pt,text(style:"italic")[Figure panels are not included in the text PDF. Select Separate figure PDF to export them.])}
+    }
   }
   if mode in ("draft", "figures") and (keys.any(k => filled(k)) or extras.any(k => filled(k))) {
     if mode == "draft" { pagebreak(weak: true) }

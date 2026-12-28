@@ -9,16 +9,16 @@
   set document(title:if has(m("title")){m("title")}else{[Research Plan]})
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:bottom+center)
   set text(font:latin-serif,size:10.5pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
-  set par(leading:5.25pt,spacing:10.5pt)
+  set par(leading:7.6pt,spacing:10.5pt)
   set heading(numbering:none)
   show heading:set text(size:11pt,weight:"bold")
   show heading:set block(above:10.5pt,below:5.25pt,sticky:true)
   set figure(gap:7pt)
   show figure.caption:set text(size:10.5pt)
   show figure.where(kind:table):set figure.caption(position:top)
-  show table.cell:set par(leading:5.25pt,spacing:5.25pt)
+  show table.cell:set par(leading:7.6pt,spacing:7.6pt)
   show footnote.entry:set text(size:10.5pt)
-  show footnote.entry:set par(leading:5.25pt,spacing:5.25pt)
+  show footnote.entry:set par(leading:7.6pt,spacing:7.6pt)
   if has(m("title")){block(text(size:12pt,weight:"bold",m("title")))}
   let sec(n,t,k)=if has(s(k)){heading(level:1,[#n #t]);s(k)}
   let summary-fields=(("summary-background",[Background]),("summary-aims",[Aims]),("summary-methods",[Methods]),("summary-results",[Results]),("summary-impact",[Impact]))
@@ -43,6 +43,6 @@
   if has(s("bibliography")){
     pagebreak(weak:true)
     heading(level:1,[3. Bibliography])
-    render-bib(s("bibliography"),size:10.5pt,leading:5.25pt,entry-spacing:5.25pt)
+    render-bib(s("bibliography"),size:10.5pt,leading:7.6pt,entry-spacing:7.6pt)
   }
 }

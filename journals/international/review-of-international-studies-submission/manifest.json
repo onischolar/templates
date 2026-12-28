@@ -1,0 +1,108 @@
+{
+  "id": "review-of-international-studies-submission",
+  "name": {
+    "zh": "国际研究评论投稿稿",
+    "en": "Review of International Studies Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Review of International Studies》研究论文投稿及独立作者资料。",
+    "en": "For Review of International Studies article manuscripts and separate submission information."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/review-of-international-studies-submission/review-of-international-studies.csl",
+  "reference": {
+    "label": "Review of International Studies Author Guidelines",
+    "url": "https://www.cambridge.org/core/journals/review-of-international-studies/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The anonymous review switch controls names. Choose main with footnotes, author information, supplement or checking copy.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "投稿作者信息",
+          "en": "Submission information"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "核对稿",
+          "en": "Checking copy"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Select none only when the authors have declared no competing interests. Otherwise supply the declaration.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "ai-declaration",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "competing-interests",
+    "funding",
+    "ethics",
+    "author-contributions",
+    "biography"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "competing-interests",
+      "funding",
+      "ethics",
+      "author-contributions",
+      "biography",
+      "data-availability"
+    ]
+  },
+  "class": "article"
+}

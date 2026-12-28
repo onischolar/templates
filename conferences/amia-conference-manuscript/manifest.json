@@ -1,0 +1,47 @@
+{
+  "id": "amia-conference-manuscript",
+  "name": {
+    "zh": "美国医学信息学会会议论文及摘要",
+    "en": "AMIA Conference Manuscript"
+  },
+  "description": {
+    "zh": "适用于美国医学信息学会会议的研究论文（5–10页）、口头报告长摘要（2页）及海报论文稿（1页）。",
+    "en": "AMIA research papers (5–10 pages), podium abstracts (2 pages) and poster manuscripts (1 page), using the shared author layout."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/amia-conference-manuscript/citation.csl",
+  "reference": {
+    "label": "AMIA Submission Template",
+    "url": "https://brand.amia.org/m/6e56d33e54ec2015/original/AMIA-Submission-Template.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Author credentials in author order, separated by semicolons, e.g. MD;PhD;RN."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_degrees"
+    ]
+  }
+}

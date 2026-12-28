@@ -1,0 +1,170 @@
+{
+  "id": "jjap-apex-submission",
+  "name": {
+    "zh": "日本应用物理学杂志／应用物理快报投稿论文",
+    "en": "Japanese Journal of Applied Physics / Applied Physics Express Submission"
+  },
+  "description": {
+    "zh": "适用于日本应用物理学杂志／应用物理快报研究论文及综述投稿。",
+    "en": "For research and review submissions to Japanese Journal of Applied Physics / Applied Physics Express."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "APEX/JJAP Instructions for Preparation of Manuscript and official Word templates (2024)",
+    "url": "https://iopscience.iop.org/journal/1347-4065/page/Author_Guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/jjap-apex-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "regular",
+      "options": [
+        "regular",
+        "jjap-letter",
+        "jjap-brief",
+        "apex-letter",
+        "apex-review",
+        "comment"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "JJAP 原创研究／综述",
+          "en": "JJAP Regular/Review"
+        },
+        "jjap-letter": {
+          "zh": "JJAP 快报",
+          "en": "JJAP Letter"
+        },
+        "jjap-brief": {
+          "zh": "JJAP 简报",
+          "en": "JJAP Brief Note"
+        },
+        "apex-letter": {
+          "zh": "APEX 快报",
+          "en": "APEX Letter"
+        },
+        "apex-review": {
+          "zh": "APEX 综述",
+          "en": "APEX Review"
+        },
+        "comment": {
+          "zh": "评论或回复",
+          "en": "Comment or Reply"
+        }
+      },
+      "setup": true,
+      "description": "Choose the manuscript category; short papers are unsectioned."
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "default": "a4",
+      "options": [
+        "a4",
+        "letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "letter": {
+          "zh": "US Letter",
+          "en": "US Letter"
+        }
+      },
+      "setup": true,
+      "description": "Select A4 or US Letter."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "主论文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary data"
+        }
+      },
+      "setup": true,
+      "description": "For supplementary material use the separate file option."
+    },
+    "equal_contributors": {
+      "type": "string",
+      "label": {
+        "zh": "共同贡献作者",
+        "en": "Equal contributors"
+      },
+      "description": "Comma-separated author positions, for example 1,2."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现工作地址",
+        "en": "Present address"
+      },
+      "description": "Author name and new address, if applicable."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "experimental-section",
+    "body",
+    "results",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supporting-information"
+  ],
+  "review": {
+    "privateFields": [
+      "present_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-contact",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

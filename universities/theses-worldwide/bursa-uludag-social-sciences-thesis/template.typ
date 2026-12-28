@@ -269,6 +269,7 @@
     show heading.where(level:2):set heading(numbering:none,outlined:false)
     s("appendix")
   }
+  if named and not phd and has("cv"){block(width:100%,above:6pt,below:6pt,[Öz geçmiş sayfası doktora tezi biçiminde yer alır. Uygunsa doktora derecesini seçin.])}
   if named and phd and has("cv"){
     front([ÖZGEÇMİŞ])
     set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)

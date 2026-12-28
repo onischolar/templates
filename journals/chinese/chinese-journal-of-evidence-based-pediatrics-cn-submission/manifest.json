@@ -24,7 +24,7 @@
         "zh": "栏目",
         "en": "Article type"
       },
-      "description": "填写实际栏目，例如论著、病例报告或指南。",
+      "description": "填写栏目，例如论著、病例报告或指南。",
       "default": "",
       "setup": false
     },
@@ -64,7 +64,7 @@
         "zh": "通信作者",
         "en": "Corresponding author"
       },
-      "description": "填写姓名及真实邮箱；多人可逐项列明。",
+      "description": "填写姓名及邮箱；多人可逐项列明。",
       "default": "",
       "setup": false
     },
@@ -74,7 +74,7 @@
         "zh": "英文通信作者",
         "en": "Corresponding author (English)"
       },
-      "description": "填写英文姓名及真实邮箱。",
+      "description": "填写英文姓名及邮箱。",
       "default": "",
       "setup": false
     },
@@ -137,6 +137,18 @@
       "description": "编辑部提供后填写，初投稿留空。",
       "default": "",
       "setup": false
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
     }
   },
   "review": {
@@ -149,7 +161,8 @@
       "co_first",
       "funding",
       "funding_en",
-      "group_members"
+      "group_members",
+      "conflict"
     ],
     "privateSlots": [
       "acknowledgements"

@@ -1,0 +1,68 @@
+{
+  "id": "aea-assa-annual-meeting-abstract",
+  "name": {
+    "zh": "美国经济学会 AEA / ASSA 年会摘要",
+    "en": "American Economic Association (AEA) / ASSA Annual Meeting Abstract"
+  },
+  "description": {
+    "zh": "适用于 AEA 在 ASSA 年会的个人论文或专题分组投稿摘要，并支持完整研究稿核对。",
+    "en": "For AEA paper and session abstracts at the ASSA Annual Meeting, with a complete manuscript checking copy."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Submissions for the 2027 AEA Annual Meeting",
+    "url": "https://topcat.aeaweb.org/conference/submissions"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Initial paper submission uses an abstract up to 300 words, not a full paper. The checking copy retains the entire draft.",
+      "setup": true,
+      "default": "abstract",
+      "options": [
+        "abstract",
+        "proof"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "投稿摘要",
+          "en": "Submission abstract"
+        },
+        "proof": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classifications"
+      },
+      "description": "Enter the relevant codes, for example D83, J24."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

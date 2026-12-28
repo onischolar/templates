@@ -52,4 +52,20 @@
     sec("community","Community Engagement (2,000 characters)")
     sec("impact","Impact of Fulbright Award (1,000 characters)")
   }
+  let oni-omission-notice(key, en, zh, hant, fr) = {
+    if slots.at(key, default: none) not in (none, "", [], [ ], ()) {
+      let code = meta.at("lang_code", default: "en")
+      let lang = meta.at("lang", default: "en")
+      let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { hant }
+        else if code == "zh" { zh }
+        else if code == "fr" { fr }
+        else { en }
+      block(width: 100%, above: 5pt, inset: 5pt, stroke: 0.5pt, breakable: true, text(weight: "bold", notice))
+    }
+  }
+  if mode == "purpose" {
+    oni-omission-notice("abstract", "Abstract not included in this export — choose Abstract only to review it before submission.", "此导出件不包含摘要，提交前请切换至仅摘要查看并按申请规定处理。", "此導出件不包含摘要，提交前請切換至仅摘要查看並按申請規定处理。", "Résumé ne figure pas dans cet export — choisissez Abstract only pour le vérifier avant soumission.")
+    oni-omission-notice("body", "Main body not included in this export — choose Combined working draft; move the relevant text to Statement of Grant Purpose to review it before submission.", "此导出件不包含正文，提交前请切换至合并工作稿；将相关文字移入资助目的陈述查看并按申请规定处理。", "此導出件不包含正文，提交前請切換至合並工作稿；将相关文字移入资助目的陈述查看並按申請規定处理。", "Corps du texte ne figure pas dans cet export — choisissez Combined working draft; move the relevant text to Statement of Grant Purpose pour le vérifier avant soumission.")
+    oni-omission-notice("appendix", "Appendix not included in this export — choose Combined working draft (includes notes) to review it before submission.", "此导出件不包含附录，提交前请切换至合并工作稿查看并按申请规定处理。", "此導出件不包含附錄，提交前請切換至合並工作稿查看並按申請規定处理。", "Annexe ne figure pas dans cet export — choisissez Combined working draft (includes notes) pour le vérifier avant soumission.")
+  }
 }

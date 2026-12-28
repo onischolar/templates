@@ -1,0 +1,61 @@
+{
+  "id": "kiie-annual-meeting-paper",
+  "name": {
+    "zh": "韩国产业工学会学术大会论文",
+    "en": "Korean Institute of Industrial Engineers Conference Paper"
+  },
+  "description": {
+    "zh": "适用于韩国产业工学会春季、秋季学术大会全文投稿。",
+    "en": "For full research papers at KIIE spring and autumn conferences."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "ko-KR",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/kiie-annual-meeting-paper/citation.csl",
+  "reference": {
+    "label": "2026 대한산업공학회 추계학술대회 논문 전문 양식",
+    "url": "https://kiie.org/board/board.asp?Action=content&B_CATE=BBS1&GotoPage=60&b_code=10305"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "author_positions": {
+      "type": "string",
+      "label": {
+        "zh": "作者职务",
+        "en": "Author positions"
+      },
+      "description": "Separate positions in author order by commas, e.g. Professor, MSc student."
+    },
+    "presenter_index": {
+      "type": "number",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "default": 1,
+      "description": "Author-list position, e.g. 1."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "ai-disclosure",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_positions"
+    ],
+    "privateSlots": []
+  }
+}

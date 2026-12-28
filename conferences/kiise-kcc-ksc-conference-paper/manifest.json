@@ -1,0 +1,77 @@
+{
+  "id": "kiise-kcc-ksc-conference-paper",
+  "name": {
+    "zh": "韩国信息科学会 KCC/KSC 会议论文",
+    "en": "KIISE Korea Computer Congress / Korea Software Congress Paper"
+  },
+  "description": {
+    "zh": "适用于韩国信息科学会 KCC、KSC 普通论文及学生论文的投稿和出版稿。",
+    "en": "For general and student papers at KIISE KCC and KSC, including anonymous review and publication."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "ko-KR",
+  "reference": {
+    "label": "KCC 2026 · 일반논문 및 학부생/주니어논문 양식（심사용·출판용）",
+    "url": "https://www.kiise.or.kr/conference/board/referenceview.do?CC=kcc&CS=2026&PARENT_ID=040200&no=92"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/kiise-kcc-ksc-conference-paper/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "paper_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Paper language"
+      },
+      "default": "ko",
+      "options": [
+        "ko",
+        "en"
+      ],
+      "optionLabels": {
+        "ko": {
+          "zh": "韩文",
+          "en": "Korean"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "setup": true
+    },
+    "presenter_index": {
+      "type": "number",
+      "label": {
+        "zh": "报告者",
+        "en": "Presenter"
+      },
+      "description": "Author-list position, e.g. 1.",
+      "default": 1
+    },
+    "demo_url": {
+      "type": "string",
+      "label": {
+        "zh": "演示视频",
+        "en": "Demo video URL"
+      },
+      "description": "Video link for student or junior paper."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ]
+}

@@ -114,7 +114,7 @@
     if advisor!=""{v(3mm);c([(지도교수 #advisor)])}
     v(15mm)
     text(size:10.5pt,s("abstract"))
-    if meta.keywords.len()>0{[주제어: #meta.keywords]}
+    if meta.keywords.len()>0{parbreak();[주제어: #meta.keywords]}
     next()
   }
   context if query(heading.where(outlined:true)).len()>0{
@@ -145,7 +145,7 @@
   if slots.bibliography not in (none,[],[ ]){part([참고문헌],render-bib(slots.bibliography,hanging-indent:10pt))}
   if "appendix" in slots{
     part([부록],{
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [부록])
       counter(heading).update(0)
       s("appendix")
     })
@@ -167,7 +167,7 @@
     if named and g("advisor_en")!=""{v(3mm);c([Supervised by Professor : #g("advisor_en")],z:11.5pt)}
     v(15mm)
     s("abstract-en")
-    if g("keywords_en")!=""{[Keywords: #g("keywords_en")]}
+    if g("keywords_en")!=""{parbreak();[Keywords: #g("keywords_en")]}
   }
   if named and "acknowledgements" in slots{part([감사의 글],s("acknowledgements"))}
   if named and "publication-consent" in slots{next();s("publication-consent")}

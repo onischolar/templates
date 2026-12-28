@@ -57,7 +57,7 @@
   set footnote.entry(clearance:10pt,gap:3pt,indent:0pt,separator:line(length:35%,stroke:.5pt))
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  show cite:it=>super(it)
+
   set figure(numbering:"1",gap:5pt)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])

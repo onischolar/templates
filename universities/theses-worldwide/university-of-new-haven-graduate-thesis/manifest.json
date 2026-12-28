@@ -1,0 +1,136 @@
+{
+  "id": "university-of-new-haven-graduate-thesis",
+  "name": {
+    "zh": "纽黑文大学硕博学位论文",
+    "en": "University of New Haven Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于纽黑文大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For graduate theses and doctoral dissertations at the University of New Haven. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of New Haven Graduate Thesis and Dissertation Documentation Requirements",
+    "url": "https://libguides.newhaven.edu/ld.php?content_id=78020840"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names and departments, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Name of the bibliography section for your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "program_director": {
+      "type": "string",
+      "label": {
+        "zh": "项目主任",
+        "en": "Program director"
+      },
+      "description": "Name and degree of program coordinator or director.",
+      "setup": false,
+      "default": ""
+    },
+    "college_dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "College dean"
+      },
+      "description": "Name and degree of the college dean.",
+      "setup": false,
+      "default": ""
+    },
+    "provost": {
+      "type": "string",
+      "label": {
+        "zh": "教务长",
+        "en": "Provost"
+      },
+      "description": "Name and degree of the provost.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "preface",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "glossary"
+  ]
+}

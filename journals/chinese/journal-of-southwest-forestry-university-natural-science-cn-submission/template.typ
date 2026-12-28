@@ -41,11 +41,15 @@
     if has(s("abstract")){row([#text(font:zh-strong,weight:"bold")[摘要：]#s("abstract")],face:zh-kai,size:10.5pt)}
     if meta.keywords_list.len()>0{row([#text(font:zh-strong,weight:"bold")[关键词：]#meta.keywords_list.join("；")],face:zh-kai)}
     if has(m("clc")) or has(m("document_code")){row([#if has(m("clc")){[中图分类号：#m("clc")];h(2em)}#if has(m("document_code")){[文献标志码：#m("document_code")] }])}
-    if has(m("title_en")){row(m("title_en"),face:latin-serif,size:17pt,pos:center,space:8pt)}
-    if has(authors(en:true)){row(authors(en:true),face:latin-serif,size:12pt,pos:center)}
-    if has(addr(en:true)){row([(#addr(en:true))],face:latin-serif,size:9pt,pos:center)}
-    if has(s("abstract-en")){row([#strong[Abstract:] #s("abstract-en")],face:latin-serif)}
-    if meta.keywords_en_list.len()>0{row([#strong[Key words:] #meta.keywords_en_list.join("; ")],face:latin-serif)}
+    let has-english-content = (has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0
+      or meta.authors.any(a => has(a.at("name_en", default: "")) or a.affiliation_list.any(u => has(u.at("name_en", default: "")))))
+    if has-english-content {
+      if has(m("title_en")){row(m("title_en"),face:latin-serif,size:17pt,pos:center,space:8pt)}
+      if has(authors(en:true)){row(authors(en:true),face:latin-serif,size:12pt,pos:center)}
+      if has(addr(en:true)){row([(#addr(en:true))],face:latin-serif,size:9pt,pos:center)}
+      if has(s("abstract-en")){row([#strong[Abstract:] #s("abstract-en")],face:latin-serif)}
+      if meta.keywords_en_list.len()>0{row([#strong[Key words:] #meta.keywords_en_list.join("; ")],face:latin-serif)}
+    }
   })
   context {
     if measure(front,width:170mm).height < 175mm{place(top,scope:"parent",float:true,clearance:8pt,front)}
@@ -103,7 +107,37 @@
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:"(1)",supplement:[式])
   body
-  if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  let render-appendix(doc) = {
+    counter(heading).update(0)
+    set heading(supplement: [附录], numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      content
+    }
+    if cuts.len() == 0 {
+      heading(numbering: none)[附录 A]
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        nodes.at(start)
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
+  }
+  if has(s("appendix")){ render-appendix(s("appendix")) }
   if people.len()>0 and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
   let refs=if has(s("bibliography")){s("bibliography")}else{s("bib_manual")}
   if has(refs){

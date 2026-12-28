@@ -31,8 +31,8 @@
  })}
  let row(label,value,follow:false)=if ok(value){
   set par(first-line-indent:0pt)
-  let body=par([#strong(label)#value])
-  if follow{block(width:100%,sticky:true,breakable:true,body)}else{body}
+  let body=[#strong(label)#value]
+  if follow{block(width:100%,sticky:true,breakable:true,body)}else{body;parbreak()}
  }
  set footnote.entry(separator:line(length:31%,stroke:.37pt),indent:0pt,clearance:6pt)
  show footnote.entry:set text(font:song,size:9pt,top-edge:9pt,bottom-edge:0pt)
@@ -125,7 +125,43 @@
    s("body")
   }else{s("body")}
  }else{s("body")}
- if ok(s("appendix")){block(sticky:true,q([附录],10.5pt,font:black,bold:true));s("appendix")}
+ let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+ if ok(s("appendix")){render-appendix(s("appendix"), bare:{block(sticky:true,q([附录],10.5pt,font:black,bold:true))})}
  if not meta.is_blind and ok(s("acknowledgements")){row([致谢：],s("acknowledgements"))}
  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
   block(sticky:true,above:9pt,below:7.5pt,q([参考文献],14pt,font:black,bold:true))

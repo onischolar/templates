@@ -1,0 +1,94 @@
+{
+  "id": "pesquisa-agropecuaria-brasileira-submission",
+  "name": {
+    "zh": "《巴西农业研究》投稿稿",
+    "en": "Pesquisa Agropecuária Brasileira (PAB) Manuscript"
+  },
+  "description": {
+    "zh": "适用于《巴西农业研究》研究论文、科学短文和综述投稿稿，正文英语、附葡语题名和摘要，图表按须知自动置于参考文献之后。",
+    "en": "For PAB original research, scientific notes and reviews; English main text with Portuguese title and abstract, tables and figures placed after references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "PAB Instruções aos autores e template de artigo original",
+    "url": "https://www.scielo.br/journal/pab/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pesquisa-agropecuaria-brasileira-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Título em português, correspondente ao título inglês."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese index terms"
+      },
+      "description": "Termos em português, separados por vírgulas e na ordem dos correspondentes em inglês."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Main paper includes tables then figures after references; disclosures are supplied in the separate cover letter.",
+      "options": [
+        "main",
+        "letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "letter": {
+          "zh": "投稿附信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ai-use"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "author-note"
+    ]
+  }
+}

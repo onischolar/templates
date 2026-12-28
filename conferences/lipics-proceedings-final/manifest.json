@@ -1,20 +1,20 @@
 {
   "id": "lipics-proceedings-final",
   "name": {
-    "zh": "LIPIcs 会议论文终稿",
-    "en": "LIPIcs Proceedings Final Manuscript"
+    "en": "LIPIcs Conference Manuscript",
+    "zh": "LIPIcs 会议论文（评审稿与终稿）"
   },
   "description": {
-    "zh": "适用于采用 LIPIcs 版式的会议论文终稿。",
-    "en": "For final conference papers prepared in the LIPIcs proceedings layout."
+    "zh": "适用于 LIPIcs 论文评审稿及终稿，包括欧洲实时系统会议 ECRTS。",
+    "en": "For LIPIcs review and final conference manuscripts, including the European Conference on Real-Time Systems (ECRTS)."
   },
   "category": "journal",
   "lang": "en-GB",
-  "citationStyle": "springer-lecture-notes-in-computer-science-alphabetical",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/lipics-proceedings-final/references.csl",
   "class": "article",
   "reference": {
-    "label": "Dagstuhl Publishing: official LIPIcs author files",
-    "url": "https://www.dagstuhl.de/publishing/series/details/lipics"
+    "label": "LIPIcs v2021 Instructions for Authors and official sample",
+    "url": "https://submission.dagstuhl.de/documentation/authors"
   },
   "params": {
     "short_title": {
@@ -31,7 +31,8 @@
       "label": {
         "zh": "页眉作者简写",
         "en": "Short author running head"
-      }
+      },
+      "description": "Running head with abbreviated first names, e.g. J. Smith and R. Jones."
     },
     "classification": {
       "type": "string",
@@ -40,20 +41,18 @@
         "zh": "主题分类",
         "en": "2012 ACM Subject Classification"
       },
-      "description": "2012 ACM Subject Classification"
+      "description": "ACM 2012 classification, e.g. Theory of computation → Distributed computing models."
     },
     "published_doi": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "DOI",
-        "en": "Assigned DOI (no placeholders)"
+        "en": "DOI",
+        "zh": "DOI"
       },
       "description": "Assigned DOI (no placeholders)"
     },
     "article_number": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "出版方已分配的文章编号",
         "en": "Assigned article number"
@@ -61,7 +60,6 @@
     },
     "related_version": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "相关正式版本或持久链接",
         "en": "Related version or persistent link"
@@ -69,7 +67,6 @@
     },
     "supplementary": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "补充材料或持久链接",
         "en": "Supplementary material or persistent link"
@@ -77,7 +74,6 @@
     },
     "funding": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "基金项目",
         "en": "Funding (named only)"
@@ -86,28 +82,233 @@
     },
     "conference": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "会议名称",
-        "en": "Confirmed conference name"
+        "en": "Conference",
+        "zh": "会议名称"
       },
       "description": "Confirmed conference name"
     },
     "editors": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "已确定的卷编辑名单",
-        "en": "Confirmed volume editors"
+        "en": "Volume editors",
+        "zh": "卷编辑"
       }
     },
     "line_numbers": {
       "type": "boolean",
       "default": true,
       "label": {
-        "zh": "按官方默认显示连续行号",
-        "en": "Show continuous line numbers (official default)"
+        "en": "Continuous line numbers",
+        "zh": "连续行号"
       }
+    },
+    "venue": {
+      "type": "string",
+      "label": {
+        "zh": "会议",
+        "en": "Meeting"
+      },
+      "default": "standard",
+      "setup": true,
+      "options": [
+        "standard",
+        "esem",
+        "disc",
+        "isaac-review",
+        "stacs-review",
+        "mfcs-review",
+        "fsttcs",
+        "concur",
+        "cpm-review",
+        "itp",
+        "icdt-review",
+        "icdt-action",
+        "icdt-final",
+        "cp-review",
+        "cp-final"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "标准 LIPIcs",
+          "en": "Standard LIPIcs"
+        },
+        "esem": {
+          "zh": "ESEM 实证软件工程",
+          "en": "ESEM empirical software engineering"
+        },
+        "disc": {
+          "en": "DISC (Distributed Computing)",
+          "zh": "DISC（分布式计算）"
+        },
+        "isaac-review": {
+          "en": "ISAAC (separate review title page)",
+          "zh": "ISAAC（审稿独立题名页）"
+        },
+        "stacs-review": {
+          "en": "STACS (separate review title page)",
+          "zh": "STACS（审稿独立题名页）"
+        },
+        "mfcs-review": {
+          "en": "MFCS (separate review title page)",
+          "zh": "MFCS（审稿独立题名页）"
+        },
+        "fsttcs": {
+          "en": "FSTTCS (submission number)",
+          "zh": "FSTTCS（投稿编号）"
+        },
+        "concur": {
+          "en": "CONCUR (review / proceedings)",
+          "zh": "CONCUR（审稿／终稿）"
+        },
+        "cpm-review": {
+          "en": "CPM (separate review title page)",
+          "zh": "CPM（审稿独立题名页）"
+        },
+        "itp": {
+          "en": "ITP (regular / short paper)",
+          "zh": "ITP（全文／短文）"
+        },
+        "icdt-review": {
+          "en": "ICDT regular anonymous research",
+          "zh": "ICDT 常规匿名研究"
+        },
+        "icdt-action": {
+          "en": "ICDT Database Theory in Action (named)",
+          "zh": "ICDT 数据库理论实践（具名）"
+        },
+        "icdt-final": {
+          "en": "ICDT named research final",
+          "zh": "ICDT 研究具名终稿"
+        },
+        "cp-review": {
+          "en": "CP double-anonymous review",
+          "zh": "CP 双匿名审稿"
+        },
+        "cp-final": {
+          "en": "CP named proceedings",
+          "zh": "CP 具名终稿"
+        }
+      },
+      "description": "Choose meeting format. ICDT research 15 pages/action 4 plus refs. CP full 15+6 appendix; short 8+3 appendix, refs excluded. Enable the softw"
+    },
+    "paper_category": {
+      "type": "string",
+      "label": {
+        "en": "Paper category",
+        "zh": "论文类别"
+      },
+      "description": "Enter the category if supplied by the venue, e.g., Technical Track Paper."
+    },
+    "disc_type": {
+      "type": "string",
+      "label": {
+        "en": "DISC paper type",
+        "zh": "DISC 稿件类型"
+      },
+      "options": [
+        "regular",
+        "brief"
+      ],
+      "optionLabels": {
+        "regular": {
+          "en": "Regular paper",
+          "zh": "全文"
+        },
+        "brief": {
+          "en": "Brief Announcement",
+          "zh": "简报"
+        }
+      },
+      "default": "regular",
+      "description": "A Brief Announcement title automatically receives the required prefix."
+    },
+    "submission_number": {
+      "type": "string",
+      "label": {
+        "en": "Submission number",
+        "zh": "投稿编号"
+      },
+      "description": "FSTTCS double-anonymous review: the assigned paper number, not the author name."
+    },
+    "concur_part": {
+      "type": "string",
+      "label": {
+        "en": "CONCUR / CPM export",
+        "zh": "CONCUR／CPM 导出"
+      },
+      "options": [
+        "proof",
+        "main",
+        "supplement"
+      ],
+      "optionLabels": {
+        "proof": {
+          "en": "Complete review copy",
+          "zh": "完整审稿"
+        },
+        "main": {
+          "en": "Proceedings paper",
+          "zh": "正式论文"
+        },
+        "supplement": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      },
+      "default": "proof",
+      "description": "CONCUR proceedings omit appendices; CPM main omits reviewer-only appendices. Use Standard LIPIcs for CPM publishable appendices."
+    },
+    "itp_type": {
+      "type": "string",
+      "label": {
+        "en": "ITP paper type",
+        "zh": "ITP 稿件类型"
+      },
+      "options": [
+        "regular",
+        "short"
+      ],
+      "optionLabels": {
+        "regular": {
+          "en": "Regular paper",
+          "zh": "全文"
+        },
+        "short": {
+          "en": "Short paper",
+          "zh": "短文"
+        }
+      },
+      "default": "regular",
+      "description": "Short papers receive the required subtitle."
+    },
+    "itp_part": {
+      "type": "string",
+      "label": {
+        "en": "ITP export",
+        "zh": "ITP 导出"
+      },
+      "options": [
+        "main",
+        "supplement",
+        "proof"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission paper",
+          "zh": "正式投稿"
+        },
+        "supplement": {
+          "en": "Separate supplement",
+          "zh": "独立补充材料"
+        },
+        "proof": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        }
+      },
+      "default": "main",
+      "description": "ITP papers have no appendix. The separate supplement and complete proof preserve supporting material for export or inspection."
     }
   },
   "review": {
@@ -119,17 +320,25 @@
       "published_doi",
       "article_number",
       "conference",
-      "editors"
+      "editors",
+      "paper_category"
     ],
     "privateSlots": [
-      "acknowledgements"
+      "acknowledgements",
+      "data-availability"
     ]
   },
   "slotOrder": [
     "abstract",
     "acknowledgements",
+    "anonymous-acknowledgements",
     "body",
+    "ai-use",
+    "data-availability",
+    "anonymous-data-availability",
     "bibliography",
-    "appendix"
-  ]
+    "appendix",
+    "supplementary"
+  ],
+  "requires": "0.18.4"
 }

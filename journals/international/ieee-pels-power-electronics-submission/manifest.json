@@ -1,0 +1,143 @@
+{
+  "id": "ieee-pels-power-electronics-submission",
+  "name": {
+    "zh": "IEEE 电力电子学会汇刊投稿稿",
+    "en": "IEEE Power Electronics Society Transactions Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 IEEE 电力电子学会标准单倍双栏版式的期刊投稿及最终稿。",
+    "en": "For PELS journal submissions using the standard single-spaced double-column layout, including final manuscripts."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "TPEL Guidelines for Manuscript Submission (July 2025); JESTPE Submission Guidelines (September 2026)",
+    "url": "https://www.ieee-pels.org/wp-content/uploads/2025/07/REV-2025-TPEL-Guidelines-for-Manuscript-Submission.pdf"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "final",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "review-summary"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "final": {
+          "zh": "最终稿",
+          "en": "Final manuscript"
+        },
+        "review-summary": {
+          "zh": "综述预审摘要",
+          "en": "TPEL review proposal"
+        }
+      },
+      "setup": true,
+      "description": "Named paper for submission/final. TTE regular ≤10 pages, review ≤12; no page/line numbers. Use separate exports for attachments."
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "会议发表说明",
+        "en": "Prior presentation"
+      },
+      "description": "Prior conference presentation: conference name, date, location, reference. Enter each author’s postal address and phone in author fields."
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "options": [
+        "letter",
+        "a4"
+      ],
+      "default": "letter",
+      "optionLabels": {
+        "letter": {
+          "zh": "US Letter",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "review-summary"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability"
+    ]
+  }
+}

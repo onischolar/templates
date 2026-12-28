@@ -114,7 +114,8 @@
   }
   let nodes(c)=if c.has("children"){c.children}else{(c,)}
   let chapters=nodes(slots.body).any(x=>x.func()==heading)
-  if has("abstract") or chapters or has("symbols") or (not meta.is_blind and has("acknowledgements")){
+  let primary-abstract=if not english and not has("abstract"){s("abstract-ko")}else{s("abstract")}
+  if primary-abstract not in (none,[],[ ]) or chapters or has("symbols") or (not meta.is_blind and has("acknowledgements")){
     let label-for(loc)={
       let x=query(<ulsan-main>).first(default:none)
       if x!=none and loc.page()>=x.location().page(){"1"}else{"i"}
@@ -126,9 +127,10 @@
     set page(..sheet,numbering:"i",number-align:center+bottom,header:none)
     counter(page).update(1)
     if has("acknowledgements") and not meta.is_blind{front(words.ack,s("acknowledgements"))}
-    if has("abstract"){
+    if primary-abstract not in (none,[],[ ]){
       front(words.summary,{
-        s("abstract")
+        primary-abstract
+        if not english and has("abstract") and has("abstract-ko"){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",[국문 초록은 기본 초록 항목에서 출력됩니다. 두 항목의 내용을 하나의 국문 초록으로 합쳐 주십시오.]))}
         if meta.keywords_list.len()>0{v(13.2pt);[#strong[ #if english{[Keywords:]}else{[주제어:]} ] #meta.keywords_list.join(", ")]}
       })
     }

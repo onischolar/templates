@@ -15,7 +15,7 @@
   let sans=m("font_kind",d:"serif")=="sans"
   let fs=if sans {11pt} else {12pt}
   let face=if sans {("Arial",) + latin-sans} else {("Times New Roman",) + latin-serif}
-  let lead=if m("line_spacing",d:"1.5")=="2" {fs} else {fs/2}
+  let lead=if m("line_spacing",d:"1.5")=="2" {fs*1.3} else {fs*.725}
   let gap=lead+4pt
   let flip()=pagebreak(weak:true)
   set document(title:if has(m("title")) {m("title")} else {"Teesside University Research Degree Thesis"},author:names)

@@ -7,7 +7,7 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover","biography")
+  let named = not meta.is_blind and mode in ("title","review-copy","cover","biography", "manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -17,8 +17,14 @@
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading: set par(first-line-indent:0pt, justify:false,leading:10pt)
-  show heading: set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:1):set par(first-line-indent:0pt, justify:false,leading:10pt)
+  show heading.where(level:2):set par(first-line-indent:0pt, justify:false,leading:10pt)
+  show heading.where(level:3):set par(first-line-indent:0pt, justify:false,leading:10pt)
+  show heading.where(level:6):set par(first-line-indent:0pt, justify:false,leading:10pt)
+  show heading.where(level:1):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:2):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:3):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:6):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
   show heading: set text(size:12pt,weight:"bold")
   show heading.where(level:1): set align(center)
   show heading.where(level:2): set align(left)
@@ -109,8 +115,8 @@
         {
           set figure(numbering:n=>[#letter#n])
           set math.equation(numbering:n=>[(#letter#n)])
-          show heading.where(level:1): it=>block(width:100%,above:12pt,below:15.6pt,sticky:true,align(center,[#strong[Appendix#if count>1{[ #letter]}]#linebreak()#strong(it.body)]))
-          if cuts.len()==0 {heading(level:1,[])}
+          show heading.where(level:1): it=>block(width:100%,above:12pt,below:15.6pt,sticky:true,align(center,[#strong[Appendix#if count>1{[ #letter]}]#linebreak()#if it.body!=[Appendix]{strong(it.body)}]))
+          if cuts.len()==0 {heading(level:1,[Appendix])}
           flow(pieces.slice(start,end).join(),levels:(4,5))
         }
       }
@@ -118,7 +124,7 @@
   }
 
   if mode=="title" {first-title();if named{ident();private()}}
-  else if mode=="supplement" {suppl();appendix()}
+  else if mode=="supplement" {suppl();appendix();if available("supplement") or available("appendix"){refs()}}
   else if mode=="transparency" {first-title(t:[Research Transparency Statement]);s("research-transparency")}
   else {
     first-title()
@@ -137,5 +143,12 @@
     appendix()
     if mode=="review-copy" {section("Supplementary material","supplement")}
 
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
   }
 }

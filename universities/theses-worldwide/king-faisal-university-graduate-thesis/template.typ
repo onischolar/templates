@@ -16,7 +16,14 @@
   let author=if visible and meta.authors.len()>0{meta.authors.first().name}else{""}
   let binding=get("cover_style",d:"binding")=="binding"
   let degree=L(if phd{[Doctorate]}else{[Master’s]},if phd{[الدكتوراه]}else{[الماجستير]})
-  let full=valid(slot("body")) or valid(slot("abstract")) or valid(slot("appendix")) or valid(slot("bibliography")) or valid(slot("vita"))
+  let full= (
+    valid(slot("body")) or valid(slot("abstract")) or valid(slot("appendix")) or valid(slot("bibliography")) or valid(slot("vita"))
+    or valid(slot("abstract_ar"))
+    or valid(slot("abstract_en"))
+    or valid(slot("abbreviations"))
+    or valid(slot("bib_manual"))
+    or (not meta.is_blind and (valid(slot("dedication")) or valid(slot("acknowledgements"))))
+  )
   let margins=(top:25mm,bottom:25mm,left:L(35mm,25mm),right:L(25mm,35mm))
   let centered(c,s,b:true)=if valid(c){align(center,text(size:s,top-edge:if ar{"bounds"}else{s},bottom-edge:if ar{"bounds"}else{0pt},weight:if b{"bold"}else{"regular"},[#c]))}
   let institutional()={
@@ -128,7 +135,8 @@
       if a==ar and valid(meta.at("keywords",default:"")){v(10pt);meta.keywords}
     }
     if ar{
-      if valid(slot("abstract")){front([المستخلص],abstract(true,slot("abstract")))}
+      let primary=if valid(slot("abstract")){slot("abstract")}else{slot("abstract_ar")}
+      if valid(primary){front([المستخلص],abstract(true,primary))}
       if valid(slot("abstract_en")){front([Abstract],abstract(false,slot("abstract_en")))}
     }else{
       if valid(slot("abstract_ar")){front([المستخلص],abstract(true,slot("abstract_ar")))}

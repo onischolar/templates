@@ -13,9 +13,107 @@
   "lang": "en-GB",
   "citationStyle": "oxford-journals-scimed-author-date",
   "reference": {
-    "label": "Oxford University Press publisher guidelines and supported-journal matrix; source v1.5",
+    "label": "Oxford University Press publisher guidelines and supported-journal matrix",
     "url": "https://academic.oup.com/journals/pages/authors/preparing_your_manuscript"
   },
-  "params": {},
-  "requires": "0.18.4"
+  "params": {
+    "bioinformatics_format": {
+      "type": "string",
+      "label": {
+        "en": "Article format",
+        "zh": "稿件版式"
+      },
+      "options": [
+        "general",
+        "bioinformatics",
+        "bioinformatics-advances"
+      ],
+      "default": "general",
+      "setup": true,
+      "description": "Bioinformatics including ISMB/ECCB, or Bioinformatics Advances including GLBIO. Both use the structured abstract and separate supplements.",
+      "optionLabels": {
+        "general": {
+          "en": "Modern Large",
+          "zh": "通用现代大开本"
+        },
+        "bioinformatics": {
+          "en": "Bioinformatics / ISMB-ECCB",
+          "zh": "Bioinformatics／ISMB-ECCB"
+        },
+        "bioinformatics-advances": {
+          "en": "Bioinformatics Advances / GLBIO",
+          "zh": "Bioinformatics Advances／GLBIO"
+        }
+      }
+    },
+    "bioinformatics_document": {
+      "type": "string",
+      "label": {
+        "en": "Bioinformatics export",
+        "zh": "Bioinformatics 导出"
+      },
+      "options": [
+        "main",
+        "supplement",
+        "proof"
+      ],
+      "default": "main",
+      "description": "Main paper for journal or conference submission. Export Supplement for the attached materials; Complete proof includes all material.",
+      "optionLabels": {
+        "main": {
+          "en": "Main paper",
+          "zh": "主论文"
+        },
+        "supplement": {
+          "en": "Supplementary file",
+          "zh": "独立补充材料"
+        },
+        "proof": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Show line numbers for review.",
+      "default": false
+    }
+  },
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-motivation",
+    "abstract-results",
+    "abstract-availability",
+    "abstract-contact",
+    "abstract-supplementary-information",
+    "lay-summary",
+    "abstract-en",
+    "graphical-abstract",
+    "abbreviations",
+    "key-messages",
+    "front-biography",
+    "society-logo",
+    "copyright",
+    "epigraph",
+    "body",
+    "competing-interests",
+    "data-availability",
+    "author-contribution",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "supplementary-material",
+    "supplementary",
+    "ai-declaration",
+    "bibliography",
+    "biography",
+    "appendix",
+    "landscape"
+  ]
 }

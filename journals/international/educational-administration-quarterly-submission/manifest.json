@@ -1,0 +1,123 @@
+{
+  "id": "educational-administration-quarterly-submission",
+  "name": {
+    "zh": "教育行政季刊投稿",
+    "en": "Educational Administration Quarterly Submission"
+  },
+  "description": {
+    "zh": "适用于《教育行政季刊》研究论文的匿名主稿、具名题名和声明页及补充材料。",
+    "en": "For Educational Administration Quarterly anonymous manuscripts, named title pages and declarations, and supplementary files."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Educational Administration Quarterly Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/EAQ"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true
+    },
+    "abstract_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "研究目的",
+        "en": "Purpose"
+      },
+      "default": "",
+      "description": "Purpose for the structured abstract. Alternatively type the entire structured abstract in the Abstract section."
+    },
+    "abstract_findings": {
+      "type": "string",
+      "label": {
+        "zh": "主要发现",
+        "en": "Findings"
+      },
+      "default": "",
+      "description": "Findings for the structured abstract. Alternatively type the entire structured abstract in the Abstract section."
+    },
+    "abstract_conclusions": {
+      "type": "string",
+      "label": {
+        "zh": "结论",
+        "en": "Conclusions"
+      },
+      "default": "",
+      "description": "Conclusions for the structured abstract. Alternatively type the entire structured abstract in the Abstract section."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "author-note",
+    "contact-details",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

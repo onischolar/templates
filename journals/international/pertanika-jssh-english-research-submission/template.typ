@@ -1,112 +1,123 @@
-#import "/__oni__/prelude.typ": latin-serif
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+
 #let oni-template(meta: (:), slots: (:)) = {
-  let get(k)=meta.at(k,default:"")
-  let have(x)=x not in ("",none,[],())
-  let blind=get("is_blind")==true
-  let aa=if blind {()} else {meta.at("authors",default:())}
-  let nm(a)=if have(a.at("name_en",default:"")) {a.name_en} else {a.name}
-  let af(a)=a.at("affiliation_list",default:()).filter(u=>have(u.name))
-  let all=aa.map(af).flatten()
-  let uu=all.map(u=>u.name).dedup()
-  let unit(k)={
-    let u=all.find(u=>u.name==k and have(u.at("name_en",default:"")))
-    if u==none {k} else {u.name_en}
-  }
-  let email(x)=link("mailto:"+x,x.replace(regex("[@._+-]"),m=>m.text+str(sym.zws)))
-  let sr=latin-serif
-  let rt=if have(get("running_title")) {get("running_title")} else {meta.title}
-  set document(title:meta.title,author:aa.map(nm))
-  set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:right,
-    header:context if counter(page).get().first()>1 {
-      set text(font:sr,size:12pt)
-      align(left,block(width:100%,rt))
-    })
-  set text(font:sr,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"en")
-  set par(leading:9.72pt,spacing:9.72pt,justify:true,first-line-indent:0pt)
-  let head(c)=block(width:100%,above:21.72pt,below:9.72pt,sticky:true,align(left,c))
-  let dot(c)=if c.text.ends-with(".") {c} else {[#c.]}
-  set heading(numbering:none)
-  show heading:it=>{
-    let t=it.body
-    if it.level==1 {head(strong(upper(t)))}
-    else if it.level==2 {head(strong(t))}
-    else if it.level==3 {head(strong(if t.has("text") {dot(t)} else {[#t.]}))}
-    else {head(emph(strong(if t.has("text") {dot(t)} else {[#t.]})))}
-  }
-  show ref:it=>{
-    let f=it.element
-    if it.form=="normal" and f!=none and f.func()==heading {link(f.location(),f.body)} else {it}
-  }
-  set math.equation(numbering:"[1]",number-align:right)
-  show math.equation.where(block:true):set block(above:28.96pt,below:28.96pt)
-  set table(stroke:(x:none,y:.45pt),inset:(x:5pt,y:3pt))
-  show table:set par(justify:false)
-  show figure.where(kind:table):set figure(supplement:[Table])
-  show figure.where(kind:image):set figure(supplement:[Figure])
-  show figure.where(kind:table):set figure.caption(position:top)
-  set figure(gap:6pt)
-  show figure.caption:it=>block(width:100%,sticky:it.kind==table,align(left,{
-    set par(justify:false)
-    let n=if it.numbering==none {[]} else {[ #it.counter.display(it.numbering)]}
-    if it.kind==table {[#strong([#it.supplement#n])#linebreak()#emph(it.body)]}
-    else {[#strong([#it.supplement#n.]) #it.body]}
-  }))
-  align(left,rt)
-  pagebreak()
-  if aa.len()>0 {
-    align(left,strong(meta.title))
-    v(9.72pt)
-    set par(justify:false)
-    let people=aa.map(a=>{
-      let ns=af(a).map(u=>str(uu.position(k=>k==u.name)+1)).dedup().join(",")
-      let cor=a.at("corresponding",default:false)
-      [#nm(a)#if ns!="" or cor {super([#ns#if cor {[\*]}])}]
-    })
-    if people.len() < 2 {people.join()} else {
-      [#people.slice(0,-1).join([, ]) and #people.last()]
+  show: oni-academic-defaults
+  show: oni-figures
+  let ms=meta.lang_code=="ms"
+  let t(a,b)=if ms {a}else{b}
+  let g(k)=meta.at(k,default:"")
+  let s(k)=slots.at(k,default:none)
+  let has(v)=v not in (none,"",[],[ ],())
+  let aa=if meta.is_blind {()}else{meta.authors}
+  let lead=8.7pt
+  let rt=if has(g("running_title")){g("running_title")}else{
+    let words=meta.title.split(" ")
+    let short=""
+    for word in words{
+      let n=if short==""{word}else{short+" "+word}
+      if n.len()>60{break}
+      short=n
     }
-    for (i,k) in uu.enumerate() {linebreak();[#super(str(i+1)) #unit(k)]}
-    let emails=aa.filter(a=>have(a.at("email",default:""))).map(a=>a.email).dedup()
-    if emails.len()>0 {v(9.72pt);[E-mail addresses:];for e in emails {linebreak();email(e)}}
-    if have(get("correspondence_details")) {v(9.72pt);for x in get("correspondence_details").split("\n") {if x!="" {par(x)}}}
+    if short!=""{short}else{meta.title}
+  }
+  let nm(a)=if has(a.at("name_en",default:"")){a.name_en}else{a.name}
+  let units(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(has).dedup()
+  let orgs=aa.map(units).flatten().dedup()
+  set document(title:meta.title,author:aa.map(nm))
+  set text(font:("Times New Roman",)+latin-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:meta.lang_code)
+  set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:bottom+right,
+    header:context if counter(page).get().first()>1{set text(size:10pt);align(left,block(width:100%,rt))})
+  set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:true)
+  let next()=pagebreak(weak:true)
+  let head(c)=block(width:100%,sticky:true,above:20.7pt,below:lead,align(left,c))
+  set heading(numbering:none)
+  show heading:h=>{
+    if h.level==1 {head(strong(upper(h.body)))}
+    else if h.level==2 {head(strong(h.body))}
+    else if h.level==3 {head(strong([#h.body.]))}
+    else {head(emph(strong([#h.body.])))}
+  }
+  show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none{link(r.element.location(),r.element.body)}else{r}
+  set math.equation(numbering:"[1]",number-align:right)
+  show math.equation.where(block:true):set block(above:27.6pt,below:27.6pt)
+  show figure.where(kind:table):set figure(supplement:t([Jadual],[Table]))
+  show figure.where(kind:image):set figure(supplement:t([Rajah],[Figure]))
+  show figure.caption:set block(width:100%)
+  show figure.caption.where(position:top):set block(sticky:true,below:5pt)
+  show figure.caption:set align(left)
+  show figure:set block(above:10pt,below:10pt)
+  set table(align:left+top)
+  show table.cell:set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
+  show figure.caption:c=>block(width:100%,sticky:c.kind==table,align(left,if c.kind==table{[#strong[#c.supplement#if c.numbering!=none{[ #c.counter.display(c.numbering)]}]#linebreak()#emph(c.body)]}else{[#strong[#c.supplement#if c.numbering!=none{[ #c.counter.display(c.numbering).]}] #c.body]}))
+  align(left,rt)
+  if aa.len()>0 {
+    next()
+    align(left,strong(meta.title))
+    v(lead)
+    let names=aa.map(a=>[#nm(a)#if units(a).len()>0{super(units(a).map(u=>str(orgs.position(v=>v==u)+1)).join(","))}#if a.at("corresponding",default:false){super("*")}])
+    if names.len()>1{[#names.slice(0,-1).join([, ]) #t([dan],[and]) #names.last()]}else{names.join()}
+    parbreak()
+    for (i,u) in orgs.enumerate(){[#super(str(i+1)) #u];parbreak()}
+    if aa.any(a=>has(a.at("email",default:""))) {
+      v(lead)
+      t([Alamat e-mel:],[E-mail addresses:])
+      parbreak()
+      for a in aa.filter(a=>has(a.at("email",default:""))){[#link("mailto:"+a.email,a.email) (#nm(a))];parbreak()}
+    }
+    if has(g("correspondence_details")){v(lead);g("correspondence_details");parbreak()}
+    if aa.any(a=>a.at("corresponding",default:false)){t([\*Penulis koresponden],[\*Corresponding author]);parbreak()}
     context {
-      let list=query(figure).filter(f=>f.kind in (table,image) and f.numbering!=none)
-      if list.len()>0 or have(get("illustration_colour_counts")) {
-        v(9.72pt)
-        [List of Table/Figure:]
-        linebreak()
-        for f in list {
-          let n=counter(figure.where(kind:f.kind)).at(f.location())
-          link(f.location(),[#f.supplement #numbering(f.numbering,..n).])
-          [ ]
-        }
-        if have(get("illustration_colour_counts")) {linebreak();get("illustration_colour_counts")}
+      let figs=query(figure).filter(f=>f.kind==image).len()
+      let tables=query(figure).filter(f=>f.kind==table).len()
+      let captured=query(<art-item>).map(m=>m.value)
+      if captured.len()>0{figs+=captured.filter(x=>x.kind==image).len();tables+=captured.filter(x=>x.kind==table).len()}
+      if figs+tables>0 or has(g("illustration_colour_counts")){
+        v(lead)
+        t([Senarai Jadual/Rajah:],[List of Table/Figure:])
+        parbreak()
+        [#t([Jadual],[Table]) = #tables]
+        parbreak()
+        [#t([Rajah],[Figure]) = #figs]
+        if has(g("illustration_colour_counts")){parbreak();g("illustration_colour_counts")}
       }
     }
-    pagebreak()
   }
-  align(left,strong(meta.title))
-  if "abstract" in slots {
-    head(strong[ABSTRACT])
-    slots.abstract
+  let abs(c,title,keys,malay)=if has(c) or has(title){
+    next()
+    set text(lang:if malay{"ms"}else{"en"})
+    if has(title){align(left,strong(title))}
+    if has(c){head(strong(if malay{[ABSTRAK]}else{[ABSTRACT]}));c}
+    if has(keys){parbreak();[#strong(if malay{[Kata kunci:]}else{[Keywords:]}) #keys]}
   }
-  if have(get("keywords_list")) {
-    v(9.72pt);[#strong[Keywords:] #get("keywords_list").sorted(key:x=>lower(x)).join(", ")]
+  let keys=meta.at("keywords_list",default:()).sorted(key:x=>lower(x)).join(", ")
+  let same=if ms{s("abstract-ms")}else{s("abstract-en")}
+  let primary=if has(s("abstract")) and has(same){[#s("abstract")#parbreak()#same]}else if has(s("abstract")){s("abstract")}else{same}
+  abs(primary,meta.title,keys,ms)
+  let other=if ms{s("abstract-en")}else{s("abstract-ms")}
+  if has(other){abs(other,g("translated_title"),g("translated_keywords"),not ms)}
+  if has(s("body")){next()}
+  if has(s("body")){s("body")}
+  if not meta.is_blind and has(s("acknowledgements")){head(strong(t([PENGHARGAAN],[ACKNOWLEDGEMENTS])));s("acknowledgements")}
+  if has(s("bibliography")) or has(s("bib_manual")){
+    next()
+    head(strong(t([RUJUKAN],[REFERENCES])))
+    if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt,hanging-indent:12.7mm)}else{s("bib_manual")}
   }
-  pagebreak(weak:true)
-  {
-    set par(first-line-indent:(amount:18pt,all:true))
-    show heading:set par(first-line-indent:0pt)
-    show figure.caption:set par(first-line-indent:0pt)
-    show table:set par(first-line-indent:0pt)
-    slots.body
+  if has(s("figures")){s("figures")}
+  if has(s("tables")){s("tables")}
+  if has(s("appendix")) {
+    next()
+    head(strong(t([DATA TAMBAHAN],[SUPPLEMENTARY DATA])))
+    set heading(numbering:"A.1",supplement:t([Lampiran],[Appendix]))
+    counter(heading).update(0)
+    show heading.where(level:1):h=>block(width:100%,sticky:true,context [#t([Lampiran],[Appendix]) #counter(heading).display(h.numbering) #h.body])
+    set figure(numbering:n=>numbering("A.1",calc.max(1,counter(heading).get().first()),n))
+    set math.equation(numbering:n=>[(#numbering("A.1",calc.max(1,counter(heading).get().first()),n))])
+    let nodes=s("appendix").at("children",default:(s("appendix"),))
+    for el in nodes {
+      if el.func()==heading and el.at("depth",default:el.at("level",default:1))==1{counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
+      el
+    }
   }
-  if not blind and "acknowledgements" in slots {head(strong[ACKNOWLEDGEMENTS]);slots.acknowledgements}
-  if slots.bibliography not in (none,[],[ ]) {
-    pagebreak(weak:true)
-    head(strong[REFERENCES])
-    {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:36pt,leading:16.96pt,entry-spacing:16.96pt)}}
-  }
-  if "appendix" in slots {head(strong[SUPPLEMENTARY DATA]);slots.appendix}
 }

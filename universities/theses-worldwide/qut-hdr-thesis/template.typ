@@ -14,7 +14,7 @@
   let degree=m("degree",d:"Doctor of Philosophy")
   if degree in ("Other","Professional Doctorate") and has(m("other_degree")) {degree=m("other_degree")}
   let kws=m("keywords")
-  let lead=if m("spacing",d:"2")=="2" {12pt}else{6pt}
+  let lead=if m("spacing",d:"2")=="2" {15.6pt}else{8.7pt}
   set document(title:m("title"),author:names)
   set text(font:latin-sans,size:12pt,lang:"en",region:"AU",fill:black,top-edge:1em,bottom-edge:0pt)
   set page(paper:"a4",margin:(left:40mm,right:25mm,top:25mm,bottom:25mm),numbering:none)

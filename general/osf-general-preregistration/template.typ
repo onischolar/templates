@@ -149,4 +149,100 @@
   if has(s("body")){ans(s("body"))}
   bib("Draft references")
   sec("appendix","Additional material")
+
+  // Filled fields belonging to another official form or attachment remain in the manuscript.
+  let omitted-field-notice(keys, en, zh, tw, ko, ar, private:false) = {
+    if (not private or not meta.is_blind) and keys.any(k => slots.at(k,default:none) not in (none,"",[],[ ],())) {
+      let lang = meta.at("lang", default:"en")
+      let code = meta.at("lang_code", default:"en")
+      let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { "目前匯出稿未包含已填寫的其他欄目。" + tw }
+      else if code == "zh" { "当前导出件不包含已填写的其他栏目。" + zh }
+      else if code == "ko" and ko != en { "현재 내보내기에 다른 양식의 입력 내용이 포함되어 있지 않습니다. " + ko }
+      else if code == "ar" and ar != en { "هذا التصدير لا يتضمن محتوى النموذج الآخر. " + ar }
+      else { "Content entered for another form is not included in this export. " + en }
+      block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,breakable:true,text(notice))
+    }
+  }
+  if not review {
+    omitted-field-notice(
+      (
+      "review-methods-type-of-review",
+      "review-methods-review-stages",
+      "review-methods-current-review-stage",
+      "review-methods-start-date",
+      "review-methods-end-date",
+      "review-methods-background",
+      "review-methods-primary-research-question-s",
+      "review-methods-secondary-research-question-s",
+      "review-methods-expectations-hypotheses",
+      "review-methods-dependent-variable-s-outcome-s-main-variables",
+      "review-methods-independent-variable-s-intervention-s-treatme",
+      "review-methods-additional-variable-s-covariate-s",
+      "review-methods-software",
+      "review-methods-funding",
+      "review-methods-conflicts-of-interest",
+      "search-strategy-databases",
+      "search-strategy-interfaces",
+      "search-strategy-grey-literature",
+      "search-strategy-inclusion-and-exclusion-criteria",
+      "search-strategy-query-strings",
+      "search-strategy-search-validation-procedure",
+      "search-strategy-other-search-strategies",
+      "search-strategy-procedures-to-contact-authors",
+      "search-strategy-results-of-contacting-authors",
+      "search-strategy-search-expiration-and-repetition",
+      "search-strategy-search-strategy-justification",
+      "search-strategy-miscellaneous-search-strategy-details",
+      "screening-screening-stages",
+      "screening-used-exclusion-criteria",
+      "screening-screener-instructions",
+      "screening-screening-reliability",
+      "screening-screening-reconciliation-procedure",
+      "screening-sampling-and-sample-size",
+      "screening-screening-procedure-justification",
+      "screening-data-management-and-sharing",
+      "screening-miscellaneous-screening-details",
+      "extraction-entities-to-extract",
+      "extraction-extraction-stages",
+      "extraction-extractor-instructions",
+      "extraction-extractor-masking",
+      "extraction-extraction-reliability",
+      "extraction-extraction-reconciliation-procedure",
+      "extraction-extraction-procedure-justification",
+      "extraction-data-management-and-sharing",
+      "extraction-miscellaneous-extraction-details",
+      "synthesis-and-quality-assessment-planned-data-transformation",
+      "synthesis-and-quality-assessment-missing-data",
+      "synthesis-and-quality-assessment-data-validation",
+      "synthesis-and-quality-assessment-quality-assessment",
+      "synthesis-and-quality-assessment-synthesis-plan",
+      "synthesis-and-quality-assessment-criteria-for-conclusions-in",
+      "synthesis-and-quality-assessment-synthesis-reliability",
+      "synthesis-and-quality-assessment-synthesis-reconciliation-pr",
+      "synthesis-and-quality-assessment-publication-bias-analyses",
+      "synthesis-and-quality-assessment-sensitivity-analyses-robust",
+      "synthesis-and-quality-assessment-synthesis-procedure-justifi",
+      "synthesis-and-quality-assessment-synthesis-data-management-a",
+      "synthesis-and-quality-assessment-miscellaneous-synthesis-det",
+    ),
+      "Choose Generalized Systematic Review under Registration type to review the systematic review fields.",
+      "请将预注册类型切换为“系统综述”查看相应栏目。",
+      "請將預注冊類型切換為“系統綜述”查看相應欄目。",
+      "Choose Generalized Systematic Review under Registration type to review the systematic review fields.",
+      "Choose Generalized Systematic Review under Registration type to review the systematic review fields.",
+    )
+  }
+  if not review {
+    omitted-field-notice(
+      (
+      "review-methods-overlapping-authorships",
+    ),
+      "Choose Generalized Systematic Review to review overlapping authorship details.",
+      "请切换“系统综述”查看署名重合栏目。",
+      "請切換“系統綜述”查看署名重合欄目。",
+      "Choose Generalized Systematic Review to review overlapping authorship details.",
+      "Choose Generalized Systematic Review to review overlapping authorship details.",
+      private:true,
+    )
+  }
 }

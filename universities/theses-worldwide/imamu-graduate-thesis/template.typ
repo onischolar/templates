@@ -16,7 +16,15 @@
   let visible=not meta.is_blind
   let author=if visible and meta.authors.len()>0{meta.authors.first().name}else{""}
   let degree=L(if phd{[Doctorate]}else{[Master’s]},if phd{[الدكتوراه]}else{[الماجستير]})
-  let full=has(slot("body")) or has(slot("abstract")) or has(slot("appendix")) or has(slot("bibliography")) or has(slot("vita"))
+  let full= (
+    has(slot("body")) or has(slot("abstract")) or has(slot("appendix")) or has(slot("bibliography")) or has(slot("vita"))
+    or has(slot("abstract_ar"))
+    or has(slot("abstract_en"))
+    or has(slot("abbreviations"))
+    or has(slot("electronic_references"))
+    or has(slot("bib_manual"))
+    or (not meta.is_blind and (has(slot("dedication")) or has(slot("acknowledgements"))))
+  )
   let margins=(top:25mm,bottom:25mm,left:L(35mm,25mm),right:L(25mm,35mm))
   let centered(c,s,b:true)=if has(c){
     align(center,text(size:s,weight:if b{"bold"}else{"regular"},top-edge:"bounds",bottom-edge:"bounds",[#c]))
@@ -174,11 +182,13 @@
       if has(kw){v(14pt);strong(if a{[الكلمات المفتاحية:]}else{[Key Words: ]});kw}
     }
     if ar{
-      if has(slot("abstract")){front(text(font:afont,lang:"ar",dir:rtl,[مستخلص الرسالة]),abstract(true,slot("abstract")))}
+      let primary=if has(slot("abstract")){slot("abstract")}else{slot("abstract_ar")}
+      if has(primary){front(text(font:afont,lang:"ar",dir:rtl,[مستخلص الرسالة]),abstract(true,primary))}
       if has(slot("abstract_en")){front(text(font:latin-serif,lang:"en",dir:ltr,[Abstract]),abstract(false,slot("abstract_en")))}
     }else{
       if has(slot("abstract_ar")){front(text(font:afont,lang:"ar",dir:rtl,[مستخلص الرسالة]),abstract(true,slot("abstract_ar")))}
-      if has(slot("abstract")){front(text(font:latin-serif,lang:"en",dir:ltr,[Abstract]),abstract(false,slot("abstract")))}
+      let primary=if has(slot("abstract")){slot("abstract")}else{slot("abstract_en")}
+      if has(primary){front(text(font:latin-serif,lang:"en",dir:ltr,[Abstract]),abstract(false,primary))}
     }
     context{
       if query(heading.where(outlined:true)).len()>0{

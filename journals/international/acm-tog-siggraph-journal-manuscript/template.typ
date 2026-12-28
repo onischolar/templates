@@ -7,18 +7,22 @@
   let s(k) = slots.at(k, default: none)
   let has(v) = v not in (none, "", [], [ ])
   let blind = meta.at("is_blind", default: false)
+  let numbered = if g("line_numbers") == "off" {false} else {blind}
+  let siggraph = g("manuscript_format") == "siggraph"
+  let requested = meta.at("document_part", default: "auto")
+  let part = if requested == "auto" { if siggraph { "main" } else { "complete" } } else { requested }
   let authors = if blind { () } else { meta.at("authors", default: ()) }
   let serif = ("Linux Libertine O",) + latin-serif
   let sans = ("Linux Biolinum O",) + latin-sans
   set document(title: g("title"), author: authors.map(a => a.name))
-  set page(paper: "us-letter", margin: (left: 51pt, right: 51pt, top: 72pt, bottom: 52pt), columns: 2, numbering: "1", number-align: bottom + left, header: context {
+  set page(paper: "us-letter", margin: (left: 51pt, right: 51pt, top: 72pt, bottom: 52pt), columns: 2, numbering: if blind {"1"} else {none}, number-align: bottom + left, header: context {
     if counter(page).get().first() > 1 and blind and has(g("submission_id")) {
       text(font: sans, size: 8pt)[Paper #g("submission_id")]
     }
   })
   set columns(gutter: 21pt)
-  set text(font: serif, size: 9pt, lang: "en", fill: black, top-edge: 0.9em, bottom-edge: -0.2em)
-  set par(justify: true, first-line-indent: 9pt, leading: 2pt, spacing: 3pt)
+  set text(font: serif, size: 9pt, lang: "en", fill: black, top-edge: 0.8em, bottom-edge: -0.2em)
+  set par(justify: true, first-line-indent: 9pt, leading: 2pt, spacing: if blind { 5pt } else { 2pt })
   set heading(numbering: "1.1")
   show heading: set text(font: sans, size: 10pt, weight: "regular")
   show heading: set block(above: 9pt, below: 4pt, sticky: true)
@@ -26,6 +30,8 @@
   show heading.where(level: 5): set text(size: 9pt, style: "italic")
   show heading.where(level: 6): set text(size: 9pt, style: "italic")
   set figure(gap: 5pt)
+  set figure.caption(separator: [. ])
+  show figure.where(kind: image): set figure(supplement: [Fig.])
   show figure: set block(above: 7pt, below: 7pt)
   show figure.caption: set text(size: 8pt)
   show figure.caption: set par(first-line-indent: 0pt, leading: 2pt)
@@ -35,6 +41,30 @@
   set math.equation(numbering: "(1)")
   show footnote.entry: set text(size: 7pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 2pt)
+  let bibliography-section() = {
+    if has(s("bibliography")) {
+      heading(numbering: none)[References]
+      render-bib(s("bibliography"), size: 8pt, leading: 2pt, entry-spacing: 2pt)
+    }
+  }
+  let appendices() = {
+    if has(s("appendix")) {
+      set heading(numbering: "A.1", supplement: [Appendix])
+      counter(heading).update(0)
+      s("appendix")
+    }
+  }
+  if part == "supplement" {
+    place(top, scope: "parent", float: true, clearance: 7pt, block(width: 100%, text(font: sans, size: 17pt, [Appendices: #g("title")])))
+    if blind and has(g("submission_id")) { block(width: 100%)[Paper #g("submission_id")] }
+    appendices()
+    if has(s("supplement")) {
+      heading(numbering: none)[Supplemental material]
+      s("supplement")
+    }
+    bibliography-section()
+    return
+  }
   place(top, scope: "parent", float: true, clearance: 7pt, block(width: 100%)[
     #set par(first-line-indent: 0pt, leading: 3pt, spacing: 3pt, justify: false)
     #block(width: 100%, below: 10pt)[#text(font: sans, size: 17pt, g("title"))]
@@ -50,7 +80,7 @@
       }
     }
   ])
-  set par.line(numbering: if blind { "1" } else { none }, numbering-scope: "document", number-margin: left, number-clearance: 3pt)
+  set par.line(numbering: if numbered { n => text(size: 6pt, fill: red, str(n)) } else { none }, numbering-scope: "document", number-margin: left, number-clearance: 3pt)
   show table: set par.line(numbering: none)
   show figure: set par.line(numbering: none)
   show footnote.entry: set par.line(numbering: none)
@@ -69,13 +99,21 @@
     heading(numbering: none)[Acknowledgments]
     s("acknowledgements")
   }
-  if has(s("bibliography")) or has(s("bib_manual")) or slots.at("bib_entries", default: ()).len() > 0 {
-    heading(numbering: none)[References]
-    render-bib(s("bibliography"), size: 8pt, leading: 2pt, entry-spacing: 2pt)
+  if has(s("ai-use")) {heading(numbering:none)[AI Use Disclosure];s("ai-use")}
+  if siggraph and part == "main" and (has(s("appendix")) or has(s("supplement"))) {
+    block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Appendices and supplemental material are submitted separately. Select Separate appendices to export the additional material.]))
   }
-  if has(s("appendix")) {
-    set heading(numbering: "A.1")
-    counter(heading).update(0)
-    s("appendix")
+  bibliography-section()
+  if part == "main" and not siggraph {
+    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Appendix not included in this main paper. Select Separate appendices to export it, or Complete draft to inspect it.]))
+    }
+  }
+  if part == "complete" {
+    appendices()
+    if has(s("supplement")) {
+      heading(numbering: none)[Supplemental material]
+      s("supplement")
+    }
   }
 }

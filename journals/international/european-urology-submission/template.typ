@@ -2,6 +2,12 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -110,7 +116,7 @@
   }
   let print-keywords() = {
     if meta.keywords_list.len() > 0 {
-      [*Keywords:* #meta.keywords_list.join("; ")]
+      [*Keywords:* #meta.keywords_list.sorted(key:x=>lower(x)).join("; ")]
       parbreak()
     }
   }
@@ -121,6 +127,39 @@
       for (k,title) in abstract-parts {
         if has(k) { [#strong(title + ":") #slot(k)]; parbreak() }
       }
+    }
+  }
+  let print-references(fresh: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      heading(numbering: none)[References]
+      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt) }
+      else { slot("bib_manual") }
+    }
+  }
+  let print-body() = {
+    let body=slot("body")
+    let pieces=if has("body") {body.at("children",default:(body,))} else {()}
+    let defs=(
+      ("introduction","Introduction",([Introduction],[INTRODUCTION])),
+      ("methods","Materials and Methods",([Methods],[METHODS],[Materials and Methods],[Materials and methods],[Patients and Methods])),
+      ("results","Results",([Results],[RESULTS])),
+      ("discussion","Discussion",([Discussion],[DISCUSSION])),
+      ("conclusions","Conclusions",([Conclusion],[Conclusions],[CONCLUSIONS])),
+    )
+    let indices=defs.map(d=>pieces.position(el=>el.func()==heading and el.depth==1 and el.body in d.at(2)))
+    for i in range(2) {
+      if indices.at(i)==none {part(defs.at(i).first(),defs.at(i).at(1))}
+    }
+    for (i,el) in pieces.enumerate() {
+      el
+      if i in indices {
+        let key=defs.at(indices.position(v=>v==i)).first()
+        if has(key) {slot(key);parbreak()}
+      }
+    }
+    for i in range(2,defs.len()) {
+      if indices.at(i)==none {part(defs.at(i).first(),defs.at(i).at(1))}
     }
   }
   let print-supplement() = {
@@ -134,7 +173,14 @@
     part("tables", "Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
-    print-supplement()
+    if has("appendix") { print-supplement() }
+    else {
+      print-body()
+      part("tables", "Tables")
+      part("figure-legends", "Figure legends")
+      part("figures", "Figures")
+    }
+    print-references()
   } else if mode == "message-file" {
     part("take-home-message", "Take home message")
   } else if mode == "title-page" {
@@ -146,22 +192,16 @@
     if (meta.title != "" or author-list.len() > 0) and (has-abstract or has-main) { pagebreak(weak: true) }
     print-abstract()
     if has-abstract and has-main { pagebreak(weak: true) }
-    part("introduction", "Introduction")
-    part("methods", "Materials and Methods")
-    part("results", "Results")
-    if has("body") { slot("body"); parbreak() }
-    part("discussion", "Discussion")
-    part("conclusions", "Conclusions")
+    print-body()
+    part("ai-disclosure", "Declaration of Generative AI and AI-assisted technologies in the writing process")
     part("acknowledgements", "Acknowledgments", allow: named)
-    if has("bibliography") {
-      pagebreak(weak: true)
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-    }
+    print-references(fresh: true)
     part("tables", "Tables", fresh: true)
     part("figure-legends", "Figure legends", fresh: true)
     part("figures", if is-main and false { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: true)
     if not is-main { part("take-home-message", "Take home message") }
-    if not is-main { print-supplement() }
+    if not is-main { print-supplement() } else if has("appendix") {
+      oni-export-notice("Appendix material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")
+    }
   }
 }

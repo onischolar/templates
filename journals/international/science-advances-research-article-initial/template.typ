@@ -107,7 +107,7 @@
       statement("author-contributions", "Author contributions:")
       statement("competing-interests", "Competing interests:")
     }
-    statement("data-availability", "Data, code, and materials availability:")
+    statement(if meta.is_blind{"data-availability-blind"}else{"data-availability"}, "Data, code, and materials availability:")
     if "supplement-list" in slots {
       heading(level: 1, outlined: false)[Supplementary Materials]
       slots.at("supplement-list")

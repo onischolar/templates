@@ -1,6 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("data-availability","data-availability-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
   show: oni-academic-defaults
   let s(k) = slots.at(k,default:[])
   let g(k,d:"") = meta.at(k,default:d)
@@ -49,7 +58,10 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
 
   show heading:set text(font:latin-sans,size:12pt)
+  show heading.where(level:2):set text(size:11pt)
   show heading.where(level:3):set text(size:11pt,style:"italic")
+  show heading.where(level:4):set text(size:10.5pt,weight:"regular",style:"italic")
+  show heading.where(level:5):set text(size:10.5pt,weight:"regular")
   if has(meta.title){block(below:10pt,text(font:latin-sans,size:17pt,weight:"bold",meta.title))}
 
   if authors.len()>0 {

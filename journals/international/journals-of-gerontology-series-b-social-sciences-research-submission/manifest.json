@@ -1,0 +1,206 @@
+{
+  "id": "journals-of-gerontology-series-b-social-sciences-research-submission",
+  "name": {
+    "zh": "《老年学杂志》B 辑社会科学研究论文",
+    "en": "The Journals of Gerontology: Series B — Social Sciences Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《老年学杂志》B 辑社会科学研究论文投稿，支持完整核对稿与独立提交文件。",
+    "en": "Research manuscripts for The Journals of Gerontology: Series B — Social Sciences, with complete review and separate submission exports."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "The Journals of Gerontology: Series B — Social Sciences Author Guidelines",
+    "url": "https://academic.oup.com/psychsocgerontology/pages/General_Instruction_1"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement",
+        "artwork",
+        "graphical",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "artwork": {
+          "zh": "图表文件",
+          "en": "Separate artwork"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序填写，以分号隔开。",
+        "en": "Degrees in author order, separated by semicolons (e.g. PT, PhD; MSc)."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址。",
+        "en": "Corresponding author’s mailing address."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": {
+        "zh": "正文词数，例如 2800。",
+        "en": "Main text word count, e.g. 2800."
+      },
+      "default": ""
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "文献数",
+        "en": "Reference count"
+      },
+      "description": {
+        "zh": "参考文献条数。",
+        "en": "Number of references."
+      },
+      "default": ""
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数",
+        "en": "Data elements"
+      },
+      "description": {
+        "zh": "图表合计数。",
+        "en": "Total number of figures and tables."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册机构及编号。",
+        "en": "Trial registry and identifier."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "funding-role",
+    "funding-role-blind",
+    "limitations",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "previous-presentation",
+    "preprint",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "graphical-abstract-text",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "author-notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "data-availability",
+      "previous-presentation",
+      "preprint",
+      "cover-letter",
+      "ai-disclosure",
+      "consent",
+      "ethics",
+      "funding-role"
+    ]
+  }
+}

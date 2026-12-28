@@ -2,11 +2,48 @@
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta: (:),slots: (:))={
+  let render-appendix(doc, appendix-label: "附錄") = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { appendix-label + " " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: text(appendix-label))
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   let en=meta.lang_code=="en"
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({if en{[(Continued)]}else{[（續）]};v(4pt)})},repeat-caption:true,table-align:left)
   show: oni-figures
   let m(k)=meta.at(k,default:"")
-  let s(k)=slots.at(k,default:none)
+  let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
+  let s(k)=if k=="abstract" and meta.lang_code!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:none)}else{slots.at(k,default:none)}
   let has(c)=c not in (none,"",[])
   let signed=m("document_kind")=="accepted" and not meta.is_blind
   let authors=if signed {meta.authors}else{()}
@@ -51,6 +88,7 @@
   if has(first-abstract){
     row(if en{[Abstract]}else{[摘　要]},face:if en{latin-serif}else{zh-strong},size:16pt,weight:"bold",pos:center,above:18pt,below:14pt,sticky:true)
     row(first-abstract,size:if en{10.5pt}else{9pt},indent:2em)
+    if both-zh{row([另填的中文摘要仍保留於原稿，請合併至主摘要後提交。],size:9pt)}
   }
   if first-keys.len()>0{row([#strong(if en{[Keywords: ]}else{[關鍵詞：]})#first-keys.join(if en{", "}else{"、"})],size:9pt,above:12pt,below:18pt)}
   set heading(numbering:(..v)=>{
@@ -119,7 +157,7 @@
     let numbered=if entries.any(e=>e.label!=none){entries}else{ordered.enumerate().map(((i,e))=>{let v=e;v.insert("label",[ #str(i+1).]);v})}
     oni-bib-default(mode:"hanging",entries:numbered,hanging-indent:2em,leading:7pt,entry-spacing:7pt)
   }
-  if has(s("appendix")){heading(numbering:none,if en{[Appendix]}else{[附錄]});s("appendix")}
+  if has(s("appendix")){render-appendix(s("appendix"), appendix-label: if en{"Appendix"}else{"附錄"})}
   if not en and (has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0){
     pagebreak(weak:true)
     if has(m("title_en")){row(m("title_en"),face:latin-sans,size:20pt,weight:"bold",pos:center,sticky:true)}

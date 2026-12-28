@@ -270,4 +270,8 @@
     if children.any(top){let i=children.position(top);let prefix=children.slice(0,i);if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()};children.at(i);prefix.join();children.slice(i+1).join()}else{heading(level:1)[Data tambahan];a}
   }
   if ug and named and has(s("biography")){next();metadata("chapter-start");front([DAFTAR RIWAYAT HIDUP]);s("biography")}
+
+  if (ug) and not meta.is_blind and ("examination",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(if meta.lang_code == "id" { "Lampiran panitia penguji tidak dimuat dalam keluaran S1. Pilih S2 atau S3 untuk meninjaunya." } else { "The examination committee attachment is not part of an S1 export. Choose S2 or S3 to review it." }))
+  }
 }

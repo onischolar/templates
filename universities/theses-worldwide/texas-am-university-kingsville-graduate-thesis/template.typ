@@ -155,8 +155,9 @@
     set table(inset:(x:4pt,y:4pt),align:left+top)
     show table:set par(first-line-indent:0pt,leading:single,spacing:single)
     show quote.where(block:true):set block(inset:(left:.5in,right:.5in))
-    show quote.where(block:true):set par(first-line-indent:0pt,leading:single,spacing:single)
-    show footnote.entry:set par(first-line-indent:0pt,leading:single,spacing:single)
+    show quote.where(block:true):set par(first-line-indent:0pt,leading:lead,spacing:lead)
+    show footnote.entry:set text(size:12pt)
+    show footnote.entry:set par(first-line-indent:0pt,leading:lead,spacing:lead)
     counter(heading).update(0)
     if has(at("body")) {
       let chunk=()
@@ -171,8 +172,8 @@
     }
     if has(at("bibliography")) {
       front-heading("References",{
-        set par(first-line-indent:0pt,leading:single,spacing:lead)
-        render-bib(at("bibliography"),hanging-indent:.5in,leading:single,entry-spacing:lead)
+        set par(first-line-indent:0pt,leading:lead,spacing:lead)
+        render-bib(at("bibliography"),hanging-indent:.5in,leading:lead,entry-spacing:lead)
       })
     }
     if has(at("appendix")) {

@@ -1,0 +1,208 @@
+{
+  "id": "journal-of-occupational-health-submission",
+  "name": {
+    "zh": "职业卫生杂志（日本）投稿论文",
+    "en": "Journal of Occupational Health Submission"
+  },
+  "description": {
+    "zh": "适用于《职业卫生杂志（日本）》英文投稿，支持正式主稿、独立图件及补充材料。",
+    "en": "For English-language submissions to Journal of Occupational Health, with main manuscript, separate artwork and supplements."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Journal of Occupational Health Instructions for Authors",
+    "url": "https://academic.oup.com/joh/pages/author-guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select the required file. Use dedicated figure and table slots; cite independent supporting sources in a separate manuscript.",
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "supplement",
+        "figures",
+        "cover",
+        "tables",
+        "legends"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "正式主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件（无图题）",
+          "en": "Separate artwork (no legends)"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "独立图注",
+          "en": "Figure legends"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author’s full postal address."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "regular",
+        "review",
+        "short",
+        "case",
+        "field",
+        "opinion",
+        "recommendation",
+        "letter"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "研究论文",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "简报",
+          "en": "Brief Report"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case Report"
+        },
+        "letter": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        },
+        "field": {
+          "zh": "现场研究",
+          "en": "Field Study"
+        },
+        "opinion": {
+          "zh": "观点",
+          "en": "Opinion"
+        },
+        "recommendation": {
+          "zh": "建议",
+          "en": "Recommendation"
+        }
+      },
+      "default": "regular",
+      "setup": true
+    },
+    "known": {
+      "type": "string",
+      "label": {
+        "zh": "已知结论",
+        "en": "What is already known"
+      },
+      "description": "One or two concise sentences for the Key Points section."
+    },
+    "adds": {
+      "type": "string",
+      "label": {
+        "zh": "新增发现",
+        "en": "What this study adds"
+      },
+      "description": "One or two concise sentences for the Key Points section."
+    },
+    "implications": {
+      "type": "string",
+      "label": {
+        "zh": "实践意义",
+        "en": "Research, practice or policy"
+      },
+      "description": "One or two concise sentences for the Key Points section."
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": "Registered trial ID and registry, if applicable."
+    },
+    "supp_data_statement": {
+      "type": "string",
+      "label": {
+        "zh": "补充数据说明",
+        "en": "Supplementary data statement"
+      },
+      "description": "Describe the separately submitted files."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "data-availability",
+    "consent",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "cover-letter",
+      "ethics-statement"
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "sangmyung-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko",
+  "name": {
+    "zh": "韩国祥明大学硕博学位论文",
+    "en": "Sangmyung University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于祥明大学硕士、博士学位论文，支持韩文、英文及两种编辑纸型。OniScholar 社区模板。",
+    "en": "For Sangmyung University master's theses and doctoral dissertations in Korean or English. A community template by OniScholar."
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "학위청구논문 표지·제출서·인준서 작성 요령 및 작성예제",
+    "url": "https://www.smu.ac.kr/grad/board/format.do?article.offset=0&articleLimit=10&articleNo=749858&mode=view"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "default": "Master",
+      "setup": true,
+      "options": [
+        "Master",
+        "Doctor"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Language"
+      },
+      "description": "Select the principal manuscript language.",
+      "default": "Korean",
+      "setup": true,
+      "options": [
+        "Korean",
+        "English"
+      ]
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸型",
+        "en": "Paper Size"
+      },
+      "description": "Final 182 × 257 mm or B5 editing.",
+      "default": "182 × 257 mm",
+      "setup": true,
+      "options": [
+        "182 × 257 mm",
+        "B5 editing"
+      ]
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "封面版本",
+        "en": "Edition"
+      },
+      "description": "Electronic manuscript or black-and-gold binding cover.",
+      "default": "Electronic",
+      "setup": true,
+      "options": [
+        "Electronic",
+        "Hardbound"
+      ]
+    },
+    "graduate_school": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院",
+        "en": "Graduate School"
+      },
+      "description": "e.g. 일반대학원.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "e.g. 컴퓨터과학과.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "e.g. 인공지능전공.",
+      "default": "",
+      "setup": true
+    },
+    "degree_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation Month"
+      },
+      "description": "e.g. 2027년 2월.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Full name.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Chair first, then members, one name per line.",
+      "default": "",
+      "setup": false
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean Title"
+      },
+      "description": "When the manuscript is in English.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English Title"
+      },
+      "description": "When the manuscript is in Korean.",
+      "default": "",
+      "setup": false
+    },
+    "subtitle_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文副标题",
+        "en": "Korean Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "default": "",
+      "setup": false
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract-ko",
+    "abstract",
+    "nomenclature",
+    "body",
+    "bibliography",
+    "appendix",
+    "index",
+    "abstract-en",
+    "acknowledgements"
+  ]
+}

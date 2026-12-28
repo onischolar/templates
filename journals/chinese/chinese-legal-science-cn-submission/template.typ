@@ -1,5 +1,41 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89.csl")
   show:oni-academic-defaults
   let blind=meta.is_blind
@@ -42,7 +78,7 @@
   }
   set heading(numbering:hnum)
   show heading:h=>context{
-    let n=if h.numbering==none{[]}else{hnum(..counter(heading).at(h.location()))}
+    let n=if h.numbering==none{[]}else{if h.supplement==[附录]{[#numbering(h.numbering, ..counter(heading).at(h.location())) ]}else{hnum(..counter(heading).at(h.location()))}}
     block(width:100%,above:if h.level==1{pitch}else{lead},below:if h.level==1{pitch}else{lead},sticky:true,{
       set par(first-line-indent:0pt,leading:lead,spacing:lead)
       align(if h.level==1{center}else{left},pad(left:if h.level==1{0pt}else{2em},text(font:zh-serif,weight:"bold",size:if h.level==1{14pt}else{size},[#n#h.body])))
@@ -163,12 +199,15 @@
   }
   notes(s("body"))
   if has("appendix"){
-    heading(numbering:none)[附录]
-    notes(s("appendix"))
+    render-appendix(notes(s("appendix")))
   }
-  if other-style and slots.bib_entries.len() > 0 {
+  if other-style and slots.at("bibliography", default: none) not in (none, [], [ ]) {
     parbreak()
     slots.at("bibliography", default: none)
+  } else if not other-style and slots.at("bib_manual", default: none) not in (none, [], [ ]) {
+    block(width: 100%, above: 6pt, below: 6pt, [
+      本刊采用注释体；文末手录参考文献不单独列出。请将这些文献移入正文对应的脚注或尾注。
+    ])
   }
   if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
     v(pitch)

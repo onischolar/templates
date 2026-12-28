@@ -160,11 +160,16 @@
     let en=if e.lang=="zh" and e.key!=""{by-key.find(x=>x.starts-with(stem))}else{none}
     if en==none or en.len()==stem.len(){e}else{(..e,body:[#en.slice(stem.len()) \[#e.body\]])}
   })
-  if refs.len()>0 or has(part("bibliography")){
+  let matched=refs.map(e=>if e.lang=="zh" and e.key!=""{by-key.find(v=>v.starts-with(e.key+" = ") and v.len()>(e.key+" = ").len())})
+  let unmatched=by-key.filter(v=>v not in (""," ") and v not in matched)
+  if refs.len()>0 or has(part("bibliography")) or unmatched.len()>0{
     block(sticky:true,above:gap,below:gap,run([参考文献],point,weight:"bold"))
     set text(font:zh-serif,size:point,top-edge:point,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
     manual-and-structured-bib(slots,mode:"hanging",entries:refs,hanging-indent:14pt,leading:2pt,entry-spacing:2pt)
+    if unmatched.len()>0{
+      block(above:4pt,[未匹配的英文译文（请核对引文键）：#unmatched.map(v=>text(v)).join(linebreak())])
+    }
   }
   if has(val("title_en")) or has(part("abstract-en")) or has(meta.at("keywords_en",default:none)){
     v(12pt)

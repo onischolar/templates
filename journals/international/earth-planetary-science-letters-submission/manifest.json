@@ -5,16 +5,16 @@
     "en": "Elsevier Earth, Agricultural and Environmental Science Research Manuscript"
   },
   "description": {
-    "zh": "适用于《地球与行星科学快报》、《Geoderma（土壤科学）》、《农业与森林气象学》、《大田作物研究》、《农业系统》、《环境建模与软件》、《海洋污染通报》、《环境管理杂志》、《环境研究》、《过程安全与环境保护》、《计算机与化学工程》研究论文的具名投稿稿和独立附件。",
-    "en": "For named research submissions and separate attachments to Earth and Planetary Science Letters, Geoderma, Agricultural and Forest Meteorology, Field Crops Research, Agricultural Systems, Environmental Modelling & Software, Marine Pollution Bulletin, Journal of Environmental Management and Environmental Research, Process Safety and Environmental Protection and Computers & Chemical Engineering."
+    "zh": "适用于采用爱思唯尔著者—年份引文格式的地球、农业与环境科学期刊研究论文投稿稿和独立附件。Medical Image Analysis 的作者简介另交可编辑文件。",
+    "en": "Research submission manuscripts and separate attachments for Earth, agricultural and environmental science journals using the Elsevier author–date format. Medical Image Analysis author biographies are submitted separately in editable format."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "elsevier-harvard",
   "reference": {
-    "label": "Current Elsevier journal guides; Geoderma double spacing; 2016 publisher Marine Pollution Bulletin guide and 2026 article; journal list in description; PSEP and C&CE Dec 2026 Guide for Authors (author–date)",
-    "url": "https://www.sciencedirect.com/journal/earth-and-planetary-science-letters/publish/guide-for-authors?via%3Dihub="
+    "label": "Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/earth-and-planetary-science-letters/publish/guide-for-authors"
   },
   "params": {
     "correspondence_address": {
@@ -39,7 +39,7 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "For submission use Main manuscript and separate files. EPSL: place tables longer than one page in Supporting Information.",
+      "description": "Use Main and separate uploads. Refrigeration: export nomenclature separately. Graphical abstract readable at 13 cm.",
       "options": [
         "review-copy",
         "manuscript",
@@ -48,7 +48,9 @@
         "tables-file",
         "legends-file",
         "highlights",
-        "graphical-abstract"
+        "graphical-abstract",
+        "biographies-file",
+        "notation-file"
       ],
       "optionLabels": {
         "review-copy": {
@@ -82,6 +84,14 @@
         "graphical-abstract": {
           "zh": "图形摘要",
           "en": "Graphical abstract"
+        },
+        "biographies-file": {
+          "zh": "独立作者简介",
+          "en": "Separate author biographies"
+        },
+        "notation-file": {
+          "zh": "独立符号表",
+          "en": "Separate nomenclature"
         }
       },
       "setup": true,
@@ -93,7 +103,7 @@
         "zh": "行号",
         "en": "Line numbers"
       },
-      "description": "Enable for EPSL, Geoderma, Field Crops Research and Environmental Research; otherwise turn off unless requested.",
+      "description": "Enable for EPSL, Geoderma, Field Crops and Environmental Research; turn off for IJP, IJR, Ocean Engineering, Geoenergy and JLPPI.",
       "default": true,
       "setup": true
     },
@@ -103,7 +113,7 @@
         "zh": "行距",
         "en": "Line spacing"
       },
-      "description": "Use EPSL double, Geoderma double throughout, or standard spacing for other journals including PSEP and C&CE.",
+      "description": "Double throughout for Ocean Engineering/Geoderma; standard for IJP, PSEP, Geoenergy and JLPPI; double for EPSL.",
       "options": [
         "double",
         "double-all",
@@ -125,6 +135,14 @@
       },
       "default": "double",
       "setup": true
+    },
+    "inspec_codes": {
+      "type": "string",
+      "label": {
+        "zh": "INSPEC分类号",
+        "en": "INSPEC classification codes"
+      },
+      "description": "Geoenergy Science and Engineering: enter up to six standard INSPEC classification codes."
     }
   },
   "slotOrder": [
@@ -141,6 +159,7 @@
     "author-contributions",
     "competing-interests",
     "data-availability",
+    "data-availability-blind",
     "ai-disclosure",
     "bibliography",
     "tables",
@@ -149,7 +168,9 @@
     "appendix",
     "supporting-information",
     "highlights",
-    "graphical-abstract"
+    "graphical-abstract",
+    "author-biographies",
+    "notation"
   ],
   "review": {
     "privateFields": [
@@ -160,7 +181,9 @@
       "acknowledgements",
       "funding",
       "author-contributions",
-      "competing-interests"
+      "competing-interests",
+      "author-biographies",
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

@@ -158,6 +158,7 @@
       title(m("ref_title"))
       render-bib(s("bibliography"),size:12pt,leading:0pt,entry-spacing:12pt,hanging-indent:0.5in)
     }
+    if not doctoral and named and has(s("vita")){block(width:100%,above:6pt,below:6pt,[The vita is printed in the dissertation format. Select Dissertation if this is your degree requirement.])}
     if doctoral and named and has(s("vita")){
       next()
       title([VITA])

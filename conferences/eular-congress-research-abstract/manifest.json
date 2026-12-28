@@ -1,0 +1,52 @@
+{
+  "id": "eular-congress-research-abstract",
+  "name": {
+    "zh": "欧洲抗风湿病联盟 EULAR 大会研究摘要",
+    "en": "EULAR Congress Regular Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 EULAR 大会普通研究摘要。五个正文字段和参考文献共限 6,000 字符（含空格），题名 15–300 字符；最多两张图表，每表≤12列、20行。",
+    "en": "Regular research abstract for EULAR Congress. Five text fields and optional references share 6,000 characters including spaces; title 15–300 characters. Up to two tables or figures; tables ≤12 columns and 20 rows."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "EULAR 2027 Regular Abstract Submission: Format and Length",
+    "url": "https://congress.eular.org/regularsubmission"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "figures",
+    "bibliography",
+    "acknowledgements",
+    "conflict-of-interest"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "working_group": {
+      "type": "string",
+      "label": {
+        "zh": "研究协作组",
+        "en": "Working group"
+      },
+      "description": "Name of the group on whose behalf work is presented, e.g. Example Rheumatology Network."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "working_group"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "conflict-of-interest"
+    ]
+  }
+}

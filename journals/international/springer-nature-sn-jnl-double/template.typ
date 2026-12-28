@@ -167,13 +167,16 @@ if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
   if "supplementary-information" in slots { run([Supplementary information], slots.at("supplementary-information")) }
   if named and "acknowledgements" in slots { run([Acknowledgements], slots.acknowledgements) }
   let identity = ("funding", "author-contribution")
-  let explicit-na = meta.at("declaration_not_applicable", default: ())
+  let explicit-na = declarations.filter(k => meta.at("na_"+k.replace("-","_"),default:false))
   let relevant = declarations.filter(k => (k in slots or k in explicit-na) and (named or k not in identity))
   if relevant.len() > 0 or (named and "declarations" in slots) {
     heading(numbering: none)[Declarations]
     if named and "declarations" in slots { slots.at("declarations") }
     for (i,k) in declarations.enumerate() {
-      if k in relevant { small-section(lab.at(i), slots.at(k, default: [Not applicable])) }
+      if k in relevant {
+        let value=slots.at(k,default:none)
+        if value not in (none,[],[ ]){small-section(lab.at(i),value)}else if k in explicit-na{small-section(lab.at(i),[Not applicable])}
+      }
     }
   }
   if "ai-declaration" in slots { small-section([AI use disclosure], slots.at("ai-declaration")) }

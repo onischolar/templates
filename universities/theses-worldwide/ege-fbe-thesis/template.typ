@@ -267,7 +267,7 @@
   if has("appendix"){
     next()
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Ek Açıklamalar])
     show heading.where(level:1):h=>{
       next()
       let n=counter(heading).at(h.location()).first()

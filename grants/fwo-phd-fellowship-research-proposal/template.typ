@@ -51,4 +51,14 @@
     if has(s("potential")){pagebreak();align(center,text(weight:"bold")[PHD FELLOWSHIP STRATEGIC BASIC RESEARCH#linebreak()APPLICATION POTENTIAL]);v(6pt);sec("potential","Strategic dimension and application potential")}
     refs("References")
   }
+  if (mode=="fundamental") and ("potential",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "應用潛力屬於戰略基礎研究申請，請選擇“戰略基礎研究”檢視。" }
+      else if code=="zh" { "应用潜力属于战略基础研究申请，请选择“战略基础研究”查看。" }
+      else if code=="ja" { "Application potential is part of the Strategic Basic Research application. Select that document part to include it." }
+      else if code=="de" { "Application potential is part of the Strategic Basic Research application. Select that document part to include it." }
+      else { "Application potential is part of the Strategic Basic Research application. Select that document part to include it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

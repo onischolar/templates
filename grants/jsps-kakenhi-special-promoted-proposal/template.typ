@@ -240,4 +240,14 @@
     [#metadata(i)#finish(i)]
     if pos + 1 < indices.len(){pagebreak(weak:false)}
   }
+  let separate-notice(jp,en)=block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(bi(jp,en)))
+  if mode!="jpb" and ("ethics","previous-results","previous-reason","overseas-comments").any(k=>has(s(k))) {
+    separate-notice([記入済みの倫理・前年度応募等の項目は様式S-1(3) jpbを選択して出力してください。],[These items belong in S-1(3) jpb compliance. Select that document part to export them.])
+  }
+  if mode!="en" and has(s("background")) {
+    separate-notice([研究背景は様式S-1(1) en（英文）を選択して出力してください。],[The English research background is part of S-1(1) en English/CV. Select that document part to export it.])
+  }
+  if mode not in ("en","cv") and ("researcher-role","research-career","publications","lectures").any(k=>has(s(k))) {
+    separate-notice([研究経歴・業績は様式S-1(1) enまたは追加の研究者履歴を選択して出力してください。],[The research career and achievements belong in S-1(1) English/CV or Additional CV sheets. Select that document part to export them.])
+  }
 }

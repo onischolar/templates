@@ -1,0 +1,97 @@
+{
+  "id": "acs-clinical-congress-scientific-forum-abstract",
+  "name": {
+    "zh": "美国外科医师学会临床大会科学论坛摘要",
+    "en": "ACS Clinical Congress Scientific Forum Abstract"
+  },
+  "description": {
+    "zh": "适用于美国外科医师学会临床大会科学论坛摘要，含完整预览与独立投稿正文。",
+    "en": "ACS Clinical Congress Scientific Forum Abstract for portal preparation and full review."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "vancouver",
+  "reference": {
+    "label": "ACS 2027 Clinical Congress: Scientific Forum Call for Abstracts",
+    "url": "https://www.facs.org/for-medical-professionals/conferences-and-meetings/clinical-congress-2027/contribute-to-clinical-congress-2027/call-for-abstracts/"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "完整预览保留全部内容；投稿正文最多250词；如当届系统允许另传，独立图表PDF自动收集图表。",
+        "en": "Full preview retains all content. The abstract is limited to 250 words; Figures and tables PDF collects displays if separate uploads are allowed."
+      },
+      "default": "preview",
+      "setup": true,
+      "options": [
+        "preview",
+        "abstract-body",
+        "artwork"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "abstract-body": {
+          "zh": "投稿正文",
+          "en": "Abstract text"
+        },
+        "artwork": {
+          "zh": "独立图表 PDF",
+          "en": "Figures and tables PDF"
+        }
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者资历",
+        "en": "Author credentials"
+      },
+      "description": {
+        "zh": "按作者顺序填写，用分号分隔。",
+        "en": "Credentials in author order, separated by semicolons."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "body",
+    "ai-disclosure",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "acknowledgements",
+    "funding"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "credit",
+      "conflict-of-interest",
+      "competing-interests",
+      "correspondence",
+      "cover-letter",
+      "author-bio"
+    ]
+  }
+}

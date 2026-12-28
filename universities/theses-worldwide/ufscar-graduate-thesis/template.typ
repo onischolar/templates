@@ -201,10 +201,16 @@
   context if query(heading.where(outlined: true)).len() > 0 {
     page-title([SUMÁRIO])
     set par(first-line-indent: 0pt, justify: false)
+    let numbered = query(heading.where(outlined: true)).filter(h => h.numbering != none and not (h.depth == 1 and h.supplement in ([APÊNDICE], [ANEXO])))
+    let widths = numbered.map(h => measure(styl(h, numbering(h.numbering, ..counter(heading).at(h.location())))).width)
+    let prefix-width = if widths.len() > 0 { calc.max(..widths) } else { 0pt }
     show outline.entry: e => {
       let h = e.element
-      let pref = if article-mode and h.depth == 2 and lower(wording(h.body)) == "referências" { [] } else if h.depth == 1 and h.supplement in ([APÊNDICE], [ANEXO]) { [#h.supplement – #e.prefix()] } else { e.prefix() }
-      link(h.location(), e.indented(pref, [#if article-mode and h.depth == 2 and lower(wording(h.body)) == "referências" { strong(upper(e.body())) } else { styl(h, e.body()) } #box(width: 1fr, e.fill) #e.page()]))
+      let article-refs = article-mode and h.depth == 2 and lower(wording(h.body)) == "referências"
+      let appendix = h.depth == 1 and h.supplement in ([APÊNDICE], [ANEXO])
+      let prefix = if h.numbering != none and not appendix and not article-refs { styl(h, e.prefix()) } else { [] }
+      let title = if article-refs { strong(upper(e.body())) } else if appendix { styl(h, [#upper(h.supplement) #e.prefix() – #e.body()]) } else { styl(h, e.body()) }
+      link(h.location(), grid(columns: (prefix-width, 1fr), column-gutter: 3pt, align: left + top, prefix, [#title #box(width: 1fr, e.fill) #e.page()]))
     }
     outline(title: none, depth: 5, indent: 0pt)
     next()
@@ -278,11 +284,17 @@
   if has("introduction") { let slot-nodes=if slot("introduction").has("children"){slot("introduction").children}else{(slot("introduction"),)}
     let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
     if not slot-has-title{heading(level: 1)[Introdução]};slot("introduction") }
+  if not article-mode and ("publication-status","article-1-title","article-1-title-en","article-1-abstract","article-1-abstract-en","article-2-title","article-2-title-en","article-2-abstract","article-2-abstract-en","article-3-title","article-3-title-en","article-3-abstract","article-3-abstract-en").any(has) {block(width:100%,above:6pt,below:6pt,[Os dados de artigos e a situação editorial são incluídos no formato de artigos. Selecione esse formato e utilize títulos Artigo 1, Artigo 2 e Artigo 3 no corpo.])}
   if article-mode and has("publication-status") {
     heading(level: if has("introduction") { 2 } else { 1 })[Situação editorial e permissões de compartilhamento]
     slot("publication-status")
   }
   if has("body") { slot("body") }
+  if article-mode {context{
+    let n=query(heading.where(level:1)).filter(is-article).len()
+    let missing=range(n + 1,4).any(i=>("title","title-en","abstract","abstract-en").any(k=>has("article-"+str(i)+"-"+k)))
+    if missing{block(width:100%,above:6pt,below:6pt,[Há dados de artigo preenchidos sem o título correspondente no corpo. Inclua o título Artigo 1, Artigo 2 ou Artigo 3 na posição apropriada.])}
+  }}
   if has("conclusions") { heading(level: 1, if article-mode { [Conclusões gerais] } else { [Conclusões] }); slot("conclusions") }
   if has("bibliography") or has("bib_manual") {
     heading(level: 1, numbering: none)[REFERÊNCIAS]
@@ -304,7 +316,7 @@
       next()
       block(width: 100%, sticky: true, above: 0pt, below: lead, {
         set par(first-line-indent: 0pt, justify: false)
-        centered([#label-text – #number(h) – #upper(h.body)], bold: true)
+        centered([#label-text #number(h) – #upper(h.body)], bold: true)
       })
     }
     let a = slot(k)

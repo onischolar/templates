@@ -1,6 +1,13 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let meta = {
+    let out = meta
+    if meta.is_blind {
+      for (key, safe) in (("ethics","anonymous_ethics"),) { out.insert(key, meta.at(safe, default: "")) }
+    }
+    out
+  }
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])

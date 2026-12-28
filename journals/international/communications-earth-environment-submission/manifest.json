@@ -1,19 +1,19 @@
 {
   "id": "communications-earth-environment-submission",
   "name": {
-    "zh": "《通讯：地球与环境》研究论文投稿稿",
-    "en": "Communications Earth & Environment Research Manuscript"
+    "zh": "Nature Communications 系列期刊研究论文（地球与环境、化学、材料）",
+    "en": "Communications journals research article (Earth & Environment, Chemistry, Materials)"
   },
   "description": {
-    "zh": "适用于《Communications Earth & Environment》研究论文的投稿稿件。",
-    "en": "For research manuscripts submitted to Communications Earth & Environment."
+    "zh": "适用于 Nature Portfolio Communications 系列中地球与环境、化学及材料期刊的投稿研究论文，支持独立补材与图表。",
+    "en": "Research submissions for Communications Earth & Environment, Communications Chemistry and Communications Materials, including separate supplementary material and display items."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-GB",
-  "citationStyle": "springer-vancouver-brackets",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/communications-earth-environment-submission/citation.csl",
   "reference": {
-    "label": "Current journal author guidelines – Communications Earth & Environment",
+    "label": "Communications Earth & Environment — Formatting Guidelines",
     "url": "https://www.nature.com/commsenv/submit/formatting-guidelines"
   },
   "params": {
@@ -31,7 +31,7 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Full copy retains all content. Select main or separate files for submission.",
+      "description": "Choose the main manuscript, complete proof, supplementary material or separate display items.",
       "options": [
         "review-copy",
         "manuscript",
@@ -67,18 +67,31 @@
         }
       },
       "setup": true,
-      "default": "review-copy"
+      "default": "manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": "Keep line numbers for peer review; turn them off if you need PDF/UA-1 accessibility."
     }
   },
   "slotOrder": [
     "correspondence",
+    "equal-contribution",
+    "joint-supervision",
     "abstract",
     "introduction",
     "results",
     "body",
     "discussion",
+    "conclusion",
     "methods",
     "data-availability",
+    "data-availability-blind",
     "code-availability",
     "bibliography",
     "acknowledgements",
@@ -100,8 +113,11 @@
       "acknowledgements",
       "funding",
       "author-contributions",
-      "competing-interests"
+      "competing-interests",
+      "equal-contribution",
+      "joint-supervision",
+      "data-availability"
     ]
   },
-  "requires": "0.18.4"
+  "requires": "0.19.0"
 }

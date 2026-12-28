@@ -5,7 +5,7 @@
   let get(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in ("",none,[],())
   let part=get("document_part",d:"preview")
-  let blind=get("is_blind")==true or part=="main"
+  let blind=meta.is_blind
   let au=if blind{()}else{get("authors",d:())}
   let names=au.map(a=>if has(a.at("name_en",default:"")){a.name_en}else{a.name})
   let own(a)=a.at("affiliation_list",default:()).filter(u=>has(u.name)).dedup(key:u=>u.name)

@@ -96,7 +96,7 @@
         "zh": "利益冲突声明",
         "en": "Conflicts of interest"
       },
-      "description": "Enter the authors’ actual disclosure of financial and non-financial conflicts."
+      "description": "Enter the authors’ disclosure of financial and non-financial conflicts."
     },
     "contributions": {
       "type": "string",
@@ -104,7 +104,23 @@
         "zh": "作者贡献声明",
         "en": "Author contributions"
       },
-      "description": "Enter the actual contribution of each author."
+      "description": "Enter the contribution of each author."
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理学声明",
+        "en": "Anonymous ethics declaration"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突声明",
+        "en": "Anonymous conflicts of interest"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "slotOrder": [
@@ -121,7 +137,9 @@
       "first_author_bio",
       "corresponding_bio",
       "contributions",
-      "received_date"
+      "received_date",
+      "ethics",
+      "conflict"
     ],
     "privateSlots": [
       "acknowledgements"

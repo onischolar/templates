@@ -74,4 +74,11 @@
     label("8．","参考文献")
   }
   render-bib(v0("bibliography"))
+  if (not a and not blind) and ("achievements","representative-works",).any(k=>slots.at(k,default:none) not in (none, "", [], [ ], ())) {
+    let lang=meta.at("lang",default:"en")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant") { "本人學術成績和代表性成果屬於青A及其延續專案，請選擇該專案型別檢視。" }
+      else if meta.at("lang_code",default:"en")=="zh" { "本人学术成绩和代表性成果属于青A及其延续项目，请选择该项目类型查看。" }
+      else { "Academic achievements and representative works belong to Youth A and continuation applications. Select that project type to review them." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

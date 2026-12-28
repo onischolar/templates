@@ -135,14 +135,20 @@
   if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){start([参考文献]);render-bib(s("bibliography"),size:10.5pt,leading:7pt,entry-spacing:7pt)}
   if has("appendix"){
     pb();counter(heading).update(0)
-    set heading(numbering:(a,..b)=>if b.pos().len()==0{[附录#a]}else{numbering("1.1",a,..b)})
+    set heading(numbering:(a,..b)=>if b.pos().len()==0{[附录 #numbering("A",a)]}else{numbering("A.1",a,..b)})
+        show heading.where(level:1):it=>{
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      it
+    }
     let appfmt(n)=numbering("A－1",calc.max(counter(heading).get().first(),1),n)
     show figure.where(kind:image):set figure(numbering:appfmt)
     show figure.where(kind:table):set figure(numbering:appfmt)
     set math.equation(numbering:n=>[(#appfmt(n))])
     let nodes=if s("appendix").func()==[].func(){s("appendix").children}else{(s("appendix"),)}
     let first=nodes.position(x=>x.func()==heading and x.at("depth",default:1)==1)
-    if first==none{heading([],level:1);nodes.join()}
+    if first==none{heading([附录 A],numbering:none,level:1);counter(heading).update(1);nodes.join()}
     else{
       let intro=nodes.slice(0,first)
 

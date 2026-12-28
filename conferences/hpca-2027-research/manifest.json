@@ -5,15 +5,15 @@
     "en": "HPCA 2027 Research Submission"
   },
   "description": {
-    "zh": "适用于 HPCA 2027 主会研究论文投稿的排版。",
-    "en": "For formatting research submissions to the HPCA 2027 main conference."
+    "zh": "适用于 HPCA 2027 主会研究论文投稿的排版。 AI 生成内容的声明写在参考文献后的附录中。",
+    "en": "For formatting research submissions to the HPCA 2027 main conference. Disclose AI-generated content in an appendix after the references."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "springer-lecture-notes-in-computer-science-alphabetical",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/hpca-2027-research/references.csl",
   "reference": {
-    "label": "HPCA 2027 official formatting guidelines and sample manuscript",
+    "label": "HPCA 2027 Main Track Submission Guidelines",
     "url": "https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference/"
   },
   "params": {
@@ -21,15 +21,16 @@
       "type": "string",
       "label": {
         "zh": "论文编号",
-        "en": "Assigned anonymous paper number for the required review banner"
+        "en": "Paper ID"
       },
-      "description": "Assigned anonymous paper number for the required review banner"
+      "description": "Enter the anonymous paper ID assigned by the submission system.",
+      "setup": true
     },
     "funding": {
       "type": "string",
       "label": {
         "zh": "仅具名：经费鸣谢",
-        "en": "Named only: funding acknowledgement"
+        "en": "Funding acknowledgment"
       }
     }
   },
@@ -38,6 +39,7 @@
     "body",
     "acknowledgements",
     "bibliography",
+    "ai-use",
     "appendix"
   ],
   "review": {

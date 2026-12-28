@@ -1,0 +1,118 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "id": "journal-of-asian-studies-submission",
+  "name": {
+    "zh": "《亚洲研究杂志》投稿稿",
+    "en": "Journal of Asian Studies Manuscript"
+  },
+  "description": {
+    "zh": "适用于《亚洲研究杂志》研究论文及其投稿所需独立文件。",
+    "en": "For research manuscripts and accompanying submission files for Journal of Asian Studies."
+  },
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Journal of Asian Studies Author Instructions",
+    "url": "https://read.dukeupress.edu/journal-of-asian-studies/pages/Submission_Guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "accepted",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "review copy"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        }
+      },
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Required title-page declaration. Select no competing interests only if confirmed, or enter actual competing interests."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "figures",
+    "tables",
+    "endnotes",
+    "ethics",
+    "author-bios",
+    "data-availability",
+    "ai-statement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-bios",
+      "data-availability"
+    ]
+  }
+}

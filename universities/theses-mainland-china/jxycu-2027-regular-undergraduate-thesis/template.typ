@@ -180,7 +180,7 @@
     let lead = if appendix { "附录" } else { "" }
     let compose(items) = if items.len() > 0 { context {
       let n = counter(heading).get().first()
-      let num(k) = lead + str(n) + "-" + str(k)
+      let num(k) = if appendix{numbering("A-1",n,k)}else{str(n)+"-"+str(k)}
       show figure.where(kind:image): set figure(supplement:[图],numbering:num)
       show figure.where(kind:table): set figure(supplement:[表],numbering:num)
       set math.equation(numbering:k=>[(#num(k))],supplement:[式])
@@ -188,7 +188,7 @@
     }}
     let items = ()
     if appendix { counter(heading).update(0) }
-    set heading(numbering:if appendix { (..ns)=>lead+ns.pos().map(str).join(".") } else { style })
+    set heading(numbering:if appendix { (..ns)=>if ns.pos().len()==1{"附录 "+numbering("A",ns.pos().first())+" "}else{numbering("A.1",..ns.pos())} } else { style })
     let all=if doc.func()==[].func(){doc.children}else{(doc,)}
     let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
     let k=all.position(root)

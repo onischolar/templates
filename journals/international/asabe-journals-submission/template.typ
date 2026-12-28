@@ -1,6 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   show: oni-academic-defaults
   let s(k) = slots.at(k, default: [])
   let g(k, d: "") = meta.at(k, default: d)
@@ -22,7 +30,7 @@
     }
   }
 
-  let working = g("author_mode", d: "anonymous") == "working" and not meta.is_blind
+  let working = not meta.is_blind
   set document(title: if has(meta.title) { meta.title } else { "ASABE manuscript" }, author: if working { authors.map(a => a.name) } else { () })
   set page(paper: "us-letter", margin: (top: 36pt, bottom: 60pt, x: 60pt), numbering: none,
     footer: context {

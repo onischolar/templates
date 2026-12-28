@@ -44,7 +44,43 @@
     cell([(一) 选题目的、研究意义、研究综述：],slots.body,0pt)
     cell([(二) 进度安排：],s("schedule"),72pt)
     cell([(三) 主要参考文献、资料（写明作者、出版单位、出版日期）：],if s("bibliography") not in (none,[]) {render-bib(slots.bibliography)},48pt)
-    if s("appendix")!=none {slots.appendix}
+    let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+    if s("appendix")!=none {render-appendix(slots.appendix)}
     if named {
       cell([(四) 审批意见：],{s("approval");v(28pt);align(right,[教研室主任：　　　　　　\ 日期：　　　　　　])},0pt)
       cell([(五) 题目变动情况：],{s("title-change");v(26pt);align(right,[指导教师：　　　　　　\ 日期：　　　　　　])},0pt)

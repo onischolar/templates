@@ -9,7 +9,7 @@
   let work=("abstract","acknowledgements","declaration","access_statement","ethics_statement","body","bibliography","appendix").any(has)
   let font=if val("font")=="calibri"{("Calibri",)+latin-sans}else{("Times New Roman",)+latin-serif}
   let fs=if val("font_size")=="11"{11pt}else{12pt}
-  let lg=if val("spacing")=="double"{fs}else{fs/2}
+  let lg=if val("spacing")=="double"{fs*1.25}else{fs*.675}
   show:oni-academic-defaults
   set document(title:if title in (none,"",[]) {[Thesis]}else{title},author:names)
   set page(paper:"a4",margin:(inside:35mm,outside:20mm,top:25mm,bottom:25mm),numbering:none)
@@ -29,6 +29,7 @@
   show figure.caption:set par(leading:3pt,spacing:3pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show footnote.entry:set text(size:10pt)
+  show footnote.entry:set par(leading:lg*(10pt/fs),spacing:lg*(10pt/fs))
   set math.equation(numbering:"(1)")
   block(width:100%,height:100%,{
     set align(center)

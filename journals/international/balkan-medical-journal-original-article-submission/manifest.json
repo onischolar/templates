@@ -1,0 +1,273 @@
+{
+  "id": "balkan-medical-journal-original-article-submission",
+  "name": {
+    "zh": "《巴尔干医学杂志》原创论文投稿",
+    "en": "Balkan Medical Journal Original Article Submission"
+  },
+  "description": {
+    "zh": "《巴尔干医学杂志》原创论文投稿，含投稿正文、题名页及独立文件。",
+    "en": "Balkan Medical Journal original research manuscript with title page and separate submission components."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/balkan-medical-journal-original-article-submission/references.csl",
+  "reference": {
+    "label": "Balkan Medical Journal Author Guidelines",
+    "url": "https://www.balkanmedicaljournal.org/for-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the manuscript or separate file. The anonymity switch controls author identity.",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "artwork",
+        "tables",
+        "supplement",
+        "cover",
+        "abstract",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "artwork": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Abstract"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address of the corresponding author.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Running head for the manuscript.",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry name and registration identifier.",
+      "default": ""
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用",
+        "en": "Generative AI use"
+      },
+      "description": "Confirm no generative AI or enter details in the ethical responsibilities statement.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Use statement"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "Confirm none"
+        }
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax including country and area code.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": "Number of words in the main text.",
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数量",
+        "en": "Figures"
+      },
+      "description": "Number of figures in the manuscript.",
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数量",
+        "en": "Tables"
+      },
+      "description": "Number of tables in the manuscript.",
+      "default": ""
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Number of words in the abstract.",
+      "default": ""
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献数",
+        "en": "Reference count"
+      },
+      "description": "Number of reference items.",
+      "default": ""
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "会议发表信息",
+        "en": "Presentation history"
+      },
+      "description": "Date, location and presentation type if previously presented.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "ai-methods",
+    "ethics",
+    "consent-publication",
+    "consent-publication-blind",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "abstract-design",
+    "abstract-trial-funding",
+    "graphical-abstract",
+    "novelty",
+    "originality",
+    "ethical-disclosure",
+    "cover-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "presentation"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "cover-letter",
+      "consent-publication",
+      "ethical-disclosure",
+      "cover-declaration",
+      "originality",
+      "novelty",
+      "abstract-trial-funding"
+    ]
+  },
+  "requires": "0.19.0"
+}

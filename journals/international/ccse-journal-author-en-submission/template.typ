@@ -4,8 +4,8 @@
  let s(k)=slots.at(k,default:none)
  let p(k)=meta.at(k,default:"")
  let ok(v)=v not in (none,"",[],[ ])
- let part=p("manuscript_part")
- let named=not meta.is_blind and part!="anonymous-manuscript"
+ let part = p("manuscript_part")
+ let named=not meta.is_blind
  let authors=if named{meta.authors}else{()}
  let T(c,z:10pt,w:"regular",sty:"normal")=text(c,font:latin-serif,size:z,top-edge:z,bottom-edge:0pt,weight:w,style:sty,lang:"en")
  let B(c,above:0pt,below:0pt,sticky:false)=block(width:100%,above:above,below:below,sticky:sticky,c)
@@ -47,7 +47,8 @@
  let statements()={
    if ok(s("author-statements")) or ok(s("declaration")){
       back([Author Statements])
-      if ok(s("author-statements")){s("author-statements")}else{s("declaration")}
+      if ok(s("author-statements")){s("author-statements")}
+      if ok(s("declaration")) and s("declaration")!=s("author-statements"){s("declaration")}
    }
    if ok(s("acknowledgements")){back([Acknowledgements]);s("acknowledgements")}
    if ok(p("funding")){back([Funding]);p("funding")}

@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show:oni-academic-defaults
   show:oni-caption-en-above
   let nonempty(x)=x not in (none,"",[],[ ])
@@ -14,7 +50,7 @@
   // Manuscripts use A4 single column and 1.5 line spacing, rather than the publisher's columns.
   set page(paper:"a4",margin:(x:25mm,y:24mm),numbering:"1",number-align:bottom+center)
   set text(font:zh-serif,lang:"zh",size:11pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:7pt,spacing:7pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let band(c,size:10.5pt,font:zh-serif,w:"regular",pos:left,after:6pt,keep:false)=block(width:100%,below:after,sticky:keep,{
     set text(font:font,size:size,weight:w)
     set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:pos==left)
@@ -97,7 +133,7 @@
   })
   set math.equation(numbering:"(1)",number-align:end)
   if nonempty(sec("body")){sec("body")}
-  if nonempty(sec("appendix")){heading(numbering:none)[附录];sec("appendix")}
+  if nonempty(sec("appendix")){render-appendix(sec("appendix"))}
   if not meta.is_blind and nonempty(sec("acknowledgements")){heading(numbering:none)[致谢];sec("acknowledgements")}
   if nonempty(sec("bibliography")){
     band([参考文献：],font:zh-strong,size:12pt,keep:true)

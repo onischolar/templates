@@ -24,6 +24,33 @@
   let revised=meta.at("revised_date",default:"")
   let highlight=rgb("#0000c0")
   set document(title:meta.title,author:aa.map(a=>a.name))
+  let mode=meta.at("document_mode",default:"review-copy")
+  let main-size=if mode=="main"{12pt}else{10pt}
+  let front-size=if mode=="main"{12pt}else{8pt}
+  let bib-size=if mode=="main"{12pt}else{9pt}
+  let supplementary=slots.at("supplementary-data",default:none)
+  let has-supplement=supplementary not in (none,[],[ ],"")
+  if mode=="supplement" {
+    set document(author:())
+    set page(paper:"a4",margin:25mm,numbering:"1")
+    set text(font:serif,size:11pt,lang:meta.lang_code)
+    set par(leading:4pt,spacing:5pt,first-line-indent:0pt)
+    let st=meta.at("supplement_title",default:"")
+    let sd=meta.at("supplement_description",default:"")
+    if has-supplement {
+      heading(numbering:none)[#if st!=""{st}else{[Supplementary material]}]
+      if sd!="" {block(below:8pt,sd)}
+      supplementary
+      if slots.at("bibliography",default:none)!=none {
+        heading(numbering:none)[References]
+        render-bib(slots.bibliography,size:9pt,leading:3.6pt,entry-spacing:3pt)
+      } else if slots.at("bib_manual",default:none)!=none {
+        heading(numbering:none)[References]
+        slots.at("bib_manual")
+      }
+    }
+    return
+  }
   set page(paper:"a4",margin:(left:44mm,right:13mm,top:17mm,bottom:25mm),
     header-ascent:18pt,footer-descent:28pt,
     header: move(dx:-27mm,block(width:180mm,{
@@ -42,12 +69,12 @@
       set par(first-line-indent:0pt)
       rule(); v(3pt); align(center,text(font:serif,size:10pt,counter(page).display("1")))
     })))
-  set text(font:serif,size:10pt,lang:meta.lang_code,top-edge:.8em,bottom-edge:0pt,hyphenate:true)
+  set text(font:serif,size:main-size,lang:meta.lang_code,top-edge:.8em,bottom-edge:0pt,hyphenate:true)
   set par(first-line-indent:(amount:15pt,all:false),leading:4pt,spacing:4pt,justify:false)
   show regex("\\S{39,}"): t=>t.text.clusters().chunks(7).map(c=>c.join("")).join(sym.zws)
   show link: set text(fill:highlight)
   set heading(numbering:"1.1")
-  show heading: set text(size:10pt,weight:"bold")
+  show heading: set text(size:main-size,weight:"bold")
   show heading: set par(first-line-indent:0pt)
   show heading: set block(above:14pt,below:3pt,sticky:true)
   show heading.where(level:2): set text(weight:"regular",style:"italic")
@@ -91,7 +118,7 @@
   let author(a)={
     let ids=aff(a).map(p=>str(places.position(x=>x==p)+1)).join(",")
     let o=a.at("orcid",default:"")
-    [#a.name#if ids!="" or corr(a) {super(ids+if corr(a) {(if ids!="" {","} else {""})+"*"}else{""})}#if o!="" {h(.2em);super(link("https://orcid.org/"+o,[iD]))}]
+    [#a.name#if ids!="" or corr(a) {super(ids+if corr(a) {(if ids!="" {","} else {""})+"*"}else{""})}#if o!="" {h(.2em);super(link("https://orcid.org/"+o,[iD]))}#if a.at("note",default:"")!=""{h(.12em);footnote(numbering:"a",a.note)}]
   }
   block({
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
@@ -110,21 +137,25 @@
     if named and aa.len()>0 {
       v(13pt)
       block(sticky:places.len()>0,aa.map(author).join([, ],last:[ and ]))
-      for (i,p) in places.enumerate() {block(text(size:8pt)[#super(str(i+1)) #p])}
-      if aa.any(corr) {block(text(size:8pt)[#super("*") Author to whom any correspondence should be addressed.])}
+      for (i,p) in places.enumerate() {block(text(size:front-size)[#super(str(i+1)) #p])}
+      for a in aa {
+        let address=a.at("address",default:"")
+        if address!="" and address not in aff(a){block(text(size:front-size)[#a.name: #address])}
+      }
+      if aa.any(corr) {block(text(size:front-size)[#super("*") Author to whom any correspondence should be addressed.])}
       if mails.len()>0 {
         v(9pt)
-        block(text(size:8pt)[#strong[E-mail:] #mails.map(a=>link("mailto:"+a.email,a.email)).join([; ])])
+        block(text(size:front-size)[#strong[E-mail:] #mails.map(a=>link("mailto:"+a.email,a.email)).join([; ])])
       }
-    } else if not named {v(13pt);block[Author list removed for anonymity]}
-    if meta.keywords_list.len()>0 {v(9pt);block(text(size:8pt)[#strong[Keywords:] #meta.keywords_list.join(", ")])}
+    }
+    if meta.keywords_list.len()>0 {v(9pt);block(text(size:front-size)[#strong[Keywords:] #meta.keywords_list.join(", ")])}
   })
   if "abstract" in slots {
     v(15pt)
     divider(); v(4pt)
-    block(sticky:true,text(size:11pt,weight:"bold")[Abstract])
+    block(sticky:true,text(size:calc.max(11pt,main-size),weight:"bold")[Abstract])
     block({
-      set text(size:11pt)
+      set text(size:calc.max(11pt,main-size))
       set par(first-line-indent:0pt,leading:3.25pt,justify:false)
       slots.abstract
     })
@@ -160,24 +191,52 @@
   }
   flow(slots.body)
   let sec(title,b,masked:false)={
-    heading(numbering:none,title)
-    if masked and not named {[Removed for anonymity]} else {b}
+    if not masked or named {
+      heading(numbering:none,title)
+      b
+    }
   }
-  for (k,t) in (("acknowledgements",[Acknowledgments]),("funding",[Funding]),("author-contribution",[Author contributions]),("data-availability",[Data availability])) {
+  for (k,t) in (("acknowledgements",[Acknowledgments]),("funding",[Funding])) {
     if k in slots {sec(t,slots.at(k),masked:true)}
   }
+  let contributions=("author-contributions","author-contribution").filter(k=>k in slots).map(k=>slots.at(k)).dedup()
+  if contributions.len()>0 {sec([Author contributions],contributions.join(parbreak()),masked:true)}
+  if "data-availability" in slots {sec([Data availability],slots.at("data-availability"))}
   if "competing-interests" in slots {sec([Conflict of interest],slots.at("competing-interests"),masked:true)}
-  if "ai-declaration" in slots {sec([AI use disclosure],slots.at("ai-declaration"),masked:true)}
-  if "supplementary-data" in slots {sec([Supplementary data],slots.at("supplementary-data"))}
+  if "ai-declaration" in slots {sec([AI use disclosure],slots.at("ai-declaration"))}
+  if has-supplement {
+    if mode=="main" {
+      block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary material: Not included in this submission — export Document output → Supplementary material.]))
+    } else {sec([Supplementary data],supplementary)}
+  }
   if "appendix" in slots {
-    oni-chapter-numbering(appendix:true,{
-      let a=slots.appendix
-      if a.func()!=heading and (a.func()!=[].func() or not a.children.any(n=>n.func()==heading and n.depth==1)) {heading[Appendix]}
-      flow(a)
-    })
+    let a=slots.appendix
+    let pieces=if a.has("children"){a.children}else{(a,)}
+    let starts=range(pieces.len()).filter(i=>pieces.at(i).func()==heading and pieces.at(i).at("depth",default:1)==1)
+    for i in range(calc.max(1,starts.len())) {
+      let letter=numbering("A",i+1)
+      let start=if i==0 {0} else {starts.at(i)}
+      let stop=starts.at(i+1,default:pieces.len())
+      counter(heading).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(math.equation).update(0)
+      {
+        set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
+        show heading.where(level:1): h=>block(width:100%,above:14pt,below:3pt,sticky:true,strong([Appendix #letter.#if h.body!=[Appendix] and h.body!=[]{[ #h.body]}]))
+        show figure.where(kind:table): set figure(supplement:[Table],numbering:n=>letter+str(n))
+        show figure.where(kind:image): set figure(supplement:[Figure],numbering:n=>letter+str(n))
+        set math.equation(numbering:n=>[(#letter.#n)])
+        if starts.len()==0 {heading(level:1,[Appendix])}
+        flow(pieces.slice(start,stop).join())
+      }
+    }
   }
   if slots.bibliography!=none {
     heading(numbering:none)[References]
-    render-bib(slots.bibliography,size:9pt,leading:3.6pt,entry-spacing:3pt)
+    render-bib(slots.bibliography,size:bib-size,leading:if mode=="main"{4pt}else{3.6pt},entry-spacing:if mode=="main"{4pt}else{3pt})
+  }else if slots.at("bib_manual",default:none)!=none{
+    heading(numbering:none)[References]
+    slots.at("bib_manual")
   }
 }

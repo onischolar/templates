@@ -7,7 +7,7 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet")
+  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title=g("title")
   set document(title:title,author:authors.map(a=>a.name))
@@ -41,7 +41,7 @@
     if available(k) {heading(numbering:none,t);s(k);parbreak()}
   }
   let keywords() = {
-    if meta.keywords_list.len()>0 {block([#emph[Keywords:] #meta.keywords_list.sorted().join("; ")])}
+    if meta.keywords_list.len()>0 {block([#emph[Keywords:] #meta.keywords_list.sorted(key: lower).join("; ")])}
   }
   let abstract() = {section("Abstract","abstract");keywords()}
   let ident() = {
@@ -101,15 +101,15 @@
       [#metadata((index:i,body:it.body))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
     }
   }
-  let endnotes() = context {
+  let endnotes(include-manual:true) = context {
     let entries = query(<submission-endnote>).map(e => e.value)
-    if entries.len()>0 or available("notes") {
-      pagebreak(weak:true)
+    if entries.len()>0 or (include-manual and available("notes")) {
+      if include-manual {pagebreak(weak:true)}
       heading(numbering:none)[Notes]
       for e in entries {
         block(width:100%,[#metadata(none)#label("submission-endnote-"+str(e.index))#super(str(e.index)) #e.body])
       }
-      if available("notes") {s("notes")}
+      if include-manual and available("notes") {s("notes")}
     }
   }
 
@@ -189,5 +189,14 @@
     deferred(table)
     deferred(image)
     if mode=="review-copy"{section("Supplementary material","supplement")}
+  }
+  if mode not in ("manuscript","review-copy") {endnotes(include-manual:false)}
+  if mode=="supplement" and (available("supplement")){refs()}
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
   }
 }

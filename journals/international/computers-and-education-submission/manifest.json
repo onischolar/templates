@@ -1,19 +1,19 @@
 {
   "id": "computers-and-education-submission",
   "name": {
-    "zh": "计算机与教育／实验社会心理学杂志／工业营销管理／世界商业杂志投稿稿",
-    "en": "Computers & Education / Journal of Experimental Social Psychology / Industrial Marketing Management / Journal of World Business Manuscript"
+    "zh": "计算机与教育／实验社会心理学杂志／世界商业杂志投稿稿",
+    "en": "Computers & Education / Journal of Experimental Social Psychology / Journal of World Business Manuscript"
   },
   "description": {
-    "zh": "适用于计算机与教育／实验社会心理学杂志／工业营销管理／世界商业杂志的投稿稿，可独立导出题名页、研究亮点及补充材料，同格式亦适用于专门用途英语（English for Specific Purposes），亦适用于学习与个体差异（Learning and Individual Differences），同格式亦适用于教育研究评论（Elsevier）。",
-    "en": "Research submissions to Computers & Education / Journal of Experimental Social Psychology / Industrial Marketing Management / Journal of World Business with selectable anonymous or named main document and separate submission files Also for English for Specific Purposes submissions Also for Learning and Individual Differences. Also for Educational Research Review submissions."
+    "zh": "适用于《计算机与教育》等采用同一作者—年份引文格式的研究期刊投稿，可导出题名页、研究亮点及补充材料。",
+    "en": "Research submissions to Computers & Education and journals sharing its author–date format, with separate title page, highlights, and supplementary material."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "apa",
   "reference": {
-    "label": "Elsevier journal guides (current): Computers & Education, JESP, Industrial Marketing Management, Journal of World Business; Educational Research Review current author guidelines",
+    "label": "Computers & Education Guide for Authors",
     "url": "https://www.sciencedirect.com/journal/computers-and-education/publish/guide-for-authors"
   },
   "params": {
@@ -36,12 +36,8 @@
       ],
       "optionLabels": {
         "manuscript": {
-          "zh": "匿名主稿",
-          "en": "Anonymous manuscript"
-        },
-        "title": {
-          "zh": "具名题名页",
-          "en": "Named title page"
+          "zh": "主稿",
+          "en": "Main manuscript"
         },
         "review-copy": {
           "zh": "具名完整稿",
@@ -66,9 +62,13 @@
         "biography": {
           "zh": "作者简介",
           "en": "Author biographies"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
         }
       },
-      "description": "Select the anonymous or named manuscript and separate files according to the journal’s review policy.",
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
       "setup": true
     },
     "short_title": {
@@ -85,17 +85,31 @@
         "zh": "字数",
         "en": "Word count"
       },
-      "description": "Enter the actual manuscript word count if required."
+      "description": "Enter the manuscript word count if required."
     },
-    "number_headings": {
-      "type": "boolean",
+    "manuscript_title": {
+      "type": "string",
       "label": {
-        "zh": "章节编号",
-        "en": "Number headings"
+        "zh": "主稿题名",
+        "en": "Manuscript title"
       },
-      "default": true,
-      "setup": true,
-      "description": "Keep numbered sections for Computers & Education; JESP may use unnumbered headings."
+      "default": "show",
+      "options": [
+        "show",
+        "omit"
+      ],
+      "optionLabels": {
+        "show": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "omit": {
+          "zh": "省略",
+          "en": "Omit"
+        }
+      },
+      "description": "Omit when the anonymous manuscript starts with the abstract (Learning and Individual Differences: 150 words, 1–5 keywords).",
+      "setup": true
     }
   },
   "slotOrder": [
@@ -134,7 +148,6 @@
       "consent-publication",
       "conflicts",
       "funding",
-      "ai-declaration",
       "data-availability",
       "biography",
       "data-description",

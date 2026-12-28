@@ -1,0 +1,114 @@
+{
+  "id": "journal-of-computer-mediated-communication-submission",
+  "name": {
+    "zh": "《计算机媒介传播学刊》投稿",
+    "en": "Journal of Computer-Mediated Communication Submission"
+  },
+  "description": {
+    "zh": "适用于《计算机媒介传播学刊》匿名论文投稿及具名核对稿。",
+    "en": "For Journal of Computer-Mediated Communication anonymous manuscript submissions and named checking copies."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Computer-Mediated Communication Author Instructions",
+    "url": "https://academic.oup.com/jcmc/pages/general_instructions"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy",
+        "supplement",
+        "cover",
+        "lay-summary"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "lay-summary": {
+          "zh": "录用通俗摘要",
+          "en": "Accepted article lay summary"
+        }
+      },
+      "description": "Anonymous manuscript uses anonymous data availability; export required cover letter with AI disclosure and optional supplement separately.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "default": "",
+      "description": "Short title for running head, e.g. COMMUNICATION RESEARCH."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "data-availability-blind",
+    "appendix",
+    "bibliography",
+    "notes",
+    "tables",
+    "figures",
+    "supplement",
+    "lay-summary",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "ai-declaration",
+    "biography",
+    "data-availability",
+    "cover-letter",
+    "publication-confirmation"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "ai-declaration",
+      "biography",
+      "data-availability",
+      "cover-letter",
+      "publication-confirmation"
+    ]
+  },
+  "class": "article"
+}

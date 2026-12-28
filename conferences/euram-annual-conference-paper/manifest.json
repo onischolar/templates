@@ -1,0 +1,59 @@
+{
+  "id": "euram-annual-conference-paper",
+  "name": {
+    "zh": "欧洲管理学会 EURAM 年会论文",
+    "en": "European Academy of Management (EURAM) Conference Paper"
+  },
+  "description": {
+    "zh": "适用于欧洲管理学会年会研究论文的匿名投稿及具名核对稿。",
+    "en": "For full papers submitted to the European Academy of Management annual conference."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "EURAM 2027 Authors’ Guidelines for Full Papers",
+    "url": "https://conferences.euram.academy/2027conference/authors-guidelines-for-full-papers/"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The submission PDF is anonymous; the named copy is for checking, not for submission. Use the review switch.",
+      "setup": true,
+      "default": "review",
+      "options": [
+        "review",
+        "proof"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "审稿稿件",
+          "en": "Review manuscript"
+        },
+        "proof": {
+          "zh": "具名核对稿",
+          "en": "Named checking copy"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-declaration",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

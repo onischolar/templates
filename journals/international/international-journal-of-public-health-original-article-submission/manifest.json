@@ -1,0 +1,126 @@
+{
+  "id": "international-journal-of-public-health-original-article-submission",
+  "name": {
+    "zh": "《国际公共卫生杂志》原创研究投稿稿",
+    "en": "International Journal of Public Health Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于瑞士公共卫生学院 International Journal of Public Health 的原创研究投稿稿。",
+    "en": "Original research submission manuscript for International Journal of Public Health (Swiss School of Public Health)."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-public-health-original-article-submission/citation.csl",
+  "reference": {
+    "label": "International Journal of Public Health Author Guidelines",
+    "url": "https://www.ssph-journal.org/journals/international-journal-of-public-health/for-authors/author-guidelines"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "匿名主稿；完整预览供本人核对。图件、补材另交。",
+        "en": "Anonymous submission manuscript; full preview is for personal review. Submit separate figures and supplementary material."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "figures-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正式主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "最多5个英文单词。",
+        "en": "Up to five words."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "正式主稿应保留行号；无障碍阅读副本可关闭。",
+        "en": "Keep continuous line numbers in the submission manuscript; switch off only for an accessible reading copy."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "consent",
+    "ai-disclosure",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "data-availability",
+    "correspondence",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-references"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "ethics",
+      "consent"
+    ]
+  }
+}

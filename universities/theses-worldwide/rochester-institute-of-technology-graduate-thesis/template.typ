@@ -16,7 +16,7 @@
   let serif = ("Times New Roman",) + latin-serif
   let next() = pagebreak(weak: true)
   let folio(style) = context align(center, counter(page).display(style))
-  let leading = if m("spacing", d: "double") == "onehalf" { 6pt } else { 15.6pt }
+  let leading = if m("spacing", d: "double") == "onehalf" {8.7pt} else {15.6pt}
   set document(title: m("title"), author: authors)
   set page(paper: "us-letter", margin: 1in, numbering: none, header: none, footer: none)
   set text(font: sans, size: 12pt, lang: "en", region: "US", top-edge: 12pt, bottom-edge: 0pt, fill: black)

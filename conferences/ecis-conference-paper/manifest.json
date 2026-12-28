@@ -1,0 +1,91 @@
+{
+  "id": "ecis-conference-paper",
+  "name": {
+    "zh": "欧洲信息系统会议论文",
+    "en": "European Conference on Information Systems (ECIS) Paper"
+  },
+  "description": {
+    "zh": "适用于 ECIS 完整研究论文、短论文及 TREO 等会议稿。匿名送审模式保留作者信息框。",
+    "en": "For ECIS research, short and TREO conference papers. Anonymous review retains the required author-information box."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "ECIS 2026 Submission Template（05 August 2025）",
+    "url": "https://ecis2026.it/wp-content/uploads/2025/08/Submission-Template_ECIS-2026.docx"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Submission type"
+      },
+      "default": "Completed Research Paper",
+      "options": [
+        "Completed Research Paper",
+        "Short Paper",
+        "TREO Paper",
+        "Panel",
+        "Debate and Provocation"
+      ],
+      "optionLabels": {
+        "Completed Research Paper": {
+          "zh": "完整研究论文",
+          "en": "Completed Research Paper"
+        },
+        "Short Paper": {
+          "zh": "短论文",
+          "en": "Short Paper"
+        },
+        "TREO Paper": {
+          "zh": "TREO 论文",
+          "en": "TREO Paper"
+        },
+        "Panel": {
+          "zh": "专题讨论",
+          "en": "Panel"
+        },
+        "Debate and Provocation": {
+          "zh": "辩论与探讨",
+          "en": "Debate and Provocation"
+        }
+      },
+      "setup": true
+    },
+    "conference_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Conference name"
+      },
+      "description": "E.g. European Conference on Information Systems (ECIS 2027).",
+      "default": "European Conference on Information Systems (ECIS)"
+    },
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "会议分组",
+        "en": "Track title"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": "Up to five words."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

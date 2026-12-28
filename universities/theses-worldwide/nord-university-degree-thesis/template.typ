@@ -49,6 +49,15 @@
       set heading(numbering:"A.1",supplement:loc([Appendix],[Vedlegg],[Vedlegg]))
       s("appendix")
     }
+    if has("bibliography") or has("bib_manual") {
+      pagebreak(weak:true)
+      heading(numbering:none,loc([References/Literature],[Referanser/Litteratur],[Referansar/Litteratur]))
+      if has("bibliography") {
+        render-bib(s("bibliography"),size:12pt,leading:6pt,entry-spacing:6pt,hanging-indent:12mm)
+      } else {
+        s("bib_manual")
+      }
+    }
   }else{
     page(margin:10mm,numbering:none,context {
       set text(font:latin-sans,size:14pt)
@@ -124,6 +133,12 @@
         counter(heading).update(0)
         set heading(numbering:"A.1",supplement:loc([Appendix],[Vedlegg],[Vedlegg]))
         s("appendix")
+      }else if mode=="main" and has("appendix"){
+        block(width:100%,above:14pt,below:0pt,loc(
+          [Appendix material is not included in this PDF. Select Appendix in the export options to create the separate appendix PDF.],
+          [Vedlegget er ikke med i denne PDF-filen. Velg Vedlegg i eksportvalget for å lage den separate vedleggsfilen.],
+          [Vedlegget er ikkje med i denne PDF-fila. Vel Vedlegg i eksportvalet for å lage den separate vedleggsfila.]
+        ))
       }
     }
   }

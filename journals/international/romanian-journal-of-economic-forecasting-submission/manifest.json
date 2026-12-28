@@ -1,0 +1,100 @@
+{
+  "id": "romanian-journal-of-economic-forecasting-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/romanian-journal-of-economic-forecasting-submission/rjef.csl",
+  "name": {
+    "zh": "《罗马尼亚经济预测杂志》投稿论文",
+    "en": "Romanian Journal of Economic Forecasting — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《罗马尼亚经济预测杂志》研究论文投稿，含独立题名页与正文导出。",
+    "en": "For research manuscripts submitted to the Romanian Journal of Economic Forecasting, with separate cover/title page and manuscript exports."
+  },
+  "reference": {
+    "label": "Romanian Journal of Economic Forecasting — Guide for Authors",
+    "url": "https://ipe.ro/new/rjef_authors.html"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select Manuscript or separate cover letter/title page.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "cover-letter",
+        "complete"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "cover-letter": {
+          "zh": "附信和标题页",
+          "en": "Cover letter / title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      }
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classification"
+      },
+      "description": "JEL codes, e.g. C23, E37.",
+      "setup": false
+    },
+    "novelty": {
+      "type": "string",
+      "label": {
+        "zh": "研究创新",
+        "en": "Novelty"
+      },
+      "description": "Why the study is novel and benefits the scientific community.",
+      "setup": false
+    },
+    "status_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "投稿声明",
+        "en": "Submission declaration"
+      },
+      "description": "Originality and status of the manuscript, including any related submissions.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "novelty",
+      "status_declaration"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest"
+    ]
+  }
+}

@@ -33,7 +33,9 @@
  let group(a)=a.join(linebreak())
  let txt(x,lead:gap)={set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false);x}
  let cl(x,lead:gap)=block(width:100%,above:0pt,below:0pt,breakable:false,align(center,txt(x,lead:lead)))
- set document(title:title,author:names,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:names,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties. Enter them in CUNY Academic Works when depositing the thesis.] }) }
  set page(paper:"us-letter",margin:72pt,numbering:none,header:none,footer:none)
  set text(font:latin-serif,lang:"en",region:"US",size:12pt,top-edge:1em,bottom-edge:0pt,hyphenate:false,fill:black)
  set par(first-line-indent:(amount:36pt,all:true),leading:gap,spacing:gap,justify:false)
@@ -115,6 +117,7 @@
      v(29.4pt,weak:false)
    }else{v(29.4pt,weak:false)}
    block(width:100%,above:0pt,below:0pt,{set par(first-line-indent:0pt);s("abstract")})
+   keyword-note
  }
  for (k,h) in (("preface",[PREFACE]),("foreword",[FOREWORD]),("acknowledgements",[ACKNOWLEDGMENTS])){
    if not blind and (has(k) or m(k)!=""){
@@ -256,6 +259,7 @@
    set math.equation(numbering:k=>[(#prefix.#str(k))])
    a.join()
  }
+ if not has("abstract") {keyword-note}
  for (i,(h,anchors,a)) in parts(s("appendix"),app:true).enumerate(){
    flip()
    anchors.join()

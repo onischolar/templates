@@ -38,7 +38,7 @@
     refs()
     sec("appendix",[Appendix])
   }
-  let mode=m("document_part",d:"draft")
+  let mode = m("document_part",d:"draft")
   if mode=="draft"{all()}
   else if mode=="anonymous"{
     sec("technical","Science/Technical/Management")
@@ -57,4 +57,19 @@
     if has(s("body")){s("body")}
   }
   if not ("abstract","body","technical","osdmp","mentoring","readiness","biosketch","support","resources","acknowledgements","budget","bibliography","appendix",).any(k=>has(s(k))) and has(m("title")){m("title")}
+  let oni-omission-notice(key, en, zh, hant, fr) = {
+    if slots.at(key, default: none) not in (none, "", [], [ ], ()) {
+      let code = meta.at("lang_code", default: "en")
+      let lang = meta.at("lang", default: "en")
+      let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { hant }
+        else if code == "zh" { zh }
+        else if code == "fr" { fr }
+        else { en }
+      block(width: 100%, above: 5pt, inset: 5pt, stroke: 0.5pt, breakable: true, text(weight: "bold", notice))
+    }
+  }
+  if mode == "anonymous" {
+    oni-omission-notice("abstract", "Abstract not included in this export — choose Combined draft to review it before submission.", "此导出件不包含摘要，提交前请切换至合并工作稿查看并按申请规定处理。", "此導出件不包含摘要，提交前請切換至合並工作稿查看並按申請規定处理。", "Résumé ne figure pas dans cet export — choisissez Combined draft pour le vérifier avant soumission.")
+    oni-omission-notice("appendix", "Appendix not included in this export — choose Combined draft to review it before submission.", "此导出件不包含附录，提交前请切换至合并工作稿查看并按申请规定处理。", "此導出件不包含附錄，提交前請切換至合並工作稿查看並按申請規定处理。", "Annexe ne figure pas dans cet export — choisissez Combined draft pour le vérifier avant soumission.")
+  }
 }

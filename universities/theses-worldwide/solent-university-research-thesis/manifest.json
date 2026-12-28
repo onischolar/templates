@@ -1,0 +1,109 @@
+{
+  "id": "solent-university-research-thesis",
+  "name": {
+    "zh": "索伦特大学硕士与博士学位论文",
+    "en": "Solent University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于索伦特大学硕士与博士学位论文（传统研究论文）。OniScholar 社区模板。",
+    "en": "For thesis and dissertation at Solent University (conventional research thesis). A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Doctoral Student Handbook and Guidance, November 2021, Guidance Note 10",
+    "url": "https://www.solent.ac.uk/research-innovation-enterprise/research-degrees/documents/doctoral-student-handbook-and-guidance.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the research degree.",
+      "setup": true,
+      "default": "Doctor of Philosophy",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "研究硕士",
+          "en": "Master of Philosophy"
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year, e.g. October 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Collaborating institution"
+      },
+      "description": "Collaborating establishment where applicable.",
+      "setup": false,
+      "default": ""
+    },
+    "ip_owner": {
+      "type": "string",
+      "label": {
+        "zh": "知识产权人",
+        "en": "IP owner"
+      },
+      "description": "Other rights holders, if any. Enter the handbook’s exact notice in the Copyright section.",
+      "setup": false,
+      "default": ""
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose one-and-a-half or double spacing.",
+      "setup": true,
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "copyright",
+    "abstract",
+    "acknowledgements",
+    "declaration",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

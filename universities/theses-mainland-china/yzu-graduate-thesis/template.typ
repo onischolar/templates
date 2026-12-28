@@ -234,23 +234,43 @@
   if slots.bibliography!=none and slots.bibliography!=[]{
     br();sec([参考文献]);render-bib(slots.bibliography,size:12pt,leading:10pt,entry-spacing:10pt)
   }
-  if has("appendix"){
-    br();let xs=kids(slots.appendix);let k=0
-    if not xs.any(root){[#metadata(none)<yzu-app>];sec([附录],n:14pt)}
-    let first=xs.position(root)
-    for (idx,x) in xs.enumerate(){
-      if first!=none and idx < first{continue}
-      if root(x){
-        if k>0{br()};k+=1;[#metadata(none)<yzu-app>]
-        let prefix=if idx==first{xs.slice(0,idx)}else{()}
-        if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-        let mark=heading([附录 #k　#x.body],numbering:none,outlined:true)
-        show heading:it=>block(width:100%,sticky:true,below:22pt,{cen([附录 #k],n:14pt,w:"bold");cen(x.body,n:14pt,w:"bold")})
-        let tag=x.at("label",default:none)
-        if tag==none{mark}else{[#mark#tag]};{set text(size:10.5pt);prefix.join()}
-      }else{set text(size:10.5pt);x}
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      show math.equation.where(block:true):set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
     }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
   }
+  if has("appendix"){pagebreak(weak:true);render-appendix(slots.appendix)}
   if not b and has("publications"){br();sec([攻读学位期间取得的研究成果]);slots.publications}
   if not b and has("acknowledgements"){br();sec([致谢]);slots.acknowledgements}
 }

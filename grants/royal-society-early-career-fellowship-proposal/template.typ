@@ -65,4 +65,19 @@
     sec("data","Outline of Data Management and Sharing (200 words)")
     sec("fieldwork","Fieldwork")
   }
+  let oni-omission-notice(key, en, zh, hant, fr) = {
+    if slots.at(key, default: none) not in (none, "", [], [ ], ()) {
+      let code = meta.at("lang_code", default: "en")
+      let lang = meta.at("lang", default: "en")
+      let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { hant }
+        else if code == "zh" { zh }
+        else if code == "fr" { fr }
+        else { en }
+      block(width: 100%, above: 5pt, inset: 5pt, stroke: 0.5pt, breakable: true, text(weight: "bold", notice))
+    }
+  }
+  if mode == "proposal" {
+    oni-omission-notice("abstract", "Abstract not included in this export — choose Scientific and lay summaries to review it before submission.", "此导出件不包含摘要，提交前请切换至科学及通俗摘要查看并按申请规定处理。", "此導出件不包含摘要，提交前請切換至科学及通俗摘要查看並按申請規定处理。", "Résumé ne figure pas dans cet export — choisissez Scientific and lay summaries pour le vérifier avant soumission.")
+    oni-omission-notice("appendix", "Appendix not included in this export — choose Combined working draft to review it before submission.", "此导出件不包含附录，提交前请切换至合并工作稿查看并按申请规定处理。", "此導出件不包含附錄，提交前請切換至合並工作稿查看並按申請規定处理。", "Annexe ne figure pas dans cet export — choisissez Combined working draft pour le vérifier avant soumission.")
+  }
 }

@@ -1,0 +1,142 @@
+{
+  "id": "educacao-sociedade-submission",
+  "name": {
+    "zh": "《教育与社会》投稿稿",
+    "en": "Educação & Sociedade Manuscript"
+  },
+  "description": {
+    "zh": "适用于巴西《教育与社会》期刊的研究论文和综述投稿稿。",
+    "en": "For research articles and review manuscripts submitted to Educação & Sociedade."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "Educação & Sociedade — Instruções aos autores",
+    "url": "https://www.scielo.br/journal/es/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/educacao-sociedade-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Título em inglês."
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文题名",
+        "en": "Spanish title"
+      },
+      "description": "Título em espanhol."
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Título em português."
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文题名",
+        "en": "French title"
+      },
+      "description": "Título em francês, quando aplicável."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Termos separados por pontos."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "Termos separados por pontos."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Termos separados por pontos."
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文关键词",
+        "en": "French keywords"
+      },
+      "description": "Termos separados por pontos."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": "Selecione sem financiamento somente se a pesquisa não recebeu financiamento específico.",
+      "options": [
+        "unspecified",
+        "funded",
+        "unfunded"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not declared"
+        },
+        "funded": {
+          "zh": "有资助",
+          "en": "Funding received"
+        },
+        "unfunded": {
+          "zh": "无专项资助",
+          "en": "No specific funding"
+        }
+      },
+      "default": "unspecified",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-es",
+    "abstract-fr",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-note",
+      "author-contributions",
+      "data-availability"
+    ]
+  }
+}

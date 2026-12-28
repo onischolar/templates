@@ -1,0 +1,132 @@
+{
+  "id": "kutztown-university-masters-thesis",
+  "name": {
+    "zh": "库茨敦大学硕士学位论文",
+    "en": "Kutztown University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于宾夕法尼亚州库茨敦大学研究生院硕士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses at Kutztown University of Pennsylvania. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Master’s Thesis",
+    "url": "https://www.kutztown.edu/about-ku/administrative-offices/graduate-studies/masters-thesis.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full master’s award name, e.g. Master of Arts.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Department or program name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "folio": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page numbering"
+      },
+      "description": "Bottom center or bottom right.",
+      "setup": true,
+      "default": "center",
+      "options": [
+        "center",
+        "right"
+      ],
+      "optionLabels": {
+        "center": {
+          "zh": "页底居中",
+          "en": "Bottom center"
+        },
+        "right": {
+          "zh": "页底靠右",
+          "en": "Bottom right"
+        }
+      }
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订版式",
+        "en": "Binding"
+      },
+      "description": "One-inch margin or wider left margin for binding.",
+      "setup": true,
+      "default": "digital",
+      "options": [
+        "digital",
+        "bound"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子稿",
+          "en": "Electronic"
+        },
+        "bound": {
+          "zh": "装订稿",
+          "en": "Bound copy"
+        }
+      }
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of copyright notice.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References title"
+      },
+      "description": "Heading appropriate to the citation style.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "appendix",
+    "endnotes",
+    "bibliography"
+  ]
+}

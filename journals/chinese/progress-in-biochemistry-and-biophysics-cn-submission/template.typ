@@ -4,7 +4,8 @@
 #let oni-template(meta:(:), slots:(:)) = {
   show: oni-academic-defaults
   let g(k)=meta.at(k,default:"")
-  let s(k)=slots.at(k,default:none)
+  let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
+  let s(k)=if k=="abstract" and meta.lang_code!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:none)}else{slots.at(k,default:none)}
   let has(v)=v not in (none,"",[],[ ],())
   let revision=g("stage")=="revision"
   let english=meta.lang_code=="en"
@@ -97,6 +98,7 @@
     }
     let abs=if en{abs-en}else{abs-cn}
     if has(abs){line([#strong(if en{[Abstract: ]}else{[摘　要：]})#abs],size:if en{10.5pt}else{9pt},font:if en{latin-serif}else{zh-serif},en:en)}
+    if not en and both-zh{line([另填的中文摘要仍保留在原稿，请合并至主摘要后提交。],size:9pt,font:zh-serif)}
     let kw=if en{kw-en}else{kw-cn}
     if has(kw){line([#strong(if en{[Key words: ]}else{[关键词：]})#kw],size:if en{10.5pt}else{9pt},font:if en{latin-serif}else{zh-serif},en:en)}
     if not en and has(g("clc")){line([中图分类号：#g("clc")],size:9pt)}
@@ -106,6 +108,12 @@
   }
   let earlier=false
   let cover=if revision{s("response-to-reviewers")}else{s("submission-statement")}
+  if not meta.is_blind and not revision and has(s("response-to-reviewers")){
+    line([已填稿件修改说明，初投稿模式不排该栏；请切换修改稿阶段导出。],size:9pt)
+  }
+  if not meta.is_blind and revision and has(s("submission-statement")){
+    line([已填投稿声明，修改稿模式不排该栏；请切换初投稿阶段导出。],size:9pt)
+  }
   if not meta.is_blind and has(cover){
     page(header:none,footer:none,numbering:none)[
       #line(if revision{[稿件修改说明]}else{[投稿声明]},size:16pt,font:zh-strong,weight:"bold",edge:center,gap:8pt)
@@ -158,7 +166,35 @@
   set math.equation(numbering:"(1)",supplement:if english{[Eq.]}else{[式]})
   if has(s("body")){s("body")}
   if not meta.is_blind and has(s("acknowledgements")){line([#strong(if english{[Acknowledgments: ]}else{[致谢：]})#s("acknowledgements")],font:if english{latin-serif}else{zh-serif},en:english)}
-  if has(s("appendix")){heading(numbering:none,if english{[Appendix]}else{[附录]});s("appendix")}
+  if has(s("appendix")){
+    let app-label = if english { [Appendix] } else { [附录] }
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+  }
   if has(g("supplements")){line([#strong(if english{[Supplementary files: ]}else{[附件：]})#g("supplements")],en:english)}
   if has(s("bibliography")) or has(s("bib_manual")){
     line(if english{[References]}else{[参考文献]},size:10.5pt,font:if english{latin-serif}else{zh-strong},weight:"bold",sticky:true,en:english,edge:center)

@@ -1,0 +1,68 @@
+{
+  "id": "jsce-international-summer-symposium-paper",
+  "name": {
+    "zh": "日本土木学会国际夏季研讨会论文",
+    "en": "JSCE International Summer Symposium Paper"
+  },
+  "description": {
+    "zh": "适用于土木学会全国大会国际夏季研讨会英文两页论文。",
+    "en": "English two-page manuscripts for the International Summer Symposium at the JSCE Annual Conference."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/jsce-international-summer-symposium-paper/citation.csl",
+  "reference": {
+    "label": "Instructions for the Preparation of Papers",
+    "url": "https://committees.jsce.or.jp/zenkoku/system/files/INSTRUCTIONS%20FOR%20THE%20PREPARATION%20OF%20PAPERS%202026.doc"
+  },
+  "params": {
+    "presenter_index": {
+      "type": "number",
+      "label": {
+        "zh": "报告人序号",
+        "en": "Presenter index"
+      },
+      "description": "Enter the 1-based author position for the presentation mark, e.g. 2.",
+      "default": 1
+    },
+    "member_types": {
+      "type": "string",
+      "label": {
+        "zh": "作者类别",
+        "en": "Author categories"
+      },
+      "description": "Enter comma-separated author categories in author order, e.g. B,M1; leave unused positions empty."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "Enter the contact information, including email if required."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "member_types",
+      "presenter_index"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-biographies",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

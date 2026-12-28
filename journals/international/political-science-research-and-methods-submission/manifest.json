@@ -1,0 +1,87 @@
+{
+  "id": "political-science-research-and-methods-submission",
+  "name": {
+    "zh": "政治科学研究与方法投稿稿",
+    "en": "Political Science Research and Methods Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Political Science Research and Methods》研究论文、在线附录和独立作者信息。",
+    "en": "For Political Science Research and Methods research articles and online appendices."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/political-science-research-and-methods-submission/political-science-research-and-methods.csl",
+  "reference": {
+    "label": "Political Science Research and Methods — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/political-science-research-and-methods/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Named main article (120-word abstract), author information, online appendix or checking copy. Enable anonymization only when needed.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "title": {
+          "zh": "作者信息",
+          "en": "Author information"
+        },
+        "supplement": {
+          "zh": "在线附录",
+          "en": "Online appendix"
+        },
+        "complete": {
+          "zh": "具名核对稿",
+          "en": "Named checking copy"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "data-availability",
+    "ai-declaration"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability"
+    ]
+  },
+  "class": "article"
+}

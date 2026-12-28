@@ -173,6 +173,7 @@
     part(tr(if research{[Оглавление]}else{[СОДЕРЖАНИЕ]},if research{[Table of contents]}else{[CONTENTS]}),outline(title:none,depth:if research{3}else{4},indent:12pt),listed:false)
     pagebreak(weak:true)
   }
+  if not research and has(s("synopsis_en")){block(width:100%,above:6pt,below:6pt,tr([Английский синопсис выводится в формате кандидатской или докторской диссертации.],[The English synopsis is provided in the Candidate or Doctor dissertation format.]))}
   if research{
     if has(s("abstract")){
       set text(lang:"ru")
@@ -221,5 +222,6 @@
     if not children.any(x=>x.func()==heading and x.fields().at("depth",default:x.fields().at("level",default:1))==1){heading(level:1,tr([Дополнительные материалы],[Supplementary materials]))}
     a
   }
+  if named and not research and has(s("publications")){block(width:100%,above:6pt,below:6pt,tr([Тексты публикаций выводятся в формате кандидатской или докторской диссертации.],[Publication texts are provided in the Candidate or Doctor dissertation format.]))}
   if research and has(s("publications")){part(tr([Тексты публикаций],[Publications]),s("publications"))}
 }

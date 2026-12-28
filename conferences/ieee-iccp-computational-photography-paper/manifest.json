@@ -1,0 +1,117 @@
+{
+  "id": "ieee-iccp-computational-photography-paper",
+  "name": {
+    "zh": "IEEE 国际计算摄影会议（ICCP）论文",
+    "en": "IEEE International Conference on Computational Photography Paper"
+  },
+  "description": {
+    "zh": "适用于 ICCP 统一匿名评审论文、具名终稿和匿名审稿回复。",
+    "en": "For ICCP research manuscripts, named final papers and one-page anonymous rebuttals, using the Computer Society journal format."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "ICCP 2027 Call for Papers and author kit",
+    "url": "https://iccp2027.iccp-conference.org/pages/callforpapers.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Main paper; complete proof with appendix; separate supplement; anonymous rebuttal.",
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "rebuttal"
+      ],
+      "default": "complete",
+      "setup": true,
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main paper"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "rebuttal": {
+          "zh": "匿名回复",
+          "en": "Anonymous rebuttal"
+        }
+      }
+    },
+    "paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "稿件编号",
+        "en": "Paper ID"
+      },
+      "description": "Submission identifier, e.g. 1234."
+    },
+    "meeting_year": {
+      "type": "string",
+      "label": {
+        "zh": "会议年份",
+        "en": "Meeting year"
+      },
+      "description": "Optional year of the conference, e.g. 2027."
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbering"
+      },
+      "description": "Anonymous paper and rebuttal use review line numbers; disable for accessible proof if necessary.",
+      "options": [
+        "auto",
+        "off",
+        "on"
+      ],
+      "default": "auto",
+      "setup": true,
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Automatic"
+        },
+        "off": {
+          "zh": "不印行号",
+          "en": "Off"
+        },
+        "on": {
+          "zh": "显示行号",
+          "en": "On"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "ai-use",
+    "bibliography",
+    "author-bio",
+    "rebuttal"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-bio"
+    ]
+  },
+  "class": "article"
+}

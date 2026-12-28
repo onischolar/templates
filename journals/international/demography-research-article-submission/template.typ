@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
@@ -51,7 +57,7 @@
   show heading.where(level:1):set text(size:14pt)
   show heading.where(level:3):set text(weight:"regular",style:"italic")
   show heading.where(level:4):set text(weight:"regular",style:"italic")
-  let named-manuscript=false
+  let named-manuscript=g("document_part",d:"manuscript")=="manuscript"
 
   let mode=g("document_part",d:"manuscript")
   let named=not meta.is_blind and (mode in ("title","review-copy","accepted") or named-manuscript)
@@ -88,7 +94,7 @@
     first-title([Supplementary material])
     if named {for a in authors{block(a.name)}}
     first-title()
-    section("Supplementary material","supplement")
+    if available("supplement") {s("supplement");parbreak()}
     if available("appendix"){{set figure(numbering:n=>[A#n]);counter(figure.where(kind:table)).update(0);counter(figure.where(kind:image)).update(0);set math.equation(numbering:n=>[(A#n)]);counter(math.equation).update(0);section("Appendix","appendix")}}
   }
 
@@ -133,7 +139,7 @@
   }
 
   if mode=="title"{first-title();if named{ident();private()}}
-  else if mode=="supplement"{suppl()}
+  else if mode=="supplement"{suppl();if available("supplement") or available("appendix"){refs(lead:15.6pt,gap:15.6pt)}}
   else {
     first-title()
     if named{ident()}
@@ -150,6 +156,10 @@
     deferred(table)
     deferred(image)
     if available("appendix"){pagebreak(weak:true);{set figure(numbering:n=>[A#n]);counter(figure.where(kind:table)).update(0);counter(figure.where(kind:image)).update(0);set math.equation(numbering:n=>[(A#n)]);counter(math.equation).update(0);section("Appendix","appendix")}}
-    if mode=="review-copy"{section("Supplementary material","supplement")}
+    if mode=="review-copy"{section("Supplementary material","supplement")} else if mode == "manuscript" {
+      if slots.at("supplement", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+    }
+    }
   }
 }

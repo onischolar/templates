@@ -108,7 +108,35 @@
     }
     oni-run-in-headings(sl("body"),levels:(3,4,5))
     if named and ok(sl("acknowledgements")){heading(numbering:none)[致谢];sl("acknowledgements")}
-    if ok(sl("appendix")){heading(numbering:none)[附录];oni-run-in-headings(sl("appendix"),levels:(3,4,5))}
+    if ok(sl("appendix")){
+      let app-label = [附录]
+      let app = sl("appendix")
+      let app-number(..args) = {
+        let ns = args.pos()
+        if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+      }
+      let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+      set heading(numbering: app-number, supplement: app-label)
+      counter(heading).update(0)
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      show heading.where(level: 1): h => {
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        h
+      }
+      show figure.where(kind: image): set figure(numbering: app-item-number)
+      show figure.where(kind: table): set figure(numbering: app-item-number)
+      show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+      let children = app.at("children", default: (app,))
+      if not children.any(h => h.func() == heading and h.depth == 1) {
+        heading(numbering: none, [#app-label A])
+        counter(heading).update(1)
+      }
+      oni-run-in-headings(app,levels:(3,4,5))
+    }
     if ok(sl("bibliography")){
       align(center,heading(numbering:none)[参考文献])
       render-bib(sl("bibliography"),size:9pt,leading:5pt,entry-spacing:5pt)

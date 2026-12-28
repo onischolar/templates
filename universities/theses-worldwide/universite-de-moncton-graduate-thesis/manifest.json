@@ -1,0 +1,150 @@
+{
+  "id": "universite-de-moncton-graduate-thesis",
+  "name": {
+    "zh": "蒙克顿大学硕士与博士学位论文",
+    "en": "Université de Moncton Mémoire et Thèse"
+  },
+  "description": {
+    "zh": "适用于蒙克顿大学传统格式硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For conventional master’s and doctoral theses at Université de Moncton. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Normes de présentation des thèses et mémoires",
+    "url": "https://www.umce.umoncton.ca/fesr/node/182"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Type de document"
+      },
+      "description": "Mémoire de maîtrise ou thèse de doctorat.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Mémoire"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Thèse"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Grade"
+      },
+      "description": "Ex. maître ès sciences.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Nom du programme.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Date de dépôt"
+      },
+      "description": "Mois et année.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Membres du jury"
+      },
+      "description": "Nom, rôle et établissement; séparer par des points-virgules.",
+      "setup": false,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Direction"
+      },
+      "description": "Nom et établissement.",
+      "setup": true,
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Sous-titre"
+      },
+      "description": "Sous-titre du travail.",
+      "setup": false,
+      "default": ""
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculté"
+      },
+      "description": "Nom de la faculté.",
+      "setup": true,
+      "default": ""
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript version"
+      },
+      "description": "Choose review PDF without protective pages, or the guide-compliant version with one blank page at both ends for formal submission.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "print"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "电子审阅稿",
+          "en": "Electronic review PDF"
+        },
+        "print": {
+          "zh": "按规提交稿（含护页）",
+          "en": "Guide-compliant submission (with protective pages)"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ]
+}

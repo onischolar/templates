@@ -1,0 +1,118 @@
+{
+  "id": "eawop-congress-research-abstract",
+  "name": {
+    "zh": "欧洲工作与组织心理学大会研究摘要",
+    "en": "EAWOP Congress Research Abstract"
+  },
+  "description": {
+    "zh": "适用于欧洲工作与组织心理学大会的研究摘要、海报、口头报告和专题讨论。",
+    "en": "For individual, symposium, panel and poster abstracts at the European Congress of Work and Organizational Psychology."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "EAWOP 2027 Congress Call for Proposals",
+    "url": "https://eawop.org/congress/biennial-congress-homepage/call-proposals"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Anonymous abstract: title up to 100 characters; text up to 300 words; 3–5 keywords. Use structured fields for empirical papers.",
+      "default": "abstract",
+      "options": [
+        "abstract",
+        "abstract-text",
+        "title",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "匿名摘要",
+          "en": "Masked abstract"
+        },
+        "abstract-text": {
+          "zh": "摘要文字",
+          "en": "Abstract text only"
+        },
+        "title": {
+          "zh": "具名作者信息页",
+          "en": "Named author details"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "setup": true
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告类型",
+        "en": "Presentation format"
+      },
+      "default": "Standard oral session",
+      "options": [
+        "Standard oral session",
+        "Student oral session",
+        "Flash talk",
+        "Poster",
+        "Symposium general statement",
+        "Symposium contribution",
+        "Panel discussion"
+      ],
+      "setup": true
+    },
+    "topic": {
+      "type": "string",
+      "label": {
+        "zh": "大会主题",
+        "en": "Congress topic"
+      }
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenter"
+      }
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者最高学位",
+        "en": "Authors’ highest degrees"
+      },
+      "description": "One author per line, in name | highest degree format."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "conflicts"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts"
+    ]
+  },
+  "requires": "0.19.0"
+}

@@ -91,6 +91,9 @@
       if meta.keywords_list.len()>0{v(14pt);[#strong[关键词：]#meta.keywords_list.join("；")]}
       pb()
     }
+    if has("extended-abstract"){
+      block(width:100%,above:8pt,below:8pt,[详细摘要不随学位论文正文输出。请选择“答辩材料用详细摘要”单独导出。])
+    }
     if has("abstract-en"){
       set text(font:latin-serif,lang:"en")
       if g("title_en")!=""{title(g("title_en"),font:latin-serif)}

@@ -7,7 +7,7 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet")
+  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -87,34 +87,86 @@
     
   }
 
-  let placement-marker(it) = context {
-    let n=counter(figure.where(kind:it.kind)).at(it.location()).first()
-    block(width:100%,above:12pt,below:12pt,align(center,[Insert #it.supplement #numbering(it.numbering,n) here]))
+  let art-num(f)=numbering(f.numbering,counter(figure.where(kind:f.kind)).at(f.location()).first())
+  let record(f)=context {
+    let p=oni-parts(f)
+    if p==none{return f}
+    pdf.artifact([#metadata((kind:f.kind,raw:false,n:art-num(f),supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<urban-art>])
+    if mode=="manuscript" {
+      block(width:100%,above:12pt,below:12pt,align(center,[
+        Insert #f.supplement #art-num(f) here — #if f.kind==table{[select Separate Tables for the file.]}else{[select Separate Figures for the file.]}
+      ]))
+    }
+  }
+  let record-table(t)={
+    pdf.artifact([
+      #metadata((kind:table,raw:true,body:t))<urban-art>
+      #if mode=="manuscript" {block(width:100%,above:12pt,below:12pt,align(center,[Insert table here — select Separate Tables for the file.]))}
+    ])
   }
   let manuscript-body(material) = {
     show ref: r => context {
       let f=r.element
       if mode=="manuscript" and f!=none and f.func()==figure and f.kind in (image,table) {
-        let n=counter(figure.where(kind:f.kind)).at(f.location()).first()
-        [#f.supplement #numbering(f.numbering,n)]
+        [#f.supplement #art-num(f)]
       } else {r}
     }
     if mode=="manuscript" {
       show figure.where(kind:image): set figure(alt:"Figure placement; artwork supplied separately.")
-      show figure.where(kind:image): placement-marker
+      show figure.where(kind:image):record
       show figure.where(kind:table): set figure(alt:"Table placement; data supplied separately.")
-      show figure.where(kind:table): placement-marker
+      show figure.where(kind:table):record
+      show table:record-table
       material
     } else {material}
   }
-  let appendix() = {if available("appendix"){pagebreak(weak:true);manuscript-body(s("appendix"))}}
+  let strip-source-notes(x)=if has(x){
+    if x.has("children"){x.children.filter(y=>y.func()!=footnote).join()}else if x.func()!=footnote{x}
+  }
+  let artwork(k)={
+    set footnote.entry(separator:none)
+    show footnote.entry:e=>context{if not query(<urban-source-note>).any(m=>m.value==e.note.location()){e}}
+    {
+      set par(first-line-indent:0pt,leading:0pt,spacing:0pt)
+      show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(raw).or(quote).or(line).or(rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<urban-source-note>])}
+      show figure:_=>[]
+      show figure.where(kind:image):record
+      show figure.where(kind:table):record
+      show table:record-table
+      pdf.artifact({strip-source-notes(s("body"));strip-source-notes(s("appendix"));strip-source-notes(s("figures"));strip-source-notes(s("tables"))})
+    }
+    counter(footnote).update(0)
+    context {
+      let rows=query(<urban-art>).map(e=>e.value).filter(r=>r.kind==k)
+      for (j,r) in rows.enumerate(){
+        if j>0{pagebreak(weak:true)}
+        if r.raw {r.body;continue}
+        {
+          set figure(supplement:r.supplement,numbering:_=>r.n,alt:none)
+          oni-figure(r.body,kind:r.kind,caption:r.title)
+        }
+        if r.translated!=none{block(r.translated)}
+        if r.note!=none{block(r.note)}
+        if r.footnotes!=none{r.footnotes}
+      }
+      let key=if k==table{"tables"}else{"figures"}
+      if rows.len()==0 and available(key){s(key)}
+    }
+  }
+  let appendix() = if available("appendix") {
+    pagebreak(weak:true)
+    counter(heading).update(0)
+    set heading(numbering:(..n)=>if n.pos().len()==1 {[Appendix #numbering("A",n.pos().first())]} else {numbering("A.1",..n.pos())},supplement:[Appendix])
+    manuscript-body(s("appendix"))
+  }
 
   if mode=="title" {first-title();if named{ident();private(); }}
-  else if mode=="supplement" {suppl()}
+  else if mode=="supplement" {suppl();if available("supplement"){refs()}}
   else if mode=="abstract" {first-title();abstract()}
   else if mode=="cover" {first-title(t:[Cover letter]);if named{ident();s("cover-letter")}}
-  else if mode=="figures" {first-title(t:[Figures]);s("figures")}
-  else if mode=="tables" {first-title(t:[Tables]);s("tables")}
+  else if mode=="figures" {first-title(t:[Figures]);artwork(image)}
+  else if mode=="tables" {first-title(t:[Tables]);artwork(table)}
   else {
     first-title()
     if named{ident()}
@@ -123,7 +175,16 @@
     if named{private()}
     refs()
     appendix()
-    if mode=="review-copy"{section("Additional figure files","figures");section("Additional table files","tables")}
+    if mode=="review-copy"{section("Additional figure files","figures");section("Additional table files","tables")} else {manuscript-body(s("figures"));manuscript-body(s("tables"))}
     if mode=="review-copy"{section("Supplementary material","supplement")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
+    if omitted-slot("figures") {omission-notice("The separate Figures section is not included in this main export. Select Separate Figures to view or export them.")}
+    if omitted-slot("tables") {omission-notice("The separate Tables section is not included in this main export. Select Separate Tables to view or export them.")}
   }
 }

@@ -1,0 +1,77 @@
+{
+  "id": "ash-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国血液学会 ASH 年会研究摘要",
+    "en": "ASH Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 ASH 年会普通及最新数据研究摘要。正文≤4,500字符（含空格，题名和作者不计）；仅文字，不收图表，稿中图表以醒目提示及图表题代替。引文在正文内注明。",
+    "en": "Text-only regular and late-breaking ASH Annual Meeting research abstracts, up to 4,500 characters including spaces, excluding title and authors. Figures and tables are not accepted; inserted items are flagged in the draft with their captions. Cite sources inline."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ASH Annual Meeting Call for Abstracts",
+    "url": "https://www.hematology.org/meetings/annual-meeting/abstracts/call-for-abstracts"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "ai-use",
+    "acknowledgements"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Academic degrees in author order, separated by semicolons, e.g. MD;PhD;RN."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "options": [
+        "submission",
+        "complete-draft"
+      ],
+      "default": "submission",
+      "setup": true,
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿摘要",
+          "en": "Submission abstract"
+        },
+        "complete-draft": {
+          "zh": "完整核对稿",
+          "en": "Complete draft"
+        }
+      },
+      "description": "ASH accepts text only. Complete draft retains figures, tables, appendix and references for review."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

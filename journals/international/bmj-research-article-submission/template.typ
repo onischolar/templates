@@ -1,6 +1,19 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"), ("ethics", "anonymous-ethics")) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
+  let oni-export-notice(en, zh, tw) = {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    text(style:"italic",if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
   let affiliations(a) = a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
@@ -85,6 +98,7 @@
   if "abstract" in slots or parts.any(((k, name)) => k in slots) {
     heading(outlined: false)[Abstract]
     if parts.any(((k, name)) => k in slots) {
+      if slots.at("abstract",default:none) not in (none,[],[ ],""){block(width:100%,oni-export-notice("The structured abstract is used. The unstructured abstract remains in the manuscript; clear the structured fields to use it.","当前使用结构式摘要；整段摘要仍保留在原稿，清空分项摘要后可改用整段摘要。","目前使用結構式摘要；整段摘要仍保留在原稿，清空分項摘要後可改用整段摘要。"))}
       for (k, name) in parts {
         if k in slots { block(above: 9pt)[#strong(name) #slots.at(k)] }
       }

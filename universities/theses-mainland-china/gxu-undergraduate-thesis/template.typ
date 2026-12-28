@@ -1,14 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
-  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
-    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto,numbering:none)={
+    if source==none {heading(level:level,numbering:numbering,outlined:outlined,bookmarked:bookmarked,body)}else{
       let fields=source.fields()
       let tag=fields.remove("label",default:none)
       let old-body=fields.remove("body")
       let old-depth=fields.remove("depth",default:none)
       fields.insert("level",level)
-      fields.insert("numbering",none)
+      fields.insert("numbering",numbering)
       fields.insert("outlined",outlined)
       if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
       let hd=heading(..fields,body)
@@ -198,9 +198,17 @@
   if ending{new();[#metadata(none)<gxu-end>]}
   if slots.bibliography!=none{title([参考文献]);render-bib(slots.bibliography,size:12pt,leading:8pt)}
   if "appendix" in slots{
+    counter(heading).update(0)
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    set heading(numbering:"A.1")
+    show figure.where(kind:image):set figure(numbering:k=>numbering("A1",calc.max(1,counter(heading).get().first()),k))
+    show figure.where(kind:table):set figure(numbering:k=>numbering("A1",calc.max(1,counter(heading).get().first()),k))
+    set math.equation(numbering:k=>[(#numbering("A1",calc.max(1,counter(heading).get().first()),k))])
     let rows=kids(slots.appendix)
     let has-heading=rows.any(x=>x.func()==heading and x.depth==1)
-    if not has-heading{new();[#metadata(none)<gxu-app-mark>];title([附　录])}
+    if not has-heading{new();[#metadata(none)<gxu-app-mark>];title([附录 A]);counter(heading).update(1)}
     let first=rows.position(x=>x.func()==heading and x.depth==1)
     for (idx,x) in rows.enumerate(){
       if first!=none and idx < first{continue}
@@ -208,7 +216,10 @@
         new();[#metadata(none)<gxu-app-mark>]
         let prefix=if idx==first{rows.slice(0,idx)}else{()}
         if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-        rehead(x,[附录 #x.body]);prefix.join()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        rehead(x,x.body,numbering:n=>[附录 #numbering("A",n)]);prefix.join()
       }else{x}
     }
   }

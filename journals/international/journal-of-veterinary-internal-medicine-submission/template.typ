@@ -2,13 +2,30 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind { (("institutional-animal-care-and-use-committee-approval", meta.at("anonymous_institutional_animal_care_and_use_committee_approval", default: "")), ("human-ethics-approval-declaration", meta.at("anonymous_human_ethics_approval_declaration", default: "")), ("data-availability", meta.at("anonymous_data_availability", default: ""))).filter(x => x.last() != "").fold(slots, (acc, pair) => acc + ((pair.first()): text(pair.last()))) } else { slots }
+  let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=number-text(title)).dedup()
+  let alt-line(values)=block(width:100%,above:4pt,align(left,[*Alt text:* #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
+  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+    oni-figure-layout((..p,note:none,footnotes:none))
+    alt-line(meaningful-alt(p.body,p.title))
+    if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+    p.footnotes
+  }
+  let oni-export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { text(tw) }
+    else if meta.at("lang_code", default: "en") == "zh" { text(cn) }
+    else { text(en) }
+  }
   show: oni-academic-defaults
+  show: oni-figures.with(layout:alt-layout)
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let mode = get("document_mode", default: "review-copy")
   let is-main = mode == "manuscript"
-  let named = not meta.is_blind and mode in ("review-copy", "title-page")
+  let named = not meta.is_blind and mode in ("review-copy", "title-page", "manuscript")
   let author-list = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en", default: "") != "" { u.name_en } else { u.at("name", default: "") }
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
@@ -120,9 +137,17 @@
       }
     }
   }
+  let print-references(fresh: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      heading(numbering: none)[References]
+      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt) }
+      else { slot("bib_manual") }
+    }
+  }
   let print-supplement() = {
     if has("appendix") {
-      part("appendix", "Supplementary material")
+      part("appendix", "Methods appendix")
     }
   }
   let print-methods-appendix() = {
@@ -137,11 +162,25 @@
     part("tables", "Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
-    print-supplement()
+    if has("appendix") { print-supplement() }
+    else {
+      part("introduction", "Introduction")
+      part("methods", "Methods")
+      part("results", "Results")
+      if has("body") { slot("body"); parbreak() }
+      part("discussion", "Discussion")
+      part("tables", "Tables")
+      part("figure-legends", "Figure legends")
+      part("figures", "Figures")
+    }
+    if has("appendix") and ("body", "introduction", "methods", "results", "discussion").any(has) and has("bibliography") {
+      block(width: 100%, above: 8pt, [This combined preview uses the manuscript-wide reference list. For the journal's separate reference lists, create a distinct supplement manuscript containing only its content and references.])
+    }
+    print-references()
   } else if mode == "title-page" {
     print-title()
   } else {
-    print-title(details: not is-main)
+    print-title(details: named)
     if (meta.title != "" or author-list.len() > 0) and (has-abstract or has-main) { pagebreak(weak: true) }
     print-abstract()
     print-keywords()
@@ -155,14 +194,12 @@
     part("institutional-animal-care-and-use-committee-approval", "Institutional Animal Care and Use Committee approval")
     part("human-ethics-approval-declaration", "Human ethics approval declaration")
     part("data-availability", "Data availability")
-    if has("bibliography") {
-      pagebreak(weak: true)
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-    }
+    print-references(fresh: true)
     part("tables", "Tables", fresh: true)
     part("figure-legends", "Figure legends", fresh: true)
     part("figures", if is-main and false { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: true)
-    if not is-main { print-methods-appendix(); part("translated-abstract","Translated abstract"); print-supplement() }
+    if not is-main { print-methods-appendix(); part("translated-abstract","Translated abstract"); print-supplement() } else if has("appendix") {
+      oni-export-notice("The required methods appendix: Submit this separately. Select “Methods appendix file” under Export file to create it. For an independent reference list, create a separate supplement manuscript containing only that material and its references.", "方法附录需另交。请在“导出文件”中选择“方法附录（独立文件）”生成文件。 如需独立文献表，请新建补充材料稿件，仅放该部分及其参考文献。", "方法附錄須另行提交。請在「匯出檔案」中選擇「方法附錄（獨立檔案）」產生檔案。 如需獨立文獻表，請新增補充材料稿件，只放該部分及其參考文獻。")
+    }
   }
 }

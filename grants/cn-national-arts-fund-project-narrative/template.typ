@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let oni-export-notice(en, zh, tw) = {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    text(style:"italic", if lang in ("zh-TW","zh-HK","zh-Hant") { tw } else if code=="zh" { zh } else { en })
+  }
   show: oni-academic-defaults
   show: oni-figures.with(layout:p=>{
     p.words
@@ -122,4 +127,6 @@
       phase([第二阶段（结项验收）],[结项日期],"phase2_date",[项目预期成果],"phase-two")
     }
   }
+  if part=="all" and (youth and has(s("phase-three")) or not stage and has(s("objectives")) or not training and has(s("curriculum"))) {block(width:100%,oni-export-notice("These fields belong to other project schemes: use the corresponding scheme to export the third phase, stage-art objectives, or training curriculum.","已填栏目属于其他项目类型：请切换相应项目类型导出第三阶段、舞台艺术预期目标或人才培训课程安排。","已填欄目屬於其他專案類型：請切換相應專案類型匯出第三階段、舞臺藝術預期目標或人才培訓課程安排。"))}
+
 }

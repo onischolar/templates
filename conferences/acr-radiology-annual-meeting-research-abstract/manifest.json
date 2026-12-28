@@ -1,0 +1,71 @@
+{
+  "id": "acr-radiology-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国放射学会 ACR 年会研究摘要",
+    "en": "American College of Radiology (ACR) Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 ACR Annual Meeting 的影像政策、数据科学、管理、质量与教学研究摘要。正文≤2200字符（含空格），最多10位作者；图像一幅及图形一幅，支持表格。",
+    "en": "Research abstract for ACR Annual Meeting: imaging policy, informatics, management, quality and education. Body ≤2,200 characters including spaces, up to ten authors; one small image and one graph, tables supported."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ACR 2027 Call for Abstracts",
+    "url": "https://www.acr.org/Education-and-CME/Calendar/Annual-Meeting/abstracts"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "conflict-of-interest",
+    "funding",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "conflict-of-interest",
+      "ai-disclosure"
+    ]
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Document mode"
+      },
+      "description": {
+        "zh": "会议不接收独立附录；完整稿可保留附录及额外文献。",
+        "en": "The conference has no separate appendix field; Complete draft retains extra material."
+      },
+      "default": "Submission draft",
+      "setup": true,
+      "options": [
+        "Submission draft",
+        "Complete draft"
+      ],
+      "optionLabels": {
+        "Submission draft": {
+          "zh": "会议投稿稿",
+          "en": "Submission draft"
+        },
+        "Complete draft": {
+          "zh": "完整稿",
+          "en": "Complete draft"
+        }
+      }
+    }
+  }
+}

@@ -118,6 +118,7 @@
   }else{
     oni-run-in-headings(slots.body,levels:(3,4))
     if "appendix" in slots and not main-only{heading(numbering:none)[Appendix];oni-run-in-headings(slots.appendix,levels:(3,4))}
+  if main-only and slots.at("appendix",default:none) not in (none,[],[ ]) { block(width:100%,above:6pt,text(style:"italic")[Appendix not included in the main paper. Select Separate supplement (Stage 2) to export it or Paper with Appendix to inspect it.]) }
     if not blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgments];slots.acknowledgements}
   }
   if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt)}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" page-range-format="expanded">
+ <info><title>Journal of Oleo Science</title><id>https://onischolar.com/styles/journal-of-oleo-science-submission</id><link rel="self" href="https://onischolar.com/styles/journal-of-oleo-science-submission"/><link rel="template" href="http://www.zotero.org/styles/chemical-and-pharmaceutical-bulletin"/><link rel="documentation" href="https://jocs.jp/en/ita202603/"/><author><name>OniScholar Community</name></author><category citation-format="numeric"/><category field="chemistry"/><updated>2026-12-27T00:00:00+00:00</updated><rights license="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights></info>
+ <locale><terms><term name="page-range-delimiter">-</term></terms></locale>
+ <macro name="author"><names variable="author"><name initialize-with="." name-as-sort-order="all" sort-separator=", " delimiter="; " delimiter-precedes-et-al="always"/><et-al font-style="italic"/><substitute><names variable="editor"/></substitute></names></macro>
+ <macro name="editor"><names variable="editor"><name initialize-with="." name-as-sort-order="all" sort-separator=", " delimiter="; "/><label form="short" prefix=" " suffix="."/></names></macro>
+ <macro name="year"><date variable="issued" prefix="(" suffix=")"><date-part name="year"/></date></macro>
+ <macro name="publisher"><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/></group></macro>
+ <macro name="pages"><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></macro>
+ <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout vertical-align="sup" delimiter="," suffix=")"><text variable="citation-number"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></layout></citation>
+ <bibliography et-al-min="6" et-al-use-first="5" second-field-align="flush"><layout suffix="."><text variable="citation-number" suffix=") "/>
+ <group delimiter=". "><text macro="author"/><choose><if type="book"><text variable="title" font-style="italic"/></if><else-if type="webpage post post-weblog" match="any"><text variable="title" suffix=" [Internet]"/></else-if><else-if type="article"><group delimiter=" "><text variable="title"/><text variable="genre" prefix="[" suffix="]"/></group></else-if><else><text variable="title"/></else></choose>
+ <choose>
+ <if type="article-journal"><group delimiter=" "><text variable="container-title" form="short" font-style="italic"/><choose><if variable="volume"><group delimiter=", "><text variable="volume"/><group delimiter=" "><text variable="page"/><text macro="year"/></group></group></if><else-if variable="status"><text variable="status"/></else-if><else><text macro="year"/></else></choose></group></if>
+ <else-if type="chapter"><group delimiter=". "><group prefix="in " delimiter=" "><text variable="container-title" font-style="italic"/><text macro="editor" prefix="(" suffix=")"/></group><group delimiter=", "><text macro="publisher"/><group delimiter=" "><text macro="pages"/><text macro="year"/></group></group></group></else-if>
+ <else-if type="paper-conference"><group delimiter=", "><text variable="container-title" font-style="italic"/><text variable="event-place"/><group delimiter=" "><text macro="pages"/><text macro="year"/></group></group></else-if>
+ <else-if type="thesis"><group delimiter=", "><text variable="genre"/><group delimiter=" "><text macro="publisher"/><text macro="year"/></group></group></else-if>
+ <else-if type="patent"><group delimiter=" "><text variable="authority"/><text variable="number"/><text macro="year"/></group></else-if>
+ <else-if type="webpage post post-weblog" match="any"><group delimiter=". "><group delimiter=", "><text macro="publisher"/><text variable="URL"/></group><date variable="accessed" prefix="Accessed " delimiter=" "><date-part name="day"/><date-part name="month" form="long"/><date-part name="year"/></date></group></else-if>
+ <else><group delimiter=" "><text macro="publisher"/><text macro="year"/></group></else>
+ </choose><choose><if variable="DOI"><text variable="DOI" prefix="doi: "/></if><else-if type="webpage post post-weblog" match="none"><text variable="URL"/></else-if></choose></group></layout></bibliography>
+</style>

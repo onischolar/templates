@@ -1,0 +1,257 @@
+{
+  "id": "primary-health-care-research-and-development-research-submission",
+  "name": {
+    "zh": "《初级卫生保健研究与发展》研究论文",
+    "en": "Primary Health Care Research & Development Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Primary Health Care Research & Development 研究论文投稿，支持独立题名页、图题、图件、表件及补充材料。",
+    "en": "Research manuscripts for Primary Health Care Research & Development, including separate title page, figure captions, figures, tables and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/primary-health-care-research-and-development-research-submission/citation.csl",
+  "reference": {
+    "label": "Primary Health Care Research & Development – Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/primary-health-care-research-and-development/information/author-instructions/preparing-your-materials"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export mode",
+        "zh": "导出文件"
+      },
+      "description": {
+        "zh": "选择导出部分，匿名开关独立。投稿图件导出后按须知提交各原图文件。",
+        "en": "Select the file independently of the blind-review switch. Supply original figure files individually after checking the collected figure export."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "figure-legends",
+        "figures",
+        "tables",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "投稿稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表件"
+        },
+        "supplement": {
+          "en": "Separate supplement",
+          "zh": "独立补充材料"
+        },
+        "cover": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "figure-legends": {
+          "zh": "独立图题文件",
+          "en": "Separate figure captions"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Full institutional postal address.",
+        "zh": "通讯作者机构邮寄地址。"
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "联系电话"
+      },
+      "description": {
+        "en": "Corresponding author telephone number.",
+        "zh": "通信作者电话。"
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Up to 45 letters and spaces.",
+        "zh": "最多45个字母及空格。"
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Text word count",
+        "zh": "正文字数"
+      },
+      "description": {
+        "en": "Word count excluding abstract and references.",
+        "zh": "不含摘要及参考文献。"
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "en": "Academic degrees",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Highest degrees for each author, separated by semicolons.",
+        "zh": "每位作者最高学位，使用分号隔开。"
+      },
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "description": {
+        "zh": "仅在确无利益冲突时选择无。",
+        "en": "Choose None only when there are no competing interests."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Statement supplied separately",
+          "zh": "另填写声明"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      }
+    },
+    "author_positions": {
+      "type": "string",
+      "label": {
+        "zh": "作者研究时职务",
+        "en": "Authors’ posts during research"
+      },
+      "description": {
+        "zh": "按作者顺序用分号分隔。",
+        "en": "Posts held when the work was conducted, in author order separated by semicolons."
+      },
+      "default": ""
+    },
+    "author_appointments": {
+      "type": "string",
+      "label": {
+        "zh": "作者现职",
+        "en": "Current appointments"
+      },
+      "description": {
+        "zh": "按作者顺序用分号分隔。",
+        "en": "Current appointments in author order, separated by semicolons."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Financial support"
+      },
+      "description": {
+        "zh": "仅在没有专项资助时选择无。",
+        "en": "Choose No specific grant only when applicable."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无专项资助",
+          "en": "No specific grant"
+        },
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "limitations",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "anonymous-conflict-of-interest",
+    "ethics",
+    "anonymous-ethics",
+    "consent",
+    "anonymous-consent",
+    "ai-disclosure",
+    "anonymous-ai-declaration",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "ethics",
+      "consent",
+      "ai-disclosure"
+    ]
+  },
+  "class": "article"
+}

@@ -1,6 +1,23 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta: (:),slots: (:))={
+  // Notes in the front matter remain readable without relying on page-bottom
+  // placement inside a floating full-width block.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
+
   let m(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:[])
   let has(x)=x!=none and x!="" and x!=[]
@@ -174,7 +191,33 @@
       counter(footnote).update(0)
     }
     s("body")
-    s("appendix")
+    if has(s("appendix")){
+      let ap-content=s("appendix")
+      let ap-items=ap-content.fields().at("children", default:(ap-content,))
+      let starts=ap-items.enumerate().filter(pair=>pair.last().func()==heading and pair.last().depth==1).map(pair=>pair.first())
+      let bounds=(0,)+starts.slice(calc.min(1,starts.len()))+(ap-items.len(),)
+      counter(heading).update(0)
+      set heading(numbering:(..ns)=>{
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      },supplement:[附录])
+      if starts.len()==0 {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+      }
+      for index in range(bounds.len()-1) {
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index+1,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        ap-items.slice(bounds.at(index),bounds.at(index+1)).join()
+      }
+    }
+    if not blind and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
     let refs=slots.at("bib_entries",default:())
     if refs.len()>0 or (slots.at("bibliography",default:none) not in (none,[],[ ])) {
       block(sticky:true,above:10pt,below:6pt,align(center,text(font:cn,size:9pt,weight:"bold",[参考文献])))

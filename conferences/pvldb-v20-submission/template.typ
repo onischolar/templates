@@ -121,7 +121,7 @@
     heading(numbering: none, [Acknowledgments]); slots.acknowledgements
   }
   if slots.at("appendix", default: []) != [] {
-    set heading(numbering: "A.1")
+    set heading(numbering: "A.1", supplement: [Appendix])
     counter(heading).update(0)
     oni-run-in-headings(slots.appendix, levels: (3, 4))
   }

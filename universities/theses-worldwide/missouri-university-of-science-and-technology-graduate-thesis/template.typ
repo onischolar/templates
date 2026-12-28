@@ -25,7 +25,7 @@
   set document(title:if has(meta.title){meta.title}else{kind},author:names)
   set page(paper:"us-letter",margin:margins,numbering:none)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
-  set par(leading:12pt,spacing:12pt,first-line-indent:(amount:0.5in,all:true),justify:false)
+  set par(leading:15.6pt,spacing:15.6pt,first-line-indent:(amount:0.5in,all:true),justify:false)
   show heading:set text(size:12pt,weight:"bold")
   show heading.where(level:1).or(heading.where(level:2)):set par(first-line-indent:0pt)
   show heading.where(level:1):set block(above:0pt,below:36pt,sticky:true)

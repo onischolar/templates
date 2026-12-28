@@ -13,7 +13,7 @@
   "class": "article",
   "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E5%86%B6%E9%87%91/%E4%B8%AD%E5%9B%BD%E5%86%B6%E9%87%91.csl",
   "reference": {
-    "label": "ScienceEngine《New Carbon Materials》现行作者指南及2026原刊",
+    "label": "ScienceEngine《New Carbon Materials》现行作者指南",
     "url": "https://www.sciengine.com/NCM/authorCenter?scroll=section_2"
   },
   "params": {
@@ -47,7 +47,7 @@
         "zh": "通信作者",
         "en": "Corresponding author"
       },
-      "description": "填写通信作者姓名、实际详细通信地址、电话及邮箱。"
+      "description": "填写通信作者姓名、详细通信地址、电话及邮箱。"
     },
     "reference_override": {
       "type": "string",
@@ -55,7 +55,7 @@
         "zh": "修订题录",
         "en": "Reference correction"
       },
-      "description": "每行引用键=完整真实题录，不含编号。"
+      "description": "每行引用键=完整题录，不含编号。"
     },
     "classification": {
       "type": "string",
@@ -111,7 +111,7 @@
         "zh": "英文基金",
         "en": "Funding in English"
       },
-      "description": "填写真实基金英文名称与编号。"
+      "description": "填写基金英文名称与编号。"
     },
     "author_bio_en": {
       "type": "string",
@@ -127,7 +127,7 @@
         "zh": "英文通讯作者",
         "en": "Corresponding author in English"
       },
-      "description": "填写通信作者实际英文姓名、学位、职称及邮箱。"
+      "description": "填写通信作者英文姓名、学位、职称及邮箱。"
     },
     "highlights": {
       "type": "string",
@@ -135,7 +135,7 @@
         "zh": "研究亮点",
         "en": "Highlights"
       },
-      "description": "填写真实英文亮点，20–30词。"
+      "description": "填写英文亮点，20–30词。"
     },
     "received": {
       "type": "string",
@@ -151,7 +151,7 @@
         "zh": "利益冲突",
         "en": "Declaration of interest"
       },
-      "description": "填写真实利益冲突声明。"
+      "description": "填写利益冲突声明。"
     },
     "contribution": {
       "type": "string",
@@ -159,7 +159,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "填写真实贡献声明。"
+      "description": "填写贡献声明。"
     },
     "data_availability": {
       "type": "string",
@@ -167,7 +167,7 @@
         "zh": "数据可用性",
         "en": "Data availability"
       },
-      "description": "填写真实数据获取说明。"
+      "description": "填写数据获取说明。"
     },
     "keywords_zh": {
       "type": "string",
@@ -176,6 +176,14 @@
         "en": "Chinese keywords"
       },
       "description": "英文正文时填写对应中文关键词，用分号分隔。"
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "review": {
@@ -187,7 +195,8 @@
       "correspondence",
       "correspondence_en",
       "contribution",
-      "conflict"
+      "conflict",
+      "data_availability"
     ],
     "privateSlots": [
       "acknowledgements"

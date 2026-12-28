@@ -13,7 +13,7 @@
   "lang": "zh-TW",
   "requires": "0.18.17",
   "reference": {
-    "label": "出版社現行2020年9月來稿體例及2022年3月約稿啟事",
+    "label": "來稿體例",
     "url": "https://www.guji.com.cn/assets/sub_project/app/gj/files/tili.pdf"
   },
   "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
@@ -84,18 +84,19 @@
         "zh": "匯出內容",
         "en": "Export part"
       },
-      "description": "投稿主稿匿名；作者資料另紙；文獻資料頁可獨立附加。",
-      "default": "manuscript",
+      "description": "手錄文獻預設另頁；正式投稿可選不列書目的主稿。",
+      "default": "auto",
       "setup": true,
       "options": [
+        "auto",
         "manuscript",
         "author",
         "with-references"
       ],
       "optionLabels": {
         "manuscript": {
-          "zh": "匿名主稿",
-          "en": "Anonymous manuscript"
+          "zh": "匿名主稿（不列書目）",
+          "en": "Manuscript without bibliography"
         },
         "author": {
           "zh": "作者另紙",
@@ -104,6 +105,10 @@
         "with-references": {
           "zh": "附文獻資料頁",
           "en": "Include reference records"
+        },
+        "auto": {
+          "zh": "自動（手錄文獻另頁）",
+          "en": "Auto (manual references attached)"
         }
       }
     }

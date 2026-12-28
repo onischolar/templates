@@ -56,14 +56,26 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:14pt,gap:5pt)
+  let independent-references() = {
+    if has("bibliography") {
+      block(sticky:true,above:10pt,below:3pt, strong("Literature cited"))
+      render-bib(slots.bibliography,size:9pt,leading:1pt,entry-spacing:2pt)
+    } else if has("bib_manual") {
+      block(sticky:true,above:10pt,below:3pt, strong("Literature cited"))
+      slot("bib_manual")
+    }
+  }
   if mode == "supplement" {
     if meta.title!="" {block(below:12pt,text(size:14pt,weight:"bold",meta.title))}
     part("supporting-information","Supporting information")
     part("appendix","Appendix")
+    independent-references()
   } else if mode == "figures-file" {
     part("figures","Figures")
+    independent-references()
   } else if mode == "tables-file" {
     part("tables","Tables")
+    independent-references()
   } else {
   if meta.title!="" {
     block(width:100%,below:12pt,sticky:authors.len()>0,text(size:18pt,weight:"bold",meta.title))

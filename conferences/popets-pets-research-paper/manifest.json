@@ -1,0 +1,133 @@
+{
+  "id": "popets-pets-research-paper",
+  "name": {
+    "zh": "隐私增强技术会议 PETS／PoPETs 研究论文",
+    "en": "Proceedings on Privacy Enhancing Technologies (PoPETs / PETS) Research Paper"
+  },
+  "description": {
+    "zh": "适用于 PETS 隐私增强技术研讨会及《Proceedings on Privacy Enhancing Technologies》的研究论文和录用稿。",
+    "en": "Research submissions and accepted manuscripts for Proceedings on Privacy Enhancing Technologies and the PETS symposium."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "association-for-computing-machinery",
+  "reference": {
+    "label": "PoPETs 2027 Information for Authors and LaTeX Template",
+    "url": "https://petsymposium.org/authors-2027.php"
+  },
+  "params": {
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "审稿行号",
+        "en": "Review line numbers"
+      },
+      "description": "Default follows review mode. Choose Off for an accessible reading copy.",
+      "options": [
+        "default",
+        "on",
+        "off"
+      ],
+      "default": "default",
+      "optionLabels": {
+        "default": {
+          "zh": "默认",
+          "en": "Default"
+        },
+        "on": {
+          "zh": "开启",
+          "en": "On"
+        },
+        "off": {
+          "zh": "关闭",
+          "en": "Off"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题名",
+        "en": "Short running title"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者简称",
+        "en": "Short running author list"
+      }
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷",
+        "en": "Volume"
+      },
+      "description": "Assigned publication volume, e.g. 2027. Anonymous submission keeps the official placeholder."
+    },
+    "issue": {
+      "type": "string",
+      "label": {
+        "zh": "期",
+        "en": "Issue"
+      },
+      "description": "Assigned issue, e.g. 2."
+    },
+    "first_page": {
+      "type": "number",
+      "label": {
+        "zh": "起始页码",
+        "en": "First page"
+      },
+      "default": 1,
+      "description": "Use the assigned page number for the accepted manuscript."
+    },
+    "last_page": {
+      "type": "string",
+      "label": {
+        "zh": "末页页码",
+        "en": "Last page"
+      }
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      }
+    }
+  },
+  "slotOrder": [
+    "teaser",
+    "teaser-blind",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "anonymous-acknowledgements",
+    "ethics-considerations",
+    "anonymous-ethics-considerations",
+    "open-science",
+    "ai-use",
+    "data-availability",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors",
+      "volume",
+      "issue",
+      "first_page",
+      "last_page",
+      "doi"
+    ],
+    "privateSlots": [
+      "teaser",
+      "acknowledgements",
+      "data-availability",
+      "ethics-considerations"
+    ]
+  }
+}

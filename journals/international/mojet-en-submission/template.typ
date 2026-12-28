@@ -5,10 +5,10 @@
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let present(x)=x not in (none,"",[])
-  let mode=meta.at("output",default:"preview")
-  let named=not meta.is_blind and mode!="manuscript"
+  let mode = meta.at("output",default:"preview")
+  let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
-  set document(title:meta.title,author:if mode=="title-page"{authors.map(a=>a.name)}else{()})
+  set document(title:meta.title,author:authors.map(a=>a.name))
   let gray=luma(217)
   let title-unit(u)=if present(u.at("name_en",default:"")){u.name_en}else{u.name}
   let values(k)=g(k).split("\n").map(l=>l.split("|").map(x=>x.replace(regex("^\\s+|\\s+$"),""))).filter(p=>p.len()==2)
@@ -23,6 +23,7 @@
   }
   let line(c,size:11pt,font:("Calibri",)+latin-sans,lead:3.5pt,a:left,above:3.5pt,below:3.5pt,keep:false)=block(width:100%,above:above,below:below,sticky:keep,
     txt(c,size:size,font:font,lead:lead,a:a))
+  if mode=="title-page" and meta.is_blind {block(width:100%,align(center,strong(meta.title)));return}
   if named{
     page(paper:"a4",margin:(x:25mm,top:27.45pt,bottom:46pt),{
       let brand=grid(columns:(1fr,1fr),rows:69pt,align:center+horizon,
@@ -75,7 +76,7 @@
       }
     })
   }
-  if mode!="title-page" or meta.is_blind{
+  if mode!="title-page"{
     let first=<mojet-first-page>
     let hdr=block(width:100%,height:15.15pt,{
       set text(font:("Calibri",)+latin-sans,size:10pt,weight:"bold",top-edge:1em,bottom-edge:0pt)

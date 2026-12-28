@@ -2,6 +2,30 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("data-availability", "data-availability-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
+  let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=number-text(title)).dedup()
+  let alt-line(values)=block(width:100%,above:4pt,align(left,[*Alt text:* #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
+  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+    oni-figure-layout((..p,note:none,footnotes:none))
+    alt-line(meaningful-alt(p.body,p.title))
+    if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+    p.footnotes
+  }
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -63,6 +87,7 @@
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
   set footnote.entry(clearance: 18pt, gap: 5pt)
+  show: oni-figures.with(layout:alt-layout)
   // The main file retains actual figure legends and all semantic labels; the original source image is submitted separately.
   show figure.where(kind: image): set figure(alt: "Legend for a separately supplied figure; the source image is omitted.") if is-main
   show figure.where(kind: image): it => context {
@@ -80,15 +105,7 @@
         show figure.where(kind: "oni-subfigure"): set figure(alt: "Legend for a separately supplied panel; the source image is omitted.")
         parts.body
       }
-      if parts.body.func() == image {
-        let alternate = parts.body.at("alt", default: none)
-        let caption-text = if parts.title != none and parts.title.func() == text {
-          parts.title.text
-        } else { none }
-        if alternate not in (none, "", caption-text) {
-          block(width: 100%, above: 4pt, [*Alt text:* #alternate])
-        }
-      }
+      alt-line(meaningful-alt(parts.body,parts.title))
       if parts.translated != none { block(width: 100%, above: 0.35em, sticky: parts.note != none, align(left, parts.translated)) }
       if parts.note != none { block(width: 100%, above: 0.35em, align(left, text(size: 0.85em, parts.note))) }
       parts.footnotes
@@ -146,18 +163,54 @@
       }
     }
   }
+  let print-references(fresh: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      heading(numbering: none)[References]
+      if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt) }
+      else { slot("bib_manual") }
+    }
+  }
   let print-supplement() = {
     if has("appendix") {
       part("appendix", "Supplementary material")
     }
   }
+  show footnote.entry:f=>context {if not query(<visible-hidden-note>).any(m=>m.value==f.note.location()){f}}
+  let source-art(content)={
+
+    show selector(figure.where(kind:image)).or(figure.where(kind:table)):f=>context {
+      let p=oni-parts(f)
+      if p!=none {pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,captions:p.captions,note:p.note,translated:p.translated,footnotes:p.footnotes))<visible-art>])}
+    }
+    show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,captions:[],note:none,translated:none,footnotes:[]))<visible-art>])
+    show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(raw).or(quote).or(line).or(rect):none
+    show footnote:f=>context {pdf.artifact([#metadata(f.location())<visible-hidden-note>])}
+    pdf.artifact(content)
+  }
+  let images-file()={
+    set footnote.entry(separator:none)
+    source-art(("introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
+    context {for (i,x) in query(<visible-art>).filter(m=>m.value.kind==image).enumerate(){if i>0{pagebreak(weak:true)};align(center,x.value.body)}}
+  }
   if mode == "figures-file" {
-    part("figures", "Figures")
+    images-file()
   } else if mode == "tables-file" {
     part("tables", "Tables")
   } else if mode == "supplement" {
     if meta.title != "" { block(below: 12pt, text(size: 14pt, weight: "bold", meta.title)) }
-    print-supplement()
+    if has("appendix") { print-supplement() }
+    else {
+      part("introduction", "Introduction")
+      part("methods", "Methods")
+      part("results", "Results")
+      if has("body") { slot("body"); parbreak() }
+      part("discussion", "Discussion")
+      part("tables", "Tables")
+      part("figure-legends", "Figure legends")
+      part("figures", "Figures")
+    }
+    print-references()
   } else if mode == "title-page" {
     print-title()
   } else {
@@ -173,15 +226,16 @@
     part("acknowledgements", "Acknowledgements", allow: named)
     part("competing-interests", "Conflict of interest", allow: named)
     part("data-availability", "Data availability")
-    if has("bibliography") {
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-    }
+    print-references(fresh: false)
     part("tables", "Tables", fresh: false)
     part("figure-legends", "Figure legends", fresh: false)
     part("figures", if is-main and true { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: false)
     part("figure-alt-text","Figure alt text")
     part("abbreviations","Abbreviations")
-    if not is-main { print-supplement() }
+    if not is-main { print-supplement() } else {
+      if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+      }
+    }
   }
 }

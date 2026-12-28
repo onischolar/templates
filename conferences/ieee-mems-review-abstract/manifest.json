@@ -1,0 +1,85 @@
+{
+  "id": "ieee-mems-review-abstract",
+  "name": {
+    "zh": "IEEE MEMS 双盲评审摘要",
+    "en": "IEEE MEMS Conference Review Abstract"
+  },
+  "description": {
+    "zh": "适用于 IEEE MEMS 会议两页双盲评审摘要，第一页为技术正文，第二页为图表栏目。",
+    "en": "For two-page double-blind IEEE MEMS review abstracts, with technical text on page one and a separate Figures section on page two."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "MEMS 2027 Abstract Guidelines and Sample Abstract",
+    "url": "https://www.mems27.org/authors/abstract_guidelines.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-mems-review-abstract/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "category": {
+      "type": "string",
+      "label": {
+        "zh": "选题分类",
+        "en": "Technical category"
+      },
+      "description": "Category code and title, e.g. 3.06 Nanobiotechnology."
+    },
+    "abstract_id": {
+      "type": "string",
+      "label": {
+        "zh": "摘要编号",
+        "en": "Abstract reference number"
+      },
+      "description": "Four-digit number assigned by the submission website."
+    },
+    "poster": {
+      "type": "boolean",
+      "label": {
+        "zh": "海报报告",
+        "en": "Poster preference"
+      },
+      "default": false
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Count the technical text only; exclude title, section headings and references."
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "default": "letter",
+      "options": [
+        "letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "letter": {
+          "zh": "US Letter",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-disclosure",
+    "bibliography",
+    "figures",
+    "appendix"
+  ]
+}

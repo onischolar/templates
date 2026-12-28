@@ -1,0 +1,120 @@
+{
+  "id": "journal-of-infection-and-public-health-original-article-submission",
+  "name": {
+    "zh": "感染与公共卫生杂志（JIPH）原创研究论文投稿",
+    "en": "Journal of Infection and Public Health Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于《Journal of Infection and Public Health》原创研究论文，300词结构化摘要、正文编号、独立题名页及双盲稿。",
+    "en": "Original Articles for Journal of Infection and Public Health. Structured abstract ≤300 words, numbered body sections, separate title page and anonymous manuscript."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-infection-and-public-health-original-article-submission/locator.csl",
+  "reference": {
+    "label": "Journal of Infection and Public Health Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-infection-and-public-health/publish/guide-for-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "title-page",
+        "figures-file"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "manuscript": {
+          "zh": "正文",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures-file": {
+          "zh": "图件稿",
+          "en": "Figures file"
+        }
+      },
+      "description": "Figures file exports the Figures and Figure legends slots for separate upload. Use the full manuscript for review.",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address of the corresponding author.",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "注册编号",
+        "en": "Registration ID"
+      },
+      "description": "Clinical trial registry identifier, e.g. NCT01234567; printed after the abstract.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "anonymous-ethics",
+    "data-availability",
+    "ai-disclosure",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "author-contributions",
+    "credit",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "conflict-of-interest",
+      "credit",
+      "author-contributions",
+      "ethics"
+    ]
+  }
+}

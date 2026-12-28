@@ -1,0 +1,162 @@
+{
+  "id": "rheumatology-advances-in-practice-original-article-submission",
+  "name": {
+    "zh": "风湿病学实践进展原创论文投稿",
+    "en": "Rheumatology Advances in Practice Original Article Submission"
+  },
+  "description": {
+    "zh": "风湿病学实践进展原创研究投稿，包含结构摘要、通俗摘要、研究要点、文献与独立补充材料。",
+    "en": "Original research for Rheumatology Advances in Practice, with structured abstract, lay summary, key messages, references and supporting material."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rheumatology-advances-in-practice-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Rheumatology Advances in Practice Author Guidelines",
+    "url": "https://academic.oup.com/RHEUMAP/pages/General_Instructions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "主稿、图件、图文摘要和补材分别导出；独立编号另建补材稿件。",
+        "en": "Export manuscript, figures, graphical abstract and supporting material separately. Use a new supplement manuscript for independent citation numbering."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "graphical-abstract-file"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正式主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "graphical-abstract-file": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "如 +1 555 0100。",
+        "en": "Telephone, e.g. +1 555 0100."
+      },
+      "default": ""
+    },
+    "author_orcids": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "作者ORCID，包含通讯作者ID。",
+        "en": "Author ORCID iDs, including the corresponding author."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "plain-language-summary",
+    "abstract-objectives",
+    "abstract-trial-registration",
+    "abstract-data-identifier",
+    "key-messages",
+    "patient-involvement",
+    "graphical-abstract",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "permissions",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "consent",
+    "consent-blind",
+    "ai-disclosure",
+    "correspondence",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-references"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_orcids"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "consent",
+      "data-availability",
+      "ethics"
+    ]
+  }
+}

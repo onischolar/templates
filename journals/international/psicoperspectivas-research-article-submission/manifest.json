@@ -1,0 +1,15 @@
+{
+ "id":"psicoperspectivas-research-article-submission","class":"article","category":"journal","lang":"es-CL","requires":"0.19.0",
+ "name":{"en":"Psicoperspectivas Research Article Submission","zh":"《心理视角》研究论文投稿"},
+ "description":{"en":"Research, methodological and review article manuscripts for Psicoperspectivas (APA 7), with a separate author information and originality letter export.","zh":"适用于智利《心理视角》研究、方法学和综述论文投稿，支持作者信息及原创声明信单独导出。"},
+ "citationStyle":"https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/psicoperspectivas-research-article-submission/citation.csl",
+ "reference":{"label":"Psicoperspectivas – Directrices para autores/as y modelo de manuscrito","url":"https://www.psicoperspectivas.cl/index.php/psicoperspectivas/about/submissions"},
+ "params":{
+  "document_mode":{"type":"string","label":{"en":"Exportación","zh":"导出文件"},"default":"manuscript","setup":true,"options":["manuscript","originality-letter","complete"],"optionLabels":{"manuscript":{"en":"Manuscrito","zh":"投稿稿"},"originality-letter":{"en":"Carta de originalidad","zh":"原创声明信"},"complete":{"en":"Documento completo","zh":"完整稿"}}},
+  "letter_place_date":{"type":"string","label":{"en":"Ciudad, país y fecha","zh":"地点与日期"},"description":{"en":"Por ejemplo, Valparaíso, Chile, 28 de diciembre de 2026.","zh":"例如 Valparaíso, Chile, 28 de diciembre de 2026。"}},
+  "ethics_approval":{"type":"string","label":{"en":"Aprobación ética","zh":"伦理审批"},"description":{"en":"Comité de ética, institución y código de aprobación.","zh":"伦理委员会、机构与批准编号。"}},
+  "ai_statement":{"type":"string","label":{"en":"Declaración de IA","zh":"人工智能声明"},"description":{"en":"Herramienta utilizada, finalidad y responsabilidad de las personas autoras.","zh":"工具、用途及作者责任。"}}
+ },
+ "slotOrder":["abstract","abstract-en","body","originality","funding","conflict-of-interest","author-contributions","acknowledgements","bibliography","appendix"],
+ "review":{"privateFields":["letter_place_date","ethics_approval","ai_statement"],"privateSlots":["originality","funding","conflict-of-interest","author-contributions","acknowledgements"]}
+}

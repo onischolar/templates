@@ -63,7 +63,7 @@
       pagebreak(to:"odd",weak:true)
     } else { next() }
   }
-  set document(title:title,author:names)
+  set document(title:title,author:names,keywords:meta.keywords_list)
   set page(paper:"a4",margin:25mm,numbering:none,footer:none,header:none)
   set text(font:bodyfont,size:sz,lang:"es",region:"ES",fill:black,top-edge:1em,bottom-edge:0pt)
   set par(leading:lead,spacing:lead,justify:true,first-line-indent:0pt)
@@ -320,4 +320,5 @@
     show heading.where(level:1):h=>enter(h,appendix:true)
     s("appendix")
   }
+  if phd and ("cover-art","future","budget","glossary").any(has){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",[La imagen de cubierta, las líneas futuras, el presupuesto y el glosario no se incluyen como apartados independientes en este formato de tesis doctoral. Seleccione el formato de trabajo de grado o máster que corresponda, o incorpore los apartados pertinentes en el cuerpo de la tesis.]))}
 }

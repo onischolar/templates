@@ -5,16 +5,16 @@
     "zh": "JASN、CJASN 与 Kidney360 投稿稿"
   },
   "description": {
-    "en": "Common initial research submission manuscript for JASN, CJASN and Kidney360.",
-    "zh": "适用于 JASN, CJASN and Kidney360 的研究论文投稿稿件。"
+    "zh": "适用于 JASN、CJASN 与 Kidney360 的研究论文无格式限制初投稿。",
+    "en": "Format-free initial original-research manuscript for JASN, CJASN and Kidney360."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "journal-of-the-american-society-of-nephrology",
   "reference": {
-    "label": "JASN, CJASN and Kidney360 – official instructions and verified source edition (accessed 2026-12-27)",
-    "url": "https://journals.lww.com/asnjournals/PublishingImages/submit%20to%20ASN%20journals-7x10.pdf"
+    "label": "JASN Information for Authors",
+    "url": "https://journals.lww.com/jasn/pages/informationforauthors.aspx"
   },
   "params": {
     "correspondence_address": {
@@ -63,7 +63,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Use named sections or the full Body, not both for the same section. Put independent files in their named slots; choose the export.",
+      "description": {
+        "zh": "主稿、完整预览或独立补材。补材独立编号时请另建稿件，仅填补材内容和文献。",
+        "en": "Main, full preview or separate supplement. For independently numbered references, create a new supplement manuscript."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -116,6 +119,11 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "funding"
     ]
   },
   "requires": "0.18.4"

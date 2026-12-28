@@ -2,6 +2,13 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let meta = {
+    let out = meta
+    if meta.is_blind {
+      for (key, safe) in (("conflict","anonymous_conflict"),) { out.insert(key, meta.at(safe, default: "")) }
+    }
+    out
+  }
   show:oni-academic-defaults.with(continued:(none,"续表","续表"))
   show:oni-figures.with(translated:(image:[Fig.],table:[Tab.]))
   let s(k)=slots.at(k,default:none)
@@ -98,7 +105,49 @@
     render-bib(s("bibliography"),size:7.5pt,leading:3pt,hanging-indent:1em)
   }
   if has(p("conflict")){row([利益冲突：#p("conflict")],size:9pt)}
-  if has(s("appendix")){s("appendix")}
+  if has(s("appendix")){{
+      let ap-content=s("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
   if not meta.is_blind{
     if has(p("author_bio")){row([#strong[作者简介：]#p("author_bio")],size:9pt)}
     if has(p("author_contribution")){row([#strong[作者贡献：]#p("author_contribution")],size:10.5pt)}

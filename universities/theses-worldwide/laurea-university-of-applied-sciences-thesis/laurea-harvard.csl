@@ -1,0 +1,841 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-GB">
+  <!-- Laurea University of Applied Sciences – Harvard referencing style -->
+  <!-- Updated to match 2025 Laurea referencing guidelines -->
+  <!-- Based on earlier version; substantially revised for completeness -->
+  <info>
+    <title>Laurea UAS - Harvard</title>
+    <id>http://www.zotero.org/styles/laurea-ammattikorkeakoulu-harvard</id>
+    <link href="http://www.zotero.org/styles/laurea-ammattikorkeakoulu-harvard" rel="self"/>
+    <author>
+      <name>Revised 2025</name>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="generic-base"/>
+    <summary>Laurea University of Applied Sciences referencing style (Finnish and English), revised 2025</summary>
+    <updated>2025-02-20T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <!-- ==================== LOCALES ==================== -->
+
+  <locale xml:lang="fi">
+    <date form="text">
+      <date-part name="day" suffix="."/>
+      <date-part name="month" suffix="." form="numeric"/>
+      <date-part name="year"/>
+    </date>
+    <terms>
+      <term name="no date">s.a.</term>
+      <term name="and">&amp;</term>
+      <term name="et-al">ym.</term>
+      <term name="accessed">Luettu</term>
+      <term name="editor" form="short">
+        <single>toim.</single>
+        <multiple>toim.</multiple>
+      </term>
+      <term name="translator" form="verb">Kääntänyt</term>
+      <term name="page" form="short">
+        <single>s.</single>
+        <multiple>s.</multiple>
+      </term>
+    </terms>
+  </locale>
+
+  <locale xml:lang="en">
+    <date form="text">
+      <date-part name="day" suffix=" "/>
+      <date-part name="month" suffix=" "/>
+      <date-part name="year"/>
+    </date>
+    <terms>
+      <term name="no date">n.d.</term>
+      <term name="and">&amp;</term>
+      <term name="et-al">et al.</term>
+      <term name="accessed">Accessed</term>
+      <term name="editor" form="short">
+        <single>ed.</single>
+        <multiple>eds.</multiple>
+      </term>
+      <term name="translator" form="verb">Translated by</term>
+      <term name="page" form="short">
+        <single>p.</single>
+        <multiple>pp.</multiple>
+      </term>
+    </terms>
+  </locale>
+
+  <!-- ==================== MACROS ==================== -->
+
+  <!-- ACCESS: DOI preferred, then URL with access date. No trailing period after URLs/DOIs. -->
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </if>
+      <else-if variable="URL">
+        <group>
+          <text term="accessed" text-case="capitalize-first" suffix=" "/>
+          <date variable="accessed" form="text" suffix=". "/>
+          <text variable="URL"/>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- AUTHORS for bibliography: Surname, I. & Surname, I. -->
+  <macro name="author-bibliography">
+    <names variable="author">
+      <name name-as-sort-order="all"
+            and="text"
+            sort-separator=", "
+            initialize-with="."
+            delimiter=", "
+            delimiter-precedes-last="never"/>
+      <label form="short" prefix=" "/>
+      <substitute>
+        <text macro="editor-bibliography"/>
+        <text macro="author-substitute"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <!-- AUTHORS for citations: Surname & Surname -->
+  <macro name="author-citation">
+    <names variable="author">
+      <name form="short"
+            and="text"
+            delimiter=", "
+            delimiter-precedes-last="never"/>
+      <substitute>
+        <text macro="editor-citation"/>
+        <text macro="author-substitute"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <!-- EDITOR for bibliography (when no author): Surname, I. (ed.) -->
+  <macro name="editor-bibliography">
+    <names variable="editor">
+      <name name-as-sort-order="all"
+            and="text"
+            sort-separator=", "
+            initialize-with="."
+            delimiter=", "
+            delimiter-precedes-last="never"/>
+      <label form="short" prefix=" (" suffix=")"/>
+    </names>
+  </macro>
+
+  <!-- EDITOR for citation (when no author) -->
+  <macro name="editor-citation">
+    <names variable="editor">
+      <name form="short"
+            and="text"
+            delimiter=", "
+            delimiter-precedes-last="never"/>
+    </names>
+  </macro>
+
+  <!-- EDITOR in container (inside chapter references): editor name + (ed.)/(eds.) followed by full stop -->
+  <macro name="editor-in-container">
+    <names variable="editor">
+      <name name-as-sort-order="all"
+            and="text"
+            sort-separator=", "
+            initialize-with="."
+            delimiter=", "
+            delimiter-precedes-last="never"/>
+      <label form="short" prefix=" (" suffix=")."/>
+    </names>
+  </macro>
+
+  <!-- FALLBACK when no author or editor -->
+  <!-- Newspaper: use newspaper name (container-title) -->
+  <!-- Webpage: use website name (container-title) if present, then page title -->
+  <!-- All others: use page/item title -->
+  <macro name="author-substitute">
+    <choose>
+      <if type="legislation">
+        <text variable="title"/>
+      </if>
+      <else-if type="article-newspaper">
+        <text variable="container-title" text-case="title"/>
+      </else-if>
+      <else-if type="entry-encyclopedia">
+        <choose>
+          <!-- Wikipedia: no editor present, use "Wikipedia contributors" as author -->
+          <if variable="editor" match="none">
+            <text value="Wikipedia contributors"/>
+          </if>
+          <else>
+            <text variable="title" text-case="sentence"/>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="broadcast">
+        <!-- TV/radio key word hierarchy: Program Title -> Title -> Network -->
+        <choose>
+          <if variable="container-title">
+            <text variable="container-title" text-case="sentence"/>
+          </if>
+          <else-if variable="title">
+            <text variable="title" text-case="sentence"/>
+          </else-if>
+          <else>
+            <text variable="publisher"/>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="song">
+        <!-- Podcast: Series Title -> container-title or collection-title -> publisher -> title -->
+        <choose>
+          <if variable="container-title">
+            <text variable="container-title" text-case="sentence"/>
+          </if>
+          <else-if variable="collection-title">
+            <text variable="collection-title" text-case="sentence"/>
+          </else-if>
+          <else-if variable="publisher">
+            <text variable="publisher"/>
+          </else-if>
+          <else>
+            <text variable="title" text-case="sentence"/>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="motion_picture">
+        <!-- YouTube/online video: uploader in Author field is key word -->
+        <!-- DVD/film with no author: title is key word -->
+        <text variable="title" text-case="sentence"/>
+      </else-if>
+      <else-if type="map">
+        <!-- Map: cartographer (author) -> publisher -> title as key word -->
+        <choose>
+          <if variable="publisher">
+            <text variable="publisher"/>
+          </if>
+          <else>
+            <text variable="title" text-case="sentence"/>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="webpage post post-weblog" match="any">
+        <choose>
+          <if variable="container-title">
+            <text variable="container-title"/>
+          </if>
+          <else>
+            <text variable="title" text-case="sentence"/>
+          </else>
+        </choose>
+      </else-if>
+      <else>
+        <text variable="title" text-case="sentence"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- YEAR / DATE issued -->
+  <macro name="issued">
+    <choose>
+      <if type="legislation"/>
+      <else-if variable="issued">
+        <choose>
+          <!-- For items where full date matters in bibliography (newspaper, blog, broadcast, post, speech) -->
+          <if type="article-newspaper post post-weblog speech broadcast" match="any">
+            <date variable="issued" form="text" date-parts="year"/>
+            <text variable="year-suffix"/>
+          </if>
+          <else>
+            <date variable="issued" date-parts="year" form="text"/>
+            <text variable="year-suffix"/>
+          </else>
+        </choose>
+      </else-if>
+      <else>
+        <text term="no date"/>
+        <text variable="year-suffix"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- FULL DATE for newspaper/blog/broadcast bibliography entries -->
+  <macro name="issued-full">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="day" suffix=" "/>
+          <date-part name="month" form="long"/>
+        </date>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- TITLE: sentence case, no italics -->
+  <macro name="title">
+    <choose>
+      <if type="legislation">
+        <text variable="title"/>
+      </if>
+      <else>
+        <text variable="title" text-case="sentence"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- MEDIUM/GENRE LABEL in square brackets e.g. [video], [podcast], [PhD thesis] -->
+  <macro name="medium-label">
+    <choose>
+      <!-- Books: medium field outputs without brackets, e.g. "E-book" -->
+      <if type="book">
+        <text variable="medium"/>
+      </if>
+      <!-- Artwork: medium in square brackets e.g. [painting], [photograph] -->
+      <else-if type="graphic">
+        <choose>
+          <if variable="medium">
+            <text variable="medium" prefix="[" suffix="]"/>
+          </if>
+        </choose>
+      </else-if>
+      <!-- Broadcast / motion picture / song use the medium field in square brackets -->
+      <else-if type="broadcast motion_picture song" match="any">
+        <choose>
+          <if variable="medium">
+            <text variable="medium" prefix="[" suffix="]"/>
+          </if>
+        </choose>
+      </else-if>
+      <!-- Thesis: use genre field -->
+      <else-if type="thesis">
+        <text variable="genre"/>
+      </else-if>
+      <!-- Webpage/post: blog label -->
+      <else-if type="post-weblog">
+        <text value="Blog post"/>
+      </else-if>
+      <!-- Online video/software/dataset: use medium if present -->
+      <else-if type="motion_picture webpage software" match="any">
+        <choose>
+          <if variable="medium">
+            <text variable="medium" prefix="[" suffix="]"/>
+          </if>
+        </choose>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- EDITION -->
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group>
+          <number variable="edition" form="ordinal"/>
+          <text value=" edition"/>
+        </group>
+      </if>
+      <else-if variable="edition">
+        <text variable="edition"/>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- TRANSLATOR: "Translated by X" -->
+  <macro name="translator">
+    <names variable="translator">
+      <label form="verb" text-case="capitalize-first" suffix=" "/>
+      <name and="text" delimiter=", " delimiter-precedes-last="never"/>
+    </names>
+  </macro>
+
+  <!-- PUBLISHER: Place: Publisher -->
+  <!-- Suppressed for chapters/encyclopedia/conference-in-proceedings: those get place+publisher inside the container macro -->
+  <macro name="publisher">
+    <choose>
+      <!-- Journals/newspapers handle their own container info -->
+      <if type="article article-journal article-magazine article-newspaper" match="any"/>
+      <!-- Chapters etc: place+publisher rendered inside container macro, not here -->
+      <else-if type="chapter entry-encyclopedia paper-conference" match="any"/>
+      <!-- E-books: no place of publication per Laurea guidelines -->
+      <else-if type="book" variable="medium" match="all">
+        <text variable="publisher"/>
+      </else-if>
+      <else>
+        <group delimiter=": ">
+          <text variable="publisher-place"/>
+          <text variable="publisher"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- CONTAINER: journal/newspaper/chapter info -->
+  <macro name="container">
+    <choose>
+      <!-- Journal articles: journal name in title case per Laurea guidelines -->
+      <if type="article-journal article article-magazine" match="any">
+        <group>
+          <text variable="container-title" text-case="title" suffix=", "/>
+          <text variable="volume"/>
+          <text variable="issue" prefix="(" suffix=")"/>
+          <text variable="page" prefix=", "/>
+        </group>
+      </if>
+      <!-- Newspaper -->
+      <else-if type="article-newspaper">
+        <group>
+          <text variable="container-title" text-case="title" suffix=", "/>
+          <text macro="issued-full" suffix=", "/>
+          <text variable="page"/>
+        </group>
+      </else-if>
+      <!-- Chapter in edited book / encyclopedia entry / conference paper in proceedings -->
+      <!-- place+publisher appear here (after book title), not in the publisher macro -->
+      <else-if type="chapter entry-encyclopedia paper-conference" match="any">
+        <group>
+          <text value="In: "/>
+          <text macro="editor-in-container" suffix=" "/>
+          <text variable="container-title" text-case="sentence" suffix=". "/>
+          <text macro="edition" suffix=". "/>
+          <text variable="publisher-place" suffix=": "/>
+          <text variable="publisher" suffix=", "/>
+          <text variable="page"/>
+        </group>
+      </else-if>
+      <!-- Legislation -->
+      <else-if type="legislation">
+        <text variable="container-title" suffix=". "/>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- CONFERENCE paper not published: "Paper presented at..." -->
+  <macro name="event">
+    <choose>
+      <if type="speech">
+        <group delimiter=". ">
+          <group delimiter=" ">
+            <text value="Paper presented at the"/>
+            <text variable="event"/>
+          </group>
+          <group delimiter=", ">
+            <text variable="event-place"/>
+            <date variable="issued" form="text"/>
+          </group>
+        </group>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- SOURCE (for web posts, etc.) -->
+  <macro name="source">
+    <choose>
+      <if type="post post-weblog" match="any">
+        <text variable="container-title"/>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- WEBSITE NAME: outputs the site name for webpage items -->
+  <!-- In Zotero, enter the website name in the "Website Title" field -->
+  <macro name="website-name">
+    <choose>
+      <if type="webpage">
+        <text variable="container-title"/>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- BLOG POST date label: "Blog post, Day Month" -->
+  <macro name="blog-date">
+    <choose>
+      <if type="post-weblog">
+        <group delimiter=", ">
+          <text value="Blog post"/>
+          <date variable="issued">
+            <date-part name="day" suffix=" "/>
+            <date-part name="month" form="long"/>
+          </date>
+        </group>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- LOCATOR for in-text citations -->
+  <macro name="locator">
+    <choose>
+      <if type="legislation">
+        <group prefix=" ">
+          <label variable="locator"/>
+          <text variable="locator" prefix=" "/>
+        </group>
+      </if>
+      <else-if locator="page">
+        <text variable="locator" prefix=", "/>
+      </else-if>
+      <else>
+        <group prefix=", ">
+          <label variable="locator" form="short"/>
+          <text variable="locator" prefix=" "/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- NOTE field -->
+  <macro name="note">
+    <text variable="note"/>
+  </macro>
+
+  <!-- DATABASE/ARCHIVE: "Available at [database name]" for restricted journal access -->
+  <!-- In Zotero, enter the database name in the "Library Catalog" field -->
+  <macro name="archive">
+    <choose>
+      <if type="article-journal article article-magazine" match="any">
+        <choose>
+          <if variable="archive" match="any">
+            <group delimiter=" ">
+              <text value="Available at"/>
+              <text variable="archive"/>
+            </group>
+          </if>
+        </choose>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- ORIGINAL DATE: outputs "Originally published YEAR." -->
+  <macro name="original-date">
+    <choose>
+      <if variable="original-date">
+        <group suffix=".">
+          <text value="Originally published "/>
+          <date variable="original-date" date-parts="year" form="text"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- ==================== CITATION ==================== -->
+  <!--
+    Laurea rules:
+    - Up to 5 authors: list all on first citation; from 2nd mention use et al.
+    - 6+ authors: et al. from first citation
+    - et-al-min="6" means 6+ triggers et al. on first use
+    - et-al-subsequent-min="2" means 2+ triggers et al. on subsequent use
+  -->
+  <citation et-al-min="6" et-al-use-first="1"
+            et-al-subsequent-min="2" et-al-subsequent-use-first="1"
+            disambiguate-add-year-suffix="true">
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <choose>
+        <if type="legislation">
+          <!-- Legislation in-text: (Title number) e.g. (Universities of Applied Sciences Act 932/2014) -->
+          <group delimiter=" ">
+            <text macro="author-citation"/>
+            <choose>
+              <if variable="number">
+                <text variable="number"/>
+              </if>
+              <else-if variable="section">
+                <text variable="section"/>
+              </else-if>
+            </choose>
+          </group>
+          <text macro="locator"/>
+        </if>
+        <else>
+          <group delimiter=" ">
+            <text macro="author-citation"/>
+            <text macro="issued"/>
+          </group>
+          <text macro="locator"/>
+        </else>
+      </choose>
+    </layout>
+  </citation>
+
+  <!-- ==================== BIBLIOGRAPHY ==================== -->
+  <bibliography>
+    <sort>
+      <key macro="author-bibliography"/>
+      <key macro="issued"/>
+    </sort>
+    <layout>
+      <choose>
+
+        <!-- LEGISLATION: Title (number). No year in bibliography. -->
+        <!-- Zotero statute: Name of Act -> title, Code Number -> number, Code -> container-title -->
+        <!-- EU directive/regulation: full title -> title, remainder -> note (Extra field) -->
+        <if type="legislation">
+          <group suffix=".">
+            <text macro="title"/>
+            <!-- number covers Code Number field; section covers Section field as fallback -->
+            <choose>
+              <if variable="number">
+                <text variable="number" prefix=" (" suffix=")"/>
+              </if>
+              <else-if variable="section">
+                <text variable="section" prefix=" (" suffix=")"/>
+              </else-if>
+            </choose>
+            <!-- note: appended directly with no separator (for EU directive remainder text) -->
+            <text variable="note" prefix=" "/>
+          </group>
+          <text macro="container"/>
+          <text macro="access" prefix=" "/>
+        </if>
+
+        <!-- NEWSPAPER ARTICLE: author. year. title. Newspaper, Day Month, page. [Accessed date. URL] -->
+        <else-if type="article-newspaper">
+          <text macro="author-bibliography" suffix=". "/>
+          <text macro="issued" suffix=". "/>
+          <group delimiter=". " suffix=".">
+            <text macro="title"/>
+            <text macro="container"/>
+          </group>
+          <text macro="access" prefix=" "/>
+        </else-if>
+
+        <!-- BLOG POST: special date label -->
+        <else-if type="post-weblog">
+          <text macro="author-bibliography" suffix=". "/>
+          <text macro="issued" suffix=". "/>
+          <group delimiter=". " suffix=".">
+            <text macro="title"/>
+            <text macro="blog-date"/>
+            <text macro="source"/>
+          </group>
+          <text macro="access" prefix=" "/>
+        </else-if>
+
+        <!-- CONFERENCE PAPER / PRESENTATION (speech type) -->
+        <!-- Type field in Zotero (e.g. "lecture", "conference paper") -> CSL genre variable -->
+        <else-if type="speech">
+          <text macro="author-bibliography" suffix=". "/>
+          <text macro="issued" suffix=". "/>
+          <group delimiter=". " suffix=".">
+            <text macro="title"/>
+            <choose>
+              <if variable="genre">
+                <text variable="genre" prefix="[" suffix="]"/>
+              </if>
+            </choose>
+            <text macro="event"/>
+          </group>
+          <text macro="access" prefix=" "/>
+        </else-if>
+
+        <!-- BROADCAST (TV, radio, podcast) -->
+        <!-- Key word hierarchy: Program Title (container-title) -> Title -> Network (publisher) -->
+        <else-if type="broadcast">
+          <choose>
+            <if variable="container-title">
+              <!-- Program title present: Program title. Episode title. Year. [medium]. Network. Day Month. -->
+              <text variable="container-title" text-case="sentence" suffix=". "/>
+              <text variable="title" text-case="sentence" suffix=". "/>
+              <text macro="issued" suffix=". "/>
+              <group delimiter=". " suffix=".">
+                <text macro="medium-label"/>
+                <text variable="publisher"/>
+                <text macro="issued-full"/>
+              </group>
+            </if>
+            <else-if variable="title">
+              <!-- No program title, but episode title present: Title. Year. [medium]. Network. Day Month. -->
+              <text variable="title" text-case="sentence" suffix=". "/>
+              <text macro="issued" suffix=". "/>
+              <group delimiter=". " suffix=".">
+                <text macro="medium-label"/>
+                <text variable="publisher"/>
+                <text macro="issued-full"/>
+              </group>
+            </else-if>
+            <else>
+              <!-- Only network known: Network. Year. [medium]. Day Month. -->
+              <text variable="publisher" suffix=". "/>
+              <text macro="issued" suffix=". "/>
+              <group delimiter=". " suffix=".">
+                <text macro="medium-label"/>
+                <text macro="issued-full"/>
+              </group>
+            </else>
+          </choose>
+          <text macro="access" prefix=" "/>
+        </else-if>
+
+        <!-- MOTION PICTURE (film, DVD, online video) -->
+        <!-- DVD/film: title is key word; distributor appears at end -->
+        <!-- Online video: uploader/channel in Author field is key word -->
+        <!-- "Directed by" only appears if Director field is filled in Zotero -->
+        <else-if type="motion_picture">
+          <choose>
+            <if variable="author">
+              <!-- Online video with uploader as author -->
+              <text macro="author-bibliography" suffix=". "/>
+              <text macro="issued" suffix=". "/>
+              <group delimiter=". " suffix=".">
+                <text macro="title"/>
+                <text macro="medium-label"/>
+                <choose>
+                  <if variable="director">
+                    <group delimiter=" ">
+                      <text value="Directed by"/>
+                      <names variable="director">
+                        <name and="text" delimiter=", " delimiter-precedes-last="never"/>
+                      </names>
+                    </group>
+                  </if>
+                </choose>
+              </group>
+              <text macro="access" prefix=" "/>
+            </if>
+            <else>
+              <!-- DVD/film: title first, distributor at end -->
+              <text macro="title" suffix=". "/>
+              <text macro="issued" suffix=". "/>
+              <group delimiter=". " suffix=".">
+                <text macro="medium-label"/>
+                <choose>
+                  <if variable="director">
+                    <group delimiter=" ">
+                      <text value="Directed by"/>
+                      <names variable="director">
+                        <name and="text" delimiter=", " delimiter-precedes-last="never"/>
+                      </names>
+                    </group>
+                  </if>
+                </choose>
+                <group delimiter=": ">
+                  <text variable="publisher-place"/>
+                  <text variable="publisher"/>
+                </group>
+              </group>
+              <text macro="access" prefix=" "/>
+            </else>
+          </choose>
+        </else-if>
+
+        <!-- THESIS -->
+        <else-if type="thesis">
+          <text macro="author-bibliography" suffix=". "/>
+          <text macro="issued" suffix=". "/>
+          <group delimiter=". " suffix=".">
+            <text macro="title"/>
+            <group delimiter=". ">
+              <text variable="genre"/>
+              <text variable="keyword"/>
+              <text variable="publisher"/>
+            </group>
+          </group>
+          <text macro="access" prefix=" "/>
+        </else-if>
+
+        <!-- WIKIPEDIA / encyclopedia entry with no editor: simple webpage-style format -->
+        <else-if type="entry-encyclopedia">
+          <choose>
+            <if variable="editor" match="none">
+              <text macro="author-bibliography" suffix=". "/>
+              <text macro="issued" suffix=". "/>
+              <group delimiter=". " suffix=".">
+                <text macro="title"/>
+                <text variable="container-title"/>
+              </group>
+              <text macro="access" prefix=" "/>
+            </if>
+            <else>
+              <!-- Regular encyclopedia with editor: use chapter-style format -->
+              <text macro="author-bibliography" suffix=". "/>
+              <text macro="issued" suffix=". "/>
+              <group delimiter=". " suffix=".">
+                <text macro="title"/>
+                <text macro="container"/>
+              </group>
+              <text macro="access" prefix=" "/>
+            </else>
+          </choose>
+        </else-if>
+
+        <!-- MAP: Cartographer/publisher. Year. Title. Scale. Place: Publisher. [access] -->
+        <!-- In Zotero: Scale field -> CSL scale variable -->
+        <else-if type="map">
+          <text macro="author-bibliography" suffix=". "/>
+          <text macro="issued" suffix=". "/>
+          <group delimiter=". " suffix=".">
+            <text macro="title"/>
+            <text variable="scale"/>
+            <group delimiter=": ">
+              <text variable="publisher-place"/>
+              <text variable="publisher"/>
+            </group>
+          </group>
+          <text macro="access" prefix=" "/>
+        </else-if>
+
+        <!-- SONG / PODCAST -->
+        <!-- Key word hierarchy: Series Title -> episode title -> publisher -->
+        <!-- In Zotero podcast: Series Title -> container-title; Medium -> medium -->
+        <else-if type="song">
+          <choose>
+            <!-- Has series title in container-title (Zotero podcast mapping) -->
+            <if variable="container-title">
+              <text variable="container-title" text-case="sentence" suffix=". "/>
+              <text variable="title" text-case="sentence" suffix=". "/>
+              <text macro="issued" suffix=". "/>
+              <group delimiter=". " suffix=".">
+                <text macro="medium-label"/>
+                <text variable="publisher"/>
+                <text macro="issued-full"/>
+              </group>
+            </if>
+            <!-- Has series title in collection-title -->
+            <else-if variable="collection-title">
+              <text variable="collection-title" text-case="sentence" suffix=". "/>
+              <text variable="title" text-case="sentence" suffix=". "/>
+              <text macro="issued" suffix=". "/>
+              <group delimiter=". " suffix=".">
+                <text macro="medium-label"/>
+                <text variable="publisher"/>
+                <text macro="issued-full"/>
+              </group>
+            </else-if>
+            <!-- No series title: standard author/title format -->
+            <else>
+              <text macro="author-bibliography" suffix=". "/>
+              <text macro="issued" suffix=". "/>
+              <group delimiter=". " suffix=".">
+                <text macro="title"/>
+                <text macro="medium-label"/>
+                <text variable="publisher"/>
+                <text macro="issued-full"/>
+              </group>
+            </else>
+          </choose>
+          <text macro="access" prefix=" "/>
+        </else-if>
+
+        <!-- DEFAULT: books, chapters, journal articles, web pages, etc. -->
+        <else>
+          <text macro="author-bibliography" suffix=". "/>
+          <text macro="issued" suffix=". "/>
+          <group delimiter=". " suffix=".">
+            <text macro="title"/>
+            <text macro="medium-label"/>
+            <text macro="website-name"/>
+            <text macro="edition"/>
+            <text macro="translator"/>
+            <text macro="publisher"/>
+            <text macro="container"/>
+            <text macro="source"/>
+            <text macro="note"/>
+            <text macro="archive"/>
+            <text macro="original-date"/>
+          </group>
+          <text macro="access" prefix=" "/>
+        </else>
+
+      </choose>
+    </layout>
+  </bibliography>
+</style>

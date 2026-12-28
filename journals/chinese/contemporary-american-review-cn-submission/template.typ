@@ -82,7 +82,37 @@
   })
   set math.equation(numbering:"(1)",number-align:end)
   if exists(slot("body")){slot("body")}
-  if exists(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
+  let render-appendix(doc) = {
+    counter(heading).update(0)
+    set heading(supplement: [附录], numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      content
+    }
+    if cuts.len() == 0 {
+      heading(numbering: none)[附录 A]
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        nodes.at(start)
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
+  }
+  if exists(slot("appendix")){ render-appendix(slot("appendix")) }
   if not meta.is_blind and exists(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}
   if exists(slot("bib_manual")){band([补充参考文献],font:zh-strong,keep:true);slot("bib_manual")}
   if exists(val("title_en")) or exists(slot("abstract-en")) or meta.keywords_en_list.len()>0 or english-authors.len() > 0{

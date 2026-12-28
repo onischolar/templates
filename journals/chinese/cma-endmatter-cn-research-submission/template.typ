@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default, render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let oni-export-notice(en, zh, tw) = {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    text(style:"italic",if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let m(k)=meta.at(k,default:"")
@@ -46,11 +51,13 @@
       let c=s("abstract-"+(if en{"en"}else{"zh"})+"-"+k)
       if c!=[]{[#strong(label)#h(.55em)#c]}
     }).filter(x=>x!=none)
+    if a.len()>0 and s(if en{"abstract-en"}else{"abstract"}) not in (none,[],[ ],"") {block(width:100%,oni-export-notice("The structured abstract is used; clear its component fields to use the unstructured abstract.","当前使用分项摘要；清空分项后可改用整段摘要。","目前使用分項摘要；清空分項後可改用整段摘要。"))}
     let data=if a.len()>0{a.join([　])}else{s(if en{"abstract-en"}else{"abstract"})}
     if data!=[]{
-      show figure:none
-      show table:none
-      show image:none
+      show figure.where(kind: image): _ => if en{[ (Figure omitted from abstract; move to the main text.) ]}else{[（摘要中的图未排入，请移至正文。）]}
+      show figure.where(kind: table): _ => if en{[ (Table omitted from abstract; move to the main text.) ]}else{[（摘要中的表未排入，请移至正文。）]}
+      show table: _ => if en{[ (Table omitted from abstract; move to the main text.) ]}else{[（摘要中的表未排入，请移至正文。）]}
+      show image: _ => if en{[ (Image omitted from abstract; move to the main text.) ]}else{[（摘要中的图片未排入，请移至正文。）]}
       plain([#strong(if en{[【Abstract】]}else{[【摘要】]}) #data],font:if en{latin-serif+zh-serif}else{cn})
     }
   }
@@ -106,6 +113,7 @@
   show table:set text(size:9pt,font:cn)
   show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   let mark=<cma-endmatter-start>
+  let body-start=<cma-body-start>
   let dest=<cma-endmatter-target>
   let moving(f)=f.kind in (table,image)
   let num(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
@@ -175,9 +183,10 @@
     for x in rows(if f.kind==table{"table_notes"}else{"figure_notes"},num(f)){plain(x.last(),fs:9pt,pitch:14.4pt)}
   }
   note([伦理审批：],"ethics",private:true)
+  [#metadata(none)#body-start]
   {
     // Queryable source figures retain their original order/labels; defer only pictures/tables.
-    show figure:f=>if moving(f){[]}else{f}
+    show figure:f=>if moving(f){pdf.artifact([#metadata(none)])}else{f}
     body
     if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
   }
@@ -200,14 +209,15 @@
   }
 
   {
-    show figure:f=>if moving(f){[]}else{f}
+    show figure:f=>if moving(f){pdf.artifact([#metadata(none)])}else{f}
     s("tables")
     s("figures")
   }
   [#metadata(none)#mark]
   context{
     let before=query(mark).first().location()
-    let deferred=query(selector(figure).before(before)).filter(moving)
+    let start=query(body-start).first().location()
+    let deferred=query(selector(figure).after(start).before(before)).filter(moving)
     if deferred.len()>0{
       v(12.9pt)
       for f in deferred{end-figure(f)}

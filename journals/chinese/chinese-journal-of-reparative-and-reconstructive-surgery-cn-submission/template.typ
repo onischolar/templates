@@ -25,11 +25,11 @@
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:(x:25mm,y:25mm),numbering:"1",number-align:bottom+center)
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
   let front(c,size:12pt,font:zh-serif,weight:"regular",style:"normal",where:left,sticky:false,above:5pt,below:5pt)=if has(c){
     block(width:100%,above:above,below:below,sticky:sticky,{
       set text(font:font,size:size,weight:weight,style:style,top-edge:size,bottom-edge:0pt)
-      set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:where==left)
+      set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:where==left)
       align(where,c)
     })
   }
@@ -55,11 +55,15 @@
   if orgs.len()>0{front([（#addresses()）],where:center,sticky:true)}
   if has(s("abstract")){front([#text(font:zh-strong)[摘　要：]#s("abstract")])}
   if meta.keywords_list.len()>0{front([#text(font:zh-strong)[关键词：]#meta.keywords_list.join("；")])}
-  if has(m("title_en")){front(m("title_en"),size:16pt,font:latin-serif,weight:"bold",where:center,sticky:true,above:8pt)}
-  if has(byline(en:true)){front(byline(en:true),font:latin-serif,where:center,sticky:true)}
-  if orgs.any(n=>enunit(n)!=none){front([（#addresses(en:true)）],font:latin-serif,style:"italic",where:center)}
-  if has(s("abstract-en")){front([#strong[Abstract：]#s("abstract-en")],font:latin-serif)}
-  if meta.keywords_en_list.len()>0{front([#strong[Key words：]#meta.keywords_en_list.join("; ")],font:latin-serif)}
+  let has-english-content = (has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0
+    or meta.authors.any(a => has(a.at("name_en", default: "")) or a.affiliation_list.any(u => has(u.at("name_en", default: "")))))
+  if has-english-content {
+    if has(m("title_en")){front(m("title_en"),size:16pt,font:latin-serif,weight:"bold",where:center,sticky:true,above:8pt)}
+    if has(byline(en:true)){front(byline(en:true),font:latin-serif,where:center,sticky:true)}
+    if orgs.any(n=>enunit(n)!=none){front([（#addresses(en:true)）],font:latin-serif,style:"italic",where:center)}
+    if has(s("abstract-en")){front([#strong[Abstract：]#s("abstract-en")],font:latin-serif)}
+    if meta.keywords_en_list.len()>0{front([#strong[Key words：]#meta.keywords_en_list.join("; ")],font:latin-serif)}
+  }
   let body = s("body")
   let heads = if body == none { () } else { body.fields().at("children", default: (body,)).filter(c => c.func() == heading) }
   let first = heads.at(0, default: none)
@@ -74,7 +78,7 @@
   })
   show heading:set text(font:zh-strong,size:12pt,weight:"bold")
   show heading.where(level:1):set text(size:14pt)
-  show heading:set par(first-line-indent:0pt,leading:6pt,justify:false)
+  show heading:set par(first-line-indent:0pt,leading:8.7pt,justify:false)
   show heading:set block(above:6pt,below:6pt,sticky:true)
   show heading.where(level:1):it=>if intro and it.body in ([引言],[前言],[绪论]){[]}else{it}
   set figure(numbering:"1",gap:5pt)
@@ -93,7 +97,49 @@
   show table.cell:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
   set math.equation(numbering:"(1)",supplement:[式])
   if has(body){body}
-  if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if has(s("appendix")){{
+      let ap-content=s("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
   if named and has(s("acknowledgements")){heading(numbering:none)[志谢];s("acknowledgements")}
   if has(m("aigc")){front([#strong[生成式人工智能使用说明　]#m("aigc")],size:12pt)}
   if named {

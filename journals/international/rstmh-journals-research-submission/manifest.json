@@ -1,0 +1,243 @@
+{
+  "id": "rstmh-journals-research-submission",
+  "name": {
+    "zh": "英国皇家热带医学与卫生学会期刊投稿稿",
+    "en": "Royal Society of Tropical Medicine and Hygiene Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于英国皇家热带医学与卫生学会两种研究期刊的投稿稿，支持独立图表、文本框和补充材料。",
+    "en": "Research submissions to the Royal Society of Tropical Medicine and Hygiene journals, with separate artwork, text boxes and supplementary files."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rstmh-journals-research-submission/citation.csl",
+  "reference": {
+    "label": "International Health Author Guidelines",
+    "url": "https://academic.oup.com/inthealth/pages/author-guidelines"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "选择投稿稿、完整核对稿或需单独提交的文件。",
+        "en": "Choose the manuscript, complete review copy, or separate submission file."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "tables",
+        "figures",
+        "text-boxes",
+        "supplement",
+        "graphical",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "单独补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "text-boxes": {
+          "zh": "独立文本框",
+          "en": "Separate text boxes"
+        },
+        "graphical": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Full mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系电话。",
+        "en": "Corresponding author telephone number."
+      },
+      "default": ""
+    },
+    "figure_alt_text": {
+      "type": "string",
+      "label": {
+        "zh": "图件替代文字",
+        "en": "Figure alt text"
+      },
+      "description": {
+        "zh": "旧版未绑定图的说明，仅在完整核对稿查看。新稿直接为每张图写替代文字。",
+        "en": "Legacy unassigned descriptions, shown in the complete review copy. Enter new alternative text directly for each figure."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助声明",
+        "en": "Funding statement"
+      },
+      "description": {
+        "zh": "填写相应声明，或确认此项不适用。",
+        "en": "Supply the corresponding statement or confirm the stated absence."
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "zh": "填写声明",
+          "en": "Provide statement"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "None"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "填写相应声明，或确认此项不适用。",
+        "en": "Supply the corresponding statement or confirm the stated absence."
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "zh": "填写声明",
+          "en": "Provide statement"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "None declared"
+        }
+      }
+    },
+    "ethical_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethical approval"
+      },
+      "description": {
+        "zh": "填写相应声明，或确认此项不适用。",
+        "en": "Supply the corresponding statement or confirm the stated absence."
+      },
+      "default": "provided",
+      "options": [
+        "provided",
+        "none"
+      ],
+      "optionLabels": {
+        "provided": {
+          "zh": "填写声明",
+          "en": "Provide statement"
+        },
+        "none": {
+          "zh": "无需审批",
+          "en": "Not required"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "accession-numbers",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "author-disclaimer",
+    "author-contributions",
+    "credit",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "text-boxes",
+    "graphical-abstract",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "ai-disclosure"
+    ]
+  },
+  "class": "article"
+}

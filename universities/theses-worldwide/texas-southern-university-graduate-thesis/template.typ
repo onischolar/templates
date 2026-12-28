@@ -39,7 +39,8 @@
   let front-slot(k,title,outlined:true) = if has(at(k)) {front-heading(title,at(k),outlined:outlined)}
   let cover-title = upper(meta.title)
   let folio(n) = context align.with(center)(counter(page).display(n))
-  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()})
+  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()},keywords:keys)
+  let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties. The abstract is available separately under Export part → Abstract.] }) }
   show: oni-academic-defaults
   set page(paper:"us-letter",margin:(left:1.5in,right:1in,top:1in,bottom:1in+23pt),header:none,footer:none)
   set text(font:latin-serif,size:sz,top-edge:sz,bottom-edge:0pt,lang:meta.lang_code)
@@ -55,6 +56,7 @@
     })
     set par(first-line-indent:0pt,leading:lead,spacing:lead)
     if has(abs) {abs}
+    keyword-note
     return
   }
   align(center,{
@@ -77,6 +79,8 @@
   if has(at("body")) or has(abs) or has(at("bibliography")) or has(at("appendix")) or has(at("symbols")) or has(at("vita")) or has(at("dedication")) or has(at("acknowledgements")) {
     pagebreak(weak:true)
     set page(numbering:"i",footer:folio("i"),footer-descent:9pt,header:none)
+    if has(abs){block(width:100%,above:6pt,below:6pt,[The abstract is exported separately. Select Abstract under Export part to prepare the required abstract copies.])}
+    keyword-note
     [Approved By]
     v(lead)
     let signers=(if has(get("advisor")) {[#get("advisor"), Chairperson, #doc Committee]} else {[]},..get("committee").split("\n").filter(has),if has(get("dean")) {[#get("dean"), Dean, Graduate School]} else {[]}).filter(has)
@@ -164,5 +168,5 @@
         render-bib(at("bibliography"),hanging-indent:.5in,leading:single,entry-spacing:lead)
       })
     }
-  }
+  } else {keyword-note}
 }

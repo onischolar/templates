@@ -7,9 +7,9 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let has(c)=c not in (none,"",[])
-  let named=not meta.is_blind and m("document_kind") in ("accepted","author-page")
+  let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
-  let attachment= m("document_kind")=="author-page" and not meta.is_blind
+  let attachment= m("document_kind")=="author-page"
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:26mm,numbering:"· 1 ·",number-align:bottom+center)
   set text(font:zh-serif,size:11.5pt,lang:"zh",top-edge:11.5pt,bottom-edge:0pt)
@@ -91,7 +91,45 @@
     show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
     set math.equation(numbering:"(1)",supplement:[式])
     s("body")
-    if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+    let render-appendix(doc) = context {
+      let saved-headings = counter(heading).get()
+      let saved-images = counter(figure.where(kind: image)).get().first()
+      let saved-tables = counter(figure.where(kind: table)).get().first()
+      let saved-equations = counter(math.equation).get().first()
+      counter(heading).update(0)
+      set heading(supplement: [附录], numbering: (..args) => {
+        let ns = args.pos()
+        if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+        else { numbering("A.1", ..ns) }
+      })
+      let nodes = doc.fields().at("children", default: (doc,))
+      let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+      let part(content, letter) = {
+        for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+        counter(math.equation).update(0)
+        let num(n) = letter + str(n)
+        show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+        set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+        content
+      }
+      if cuts.len() == 0 {
+        heading(numbering: none)[附录 A]
+        counter(heading).update((1,))
+        part(doc, "A")
+      } else {
+        for (i, start) in cuts.enumerate() {
+          let stop = cuts.at(i + 1, default: nodes.len())
+          nodes.at(start)
+          let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+          part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+        }
+      }
+      counter(figure.where(kind: image)).update(saved-images)
+      counter(figure.where(kind: table)).update(saved-tables)
+      counter(math.equation).update(saved-equations)
+      counter(heading).update(saved-headings)
+    }
+    if has(s("appendix")){ render-appendix(s("appendix")) }
     if has(s("figures")){s("figures")}
     if has(s("tables")){s("tables")}
     if has(s("notes")){s("notes")}

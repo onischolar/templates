@@ -2,10 +2,55 @@
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta: (:),slots: (:))={
+  let render-appendix(doc, appendix-label: "附录") = context {
+    let saved-headings = counter(heading).get()
+    let saved-images = counter(figure.where(kind: image)).get().first()
+    let saved-tables = counter(figure.where(kind: table)).get().first()
+    let saved-equations = counter(math.equation).get().first()
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { appendix-label + " " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: text(appendix-label))
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+    counter(figure.where(kind: image)).update(saved-images)
+    counter(figure.where(kind: table)).update(saved-tables)
+    counter(math.equation).update(saved-equations)
+    counter(heading).update(saved-headings)
+  }
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({[（续）];v(4pt)})},repeat-caption:true)
   show: oni-caption-en-above
   let m(k)=meta.at(k,default:"")
-  let s(k)=slots.at(k,default:none)
+  let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
+  let s(k)=if k=="abstract" and meta.lang_code!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:none)}else{slots.at(k,default:none)}
   let has(x)=x not in (none,"",[],[ ])
   let en=meta.lang_code=="en"
   let label(zh,en-text)=if en{en-text}else{zh}
@@ -40,6 +85,7 @@
     for (i,u) in units.enumerate(){row([#(i+1). #u],size:10.5pt,pos:center,above:0pt,below:2pt)}
   }
   if has(s("abstract")){row([#strong(label([摘要：],[Abstract:])) #s("abstract")],size:11pt,font:if en{latin-serif}else{zh-serif})}
+  if both-zh{row([另填的中文摘要仍保留在原稿，请合并至主摘要后提交。],font:zh-serif,size:10.5pt)}
   if meta.keywords_list.len()>0{row([#strong(label([关键词：],[Keywords:])) #meta.keywords_list.join(if en{"; "}else{"；"})],size:11pt,font:if en{latin-serif}else{zh-serif})}
   if not meta.is_blind and has(m("funding")){row([#label([基金项目：],[Funding:]) #m("funding")],size:10.5pt)}
   set heading(numbering:(..v)=>{let n=v.pos();if en{numbering("1.1",..n)}else{numbering(("一、","（一）","1.","（1）").at(calc.min(3,n.len()-1)),n.last())}})
@@ -66,7 +112,7 @@
   show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
   set math.equation(numbering:"(1)",supplement:label([式],[Equation]))
   s("body")
-  if has(s("appendix")){heading(numbering:none)[#label([附录],[Appendix])];s("appendix")}
+  if has(s("appendix")){render-appendix(s("appendix"), appendix-label: if en{"Appendix"}else{"附录"})}
   if has(s("figures")){s("figures")}
   if has(s("tables")){s("tables")}
   if not meta.is_blind and has(s("acknowledgements")){heading(numbering:none)[#label([致谢],[Acknowledgments])];s("acknowledgements")}

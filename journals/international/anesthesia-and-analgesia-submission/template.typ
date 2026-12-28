@@ -2,6 +2,15 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let review-anonymous = meta.is_blind
+  let slots = if review-anonymous {
+    let result = slots
+    for (original, safe) in (("data-availability", "data-availability-blind"), ("ethics", "ethics-blind"),) {
+      if original in result { let _ = result.remove(original) }
+      if safe in result { result.insert(original, result.at(safe)) }
+    }
+    result
+  } else { slots }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -64,6 +73,10 @@
   } else if mode == "supplement" {
     if meta.title != "" { block(below:12pt,text(size:14pt,weight:"bold",meta.title)) }
     part("appendix","Supplementary material")
+    if has("appendix") and has("bibliography") {
+      heading(numbering:none)[References]
+      render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
+    }
   } else {
   if not is-main or not false {
     {

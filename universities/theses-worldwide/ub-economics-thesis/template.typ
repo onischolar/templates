@@ -254,6 +254,7 @@
     show heading: set block(above: lead + pitch / 2, below: lead, sticky: true)
     s("body")
   }
+  if not master and has("sustainability"){block(width:100%,above:6pt,below:6pt,[El apartado de sostenibilidad se incluye en el formato de trabajo de máster. Si corresponde a otro grado, incorpore el contenido en el texto o el apéndice.])}
   if master and has("sustainability") {
     unnum([Objetivos de Desarrollo Sostenible y sostenibilidad],outlined:true)
     s("sustainability")

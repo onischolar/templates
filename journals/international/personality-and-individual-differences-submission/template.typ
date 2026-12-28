@@ -1,13 +1,20 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let local-notice(en,zh,tw)=block(width:100%,above:6pt,text(style:"italic",if meta.at("lang",default:"en-US") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.at("lang_code",default:"en")=="zh"{zh}else{en}))
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let g(k,d:"") = meta.at(k,default:d)
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
-  let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet")
+  let mode = g("document_part",d:"anonymous-complete")
+  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet","manuscript","anonymous-complete")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title=g("title")
   set document(title:title,author:authors.map(a=>a.name))
@@ -67,7 +74,6 @@
     section("Author contributions","author-contributions")
     section("Ethics statement","ethics")
     section("Data availability","data-availability")
-    section("AI use statement","ai-declaration")
     section("Author biographies","biography")
   }
   let refs() = {
@@ -79,7 +85,10 @@
     }
   }
   let flow(x) = {if has(x){x}}
-  let appendices() = {
+  let appendices() = context {
+    let saved-images = counter(figure.where(kind: image)).get().first()
+    let saved-tables = counter(figure.where(kind: table)).get().first()
+    let saved-equations = counter(math.equation).get().first()
     let material=s("appendix")
     if not has(material) {return}
     let pieces=if material.has("children"){material.children}else{(material,)}
@@ -97,11 +106,14 @@
         set figure(numbering:n=>numbering("A.1",i+1,n))
         set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
         set heading(supplement:[Appendix],numbering:(..nums)=>if nums.pos().len()==1{letter}else{letter+"."+nums.pos().slice(1).map(str).join(".")})
-        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if has(h.body){[. #h.body]}]))
-        if cuts.len()==0 {heading(level:1,[])}
+        show heading.where(level:1): h=>block(width:100%,above:24pt,below:15.6pt,sticky:true,strong([Appendix #letter#if has(h.body) and h.body!=[Appendix]{[. #h.body]}]))
+        if cuts.len()==0 {heading(level:1,[Appendix])}
         pieces.slice(start,end).join()
       }
     }
+    counter(figure.where(kind: image)).update(saved-images)
+    counter(figure.where(kind: table)).update(saved-tables)
+    counter(math.equation).update(saved-equations)
   }
 
   let mark(it) = context {
@@ -109,9 +121,9 @@
     block(width:100%,above:12pt,below:12pt,align(center,[Insert #it.supplement #numbering(it.numbering,n) here]))
   }
   if mode=="title" {first-title();if named{ident();private()}}
-  else if mode=="supplement" {first-title(t:[Supplementary material]);first-title();flow(s("supplement"))}
+  else if mode=="supplement" {first-title(t:[Supplementary material]);first-title();flow(s("supplement"));if available("supplement"){refs()}}
   else if mode=="abstract" {first-title();abstract()}
-  else if mode=="appendix" {appendices()}
+  else if mode=="appendix" {appendices();if available("appendix"){refs()}}
   else if mode=="figures" {first-title(t:[Figures]);flow(s("figures"))}
   else if mode=="tables" {first-title(t:[Tables]);flow(s("tables"))}
   else if mode=="figure-captions" {first-title(t:[Figure legends]);flow(s("figure-captions"))}
@@ -138,8 +150,28 @@
       flow(s("body"))
     }
     if named{private()}
+    section("Declaration of generative AI and AI-assisted technologies in the manuscript preparation process","ai-declaration")
     refs()
     if mode in ("review-copy","anonymous-complete"){appendices()}
-    if mode=="review-copy"{section("Supplementary material","supplement");section("Additional figures","figures");section("Additional tables","tables");section("Figure captions","figure-captions")}
+    if mode in ("review-copy","anonymous-complete"){
+      section("Supplementary material","supplement")
+      section("Additional figures","figures")
+      section("Additional tables","tables")
+      section("Figure captions","figure-captions")
+      section("Highlights","highlights")
+      section("Graphical abstract","graphical-abstract")
+    } else if mode == "manuscript" {
+      if slots.at("supplement", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+    }
+      if slots.at("figures", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Additional figures: Submit this separately. Select “Separate figures” under Export file to create it.", "附加图需另交。请在“导出文件”中选择“独立图件”生成文件。", "附加圖須另行提交。請在「匯出檔案」中選擇「獨立圖件」產生檔案。")))
+    }
+      if slots.at("tables", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Additional tables: Submit this separately. Select “Separate tables” under Export file to create it.", "附加表需另交。请在“导出文件”中选择“独立表件”生成文件。", "附加表須另行提交。請在「匯出檔案」中選擇「獨立表件」產生檔案。")))
+    }
+    }
   }
+  if mode=="manuscript" and available("highlights") {local-notice("Highlights: Select “Highlights” to export the separate file.","研究亮点：请选择“研究亮点”导出独立文件。","研究亮點：請選擇「研究亮點」匯出獨立檔案。")}
+  if mode=="manuscript" and available("graphical-abstract") {local-notice("Graphical abstract: Select “Graphical abstract” to export the separate file.","图形摘要：请选择“图形摘要”导出独立文件。","圖形摘要：請選擇「圖形摘要」匯出獨立檔案。")}
 }

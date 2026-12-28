@@ -2,7 +2,23 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
+  let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=number-text(title)).dedup()
+  let alt-line(values)=block(width:100%,above:4pt,align(left,[*Alt text:* #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
+  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+    oni-figure-layout((..p,note:none,footnotes:none))
+    alt-line(meaningful-alt(p.body,p.title))
+    if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+    p.footnotes
+  }
+  show: oni-figures.with(layout:alt-layout)
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
@@ -116,6 +132,14 @@
       }
     }
   }
+  let print-references(fresh: false, header: true, supplement: false) = {
+    if has("bibliography") or has("bib_manual") {
+      if fresh { pagebreak(weak: true) }
+      if header { heading(numbering: none)[References] }
+      if has("bibliography") { render-bib(slot("bibliography"), size: if supplement {11pt}else{12pt}, leading: if supplement {7pt}else{15.6pt}, entry-spacing: if supplement {9pt}else{16.6pt}) }
+      else { slot("bib_manual") }
+    }
+  }
   let print-supplement() = {
     part("supplementary-methods", "Supplementary Methods", fresh: true)
     part("supplementary-results", "Supplementary Results", fresh: true)
@@ -152,9 +176,17 @@
       }
       field("correspondence_address", [Address:])
     }
-    if ("supplementary-methods","supplementary-results","appendix","supplementary-figures-tables","supplementary-references").any(has) {
+    if ("supplementary-methods","supplementary-results","appendix","supplementary-figures-tables","supplementary-references","body","bibliography","bib_manual").any(has) {
       outline(title: [Supplementary Materials - Index], depth: 1)
-      print-supplement()
+      if ("supplementary-methods","supplementary-results","appendix","supplementary-figures-tables").any(has) {
+        print-supplement()
+      } else {
+        if has("body") { slot("body"); parbreak() }
+        part("tables", "Tables")
+        part("figures", "Figures")
+        part("supplementary-references", "References", fresh: true)
+      }
+      print-references(fresh: not has("supplementary-references"), header: not has("supplementary-references"), supplement: true)
     }
   } else if mode == "title-page" {
     print-title()
@@ -167,13 +199,26 @@
     part("results", "Results")
     if has("body") { slot("body"); parbreak() }
     part("discussion", "Discussion")
-    if has("bibliography") {
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
-    }
+    print-references(fresh: false)
     part("tables", "Tables", fresh: false)
     part("figure-legends", "Figure legends", fresh: false)
     part("figures", if is-main and false { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: false)
-    if not is-main { print-supplement() }
+    if not is-main { print-supplement() } else {
+      if slots.at("supplementary-methods", default: none) not in (none, [], [ ], "") {
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary Methods: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充方法需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充方法須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+      }
+      if slots.at("supplementary-results", default: none) not in (none, [], [ ], "") {
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary Results: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充结果需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充結果須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+      }
+      if slots.at("supplementary-figures-tables", default: none) not in (none, [], [ ], "") {
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary Figures and Tables: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充图表需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充圖表須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+      }
+      if slots.at("supplementary-references", default: none) not in (none, [], [ ], "") {
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary references: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充参考文献需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充參考文獻須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+      }
+      if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+      }
+    }
   }
 }

@@ -61,7 +61,7 @@
   show heading:set par(first-line-indent:0pt,leading:7pt,justify:false)
   show heading:set block(above:7pt,below:7pt,sticky:true)
   show heading:h=>if h.level==1{align(center,h)}else{align(left,h)}
-  show cite:it=>super(it)
+
   set figure(numbering:"1",gap:5pt)
   set figure.caption(separator:h(.5em))
   show figure.caption:set text(size:10.5pt)

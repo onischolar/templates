@@ -12,7 +12,13 @@
   let dept=get("department")
   let lead=15.6pt
   let single=2.6pt
-  let full=has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+    or has(at("abbreviations"))
+    or has(at("acronyms"))
+    or has(at("symbols"))
+    or (not meta.is_blind and (has(at("dedication")) or has(at("acknowledgements")) or has(at("epigraph"))))
+  )
   let folio(fmt)=context align(center,counter(page).display(fmt))
   let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}
   let is-top(c)=c.func()==heading and {let l=c.fields().at("level",default:auto);if l==auto{c.fields().at("depth",default:1)==1}else{l==1}}

@@ -1,0 +1,150 @@
+{
+  "id": "revista-ciencia-agronomica-submission",
+  "name": {
+    "zh": "《农艺科学杂志》投稿稿",
+    "en": "Revista Ciência Agronômica Manuscript"
+  },
+  "description": {
+    "zh": "《农艺科学杂志》研究论文投稿稿，双语摘要、ABNT 引文和连续行号。",
+    "en": "Research manuscripts with bilingual abstract, ABNT references and continuous line numbers."
+  },
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "Revista Ciência Agronômica — Instructions for authors",
+    "url": "https://www.scielo.br/journal/rca/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-ciencia-agronomica-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Portuguese translation of the manuscript title."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Portuguese keywords, separated by commas."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation of the manuscript title."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords, separated by commas."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Main manuscript, submission declarations or supplemental material.",
+      "options": [
+        "main",
+        "declarations",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "declarations": {
+          "zh": "投稿声明",
+          "en": "Declarations"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Continuous line numbers are required for submission.",
+      "options": [
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "on": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "off": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      },
+      "default": "on",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "data-availability",
+    "anonymous-data-availability",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ai-use",
+    "supplementary",
+    "abstract-en",
+    "abstract-pt",
+    "author-note",
+    "ethics",
+    "originality",
+    "permissions"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "author-note",
+      "author-bio",
+      "ethics",
+      "clinical-trial-registration",
+      "originality",
+      "permissions"
+    ]
+  },
+  "class": "article"
+}

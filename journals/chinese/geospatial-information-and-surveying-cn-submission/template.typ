@@ -127,7 +127,43 @@
       set text(font:latin-serif.slice(0,2)+zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
       ({render-bib((slots.at("bib_manual", default: none)), leading:6.6pt, entry-spacing:6.6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:6.6pt,entry-spacing:6.6pt)}})
     }
-    if "appendix" in slots {kv([附录：],slots.appendix,sz:10.5pt)}
+    let render-appendix(doc, lab: "附录", formula-label: [式], flow: x => x, heading-style: none) = {
+      counter(heading).update(0)
+      set heading(supplement: lab, numbering: (..args) => {
+        let ns = args.pos()
+        if ns.len() == 1 { lab + " " + numbering("A", ns.first()) }
+        else { numbering("A.1", ..ns) }
+      })
+      show heading.where(level: 1): h => if heading-style == none { h } else { context {
+        let n = if h.numbering == none { [] } else { numbering(h.numbering, ..counter(heading).at(h.location())) }
+        heading-style(if n == [] { h.body } else { [#n #h.body] })
+      }}
+      let nodes = doc.fields().at("children", default: (doc,))
+      let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+      let part(content, letter) = {
+        for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+        counter(math.equation).update(0)
+        let num(n) = letter + str(n)
+        show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+        show math.equation.where(block: true): set math.equation(numbering: n => "(" + num(n) + ")", supplement: formula-label)
+        flow(content)
+      }
+      if cuts.len() == 0 {
+        heading(numbering: none)[#lab A]
+        counter(heading).update((1,))
+        part(doc, "A")
+      } else {
+        for (i, start) in cuts.enumerate() {
+          let stop = cuts.at(i + 1, default: nodes.len())
+          nodes.at(start)
+          let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+          part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+        }
+      }
+    }
+    if "appendix" in slots {
+      render-appendix(slots.appendix)
+    }
     if named {
       kv([收稿日期：],val("received_date"))
       kv([第一作者：],val("first_author_bio"))

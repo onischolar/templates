@@ -6,9 +6,10 @@
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({if en{[(Continued)]}else{[（續）]};v(4pt)})},repeat-caption:true,table-align:left)
   show: oni-figures
   let m(k)=meta.at(k,default:"")
-  let s(k)=slots.at(k,default:none)
+  let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
+  let s(k)=if k=="abstract" and meta.lang_code!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:none)}else{slots.at(k,default:none)}
   let has(x)=x not in (none,"",[])
-  let named=m("document_kind")=="accepted" and not meta.is_blind
+  let named = not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let face=if en{latin-serif}else{zh-serif}
   let type-names=(
@@ -52,6 +53,7 @@
     pagebreak(weak:true)
     row(if en{[Abstract]}else{[摘要]},weight:"bold",pos:center,sticky:true)
     if has(s("abstract")){row(s("abstract"),indent:if en{0pt}else{2em})}
+    if both-zh{row([另填的中文摘要仍保留於原稿，請合併至主摘要後提交。])}
     if meta.keywords_list.len()>0{row([#strong(if en{[Keywords: ]}else{[關鍵詞：]})#meta.keywords_list.join(if en{", "}else{"、"})])}
   }
   let fmt(..v)={
@@ -116,10 +118,43 @@
     if east.len()>0{oni-bib-default(mode:"hanging",entries:sorted-es(east),hanging-indent:2em,leading:6pt,entry-spacing:6pt)}
     if west.len()>0{oni-bib-default(mode:"hanging",entries:west,hanging-indent:2em,leading:6pt,entry-spacing:6pt)}
   }
+  let render-appendix(doc, lab: "附录", formula-label: [式], flow: x => x, heading-style: none) = {
+    counter(heading).update(0)
+    set heading(supplement: lab, numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { lab + " " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    show heading.where(level: 1): h => if heading-style == none { h } else { context {
+      let n = if h.numbering == none { [] } else { numbering(h.numbering, ..counter(heading).at(h.location())) }
+      heading-style(if n == [] { h.body } else { [#n #h.body] })
+    }}
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      show math.equation.where(block: true): set math.equation(numbering: n => "(" + num(n) + ")", supplement: formula-label)
+      flow(content)
+    }
+    if cuts.len() == 0 {
+      heading(numbering: none)[#lab A]
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        nodes.at(start)
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
+  }
   if has(s("appendix")){
     pagebreak(weak:true)
-    heading(numbering:none)[#if en{[Appendix]}else{[附錄]}]
-    if en{oni-run-in-headings(s("appendix"),levels:(4,5))}else{s("appendix")}
+    render-appendix(s("appendix"),lab:if en{"Appendix"}else{"附錄"},formula-label:if en{[Equation]}else{[式]},flow:x=>if en{oni-run-in-headings(x,levels:(4,5))}else{x})
   }
   let secondary-title=if en{m("title_zh")}else{m("title_en")}
   let second=if en{s("abstract-zh")}else{s("abstract-en")}

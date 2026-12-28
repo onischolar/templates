@@ -1,0 +1,171 @@
+{
+  "id": "villanova-university-liberal-arts-and-sciences-graduate-thesis",
+  "name": {
+    "zh": "维拉诺瓦大学文理学院硕博学位论文",
+    "en": "Villanova University College of Liberal Arts and Sciences Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于维拉诺瓦大学文理学院硕士论文与博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations in the College of Liberal Arts and Sciences at Villanova University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis and Dissertation Guidelines (2023)",
+    "url": "https://www.villanova.edu/dam/villanova/artsci/gradstudies/documents/ThesisDissertationGuidelines2023.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Department or school name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Name of the bibliography section for your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "submission": {
+      "type": "string",
+      "label": {
+        "zh": "提交版本",
+        "en": "Submission version"
+      },
+      "description": "Electronic ProQuest submission or bound copy including the approval form.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "bound"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子提交",
+          "en": "Electronic submission"
+        },
+        "bound": {
+          "zh": "印刷装订",
+          "en": "Bound copy"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Program"
+      },
+      "description": "Discipline or field of study, e.g. History.",
+      "setup": false,
+      "default": ""
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Date submitted"
+      },
+      "description": "Date of submission for bound copy.",
+      "setup": false,
+      "default": ""
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Graduate Studies dean’s name.",
+      "setup": false,
+      "default": ""
+    },
+    "department_head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Department chair’s name.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ]
+}

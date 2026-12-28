@@ -1,0 +1,201 @@
+{
+  "id": "pukyong-national-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko",
+  "name": {
+    "zh": "韩国国立釜庆大学硕博学位论文",
+    "en": "Pukyong National University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于国立釜庆大学研究生院硕士、博士学位论文，兼容韩文、英文稿件和 A4 编辑、成品纸型。OniScholar 社区模板。",
+    "en": "For Pukyong National University graduate theses and dissertations in Korean or English. A community template by OniScholar."
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "학위청구논문 작성법(일대원)",
+    "url": "https://graduate.pknu.ac.kr/notice/view?id=3808"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "default": "Master",
+      "setup": true,
+      "options": [
+        "Master",
+        "Doctor"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Language"
+      },
+      "description": "Select the principal manuscript language.",
+      "default": "Korean",
+      "setup": true,
+      "options": [
+        "Korean",
+        "English"
+      ]
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸型",
+        "en": "Paper Size"
+      },
+      "description": "Final 190 × 260 mm or A4 editing.",
+      "default": "190 × 260 mm",
+      "setup": true,
+      "options": [
+        "190 × 260 mm",
+        "A4 editing"
+      ]
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "封面版本",
+        "en": "Edition"
+      },
+      "description": "Electronic manuscript or print binding cover.",
+      "default": "Electronic",
+      "setup": true,
+      "options": [
+        "Electronic",
+        "Print binding"
+      ]
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "e.g. 컴퓨터과학과.",
+      "default": "",
+      "setup": true
+    },
+    "degree_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation Month"
+      },
+      "description": "e.g. 2027년 2월.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Full name.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Chair first, then members, one degree and name per line.",
+      "default": "",
+      "setup": false
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean Title"
+      },
+      "description": "When the manuscript is in English.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English Title"
+      },
+      "description": "When the manuscript is in Korean.",
+      "default": "",
+      "setup": false
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位",
+        "en": "English Degree"
+      },
+      "description": "e.g. Master of Engineering.",
+      "default": "",
+      "setup": true
+    },
+    "degree_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文学位",
+        "en": "Korean Degree"
+      },
+      "description": "e.g. 이학박사.",
+      "default": "",
+      "setup": true
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading Numbering"
+      },
+      "description": "Roman chapter or decimal numbering, as selected by the discipline.",
+      "default": "I.1",
+      "setup": false,
+      "options": [
+        "I.1",
+        "Decimal"
+      ]
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Award Date"
+      },
+      "description": "e.g. 2027년 2월 25일.",
+      "default": "",
+      "setup": false
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Full name.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-ko",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

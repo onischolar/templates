@@ -235,4 +235,8 @@
       render-bib(src("bibliography"),size:size,leading:single,entry-spacing:leading,hanging-indent:36pt)
     }
   }
+
+  if (not has(alt-title)) and ("other-title-statement",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text("The translated title statement needs a title page in the other language. Enter Other-language title in the manuscript settings to review the second title page."))
+  }
 }

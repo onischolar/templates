@@ -78,17 +78,13 @@
   optional("List of Other Materials", "materials")
   front("Abstract", slots.at("abstract", default: []))
   optional("Abstract in English", "abstract-en")
-  if named {
+  if named and ("prior-degree" in slots or meta.at("no_prior_degree_use",default:false)) {
     front("Declaration", if "prior-degree" in slots { slots.at("prior-degree") }
       else if meta.at("no_prior_degree_use", default: false) [
         No portion of this work has been submitted in support of an application for another degree or qualification.
-      ] else [
-        Complete the declaration of any prior degree or qualification use before submission.
-      ])
+      ] else [])
   }
-  front("Copyright Statement", slots.at("copyright-statement", default: [
-    #link(paper)[Insert the four required paragraphs from section 8.1(g) before submitting.]
-  ]))
+  optional("Copyright Statement", "copyright-statement")
   optional("Lay Abstract", "lay-summary")
   if named {
     optional("Dedication", "dedication")
@@ -101,7 +97,7 @@
 
   pagebreak(weak: true)
   {
-    set par(leading: if meta.at("double_spacing", default: false) { 12pt } else { 6pt }, spacing: if meta.at("double_spacing", default: false) { 12pt } else { 9pt })
+    set par(leading: if meta.at("double_spacing", default: false) { 15.6pt } else { 8.7pt }, spacing: if meta.at("double_spacing", default: false) { 15.6pt } else { 9pt })
     set heading(numbering: "1.1")
     show heading.where(level: 1): x => { pagebreak(weak: true); x }
     slots.body

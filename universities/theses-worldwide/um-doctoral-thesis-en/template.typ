@@ -36,7 +36,7 @@
   set document(title: meta.title, author: names)
   set page(paper: "a4", margin: 25mm, numbering: none)
   set text(font: latin-serif + zh-serif, size: 12pt, top-edge: 1em, bottom-edge: 0pt, lang: "en")
-  set par(leading: 12pt, spacing: 12pt)
+  set par(leading: 15.6pt, spacing: 15.6pt)
   show quote.where(block: true): set par(leading: 0pt)
   show footnote.entry: set par(leading: 0pt)
   show table: set par(leading: 0pt)

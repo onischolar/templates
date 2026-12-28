@@ -157,6 +157,7 @@
       next()
     }
   }
+  if not maap and named and has(src("agreement")){block(width:100%,above:6pt,below:6pt,[Este acuerdo se incorpora al formato de Trabajo Fin de Máster. Seleccione Máster si corresponde.])}
   set page(numbering: "1", number-align: center + bottom, footer-descent: 28%)
   counter(page).update(1)
   set text(font: latin-serif, size: 12pt)
@@ -221,7 +222,7 @@
     next()
     heading(numbering:none,[Anexos])
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Anexo])
     src("appendix")
   }
 }

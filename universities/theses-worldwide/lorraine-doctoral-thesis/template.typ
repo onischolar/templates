@@ -138,7 +138,7 @@
   if slots.bibliography not in (none,[],[ ]){part([Références],render-bib(slots.bibliography,hanging-indent:1em))}
   if "appendix" in slots{
     part([Annexes],{
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [Annexe])
       counter(heading).update(0)
       s("appendix")
     })
@@ -148,13 +148,13 @@
       if "abstract" in slots{
         heading(level:2,numbering:none,outlined:false,[Résumé])
         s("abstract")
-        if meta.keywords.len()>0{[Mots clés : #meta.keywords]}
+        if meta.keywords.len()>0{parbreak();[Mots clés : #meta.keywords]}
       }
       if "abstract-en" in slots{
         heading(level:2,numbering:none,outlined:false,[Abstract])
         set text(lang:"en",region:"GB")
         s("abstract-en")
-        if g("keywords_en")!=""{[Keywords: #g("keywords_en")]}
+        if g("keywords_en")!=""{parbreak();[Keywords: #g("keywords_en")]}
       }
     })
   }

@@ -1,0 +1,100 @@
+{
+  "id": "european-review-of-agricultural-economics-submission",
+  "name": {
+    "zh": "欧洲农业经济评论期刊投稿稿",
+    "en": "European Review of Agricultural Economics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 European Review of Agricultural Economics 研究论文投稿，含首页署名与致谢脚注、匿名稿、图表无障碍文字。",
+    "en": "For European Review of Agricultural Economics research manuscripts, with first-page author notes, blinded review copy and figure accessibility descriptions."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "european-review-of-agricultural-economics",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "European Review of Agricultural Economics Information for Authors",
+    "url": "https://academic.oup.com/erae/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "supplement"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Submission manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        }
+      },
+      "description": "The software anonymous-review setting controls author identity. Include the research ethics statement in Methods.",
+      "setup": true
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL codes"
+      },
+      "description": "Economic literature classification, for example Q12; Q18."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Word count including tables and figures, maximum 8000."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "contact-details",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "conflicts",
+    "ai-declaration",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "anonymous-data-availability",
+    "anonymous-conflicts",
+    "anonymous-ai-declaration",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "contact-details",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "conflicts",
+      "ai-declaration"
+    ]
+  },
+  "class": "article"
+}

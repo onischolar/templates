@@ -114,4 +114,34 @@
     parbreak()
     put("key-entries", parent: 0)
   }
+  if (mode!="cv") and ("employment","education","awards","research-experience","other-cv",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "學術經歷欄目在學術簡歷附件中，請選擇“學術簡歷”匯出。" }
+      else if code=="zh" { "学术经历栏目在学术简历附件中，请选择“学术简历”导出。" }
+      else if code=="ja" { "The academic career fields are in the Curriculum vitae attachment. Select that attachment to export them." }
+      else if german { "Die Angaben zum wissenschaftlichen Werdegang gehören in den Lebenslauf. Wählen Sie den Anhang „Curriculum vitae“ für den Export." }
+      else { "The academic career fields are in the Curriculum vitae attachment. Select that attachment to export them." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (mode!="publications") and ("peer-reviewed","non-peer-reviewed","monographs","patents","submitted","other-publications",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "出版物欄目在完整出版物清單中，請選擇對應附件匯出。" }
+      else if code=="zh" { "出版物栏目在完整出版物清单中，请选择对应附件导出。" }
+      else if code=="ja" { "The publication fields are in the Complete publication list. Select that attachment to export them." }
+      else if german { "Die Publikationsangaben gehören in die vollständige Publikationsliste. Wählen Sie den Anhang „Complete publication list“ für den Export." }
+      else { "The publication fields are in the Complete publication list. Select that attachment to export them." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (mode!="key-publications") and ("key-entries",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "主要出版物在獨立附件中，請選擇“主要出版物”匯出。" }
+      else if code=="zh" { "主要出版物在独立附件中，请选择“主要出版物”导出。" }
+      else if code=="ja" { "The selected works are in the Selected key publications attachment. Select it to export them." }
+      else if german { "Die ausgewählten Publikationen gehören in den Anhang „Selected key publications“. Wählen Sie diesen für den Export." }
+      else { "The selected works are in the Selected key publications attachment. Select it to export them." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

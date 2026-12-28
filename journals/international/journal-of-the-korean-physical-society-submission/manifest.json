@@ -1,0 +1,114 @@
+{
+  "id": "journal-of-the-korean-physical-society-submission",
+  "name": {
+    "zh": "韩国物理学会杂志投稿论文",
+    "en": "Journal of the Korean Physical Society Submission"
+  },
+  "description": {
+    "zh": "适用于韩国物理学会杂志研究论文及综述投稿。",
+    "en": "For research and review submissions to Journal of the Korean Physical Society."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of the Korean Physical Society Article Format and Length Limit (2025 revision)",
+    "url": "https://webzine.kps.or.kr/?idx=17182&p=5_view"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-korean-physical-society-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        }
+      },
+      "setup": true,
+      "description": "Choose research article or review article."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "主论文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        }
+      },
+      "setup": true,
+      "description": "Use separate supporting material when submitting an attachment."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ethics-statement",
+    "anonymous-ethics-statement",
+    "consent",
+    "anonymous-consent",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supporting-information"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-contact",
+      "competing-interests",
+      "consent",
+      "data-availability",
+      "ethics-statement"
+    ]
+  }
+}

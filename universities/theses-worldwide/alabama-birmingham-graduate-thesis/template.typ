@@ -114,7 +114,8 @@
  show figure.where(kind:table):set block(breakable:true,above:27.6pt,below:27.6pt)
  show figure.where(kind:image):set block(above:27.6pt,below:27.6pt)
  show figure.caption:c=>block(width:100%,above:0pt,below:0pt,sticky:c.kind==table,align(left,flat(c)))
- show footnote.entry:set par(first-line-indent:0pt,leading:one,spacing:one)
+ show footnote.entry:set text(size:12pt)
+ show footnote.entry:set par(first-line-indent:0pt,leading:lead,spacing:lead)
  show quote.where(block:true):q=>flat(pad(x:36pt,q))
  set math.equation(numbering:"(1)")
  let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}

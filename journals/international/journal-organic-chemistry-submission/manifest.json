@@ -1,0 +1,152 @@
+{
+  "id": "journal-organic-chemistry-submission",
+  "name": {
+    "zh": "《有机化学杂志》投稿稿",
+    "en": "The Journal of Organic Chemistry Manuscript"
+  },
+  "description": {
+    "zh": "适用于《The Journal of Organic Chemistry》论文投稿，支持独立支持材料和评审材料。",
+    "en": "Manuscripts for The Journal of Organic Chemistry, with separate supporting and review-only information."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-organic-chemistry-submission/citation.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "The Journal of Organic Chemistry Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=joceah"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supporting",
+        "review-only",
+        "toc-graphic"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        }
+      },
+      "description": "Choose the manuscript or separate upload. Label schemes/charts for placement at first citation. Legacy graphs are Figures.",
+      "setup": true
+    },
+    "review_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "default": "onehalf",
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "description": "Choose 1.5 or double line spacing for the review manuscript.",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "note",
+        "synopsis",
+        "perspective"
+      ],
+      "default": "article",
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "note": {
+          "zh": "短篇",
+          "en": "Note"
+        },
+        "synopsis": {
+          "zh": "评述",
+          "en": "JOCSynopsis"
+        },
+        "perspective": {
+          "zh": "展望",
+          "en": "Perspective"
+        }
+      },
+      "description": "Articles use section headings; Notes and JOCSynopses use continuous prose except experimental and back matter.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "experimental-methods",
+    "schemes",
+    "charts",
+    "graphs",
+    "supporting-note",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "abbreviations",
+    "bibliography",
+    "toc-graphic",
+    "appendix",
+    "supporting-information",
+    "review-only"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

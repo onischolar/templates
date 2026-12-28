@@ -2,15 +2,26 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("data-availability","data-availability-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
 
-  let mode = get("document_mode", default: "review-copy")
+  let selected-file=get("document_mode", default: "manuscript")
+
+  let mode=selected-file
   let is-title = mode == "title-page"
   let is-main = mode == "manuscript"
-  let named = not meta.is_blind and not is-main
+  let named = not meta.is_blind
 
   let authors = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en",default:"") != "" { u.name_en } else { u.at("name",default:"") }
@@ -86,7 +97,7 @@
       parts.footnotes
     }
   }
-  if not is-main or not true {
+  if not is-main or named {
     {
       set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
       if meta.title != "" { block(below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold",meta.title)) }

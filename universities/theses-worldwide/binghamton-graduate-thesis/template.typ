@@ -94,6 +94,9 @@
    }
    v(1fr)
  }
+  if not blind and has("ai-usage") and ai!="used" {
+   block(width:100%,above:6pt,below:6pt,[AI-use details have been entered. Select Used under AI usage to include them in the declaration.])
+ }
  next();v(72pt,weak:false);{show heading:set block(below:short,sticky:true);h1([Table of Contents])}
  let linked(target,table-list:false)={
    show outline.entry: e=>context{

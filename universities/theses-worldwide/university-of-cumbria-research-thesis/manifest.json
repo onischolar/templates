@@ -1,0 +1,139 @@
+{
+  "id": "university-of-cumbria-research-thesis",
+  "name": {
+    "zh": "坎布里亚大学硕士与博士学位论文",
+    "en": "University of Cumbria Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于坎布里亚大学硕士与博士学位论文（传统研究论文）。OniScholar 社区模板。",
+    "en": "For thesis and dissertation at University of Cumbria (conventional research thesis). A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "PGR Assessment Regulations, reviewed May 2026, Appendix Two",
+    "url": "https://www.cumbria.ac.uk/media/university-of-cumbria-website/content-assets/public/aqs/documents/academicregulations/PGR-Assessment-Regulations.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the research degree.",
+      "setup": true,
+      "default": "Doctor of Philosophy",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Professional Studies",
+        "Doctor in Business Administration"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "研究硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Professional Studies": {
+          "zh": "专业博士",
+          "en": "Doctor of Professional Studies"
+        },
+        "Doctor in Business Administration": {
+          "zh": "工商管理博士",
+          "en": "Doctor in Business Administration"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty or institute"
+      },
+      "description": "Faculty, institute or centre, e.g. Institute of Health.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year, e.g. October 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "既有学历",
+        "en": "Qualifications"
+      },
+      "description": "Previous qualifications, if included on the title page.",
+      "setup": false,
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Total thesis words including appendices.",
+      "setup": true,
+      "default": ""
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Volume number and total, e.g. Volume 1 of 2.",
+      "setup": false,
+      "default": ""
+    },
+    "page_style": {
+      "type": "string",
+      "label": {
+        "zh": "前置页码",
+        "en": "Preliminary page numbers"
+      },
+      "description": "Choose continuous Arabic or lower-case Roman numerals.",
+      "setup": true,
+      "default": "arabic",
+      "options": [
+        "arabic",
+        "roman"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "连续阿拉伯数字",
+          "en": "Continuous Arabic"
+        },
+        "roman": {
+          "zh": "小写罗马数字",
+          "en": "Lower-case Roman"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "declaration",
+    "body",
+    "abbreviations",
+    "bibliography",
+    "appendix"
+  ]
+}

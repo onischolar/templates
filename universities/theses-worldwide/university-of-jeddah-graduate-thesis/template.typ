@@ -166,8 +166,15 @@
   if named and has(s("acknowledgements")){
     front(labels.ack,{v(30pt);set text(size:if ar{14pt}else{12pt});s("acknowledgements")})
   }
-  let absar=if ar{s("abstract")}else{s("abstract-ar")}
-  let absen=if ar{s("abstract-en")}else{s("abstract")}
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let absar=if ar{merge-primary("abstract-ar")}else{s("abstract-ar")}
+  let absen=if ar{s("abstract-en")}else{merge-primary("abstract-en")}
   if has(absar){
     ar-block({
       set text(size:14pt)

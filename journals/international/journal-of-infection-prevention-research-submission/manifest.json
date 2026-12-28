@@ -1,0 +1,171 @@
+{
+  "id": "journal-of-infection-prevention-research-submission",
+  "name": {
+    "zh": "《感染预防杂志》研究论文",
+    "en": "Journal of Infection Prevention Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《感染预防杂志》原创研究投稿，支持完整核对稿及所需独立提交文件。",
+    "en": "Original research submissions to Journal of Infection Prevention, with a complete review copy and separate files."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "sage-harvard",
+  "reference": {
+    "label": "Journal of Infection Prevention Author Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/BJI"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "投稿前填写核实的伦理、资金及利益冲突声明。",
+        "en": "Complete the verified ethics, funding, and conflicts of interest statements before submitting."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "单独补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Full mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系电话。",
+        "en": "Corresponding author telephone number."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册名称、编号和网址。",
+        "en": "Registry name, number and URL."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现工作地址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "单位变更后的现地址。",
+        "en": "Present affiliation if changed after the research."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "conflict-of-interest",
+    "funding",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "abstract-significance",
+    "abstract-discussion",
+    "permission-to-reproduce",
+    "anonymous-author-contributions",
+    "anonymous-acknowledgements",
+    "anonymous-funding",
+    "anonymous-conflict-of-interest",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "anonymous-data-availability",
+    "anonymous-ai-disclosure",
+    "anonymous-permission-to-reproduce",
+    "anonymous-consent-publication"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "ai-disclosure"
+    ]
+  },
+  "class": "article"
+}

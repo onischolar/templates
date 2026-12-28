@@ -1,0 +1,124 @@
+{
+  "id": "uchicago-economics-journals-submission",
+  "name": {
+    "zh": "政治经济学杂志／劳动经济学杂志投稿稿",
+    "en": "Journal of Political Economy / Journal of Labor Economics Manuscript"
+  },
+  "description": {
+    "zh": "适用于芝加哥大学出版社《政治经济学杂志》《劳动经济学杂志》的具名研究论文投稿、在线附录及投稿信。",
+    "en": "For Journal of Political Economy and Journal of Labor Economics research submissions, online appendix and cover letter."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Journal of Political Economy Instructions for Authors",
+    "url": "https://www.journals.uchicago.edu/journals/jpe/instruct"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover",
+        "figures",
+        "appendix",
+        "disclosure"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "具名主稿",
+          "en": "Named manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Complete named review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "disclosure": {
+          "zh": "资助及利益声明",
+          "en": "Funding and conflicts"
+        }
+      },
+      "description": "Use the named manuscript for JPE/JOLE; JOLE requires a 100-word abstract, separate cover letter and funding disclosure.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "cover-letter",
+    "figures"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

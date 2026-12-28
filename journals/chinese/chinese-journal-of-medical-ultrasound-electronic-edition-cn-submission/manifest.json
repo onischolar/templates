@@ -40,7 +40,7 @@
         "zh": "伦理与知情同意",
         "en": "Ethics and consent"
       },
-      "description": "涉及人体研究时按真实批准及知情同意情况填写。"
+      "description": "涉及人体研究时按批准及知情同意情况填写。"
     },
     "submission_number": {
       "type": "string",
@@ -49,6 +49,14 @@
         "en": "Manuscript number"
       },
       "description": "修改稿填写编辑部已有编号；首次投稿留空。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理与知情同意",
+        "en": "Anonymous ethics and consent"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "slotOrder": [
@@ -63,7 +71,8 @@
   "review": {
     "privateFields": [
       "funding",
-      "correspondence"
+      "correspondence",
+      "ethics"
     ],
     "privateSlots": [
       "acknowledgements"

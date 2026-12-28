@@ -1,0 +1,198 @@
+{
+  "id": "jacep-open-original-research-submission",
+  "name": {
+    "zh": "美国急诊医师学会开放期刊（JACEP Open）原创研究论文",
+    "en": "JACEP Open Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于美国急诊医师学会开放期刊 JACEP Open 原创研究投稿论文。",
+    "en": "Journal of the American College of Emergency Physicians Open original research submissions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "JACEP Open Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/jacep-open/publish/guide-for-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "highlights",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表件",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author postal address.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": "Word count of the main manuscript text.",
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Degrees in author order, separated by semicolons.",
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Up to 45 characters.",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "Registry name and identifier, at the start of Methods.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "consent",
+    "author-contributions",
+    "credit",
+    "funding",
+    "acknowledgements",
+    "conflict-of-interest",
+    "competing-interests",
+    "data-availability",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "ai-disclosure",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "previous-presentation",
+    "background",
+    "importance",
+    "goals",
+    "study-design",
+    "study-setting",
+    "participant-selection",
+    "interventions",
+    "exposures",
+    "measurements",
+    "outcomes",
+    "data-analysis",
+    "bottom-line",
+    "anonymous-data-availability",
+    "highlights"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "competing-interests",
+      "conflict-of-interest",
+      "consent",
+      "credit",
+      "data-availability",
+      "ethics",
+      "funding"
+    ]
+  },
+  "requires": "0.19.0"
+}

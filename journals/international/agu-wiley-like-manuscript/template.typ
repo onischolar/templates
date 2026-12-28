@@ -4,6 +4,7 @@
   show:oni-academic-defaults
   set footnote.entry(separator: none, clearance: 0pt, gap: 0pt)
   show footnote.entry: none
+  show footnote:n=>[(#n.body)]
   let get(k)=meta.at(k,default:"")
   let authors=if meta.is_blind{()}else{meta.authors}
   let memberships(a)=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup()
@@ -98,7 +99,6 @@
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   // Native cell strokes retain the Wiley-like three-rule table and semantic table tags.
   set table(stroke: (_, y) => if y == 0 { (top: 0.7pt, bottom: 0.5pt) }, inset: 3pt)
-  show footnote:n=>[(#n.body)]
 
   set math.equation(numbering:"(1)",number-align:right)
   {
@@ -125,6 +125,20 @@
     counter(heading).update(0)
     set heading(numbering:"A.1.")
     set par(leading:3pt,spacing:9pt)
-    slots.appendix
+    let appendix-number(n) = numbering("A1", calc.max(1, counter(heading).get().first()), n)
+    show figure.where(kind:image):set figure(numbering:appendix-number)
+    show figure.where(kind:table):set figure(numbering:appendix-number)
+    set math.equation(numbering:n=>[(#appendix-number(n))])
+    let reset-objects() = {
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    let nodes = slots.appendix.fields().at("children", default:(slots.appendix,))
+    reset-objects()
+    for node in nodes {
+      if node.func()==heading and node.depth==1 {reset-objects()}
+      node
+    }
   }
 }

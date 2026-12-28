@@ -134,7 +134,7 @@
       pagebreak(weak:true)
       heading(numbering:none,tr([Annexes],[Appendices]))
       counter(heading).update(0)
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: tr([Annexe],[Appendix]))
       s("appendix")
     }
     front("index",[Index])

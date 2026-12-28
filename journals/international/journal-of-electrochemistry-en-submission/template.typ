@@ -2,6 +2,11 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let oni-export-notice(en,zh,tw) = {
+    let lang=meta.at("lang",default:"en-US")
+    let code=meta.at("lang_code",default:"en")
+    text(style:"italic", if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   show: oni-academic-defaults
   show: oni-figures.with(layout: p => {
     let captions = block(width: 100%, sticky: p.above,
@@ -127,4 +132,5 @@
     if has(s("abstract-zh")) { row([#strong[摘要：]#s("abstract-zh")], font: zh-serif, justify: true) }
     if has(f("keywords_zh")) { row([#strong[关键词：]#f("keywords_zh")], font: zh-serif) }
   }
+  if article-type!="review" and has(s("frontispiece")) {block(width:100%,oni-export-notice("Frontispiece is a Review article component. Select “Review” to export it.","卷首图用于综述稿，请选择“综述”导出。","卷首圖用於綜述稿，請選擇「綜述」匯出。"))}
 }

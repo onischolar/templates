@@ -57,7 +57,7 @@
           let p=oni-parts(f)
           if p==none {f}
           else{
-            block(width:100%,above:6pt,below:6pt,sticky:true,emph([Insert #p.number here]))
+            block(width:100%,above:6pt,below:6pt,sticky:true,emph([Insert #p.number here. Not included in this submission — place it in #if f.kind==table{[Tables]}else{[Figures]} and export Document output → #if f.kind==table{[Separate tables]}else{[Proof of original figure artwork]}.]))
           }
         }
         set par(spacing:lead+6pt)

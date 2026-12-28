@@ -84,7 +84,18 @@
   counter(page).update(1)
   if "abstract" in slots{
     special([摘　要])
-    {show figure:none;show image:none;show table:none;slots.abstract}
+    {show figure.where(kind: image): set figure(alt:"摘要中的图未排入。")
+      show figure.where(kind: table): set figure(alt:"摘要中的表未排入。")
+      show figure.where(kind: image): _ => block(width:100%,above:4pt,below:4pt,[此版式摘要不排图，请移至正文。])
+      show figure.where(kind: table): _ => block(width:100%,above:4pt,below:4pt,[此版式摘要不排表，请移至正文。])
+      show image: _ => block(width:100%,above:4pt,below:4pt,[此版式摘要不排图，请移至正文。]);
+      let omitted-raw-table=label("oni-abstract-raw-table-0")
+      show table: _ => [#metadata(none)#omitted-raw-table]
+      slots.abstract
+      context if query(omitted-raw-table).len()>0 {
+        block(width:100%,above:4pt,below:4pt,[此版式摘要不排无题表，请移至正文。])
+      }
+    }
     if meta.keywords_list.len()>0{
       v(1fr,weak:true)
       block(breakable:false,{set par(first-line-indent:0pt);[ #t([关键词：],font:he,w:"bold")#meta.keywords_list.join("；")]})
@@ -94,10 +105,19 @@
   if "abstract-en" in slots{
     set text(font:latin-serif)
     set par(leading:3.6pt,spacing:3.6pt,first-line-indent:(amount:1em,all:true))
-    show figure:none;show image:none;show table:none
+    show figure.where(kind: image): set figure(alt:"Figure omitted from the abstract.")
+      show figure.where(kind: table): set figure(alt:"Table omitted from the abstract.")
+      show figure.where(kind: image): _ => block(width:100%,above:4pt,below:4pt,[Figure omitted from the abstract in this format. Move it to the main text.])
+      show figure.where(kind: table): _ => block(width:100%,above:4pt,below:4pt,[Table omitted from the abstract in this format. Move it to the main text.])
+      show image: _ => block(width:100%,above:4pt,below:4pt,[Figure omitted from the abstract in this format. Move it to the main text.]);
+      let omitted-raw-table=label("oni-abstract-raw-table-1")
+      show table: _ => [#metadata(none)#omitted-raw-table]
     ct([Abstract],font:latin-serif);v(11pt)
     if g("title_en")!=""{ct(g("title_en"),s:12pt,font:latin-serif);v(8pt)}
     slots.at("abstract-en")
+    context if query(omitted-raw-table).len()>0 {
+      block(width:100%,above:4pt,below:4pt,[Uncaptioned table omitted from the abstract in this format. Move it to the main text.])
+    }
     if meta.keywords_en_list.len()>0{
       v(1fr,weak:true)
       block(breakable:false,{set par(first-line-indent:0pt);[#t([Key words: ],s:14pt,font:latin-serif,w:"bold")#meta.keywords_en_list.join("；")]})

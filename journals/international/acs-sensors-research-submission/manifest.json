@@ -1,0 +1,82 @@
+{
+  "id": "acs-sensors-research-submission",
+  "name": {
+    "zh": "《ACS传感器》（ACS Sensors）研究论文投稿稿",
+    "en": "ACS Sensors Research and Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACS Sensors 的研究论文及综述，支持独立支持材料、目录图和综述术语栏目。",
+    "en": "Research and review submissions to ACS Sensors, with separate supporting information and TOC graphic and a review vocabulary section."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-sensors-research-submission/citation.csl",
+  "reference": {
+    "label": "ACS Sensors Author Guidelines, December 2026",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=ascefj"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": "Choose the manuscript or separate upload. Label schemes/charts for placement at first citation. Legacy graphs are Figures.",
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "toc-graphic"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "toc-graphic": {
+          "en": "TOC graphic",
+          "zh": "独立目录图"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "vocabulary",
+    "body",
+    "schemes",
+    "charts",
+    "graphs",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supplementary-information",
+    "abbreviations",
+    "author-note",
+    "supporting-information"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note"
+    ]
+  }
+}

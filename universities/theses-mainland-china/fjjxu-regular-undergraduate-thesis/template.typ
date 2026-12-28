@@ -70,7 +70,7 @@
     set text(size:10.5pt)
     set par(leading:17.5pt,spacing:17.5pt,first-line-indent:(amount:21pt,all:true))
     [#ts(label,size:10.5pt,bold:true)#s(which)]
-    if keys.len()>0{[#ts(kw-label,size:10.5pt,bold:true)#keys]}
+    if keys.len()>0{parbreak();[#ts(kw-label,size:10.5pt,bold:true)#keys]}
   }
   abstract("abstract",[摘要：],[关键词：],m("keywords"))
   if has(m("title_en")){center-c(ts(m("title_en"),size:14pt,face:latin-serif,bold:true))}
@@ -89,9 +89,9 @@
   }
   set heading(numbering:numbers)
   show heading:hd=>block(width:100%,sticky:true,above:lead,below:lead,flat(if hd.level==1{
-    bk([#context if hd.numbering!=none{numbering(numbers,..counter(heading).at(hd.location()))}#hd.body])
+    bk([#context if hd.numbering!=none{numbering(hd.numbering,..counter(heading).at(hd.location()))}#hd.body])
   }else{
-    ts([#context if hd.numbering!=none{numbering(numbers,..counter(heading).at(hd.location()))}#hd.body])
+    ts([#context if hd.numbering!=none{numbering(hd.numbering,..counter(heading).at(hd.location()))}#hd.body])
   }))
   show figure:set align(center)
   show figure.where(kind:table):set figure.caption(position:top)
@@ -104,8 +104,41 @@
     heading([参考文献],numbering:none)
     render-bib(s("bibliography"),size:10.5pt,leading:17.5pt,entry-spacing:17.5pt)
   }
-  if has(s("appendix")){
-    heading([附录],numbering:none)
-    s("appendix")
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
   }
+  if has(s("appendix")){pagebreak(weak:true);render-appendix(s("appendix"), bare:{heading([附录],numbering:none)})}
 }

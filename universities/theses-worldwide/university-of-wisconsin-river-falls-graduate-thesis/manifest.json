@@ -1,0 +1,161 @@
+{
+  "id": "university-of-wisconsin-river-falls-graduate-thesis",
+  "name": {
+    "zh": "威斯康星大学河瀑分校学位论文",
+    "en": "University of Wisconsin-River Falls Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于威斯康星大学河瀑分校硕士论文与博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at the University of Wisconsin-River Falls. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate Studies: Policies and Procedures; Cover Sheet Guide (2025)",
+    "url": "https://students.uwrf.edu/grad/policies-and-procedures"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of graduation, e.g. 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Department or school name.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Full name and academic title of committee chair.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Full names and academic titles of committee members, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "description": "Master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font"
+      },
+      "description": "Use an official example sans-serif font.",
+      "setup": false,
+      "default": "aptos",
+      "options": [
+        "aptos",
+        "calibri"
+      ],
+      "optionLabels": {
+        "aptos": {
+          "zh": "Aptos",
+          "en": "Aptos"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        }
+      }
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订页边距",
+        "en": "Binding margin"
+      },
+      "description": "Use a wider left margin for binding if required.",
+      "setup": false,
+      "default": "normal",
+      "options": [
+        "normal",
+        "wide"
+      ],
+      "optionLabels": {
+        "normal": {
+          "zh": "标准",
+          "en": "One inch"
+        },
+        "wide": {
+          "zh": "装订加宽",
+          "en": "Wider left margin"
+        }
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Oral examination date"
+      },
+      "description": "Date of oral examination and final paper.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

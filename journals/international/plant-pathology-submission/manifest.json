@@ -1,0 +1,147 @@
+{
+  "id": "plant-pathology-submission",
+  "name": {
+    "zh": "《植物病理学》投稿稿",
+    "en": "Plant Pathology Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于植物病理学研究论文投稿，含主稿及相关独立材料。",
+    "en": "Research manuscript submission for Plant Pathology, with separate document outputs where required."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Plant Pathology Author Guidelines v2025-01",
+    "url": "https://bsppjournals.onlinelibrary.wiley.com/pb-assets/hub-assets/bsppjournals/AG/PPA-Author-Guidelines-v2025-1735825192913.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/plant-pathology-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "revision",
+      "options": [
+        "revision",
+        "main",
+        "preview",
+        "supplement",
+        "tables",
+        "figures",
+        "graphical-abstract",
+        "graphical-abstract-text"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Integrated reading copy",
+          "zh": "图表内嵌核对稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "独立支持材料"
+        },
+        "revision": {
+          "en": "Main text (separate tables and figures)",
+          "zh": "投稿主稿（图表另交）"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract image",
+          "zh": "图摘图片"
+        },
+        "graphical-abstract-text": {
+          "en": "Graphical abstract text",
+          "zh": "图摘文字"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": "Main text omits artwork files; use Separate tables and Separate figures for upload. Complete proof retains all supplied contents."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Short title under 70 characters."
+    },
+    "figures_start_number": {
+      "type": "number",
+      "label": {
+        "en": "First figure number",
+        "zh": "首图编号"
+      },
+      "default": 1,
+      "description": "First figure number in the separate export; leave at 1 for a complete sequence."
+    },
+    "tables_start_number": {
+      "type": "number",
+      "label": {
+        "en": "First table number",
+        "zh": "首表编号"
+      },
+      "default": 1,
+      "description": "First table number in the separate export; leave at 1 for a complete sequence."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Continuous reviewer line numbers; turn off for accessible proofreading.",
+      "default": true
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "correspondence",
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement"
+    ]
+  },
+  "slotOrder": [
+    "correspondence",
+    "present-addresses",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ethics-statement",
+    "ai-declaration",
+    "appendix",
+    "supporting-note",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "supplementary",
+    "graphical-abstract",
+    "graphical-abstract-text"
+  ],
+  "requires": "0.18.4"
+}

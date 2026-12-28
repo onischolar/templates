@@ -1,6 +1,42 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show:oni-academic-defaults
   set footnote(numbering: page-footnotes("①"))
   show:oni-figures.with(layout:p=>{
@@ -75,7 +111,7 @@
   show heading.where(level:2):set text(font:zh-strong,size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
   show heading:it=>block(width:100%,above:5.25pt,below:5.25pt,sticky:true,align(left,[#if it.numbering!=none{counter(heading).display(it.numbering);h(.4em)}#it.body]))
-  show cite:it=>super(it)
+
   set figure(numbering:"1",gap:4pt)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
@@ -88,7 +124,7 @@
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   if has(s("body")){s("body")}
-  if has(s("appendix")){s("appendix")}
+  if has(s("appendix")){render-appendix(s("appendix"))}
   if not meta.is_blind and has(s("acknowledgements")){row([#strong[致谢：]#s("acknowledgements")],size:10.5pt)}
   if has(s("bib_manual")) or has(s("bibliography")){
     row([参考文献：],font:zh-strong,bold:true,size:10.5pt,sticky:true)

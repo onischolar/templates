@@ -1,0 +1,207 @@
+{
+  "id": "obesity-surgery-research-article-submission",
+  "name": {
+    "zh": "肥胖外科杂志研究论文投稿",
+    "en": "Obesity Surgery Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于《Obesity Surgery》研究论文，匿名主稿、双倍行距、250词四段摘要和3–4条关键点，修回图形摘要与补材另交。",
+    "en": "Research articles for Obesity Surgery. Double-spaced anonymous manuscript, 250-word structured abstract, 3–4 key points, separate revision graphical abstract and supporting material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "springer-vancouver-brackets",
+  "reference": {
+    "label": "IFSO Obesity Surgery Instructions for Authors (2024)",
+    "url": "https://www.ifso.com/pdf/obsu-instructions-for-authors-2024.pdf"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "author-details",
+        "complete",
+        "cover-letter",
+        "graphical-abstract",
+        "figures-file",
+        "tables-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Figures file"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "author-details": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      }
+    },
+    "blinded_coi": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Blinded conflict of interest"
+      },
+      "description": {
+        "zh": "用作者1、作者2等，勿列姓名。无冲突时写无冲突声明。",
+        "en": "Use Author 1, Author 2, etc.; omit names. If no conflict exists, enter a no-conflict statement."
+      },
+      "default": ""
+    },
+    "blinded_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Blinded ethics approval"
+      },
+      "description": {
+        "zh": "填写伦理审批声明，隐藏可识别的机构或编号。",
+        "en": "Enter ethics approval information without identifying institution names or approval numbers."
+      },
+      "default": ""
+    },
+    "blinded_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名知情同意",
+        "en": "Blinded consent"
+      },
+      "description": {
+        "zh": "填写知情同意声明，不含姓名等身份信息。",
+        "en": "Enter the consent statement without names or identifying details."
+      },
+      "default": ""
+    },
+    "blinded_funding": {
+      "type": "string",
+      "label": {
+        "zh": "匿名资助声明",
+        "en": "Blinded funding"
+      },
+      "description": {
+        "zh": "填写资助声明，将可识别的项目号隐去。",
+        "en": "Enter funding statement with identifying grant numbers omitted."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者邮寄地址。",
+        "en": "Corresponding author postal address."
+      },
+      "default": ""
+    },
+    "registration_id": {
+      "type": "string",
+      "label": {
+        "zh": "完整注册编号",
+        "en": "Registration ID"
+      },
+      "description": {
+        "zh": "完整试验注册编号，仅用于具名信息。",
+        "en": "Full registration identifier for named submission details only."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "key-points",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "abbreviations",
+    "bibliography",
+    "figures",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "graphical-abstract",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "competing-interests",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "credit",
+    "cover-letter"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "registration_id"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "competing-interests",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "credit",
+      "cover-letter",
+      "data-availability"
+    ]
+  }
+}

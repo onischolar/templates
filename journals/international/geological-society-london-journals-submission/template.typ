@@ -4,11 +4,11 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let get(k, default: "") = meta.at(k, default: default)
-  let slot(k) = slots.at(k, default: none)
+  let slot(k) = slots.at(if meta.is_blind and k in ("data-availability",) {k+"-blind"} else {k}, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let filled(v) = v not in ("", none, [], [ ])
   let mode = get("document_mode", default: "review-copy")
-  let named = not meta.is_blind and mode != "anonymous-main"
+  let named = not meta.is_blind
   let authors = if named {meta.authors} else {()}
   let affname(u) = if u.at("name_en", default: "") != "" {u.name_en} else {u.at("name", default: "")}
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
@@ -62,6 +62,10 @@
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
     part("supporting-information", "Supporting information")
     part("appendix", "Appendix")
+    if (has("supporting-information") or has("appendix")) and (has("bibliography") or has("bib_manual")){
+      heading(numbering:none)[References]
+      if has("bibliography"){render-bib(slots.bibliography,size:12pt,leading:8.7pt,entry-spacing:9.7pt)}else{slot("bib_manual")}
+    }
   } else if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {

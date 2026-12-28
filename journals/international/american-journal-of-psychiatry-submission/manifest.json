@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "the-american-journal-of-psychiatry",
   "reference": {
-    "label": "American Journal of Psychiatry – official author instructions (accessed 2026-12-27)",
+    "label": "American Journal of Psychiatry – official author instructions",
     "url": "https://psychiatryonline.org/ajp/ajp_ifora"
   },
   "params": {
@@ -106,6 +106,30 @@
         }
       },
       "default": "review-copy"
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -135,6 +159,10 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "ethics"
     ]
   },
   "requires": "0.18.4"

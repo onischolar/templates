@@ -65,17 +65,8 @@
     align(left,[#strong[#it.supplement #it.counter.display(it.numbering)]. #it.body])
   }
   show table:set par(first-line-indent:0pt,justify:false,leading:3.6pt,spacing:3.6pt)
-  set table(stroke:none,inset:(x:3pt,y:3.5pt))
-  show table:it=>{
-    let f=it.fields()
-    let cells=f.remove("children")
-    let head=cells.at(0,default:none)
-    if head!=none and head.func()==table.header and it.stroke==none and not cells.any(c=>c.func() in (table.hline,table.vline)) {
-      table(..f,
-        table.header(repeat:head.fields().at("repeat",default:true),table.hline(stroke:1pt),..head.children,table.hline(stroke:1pt)),
-        ..cells.slice(1),table.hline(stroke:1pt))
-    } else {it}
-  }
+  set table(stroke: (_, y) => if y == 0 { (top: 1pt, bottom: 1pt) }, inset:(x:3pt,y:3.5pt))
+  show table: it => block(breakable: true, stroke: (bottom: 1pt), it)
   set footnote.entry(indent:10pt,separator:line(length:38mm,stroke:.35pt))
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3.6pt,spacing:3.6pt)
@@ -129,7 +120,7 @@
   if "appendix" in slots {
     in-app.update(true)
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1",supplement:[Appendix])
     show heading.where(level:1):it=>{
       counter(math.equation).update(0)
       counter(figure.where(kind:image)).update(0)

@@ -137,7 +137,7 @@
     summary("abstract-en","en",g("keywords_en"))
     summary("abstract","es",meta.keywords)
   }else{
-    summary("abstract","pt",meta.keywords)
+    summary(if has("abstract"){"abstract"}else{"abstract-pt"},"pt",meta.keywords)
     summary("abstract-en","en",g("keywords_en"))
   }
   context if query(heading.where(outlined:true)).len()>0 {

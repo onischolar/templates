@@ -85,6 +85,7 @@
     title("ACKNOWLEDGEMENTS")
     s("acknowledgements")
   }
+  if named and pub=="none" and has(s("authorship")){block(width:100%,above:6pt,below:6pt,[The authorship declaration is printed for sole or co-authored publication-based theses. Select the applicable publication type.])}
   if named and pub!="none" and has(s("authorship")){
     fresh()
     title(if pub=="sole"{"AUTHORSHIP DECLARATION: SOLE AUTHOR PUBLICATIONS"}else{"AUTHORSHIP DECLARATION: CO-AUTHORED PUBLICATIONS"})

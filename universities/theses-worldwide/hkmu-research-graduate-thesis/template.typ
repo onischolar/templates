@@ -52,7 +52,12 @@
     show heading:it=>block(width:100%,sticky:true,below:lead,align(center,text(it.body,weight:"bold",size:14pt)))
     heading(c,numbering:none,outlined:outlined)
   }
-  let full=real or has("abstract") or has("supervisor-certificate") or has("student-certificate")
+  let full= (
+    real or has("abstract") or has("supervisor-certificate") or has("student-certificate")
+    or has("bibliography")
+    or has("appendix")
+    or (not meta.is_blind and (has("acknowledgements")))
+  )
   if full{
     set page(..paper,footer:folio("i"),footer-descent:12pt,numbering:"i")
     counter(page).update(1)

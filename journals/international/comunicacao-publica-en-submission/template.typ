@@ -5,10 +5,10 @@
  let g(k)=meta.at(k,default:"")
  let s(k)=slots.at(k,default:none)
  let ok(v)=v not in (none,"",[])
- let mode=g("output")
- let cover=not meta.is_blind and mode!="manuscript"
- let text-body=meta.is_blind or mode!="author-page"
- let authors=if cover{meta.authors}else{()}
+ let mode = g("output")
+ let cover = mode!="manuscript"
+ let text-body=mode!="author-page"
+ let authors=if meta.is_blind{()}else{meta.authors}
  let pair(k,a)=g(k).split("\n").map(l=>l.split("|").map(x=>x.replace(regex("^\\s+|\\s+$"),""))).find(x=>x.len()==2 and x.first()==a)
  let val(k,a)={
   let r=pair(k,a);if r==none{""}else{r.last()}
@@ -58,6 +58,7 @@
   set page(footer:context row(counter(page).display("1"),n:10pt,a:right,lead:1pt))
   let front=ok(s("abstract")) or ok(g("title_pt")) or ok(g("abstract_pt")) or ok(g("keywords_pt")) or meta.keywords_list.len()>0
   ttl(meta.title)
+  if not meta.is_blind and mode=="manuscript"{for a in authors{ident(a)}}
   if ok(s("abstract")){row([#strong[Abstract (EN):] #s("abstract")],n:11pt,lead:5.5pt,j:true)}
   if meta.keywords_list.len()>0{row([#strong[Keywords:] #meta.keywords_list.join("; ")],above:4pt)}
   if ok(g("title_pt")){ttl(g("title_pt"))}

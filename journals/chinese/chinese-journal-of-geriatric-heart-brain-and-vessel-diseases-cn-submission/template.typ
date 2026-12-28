@@ -45,9 +45,10 @@
     }).filter(x=>x!=none)
     let data=if a.len()>0{a.join([　])}else{s(if en{"abstract-en"}else{"abstract"})}
     if data!=[]{
-      show figure:none
-      show table:none
-      show image:none
+      show figure.where(kind: image): _ => if en{[ (Figure omitted from abstract; move to the main text.) ]}else{[（摘要中的图未排入，请移至正文。）]}
+      show figure.where(kind: table): _ => if en{[ (Table omitted from abstract; move to the main text.) ]}else{[（摘要中的表未排入，请移至正文。）]}
+      show table: _ => if en{[ (Table omitted from abstract; move to the main text.) ]}else{[（摘要中的表未排入，请移至正文。）]}
+      show image: _ => if en{[ (Image omitted from abstract; move to the main text.) ]}else{[（摘要中的图片未排入，请移至正文。）]}
       plain([#strong(if en{[【Abstract】]}else{[【摘要】]}) #data],font:if en{latin-serif+zh-serif}else{cn})
     }
   }
@@ -104,9 +105,14 @@
   show table:set text(size:9pt,font:cn)
   show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   let mark=<cma-endmatter-start>
+  let body-start=<cma-body-start>
   let dest=<cma-endmatter-target>
   let moving(f)=f.kind in (table,image)
-  let num(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
+  let num(f) = {
+    let n = counter(figure.where(kind: f.kind)).at(f.location()).first()
+    if f.numbering == "1" or f.numbering == none { str(n) }
+    else { numbering("A", calc.max(1, counter(heading).at(f.location()).at(0, default: 1))) + str(n) }
+  }
   let caption-text(f)=[#if f.kind==table{[表]}else{[图]}#num(f)#if f.caption!=none{h(.6em); f.caption.body}]
   show ref:r=>context{
     if r.element!=none and r.element.func()==figure and moving(r.element){
@@ -172,11 +178,40 @@
     }
     for x in rows(if f.kind==table{"table_notes"}else{"figure_notes"},num(f)){plain(x.last(),fs:9pt,pitch:14.4pt)}
   }
+  [#metadata(none)#body-start]
   {
     // Queryable source figures retain their original order/labels; defer only pictures/tables.
-    show figure:f=>if moving(f){[]}else{f}
+    show figure:f=>if moving(f){pdf.artifact([#metadata(none)])}else{f}
     body
-    if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
+    if s("appendix")!=[]{
+      let app-label = [附录]
+      let app = s("appendix")
+      let app-number(..args) = {
+        let ns = args.pos()
+        if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+      }
+      let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+      set heading(numbering: app-number, supplement: app-label)
+      counter(heading).update(0)
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      show heading.where(level: 1): h => {
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        h
+      }
+      show figure.where(kind: image): set figure(numbering: app-item-number)
+      show figure.where(kind: table): set figure(numbering: app-item-number)
+      show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+      let children = app.at("children", default: (app,))
+      if not children.any(h => h.func() == heading and h.depth == 1) {
+        heading(numbering: none, [#app-label A])
+        counter(heading).update(1)
+      }
+      app
+    }
   }
   note([利益冲突　],"conflict",private:true)
   if not blind and s("acknowledgements")!=[]{plain([#strong[志谢　]#s("acknowledgements")])}
@@ -197,14 +232,15 @@
   }
 
   {
-    show figure:f=>if moving(f){[]}else{f}
+    show figure:f=>if moving(f){pdf.artifact([#metadata(none)])}else{f}
     s("tables")
     s("figures")
   }
   [#metadata(none)#mark]
   context{
     let before=query(mark).first().location()
-    let deferred=query(selector(figure).before(before)).filter(moving)
+    let start=query(body-start).first().location()
+    let deferred=query(selector(figure).after(start).before(before)).filter(moving)
     if deferred.len()>0{
       v(12.9pt)
       for f in deferred{end-figure(f)}

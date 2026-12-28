@@ -1,0 +1,107 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "id": "american-journal-of-comparative-law-submission",
+  "name": {
+    "zh": "《美国比较法杂志》投稿稿",
+    "en": "American Journal of Comparative Law Manuscript"
+  },
+  "description": {
+    "zh": "适用于《美国比较法杂志》研究论文及其投稿所需独立文件。",
+    "en": "For research manuscripts and accompanying submission files for American Journal of Comparative Law."
+  },
+  "citationStyle": "bluebook-law-review",
+  "reference": {
+    "label": "American Journal of Comparative Law Author Instructions",
+    "url": "https://academic.oup.com/ajcl/pages/Author_Guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "accepted"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "作者信息表",
+          "en": "Information sheet"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Named review copy"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类别",
+        "en": "Article category"
+      },
+      "description": "Select the article category for the Information Sheet.",
+      "default": "select",
+      "options": [
+        "select",
+        "Comparative/Transnational Law",
+        "Comparative/Transnational Legal Theory",
+        "Comparative/Transnational Legal History",
+        "Legal Traditions/Legal Culture",
+        "Private International Law/Conflict of Laws",
+        "Religious Law",
+        "“Foreign” Law",
+        "International, Supranational Law",
+        "Unification of Law"
+      ],
+      "setup": false,
+      "optionLabels": {
+        "select": {
+          "zh": "请选择",
+          "en": "Select category"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "figures",
+    "tables",
+    "author-bios"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-bios"
+    ]
+  }
+}

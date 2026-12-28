@@ -113,5 +113,5 @@
   }
   note("data-availability",[Data Availability Statement / Supplementary Data])
   note("genai-disclosure",[AI Use Statement])
-  if blind{note("ethics-review",[Ethics Statement])}else{note("ethics",[Ethics Statement])}
+  if blind{note("ethics-review",[Ethics Statement])}else if s("ethics")!=[]{note("ethics",[Ethics Statement])}else{note("ethics-review",[Ethics Statement])}
 }

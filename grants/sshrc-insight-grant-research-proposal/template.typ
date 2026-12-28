@@ -74,4 +74,36 @@
     if present("conclusion"){src("conclusion")}
     if present("appendix"){src("appendix")}
   }
+  if part in ("description",) and slots.at("abstract", default: none) not in (none, "", [], [ ], ()) {
+    let lang = meta.at("lang", default: "en-CA")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "此匯出件不包含摘要，提交前請切換至「摘要備稿」查看並依申請規定處理。" }
+      else if code == "zh" { "此导出件不包含摘要，提交前请切换至“摘要草稿”查看并按申请规定处理。" }
+      else if code == "ja" { "この出力には要約が含まれていません。提出前に「Summary draft」へ切り替えて確認してください。" }
+      else if code == "fr" { "Résumé ne figure pas dans cet export — choisissez Summary draft pour le vérifier avant soumission." }
+      else { "Abstract not included in this export — choose Summary draft to review it before submission." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,breakable:true,text(weight:"bold",notice))
+  }
+  let omitted(msg, cn, tw, ja, fr) = {
+    let lang = meta.at("lang", default: "en")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+      else if code == "zh" { cn }
+      else if code == "ja" { ja }
+      else if code == "fr" { fr }
+      else { msg }
+    block(width: 100%, above: 5pt, below: 3pt, inset: 5pt, stroke: .5pt, text(notice))
+  }
+  if part in ("description", "summary", "mobilization", "team", "budget",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+    omitted("References are submitted separately. Select “List of references or bibliography” in the export options to create the reference list.", "参考文献需另交，请在导出选项中选择“参考文献”生成文献表。", "參考文獻須另行提交，請在匯出選項中選擇「參考文獻」產生文獻表。", "参考文献は別途提出します。出力設定で「List of references or bibliography」を選択してください。", "Les références sont à fournir séparément. Sélectionnez « List of references or bibliography » dans les options d’export pour créer la liste.")
+  }
+  if part in ("description",) and (present("knowledge-mobilization")) {
+    omitted("This section is submitted separately. Select “Knowledge mobilization plan” in the export options to create it.", "此部分需另交，请在导出选项中选择“知识推广计划”生成。", "此部分須另行提交，請在匯出選項中選擇「知識推廣計畫」產生。", "この部分は別途提出します。出力設定で「Knowledge mobilization plan」を選択してください。", "Cette section est à fournir séparément. Sélectionnez « Knowledge mobilization plan » dans les options d’export.")
+  }
+  if part in ("description",) and (("research-team","previous-output","student-training").any(present)) {
+    omitted("This section is submitted separately. Select “Research team and training” in the export options to create it.", "此部分需另交，请在导出选项中选择“研究团队与培养”生成。", "此部分須另行提交，請在匯出選項中選擇「研究團隊與培養」產生。", "この部分は別途提出します。出力設定で「Research team and training」を選択してください。", "Cette section est à fournir séparément. Sélectionnez « Research team and training » dans les options d’export.")
+  }
+  if part in ("description",) and (present("budget-justification")) {
+    omitted("This section is submitted separately. Select “Budget justification” in the export options to create it.", "此部分需另交，请在导出选项中选择“预算说明”生成。", "此部分須另行提交，請在匯出選項中選擇「預算說明」產生。", "この部分は別途提出します。出力設定で「Budget justification」を選択してください。", "Cette section est à fournir séparément. Sélectionnez « Budget justification » dans les options d’export.")
+  }
 }

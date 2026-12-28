@@ -176,6 +176,7 @@
       }
       h
     }
+    section([前　言], s("preface"))
     slots.body
   }
   section([结　论], s("conclusion"))
@@ -201,6 +202,7 @@
     section([后　记], if s("acknowledgements") == none { none }
       else { slots.acknowledgements })
     section([攻读学位期间取得的研究成果], s("publications"))
+    section([个人简历], s("biography"))
     section([外文论文], s("foreign-article"))
   }
 }

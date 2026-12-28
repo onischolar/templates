@@ -1,0 +1,98 @@
+{
+  "id": "journal-of-public-policy-submission",
+  "name": {
+    "zh": "公共政策杂志投稿稿",
+    "en": "Journal of Public Policy Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Journal of Public Policy》匿名主稿、具名题名页、独立图表、文末注释与补充资料。",
+    "en": "For Journal of Public Policy manuscripts, separate title page and figures/tables, endnotes and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-political-science-association",
+  "reference": {
+    "label": "Journal of Public Policy — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/journal-of-public-policy/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "graphics",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "具名核对稿",
+          "en": "Named checking copy"
+        },
+        "graphics": {
+          "zh": "独立图表",
+          "en": "Figures and tables"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Main text word count"
+      },
+      "description": "Word count of the main text, excluding abstract, references and displays."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "supplementary",
+    "contact-details",
+    "acknowledgements",
+    "competing-interests",
+    "funding",
+    "ethics",
+    "author-contributions"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "competing-interests",
+      "funding",
+      "ethics",
+      "author-contributions",
+      "data-availability"
+    ]
+  },
+  "class": "article"
+}

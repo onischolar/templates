@@ -1,0 +1,139 @@
+{
+  "id": "signal-transduction-targeted-therapy-submission",
+  "name": {
+    "en": "Signal Transduction and Targeted Therapy (STTT) Research Manuscript",
+    "zh": "《信号转导与靶向治疗》（STTT）研究论文投稿稿"
+  },
+  "description": {
+    "en": "Original research manuscripts for Signal Transduction and Targeted Therapy (STTT).",
+    "zh": "适用于《信号转导与靶向治疗》（STTT）原创研究论文投稿。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "nature",
+  "reference": {
+    "label": "Guide for Authors",
+    "url": "https://www.nature.com/documents/sigtrans-gta.pdf"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": "Choose a complete review PDF, submission text with separate source images, separate supplement, or graphical abstract.",
+      "default": "review-copy",
+      "setup": true,
+      "options": [
+        "review-copy",
+        "submission",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review PDF",
+          "zh": "完整核对稿"
+        },
+        "submission": {
+          "en": "Submission text (upload source images separately)",
+          "zh": "投稿正文（原图另传）"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "graphical-abstract": {
+          "en": "Separate graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Enter the running title or short title, if used."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": "Enter the corresponding author’s full postal address."
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": "Corresponding author telephone, if requested."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "正文词数"
+      },
+      "description": "Enter the total manuscript word count."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Continuous review line numbers. Disable for PDF/UA if a long table spans pages.",
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "equal-contribution",
+    "author-note",
+    "abstract",
+    "introduction",
+    "results",
+    "body",
+    "discussion",
+    "methods",
+    "code-availability",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "author-contributions",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "graphical-summary",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "author-note",
+      "equal-contribution",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

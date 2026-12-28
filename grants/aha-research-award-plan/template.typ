@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let oni-export-notice(en, zh, tw) = {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    text(style:"italic", if lang in ("zh-TW","zh-HK","zh-Hant") { tw } else if code=="zh" { zh } else { en })
+  }
   show: oni-academic-defaults
   show: oni-figures
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
@@ -63,4 +68,10 @@
     sec("career-evaluation","Evaluation and milestones")
     refs("References")
   }
+  if mode in ("fellowship","career") and (has(s("bibliography")) or has(s("bib_manual"))) {
+    block(width:100%,oni-export-notice("Literature cited: Select “Literature cited” to export the references separately.","引用文献：请选择“独立文献”单独导出。","引用文獻：請選擇「獨立文獻」另行匯出。"))
+  }
+
+  if mode in ("fellowship","career") and ("career-goals","career-activities","mentor","career-evaluation").any(k=>has(s(k))) {block(width:100%,oni-export-notice("Career development content: Select “Career Development Plan” to export these sections.","职业发展内容：请选择“职业发展计划”导出这些栏目。","職涯發展內容：請選擇「職涯發展計畫」匯出這些欄目。"))}
+
 }

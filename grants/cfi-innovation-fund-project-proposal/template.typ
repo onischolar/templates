@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let oni-export-notice(en, zh, tw) = {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    text(style:"italic", if lang in ("zh-TW","zh-HK","zh-Hant") { tw } else if code=="zh" { zh } else { en })
+  }
   show: oni-academic-defaults
   show: oni-figures
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
@@ -59,4 +64,8 @@
     sec("project-summary","Research program, infrastructure and competition objectives")
     refs("References")
   }
+  if mode=="criteria" and ("overview","requested-infrastructure","partners").any(k=>has(s(k))) {block(width:100%,oni-export-notice("Notice of intent sections: Select “NOI project description” to export them.","意向通知栏目：请选择“意向通知项目说明”导出。","意向通知欄目：請選擇「意向通知專案說明」匯出。"))}
+
+  if mode=="criteria" and has(s("project-summary")) {block(width:100%,oni-export-notice("Project summary: Select “Project summary” to export it.","项目摘要：请选择“项目摘要”导出。","專案摘要：請選擇「專案摘要」匯出。"))}
+
 }

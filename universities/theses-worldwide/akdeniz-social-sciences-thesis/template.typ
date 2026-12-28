@@ -21,6 +21,7 @@
   let is-conclusion(c)=up(plain(c)) in ("SONUÇ","SONUÇLAR","SONUÇ VE ÖNERİLER","CONCLUSION","CONCLUSİON")
   let ord(n)=("BİRİNCİ","İKİNCİ","ÜÇÜNCÜ","DÖRDÜNCÜ","BEŞİNCİ","ALTINCI","YEDİNCİ","SEKİZİNCİ","DOKUZUNCU","ONUNCU").at(n - 1,default:str(n)+".")
   let next()=pagebreak(weak:true)
+  let notice(when,body)=if when {block(width:100%,above:6pt,below:6pt,body)}
   let lead=8.7pt
   let cl(c,size:12pt,bold:false)=block(width:100%,above:0pt,below:0pt,{
     set par(first-line-indent:0pt,justify:false,leading:lead,spacing:lead)
@@ -43,9 +44,7 @@
     }),logo(30mm))
     place(top+center,dy:160pt,cl(names))
     place(top+center,dy:if inner{273pt}else{294pt},block(width:100%,height:70pt,align(center+horizon,cl(up(meta.title)))))
-    if inner and named{
-      place(top+center,dy:410pt,block(width:100%,{cl(underline[Danışman]);cl(g("advisor"));if g("coadvisor")!=""{cl(g("coadvisor"))}}))
-    }
+    if inner and named{place(top+center,dy:410pt,block(width:100%,{cl(underline[Danışman]);cl(g("advisor"));if g("coadvisor")!=""{cl(g("coadvisor"))}}))}
     place(top+center,dy:if inner{536pt}else{474pt},block(width:100%,{cl(g("department"));cl(degree)}))
     place(top+center,dy:659pt,cl([Antalya, #g("year")]))
   }
@@ -75,8 +74,7 @@
       }
     }
     v(1fr)
-    cl(g("year"))
-    cl([ANTALYA])
+    for label in (g("year"),[ANTALYA]) {cl(label)}
     if not inner{v(lead);linepair()}
   }
   if fresh{
@@ -119,14 +117,18 @@
       [Bu tez çalışmasının kendi çalışmam olduğunu, tezin planlanmasından yazımına kadar bütün safhalarda etik dışı davranışımın olmadığını, bu tezdeki bütün bilgileri akademik ve etik kurallar içinde elde ettiğimi, bu tez çalışmasıyla elde edilmeyen bütün bilgi ve yorumlara kaynak gösterdiğimi ve bu kaynaklara da kaynaklar listesinde yer verdiğimi beyan ederim.]
       v(12pt)
       if g("ai_choice",d:"blank")=="none"{[Bu tez çalışmasında yapay zekâ aracı kullanılmamıştır.]}
-      if has("ai-declaration"){s("ai-declaration")}
     }else{
       [#degree olarak sunduğum “#meta.title” adlı bu çalışmanın, akademik kural ve etik değerlere uygun bir biçimde tarafımca yazıldığını, yararlandığım bütün eserlerin kaynakçada gösterildiğini ve çalışma içerisinde bu eserlere atıf yapıldığını belirtir; bunu şerefimle doğrularım.]
     }
+    if fresh and has("ai-declaration"){s("ai-declaration")}
+    notice(not fresh and has("ai-declaration") ,[Yapay zekâ beyanı yeni kılavuz sürümünde yer alır. Yeni sürümü seçin.])
     v(32pt)
     align(right,block(width:60mm,{set par(first-line-indent:0pt);g("declaration_date");v(16pt);if print{[(İmza)];v(10pt)};names}))
     next()
-    if has("similarity"){s("similarity")}else{
+    if has("similarity"){
+      s("similarity")
+      if not fresh and has("report-reason"){parbreak();[Gerekçe: #s("report-reason")]}
+    }else{
       if not fresh{
         grid(columns:(23mm,1fr,23mm),align:center+top,logo(23mm),block(width:100%,{cl([T.C.],size:10pt,bold:true);cl([AKDENİZ ÜNİVERSİTESİ],size:10pt,bold:true);cl([SOSYAL BİLİMLER ENSTİTÜSÜ],size:10pt,bold:true)}),logo(23mm))
         v(20pt)
@@ -171,6 +173,7 @@
         align(right,block(width:60mm,align(center,[Danışman Öğretim Üyesi #linebreak() #g("advisor") #linebreak() #if print{[(İmza)]}])))
       }
     }
+    notice(fresh and has("report-reason"),[Gerekçe alanı eski benzerlik raporu biçimine aittir. Eski kılavuz sürümünü seçin ya da ilgili açıklamayı yeni rapora ekleyin.])
     if fresh and has("acknowledgements"){next();cl([TEŞEKKÜR],bold:true);v(24pt);s("acknowledgements")}
     next()
   }
@@ -199,6 +202,7 @@
     }
   }
   if fresh{if has("abstract"){abs()};if has("abstract-en"){abs(en:true)}}
+  notice(named and not fresh and has("funding") ,[Destek bilgisi eski kapak sürümünde yer almaz. Yeni kılavuz sürümünü ya da eski tezde uygun teşekkür bölümünü kullanın.])
   front(if fresh{[İÇİNDEKİLER]}else{[İ Ç İ N D E K İ L E R]},outlined:fresh)
   {
     set par(first-line-indent:0pt,justify:false,leading:lead,spacing:if fresh{lead+6pt}else{lead})
@@ -290,9 +294,7 @@
       if h.level==1{
         chapterbreak()
         if ordinal and is-intro(h.body){counter(heading).update(0)}
-        counter(figure.where(kind:image)).update(0)
-        counter(figure.where(kind:table)).update(0)
-        counter(math.equation).update(0)
+        for target in (figure.where(kind:image),figure.where(kind:table),math.equation) {counter(target).update(0)}
         let n=counter(heading).at(h.location()).first()
         block(width:100%,above:0pt,below:if fresh{24pt+lead}else{36pt+lead},sticky:true,{
           if ordinal{
@@ -322,9 +324,7 @@
     show heading.where(level:1):h=>{
       let n=counter(heading).at(h.location()).first()
       if n>1{chapterbreak()}
-      counter(figure.where(kind:image)).update(0)
-      counter(figure.where(kind:table)).update(0)
-      counter(math.equation).update(0)
+      for target in (figure.where(kind:image),figure.where(kind:table),math.equation) {counter(target).update(0)}
       block(width:100%,above:0pt,below:lead,sticky:true,cl([#numbering("EK 1.",n) #upc(h.body)],bold:true))
     }
     show heading.where(level:2):set heading(numbering:none,outlined:false)

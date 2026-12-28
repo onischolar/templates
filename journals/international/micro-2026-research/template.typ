@@ -1,117 +1,127 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 
-#let oni-template(meta:(:),slots:(:))={
-  show:oni-academic-defaults
-  let blind=meta.is_blind
-  let authors=if blind{()}else{meta.authors}
-  let pid=meta.at("paper_id",default:"")
-  let width=504pt
-  let gutter=18pt
-  let height=648pt
-  let margins=(x:.75in,y:1in)
-  let fol=context align(center,text(counter(page).display("1"),size:9pt))
-  let setup=(paper:"us-letter",margin:margins,header:none,footer:fol,footer-descent:19pt,numbering:none)
-  set document(title:meta.title,author:authors.map(a=>a.name))
-  set page(..setup,columns:2)
-  set columns(gutter:gutter)
-  set text(font:latin-serif,lang:"en",size:9pt,top-edge:.8em,bottom-edge:-.2em,hyphenate:true)
-  set par(justify:true,leading:2pt,spacing:2pt,first-line-indent:(amount:10pt,all:true))
-  let nums=(..a)=>{
-    let n=a.pos()
-    numbering("1.1",..n)
-  }
-  set par.line(numbering:if blind{n=>text(str(n),size:6pt,fill:red)}else{none},number-clearance:17pt,numbering-scope:"document")
-  show table:set par.line(numbering:none)
-  show footnote.entry:set par.line(numbering:none)
-  show figure.caption:set par.line(numbering:none)
-  set heading(numbering:nums)
-  let caps(c)={show regex("[a-z]+"):x=>text(size:.8em,upper(x.text));c}
-  let titled(h)=context{
-    if h.numbering!=none{[#nums(..counter(heading).at(h.location())) #h.body]}else{h.body}
-  }
-  show heading.where(depth:1):h=>block(width:100%,sticky:true,above:7pt,below:3pt,{
-    set par(first-line-indent:0pt)
-    text(size:12pt,weight:"bold",titled(h))
-  })
-  show heading.where(depth:2):h=>block(sticky:true,above:7pt,below:3pt,{
-    set par(first-line-indent:0pt)
-    text(size:10pt,weight:"bold",titled(h))
-  })
-  show heading.where(depth:3):h=>context{
-    let n=counter(heading).at(h.location())
-    text(size:10pt,weight:"regular",style:"italic",[#nums(..n) #h.body. ])
-  }
-  show heading.where(depth:4):it=>context{
-    let n=counter(heading).at(it.location())
-    text(size:10pt,weight:"regular",style:"italic",[#nums(..n) #it.body. ])
-  }
-  set math.equation(numbering:"(1)",number-align:end)
-  set figure.caption(separator:h(.45em))
-  show figure.where(kind:image):set figure(supplement:[Fig.])
-  show figure.where(kind:table):set figure(supplement:[TABLE],numbering:"I")
-  show figure.where(kind:table):set figure.caption(position:top)
-  show figure.caption:set text(size:9pt)
-  show figure.caption:set par(first-line-indent:0pt,leading:2pt,justify:false)
-  show figure.caption.where(position:top):it=>context align(center,block(sticky:true,{
-    set par(first-line-indent:0pt,leading:2pt)
-    [#it.supplement #it.counter.display(it.numbering)]
-    linebreak()
-    caps(it.body)
-  }))
-  show table:set text(size:9pt)
-  show table:set par(first-line-indent:0pt,leading:2pt)
-  set table(inset:(x:2pt,y:2pt))
-  show footnote.entry:set text(size:9pt)
-  show footnote.entry:set par(first-line-indent:0pt)
-  show link:l=>{
-    show regex("\\S{30,}"):x=>x.text.clusters().chunks(8).map(s=>s.join()).join(sym.zws)
-    l
-  }
-  let author-block(a)=align(center,block({
-    set par(justify:false,first-line-indent:0pt,leading:2pt,spacing:2pt)
-    text(size:11pt,a.name)
-    for key in ("department","affiliation","location","email","orcid"){
-      let v=if key=="affiliation"{a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup().join("\n")}else{a.at(key,default:"")}
-      if v!=""{
-        linebreak()
-        if key=="department" or key=="affiliation"{v}
-        else if key=="email"{link("mailto:"+v,v)}
-        else{v}
+#let oni-template(meta: (:), slots: (:)) = {
+  show: oni-academic-defaults
+  let blind = meta.is_blind
+  let authors = if blind { () } else { meta.authors }
+  let val(k, default: "") = meta.at(k, default: default)
+  let has(x) = x != none and x != "" and x != [] and x != ()
+  let year = val("conference_year")
+  let title = if has(year) { [MICRO #year] } else { [MICRO] }
+  let reading = val("export_file", default: "submission") == "complete"
+  let paper-id = val("paper_id")
+  let head = if has(val("meeting_line")) { val("meeting_line") } else { title }
+  let serif = ("Times New Roman",) + latin-serif
+  set document(title: meta.title, author: authors.map(a => a.name))
+  set page(paper: "us-letter", margin: (x: .75in, y: 1in), columns: 2,
+    header: context if here().page() > 1 { text(size: 8pt, head) },
+    footer: context align(center, text(size: 9pt, counter(page).display("1"))),
+    header-ascent: 10pt, footer-descent: 10pt, numbering: none)
+  set columns(gutter: .25in)
+  set text(font: serif, size: 9pt, lang: "en", hyphenate: true,
+    top-edge: 1em, bottom-edge: 0pt)
+  set par(justify: true, first-line-indent: 9pt, leading: 2pt, spacing: 2pt)
+  let front = block(width: 100%, {
+    set par(first-line-indent: 0pt, justify: false)
+    v(6pt)
+    align(center, text(size: 17.2pt, font: latin-sans, weight: "bold", meta.title))
+    if blind {
+      v(9pt)
+      align(center, text(font: latin-sans, size: 9pt, [
+        #title Submission \##if has(paper-id) { strong(paper-id) } else { [NaN] }
+        #strong[– Confidential Draft – Do NOT Distribute!!]
+      ]))
+    } else if authors.len() > 0 {
+      v(8pt)
+      let card(a) = align(center, block({
+        text(size: 11pt, a.name)
+        let units = a.at("affiliation_list", default: ()).map(u => if has(u.at("name_en", default: "")) { u.name_en } else { u.name }).filter(has)
+        if has(a.at("department", default: "")) { linebreak(); a.department }
+        if units.len() > 0 { linebreak(); units.join(", ") }
+        if has(a.at("location", default: "")) { linebreak(); a.location }
+        if has(a.at("email", default: "")) { linebreak(); a.email }
+        if has(a.at("orcid", default: "")) { linebreak(); a.orcid }
+      }))
+      for row in authors.chunks(3) {
+        grid(columns: row.map(_ => 1fr), gutter: 6pt, ..row.map(card))
+        v(4pt)
       }
     }
-  }))
-  let front={
-    set par(first-line-indent:0pt,leading:4pt,justify:false)
-    align(center,block(below:10pt,text(size:17.2pt,weight:"bold",meta.title)))
-    if blind and pid!=""{align(center,text(size:10pt,[MICRO 2026 Submission \##pid – Confidential Draft – Do NOT Distribute!!]))}
-    if authors.len()>0{
-      let limit=calc.min(3,authors.len())
-      for group in authors.chunks(limit){
-        let layout-cols=group.map(_=>1fr)
-        grid(columns:layout-cols,column-gutter:8pt,row-gutter:5pt,..group.map(author-block))
-        v(3pt)
-      }
-    }
-  }
-  context{
-    let measured=measure(front,width:width).height
-    if measured>height - 36pt{
-      set page(..setup,columns:1)
+    v(10pt)
+  })
+  context {
+    if measure(front, width: 7in).height > 8.5in {
+      set page(columns: 1)
       front
-    }else{
-      place(top+left,scope:"parent",float:true,clearance:12pt,block(width:100%,front))
+    } else {
+      place(top + left, scope: "parent", float: true, clearance: 6pt, front)
     }
   }
-  let fund=if blind{""}else{meta.at("funding",default:"")}
-  if fund!=""{footnote(numbering:n=>none,fund);counter(footnote).update(0)}
-  let abstracts=("abstract","abstract-en").map(k=>slots.at(k,default:none)).filter(x=>x!=none and x!=[])
-  if abstracts.len()>0{
-    block({set text(size:9pt,weight:"bold");set par(first-line-indent:0pt,leading:2pt)
-      [#emph[Abstract]—#abstracts.join(parbreak())]})
+  if not blind and has(val("funding")) {
+    footnote(numbering: n => none, val("funding"))
+    counter(footnote).update(0)
   }
-  oni-run-in-headings(slots.body,levels:(3,4))
-  if not blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgment];slots.acknowledgements}
-  if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt)}
-  if "appendix" in slots{heading(numbering:none)[Appendix];oni-run-in-headings(slots.appendix,levels:(3,4))}
+  set par.line(numbering: if blind { n => text(size: 6pt, fill: red, str(n)) } else { none }, number-clearance: 16pt, numbering-scope: "document")
+  show table: set par.line(numbering: none)
+  show figure.caption: set par.line(numbering: none)
+  show footnote.entry: set par.line(numbering: none)
+  show footnote.entry: set text(size: 8pt)
+  set heading(numbering: "1.1")
+  show heading: hd => block(width: 100%, sticky: true, above: 7pt, below: 3pt, {
+    set par(first-line-indent: 0pt, justify: false)
+    text(weight: "bold", size: if hd.level == 1 { 12pt } else { 10pt }, {
+      if hd.numbering != none { counter(heading).display(hd.numbering); h(1em) }
+      hd.body
+    })
+  })
+  // Headings and their content are separate semantic blocks.
+  let part(label, content) = {
+    heading(numbering: none, outlined: false, label)
+    block({ set par(first-line-indent: 0pt); content })
+  }
+  if "abstract" in slots { part([Abstract], slots.abstract) }
+  if meta.keywords_list.len() > 0 { part([Keywords], meta.keywords_list.join(", ")) }
+  if blind or has(val("publication_footer")) {
+    place(bottom + left, scope: "column", float: true, clearance: 4pt, block(width: 100%, {
+      set text(size: 7pt)
+      set par.line(numbering: none)
+      line(length: 36pt, stroke: .4pt)
+      if blind {
+        emph(title)
+        linebreak()
+        [ACM ISBN 978-X-XXXX-XXXX-X/XX/XX]
+        linebreak()
+        [https://doi.org/XXXXXXX.XXXXXXX]
+      } else { val("publication_footer") }
+    }))
+  }
+  show figure.caption: set text(size: 9pt, weight: "bold")
+  show figure.caption: set par(first-line-indent: 0pt, justify: false, leading: 2pt, spacing: 2pt)
+  show figure.where(kind: table): set figure.caption(position: top)
+  set figure.caption(separator: [: ])
+  set math.equation(numbering: "(1)")
+  slots.body
+  let anon-ack = slots.at("anonymous-acknowledgements", default: none)
+  if (not blind and has(slots.at("acknowledgements", default: none))) or has(anon-ack) {
+    part([Acknowledgments], {
+      if not blind and has(slots.at("acknowledgements", default: none)) { slots.acknowledgements; parbreak() }
+      if has(anon-ack) { anon-ack }
+    })
+  }
+  if has(slots.at("bib_manual", default: none)) or has(slots.bibliography) {
+    heading(numbering: none, outlined: false)[References]
+    if has(slots.bibliography) { render-bib(slots.bibliography, size: 8pt, leading: 2pt, entry-spacing: 2pt, hanging-indent: 12pt) }
+    else if has(slots.at("bib_manual", default: none)) { text(size: 8pt, slots.at("bib_manual")) }
+  }
+  if has(slots.at("appendix", default: none)) {
+    if reading {
+      pagebreak(weak: true)
+      set heading(numbering: "A.1", supplement: [Appendix])
+      counter(heading).update(0)
+      slots.appendix
+    } else {
+      block(width: 100%, above: 6pt, text(size: 9pt, style: "italic")[Appendix not included: MICRO does not accept appendices in the submission paper. Select Complete reading copy to view the appendix.])
+    }
+  }
 }

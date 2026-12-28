@@ -92,4 +92,12 @@
       if i < sections.len() - 1{pagebreak(weak:false)}
     }
   }
+  let active=sections.map(t=>t.at("slot"))
+  let all=current=>current.values().map(x=>x.at("sections").map(t=>t.at("slot"))).flatten().dedup()
+  let variants=if ja or en-variants==none{ja-variants}else{en-variants}
+  let omitted=all(variants).filter(key=>not active.contains(key) and has(s(key)))
+  if omitted.len()>0{
+    let destination=variants.pairs().filter(pair=>pair.last().at("sections").any(t=>omitted.contains(t.at("slot")))).map(pair=>pair.last().at("name")).join(if ja{"、"}else{", "})
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,if ja{[入力済みの項目は現在の申請様式に含まれていません。対応する種目（#destination）の様式を選択して確認してください。]}else{[Some filled sections belong to other application schemes. Select the relevant scheme (#destination) to review them.]})
+  }
 }

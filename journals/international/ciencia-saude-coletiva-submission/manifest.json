@@ -1,0 +1,143 @@
+{
+  "id": "ciencia-saude-coletiva-submission",
+  "name": {
+    "zh": "《科学与集体卫生》投稿稿",
+    "en": "Ciência & Saúde Coletiva Manuscript"
+  },
+  "description": {
+    "zh": "适用于《科学与集体卫生》的投稿主稿及标题页。",
+    "en": "For Ciência & Saúde Coletiva main manuscript and separate title page."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "Ciência & Saúde Coletiva — Instruções aos autores",
+    "url": "https://www.scielo.br/journal/csc/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ciencia-saude-coletiva-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Título em inglês."
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文题名",
+        "en": "Spanish title"
+      },
+      "description": "Título em espanhol."
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Título em português."
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文题名",
+        "en": "French title"
+      },
+      "description": "Título em francês, quando aplicável."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Termos separados por vírgulas."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "Termos separados por vírgulas."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Termos separados por vírgulas."
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文关键词",
+        "en": "French keywords"
+      },
+      "description": "Termos separados por vírgulas."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Página de título separada; a opção de anonimato é independente. Notas explicativas são incorporadas ao texto.",
+      "options": [
+        "main",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Tipo de artigo, por exemplo, Artigo de pesquisa."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-pt",
+    "abstract-fr",
+    "body",
+    "ai-use",
+    "figures",
+    "tables",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "data-availability",
+    "anonymous-data-availability",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-note",
+      "data-availability"
+    ]
+  }
+}

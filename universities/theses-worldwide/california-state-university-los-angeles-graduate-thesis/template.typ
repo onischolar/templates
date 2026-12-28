@@ -10,7 +10,15 @@
   let dept=if kind=="dissertation"{"Charter College of Education"}else{get("department")}
   let degree=if kind=="dissertation"{"Doctor of Education"}else{get("degree_name")}
   let discipline=if kind=="dissertation"{"Educational Leadership"}else{get("discipline")}
-  let full=has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+    or has(at("abbreviations"))
+    or has(at("figures"))
+    or has(at("endnotes"))
+    or has(at("glossary"))
+    or has(at("index"))
+    or (not meta.is_blind and (has(at("acknowledgements")) or has(at("dedication"))))
+  )
   let lead=15.6pt
   let single=1.8pt
   let folio(fmt)=context align(center,counter(page).display(fmt))

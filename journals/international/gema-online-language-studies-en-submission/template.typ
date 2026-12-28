@@ -31,7 +31,7 @@
     c
   }
   set document(title:meta.title,author:aa.map(name))
-  set page(width:596pt,height:842pt,margin:(top:72.2pt,bottom:72pt,left:72.8pt,right:71.6pt),header-ascent:50.14%,footer-descent:1.8%,
+  set page(paper:"a4",margin:1in,header-ascent:50.14%,footer-descent:1.8%,
     header:context {
       align(right,line-text(counter(page).display("1")))
       align(left,line-text(emph[GEMA Online#super[®] Journal of Language Studies]))

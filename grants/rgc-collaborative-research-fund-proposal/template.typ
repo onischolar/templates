@@ -84,4 +84,52 @@
     if work{pagebreak(weak:true)}
     section([Technology Transfer Plan],s("transfer"))
   }
+  if meta.at("document_part", default: "working") in ("objectives", "impact", "research", "timetable", "figures", "transfer",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+    let lang = meta.at("lang", default: "en-GB")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "文獻表不列在此匯出稿中。請在匯出選項中選擇「參考文獻」產生。" }
+      else if code == "zh" { "文献表不列在此导出件中。请在导出选项中选择“參考文獻”生成。" }
+      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « References » dans les options d’export." }
+      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「References」を選択してください。" }
+      else { "The reference list belongs in a separate export. Select “References” in the export options to create it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+
+  // Filled fields belonging to another official form or attachment remain in the manuscript.
+  let omitted-field-notice(keys, en, zh, tw, ko, ar, private:false) = {
+    if (not private or not meta.is_blind) and keys.any(k => slots.at(k,default:none) not in (none,"",[],[ ],())) {
+      let lang = meta.at("lang", default:"en")
+      let code = meta.at("lang_code", default:"en")
+      let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { "目前匯出稿未包含已填寫的其他欄目。" + tw }
+      else if code == "zh" { "当前导出件不包含已填写的其他栏目。" + zh }
+      else if code == "ko" and ko != en { "현재 내보내기에 다른 양식의 입력 내용이 포함되어 있지 않습니다. " + ko }
+      else if code == "ar" and ar != en { "هذا التصدير لا يتضمن محتوى النموذج الآخر. " + ar }
+      else { "Content entered for another form is not included in this export. " + en }
+      block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,breakable:true,text(notice))
+    }
+  }
+  if not pre or part not in ("working","research") {
+    omitted-field-notice(
+      (
+      "collaboration",
+    ),
+      "Choose Preliminary and either Working copy or Research plan to review the collaboration plan.",
+      "请选择“初步＋全部研究正文预览”或“初步＋研究计划”查看合作计划。",
+      "請選擇「初步＋全部研究正文預覽」或「初步＋研究計劃」查看合作計劃。",
+      "Choose Preliminary and either Working copy or Research plan to review the collaboration plan.",
+      "Choose Preliminary and either Working copy or Research plan to review the collaboration plan.",
+    )
+  }
+  if part != "transfer" and not (pre and work) {
+    omitted-field-notice(
+      (
+      "transfer",
+    ),
+      "Choose Technology Transfer Plan, or Preliminary + Working copy, to review the technology transfer plan.",
+      "请选择“技术转移计划”或“初步＋全部研究正文预览”查看。",
+      "請選擇「技術轉移計劃」或「初步＋全部研究正文預覽」查看。",
+      "Choose Technology Transfer Plan, or Preliminary + Working copy, to review the technology transfer plan.",
+      "Choose Technology Transfer Plan, or Preliminary + Working copy, to review the technology transfer plan.",
+    )
+  }
 }

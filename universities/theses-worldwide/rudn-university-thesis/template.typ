@@ -241,10 +241,15 @@
       }
     }
   }else{
-    context if query(heading.where(outlined:true)).len()>0{
-      part([Оглавление],{set par(first-line-indent:0pt);outline(title:none,depth:4,indent:12pt)},listed:false)
-      pagebreak(weak:true)
+    let omitted-section-notice={
+      if research and (has(s("abstract")) or has(s("abstract-en"))) {
+        block(width:100%,above:8pt,below:8pt,[Автореферат не включён в этот PDF. Выберите «Автореферат» в настройках экспорта для отдельного файла.])
+      }
     }
+    context if query(heading.where(outlined:true)).len()>0{
+      part([Оглавление],{set par(first-line-indent:0pt);{outline(title:none,depth:4,indent:12pt);omitted-section-notice}},listed:false)
+      pagebreak(weak:true)
+    }else{omitted-section-notice}
     if has(s("abbreviations")){part([Список сокращений и условных обозначений],s("abbreviations"))}
     if has(s("glossary")){part([Словарь терминов],s("glossary"))}
     if has(s("introduction")){part([Введение],s("introduction"),owned-heading:true)}
@@ -262,6 +267,8 @@
       s("body")
     }
     if has(s("conclusion")){part([Заключение],s("conclusion"))}
+    if named and has(s("abstract-cover-verso")) {block(width:100%,above:6pt,below:6pt,[Оборот титульного листа автореферата не входит в этот PDF. Выберите научную степень и вывод «Автореферат».])}
+    if named and has(s("publications")) {block(width:100%,above:6pt,below:6pt,[Список публикаций по теме диссертации выводится в автореферате: выберите научную степень и вывод «Автореферат».])}
     bib()
     if has(s("appendix")){
       pagebreak(weak:true)

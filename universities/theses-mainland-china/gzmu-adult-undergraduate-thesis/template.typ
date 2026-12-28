@@ -107,14 +107,42 @@
   }
   slots.body
   if (slots.at("bibliography", default: none) not in (none, [], [ ])) {cut();mark([参考文献]);v(front-base);render-bib(slots.bibliography,size:10.5pt,leading:front-gap,entry-spacing:front-gap)}
-  if use("appendix") != [] {
-    cut()
-    let i=calc.max(1,int(get("appendix_number")))
-    let app-symbol=if i <= 20 {numbering("①",i)} else {str(i)}
-    mark([附录#i]);v(15pt)
-    counter(math.equation).update(0)
-    set math.equation(numbering:n=>[（#(app-symbol)-#n）])
-    use("appendix")
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(calc.max(1,int(get("appendix_number"))) - 1)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
   }
+  if use("appendix")not in (none,[],[ ]){cut();render-appendix(use("appendix"))}
   if not blind and use("acknowledgements") != [] {cut();mark([致　谢]);use("acknowledgements")}
 }

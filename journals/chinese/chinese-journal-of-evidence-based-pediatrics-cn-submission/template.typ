@@ -2,6 +2,13 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let meta = {
+    let out = meta
+    if meta.is_blind {
+      for (key, safe) in (("conflict","anonymous_conflict"),) { out.insert(key, meta.at(safe, default: "")) }
+    }
+    out
+  }
   show: oni-academic-defaults
   let has(x) = x not in (none, "", [], [ ])
   let get(k) = meta.at(k, default: "")

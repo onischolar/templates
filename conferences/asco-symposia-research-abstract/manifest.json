@@ -1,0 +1,51 @@
+{
+  "id": "asco-symposia-research-abstract",
+  "name": {
+    "zh": "美国临床肿瘤学会专题会议研究摘要",
+    "en": "ASCO Symposia Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 ASCO Breakthrough、消化道肿瘤、泌尿生殖系统肿瘤和质量医疗专题会议的普通研究摘要。题名、正文及单表共限 2,600 字符（空格不计）；限 1 表 10 行，不收插图，文献在正文内注明。",
+    "en": "General research abstract for ASCO Breakthrough, GI, GU and Quality Care symposia. Title, body and one table share 2,600 non-space characters; at most 10 table rows, no illustrations. Cite sources inline."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ASCO Breakthrough 2027 Submission Guidelines & Requirements",
+    "url": "https://www.asco.org/breakthrough/abstracts-presentations/submission-details/requirements"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "tables",
+    "funding",
+    "trial-registration"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "funding",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "author_degrees"
+    ]
+  },
+  "params": {
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Academic degrees in author order, separated by semicolons, e.g. MD;PhD;RN."
+    }
+  }
+}

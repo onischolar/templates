@@ -36,35 +36,35 @@
     c(title)
     if m("subtitle")!=""{v(5pt);c(m("subtitle"),z:14pt)}
   }
-  page(..size,margin:(top:20mm,bottom:40mm,x:20mm),numbering:none,header:none,footer:none,{
+  let cover-date=m("academic_year")
+  let cover()=page(..size,margin:(top:20mm,bottom:40mm,x:20mm),numbering:none,header:none,footer:none,{
     set par(first-line-indent:0pt,justify:false,leading:7pt,spacing:0pt)
-    block(width:100%,height:34pt,{
-      text(degree-name,size:14pt)
-      if m("academic_year")!=""{
-        linebreak()
-        [#m("academic_year")#if not english{[학년도]}]
-      }
-    })
-    v(20mm)
+    block(width:100%,text(degree-name,size:14pt))
+    v(60mm - 20mm - 14pt)
     block(width:100%,inset:(x:20mm),full-title())
     v(1fr)
+    if cover-date!=""{
+      c(cover-date,z:14pt)
+      v(10mm)
+    }
     identity()
   })
-  page(..size,margin:(top:60mm,bottom:40mm,x:30mm),numbering:none,header:none,footer:none,{
-    full-title()
-    v(1fr)
-    identity()
-  })
+  cover()
+  cover()
   page(..size,margin:(top:50mm,bottom:40mm,x:20mm),numbering:none,header:none,footer:none,{
-    full-title()
+    block(width:100%,inset:(x:20mm),full-title())
     v(15mm)
-    c(if english{[Supervisor: #private("supervisor")]}else{[지도교수 #private("supervisor")]},z:14pt)
-    v(10pt)
+    if private("supervisor")!=""{
+      c(if english{[Supervisor: #private("supervisor")]}else{[지도교수 #private("supervisor")]},z:14pt)
+      v(10pt)
+    }
     c(if english{[Submitted in partial fulfilment of the requirements for the #degree-name.]}else{[이 논문을 #m("degree_field") #degree 학위 청구논문으로 제출함.]},z:14pt)
-    v(14pt)
-    c(m("submit_date"),z:14pt)
-    v(20mm)
-    c(name)
+    v(1fr)
+    if m("submit_date")!=""{
+      c(m("submit_date"),z:14pt)
+      v(20mm)
+    }
+    identity()
   })
   page(..size,margin:(top:50mm,bottom:30mm,x:25mm),numbering:none,header:none,footer:none,{
     c(if english{[The #degree-name #if name!=""{[of #name ]}is approved.]}else{[#if name!=""{[#name 의 ]}#m("degree_field") #degree 학위논문을 인준함]},z:20pt,lead:7pt)
@@ -109,8 +109,9 @@
     ]))
     if not meta.is_blind and has("acknowledgements"){front(words.ack,s("acknowledgements"))}
     if english and has("abstract-ko"){front(words.kr,{set text(lang:"ko",region:"KR");s("abstract-ko")})}
-    if not english and has("abstract"){front(words.kr,{
-      s("abstract")
+    let primary-ko=if has("abstract"){s("abstract")}else{s("abstract-ko")}
+    if not english and primary-ko not in (none,[],[ ]){front(words.kr,{
+      primary-ko
       if meta.keywords_list.len()>0{v(6.6pt);[#strong[주제어:] #meta.keywords_list.join(", ")]}
     })}
     let en-abs=if english{s("abstract")}else{s("abstract-en")}

@@ -195,7 +195,7 @@
     align(center,heading(numbering:none,text(font:("중고딕",)+zh-sans,[부 록])))
     v(1fr)
     next()
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [부록])
     counter(heading).update(0)
     show heading.where(level:1):it=>{
       reset()

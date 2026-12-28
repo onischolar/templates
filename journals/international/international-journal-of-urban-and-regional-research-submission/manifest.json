@@ -1,0 +1,128 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "id": "international-journal-of-urban-and-regional-research-submission",
+  "name": {
+    "zh": "《国际城市与区域研究杂志》投稿稿",
+    "en": "International Journal of Urban and Regional Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《国际城市与区域研究杂志》研究论文投稿及相关独立文件。",
+    "en": "For research submissions and accompanying files for International Journal of Urban and Regional Research."
+  },
+  "citationStyle": "international-journal-of-urban-and-regional-research",
+  "reference": {
+    "label": "IJURR Submission Guidelines 2023",
+    "url": "https://www.ijurr.org/wp-content/uploads/2023/09/IJURR-Author-Guidelines-2023.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        }
+      },
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "zh": "图表序号",
+        "en": "Display index"
+      },
+      "description": "0 exports all; a positive number selects one figure or table.",
+      "default": 0,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-note",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "cover-letter",
+    "figures",
+    "tables",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-note",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

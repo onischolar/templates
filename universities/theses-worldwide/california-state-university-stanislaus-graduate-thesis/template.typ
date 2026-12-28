@@ -16,7 +16,10 @@
   let members=if meta.is_blind{()}else{get("committee").split("\n\n").filter(x=>x!="")}
   let copyrights=not meta.is_blind and has(name) and has(get("copyright_year"))
   let front-count=2 + if copyrights{1}else{0} + if has(at("dedication")) and not meta.is_blind{1}else{0} + if has(at("acknowledgements")) and not meta.is_blind{1}else{0}
-  let full=has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+    or (not meta.is_blind and (has(at("dedication")) or has(at("acknowledgements"))))
+  )
   let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}
   let is-top(c)=c.func()==heading and {let l=c.fields().at("level",default:auto);if l==auto{c.fields().at("depth",default:1)==1}else{l==1}}
   let app=if has(at("appendix")){seq(oni-run-in-headings(at("appendix"),levels:(5,6)))}else{()}

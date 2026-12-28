@@ -1,0 +1,107 @@
+{
+  "id": "acta-societatis-botanicorum-poloniae-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "《波兰植物学会学报》投稿论文",
+    "en": "Acta Societatis Botanicorum Poloniae — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《波兰植物学会学报》植物学研究与综述投稿，含文末图表及补充信息。",
+    "en": "For botanical research and review manuscripts submitted to Acta Societatis Botanicorum Poloniae, including end-of-manuscript supportive materials."
+  },
+  "reference": {
+    "label": "Acta Societatis Botanicorum Poloniae — Author Guidelines",
+    "url": "https://www.journalssystem.com/asbp/Author-guidelines,3709.html"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Manuscript includes tables and figure captions; Complete includes original figures.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the manuscript category.",
+      "setup": true,
+      "options": [
+        "Original research paper",
+        "Review",
+        "New floristic data",
+        "Checklist",
+        "Recent advances in superbarcoding"
+      ],
+      "default": "Original research paper"
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": "Short title of no more than eight words.",
+      "setup": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "On for submission; off for an accessible reading copy.",
+      "default": true,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest"
+    ]
+  }
+}

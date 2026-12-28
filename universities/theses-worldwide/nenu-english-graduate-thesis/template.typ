@@ -107,8 +107,17 @@
   counter(page).update(1)
   let abs-show(english,doc,kws)={
     h1(if english{[Abstract]}else{[摘　　要]})
-    show figure:none;show image:none;show table:none
+    show figure.where(kind: image): set figure(alt:if english {"Figure omitted from the abstract."} else {"摘要中的图未排入。"})
+      show figure.where(kind: table): set figure(alt:if english {"Table omitted from the abstract."} else {"摘要中的表未排入。"})
+      show figure.where(kind: image): _ => block(width:100%,above:4pt,below:4pt,if english {[Figure omitted from the abstract in this format. Move it to the main text.]} else {[此版式摘要不排图，请移至正文。]})
+      show figure.where(kind: table): _ => block(width:100%,above:4pt,below:4pt,if english {[Table omitted from the abstract in this format. Move it to the main text.]} else {[此版式摘要不排表，请移至正文。]})
+      show image: _ => block(width:100%,above:4pt,below:4pt,if english {[Figure omitted from the abstract in this format. Move it to the main text.]} else {[此版式摘要不排图，请移至正文。]});
+      let omitted-raw-table=label("oni-abstract-raw-table-"+if english {"en"} else {"zh"})
+      show table: _ => [#metadata(none)#omitted-raw-table]
     doc
+    context if query(omitted-raw-table).len()>0 {
+      block(width:100%,above:4pt,below:4pt,if english {[Uncaptioned table omitted from the abstract in this format. Move it to the main text.]} else {[此版式摘要不排无题表，请移至正文。]})
+    }
     if kws.len()>0{
       v(23.4pt);block({
         if english{set par(first-line-indent:0pt,hanging-indent:5.95 * .5em);[#strong[Key words:] #kws.join("; ")]}

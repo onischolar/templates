@@ -13,7 +13,7 @@
   let names=if named {m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)} else {()}
   let degree=m("degree",d:"Doctor of Philosophy")
   if degree=="Other" {degree=m("other_degree")}
-  let lead=if m("line_spacing",d:"1.5")=="2" {12pt} else {6pt}
+  let lead=if m("line_spacing",d:"1.5")=="2" {15.6pt} else {8.7pt}
   let font=if m("font_family",d:"serif")=="sans" {("Arial",)+latin-sans} else {("Times New Roman",)+latin-serif}
   let gap=lead+4pt
   let flip()=pagebreak(weak:true)

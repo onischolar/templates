@@ -1,0 +1,115 @@
+{
+  "id": "earth-surface-processes-and-landforms-submission",
+  "name": {
+    "zh": "《地表过程与地貌》投稿稿",
+    "en": "Earth Surface Processes and Landforms Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《地表过程与地貌》的学术论文投稿，含正文及独立补充材料。",
+    "en": "For Earth Surface Processes and Landforms article submissions, with manuscript and separate supporting material."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Earth Surface Processes and Landforms — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10969837/homepage/forauthors.html"
+  },
+  "citationStyle": "earth-surface-processes-and-landforms",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "title",
+        "graphical-text",
+        "graphical-image"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立支持材料",
+          "en": "Supporting material"
+        },
+        "title": {
+          "en": "title page",
+          "zh": "独立署名页"
+        },
+        "graphical-text": {
+          "en": "Graphical abstract text",
+          "zh": "图形摘要文字"
+        },
+        "graphical-image": {
+          "en": "Graphical abstract image",
+          "zh": "图形摘要图片"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Short title under 70 characters."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "short_title"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement"
+    ]
+  },
+  "slotOrder": [
+    "correspondence",
+    "present-addresses",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ethics-statement",
+    "ai-declaration",
+    "appendix",
+    "supporting-note",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "supplementary",
+    "graphical-abstract",
+    "graphical-abstract-text"
+  ],
+  "requires": "0.18.4"
+}

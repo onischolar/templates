@@ -4,19 +4,19 @@
   "category": "journal",
   "lang": "en-GB",
   "name": {
-    "zh": "英国机械工程师学会论文集投稿稿",
-    "en": "IMechE Proceedings Journal Manuscript"
+    "zh": "Sage 机械与材料工程期刊投稿稿",
+    "en": "Sage Mechanical and Materials Engineering (Vancouver) Manuscript"
   },
   "description": {
-    "zh": "适用于 IMechE Proceedings A、B、C、E、I、M 分刊的初投稿，含声明分栏。各刊摘要及限字要求有区别。",
-    "en": "Initial submissions to IMechE Proceedings Parts A, B, C, E, I and M, with separate statements and declarations; abstract and length limits vary by journal."
+    "zh": "适用于 IMechE Proceedings 及采用 Sage Vancouver 引文格式的机械、复合材料与智能材料期刊初投稿。",
+    "en": "Initial manuscripts for IMechE Proceedings and Sage mechanical and materials journals using Sage Vancouver references."
   },
   "reference": {
     "label": "Sage current IMechE Part A/B/C/E/I/M author guidelines (December 2026)",
     "url": "https://journals.sagepub.com/author-instructions/pia"
   },
-  "citationStyle": "sage-vancouver",
-  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/imeche-proceedings-submission/citation-locator.csl",
+  "requires": "0.19.0",
   "params": {
     "correspondence": {
       "type": "string",
@@ -25,10 +25,73 @@
         "en": "Corresponding author"
       },
       "description": "Optional corresponding author name and contact information."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": "Main manuscript and separate supplementary file; complete copy keeps both for review.",
+      "options": [
+        "complete",
+        "main",
+        "supplement"
+      ],
+      "default": "complete",
+      "setup": true,
+      "optionLabels": {
+        "complete": {
+          "en": "Complete copy",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "独立补充材料"
+        }
+      }
+    },
+    "translated_abstract_language": {
+      "type": "string",
+      "label": {
+        "en": "Translated abstract language",
+        "zh": "译文摘要语言"
+      },
+      "description": "Optional second abstract for Intelligent Material Systems and Structures; use its corresponding section.",
+      "options": [
+        "zh",
+        "fr",
+        "de",
+        "es"
+      ],
+      "default": "zh",
+      "optionLabels": {
+        "zh": {
+          "en": "Chinese",
+          "zh": "中文"
+        },
+        "fr": {
+          "en": "French",
+          "zh": "法语"
+        },
+        "de": {
+          "en": "German",
+          "zh": "德语"
+        },
+        "es": {
+          "en": "Spanish",
+          "zh": "西班牙语"
+        }
+      }
     }
   },
   "slotOrder": [
     "abstract",
+    "abstract-other",
     "body",
     "acknowledgements",
     "author-contributions",
@@ -41,7 +104,12 @@
     "bibliography",
     "appendix",
     "supplementary",
-    "contact-details"
+    "contact-details",
+    "anonymous-ethics",
+    "anonymous-consent",
+    "anonymous-consent-publication",
+    "anonymous-ai-declaration",
+    "anonymous-data-availability"
   ],
   "review": {
     "privateFields": [
@@ -61,7 +129,12 @@
       "acknowledgements",
       "funding",
       "contact-details",
-      "author-note"
+      "author-note",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "conflicts",
+      "data-availability"
     ]
   }
 }

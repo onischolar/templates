@@ -1,6 +1,8 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let keyword-notice(en,zh,tw)=block(width:100%,above:6pt,text(style:"italic",if meta.at("lang",default:"en-US") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.at("lang_code",default:"en")=="zh"{zh}else{en}))
+  let keyword-values=(meta.keywords_list+meta.keywords_en_list).dedup()
   show: oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
@@ -53,8 +55,8 @@
   show heading.where(level:3):h=>strong([#h.body. ])
   let named-manuscript=false
 
-  let mode=g("document_part",d:"manuscript")
-  let named=not meta.is_blind and (mode in ("title","review-copy","accepted") or named-manuscript)
+  let mode = g("document_part",d:"manuscript")
+  let named = not meta.is_blind and (mode in ("title", "review-copy", "accepted", "manuscript",) or named-manuscript)
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
   let raw-head=if g("short_title")!=""{g("short_title")}else{meta.title}
   let head-words=raw-head.split(" ")
@@ -89,13 +91,13 @@
   }
   let abstract()={
     if available("abstract"){section("Abstract","abstract")}
-    if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join("; ")])}
+    if keyword-values.len()>0{block([Keywords: #keyword-values.join("; ")])}
   }
   let suppl()={
     first-title([Supplementary material])
     if named {for a in authors{block(a.name)}}
     first-title()
-    section("Supplementary material","supplement")
+    if available("supplement") {s("supplement");parbreak()}
     if available("appendix"){section("Appendix","appendix")}
   }
 
@@ -110,14 +112,14 @@
       [#metadata((index:i,body:it.body))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
     }
   }
-  let endnotes()=context{
+  let endnotes(include-manual:true)=context{
     let entries=query(<submission-endnote>).map(e=>e.value)
-    if entries.len()>0 or available("notes"){
+    if entries.len()>0 or (include-manual and available("notes")){
       heading(numbering:none)[FOOTNOTES]
       for e in entries{
         block(width:100%,[#metadata(none)#label("submission-endnote-"+str(e.index))#super(str(e.index)) #e.body])
       }
-      if available("notes"){s("notes")}
+      if include-manual and available("notes"){s("notes")}
     }
   }
 
@@ -164,6 +166,7 @@
     first-title()
     if named{ident()}
     if mode=="review-copy"{abstract()}
+    if mode=="manuscript" and (available("abstract") or keyword-values.len()>0) {keyword-notice("Abstract and keywords: Select “Separate abstract and word count” to export them separately.","摘要和关键词需另交。请选择“摘要文件”导出。","摘要與關鍵詞須另行提交。請選擇「摘要檔案」匯出。")}
     {
       show figure.where(kind:image):mark
       show figure.where(kind:table):mark
@@ -177,5 +180,14 @@
     deferred(image)
     if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}
     if mode=="review-copy"{section("Supplementary material","supplement")}
+  }
+  if mode not in ("manuscript","review-copy") {endnotes(include-manual:false)}
+  if mode=="supplement" and (available("supplement") or available("appendix")){refs(lead:15.6pt,gap:15.6pt)}
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
   }
 }

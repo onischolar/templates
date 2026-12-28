@@ -1,0 +1,179 @@
+{
+  "id": "journal-of-public-health-management-and-practice-research-submission",
+  "name": {
+    "zh": "《公共卫生管理与实践杂志》研究论文",
+    "en": "Journal of Public Health Management & Practice Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《公共卫生管理与实践杂志》原创研究投稿，支持完整核对稿及所需独立提交文件。",
+    "en": "Original research submissions to Journal of Public Health Management & Practice, with a complete review copy and separate files."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Journal of Public Health Management & Practice Author Guidelines",
+    "url": "https://jphmpdirect.com/information-for-authors/"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "选择投稿稿、完整核对稿或需单独提交的文件。",
+        "en": "Choose the manuscript, complete review copy, or separate submission file."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "tables",
+        "figures",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Separate figure legends"
+        },
+        "supplement": {
+          "zh": "单独补充材料",
+          "en": "Separate supplement"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Full mailing address of corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者联系电话。",
+        "en": "Corresponding author telephone number."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者资历",
+        "en": "Author credentials"
+      },
+      "description": {
+        "zh": "按作者顺序填资历，用分号分隔。",
+        "en": "Credentials in author order, separated by semicolons."
+      },
+      "default": ""
+    },
+    "author_titles": {
+      "type": "string",
+      "label": {
+        "zh": "作者职位",
+        "en": "Author job titles"
+      },
+      "description": {
+        "zh": "按作者顺序填写职位，用分号分隔。",
+        "en": "Job titles in author order, separated by semicolons."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-methods",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-intervention",
+    "abstract-outcomes",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "consent",
+    "consent-publication",
+    "data-availability",
+    "conflict-of-interest",
+    "funding",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "implications",
+    "source-of-funding",
+    "author-justification",
+    "supplementary-description",
+    "publication-history",
+    "disclaimer"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "consent",
+      "consent-publication",
+      "data-availability",
+      "ai-disclosure"
+    ]
+  },
+  "class": "article"
+}

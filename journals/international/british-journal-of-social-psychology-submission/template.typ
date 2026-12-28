@@ -7,7 +7,7 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet")
+  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title=g("title")
   set document(title:title,author:authors.map(a=>a.name))
@@ -15,13 +15,20 @@
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading: set par(first-line-indent:0pt,leading:10pt,spacing:15.6pt,justify:false)
-  show heading: set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:1): set par(first-line-indent:0pt,leading:10pt,spacing:15.6pt,justify:false)
+  show heading.where(level:2): set par(first-line-indent:0pt,leading:10pt,spacing:15.6pt,justify:false)
+  show heading.where(level:3): set par(first-line-indent:0pt,leading:10pt,spacing:15.6pt,justify:false)
+  show heading.where(level:6): set par(first-line-indent:0pt,leading:10pt,spacing:15.6pt,justify:false)
+  show heading.where(level:1): set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:2): set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:3): set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:6): set block(width:100%,above:24pt,below:15.6pt,sticky:true)
   show heading: set text(size:12pt,weight:"bold")
+  show heading.where(level:1): set align(center)
   show heading.where(level:2): set text(size:12pt,weight:"bold")
   show heading.where(level:3): set text(size:12pt,weight:"bold",style:"italic")
-  show heading.where(level:4): set text(size:12pt,weight:"regular",style:"italic")
-  show heading.where(level:5): set text(size:12pt,weight:"regular",style:"italic")
+  show heading.where(level:4): it=>[#strong[#it.body.]#h(.3em)]
+  show heading.where(level:5): it=>[#strong[#emph[#it.body.]]#h(.3em)]
   show heading.where(level:6): set text(size:12pt,weight:"regular",style:"italic")
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:8pt)
@@ -32,6 +39,36 @@
   show table: set text(size:12pt)
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
+  // The two journal guides distinguish table note symbols from consecutive text notes.
+  set footnote.entry(separator:context{
+    if query(<bps-table-note>).len()==0{line(length:30%,stroke:.5pt)}
+  })
+  show footnote.entry:e=>context{
+    if not query(<bps-table-note>).any(x=>x.value.origin==e.note.location()){e}
+  }
+  let symbol-note(i)=("†","‡","§","¶").at(calc.rem(i - 1,4)) * (1 + int(calc.floor((i - 1)/4)))
+  show figure.where(kind:table): f=>context{
+    let owner=f.location()
+    let tnote=counter("bps-table-note")
+    tnote.update(0)
+    {
+      show footnote:n=>context{
+        tnote.step()
+        context{
+          let i=tnote.get().first()
+          [#metadata((owner:owner,index:i,body:n.body,origin:n.location()))<bps-table-note>#super(symbol-note(i))]
+        }
+      }
+      if query(<bps-table-note>).any(x=>x.value.owner==owner){block(sticky:true,f)}else{f}
+      context{
+        let entries=query(<bps-table-note>).map(x=>x.value).filter(x=>x.owner==owner)
+        for n in entries{
+          block(width:100%,above:4pt,[#super(symbol-note(n.index)) #n.body])
+        }
+        if entries.len()>0{counter(footnote).update(n=>calc.max(0,n - entries.len()))}
+      }
+    }
+  }
   show raw.where(block:true): oni-raw-block
 
   let first-title(t:title) = {
@@ -88,7 +125,7 @@
       else {s("bib_manual")}
     }
   }
-  let flow(x) = {if has(x){x}}
+  let flow(x) = {if has(x){oni-run-in-headings(x,levels:(4,5,))}}
   let appendices()={
     let material=s("appendix")
     if has(material){
@@ -114,7 +151,7 @@
   }
 
   if mode=="title" {first-title();if named{ident();abstract();private()}}
-  else if mode=="supplement" {first-title(t:[Supplementary material]);first-title();flow(s("supplement"))}
+  else if mode=="supplement" {first-title(t:[Supplementary material]);first-title();flow(s("supplement"));if available("supplement"){refs()}}
   else if mode=="figures" {first-title(t:[Figures]);flow(s("figures"))}
   else if mode=="tables" {first-title(t:[Tables]);flow(s("tables"))}
   else if mode=="figure-captions" {first-title(t:[Figure legends]);flow(s("figure-captions"))}
@@ -125,7 +162,20 @@
     flow(s("body"))
     if named{private()}
     refs()
+    if mode=="review-copy" {
+      if available("figures") {heading(numbering:none)[Figures];slots.at("figures",default:none)}
+      if available("tables") {heading(numbering:none)[Tables];slots.at("tables",default:none)}
+    }
     appendices()
     if mode=="review-copy"{section("Supplementary material","supplement")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
+    if omitted-slot("figures") {omission-notice("The separate Figures section is not included in this main export. Select Separate figures to view or export them.")}
+    if omitted-slot("tables") {omission-notice("The separate Tables section is not included in this main export. Select Separate tables to view or export them.")}
   }
 }

@@ -1,0 +1,138 @@
+{
+  "id": "international-journal-of-precision-engineering-and-manufacturing-submission",
+  "name": {
+    "zh": "国际精密工程与制造杂志投稿论文",
+    "en": "International Journal of Precision Engineering and Manufacturing Submission"
+  },
+  "description": {
+    "zh": "适用于韩国精密工程学会精密工程与制造系列期刊的英文投稿。",
+    "en": "For English-language submissions to the Korean Society for Precision Engineering’s precision engineering and manufacturing journals."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "IJPEM OUP Author Guidelines",
+    "url": "https://academic.oup.com/ijpem/pages/author-guidelines"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the named manuscript, complete proof or independent supplementary material. Graphical abstract is a separate landscape image.",
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "supplement",
+        "graphical",
+        "figures",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "正式主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author’s full postal address."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    },
+    "equal_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "共同贡献",
+        "en": "Equal contribution"
+      },
+      "description": "Equal first/senior authors, e.g. A. Lee and C. Kim contributed equally."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "graphical-abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "data-availability",
+    "data-availability-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "cover-letter",
+    "declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "equal_contribution"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "cover-letter",
+      "declaration",
+      "consent",
+      "data-availability"
+    ]
+  }
+}

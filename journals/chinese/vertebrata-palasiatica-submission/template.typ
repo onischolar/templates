@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc, appendix-label: "附录") = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { appendix-label + " " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: text(appendix-label))
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   let en=meta.lang_code=="en"
   show: oni-figures.with(translated:if en{(image:[图],table:[表])}else{(image:[Fig.],table:[Table])})
@@ -91,7 +127,7 @@
   show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
   set math.equation(numbering:"(1)",number-align:end)
   slot("body")
-  if has(slot("appendix")){heading(numbering:none)[#if en{[Appendix]}else{[附录]}];slot("appendix")}
+  if has(slot("appendix")){render-appendix(slot("appendix"), appendix-label: if en{"Appendix"}else{"附录"})}
   if not meta.is_blind and has(slot("acknowledgements")){
     row([#strong[#if en{[Acknowledgements]}else{[致谢]}]　#slot("acknowledgements")],fs:10.5pt,face:if en{latin-serif}else{zh-serif},pitch:15.3pt)
   }

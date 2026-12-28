@@ -1,0 +1,116 @@
+{
+  "id": "salud-publica-de-mexico-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es",
+  "name": {
+    "en": "Salud Pública de México Original Article",
+    "zh": "《墨西哥公共卫生》原创研究论文投稿"
+  },
+  "description": {
+    "en": "Original and brief research articles for Salud Pública de México.",
+    "zh": "适用于《墨西哥公共卫生》的原创研究及简报投稿。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/salud-publica-de-mexico-submission/citation.csl",
+  "reference": {
+    "label": "Salud Pública de México – Normas para la publicación de manuscritos",
+    "url": "https://saludpublica.mx/index.php/spm/es/normas/index"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Archivo",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "La revisión completa muestra los cuadros y figuras al final. Elija texto principal y archivos independientes para el envío.",
+        "zh": "完整稿将图表置于文末；投稿时可选主稿及独立图表。"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "text-only",
+        "tables",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Documento completo",
+          "zh": "完整核对稿"
+        },
+        "tables": {
+          "en": "Cuadros",
+          "zh": "独立表件"
+        },
+        "figures": {
+          "en": "Figuras",
+          "zh": "独立图件"
+        },
+        "text-only": {
+          "en": "Texto principal sin cuadros ni figuras",
+          "zh": "主稿（图表另交）"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Título breve",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Título abreviado de hasta cinco palabras.",
+        "zh": "最多五个单词的短标题。"
+      }
+    },
+    "degrees": {
+      "type": "string",
+      "label": {
+        "en": "Grados académicos",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Grados de cada autor en el orden de la firma.",
+        "zh": "依作者署名顺序填写学位。"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondencia",
+        "zh": "通信地址"
+      },
+      "description": {
+        "en": "Dirección postal completa, adscripción y teléfono del autor de correspondencia.",
+        "zh": "通信作者单位、完整邮寄地址及电话。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "conflict-of-interest",
+    "funding",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "degrees",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "conflict-of-interest",
+      "funding"
+    ]
+  }
+}

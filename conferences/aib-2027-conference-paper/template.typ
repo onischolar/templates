@@ -48,7 +48,7 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show raw.where(block:true):oni-raw-block
 
-  let named=not meta.is_blind and g("document_part",d:"manuscript")=="review-copy"
+  let named = not meta.is_blind
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
   set page(numbering:"1",number-align:bottom+center)
   show heading.where(level:1):set align(center)

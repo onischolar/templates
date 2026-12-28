@@ -154,7 +154,7 @@
     abst("abstract-sk",words:get("keywords_sk"))
     abst("abstract",english:true,words:meta.keywords_list.join(", "))
   }else{
-    abst("abstract",words:meta.keywords_list.join(", "))
+    abst(if has(s("abstract")){"abstract"}else{"abstract-sk"},words:meta.keywords_list.join(", "))
     abst("abstract-en",english:true,words:meta.keywords_en_list.join(", "))
   }
   pagebreak(weak:true)

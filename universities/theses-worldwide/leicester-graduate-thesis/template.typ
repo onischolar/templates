@@ -77,6 +77,7 @@
     s("abstract")
   }
   if named {front([Acknowledgements],s("acknowledgements"))}
+  if not published and named and has(s("published-works")){block(width:100%,above:6pt,below:6pt,[The table of submitted published works is printed in the PhD or MD by published work format. Select that award if applicable.])}
   if published {front([Table of Published Works Submitted],s("published-works"))}
   context if query(heading.where(outlined:true)).len()>0 {
     next()
@@ -132,7 +133,7 @@
     if has(s("appendix")){
       next()
       counter(heading).update(0)
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [Appendix])
       s("appendix")
     }
     if has(s("bibliography")) {

@@ -1,0 +1,235 @@
+{
+  "id": "journal-of-medical-virology-research-article-submission",
+  "name": {
+    "zh": "医学病毒学杂志研究论文投稿",
+    "en": "Journal of Medical Virology Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于《Journal of Medical Virology》研究论文，200词摘要、罗马数字表号及独立补充材料。",
+    "en": "Research Articles for Journal of Medical Virology: 200-word abstract, Roman table numbering and separate supporting information."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-medical-virology-research-article-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Medical Virology Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10969071/homepage/forauthors.html"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "主稿、完整预览、图件或补材；独立自动书目请另建补材稿。",
+        "en": "Main manuscript, full preview, figures proof or separate supplement. For independent automatic references, create a new supplement manuscript."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "supplement",
+        "figures-file"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figures-file": {
+          "zh": "图件稿",
+          "en": "Figures file"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "zh": "如 +1 555 0100。",
+        "en": "Contact telephone, e.g. +1 555 0100."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "注册编号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验注册平台、编号和日期。",
+        "en": "Registration platform, identifier and date."
+      },
+      "default": ""
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": {
+        "zh": "不超过40个字符。",
+        "en": "Short title of at most 40 characters."
+      },
+      "default": ""
+    },
+    "work_institution": {
+      "type": "string",
+      "label": {
+        "zh": "研究机构",
+        "en": "Work institution"
+      },
+      "description": {
+        "zh": "开展研究的机构名称。",
+        "en": "Institution where the research was performed."
+      },
+      "default": ""
+    },
+    "author_titles": {
+      "type": "string",
+      "label": {
+        "zh": "作者职称",
+        "en": "Author titles"
+      },
+      "description": {
+        "zh": "按作者顺序填写职称，用分号分开；不列学位。",
+        "en": "Professional titles in author order, separated by semicolons. Do not list degrees."
+      },
+      "default": ""
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_consent_participate": {
+      "type": "string",
+      "label": {
+        "zh": "匿名参与同意",
+        "en": "Anonymous consent participate"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_consent_publication": {
+      "type": "string",
+      "label": {
+        "zh": "匿名出版同意",
+        "en": "Anonymous consent publication"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "data-availability",
+    "funding",
+    "conflict-of-interest",
+    "competing-interests",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "supplementary-references"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "work_institution",
+      "author_titles"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "competing-interests",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "asn-nutrition-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国营养学会 NUTRITION 年会研究摘要",
+    "en": "American Society for Nutrition (ASN) NUTRITION Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 NUTRITION 年会研究摘要。题名≤150字符、六栏正文≤2300字符（均不计空格），另填至少两个关键词。投稿不含图表，完整草稿可保留。",
+    "en": "Research abstract for NUTRITION Annual Meeting. Title ≤150 characters and six-section body ≤2,300 characters, excluding spaces; at least two keywords separately. No figures/tables for submission; complete-draft mode retains them."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NUTRITION 2027 Abstract Submission Guidelines and Instructions",
+    "url": "https://nutrition.org/meeting/present-your-science/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "funding",
+    "ai-disclosure",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete-draft"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿摘要（无图表）",
+          "en": "Submission proof (no graphics)"
+        },
+        "complete-draft": {
+          "zh": "完整草稿（含图表）",
+          "en": "Complete draft (with graphics)"
+        }
+      },
+      "description": "Submission proof flags prohibited figures/tables; complete draft includes them for review.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "funding",
+      "conflict-of-interest",
+      "ai-disclosure"
+    ]
+  }
+}

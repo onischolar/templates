@@ -1,6 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
   let contacts = authors.filter(a => a.at("corresponding", default: false))
@@ -11,11 +19,27 @@
   block(sticky: true, below: 10pt, text(font: latin-sans, size: 17pt, weight: "bold", meta.title))
   if authors.len() > 0 {
     let unit(a) = a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup().join("; ")
-    for u in authors.map(unit).dedup() {
-      let members = authors.filter(a => unit(a) == u)
-      let names = members.map(a => [#a.name#if a in contacts { super("*") }]).join(", ")
-      block(sticky: u != "", below: if u == "" { 3pt } else { 0pt }, names)
-      if u != "" { block(below: 5pt, text(size: 10pt, u)) }
+    let grouped=authors.map(unit).dedup().map(u=>authors.filter(a=>unit(a)==u)).flatten()
+    if grouped==authors {
+      for u in authors.map(unit).dedup() {
+        let members=authors.filter(a=>unit(a)==u)
+        let names=members.map(a=>[#a.name#if a in contacts {super("*")}]).join(", ")
+        block(sticky:u!="",below:if u=="" {3pt}else{0pt},names)
+        if u!="" {block(below:5pt,text(size:10pt,u))}
+      }
+    }else{
+      // Grouping non-adjacent coauthors by affiliation would change the submitted author order.
+      let affiliations(a)=a.at("affiliation_list",default:()).map(u=>{
+        let en=u.at("name_en",default:"")
+        if en!=""{en}else{u.name}
+      }).filter(u=>u!="").dedup()
+      let institutions=authors.map(affiliations).flatten().dedup()
+      let names=authors.map(a=>{
+        let marks=affiliations(a).map(u=>str(institutions.position(v=>v==u)+1)).join(",")
+        [#a.name#if marks!=""{super(marks)}#if a in contacts{super("*")}]
+      }).join(", ")
+      block(sticky:true,below:4pt,names)
+      for (i,u) in institutions.enumerate(){block(below:3pt,text(size:10pt,[#super(str(i+1)) #u]))}
     }
     if "present-addresses" in slots {
       block(below: 4pt, text(size: 10pt, slots.at("present-addresses")))
@@ -85,5 +109,26 @@
     }
   }
   section("extended-data", [Extended Data])
-  section("appendix", [Appendix])
+  if "appendix" in slots {
+    let ap=slots.appendix
+    let nodes=if ap.has("children"){ap.children}else{(ap,)}
+    let titled=nodes.any(x=>x.func()==heading and x.at("depth",default:1)==1)
+    counter(heading).update(0)
+    set heading(numbering:(..ns)=>{
+      let n=ns.pos()
+      if n.len()==1 {[Appendix #numbering("A",n.first()):]}
+      else {numbering("A.1",..n)}
+    },supplement:[Appendix])
+    show heading.where(level:1): h=>{
+      counter(math.equation).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      h
+    }
+    let app-number(n)=numbering("A.1",calc.max(1,counter(heading).get().first()),n)
+    set figure(numbering:app-number)
+    set math.equation(numbering:n=>[(#app-number(n))])
+    if not titled{heading(level:1,numbering:none)[Appendix A]}
+    ap
+  }
 }

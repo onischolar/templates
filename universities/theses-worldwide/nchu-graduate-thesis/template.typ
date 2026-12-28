@@ -104,7 +104,14 @@
     show heading:set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
     heading(level:1,numbering:none,outlined:listed,c)
   }
-  let zabs=if en{s("abstract-zh")}else{s("abstract")}
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zabs=if en{s("abstract-zh")}else{merge-primary("abstract-zh")}
   if has(zabs){
     zh({
       title-heading(zh([摘要],kind:"emph"),listed:false)
@@ -115,7 +122,7 @@
     },kind:"emph")
     next()
   }
-  let eabs=if en{s("abstract")}else{s("abstract-en")}
+  let eabs=if en{merge-primary("abstract-en")}else{s("abstract-en")}
   if has(eabs){
     text-en({
       title-heading([Abstract],listed:false)

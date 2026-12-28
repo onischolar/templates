@@ -28,7 +28,7 @@
   let names = if named { m("authors", d: ()).map(a => a.at("name", default: "")).filter(has) } else { () }
   let degree = m("degree", d: "Doctor of Philosophy")
   if degree == "Other" { degree = m("other_degree") }
-  let lead = if m("line_spacing", d: "1.5") == "2" { 12pt } else { 6pt }
+  let lead = if m("line_spacing", d: "1.5") == "2" { 15.6pt } else { 8.7pt }
   let abs-lead = if m("abstract_spacing", d: "1.5") == "1" { 0pt } else { 6pt }
   let nonempty = has(s("body")) or has(s("abstract")) or has(s("bibliography")) or has(s("appendix"))
   set document(title: m("title"), author: names)

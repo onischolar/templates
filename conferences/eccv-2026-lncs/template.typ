@@ -117,6 +117,7 @@
     if r and not supplement{pagebreak(weak:true)}
     section(if supplement or r{[Supplementary Material]}else{[Appendix]},slots.appendix)
   }else if supplement{section([Supplementary Material],slots.body)}
+  if g("output_part")=="main" and slots.at("appendix",default:none) not in (none,[],[ ]) { block(width:100%,above:6pt,text(style:"italic")[Appendix not included in the main paper. Select Separate supplement to export it or Combined proof to inspect it.]) }
   if supplement and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     section([References],render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))
   }

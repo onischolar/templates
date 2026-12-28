@@ -1,0 +1,134 @@
+{
+  "id": "journal-of-asian-economics-submission",
+  "name": {
+    "zh": "亚洲经济学杂志投稿论文",
+    "en": "Journal of Asian Economics Submission"
+  },
+  "description": {
+    "zh": "适用于亚洲经济学杂志英文投稿，支持正式主稿、研究亮点、图形摘要和补充材料。",
+    "en": "For English-language submissions to Journal of Asian Economics, with manuscript, highlights, graphical abstract and supplementary material exports."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of Asian Economics Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/journal-of-asian-economics/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-asian-economics-submission/apa7-website-access.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the main manuscript or the separate submission file. Complete review copy retains all supplied content.",
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "figures",
+        "supplement",
+        "highlights",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "正式主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "独立研究亮点",
+          "en": "Highlights"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "complete",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address of the corresponding author."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL classification"
+      },
+      "description": "Up to six JEL classification codes, e.g. E32, F14, O53."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "declaration",
+    "data-availability",
+    "data-availability-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "declaration",
+      "consent",
+      "data-availability"
+    ]
+  }
+}

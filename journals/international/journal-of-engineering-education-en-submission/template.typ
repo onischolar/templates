@@ -4,10 +4,10 @@
   show:oni-academic-defaults
   let s(k)=slots.at(k,default:[])
   let g(k,d:"")={let v=meta.at(k,default:d);if v==none or v==""{d}else{v}}
-  let part=g("document_part",d:"complete")
-  let blind=meta.at("is_blind",default:false) or part=="manuscript"
+  let part = g("document_part",d:"complete")
+  let blind=meta.is_blind
   let au=if blind{()}else{meta.at("authors",default:())}
-  let cover=not blind and part!="manuscript"
+  let cover = part!="manuscript"
   let review=g("article_type")=="review"
   let pitch=27.6pt
   let lead=pitch - 12pt
@@ -48,9 +48,10 @@
       if s(k)!=[]{lefthead(h);s(k)}
     }
   }
-  if part!="title" or blind {
+  if part!="title" {
     if cover{next()}
     centered(meta.title)
+    if not blind and part=="manuscript" and au.len()>0{block(width:100%,align(center,au.map(a=>a.name).join(", ")));for a in au{let u=a.affiliation_list.map(x=>x.name).filter(has);if u.len()>0{block(width:100%,align(center,u.join("; ")))}}}
     let abs=(("abstract-background",[Background]),("abstract-purpose",if review{[Purpose]}else{[Purpose/Hypothesis(es)]}),("abstract-method",if review{[Scope/Method]}else{[Design/Method]}),("abstract-results",[Results]),("abstract-conclusions",[Conclusions]))
     let structured=abs.any(z=>s(z.first())!=[])
     if structured or s("abstract")!=[]{

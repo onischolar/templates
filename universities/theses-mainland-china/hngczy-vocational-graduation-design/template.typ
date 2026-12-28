@@ -93,7 +93,7 @@
   let position(e)=query(dest).find(q=>q.value==e.location())
   let fol(q)=q.location().page() - query(start).first().location().page()+1
   set heading(numbering:span)
-  if m("toc",d:true)!=false{
+  {
     c-mid(bk([目　　录]))
     v(18pt)
     {

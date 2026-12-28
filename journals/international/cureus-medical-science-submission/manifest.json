@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "cureus",
   "reference": {
-    "label": "Cureus Author Guide: Submitting an Article, Text Formatting, Subheaders, and References (accessed 2026-12-23)",
+    "label": "Cureus Author Guide: Submitting an Article, Text Formatting, Subheaders, and References",
     "url": "https://www.cureus.com/author_guide/author-instructions/submitting-an-article"
   },
   "params": {
@@ -71,6 +71,30 @@
         "en": "Corresponding author"
       },
       "description": "Enter the author's position in the author list, starting at 1."
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名知情同意",
+        "en": "Anonymous consent"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -93,7 +117,9 @@
       "author-contributions",
       "funding",
       "acknowledgements",
-      "competing-interests"
+      "competing-interests",
+      "ethics",
+      "consent"
     ]
   },
   "requires": "0.18.4"

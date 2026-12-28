@@ -286,4 +286,5 @@
     }
     slot("appendix")
   }
+  if named and not d and present("publications"){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",[La lista independiente de publicaciones no se incluye en este formato. Seleccione Doctorado para exportarla cuando corresponda.]))}
 }

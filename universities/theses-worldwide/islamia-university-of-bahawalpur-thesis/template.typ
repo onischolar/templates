@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let bare-app=[Appendix#metadata("oni-bare-appendix")]
   let get(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ])
@@ -150,7 +151,7 @@
     show outline.entry:e=>link(e.element.location(),block(width:100%,above:0pt,below:lead,inset:(left:(e.level - 1)*3mm),{
       set par(leading:lead,spacing:lead,justify:false)
       grid(columns:(1fr,auto),align:(left+top,right+top),column-gutter:3pt,
-        [#if e.level==1{strong([#e.prefix() #e.body()])}else{[#e.prefix() #e.body()]} #box(width:1fr,repeat[.])],e.page())
+        [#if e.level==1{strong([#e.prefix() #if e.element.body!=bare-app{e.body()}])}else{[#e.prefix() #e.body()]} #box(width:1fr,repeat[.])],e.page())
     }))
     outline(title:none,depth:4)
   }
@@ -158,6 +159,7 @@
   let listing(c,target)=context if query(target).len()>0{
     front-h(c)
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:true)
+    show outline.entry: e=>if e.element.func()==heading and e.element.body==bare-app { link(e.element.location(), e.indented(e.prefix(), [#text(" ")#box(width:1fr,e.fill) #text("\u{2060}")#e.page()])) } else { e }
     outline(title:none,target:target)
     next()
   }
@@ -272,14 +274,14 @@
     {
       counter(heading).update(0)
       set heading(numbering:(..ns)=>if ns.pos().len()==1{[Appendix #numbering("I",ns.pos().first())]}else{numbering("I.1",..ns.pos())},supplement:[Appendix])
-      show heading.where(level:1):h=>block(width:100%,sticky:true,align(center,context [#counter(heading).display(h.numbering) #h.body]))
+      show heading.where(level:1):h=>block(width:100%,sticky:true,align(center,context [#counter(heading).display(h.numbering) #if h.body!=bare-app{h.body}]))
       set figure(numbering:n=>[#numbering("A",counter(heading).get().first()).#n])
       set math.equation(numbering:n=>[(#numbering("A",counter(heading).get().first()).#n)])
       for (i,(h,pre,b)) in groups(s("appendix")).enumerate(){
         if i>0{next()}
         reset()
         pre.join()
-        if h!=none{h}else{heading(level:1,[])}
+        if h!=none{h}else{heading(level:1,bare-app)}
         b.join()
       }
     }

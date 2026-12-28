@@ -2,6 +2,52 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let meta=if meta.is_blind{
+    let result=meta
+    for (field,anonymous) in (
+      ("ethics","anonymous_ethics"),
+      ("consent","anonymous_consent"),
+    ){
+      result.insert(field,meta.at(anonymous,default:""))
+    }
+    result
+  }else{meta}
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   show: oni-figures.with(translated: (image: [Figure], table: [Table]))
   let m(k) = meta.at(k, default: "")
@@ -134,7 +180,7 @@
   show table.cell: set par(first-line-indent: 0pt, leading: 6pt, spacing: 6pt, justify: false)
   set math.equation(numbering: "(1)", supplement: [式])
   body
-  if good(s("appendix")) { s("appendix") }
+  if good(s("appendix")) { render-appendix(s("appendix")) }
   if signed and good(s("acknowledgements")) { row([致谢：#s("acknowledgements")]) }
   for (k, label, en) in (("ethics", "伦理声明", false), ("consent", "知情同意", false), ("conflict", "利益冲突声明", false), ("conflict_en", "Conflict of Interests", true), ("contributions", "作者贡献声明", false), ("contributions_en", "Author's Contributions", true)) {
     if good(m(k)) and (signed or k not in ("contributions", "contributions_en", "conflict", "conflict_en")) {

@@ -20,26 +20,26 @@
   let fang=(..zh-fangsong,..latin-serif).dedup()
   let title=m("title")
   let tx(c,f:song,z:12pt,w:"regular")=text(font:f,size:z,top-edge:z,bottom-edge:0pt,weight:w,c)
-  let flat(c,l:6pt)={set par(first-line-indent:0pt,leading:l,spacing:l,justify:false);c}
+  let flat(c,l:8.7pt)={set par(first-line-indent:0pt,leading:l,spacing:l,justify:false);c}
   set document(title:title,author:names)
   set page(paper:"a4",margin:(left:76.55pt,right:68.05pt,top:96.4pt,bottom:99.2pt),footer-descent:49.6pt,footer:context align(center,tx(str(counter(page).get().first()))))
   set text(font:song,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt,fill:black,overhang:false)
-  set par(first-line-indent:(amount:24pt,all:true),leading:6pt,spacing:6pt,justify:true)
+  set par(first-line-indent:(amount:24pt,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
   set heading(numbering:none)
   show heading: it=>block(width:100%,sticky:true,above:6pt,below:6pt,flat(if it.level==1 {tx(it.body,f:hei,z:14pt)}else{tx(it.body,w:"bold")}))
   show outline.entry: set text(font:fang,size:14pt,top-edge:14pt,bottom-edge:0pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show footnote.entry:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表],gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption.where(position:top):set block(sticky:true)
-  show figure.caption:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show figure.caption:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   show figure.where(kind:image): it=>context{
     if it.placement==none {block(above:18pt,below:18pt,it)}
     else{set place(clearance:calc.max(18pt,place.clearance.to-absolute()));it}
   }
   set table(align:left+top)
-  show table.cell:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show table.cell:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
   if not blind and m("approval-number")!="" {
     block(width:100%,sticky:true,below:12pt,flat([课题批准号：#m("approval-number")]))
   }
@@ -56,7 +56,7 @@
   block(width:100%,above:0pt,below:9pt,flat(outline(title:none,depth:3),l:7pt))
   if s("abstract")!=[] {
     block(width:100%,below:6pt,{
-      set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:true)
+      set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:true)
       tx([#tx([摘要：],f:hei)#s("abstract")],f:fang)
     })
   }
@@ -69,9 +69,9 @@
   if entries.len()>0 or (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(level:1,[参考文献])
     {
-      set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
-      {set par(first-line-indent:0pt,hanging-indent:2em,leading:6pt,spacing:6pt); slots.at("bib_manual", default: none)}
-      if entries.len()>0 {oni-bib-default(mode:"hanging",entries:entries,leading:6pt,entry-spacing:6pt)}
+      set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
+      {set par(first-line-indent:0pt,hanging-indent:2em,leading:8.7pt,spacing:8.7pt); slots.at("bib_manual", default: none)}
+      if entries.len()>0 {oni-bib-default(mode:"hanging",entries:entries,leading:8.7pt,entry-spacing:8.7pt)}
     }
   }
   let outcomes=m("anonymous-outcomes")

@@ -47,6 +47,6 @@
   }
   if "appendix" in slots{
     heading(numbering:none)[Appendix]
-    {set heading(numbering:"A.1");counter(heading).update(0);slots.appendix}
+    {set heading(numbering:"A.1", supplement: [Appendix]);counter(heading).update(0);slots.appendix}
   }
 }

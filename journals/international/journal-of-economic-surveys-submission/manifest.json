@@ -1,0 +1,157 @@
+{
+  "id": "journal-of-economic-surveys-submission",
+  "name": {
+    "zh": "经济学综述期刊投稿稿",
+    "en": "Journal of Economic Surveys Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Journal of Economic Surveys》的投稿稿、独立题名页、图表和补充材料。",
+    "en": "For Journal of Economic Surveys surveys, meta-analyses, systematic and bibliometric reviews, with separate anonymous manuscript, title, artwork and supporting files."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Journal of Economic Surveys Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14676419/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Short running title of fewer than 40 characters, printed on the named title page."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "survey",
+        "meta-analysis",
+        "systematic-review",
+        "bibliometric"
+      ],
+      "default": "survey",
+      "optionLabels": {
+        "survey": {
+          "zh": "综述",
+          "en": "Survey article"
+        },
+        "meta-analysis": {
+          "zh": "荟萃分析",
+          "en": "Meta-analysis"
+        },
+        "systematic-review": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "bibliometric": {
+          "zh": "文献计量研究",
+          "en": "Bibliometric study"
+        }
+      },
+      "description": "10,000–15,000 words. Meta-analysis and systematic reviews: reporting statement, PRISMA flow and required external data/code.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "permitted-material",
+    "ai-declaration",
+    "cover-letter",
+    "figure-legends",
+    "present-address",
+    "reporting-statement",
+    "prisma-flow"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "permitted-material",
+      "cover-letter",
+      "present-address"
+    ]
+  },
+  "class": "article"
+}

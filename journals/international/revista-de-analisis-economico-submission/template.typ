@@ -16,8 +16,8 @@
   let title = m("title")
   let title-es = if es { title } else { m("title_es") }
   let title-en = if es { m("title_en") } else { title }
-  let abstract-es = if es { s("abstract") } else { s("abstract-es") }
-  let abstract-en = if es { s("abstract-en") } else { s("abstract") }
+  let abstract-es = if es and has(s("abstract")) {s("abstract")} else {s("abstract-es")}
+  let abstract-en = if not es and has(s("abstract")) {s("abstract")} else {s("abstract-en")}
   let keywords-es = if es { m("keywords_list", default: ()).join("; ") } else { m("keywords_es") }
   let keywords-en = if es { m("keywords_en_list", default: ()).join("; ") } else { m("keywords_list", default: ()).join("; ") }
   let internal-notice = loc("Este archivo es de uso interno y no debe compartirse con los evaluadores.", "This file is for internal use only and must not be shared with reviewers.")
@@ -122,5 +122,8 @@
       heading(numbering:none,loc("Anexo","Appendix"))
       s("appendix")
     }
+  }
+  if not identification and has(s("abstract")) and has(s(if es{"abstract-es"}else{"abstract-en"})) and s("abstract")!=s(if es{"abstract-es"}else{"abstract-en"}) {
+    block(width:100%,text(style:"italic",if es{"Se han completado dos resúmenes en español. Se utiliza el resumen principal; vacíe ese campo para usar el otro."}else{"Two English abstract fields contain text. The main abstract is used; clear it to use the other version."}))
   }
 }

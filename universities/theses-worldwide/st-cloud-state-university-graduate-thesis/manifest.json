@@ -1,0 +1,150 @@
+{
+  "id": "st-cloud-state-university-graduate-thesis",
+  "name": {
+    "zh": "圣克劳德州立大学硕士与博士学位论文",
+    "en": "St. Cloud State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于圣克劳德州立大学硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For thesis and dissertation at St. Cloud State University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate Studies Electronic Document Formatting and Culminating Project Formatting Checklist",
+    "url": "https://www.stcloudstate.edu/graduatestudies/culminating-projects/completion-and-submission-directions.aspx"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select the degree document type.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Academic program name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Month and year, e.g. May 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Committee chair’s name without academic titles.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Member names without academic titles, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of registered copyright, if applicable.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_holder": {
+      "type": "string",
+      "label": {
+        "zh": "版权人",
+        "en": "Copyright holder"
+      },
+      "description": "Name of copyright holder, if different from author.",
+      "setup": false,
+      "default": ""
+    },
+    "page_number_position": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number location"
+      },
+      "description": "Choose the position specified by your discipline.",
+      "setup": true,
+      "default": "top",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "右上",
+          "en": "Top right"
+        },
+        "bottom": {
+          "zh": "底部居中",
+          "en": "Bottom center"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "preface",
+    "acknowledgements",
+    "dedication",
+    "ai-declaration",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "class": "thesis"
+}

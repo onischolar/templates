@@ -26,6 +26,13 @@
  let phase=state("uta-roman",true)
  let flip()=pagebreak(weak:true)
  let gap=15.6pt
+
+ let keyword-notice() = if m("keywords_list",d:()).len()>0 {
+   block(width:100%,above:6pt,below:0pt,inset:5pt,stroke:.5pt,{
+     set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
+     text(size:10pt, [#if meta.lang_code == "zh" { [关键词已保存在 PDF 文档属性中，不在论文正文排印。若提交系统要求，请在相应栏目填写。] } else { [Keywords are saved in PDF document properties, not printed in the thesis. Enter them in the ETD submission form when requested.] }])
+   })
+ }
  set document(title:title,author:names,keywords:m("keywords_list",d:()))
  set page(paper:"us-letter",margin:1in,numbering:none,header:none,footer:none)
  set text(font:latin-serif,size:12pt,lang:"en",region:"US",hyphenate:false,top-edge:1em,bottom-edge:0pt,fill:black)
@@ -79,6 +86,7 @@
    v(43.2pt,weak:false)
  }
  if has("abstract-en"){s("abstract-en")}else{s("abstract")}
+ keyword-notice()
  if m("copyright",d:false) and not blind and author!=""{
    {set page(footer:none);v(284.3pt,weak:false);lines(([Copyright by],author,year))}
  }

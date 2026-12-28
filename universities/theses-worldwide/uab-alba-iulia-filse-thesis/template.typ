@@ -8,6 +8,7 @@
   let candidate=if named and meta.authors.len()>0{meta.authors.first().name}else{""}
   let en=meta.lang_code=="en"
   let tr(a,b)=if en{b}else{a}
+  let bare-app=[#tr([Anexa],[Appendix])#metadata("oni-bare-appendix")]
   let degree=get("degree",d:"bachelor")
   let kind=if degree=="master"{[LUCRARE DE DISERTAȚIE]}else{[LUCRARE DE LICENȚĂ]}
   let lead=8.7pt
@@ -192,7 +193,7 @@
     heading(numbering:none,tr([Lista anexelor],[List of appendices]))
     {
       set par(first-line-indent:0pt,justify:false)
-      show outline.entry:e=>link(e.element.location(),block([#tr([Anexa],[Appendix]) #e.prefix() — #e.body()]))
+      show outline.entry:e=>link(e.element.location(),block([#tr([Anexa],[Appendix]) #e.prefix() — #if e.element.body!=bare-app{e.body()}]))
       outline(title:none,target:heading.where(numbering:"1",level:1),depth:1)
     }
     [#metadata(none) <uab-appendix-begin>]
@@ -201,14 +202,14 @@
     {
       counter(heading).update(0)
       set heading(numbering:"1",supplement:tr([Anexa],[Appendix]))
-      show heading.where(level:1):h=>block(width:100%,above:0pt,below:pitch,sticky:true,align(center,[#tr([Anexa],[Appendix]) #context counter(heading).display(h.numbering) — #h.body]))
+      show heading.where(level:1):h=>block(width:100%,above:0pt,below:pitch,sticky:true,align(center,[#tr([Anexa],[Appendix]) #context counter(heading).display(h.numbering) — #if h.body!=bare-app{h.body}]))
       set figure(numbering:n=>[#numbering("A",counter(heading).get().first()).#n])
       set math.equation(numbering:n=>[(#numbering("A",counter(heading).get().first()).#n)])
       for (h,pre,b) in groups(s("appendix")){
         pagebreak(weak:true)
         reset()
         pre.join()
-        if h!=none{h}else{heading(level:1,[])}
+        if h!=none{h}else{heading(level:1,bare-app)}
         b.join()
       }
     }

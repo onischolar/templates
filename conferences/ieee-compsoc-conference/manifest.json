@@ -5,8 +5,8 @@
     "en": "IEEE Computer Society Two-Column Conference Submission"
   },
   "description": {
-    "zh": "适用于 IEEE Symposium on Security and Privacy（S&P）等采用 IEEE Computer Society 双栏会议版式的论文投稿。",
-    "en": "For submissions to IEEE Symposium on Security and Privacy (S&P) and other conferences using the IEEE Computer Society two-column format."
+    "zh": "适用于 IEEE S&P 和 IEEE EuroS&P 采用 IEEE Computer Society 双栏版式的研究论文。",
+    "en": "For research papers at IEEE S&P and IEEE EuroS&P using the Computer Society two-column format."
   },
   "class": "article",
   "category": "journal",
@@ -20,18 +20,61 @@
     "funding": {
       "type": "string",
       "label": {
-        "zh": "仅具名：Funding经费鸣谢",
-        "en": "Named only: funding acknowledgement"
+        "zh": "基金鸣谢",
+        "en": "Funding acknowledgment"
       }
+    },
+    "conference_format": {
+      "type": "string",
+      "label": {
+        "zh": "会议",
+        "en": "Conference"
+      },
+      "description": "S&P and USEC use US Letter; EuroS&P uses A4. USEC uses at least 10 pt text.",
+      "options": [
+        "sp",
+        "eurosp",
+        "usec"
+      ],
+      "optionLabels": {
+        "sp": {
+          "en": "IEEE S&P (US Letter)",
+          "zh": "IEEE S&P（Letter）"
+        },
+        "eurosp": {
+          "en": "IEEE EuroS&P (A4)",
+          "zh": "IEEE EuroS&P（A4）"
+        },
+        "usec": {
+          "zh": "USEC（至少10pt）",
+          "en": "USEC (10pt minimum)"
+        }
+      },
+      "default": "sp",
+      "setup": true
+    },
+    "eurosp_sok": {
+      "type": "boolean",
+      "label": {
+        "zh": "EuroS&P SoK",
+        "en": "EuroS&P SoK"
+      },
+      "description": "Prefix the title with SoK: for a systematization-of-knowledge paper.",
+      "default": false
     }
   },
   "slotOrder": [
     "abstract",
     "body",
     "ethics-considerations",
+    "anonymous-ethics-considerations",
     "competing-interests",
     "acknowledgements",
+    "anonymous-acknowledgements",
+    "ai-use",
     "bibliography",
+    "data-availability",
+    "data-availability-blind",
     "appendix"
   ],
   "review": {
@@ -41,7 +84,9 @@
     "privateSlots": [
       "acknowledgements",
       "competing-interests",
-      "author-contact"
+      "author-contact",
+      "data-availability",
+      "ethics-considerations"
     ]
   },
   "requires": "0.18.4"

@@ -15,7 +15,7 @@
   let fulfilment=if doctoral{m("fulfilment",d:"fulfilment")}else{"partial fulfilment"}
   let sans=m("font_family",d:"serif")=="sans"
   let sz=if sans{10pt}else{12pt}
-  let lead=if m("spacing",d:"1.5")=="2"{sz}else{sz*.5}
+  let lead=if m("spacing",d:"1.5")=="2"{sz*1.3}else{sz*.725}
   let mi=m("lang_code",d:"en")=="mi"
   let external=m("forms_mode",d:"preview")=="external"
   set document(title:m("title"),author:names)
@@ -57,6 +57,9 @@
   }
   if named{
     if not doctoral{front([Preface],s("preface"))}
+    if doctoral and has(s("preface")) {
+      block(width:100%,above:6pt,below:6pt,[The doctoral thesis order does not include a separate Preface. Move research context to the Introduction or acknowledgements as appropriate.])
+    }
     front([Acknowledgements],s("acknowledgements"))
   }
   context if query(heading.where(outlined:true)).len()>0{

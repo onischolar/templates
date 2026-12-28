@@ -2,6 +2,14 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   show: oni-academic-defaults
   let journal = false
   let authors = if meta.is_blind { () } else { meta.authors }
@@ -91,16 +99,21 @@
     set heading(numbering: none)
     slots.appendix
   }
-  if not meta.is_blind {
-    if "acknowledgements" in slots or "funding" in slots {
-      heading(numbering: none, outlined: false)[Acknowledgments]
+  let ai = slots.at("ai-use", default: none)
+  if (not meta.is_blind and ("acknowledgements" in slots or "funding" in slots)) or ai not in (none, [], [ ]) {
+    heading(numbering: none, outlined: false)[Acknowledgments]
+    if not meta.is_blind {
       slots.at("acknowledgements", default: [])
       slots.at("funding", default: [])
     }
+    if ai not in (none, [], [ ]) { parbreak(); ai }
   }
   part("data-availability", [Data Availability])
   if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(numbering: none, outlined: false)[References]
     render-bib(slots.bibliography, size: if journal { 10pt } else { 9pt }, leading: 3pt, entry-spacing: 3pt)
+  } else if slots.at("bib_manual", default: none) not in (none, [], [ ]) {
+    heading(numbering: none, outlined: false)[References]
+    slots.bib_manual
   }
 }

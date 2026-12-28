@@ -130,19 +130,19 @@
     }
     let run(items)=if items.len()>0 {context {
       let chapter=counter(heading).get().first()
-      let prefix=if appendix {"附录"+roman(calc.max(chapter,1))}else {str(calc.max(chapter,1))}
+      let prefix=if appendix {numbering("A",calc.max(chapter,1))}else {str(calc.max(chapter,1))}
       let make(n)=prefix+"-"+str(n)
       show figure.where(kind:image):set figure(numbering:make,supplement:[图],gap:6pt)
       show figure.where(kind:table):set figure(numbering:make,supplement:[表],gap:6pt)
       set math.equation(numbering:n=>[(#make(n))],supplement:[式])
-      items.join()
+      if appendix{set heading(numbering:"A.1");items.join()}else{items.join()}
     }}
     let pending=()
     for it in (if content.func()==[].func() {content.children}else {(content,)}) {
       if it.func()==heading and it.at("depth",default:1)==1 and it.at("outlined",default:true) {
         run(pending);pending=()
         fresh()
-        if appendix {{set heading(numbering:(..y)=>"附录"+roman(y.pos().first()));it}}else {it}
+        if appendix {{set heading(numbering:(..y)=>if y.pos().len()==1{"附录 "+numbering("A",y.pos().first())+" "}else{numbering("A.1",..y.pos())});it}}else {it}
       }else {pending.push(it)}
     }
     run(pending)

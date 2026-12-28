@@ -50,6 +50,7 @@
     s("abstract")
   })}
   if meta.keywords_list.len()>0{field([[关键词]],meta.keywords_list.join("；"))}
+  if has(s("abstract-en")) { block(width:100%,above:lead,below:lead,[官方投稿模板未列英文摘要，本稿未排入该项。]) }
   line-row((if has(g("classification")){[[中图分类号]#g("classification")]},if has(g("document_code")){[[文献标识码]#g("document_code")]}).filter(has).join([　　]))
   field([DOI：],g("doi"))
   if named{
@@ -100,7 +101,48 @@
   set math.equation(numbering:"（1）",number-align:right)
   set table(align:center+top,stroke:(x,y)=>(left:if x==0{none}else{.45pt},right:none,top:if y==0{.9pt}else{.45pt},bottom:.45pt))
   oni-run-in-headings(body,levels:(4,5,6,7,8,9,10))
-  if has(s("appendix")) { heading(numbering: none)[附录]; oni-run-in-headings(s("appendix"),levels:(4,5,6,7,8,9,10)) }
+  if has(s("appendix")) {
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        oni-run-in-headings(appendix-content,levels:(4,5,6,7,8,9,10))
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   if named and has(s("acknowledgements")) { field([致谢：], s("acknowledgements")) }
   if named { field([利益冲突：], g("conflict")); field([作者贡献：], g("contributions")) }
   let bib = s("bibliography")

@@ -1,0 +1,74 @@
+{
+  "id": "journal-of-engineering-science-and-technology-malaysia-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《工程科学与技术杂志》（马来西亚）研究论文投稿",
+    "en": "Journal of Engineering Science and Technology (Malaysia) Research Submission"
+  },
+  "description": {
+    "zh": "适用于马来西亚 Journal of Engineering Science and Technology（JESTEC）原创研究投稿。",
+    "en": "Original research manuscripts for Journal of Engineering Science and Technology (JESTEC), Malaysia."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-engineering-science-and-technology-malaysia-research-submission/references.csl",
+  "reference": {
+    "label": "Author Guidelines and Manuscript Template",
+    "url": "https://jestec.taylors.edu.my/submit%20a%20paper.htm"
+  },
+  "params": {
+    "ai_mode": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI声明",
+        "en": "Generative AI declaration"
+      },
+      "description": "Choose no generative AI use, language/readability assistance, or supply the statement in the manuscript.",
+      "default": "custom",
+      "options": [
+        "custom",
+        "no",
+        "language"
+      ],
+      "optionLabels": {
+        "custom": {
+          "zh": "在正文填写",
+          "en": "Custom statement"
+        },
+        "no": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "language": {
+          "zh": "语言润色",
+          "en": "Language/readability assistance"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "nomenclature",
+    "symbols",
+    "abbreviations",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "bibliography",
+    "bib_manual",
+    "figures",
+    "tables",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  }
+}

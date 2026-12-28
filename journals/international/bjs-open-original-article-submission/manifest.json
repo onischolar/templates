@@ -1,0 +1,198 @@
+{
+  "id": "bjs-open-original-article-submission",
+  "name": {
+    "zh": "《BJS Open》原创研究与综述",
+    "en": "BJS Open Original Article and Review"
+  },
+  "description": {
+    "zh": "适用于外科学期刊《BJS Open》原创研究、综述及随机临床试验稿件，含图表、补充材料导出。",
+    "en": "Original articles, reviews and randomized clinical trials for BJS Open, with separate figure and supplementary files."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bjs-open-original-article-submission/citation.csl",
+  "reference": {
+    "label": "BJS Open Author Instructions",
+    "url": "https://academic.oup.com/bjsopen/pages/General-Instructions"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "选择投稿稿、完整核对稿或独立文件。",
+        "en": "Choose your manuscript, complete review copy, or a separate submission file."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement",
+        "artwork",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "artwork": {
+          "zh": "图表文件",
+          "en": "Separate artwork"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址。",
+        "en": "Corresponding author’s mailing address."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册机构及编号。",
+        "en": "Trial registry and identifier."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "论著用结构式摘要，综述用非结构式摘要。",
+        "en": "Original articles use a structured abstract; reviews use an unstructured abstract."
+      },
+      "setup": true,
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "trial"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "论著",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "trial": {
+          "zh": "随机临床试验",
+          "en": "Randomized clinical trial"
+        }
+      }
+    },
+    "correspondence_social": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者社交账号",
+        "en": "Corresponding author social handle"
+      },
+      "description": {
+        "zh": "补充材料中的社交账号（如 @name）。",
+        "en": "Social handle for supplementary title page, e.g. @name."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "anonymous-ethics",
+    "consent",
+    "anonymous-consent",
+    "funding-role",
+    "anonymous-funding-role",
+    "limitations",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "anonymous-data-availability",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "previous-presentation",
+    "preprint",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-index",
+    "supplementary-methods",
+    "supplementary-results",
+    "supplementary-artwork",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "author-notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "previous-presentation",
+      "preprint",
+      "cover-letter",
+      "funding-role",
+      "consent",
+      "data-availability",
+      "ethics"
+    ]
+  }
+}

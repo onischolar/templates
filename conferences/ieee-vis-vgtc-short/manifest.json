@@ -3,18 +3,18 @@
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "association-for-computing-machinery",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-vis-vgtc-short/references.csl",
   "name": {
-    "zh": "IEEE VIS 2027 VGTC 会议短文",
-    "en": "IEEE VIS 2027 VGTC Conference Short Paper"
+    "zh": "IEEE VGTC 双栏会议论文",
+    "en": "IEEE VGTC Conference Style Paper"
   },
   "description": {
-    "zh": "适用于采用 VGTC 双栏格式的 IEEE VIS 会议短文。",
-    "en": "For IEEE VIS short papers that use the two-column VGTC conference format."
+    "zh": "适用于 IEEE VIS 短文、PacificVis VisNotes 与会议长文、IEEE VR 和 IEEE ISMAR 初投及会议终稿的 VGTC 双栏格式。",
+    "en": "For VIS short papers, PacificVis VisNotes and conference papers, and VR/ISMAR initial and conference-proceedings papers in VGTC format."
   },
   "reference": {
-    "label": "IEEE VIS 2027 Short Papers and VGTC Conference Formatting Guidelines",
-    "url": "https://ieeevis.org/year/2027/info/call-participation/shortpapers/"
+    "label": "IEEE VGTC Conference Style",
+    "url": "https://tc.computer.org/vgtc/publications/conference/"
   },
   "params": {
     "paper_id": {
@@ -31,6 +31,94 @@
         "en": "Anonymous category"
       },
       "description": "Enter the category if requested for anonymous review."
+    },
+    "venue": {
+      "type": "string",
+      "label": {
+        "zh": "会议轨道",
+        "en": "Conference track"
+      },
+      "default": "vis-short",
+      "setup": true,
+      "options": [
+        "vis-short",
+        "pacificvis-visnotes",
+        "pacificvis-full",
+        "vr",
+        "ismar"
+      ],
+      "optionLabels": {
+        "vis-short": {
+          "zh": "VIS 短文",
+          "en": "VIS short papers (4+1)"
+        },
+        "pacificvis-visnotes": {
+          "zh": "PacificVis 短文",
+          "en": "PacificVis VisNotes (6 pages total)"
+        },
+        "pacificvis-full": {
+          "zh": "PacificVis 长文",
+          "en": "PacificVis conference full (9+2)"
+        },
+        "vr": {
+          "zh": "IEEE VR",
+          "en": "IEEE VR initial (4–9+2)"
+        },
+        "ismar": {
+          "zh": "IEEE ISMAR",
+          "en": "IEEE ISMAR initial (4–9+2)"
+        }
+      },
+      "description": "VIS: 4+1; VisNotes: 6 total; PacificVis full: 9+2; VR/ISMAR: 4–9+2, with appendices counted in content. Use blind review for VR/ISMAR."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export part"
+      },
+      "default": "full",
+      "setup": true,
+      "options": [
+        "full",
+        "main",
+        "appendix"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整稿（含附录）",
+          "en": "Full paper with appendices"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendices"
+        }
+      },
+      "description": "Choose Main manuscript for the required upload, and Separate appendices if needed. VR/ISMAR initial appendices count within the main limit."
     }
+  },
+  "slotOrder": [
+    "teaser",
+    "teaser-blind",
+    "abstract",
+    "index-terms",
+    "body",
+    "supplemental-materials",
+    "figure-credits",
+    "acknowledgements",
+    "ai-use",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact"
+    ],
+    "privateFields": []
   }
 }

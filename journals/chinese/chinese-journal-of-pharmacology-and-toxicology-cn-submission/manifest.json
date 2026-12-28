@@ -24,6 +24,7 @@
     "appendix",
     "contributions",
     "conflict-of-interest",
+    "anonymous-conflict-of-interest",
     "acknowledgements",
     "bibliography"
   ],
@@ -82,7 +83,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "Enter each author’s actual contribution in byline order."
+      "description": "Enter each author’s contribution in byline order."
     },
     "conflict": {
       "type": "string",
@@ -99,12 +100,26 @@
         "en": "Received date"
       },
       "description": "Enter the date only after editorial confirmation."
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymized conflicts of interest"
+      },
+      "description": {
+        "zh": "不含作者、机构或可识别信息的审稿声明。",
+        "en": "Review statement without author, institution or identifying details."
+      },
+      "setup": false,
+      "default": ""
     }
   },
   "review": {
     "privateSlots": [
       "contributions",
-      "acknowledgements"
+      "acknowledgements",
+      "conflict-of-interest"
     ],
     "privateFields": [
       "funding",
@@ -112,7 +127,8 @@
       "author_bio",
       "corresponding_bio",
       "contributions",
-      "received_date"
+      "received_date",
+      "conflict"
     ]
   }
 }

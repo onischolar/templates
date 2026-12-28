@@ -38,7 +38,8 @@
   let front-slot(k,title,outlined:true) = if has(at(k)) {front-heading(title,at(k),outlined:outlined)}
   let cover-title = meta.title
   let folio(n) = context align.with(center)(counter(page).display(n))
-  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()})
+  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()},keywords:keys)
+  let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
   show: oni-academic-defaults
   set page(paper:"us-letter",margin:1in,header:none,footer:none)
   set text(font:latin-serif,size:sz,top-edge:sz,bottom-edge:0pt,lang:meta.lang_code)
@@ -55,7 +56,7 @@
   if has(at("body")) or has(abs) or has(at("bibliography")) or has(at("appendix")) or has(at("declaration")) or has(at("ai_statement")) or has(at("editorial_assistance")) or has(at("ethics_statement")) or has(at("acknowledgements")) or has(at("preface")) {
     pagebreak(weak:true)
     set page(numbering:"i",footer:folio("i"),footer-descent:36pt-sz,header:none)
-    if has(abs) {front-heading([ABSTRACT],abs)}
+    if has(abs) {front-heading([ABSTRACT],{abs;keyword-note})}
     front-slot("declaration",[DECLARATION BY AUTHOR])
     front-slot("ai_statement",[USE OF ARTIFICIAL INTELLIGENCE])
     front-slot("editorial_assistance",[EDITORIAL ASSISTANCE])
@@ -118,6 +119,7 @@
         node
       }
     }
+    if not has(abs) {keyword-note}
     if has(at("bibliography")) {
       front-heading("REFERENCES",{
         set par(first-line-indent:0pt,leading:single,spacing:lead)
@@ -136,5 +138,5 @@
       if not app.any(is-top) {heading(level:1,[Supplementary Material])}
       for node in app {if is-top(node) {pagebreak(weak:true) };node}
     }
-  }
+  } else {keyword-note}
 }

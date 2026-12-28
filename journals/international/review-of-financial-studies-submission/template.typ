@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let valid-alt(a,t)=a not in (none,"") and a.replace(regex("[[:space:]]+")," ")!="" and a.replace(regex("[[:space:]]+")," ")!=number-text(t).replace(regex("[[:space:]]+")," ")
   show: oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
@@ -15,11 +16,13 @@
   let section(c,k)={
     if available(k){heading(numbering:none,c);s(k);parbreak()}
   }
-  let refs(lead:12pt,gap:12pt)={
-    if available("bibliography"){
+  let refs(lead:15.6pt,gap:15.6pt)={
+    if available("bibliography") or available("bib_manual"){
       pagebreak(weak:true)
       heading(numbering:none)[References]
-      render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:gap)
+      if available("bibliography") {
+        render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:gap)
+      } else { s("bib_manual") }
     }
   }
   let first-title(..args)={
@@ -31,7 +34,7 @@
   }
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set page(paper:"us-letter",margin:1in,numbering:none)
-  set par(first-line-indent:(amount:.5in,all:true),leading:12pt,spacing:12pt,justify:false)
+  set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
   show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
   show heading:set block(width:100%,above:18pt,below:6pt,sticky:true)
@@ -49,7 +52,7 @@
   show raw.where(block:true):oni-raw-block
 
   let part=g("output_part",d:"manuscript")
-  let named=part=="title" and not meta.is_blind
+  let named=not meta.is_blind
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
   set page(numbering:"1",number-align:bottom+center)
   set heading(numbering:"1.1")
@@ -67,24 +70,25 @@
     let cap={p.words;p.captions}
     if p.above{cap;v(4pt);p.body}else{p.body;cap}
     if p.kind==image{
-      for a in alts(p.body).dedup(){block(above:4pt,text(size:10pt)[Alt text: #a])}
+      let descriptions=alts(p.body).filter(a=>valid-alt(a,p.title)).dedup()
+      block(above:4pt,text(size:10pt)[Alt text: #if descriptions.len()>0{descriptions.join("; ")}else{[Supply a concise description of this figure, distinct from its caption.]}])
     }
     if p.note!=none{block(above:4pt,text(size:10pt,p.note))}
     p.footnotes
   })
   first-title()
-  if part=="title"{
-    if named{
+  if named{
+    {
       align(center,[by #authors.map(a=>a.name).join(", ",last:" and ")])
       for a in authors{describe-a(a);parbreak()}
       if available("author-note"){s("author-note")}
       if available("acknowledgements"){s("acknowledgements")}
       if available("funding"){s("funding")}
     }
-    return
   }
+  if part=="title"{return}
   if available("abstract"){
-    {set par(leading:3pt,first-line-indent:0pt);section([Abstract],"abstract")}
+    {set par(leading:15.6pt,first-line-indent:0pt);section([Abstract],"abstract")}
     if available("body"){pagebreak(weak:true)}
   }
   flow(s("body"))

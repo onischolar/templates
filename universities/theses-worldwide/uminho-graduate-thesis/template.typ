@@ -4,9 +4,14 @@
 #let oni-template(meta: (:),slots: (:)) = {
   show: oni-academic-defaults
   let g(k,default:"")=meta.at(k,default:default)
-  let s(k)=slots.at(k,default:none)
+  let s(k)={
+    let main=slots.at(k,default:none)
+    let pt=slots.at("abstract-pt",default:none)
+    if k=="abstract" and meta.lang_code!="en" and pt not in (none,[],[ ]){if main in (none,[],[ ]){pt}else{[#main#parbreak()#pt]}}else{main}
+  }
   let has(k)=s(k) not in (none,[])
   let en=meta.lang_code=="en"
+
   let tr(a,b)=if en {b}else{a}
   let doctor=g("degree",default:"master")=="doctor"
   let kind=g("master_kind",default:"dissertation")
@@ -105,6 +110,7 @@
     v(16pt)
     strong(tr("Licença concedida aos utilizadores deste trabalho","Licence granted to users of this work"))
     parbreak()
+    if named and license!="other" and has("license-custom") {block(width:100%,above:6pt,below:6pt,[O texto de licença personalizado é incluído ao selecionar Outra licença.])}
     if license=="other" {
       if has("license-custom") {s("license-custom")}else if g("license_text")!="" {g("license_text")}
     }else if license!="unset" {

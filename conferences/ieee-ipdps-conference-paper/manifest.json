@@ -1,0 +1,71 @@
+{
+  "id": "ieee-ipdps-conference-paper",
+  "name": {
+    "en": "IEEE IPDPS Research Paper",
+    "zh": "IEEE 国际并行与分布式处理研讨会（IPDPS）论文"
+  },
+  "description": {
+    "en": "For IEEE International Parallel and Distributed Processing Symposium (IPDPS) research papers, including the accepted-paper reproducibility appendix.",
+    "zh": "适用于 IEEE 国际并行与分布式处理研讨会（IPDPS）研究论文，含录用稿可复现性附录。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "IPDPS 2027 Call for Papers",
+    "url": "https://www.ipdps.org/ipdps2027/2027-call-for-papers.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-ipdps-conference-paper/ieee-ipdps.csl",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Enter the funding agency and grant numbers. Leave blank when there is no funding."
+    },
+    "funding_location": {
+      "type": "string",
+      "label": {
+        "zh": "资助位置",
+        "en": "Funding placement"
+      },
+      "options": [
+        "first-page",
+        "end"
+      ],
+      "optionLabels": {
+        "first-page": {
+          "en": "First-page note",
+          "zh": "首页脚注"
+        },
+        "end": {
+          "en": "Acknowledgment",
+          "zh": "文末致谢"
+        }
+      },
+      "description": "Choose the first-page IEEE funding note or end acknowledgment.",
+      "default": "first-page"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact"
+    ]
+  },
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "anonymous-acknowledgements",
+    "bibliography",
+    "ai-use"
+  ]
+}

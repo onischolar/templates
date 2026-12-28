@@ -117,7 +117,7 @@
         heading(numbering:none,[Bibliography])
         render-bib(s("bibliography"),size:fs,leading:3pt,entry-spacing:6pt,hanging-indent:.5in)
       }
-      if publication and not meta.is_blind and present(s("co-authorship")){front([Declaration of Co-Authorship and Co-Contribution],s("co-authorship"))}
+      if not meta.is_blind and present(s("co-authorship")){front([Declaration of Co-Authorship and Co-Contribution],s("co-authorship"))}
       if present(s("appendix")){
         jump()
         counter(heading).update(0)

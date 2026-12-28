@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+  <info><title>MicroTAS Conference Abstract</title><id>https://www.onischolar.com/styles/microtas-conference-abstract</id><link href="https://www.onischolar.com/styles/microtas-conference-abstract" rel="self"/><link href="https://www.microtas2026.org/authors/MicroTAS2026_AbstractTemplate.pdf" rel="documentation"/><category citation-format="numeric"/><updated>2026-12-27T00:00:00+00:00</updated></info>
+  <macro name="author"><names variable="author"><name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="contextual"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="doi"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else><text variable="URL"/></else></choose></macro>
+  <citation collapse="citation-number"><layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+  <bibliography second-field-align="flush">
+    <layout suffix="."><text variable="citation-number" suffix=". "/><group delimiter=", "><names variable="author"><name name-as-sort-order="all" initialize-with="." sort-separator=", " delimiter=", "/><substitute><names variable="editor"/></substitute></names><text variable="title" quotes="true"/><choose><if type="article-journal article-magazine" match="any"><group delimiter=", "><text variable="container-title" font-style="italic"/><text macro="year"/><text variable="volume" font-weight="bold"/><text variable="page-first"/></group></if><else><group delimiter=", "><text variable="genre"/><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/><text variable="page-first"/></group></else></choose></group></layout>
+  </bibliography>
+</style>

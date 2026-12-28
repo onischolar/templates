@@ -19,7 +19,7 @@
     align(center,heading(level:1,numbering:none,outlined:outlined,t))
   }
   let title-page()=align(center,{
-    set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
+    set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
     if has(meta.title){block(strong(meta.title))}
     v(112pt)
     if names.len()>0{
@@ -48,7 +48,7 @@
   set document(title:if has(meta.title){meta.title}else{kind},author:names)
   set page(paper:"us-letter",margin:marg,numbering:none)
   set text(font:latin-serif,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:0.5in,all:true),leading:12pt,spacing:12pt,justify:false)
+  set par(first-line-indent:(amount:0.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   show heading:set par(first-line-indent:0pt)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(above:24pt,below:12pt,sticky:true)
@@ -56,7 +56,7 @@
     if has(s("approval")){
       s("approval")
     }else{
-      set par(leading:12pt,spacing:12pt,first-line-indent:0pt)
+      set par(leading:15.6pt,spacing:15.6pt,first-line-indent:0pt)
       par([To the University of Wyoming:])
       {
         set par(first-line-indent:(amount:0.5in,all:true))
@@ -121,25 +121,25 @@
     }
     context if query(heading.where(outlined:true)).len()>0{
       front-title([TABLE OF CONTENTS],outlined:false)
-      set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
+      set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
       outline(title:none,depth:5,indent:0.25in)
       next()
     }
     context if query(figure.where(kind:table,outlined:true)).len()>0{
       front-title([LIST OF TABLES])
-      set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
+      set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
       outline(title:none,target:figure.where(kind:table,outlined:true))
       next()
     }
     context if query(figure.where(kind:image,outlined:true)).len()>0{
       front-title([LIST OF FIGURES])
-      set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
+      set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
       outline(title:none,target:figure.where(kind:image,outlined:true))
       next()
     }
     if has(s("abbreviations")){
       front-title([LIST OF ABBREVIATIONS])
-      set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
+      set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
       s("abbreviations")
       next()
     }

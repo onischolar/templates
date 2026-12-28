@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "the-american-journal-of-gastroenterology",
   "reference": {
-    "label": "The American Journal of Gastroenterology – official author instructions (accessed 2026-12-27)",
+    "label": "The American Journal of Gastroenterology – official author instructions",
     "url": "https://gi.org/ajg-hassle-free-submissions"
   },
   "params": {
@@ -56,6 +56,52 @@
         "en": "Correspondence address"
       },
       "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "tables-file"
+      ],
+      "default": "review-copy",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "Select the submission manuscript, a complete checking copy, or a separate attachment as available.",
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -87,6 +133,9 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

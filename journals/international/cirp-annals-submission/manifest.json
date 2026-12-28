@@ -1,0 +1,111 @@
+{
+  "id": "cirp-annals-submission",
+  "name": {
+    "zh": "CIRP 年会及 CIRP Annals 研究论文",
+    "en": "CIRP General Assembly and Annals Research Paper"
+  },
+  "description": {
+    "zh": "适用于国际生产工程科学院（CIRP）General Assembly 与 CIRP Annals Manufacturing Technology 的常规研究论文和独立在线附录。",
+    "en": "For regular research papers at the CIRP General Assembly and in CIRP Annals – Manufacturing Technology, with separate online appendices."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cirp-annals-submission/references.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "url": "https://www.cirp.net/images/cirpfichiers/publicfiles/new-annals/templates/cirp_annals_paper_template_2026.pdf",
+    "label": "CIRP Annals Paper Template 2026"
+  },
+  "params": {
+    "sponsor": {
+      "type": "string",
+      "label": {
+        "zh": "推荐人",
+        "en": "Submitted by"
+      },
+      "description": "Enter the CIRP sponsoring member when applicable."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Use Main paper for the 6-page research contribution; online appendices are separate.",
+      "options": [
+        "proof",
+        "main",
+        "supplement"
+      ],
+      "optionLabels": {
+        "proof": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main paper"
+        },
+        "supplement": {
+          "zh": "在线附录",
+          "en": "Online appendix"
+        }
+      },
+      "default": "proof",
+      "setup": true
+    },
+    "font_option": {
+      "type": "string",
+      "options": [
+        "times",
+        "cambria"
+      ],
+      "default": "times",
+      "setup": true,
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "cambria": {
+          "zh": "Cambria",
+          "en": "Cambria"
+        }
+      },
+      "description": "Choose the official Times New Roman or Cambria size set; install Cambria before selecting it."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "ai-disclosure",
+    "appendix",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "presenter",
+      "sponsor",
+      "author_note",
+      "short_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-contact",
+      "competing-interests",
+      "contact-details",
+      "biography"
+    ]
+  },
+  "class": "article"
+}

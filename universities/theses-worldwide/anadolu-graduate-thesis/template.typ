@@ -259,6 +259,9 @@
     if not parts.any(x=>x.func()==heading and x.fields().at("depth",default:x.fields().at("level",default:1))==1){heading(level:1)[Ek]}
     a
   }
+  if named and g("version",d:"digital")!="print" and has("biography"){
+    block(width:100%,above:6pt,below:6pt,[Kişisel öz geçmiş yalnızca enstitüye teslim edilen basılı nüshada yer alır. Ulusal Tez Merkezi için kişisel bilgi içermeyen öz geçmiş bölümünü kullanın.])
+  }
   if named and ((g("version",d:"digital")=="print" and has("biography")) or has("cv-public")){
     next()
     set page(numbering:none,footer:none)

@@ -1,0 +1,100 @@
+{
+  "id": "university-of-wisconsin-green-bay-graduate-thesis",
+  "name": {
+    "zh": "威斯康星大学绿湾分校硕士与博士学位论文",
+    "en": "University of Wisconsin-Green Bay Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于威斯康星大学绿湾分校环境科学与政策硕士和教育博士学位论文。OniScholar 社区模板。",
+    "en": "For MS Environmental Science & Policy theses and Ed.D. dissertations at UW-Green Bay. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Format Policy and Style Manual, 2024–2025",
+    "url": "https://www.uwgb.edu/getmedia/95278156-cf78-425b-b899-b1d196fa2b03/UWGB_FormatStyleManual_2024-25pdf.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree program"
+      },
+      "description": "Select the degree and thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "leadership",
+        "first-nations"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "环境科学与政策硕士",
+          "en": "MS Environmental Science & Policy"
+        },
+        "leadership": {
+          "zh": "应用领导力博士",
+          "en": "Ed.D. Applied Leadership"
+        },
+        "first-nations": {
+          "zh": "原住民教育博士",
+          "en": "Ed.D. First Nations Education"
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Acceptance date"
+      },
+      "description": "Month and year of committee acceptance.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Major professor"
+      },
+      "description": "Name and academic title.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "vice_chancellor": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院负责人",
+        "en": "Associate vice chancellor"
+      },
+      "description": "Name of the associate vice chancellor.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "plates",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

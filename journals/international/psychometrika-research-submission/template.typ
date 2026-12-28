@@ -45,9 +45,11 @@
     if get("data_availability")!=""{note([Data availability statement.],get("data_availability"))}
     if get("funding")!=""{note([Funding statement.],get("funding"))}
     if get("disclosures")!=""{note([Competing interests.],get("disclosures"))}
+    else if get("conflict_status")=="none"{note([Competing interests.],[The author(s) declare none.])}
     if get("other_identifying_information")!=""{block(width:100%,above:8pt,get("other_identifying_information"))}
   }
-  if meta.is_blind or not meta.at("cover_only",default:false){
+  if meta.is_blind and meta.at("cover_only",default:false){title()}
+  if not meta.at("cover_only",default:false){
     if not meta.is_blind{pagebreak()}
     set par(leading:15.6pt,spacing:15.6pt)
     title()
@@ -73,12 +75,28 @@
     show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
     show figure.caption.where(position:top):set block(sticky:true)
     show table:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
-    set table(stroke:none,inset:4pt)
-    show table:t=>{
+    set table(stroke:(_,y)=>(top:if y==0 {.8pt},bottom:if y==0 {.6pt}),inset:4pt)
+    let ruled-table(t)={
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and not t.children.any(k=>k.func()==table.hline){
-        table(columns:t.columns,table.header(table.hline(stroke:.8pt),..h.children,table.hline(stroke:.6pt)),..t.children.slice(1),table.hline(stroke:.8pt))
+        table(columns:t.columns,stroke:none,table.header(table.hline(stroke:.8pt),..h.children,table.hline(stroke:.6pt)),..t.children.slice(1),table.hline(stroke:.8pt))
       }else{t}
+    }
+    show table:t=>{
+      if t.children.any(x=>x.func()==table.hline or x.func()==table.vline or x.func()==table.footer or (x.func()==table.header and x.children.any(y=>y.func()==table.hline or y.func()==table.vline))) {t}else{align(center,block(breakable:true,stroke:(bottom:.8pt),t))}
+    }
+    show figure.where(kind:table): f => {
+      let parts=oni-parts(f)
+      if parts==none or parts.body.func()!=table {return f}
+      let whole=block({
+        set par(first-line-indent:0pt,hanging-indent:0pt)
+        if parts.above and parts.caption!=none {parts.captions;v(figure.gap,weak:true)}
+        align(center,ruled-table(parts.body))
+        if not parts.above and parts.caption!=none {v(figure.gap,weak:true);parts.captions}
+        if parts.note!=none {block(above:.35em,align(left,text(size:.85em,parts.note)))}
+        parts.footnotes
+      })
+      if f.placement==none {whole}else{place(f.placement,scope:f.scope,float:true,whole)}
     }
     show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
     set math.equation(numbering:"(1)",number-align:right)

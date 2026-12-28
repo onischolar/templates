@@ -1,6 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   show:oni-academic-defaults.with(table-align:left)
   let has(x)=x not in (none,"",[],[ ])
   let s(k)=slots.at(k,default:none)
@@ -41,7 +49,10 @@
   show figure.caption:set align(left)
   show figure.caption:set block(width:100%)
   show figure.caption:set par(first-line-indent:0pt,leading:ls - bs)
+  set table(inset:(x:5pt,y:(ls - bs)/2))
   show table.cell:set par(first-line-indent:0pt,leading:ls - bs,spacing:ls - bs)
+  show footnote.entry: set text(size:bs)
+  show footnote.entry: set par(first-line-indent:0pt,leading:ls - bs,spacing:ls - bs)
   set math.equation(numbering:"(1)")
   set footnote(numbering:"a")
   if part in ("Complete manuscript","Title page"){
@@ -102,16 +113,42 @@
     if m("keywords_list",default:()).len()>0{
       block([#strong([Keywords:]) #m("keywords_list",default:()).join(", ")])
     }
-    if has(s("body")){
-      if article=="Brief Communication"{
-        show heading.where(numbering:none):it=>block(sticky:true,it.body)
-        s("body")
-      }else{
-        s("body")
+    let ethics-note(level: 2) = {
+      if has(s("ethics-approval")) and not anonymous {
+        heading(numbering: none, level: level)[Ethics Statement]
+        s("ethics-approval")
+        parbreak()
       }
     }
-    for (k,label) in (("ethics-approval","Ethics Statement"),("data-availability","Data Availability"),("ai-usage","AI-assisted technologies")){
-      if has(s(k)) and (not anonymous or k!="ethics-approval"){heading(numbering:none,label);s(k)}
+    let method-titles = ([Methods], [METHODS], [Materials and Methods], [Materials and methods], [Material and Methods], [Patients and methods])
+    let case-titles = ([Case Description], [Case description], [Case Presentation], [Case presentation])
+    let chosen = if article == "Case Report" { case-titles } else { method-titles }
+    let target(el) = el.func() == heading and el.at("body", default: none) in chosen
+    if has(s("body")){
+      if has(s("abstract")) or aks.any(k=>has(s(k))) or m("keywords_list",default:()).len()>0 {pagebreak(weak:true)}
+      set par.line(numbering:if m("line_numbers",default:true) and not correction {n=>text(size:8pt,str(n))}else{none},numbering-scope:"document")
+      let body = s("body")
+      if article=="Brief Communication"{
+        show heading.where(numbering:none):it=>block(sticky:true,it.body)
+        body
+      }else{
+        let method-level = none
+        let inserted = false
+        for el in body.at("children", default: (body,)) {
+          if method-level != none and el.func() == heading and el.depth <= method-level and not inserted {
+            ethics-note(level: method-level + 1)
+            inserted = true
+          }
+          el
+          if target(el) and method-level == none { method-level = el.depth }
+        }
+        if method-level != none and not inserted { ethics-note(level: method-level + 1) }
+        if method-level == none { ethics-note(level: 1) }
+      }
+      if article == "Brief Communication" { ethics-note(level: 1) }
+    } else { ethics-note(level: 1) }
+    for (k,label) in (("data-availability","Data Availability"),("ai-usage","AI-assisted technologies")){
+      if has(s(k)){heading(numbering:none,label);s(k)}
     }
     if has(s("bibliography")){
       heading(numbering:none,[References])

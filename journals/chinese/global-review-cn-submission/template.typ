@@ -1,5 +1,41 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%BD%E9%99%85%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6/%E5%9B%BD%E9%99%85%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6.csl")
   show:oni-academic-defaults
   set footnote(numbering: page-footnotes("①"))
@@ -29,8 +65,8 @@
   let bracket-label(t)=text(font:zh-strong,weight:"bold",[【#t】])
   let circ(n)={
     if n<=20{str.from-unicode(0x245f+n)}
-    else if n<=35{str.from-unicode(0x3251+n-21)}
-    else if n<=50{str.from-unicode(0x32b1+n-36)}
+    else if n<=35{str.from-unicode(0x3251 + n - 21)}
+    else if n<=50{str.from-unicode(0x32b1 + n - 36)}
     else{numbering("(1)",n)}
   }
   // The current official guide restarts the circled footnote counter on each page.
@@ -93,11 +129,15 @@
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   if has(s("body")){s("body")}
-  if has(s("appendix")){s("appendix")}
+  if has(s("appendix")){render-appendix(s("appendix"))}
   if not meta.is_blind and has(s("acknowledgements")){row([致谢：#s("acknowledgements")])}
-  if other-style and slots.bib_entries.len() > 0 {
+  if other-style and slots.at("bibliography", default: none) not in (none, [], [ ]) {
     parbreak()
     slots.at("bibliography", default: none)
+  } else if not other-style and slots.at("bib_manual", default: none) not in (none, [], [ ]) {
+    block(width: 100%, above: 6pt, below: 6pt, [
+      本刊采用注释体；文末手录参考文献不单独列出。请将这些文献移入正文对应的脚注或尾注。
+    ])
   }
   if has(p("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0{
     row(p("title_en"),size:15pt,font:latin-serif,bold:true,a:center,above:14pt)

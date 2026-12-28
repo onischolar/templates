@@ -1,0 +1,45 @@
+{
+  "id": "ieee-icops-proceedings-abstract",
+  "name": {
+    "zh": "IEEE 等离子体科学国际会议（ICOPS）一页摘要",
+    "en": "IEEE International Conference on Plasma Science (ICOPS) Proceedings Abstract"
+  },
+  "description": {
+    "zh": "适用于 IEEE ICOPS 国际会议正式出版的一页摘要。",
+    "en": "One-page proceedings abstract for the IEEE International Conference on Plasma Science (ICOPS)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "ICOPS 2027 Abstract Submission Guidelines and official Word template",
+    "url": "https://icops.ieee.org/icops2027-abstract-submission/"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "en": "Funding",
+        "zh": "基金资助"
+      },
+      "description": "Funding agency and grant number for the closing acknowledgment."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

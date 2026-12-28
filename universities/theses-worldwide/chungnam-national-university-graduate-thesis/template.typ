@@ -179,7 +179,7 @@
   }
   if "appendix" in slots{
     part([부록],{
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [부록])
       counter(heading).update(0)
       show heading.where(level:1):it=>{
         counter(figure.where(kind:table)).update(0)

@@ -14,7 +14,7 @@
   "category": "journal",
   "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E6%A0%B8%E7%89%A9%E7%90%86%E8%AF%84%E8%AE%BA/%E5%8E%9F%E5%AD%90%E6%A0%B8%E7%89%A9%E7%90%86%E8%AF%84%E8%AE%BA.csl",
   "reference": {
-    "label": "磁共振成像编辑部官方稿约及2026年第9期原刊",
+    "label": "磁共振成像编辑部官方稿约",
     "url": "https://www.med-sci.cn/cgzcx/Guide_for_Authors.asp"
   },
   "params": {
@@ -80,7 +80,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "按作者分别填写对研究和论文的实际贡献。"
+      "description": "按作者分别填写对研究和论文的贡献。"
     },
     "conflict": {
       "type": "string",
@@ -88,7 +88,31 @@
         "zh": "利益冲突",
         "en": "Conflict of interest"
       },
-      "description": "填写各作者真实利益冲突情况。"
+      "description": "填写各作者利益冲突情况。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": {
+        "zh": "匿名稿使用的伦理审批及知情同意说明，不含作者识别信息。",
+        "en": "Ethics and consent for masked review, without author-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -106,7 +130,9 @@
       "author_bio",
       "corresponding_bio",
       "contact_email",
-      "contributions"
+      "contributions",
+      "ethics",
+      "conflict"
     ],
     "privateSlots": [
       "acknowledgements"

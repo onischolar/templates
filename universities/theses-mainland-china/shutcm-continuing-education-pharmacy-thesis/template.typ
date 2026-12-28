@@ -47,22 +47,6 @@
         ..rows.map(((k,v))=>(text(k),text(v))).flatten()))))
     v(15pt);cen(q("date"),n:if nrs{16pt}else{10.5pt});v(82pt)
   })}
-  if nrs and not hide{
-    if q("declaration_pdf")!=""{oni-embed-pdf-pages(q("declaration_pdf"),pages:(1,))}
-    else{leaf({
-      set text(size:12pt)
-      set par(leading:19pt,spacing:0pt)
-      cen([独创性声明],w:"bold")
-      v(12pt)
-      [本人郑重声明：所呈交的论文是我个人在导师及指导小组成员指导下进行的研究工作，整个研究工作本着实事求是的科学态度，除了文中特别加以标注和致谢的地方外，论文中不包含其他人已经发表或撰写过的研究成果。与我一同工作的同志对本研究所做的任何贡献均已在论文中作了明确的说明并表示谢意。本人同时遵守上海中医药大学有关知识产权保护的相关规定，并承担相应法律责任。]
-      if p("funding")!=""{parbreak();[本研究的经费来源于：#p("funding")]}
-      v(12pt);[论文作者签名：　　　　　　　　　签字日期：　　年　　月　　日]
-      v(48pt);cen([论文版权使用授权声明],w:"bold");v(12pt)
-      [本人完全了解上海中医药大学有关保留、使用论文的规定，即：学校有权保留送交论文的复印件和电子版，允许论文被查阅和借阅，可以采用影印、缩印或其他复制手段保存论文。本人授权上海中医药大学可将本论文的全部或部分内容编入中国知网相关数据库进行检索。（保密的学位论文在解密后适用本授权书）]
-      v(12pt);[论文作者签名：　　　　　　　　　指导老师签名：]
-      parbreak();[签字日期：　　年　　月　　日　　签字日期：　　年　　月　　日]
-    })}
-  }
   let running()=block(width:100%,{
     set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:0pt)
     let row=text(size:9pt,grid(columns:(if hide{0pt}else{34%},1fr),gutter:7pt,align:top,

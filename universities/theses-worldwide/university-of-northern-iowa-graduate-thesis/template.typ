@@ -26,6 +26,13 @@
  let com=if kind in ("Dissertation","Recital Abstract") {if kind=="Dissertation" {"Dissertation"}else{"Recital"}}else{"Thesis"}
  let root-style=state("uni-folio-style","i")
  let flip()=pagebreak(weak:true)
+
+ let keyword-notice() = if m("keywords_list",d:()).len()>0 {
+   block(width:100%,above:6pt,below:0pt,inset:5pt,stroke:.5pt,{
+     set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
+     text(size:10pt, [#if meta.lang_code == "zh" { [关键词已保存在 PDF 文档属性中，不在论文正文排印。若提交系统要求，请在相应栏目填写。] } else { [Keywords are saved in PDF document properties, not printed in the thesis.] }])
+   })
+ }
  set document(title:title,author:names,keywords:m("keywords_list",d:()))
  set page(paper:"us-letter",margin:1in,numbering:none,header:none,footer:none)
  set text(font:latin-serif,hyphenate:false,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt,fill:black)
@@ -66,6 +73,7 @@
  counter(page).update(2)
  head([Abstract],listed:false)
  {set par(first-line-indent:0pt);s("abstract")}
+ keyword-notice()
  flip()
  let role(n,r)=if n!="" {[#n, #r]}else{r}
  let rows=if not blind {

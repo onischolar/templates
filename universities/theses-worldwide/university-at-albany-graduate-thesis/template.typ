@@ -26,7 +26,7 @@
   set document(title:if has(title){title}else{"Thesis"},author:if has(person){(person,)}else{()})
   set page(paper:"us-letter",margin:1in,numbering:none,header:none,footer:none,footer-descent:24pt)
   set text(font:fonts,size:12pt,lang:"en",region:"US",fill:black,top-edge:1em,bottom-edge:0pt)
-  set par(leading:12pt,spacing:if spaced{18pt}else{12pt},first-line-indent:if spaced{0pt}else{(amount:18pt,all:true)},justify:false)
+  set par(leading:15.6pt,spacing:if spaced{18pt}else{12pt},first-line-indent:if spaced{0pt}else{(amount:18pt,all:true)},justify:false)
   show link:set text(fill:black)
   {
     set par(leading:12pt,spacing:12pt,first-line-indent:0pt)

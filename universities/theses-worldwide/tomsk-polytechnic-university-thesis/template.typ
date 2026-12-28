@@ -213,10 +213,17 @@
       if has(s("group-contributions")){part([Описание работ, выполненных совместно всеми участниками групповой ВКР],s("group-contributions"),listed:false)}
       if has(s("abstract")){part([РЕФЕРАТ],{if has(p("abstract_counts")){[Выпускная квалификационная работа #p("abstract_counts")];parbreak()};if has(meta.keywords){[Ключевые слова: #meta.keywords];parbreak()};s("abstract")},listed:false)}
     }
-    context if query(heading.where(outlined:true)).len()>0{
-      part(tr(if research{[Оглавление]}else{[Содержание]},[CONTENTS]),outline(title:none,depth:4,indent:12pt),listed:false)
-      pagebreak(weak:true)
+    let omitted-section-notice={
+      if named and (has(s("abstract-cover-verso")) or has(s("referat-qr"))){block(width:100%,above:8pt,below:8pt,tr([Оборот титульного листа и QR-код выводятся в автореферате кандидатской или докторской диссертации.],[The cover verso and QR code are printed in the Candidate/Doctor author abstract.]))}
+      if not research and has(s("illustrations")){block(width:100%,above:8pt,below:8pt,tr([Отдельный список иллюстраций предусмотрен в исследовательской диссертации; для других работ разместите сведения в тексте или приложении.],[A separate illustration list is provided in research dissertations; for other degrees put necessary material in the text or appendix.]))}
+      if research and has(s("abstract")) {
+        block(width:100%,above:8pt,below:8pt,tr([Автореферат не включён в этот PDF. Выберите «Автореферат» в настройках экспорта для отдельного файла.],[The author abstract is not included in this PDF. Select Author abstract in the export options to create the separate file.]))
+      }
     }
+    context if query(heading.where(outlined:true)).len()>0{
+      part(tr(if research{[Оглавление]}else{[Содержание]},[CONTENTS]),{outline(title:none,depth:4,indent:12pt);omitted-section-notice},listed:false)
+      pagebreak(weak:true)
+    }else{omitted-section-notice}
     if has(s("introduction")){part(tr(if research{[Введение]}else{[ВВЕДЕНИЕ]},[INTRODUCTION]),s("introduction"),owned-heading:true)}
     if not research and has(s("glossary")){part([Определения],s("glossary"))}
     if not research and has(s("abbreviations")){part([Обозначения, сокращения],s("abbreviations"))}

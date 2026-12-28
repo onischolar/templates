@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   let has(x) = x not in (none, "", [], [ ])
   let get(k) = meta.at(k, default: "")
@@ -141,7 +177,7 @@
   slot("body")
   if has(slot("appendix")) or (named and has(get("supplementary_link"))) {
     block(width: 100%, above: lead, below: lead, sticky: true, strong[附录：补充数据])
-    if has(slot("appendix")) { slot("appendix") }
+    if has(slot("appendix")) { render-appendix(slot("appendix")) }
     if named and has(get("supplementary_link")) {
       row([与本文相关的补充数据：#link(get("supplementary_link"))], size: 9.5pt)
       block(width: 100%, sticky: true, above: 6pt, below: 2pt, text(font: latin-serif, lang: "en", size: 9pt, weight: "bold")[Appendix: supplementary data])

@@ -27,7 +27,7 @@
   set document(title:if filled(title){title}else{[Research Thesis]},author:if filled(candidate){(candidate,)}else{()})
   set page(paper:"a4",margin:(left:1.5in,right:1.5in,top:1in,bottom:1in),header:none,footer:none,numbering:none,footer-descent:19pt)
   set text(font:font,size:n,top-edge:n,bottom-edge:0pt,lang:"en",hyphenate:false)
-  set par(first-line-indent:0pt,justify:false,leading:n,spacing:n)
+  set par(first-line-indent:0pt,justify:false,leading:n*1.3,spacing:n*1.3)
   let center-text(b,size:16pt,weight:"bold",style:"normal",lang:"en")=align(center,text(size:size,top-edge:size,weight:weight,style:style,lang:lang,b))
   if cover and have{
     v(13mm)
@@ -78,7 +78,7 @@
     pagebreak(weak:true)
     set page(numbering:"i",footer:context align(center,numbering("i",here().page() - if cover{2}else{1})))
     counter(page).update(1)
-    set par(first-line-indent:0pt,justify:ju,leading:n,spacing:n)
+    set par(first-line-indent:0pt,justify:ju,leading:n*1.3,spacing:n*1.3)
     set heading(numbering:none)
     show heading:set text(size:n,top-edge:n,weight:"bold")
     show heading:set par(first-line-indent:0pt,justify:false)
@@ -154,7 +154,7 @@
   }
   set page(numbering:if full{"1"}else{none},footer:if full{context align(center,counter(page).display("1"))}else{none})
   set text(font:font,size:n,top-edge:n,bottom-edge:0pt,lang:locale)
-  set par(first-line-indent:0pt,justify:ju,leading:n,spacing:2*n)
+  set par(first-line-indent:0pt,justify:ju,leading:n*1.3,spacing:2*n)
   set heading(numbering:none)
   show heading:set text(size:n,top-edge:n,weight:"bold")
   show heading:set block(above:3*n,below:n,sticky:true)

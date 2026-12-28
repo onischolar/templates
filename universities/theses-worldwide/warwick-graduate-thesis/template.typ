@@ -15,7 +15,7 @@
   if degree == "Other" { degree = m("other_degree") }
   let qualification = degree
   if has(degree) and has(m("subject")) { qualification += " in " + m("subject") }
-  let lead = 6pt
+  let lead = 8.7pt
   let roman = m("front_numbering") == "roman"
   set document(title: m("title"), author: names)
   set text(font: latin-serif, size: 12pt, lang: "en", region: "GB", fill: black, top-edge: 1em, bottom-edge: 0pt)

@@ -104,7 +104,37 @@
   set math.equation(numbering:"(1)",number-align:end)
   oni-run-in-headings(slot("body"),levels:(4,))
   if not meta.is_blind and has(slot("acknowledgements")){row([致谢：#slot("acknowledgements")],gap:3pt)}
-  if has(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
+  let render-appendix(doc) = {
+    counter(heading).update(0)
+    set heading(supplement: [附录], numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    })
+    let nodes = doc.fields().at("children", default: (doc,))
+    let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+    let part(content, letter) = {
+      for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+      counter(math.equation).update(0)
+      let num(n) = letter + str(n)
+      show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      content
+    }
+    if cuts.len() == 0 {
+      heading(numbering: none)[附录 A]
+      counter(heading).update((1,))
+      part(doc, "A")
+    } else {
+      for (i, start) in cuts.enumerate() {
+        let stop = cuts.at(i + 1, default: nodes.len())
+        nodes.at(start)
+        let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+        part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+      }
+    }
+  }
+  if has(slot("appendix")){ render-appendix(slot("appendix")) }
   if has(slot("bibliography")) or has(slot("bib_manual")){
     block(width:100%,above:5.25pt,below:5.25pt,sticky:true,text(font:zh-strong,size:10.5pt)[参考文献 (References)])
     render-bib(slot("bibliography"),size:7.5pt,leading:4pt,hanging-indent:1.5em)

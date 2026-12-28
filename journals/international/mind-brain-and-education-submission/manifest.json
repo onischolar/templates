@@ -1,0 +1,148 @@
+{
+  "id": "mind-brain-and-education-submission",
+  "name": {
+    "en": "Mind, Brain, and Education Submission",
+    "zh": "心智、大脑与教育投稿稿"
+  },
+  "description": {
+    "en": "For Mind, Brain, and Education research and practitioner manuscripts, separate title pages and supporting files.",
+    "zh": "适用于《心智、大脑与教育》研究论文、实践者观点及独立附件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Mind, Brain, and Education Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1751228x/homepage/forauthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": "Choose a single manuscript or separate figures and tables; title page and supporting information can be exported independently.",
+      "options": [
+        "manuscript",
+        "separate",
+        "title",
+        "named",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "named": {
+          "en": "Manuscript",
+          "zh": "稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "separate": {
+          "zh": "主稿（图表另交）",
+          "en": "manuscript with separate displays"
+        }
+      },
+      "setup": true
+    },
+    "figure_index": {
+      "type": "number",
+      "label": {
+        "zh": "图序号",
+        "en": "Figure index"
+      },
+      "default": 0,
+      "description": "0 exports all; enter a positive figure number for one artwork file."
+    },
+    "table_index": {
+      "type": "number",
+      "label": {
+        "zh": "表序号",
+        "en": "Table index"
+      },
+      "default": 0,
+      "description": "0 exports all tables; enter a positive index to export one table."
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "default": "",
+      "description": "Clinical trial registry name and registration number, if applicable (title page)."
+    }
+  },
+  "slotOrder": [
+    "lay-abstract",
+    "abstract",
+    "known-topic",
+    "paper-adds",
+    "practice-policy",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "notes",
+    "ai-disclosure"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-disclosure"
+    ]
+  }
+}

@@ -32,7 +32,7 @@
         "zh": "收稿日期",
         "en": "Received date"
       },
-      "description": "填写编辑部确认的实际收稿日期。"
+      "description": "填写编辑部确认的收稿日期。"
     },
     "funding": {
       "type": "string",
@@ -56,7 +56,7 @@
         "zh": "联系方式",
         "en": "Contact details"
       },
-      "description": "填写通信联系人实际联系信息。"
+      "description": "填写通信联系人联系信息。"
     },
     "clc": {
       "type": "string",
@@ -72,7 +72,7 @@
         "zh": "文献标志码",
         "en": "Document code"
       },
-      "description": "填写实际标志码。"
+      "description": "填写标志码。"
     },
     "title_zh": {
       "type": "string",
@@ -128,7 +128,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "填写各作者实际贡献。盲审稿自动隐去。"
+      "description": "填写各作者贡献。盲审稿自动隐去。"
     },
     "conflict_interest": {
       "type": "string",
@@ -136,7 +136,7 @@
         "zh": "利益冲突",
         "en": "Conflicts of interest"
       },
-      "description": "如实说明利益冲突；无冲突时也由作者确认后填写。"
+      "description": "说明利益冲突；无冲突时也由作者确认后填写。"
     },
     "ai_declaration": {
       "type": "string",
@@ -144,7 +144,7 @@
         "zh": "AI使用声明",
         "en": "AI use declaration"
       },
-      "description": "如实填写工具名称版本、用途及记录保存情况；未使用也需作者确认。"
+      "description": "填写工具名称版本、用途及记录保存情况；未使用也需作者确认。"
     },
     "ethics": {
       "type": "string",
@@ -160,7 +160,7 @@
         "zh": "知情同意",
         "en": "Informed consent"
       },
-      "description": "填写实际知情同意情况，不适用可留空。"
+      "description": "填写知情同意情况，不适用可留空。"
     },
     "data_access": {
       "type": "string",
@@ -168,7 +168,7 @@
         "zh": "数据可获得性",
         "en": "Data availability"
       },
-      "description": "说明数据、材料及代码的实际获取方式。"
+      "description": "说明数据、材料及代码的获取方式。"
     },
     "other_declaration": {
       "type": "string",
@@ -177,6 +177,38 @@
         "en": "Other declarations"
       },
       "description": "填写必要的其他声明，如版权授权情况。"
+    },
+    "anonymous_conflict_interest": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflicts of interest"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理批准",
+        "en": "Anonymous ethical approval"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名知情同意",
+        "en": "Anonymous informed consent"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_data_access": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可获得性",
+        "en": "Anonymous data availability"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "slotOrder": [
@@ -196,7 +228,11 @@
       "authors_zh",
       "affiliations_zh",
       "author_bio",
-      "author_contribution"
+      "author_contribution",
+      "conflict_interest",
+      "ethics",
+      "consent",
+      "data_access"
     ],
     "privateSlots": [
       "acknowledgements"

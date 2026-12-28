@@ -5,11 +5,11 @@
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let ok(x)=x not in ("",none,[])
-  let mode=meta.at("output",default:"preview")
-  let named=not meta.is_blind and mode!="manuscript"
+  let mode = meta.at("output",default:"preview")
+  let named = not meta.is_blind and true
   let authors=if named{meta.authors}else{()}
   let blue=rgb("#246597")
-  set document(title:meta.title,author:if mode=="title-page"{authors.map(a=>a.name)}else{()})
+  set document(title:meta.title,author:authors.map(a=>a.name))
   set text(font:latin-serif,lang:"en",size:12pt,fill:black,top-edge:1em,bottom-edge:0pt)
   set par(leading:1.8pt,spacing:12pt,first-line-indent:0pt,justify:true)
   let row(c,n:12pt,above:0pt,below:0pt,sticky:false,a:left)=block(width:100%,above:above,below:below,sticky:sticky,{
@@ -37,9 +37,9 @@
       if ok(mail){row([#h(4pt)e-mail addresses: #mail],n:9pt)}
     }
   }
-  if named {
+  if mode!="manuscript" {
     page(paper:"a4",margin:(left:15mm,right:15mm,top:118.3pt,bottom:93pt),
-      header-ascent:13.8pt,header:context mast(),footer-descent:0pt,footer:cover-foot(),{
+      header-ascent:13.8pt,header:context mast(),{
       title()
       let alpha(i)=numbering("a",i+1)
       let unit(a)=if ok(a.at("name_en",default:"")){a.name_en}else{a.name}
@@ -65,9 +65,14 @@
         row(strong([Social Media Handles (Optional)]),n:9pt,above:21pt,below:1.4pt,sticky:true)
         row(g("social_media"),n:9pt)
       }
+
+      if ok(g("correspondence_address")) or ok(g("correspondence_email")) {
+        v(1fr)
+        cover-foot()
+      }
     })
   }
-  if mode!="title-page" or not named{
+  if mode!="title-page"{
     let main-start=label("jetol-manuscript-start")
     let hm=56.7pt
     page(paper:"a4",margin:(left:15mm,right:15mm,top:hm,bottom:20mm),
@@ -88,6 +93,7 @@
       mast()
       v(13.8pt)
       title()
+      if named and mode=="manuscript"{row(authors.map(a=>a.name).join(", "),n:12pt,below:12pt);for a in authors{row(a.affiliation_list.map(u=>u.name).join("; "),n:9pt,below:1.3pt)}}
       let kw=meta.keywords_list.join(", ")
       let highlights=g("highlights").split("\n").map(l=>l.replace(regex("^\\s+|\\s+$"),"")).filter(ok)
       let info=g("article_type")

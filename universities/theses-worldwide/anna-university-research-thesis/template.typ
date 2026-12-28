@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let bare-app=[Appendix#metadata("oni-bare-appendix")]
   let continued(p,last)=if p>0{
     context{
       let prev=query(figure.where(kind:table).before(here())).last(default:none)
@@ -143,7 +144,7 @@
     let app-entry=e.element.func()==heading and e.level==1 and e.element.supplement==[Appendix]
     let main=e.element.func()==heading and e.level==1 and e.element.numbering!=none and not app-entry
     let prefix=e.prefix()
-    let label=if app-entry{strong([APPENDIX #prefix #upper(e.body())])}else if main{strong(upper(e.body()))}else if e.level==1{strong(e.body())}else{[#prefix #e.body()]}
+    let label=if app-entry{strong([APPENDIX #prefix #if e.element.body!=bare-app{upper(e.body())}])}else if main{strong(upper(e.body()))}else if e.level==1{strong(e.body())}else{[#prefix #e.body()]}
     grid(columns:(33mm,1fr,23mm),column-gutter:5pt,align:(center+top,left+top,center+bottom),
       if main{strong(prefix)}else{[]},
       block(width:100%,inset:(left:if e.level>1{(e.level - 2)*6mm}else{0pt}),label),
@@ -265,7 +266,7 @@
         v(15mm)
         align(center,context [APPENDIX #counter(heading).display("1")])
         v(2*fs)
-        align(center,upper(h.body))
+        align(center,if h.body==bare-app{[]}else{upper(h.body)})
         v(4*fs)
       }
       set figure(numbering:n=>[A #counter(heading).get().first().#n])
@@ -274,7 +275,7 @@
         if i>0{next()}
         reset()
         markers.join()
-        if h!=none{h}else{heading(level:1,[])}
+        if h!=none{h}else{heading(level:1,bare-app)}
         data.join()
       }
     }

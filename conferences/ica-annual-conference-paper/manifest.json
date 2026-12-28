@@ -1,0 +1,119 @@
+{
+  "id": "ica-annual-conference-paper",
+  "name": {
+    "zh": "国际传播学会 ICA 年会投稿论文",
+    "en": "International Communication Association (ICA) Annual Conference Paper"
+  },
+  "description": {
+    "zh": "适用于国际传播学会 ICA 年会的匿名完整论文、扩展摘要和录用后核对稿。",
+    "en": "For ICA Annual Conference anonymous full papers, extended abstracts and accepted checking copies; division-specific limits follow the relevant call."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ICA Annual Conference Submission Guidelines",
+    "url": "https://www.icahdq.org/page/conf-submission-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿论文（随匿名开关）",
+          "en": "Submission paper (review setting)"
+        },
+        "abstract": {
+          "zh": "系统摘要",
+          "en": "Submission portal abstract"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "description": "Enable anonymous review for ICA submissions. Turn it off to view the named checking copy. The portal abstract is separate.",
+      "setup": true
+    },
+    "submission_type": {
+      "type": "string",
+      "label": {
+        "zh": "投稿类型",
+        "en": "Submission type"
+      },
+      "default": "full",
+      "options": [
+        "full",
+        "extended",
+        "wip",
+        "poster"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整论文",
+          "en": "Full paper"
+        },
+        "extended": {
+          "zh": "扩展摘要",
+          "en": "Extended abstract"
+        },
+        "wip": {
+          "zh": "研究进行中",
+          "en": "Work in progress"
+        },
+        "poster": {
+          "zh": "海报提案",
+          "en": "Poster proposal"
+        }
+      },
+      "description": "General full-paper limit 8,000 words. Follow the selected division call for page and word limits.",
+      "setup": true
+    },
+    "submission_label": {
+      "type": "boolean",
+      "label": {
+        "zh": "类型标识",
+        "en": "Type prefix"
+      },
+      "default": false,
+      "description": "Show the required label on the title for tracks requesting Extended Abstract or Poster."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "citation-diversity",
+    "ai-disclosure",
+    "prior-presentation",
+    "figures",
+    "tables",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts"
+    ]
+  },
+  "class": "article"
+}

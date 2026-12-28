@@ -1,0 +1,118 @@
+{
+  "id": "brazilian-journal-of-biology-submission",
+  "name": {
+    "zh": "《巴西生物学杂志》投稿稿",
+    "en": "Brazilian Journal of Biology Manuscript"
+  },
+  "description": {
+    "zh": "《巴西生物学杂志》英语研究论文投稿稿，首页作者和双语关键词，正文及文末图表。",
+    "en": "English manuscript for Brazilian Journal of Biology with Portuguese title and summary, figures and tables following references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Brazilian Journal of Biology — Instructions for authors",
+    "url": "https://www.scielo.br/journal/bjb/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/brazilian-journal-of-biology-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Main manuscript includes figures and tables after references; separate cover letter and declarations are available.",
+      "options": [
+        "main",
+        "cover",
+        "declarations",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "cover": {
+          "zh": "投稿附信",
+          "en": "Cover letter"
+        },
+        "declarations": {
+          "zh": "声明",
+          "en": "Declarations"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Portuguese translation of the manuscript title."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Up to five Portuguese keywords, separated by semicolons."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "简称",
+        "en": "Running title"
+      },
+      "description": "Abbreviated title for the page header."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Name, current mailing address and e-mail."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "anonymous-data-availability",
+    "ethics",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ai-use",
+    "cover-letter",
+    "author-contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "competing-interests",
+      "cover-letter",
+      "author-note"
+    ]
+  }
+}

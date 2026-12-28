@@ -10,7 +10,7 @@
   set document(title: meta.title, author: aa.map(a => a.name))
   set page(paper: "a4", margin: 3cm)
   set text(font: latin-serif, size: 12pt, lang: "en", fill: black, top-edge: 1em, bottom-edge: 0pt)
-  set par(leading: 12pt, spacing: 12pt, justify: true, first-line-indent: (amount: 36pt, all: true))
+  set par(leading: 15.6pt, spacing: 15.6pt, justify: true, first-line-indent: (amount: 36pt, all: true))
   let row(v, n: 12pt, a: left, before: 0pt, after: 0pt, keep: false, j: false, lead: 1.8pt) = block(width: 100%, above: before, below: after, sticky: keep, {
     set par(justify: j, first-line-indent: 0pt, spacing: lead, leading: lead)
     align(a, text(size: n, v))

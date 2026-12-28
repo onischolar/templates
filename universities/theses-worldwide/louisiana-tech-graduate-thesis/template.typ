@@ -25,7 +25,9 @@
  let gap=15.6pt
  let W=432pt
  let flip()=pagebreak(weak:true)
- set document(title:title,author:names,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:names,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:(left:108pt,right:72pt,top:72pt,bottom:72pt),numbering:none,header:none,footer:none)
  set text(font:latin-serif,size:12pt,lang:"en",region:"US",fill:black,top-edge:1em,bottom-edge:0pt,hyphenate:false)
  set par(first-line-indent:(amount:36pt,all:true),leading:gap,spacing:gap,justify:false)
@@ -84,7 +86,6 @@
      centered(degree)
    }
    v(1fr)
-   centered([Preview only. Replace with the completed official Louisiana Tech University form before submission.],leading:gap)
    v(28pt,weak:false)
  }
  let folio(at,lower)=context{
@@ -116,7 +117,7 @@
  }
  set page(numbering:"i",header:folio("i",false),footer:folio("i",true),header-ascent:24.8pt,footer-descent:7.8pt)
  attach-page([SIGNATURE APPROVAL PAGE],if phd{[GS Form 13A]}else{[GS Form 13]})
- if has("abstract"){flip();top-section([ABSTRACT]);s("abstract")}
+ if has("abstract"){flip();top-section([ABSTRACT]);s("abstract");keyword-note}
  attach-page([APPROVAL FOR SCHOLARLY DISSEMINATION],if phd{[GS Form 14A]}else{[GS Form 14]},approval:true)
  if not blind and (has("dedication") or m("dedication")!=""){
    flip();top-section([DEDICATION]);if has("dedication"){s("dedication")}else{m("dedication")}
@@ -228,6 +229,7 @@
    counter(heading).update((i + 1,0))
    scope(n,if anchor {a.slice(1)}else{a})
  }
+ if not has("abstract") {keyword-note}
  for (i,(h,a)) in parts(s("appendix"),app:true).enumerate(){
    if h==none and not a.any(x=>x.func()!=parbreak and x not in ([],[ ])){continue}
    let n=numbering("A",i+1)

@@ -45,8 +45,8 @@
     })
   // Keep all three unsigned structures in blind mode. Signed pages always come from the author.
   let forms = protected("signed_forms_pdf")
-  let fields = get("signed_forms_pages", default: (1, 2))
-  if forms != "" { oni-embed-pdf-pages(forms, pages: fields) }
+  let form-count = calc.max(1, calc.floor(get("signed_forms_pages", default: 2)))
+  if forms != "" { oni-embed-pdf-pages(forms, pages: range(1, form-count + 1)) }
   else {
     let declaration(title, slot, left, right, top: 20mm) = page(paper: "a4", margin: (left: 25mm, right: 20mm, bottom: 20mm, top: top), header: none, footer: none, {
       v(25pt); centered(title, 18pt)
@@ -60,18 +60,26 @@
   set page(paper: "a4", margin: margins, header: none, footer: folio("I"), numbering: "I", footer-descent: 12pt)
   counter(page).update(1)
   let signed-ai = protected("signed_ai_pdf")
-  if signed-ai != "" { for n in get("signed_ai_pages", default: (1,)) { page(margin: 0pt, header: none, footer: none, image("/" + signed-ai, page: n, width: 100%, height: 100%)) } }
-  else {
+  let ai-count = calc.max(1, calc.floor(get("signed_ai_pages", default: 1)))
+  if signed-ai != "" { oni-embed-pdf-pages(signed-ai, pages: range(1, ai-count + 1)) }
+  else if forms != "" and get("forms_has_ai", default: false) {
+    oni-embed-pdf-pages(forms, pages: range(form-count + 1, form-count + ai-count + 1))
+  } else {
     centered([东南大学本科毕业论文（设计）AI 工具使用情况说明表], 16pt); v(13pt)
     set text(size: 12pt); set par(first-line-indent: 0pt, justify: false, leading: 8.4pt)
     let c(s, span: 1) = table.cell(text(font: hei, weight: "bold", s), colspan: span)
     let status = get("ai_status")
+    let mark(selected)=box(rect(width:9pt,height:9pt,stroke:.6pt,inset:0pt,align(center+horizon,if selected{text(font:latin-serif,size:8pt,fill:black,"✓")}else{[]})))
+    let tool-name(value)={
+      show regex("\\S{12,}"): token=>context if measure(token).width>80pt{token.text.clusters().chunks(9).map(x=>x.join("")).join(sym.zws)}else{token}
+      value
+    }
     table(columns: (0.9fr, 1.05fr, 1.25fr, 1.1fr), inset: 6pt, stroke: 0.6pt,
       c([课题名称]), table.cell(meta.title, colspan: 3),
       c([学　　号]), protected("student_id"), c([姓　　名]), author,
-      c([是否使用生成式人工智能]), table.cell([#if status == "used" [☑] else [□]是　　#if status == "not-used" [☑] else [□]否], colspan: 3),
+      c([是否使用生成式人工智能]), table.cell([#mark(status=="used")是　　#mark(status=="not-used")否], colspan: 3),
       c([工具、版本号]), c([使用范围]), c([使用过程]), c([章节（页码）]),
-      ..get("ai_rows", default: ((:),)).map(x => (x.at("tool", default: ""), x.at("scope", default: ""), x.at("process", default: ""), x.at("pages", default: ""))).flatten(),
+      ..get("ai_rows").split("\n").map(x=>x.split("|")).map(x=>(tool-name(x.at(0,default:"")),x.at(1,default:""),x.at(2,default:""),if x.len()>3{x.slice(3).join("|")}else{""})).flatten(),
       table.cell(colspan: 4, [选择否：#slots.at("ai-no-use", default: [])]),
       c([学生诚信申明]), table.cell(colspan: 3, [本人郑重声明，上述关于生成式人工智能使用情况的陈述真实无误，已对使用此类技术的所有细节进行了全面且诚实的报告。本人深知学术诚信的重要性，如有任何隐瞒或虚假之处，愿承担学术不端行为带来的相关惩处。\ 学生签名：\ 　　　　年　　月　　日]),
       c([指导教师意见]), table.cell(colspan: 3, [意见：#if not meta.is_blind { slots.at("ai-adviser", default: []) }\ 指导教师签名：\ 　　　　年　　月　　日]))
@@ -121,10 +129,6 @@
         ), ..tbl.children.slice(1), table.hline(stroke: 1pt))
       } else { table(columns: tbl.columns, align: tbl.align, table.hline(stroke: 1pt), ..tbl.children, table.hline(stroke: 1pt)) }
     }; t
-  }
-  show link: t => {
-    show regex("\\[[0-9]+(?:[-–,:，][0-9]+)*\\]"): it => super(it)
-    t
   }
   let display(doc, app: false) = {
     let serial = get("continuous_numbering") == true

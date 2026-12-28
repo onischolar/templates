@@ -109,14 +109,15 @@
     heading(numbering:none,[Acknowledgements])
     s("acknowledgements")
   }
-  if has(s("bibliography")) {
+  if has(s("bibliography")) or has(s("bib_manual")) {
     heading(numbering:none,[References])
-    render-bib(s("bibliography"),size:9pt,leading:1.5pt,hanging-indent:5mm,entry-spacing:1.5pt)
+    if has(s("bibliography")) {
+      render-bib(s("bibliography"),size:9pt,leading:1.5pt,hanging-indent:5mm,entry-spacing:1.5pt)
+    } else { s("bib_manual") }
   }
   if has(s("appendix")) {
     heading(numbering:none,[Appendix])
-    counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:none)
     s("appendix")
   }
 }

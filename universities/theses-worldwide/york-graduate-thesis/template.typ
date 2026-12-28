@@ -29,7 +29,7 @@
   let degree = m("degree", d: "PhD")
   if degree == "Other" { degree = m("other_degree") }
   if m("aegrotat") == "yes" and has(degree) { degree = "Aegrotat " + degree }
-  let lead = 6pt
+  let lead = 8.7pt
   let print-mode = m("page_layout") == "print"
   set document(title: m("title"), author: names)
   set text(font: latin-sans, size: 12pt, lang: "en", region: "GB", fill: black, top-edge: 1em, bottom-edge: 0pt)

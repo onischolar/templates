@@ -16,10 +16,10 @@
     if available(k){heading(numbering:none,c);s(k);parbreak()}
   }
   let refs(lead:12pt,gap:12pt)={
-    if available("bibliography"){
+    if available("bibliography") or available("bib_manual"){
       pagebreak(weak:true)
       heading(numbering:none)[References]
-      render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:gap)
+      if available("bibliography"){render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:gap)}else{s("bib_manual")}
     }
   }
   let first-title(..args)={
@@ -33,8 +33,14 @@
   set page(paper:"us-letter",margin:1in,numbering:none)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
-  show heading:set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:1):set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:2):set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:3):set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:6):set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:1):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:2):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:3):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:6):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
   show heading:set text(size:12pt,weight:"bold")
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:8pt)
@@ -63,10 +69,15 @@
 
   let named-manuscript=true
 
-  let mode=g("document_part",d:"manuscript")
-  let named=not meta.is_blind and mode!="masked" and (mode in ("title","review-copy","accepted","cover") or named-manuscript)
-  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
-  set page(numbering:"1",number-align:top+right)
+  let selected-file=g("document_part",d:"manuscript")
+  let mode=if selected-file=="masked" {"manuscript"} else {selected-file}
+  let named=not meta.is_blind and (mode in ("title","review-copy","accepted","cover") or named-manuscript)
+  set document(title:meta.title,author:if named{authors.map(a=>a.name)}else{()})
+  set page(numbering:"1",header:context{
+    set text(size:12pt)
+    set par(first-line-indent:0pt)
+    grid(columns:(1fr,auto),if has(g("short_title")){upper(g("short_title"))}else{[]},str(counter(page).get().first()))
+  },footer:none)
   let ident()={
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
     for a in authors{
@@ -78,6 +89,29 @@
     if g("word_count")!=""{[Word count: #g("word_count")];parbreak()}
     section("Contact details","contact-details")
     section("Author note","author-note")
+  }
+  let title-page()={
+    v(48pt)
+    first-title()
+    if authors.len()>0{
+      let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
+      let all-units=authors.map(units).flatten().dedup()
+      let distinct=all-units.len()>1
+      let relevant(a)=units(a).map(u=>str(all-units.position(v=>v==u)+1)).join(",")
+      align(center,authors.map(a=>[#a.name#if distinct and relevant(a)!=""{super(relevant(a))}]).join(", ",last:" and "))
+      for (i,u) in all-units.enumerate(){block(width:100%,align(center,[#if distinct{super(str(i+1))}#u]))}
+    }
+    if available("author-note") or available("contact-details") or authors.any(a=>("email","phone","address","orcid").any(k=>has(a.at(k,default:"")))){
+      v(24pt)
+      heading(numbering:none)[Author Note]
+      s("author-note")
+      s("contact-details")
+      for a in authors{
+        let fields=("orcid","address","email","phone").map(k=>a.at(k,default:"")).filter(has)
+        if fields.len()>0{block(width:100%,[#a.name: #fields.join("; ")])}
+      }
+    }
+    if has(g("word_count")){block([Word count: #g("word_count")])}
   }
   let private()={
     section("Identifying footnotes","identifying-footnotes")
@@ -92,8 +126,12 @@
     section("AI use statement","ai-declaration")
   }
   let abstract()={
-    if available("abstract"){section("Abstract","abstract")}
-    if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join("; ")])}
+    if available("abstract"){
+      heading(numbering:none)[Abstract]
+      {set par(first-line-indent:0pt);s("abstract")}
+      parbreak()
+    }
+    if meta.keywords_list.len()>0{block(width:100%,[#h(.5in)#emph[Keywords:] #meta.keywords_list.join(", ")])}
   }
 
   let appendices()={
@@ -124,27 +162,61 @@
     first-title([Supplementary material])
     if named {for a in authors{block(a.name)}}
     first-title()
-    section("Supplementary material","supplement")
+    if available("supplement") {s("supplement");parbreak()}
     if available("appendix"){appendices()}
   }
 
-  if mode=="title"{first-title();if named{ident();private()}}
-  else if mode=="supplement"{suppl()}
+  if mode=="title"{if named{title-page();private()}else{first-title()}}
+  else if mode=="supplement"{suppl();if available("supplement") or available("appendix"){refs(lead:15.6pt,gap:15.6pt)}}
   else if mode=="cover"{first-title([Cover letter]);if named{ident();s("cover-letter")}}
   else {
-    first-title()
-    if named{ident()}
+    if named{title-page()}else{first-title()}
+    if not named and has(g("submission_date")){align(center,g("submission_date"))}
     if available("abstract") or available("public-significance"){pagebreak(weak:true)}
     abstract()
     section("Public Significance Statement","public-significance")
     section("General Scientific Summary","general-scientific-summary")
-    if available("body") and available("abstract"){pagebreak(weak:true);first-title()}
-    flow(s("body"),levels:(4,5))
-    section("Transparency and Openness","transparency-blind")
-    section("Constraints on Generality","constraints-on-generality")
+    if available("body") and available("abstract"){pagebreak(weak:true)}
+    let material=s("body")
+    let pieces=if has(material) and material.has("children"){material.children}else{(material,)}
+    let intro=pieces.find(v=>v!=none and v.func()==heading)
+    let begins-intro=intro!=none and intro.body in ([Introduction],[INTRODUCTION])
+    if not begins-intro and available("body") and available("abstract"){first-title()}
+    {
+    show heading.where(level:1):it=>if begins-intro and it.body in ([Introduction],[INTRODUCTION]){first-title()}else{it}
+    let find-end(names)={
+      let at=pieces.position(x=>x!=none and x.func()==heading and x.body in names)
+      if at==none{return pieces.len()}
+      let depth=pieces.at(at).at("depth",default:1)
+      let next=range(at+1,pieces.len()).find(i=>pieces.at(i).func()==heading and pieces.at(i).at("depth",default:1)<=depth)
+      if next==none{pieces.len()}else{next}
+    }
+    let extra=((find-end(([Method],[Methods],[METHOD],[METHODS])),"Transparency and Openness","transparency-blind"),(find-end(([Discussion],[General Discussion],[DISCUSSION],[GENERAL DISCUSSION])),"Constraints on Generality","constraints-on-generality")).sorted(key:x=>x.at(0))
+    let cursor=0
+    for (at,label,key) in extra{
+      if available(key){
+        flow(pieces.slice(cursor,at).join(),levels:(4,5))
+        heading(level:2,numbering:none,label)
+        s(key)
+        parbreak()
+        cursor=at
+      }
+    }
+    flow(pieces.slice(cursor).join(),levels:(4,5))
+    }
     if named{public();private()}else{section("Ethics statement","ethics-blind");section("Data availability","data-availability-blind");section("AI use statement","ai-declaration-blind")}
     refs(lead:15.6pt,gap:15.6pt)
     if available("appendix"){appendices()}
     if mode=="review-copy"{section("Supplementary material","supplement")}
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
+  }
+  if meta.at("document_part",default:"manuscript")=="masked" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
   }
 }

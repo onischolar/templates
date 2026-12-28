@@ -1,0 +1,138 @@
+{
+  "id": "developmental-science-submission",
+  "name": {
+    "en": "Developmental Science Submission",
+    "zh": "发展科学投稿稿"
+  },
+  "description": {
+    "en": "For Developmental Science research manuscripts, title pages, revisions and separate files.",
+    "zh": "适用于《发展科学》论文投稿、题名页、返修和独立附件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Developmental Science Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14677687/homepage/forauthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": "Main manuscript includes research highlights before the abstract. Revision tables, figures and appendices can be exported separately.",
+      "options": [
+        "manuscript",
+        "title",
+        "revision",
+        "figures",
+        "tables",
+        "graphical-toc",
+        "appendix",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "revision": {
+          "zh": "返修稿",
+          "en": "revised manuscript"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical-toc": {
+          "zh": "图文目录条目",
+          "en": "Graphical table of contents"
+        }
+      },
+      "setup": true
+    },
+    "figure_index": {
+      "type": "number",
+      "label": {
+        "zh": "图序号",
+        "en": "Figure index"
+      },
+      "default": 0,
+      "description": "0 exports all; enter a positive figure number for one artwork file."
+    },
+    "table_index": {
+      "type": "number",
+      "label": {
+        "zh": "表序号",
+        "en": "Table index"
+      },
+      "description": "0 exports all tables; enter a positive number for one table file.",
+      "default": 0
+    }
+  },
+  "slotOrder": [
+    "highlights",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "notes",
+    "ai-disclosure",
+    "graphical-abstract",
+    "graphical-toc-text"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "ai-disclosure"
+    ]
+  }
+}

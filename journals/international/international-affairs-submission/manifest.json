@@ -1,0 +1,85 @@
+{
+  "id": "international-affairs-submission",
+  "name": {
+    "zh": "国际事务投稿稿",
+    "en": "International Affairs Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《International Affairs》研究论文投稿及独立作者资料。",
+    "en": "For International Affairs article manuscripts and separate submission information."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-affairs-submission/international-affairs.csl",
+  "reference": {
+    "label": "International Affairs Author Guidelines and House Style (May 2026)",
+    "url": "https://academic.oup.com/ia/pages/Author_Guidelines"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The anonymous review switch controls names. Choose main with footnotes, author information, supplement or checking copy.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "投稿作者信息",
+          "en": "Submission information"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "complete": {
+          "zh": "核对稿",
+          "en": "Checking copy"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "ai-declaration",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "competing-interests",
+    "funding",
+    "ethics",
+    "author-contributions",
+    "biography"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "competing-interests",
+      "funding",
+      "ethics",
+      "author-contributions",
+      "biography",
+      "data-availability"
+    ]
+  },
+  "class": "article"
+}

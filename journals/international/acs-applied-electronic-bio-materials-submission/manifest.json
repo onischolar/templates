@@ -1,0 +1,141 @@
+{
+  "id": "acs-applied-electronic-bio-materials-submission",
+  "name": {
+    "zh": "ACS 应用电子与生物材料期刊投稿稿",
+    "en": "ACS Applied Electronic Materials / ACS Applied Bio Materials Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACS 应用电子材料、生物材料及工程材料期刊的研究论文、短篇与综述投稿，支持独立支持材料和评审材料。",
+    "en": "For ACS applied electronic, bio and engineering materials Articles, Letters and Reviews, with separate supporting and review-only information."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acs-applied-electronic-bio-materials-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ACS Applied Electronic Materials Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=aaembp"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supporting",
+        "review-only",
+        "toc-graphic"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        }
+      },
+      "setup": true,
+      "description": "Choose the manuscript or separate upload. Label schemes/charts for placement at first citation. Legacy graphs are Figures."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "letter",
+        "review",
+        "spotlight",
+        "forum",
+        "comment",
+        "perspective"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "letter": {
+          "zh": "短篇",
+          "en": "Letter"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "spotlight": {
+          "zh": "应用聚焦",
+          "en": "Spotlight on Applications"
+        },
+        "forum": {
+          "zh": "论坛论文",
+          "en": "Forum Article"
+        },
+        "comment": {
+          "zh": "评论",
+          "en": "Comment"
+        },
+        "perspective": {
+          "zh": "展望",
+          "en": "Perspective"
+        }
+      },
+      "setup": true,
+      "description": "Letters use continuous prose without section headings. Reviews use double spacing including figure captions and table text."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "schemes",
+    "charts",
+    "graphs",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "author-note",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supporting-information",
+    "review-only"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

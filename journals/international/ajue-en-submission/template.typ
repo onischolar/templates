@@ -62,13 +62,29 @@
     else {set place(clearance:calc.max(pitch.to-absolute(),place.clearance.to-absolute()));it}
   }
   show figure.where(kind:table):set block(above:pitch,below:pitch,breakable:true)
-  set table(stroke:none,inset:(x:5pt,y:2pt),align:left+top)
+  set table(stroke:(_,y)=>(top:if y==0 {.8pt},bottom:if y==0 {.5pt}),inset:(x:5pt,y:2pt),align:left+top)
   show table:set par(first-line-indent:0pt,justify:false)
-  show table:it=>{
+  let ruled-table(it)={
     let head=it.children.at(0,default:none)
     if head!=none and head.func()==table.header and not it.children.any(v=>v.func()==table.hline or v.func()==table.footer) {
       align(center,table(columns:it.columns,align:left+top,stroke:none,inset:(x:5pt,y:2pt),table.header(table.hline(stroke:.8pt),..head.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.footer(table.hline(stroke:.8pt))))
     }else{it}
+  }
+  show table:t=>{
+    if t.children.any(x=>x.func()==table.hline or x.func()==table.vline or x.func()==table.footer or (x.func()==table.header and x.children.any(y=>y.func()==table.hline or y.func()==table.vline))) {t}else{align(center,block(breakable:true,stroke:(bottom:.8pt),t))}
+  }
+  show figure.where(kind:table): f => {
+    let parts=oni-parts(f)
+    if parts==none or parts.body.func()!=table {return f}
+    let whole=block({
+      set par(first-line-indent:0pt,hanging-indent:0pt)
+      if parts.above and parts.caption!=none {parts.captions;v(figure.gap,weak:true)}
+      align(center,ruled-table(parts.body))
+      if not parts.above and parts.caption!=none {v(figure.gap,weak:true);parts.captions}
+      if parts.note!=none {block(above:.35em,align(left,text(size:.85em,parts.note)))}
+      parts.footnotes
+    })
+    if f.placement==none {whole}else{place(f.placement,scope:f.scope,float:true,whole)}
   }
   slots.body
   for (k,title) in (("conclusion",[Conclusion]),("suggestions",[Suggestions]),("author-contributions",[Co-Author Contribution]),("acknowledgements",[Acknowledgements]),("genai-disclosure",[Declaration of AI-Generated Content])) {

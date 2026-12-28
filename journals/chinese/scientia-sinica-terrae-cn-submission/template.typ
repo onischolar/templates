@@ -19,10 +19,10 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center+bottom)
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8.7pt,spacing:8.7pt,justify:true)
   let row(c,font:zh-serif,size:12pt,weight:"regular",pos:left,above:0pt,below:6pt,sticky:false)=block(width:100%,above:above,below:below,sticky:sticky,{
     set text(font:font,size:size,weight:weight)
-    set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:pos==left)
+    set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:pos==left)
     align(pos,c)
   })
   row((research:"论文",review:"评述",dynamic:"动态",commentary:"点评",perspective:"观点",debate:"争鸣",classic:"经典永流传").at(kind,default:"论文"),font:zh-strong,size:11pt)
@@ -48,12 +48,12 @@
   show figure.where(kind:table):set figure.caption(position:top)
   set figure.caption(separator:h(.5em))
   show figure.caption:set text(font:zh-serif,size:10.5pt)
-  show figure.caption:set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt)
+  show figure.caption:set par(first-line-indent:0pt,leading:7.6pt,spacing:7.6pt)
   show figure.caption:set align(center)
   show figure:set block(above:6pt,below:6pt)
   set table(align:left+top)
   show table:set text(size:10.5pt)
-  show table:set par(first-line-indent:0pt,leading:5.25pt,justify:false)
+  show table:set par(first-line-indent:0pt,leading:7.6pt,justify:false)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   s("body")
@@ -62,8 +62,46 @@
     s("acknowledgements")
   }
   if has(s("appendix")){
-    heading(numbering:none)[附录]
-    s("appendix")
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
   }
   if has(p("statement")){row([#strong[声明：]#p("statement")])}
   if kind=="review" and signed and has(p("author_bio")){row([#strong[第一作者简介：]#p("author_bio")])}
@@ -73,10 +111,10 @@
     let manual=slots.at("bib_manual",default:none)
     if manual!=none {manual}
     if slots.at("bib_entries",default:()).any(e=>e.label!=none){
-      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.25pt,hanging-indent:2em)
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:7.6pt,hanging-indent:2em)
     }else{
       let entries=slots.bib_entries.sorted(key:e=>(if e.at("lang",default:"")=="zh"{0}else{1}, e.at("order",default:e.index)))
-      oni-bib-default(mode:"hanging",entries:entries,leading:5.25pt,hanging-indent:2em)
+      oni-bib-default(mode:"hanging",entries:entries,leading:7.6pt,hanging-indent:2em)
     }
   }
 }

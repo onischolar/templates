@@ -153,6 +153,7 @@
  let ai=m("ai-use",d:"")
  if ai=="not-used"{emit([Transparency Statement],[I declare no AI-assisted technology was used in the preparation of this thesis.])}
  if ai=="used"{emit([Transparency Statement],s("declaration"))}
+  if ai!="used" and not blind and has(s("declaration")){block(width:100%,above:8pt,below:8pt,text(weight:"regular",style:"normal",[The supplied declaration is not included in the selected AI-use option. Select “Used” to include your transparency statement if applicable.]))}
  if not blind{emit([Statement of Contributions],param("contributions"))}
  phase.update(2)
  counter(page).update(1)

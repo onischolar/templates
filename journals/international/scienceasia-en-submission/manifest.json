@@ -11,7 +11,7 @@
   "class": "article",
   "category": "journal",
   "lang": "en",
-  "citationStyle": "elsevier-with-titles",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/scienceasia-en-submission/citation.csl",
   "reference": {
     "label": "ScienceAsia — Instructions for Authors",
     "url": "https://scienceasia.org/instruction_authors.php"
@@ -32,5 +32,33 @@
       "funding_statement",
       "competing_interests"
     ]
+  },
+  "params": {
+    "funding_statement": {
+      "type": "string",
+      "label": {
+        "zh": "经费资助",
+        "en": "Funding statement"
+      },
+      "description": "Enter the funding organisation and award number, if applicable."
+    },
+    "competing_interests": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Disclose relevant interests or state that there are no competing interests.",
+      "default": ""
+    },
+    "author_contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "Describe each author’s role, e.g. methodology or data analysis.",
+      "default": ""
+    }
   }
 }

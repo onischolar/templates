@@ -14,10 +14,10 @@
   let margin=if val("binding")=="hardcopy"{(inside:40mm,outside:24mm,top:24mm,bottom:24mm)}else{24mm}
   set page(paper:"a4",margin:margin,numbering:none)
   set text(font:font,size:12pt,lang:"en",region:"AU",top-edge:.9em,bottom-edge:-.15em)
-  set par(justify:false,leading:6pt,spacing:18pt,first-line-indent:0pt)
+  set par(justify:false,leading:8.1pt,spacing:18pt,first-line-indent:0pt)
   set heading(numbering:"1.1")
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set par(justify:false,leading:6pt,first-line-indent:0pt)
+  show heading:set par(justify:false,leading:8.1pt,first-line-indent:0pt)
   show heading:set block(width:100%,above:26pt,below:8pt,sticky:true)
   set figure(numbering:"1",gap:6pt)
   show figure.caption:set align(left)
@@ -81,7 +81,7 @@
     if has("bibliography"){
       pagebreak(weak:true)
       heading(numbering:none,[References])
-      render-bib(s("bibliography"),size:12pt,leading:6pt,entry-spacing:6pt,hanging-indent:12.7mm)
+      render-bib(s("bibliography"),size:12pt,leading:8.1pt,entry-spacing:6pt,hanging-indent:12.7mm)
     }
     if has("appendix"){
       pagebreak(weak:true)

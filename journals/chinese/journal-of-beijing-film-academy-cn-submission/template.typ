@@ -31,11 +31,11 @@
   }
   set heading(numbering:nfmt)
   show heading:h=>context{
-    let n=if h.numbering==none{[]}else{nfmt(..counter(heading).at(h.location()))}
+    let n=if h.numbering==none{[]}else{numbering(h.numbering,..counter(heading).at(h.location()))}
     block(width:100%,sticky:true,above:pitch,below:lead,{
       set par(first-line-indent:0pt,leading:lead,spacing:lead)
       align(left,pad(left:if h.level==1{0pt}else{1em},
-        text(font:zh-serif,size:if h.level==1{11pt}else{body-size},weight:"bold",[#n#h.body])))
+        text(font:zh-serif,size:if h.level==1{11pt}else{body-size},weight:"bold",[#n#if h.numbering!=none and h.numbering!=nfmt {[ ]}#h.body])))
     })
   }
   let full(c,font:zh-serif,size:body-size,weight:"regular",where:left,gap:lead)=block(width:100%,above:gap,below:gap,align(where,{
@@ -138,7 +138,48 @@
   show table.cell:c=>if has-note(c.body){render-endnotes(c.body)}else{c}
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   render-endnotes(s("body"))
-  if has("appendix"){heading(numbering:none)[附录];render-endnotes(s("appendix"))}
+  if has("appendix"){
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        render-endnotes(appendix-content)
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
   if not meta.is_blind and has("acknowledgements"){field([致谢：],s("acknowledgements"))}
   context{
     let notes=query(<bfa-endnote>)
@@ -156,8 +197,13 @@
       })
     }
   }
-  if other-style and slots.bib_entries.len() > 0 {
+  let manual-bib = slots.at("bib_manual", default:none)
+  if other-style and (slots.bib_entries.len() > 0 or manual-bib not in (none, [], [ ], "")) {
     parbreak()
-    slots.at("bibliography", default: none)
+    slots.at("bibliography", default:none)
+  } else if not other-style and manual-bib not in (none, [], [ ], "") {
+    let notice = if meta.at("lang_code",default:"zh")=="zh" { [本刊采用随文注释，不列文末参考文献表。手录书目仍保留在原稿，请将相关条目移入相应注释。] }
+      else { [This journal uses notes rather than an end-of-text reference list. Your manually entered references remain in the manuscript; move the relevant entries into the corresponding notes before submission.] }
+    block(width:100%,above:5pt,below:5pt,text(notice))
   }
 }

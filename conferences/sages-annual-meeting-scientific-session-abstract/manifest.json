@@ -1,0 +1,79 @@
+{
+  "id": "sages-annual-meeting-scientific-session-abstract",
+  "name": {
+    "zh": "美国胃肠与内镜外科医师学会年会研究摘要",
+    "en": "SAGES Annual Meeting Scientific Session Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 SAGES 年会一般科学研究摘要（口头或海报），四段正文共400词，可含图表。支持系统录入预览和匿名正文导出。",
+    "en": "Written scientific-session research abstracts for the SAGES Annual Meeting, oral or poster. Four sections, 400 words including tables, with preview and anonymous body export."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "springer-basic-brackets",
+  "reference": {
+    "label": "SAGES 2027 Scientific Session Abstract Rules and Guide",
+    "url": "https://www.sages.org/wp-content/uploads/2026/06/SAGES2027SSAbsRulesGuide.pdf"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "完整预览含题名和署名；匿名正文用于投稿系统正文栏。",
+        "en": "Preview includes title and authors; abstract body is the anonymous text for the submission body field."
+      },
+      "default": "preview",
+      "setup": true,
+      "options": [
+        "preview",
+        "abstract-body"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "abstract-body": {
+          "zh": "匿名正文",
+          "en": "Abstract body only"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "ai-disclosure",
+    "appendix",
+    "abstract-conclusion",
+    "supplementary",
+    "acknowledgements"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "credit",
+      "funding",
+      "conflict-of-interest",
+      "competing-interests",
+      "correspondence",
+      "cover-letter",
+      "author-bio"
+    ]
+  }
+}

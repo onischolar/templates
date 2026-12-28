@@ -136,7 +136,6 @@
     })}
     back()
   }
-  if grad and not anonymous and p("ai_statement_pdf")!=""{asset("ai_statement_pdf",pages:meta.at("ai_statement_pages",default:1));back()}
   set heading(numbering:chapter)
   show heading: it=>{
     let l=it.level
@@ -256,6 +255,5 @@
     series(xs,app:true)
   }
   if grad and not anonymous and "publications" in slots{title([攻读学位期间的学术活动及成果清单],slots.publications)}
-  if grad and not anonymous and p("classified_approval_pdf")!=""{new();asset("classified_approval_pdf")}
   if not grad and not anonymous and p("defense_pdf")!=""{new();asset("defense_pdf",pages:meta.at("defense_pages",default:1))}
 }

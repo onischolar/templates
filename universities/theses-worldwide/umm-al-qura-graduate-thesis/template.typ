@@ -13,7 +13,18 @@
   let bs=int(p("font_size",d:"16"))*1pt
   let lead=24pt - bs
   let degree(a)=if a{if phd{[الدكتوراه]}else{[الماجستير]}}else{if phd{[Doctorate]}else{[Master’s]}}
-  let full=has(s("body")) or has(s("abstract")) or has(s("abstract_ar")) or has(s("abstract_en")) or has(s("bibliography")) or has(s("appendix"))
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let full= (
+    has(s("body")) or has(s("abstract")) or has(s("abstract_ar")) or has(s("abstract_en")) or has(s("bibliography")) or has(s("appendix"))
+    or has(s("bib_manual"))
+    or (not meta.is_blind and (has(s("dedication")) or has(s("acknowledgements"))))
+  )
   show:oni-academic-defaults.with(continued:(i,last)=>if i>0{block(width:100%,{align(center,tr([Continued],[تابع]));v(5pt)})},repeat-caption:true)
   set document(title:if has(meta.title){meta.title}else{tr([Graduate Thesis],[الرسالة العلمية])},author:if has(candidate){(candidate,)}else{()})
   let dims=(paper:"a4",margin:(left:25mm,right:35mm,top:30mm,bottom:51mm))
@@ -86,12 +97,12 @@
         ).filter(x=>has(x.last()))
         grid(columns:(38mm,1fr),stroke:.5pt,inset:(x:5pt,top:4pt,bottom:8pt),align:start+top,..rows.map(((k,v))=>(strong(k),v)).flatten())
         v(12pt)
-        {set par(first-line-indent:(amount:18pt,all:true),justify:true,leading:10pt,spacing:14pt);if a==ar{s("abstract")}else if a{s("abstract_ar")}else{s("abstract_en")}}
+        {set par(first-line-indent:(amount:18pt,all:true),justify:true,leading:10pt,spacing:14pt);if a==ar{merge-primary(if a{"abstract_ar"}else{"abstract_en"})}else if a{s("abstract_ar")}else{s("abstract_en")}}
         let keys=if a==ar{p("keywords")}else if a{p("keywords_ar")}else{p("keywords_en")}
         if has(keys){v(8pt);strong(if a{[الكلمات المفتاحية:]}else{[Keywords:]});h(.3em);keys}
       })
     }
-    let abstract-content(a)=if a==ar{s("abstract")}else if a{s("abstract_ar")}else{s("abstract_en")}
+    let abstract-content(a)=if a==ar{merge-primary(if a{"abstract_ar"}else{"abstract_en"})}else if a{s("abstract_ar")}else{s("abstract_en")}
     let abstract-keywords(a)=if a==ar{p("keywords")}else if a{p("keywords_ar")}else{p("keywords_en")}
     for a in (true,false) {
       if has(abstract-content(a)) or has(abstract-keywords(a)) {abstract(a)}

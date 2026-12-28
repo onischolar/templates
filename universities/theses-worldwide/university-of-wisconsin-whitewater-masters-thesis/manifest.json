@@ -1,0 +1,90 @@
+{
+  "id": "university-of-wisconsin-whitewater-masters-thesis",
+  "name": {
+    "zh": "威斯康星大学怀特沃特分校硕士论文",
+    "en": "University of Wisconsin-Whitewater Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于威斯康星大学怀特沃特分校硕士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses at the University of Wisconsin-Whitewater. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis Guidelines",
+    "url": "https://www.uww.edu/documents/colleges/graduate-studies/ThesisGuidelines.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Department or school name.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names and departments, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Oral examination date"
+      },
+      "description": "Month Day, Year of oral examination.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

@@ -89,22 +89,41 @@
   }
   section(t("Table of Contents", "Inhaltsverzeichnis"),
     outline(title: none, indent: 16pt, depth: 3), listed: false)
+  let abstract-notice(lang, tab:false) = block(width:100%,above:4pt,below:4pt,
+    if lang=="de" {
+      if tab{[Tabelle in dieser Zusammenfassung nicht enthalten. Bitte in den Haupttext verschieben.]}else{[Abbildung in dieser Zusammenfassung nicht enthalten. Bitte in den Haupttext verschieben.]}
+    }else if lang=="fr" {
+      if tab{[Tableau exclu du résumé dans ce format. Déplacez-le dans le texte principal.]}else{[Figure exclue du résumé dans ce format. Déplacez-la dans le texte principal.]}
+    }else if lang=="it" {
+      if tab{[Tabella non inclusa nel riassunto in questo formato. Spostarla nel testo principale.]}else{[Figura non inclusa nel riassunto in questo formato. Spostarla nel testo principale.]}
+    }else{
+      if tab{[Table omitted from the abstract in this format. Move it to the main text.]}else{[Figure omitted from the abstract in this format. Move it to the main text.]}
+    }
+  )
   section("Abstract", {
     set text(lang: "en")
-    show figure: none
-    show image: none
-    show table: none
+    show figure.where(kind: image): set figure(alt:"Figure omitted from the abstract.")
+    show figure.where(kind: table): set figure(alt:"Table omitted from the abstract.")
+    show figure.where(kind: image): _ => abstract-notice("en"); show figure.where(kind: table): _ => abstract-notice("en", tab:true)
+    show image: _ => abstract-notice("en")
+    let omitted-raw-table=label("oni-abstract-raw-en")
+    show table: _ => [#metadata(none)#omitted-raw-table]
     s("abstract")
+    context if query(omitted-raw-table).len()>0 {abstract-notice("en",tab:true)}
   })
-  for (k, label, lang) in (("abstract-de", "Zusammenfassung", "de"),
+  for (k, heading-label, lang) in (("abstract-de", "Zusammenfassung", "de"),
       ("abstract-fr", "Résumé", "fr"), ("abstract-it", "Riassunto", "it")) {
     if k in slots {
-      section(label, {
+      section(heading-label, {
         set text(lang: lang)
-        show figure: none
-        show image: none
-        show table: none
+        show figure.where(kind: image): set figure(alt:if lang=="de" {"Abbildung in dieser Zusammenfassung nicht enthalten."} else if lang=="fr" {"Figure exclue du résumé."} else if lang=="it" {"Figura non inclusa nel riassunto."} else {"Figure omitted from the abstract."})
+        show figure.where(kind: table): set figure(alt:if lang=="de" {"Tabelle in dieser Zusammenfassung nicht enthalten."} else if lang=="fr" {"Tableau exclu du résumé."} else if lang=="it" {"Tabella non inclusa nel riassunto."} else {"Table omitted from the abstract."})
+        show figure.where(kind: image): _ => abstract-notice(lang); show figure.where(kind: table): _ => abstract-notice(lang, tab:true)
+        show image: _ => abstract-notice(lang)
+        let omitted-raw-table=label("oni-abstract-raw-"+lang)
+        show table: _ => [#metadata(none)#omitted-raw-table]
         s(k)
+        context if query(omitted-raw-table).len()>0 {abstract-notice(lang,tab:true)}
       })
     }
   }

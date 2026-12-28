@@ -1,0 +1,116 @@
+{
+  "id": "sms-annual-conference-proposal",
+  "name": {
+    "zh": "战略管理学会 SMS 年会提案",
+    "en": "Strategic Management Society (SMS) Annual Conference Proposal"
+  },
+  "description": {
+    "zh": "适用于 SMS 年会与采用同一投稿须知的专题会议研究提案、讨论组提案及独立会议摘要。",
+    "en": "For SMS Annual Conference research and panel proposals, and special conferences using the same submission guidelines."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "SMS Conference Submission Guidelines — Research and Panel Proposals",
+    "url": "https://www.strategicmanagement.net/conferences-events/sms-conferences/conference-submission-guidelines/"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Export anonymous proposal, separate program abstract (100 words), or named checking copy. Research proposal title is up to 15 words.",
+      "setup": true,
+      "default": "proposal",
+      "options": [
+        "proposal",
+        "abstract",
+        "proof"
+      ],
+      "optionLabels": {
+        "proposal": {
+          "zh": "投稿提案",
+          "en": "Submission proposal"
+        },
+        "abstract": {
+          "zh": "会议摘要",
+          "en": "Program abstract"
+        },
+        "proof": {
+          "zh": "具名核对稿",
+          "en": "Named checking copy"
+        }
+      }
+    },
+    "session_type": {
+      "type": "string",
+      "label": {
+        "zh": "提案类型",
+        "en": "Proposal type"
+      },
+      "description": "Research proposals: 4,000 words including references and displays. Panel: 3–5 pages with a 75-minute agenda.",
+      "setup": true,
+      "default": "research",
+      "options": [
+        "research",
+        "panel"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究提案",
+          "en": "Research proposal"
+        },
+        "panel": {
+          "zh": "讨论组提案",
+          "en": "Panel proposal"
+        }
+      }
+    },
+    "column_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文栏数",
+        "en": "Text columns"
+      },
+      "description": "Research proposal: one or two columns.",
+      "setup": true,
+      "default": "one",
+      "options": [
+        "one",
+        "two"
+      ],
+      "optionLabels": {
+        "one": {
+          "zh": "单栏",
+          "en": "One column"
+        },
+        "two": {
+          "zh": "双栏",
+          "en": "Two columns"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "panelists",
+    "agenda",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "panelists"
+    ]
+  },
+  "class": "article"
+}

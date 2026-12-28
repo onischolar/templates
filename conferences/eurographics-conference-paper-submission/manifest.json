@@ -5,14 +5,14 @@
     "en": "Eurographics / Computer Graphics Forum Submission"
   },
   "description": {
-    "zh": "适用于 Eurographics 协会公开 CGF regular submission 双栏版式；使用该版式的会议亦适用。",
-    "en": "For Eurographics Computer Graphics Forum regular submissions and events using this published CGF layout."
+    "zh": "适用于 Eurographics 协会公开 CGF regular submission 双栏版式；使用该版式的会议亦适用。 支持 EuroVis 各类投稿及终稿。",
+    "en": "For Eurographics Computer Graphics Forum regular submissions and events using this published CGF layout. Includes EuroVis submission and camera-ready tracks."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "reference": {
-    "label": "Eurographics official CGF regular-submission author sample, 15 November 2024",
+    "label": "Eurographics CGF regular-submission author guidelines",
     "url": "https://www.eg.org/wp/eurographics-publications/guidelines/"
   },
   "citationStyle": "din-1505-2-alphanumeric",
@@ -33,13 +33,115 @@
         "en": "Running title"
       },
       "description": "Short running title supplied by the author."
+    },
+    "venue": {
+      "type": "string",
+      "label": {
+        "zh": "会议轨道",
+        "en": "Venue track"
+      },
+      "default": "default",
+      "setup": true,
+      "options": [
+        "default",
+        "eurovis-full",
+        "eurovis-short",
+        "eurovis-star",
+        "eurovis-poster"
+      ],
+      "optionLabels": {
+        "default": {
+          "zh": "CGF 通用",
+          "en": "CGF regular"
+        },
+        "eurovis-full": {
+          "zh": "EuroVis 长文",
+          "en": "EuroVis full paper"
+        },
+        "eurovis-short": {
+          "zh": "EuroVis 短文",
+          "en": "EuroVis short paper"
+        },
+        "eurovis-star": {
+          "zh": "EuroVis综述",
+          "en": "EuroVis STAR"
+        },
+        "eurovis-poster": {
+          "zh": "EuroVis海报论文",
+          "en": "EuroVis poster paper"
+        }
+      }
+    },
+    "event_year": {
+      "type": "string",
+      "label": {
+        "zh": "会议年份",
+        "en": "Conference year"
+      },
+      "description": "Enter the year assigned by the event."
+    },
+    "guest_editors": {
+      "type": "string",
+      "label": {
+        "zh": "客座编辑",
+        "en": "Guest editors"
+      },
+      "description": "Enter the names shown in the conference author kit."
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Publication volume, if assigned."
+    },
+    "issue": {
+      "type": "string",
+      "label": {
+        "zh": "期号",
+        "en": "Issue"
+      },
+      "description": "Publication issue, if assigned."
+    },
+    "copyright_line": {
+      "type": "string",
+      "label": {
+        "zh": "版权说明",
+        "en": "Copyright notice"
+      },
+      "description": "Paste the assigned camera-ready notice."
+    },
+    "publication_stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Publication stage"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "default": "review",
+      "setup": true,
+      "optionLabels": {
+        "review": {
+          "zh": "审稿",
+          "en": "Review submission"
+        },
+        "final": {
+          "zh": "终稿",
+          "en": "Camera-ready"
+        }
+      }
     }
   },
   "review": {
     "privateFields": [
       "author_note",
       "speaker",
-      "corresponding_author"
+      "corresponding_author",
+      "copyright_line"
     ],
     "privateSlots": [
       "acknowledgements",
@@ -56,6 +158,7 @@
     "ccs-concepts",
     "body",
     "acknowledgements",
+    "ai-use",
     "appendix",
     "bibliography"
   ]

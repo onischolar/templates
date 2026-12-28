@@ -1,0 +1,156 @@
+{
+  "id": "cognitive-science-submission",
+  "name": {
+    "zh": "认知科学期刊投稿稿",
+    "en": "Cognitive Science Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Cognitive Science 匿名投稿主稿、独立题名页、图表及补充材料。",
+    "en": "For Cognitive Science anonymous manuscript, separate title page, artwork and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Cognitive Science Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15516709/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "revised",
+        "review-copy",
+        "figures",
+        "supplement",
+        "graphical-abstract",
+        "cover"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "合并图表文件",
+          "en": "Separate figures and tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "revised": {
+          "zh": "修回稿",
+          "en": "Revised manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Manuscript word count, for example 7500."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择或另填声明",
+          "en": "Not selected / use statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select no conflict only if confirmed by all authors; otherwise enter the actual declaration."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "graphical-abstract",
+    "contact-details",
+    "author-note",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "anonymous-data-availability",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "cover-rationale",
+    "cover-extended",
+    "cover-author-approval",
+    "cover-ethics"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "cover-letter",
+      "cover-rationale",
+      "cover-extended",
+      "cover-author-approval",
+      "cover-ethics"
+    ]
+  },
+  "class": "article"
+}

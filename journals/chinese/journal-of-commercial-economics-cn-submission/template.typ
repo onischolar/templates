@@ -116,10 +116,10 @@
     en-tail
   }
   if not meta.is_blind{
-    if has(get("author_bio")){
+    if has(get("author_bio")) or has(slot("biography")){
       block(width:100%,above:7pt,below:5pt,{
         line(length:100%,stroke:.5pt)
-        row([#strong[作者简介：]#get("author_bio")],fs:9pt,pitch:14pt)
+        row([#strong[作者简介：]#if has(get("author_bio")){get("author_bio")}#if has(get("author_bio")) and has(slot("biography")){linebreak()}#slot("biography")],fs:9pt,pitch:14pt)
         line(length:100%,stroke:.5pt)
       })
     }

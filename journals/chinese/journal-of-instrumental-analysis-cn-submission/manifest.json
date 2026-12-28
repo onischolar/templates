@@ -55,7 +55,7 @@
         "zh": "伦理声明",
         "en": "Ethics statement"
       },
-      "description": "需要时填真实审批及知情同意信息。"
+      "description": "需要时填审批及知情同意信息。"
     },
     "reference_text": {
       "type": "string",
@@ -63,14 +63,27 @@
         "zh": "参考文献校订",
         "en": "Reference corrections"
       },
-      "description": "每行 引文键｜按本刊规范填写完整真实条目（不含序号），期刊不列题名。"
+      "description": "每行 引文键｜按本刊规范填写完整条目（不含序号），期刊不列题名。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": {
+        "zh": "匿名稿使用的伦理审批及知情同意说明，不含作者识别信息。",
+        "en": "Ethics and consent for masked review, without author-identifying details."
+      },
+      "default": ""
     }
   },
   "review": {
     "privateFields": [
       "funding",
       "author_bio",
-      "corresponding"
+      "corresponding",
+      "ethics"
     ],
     "privateSlots": [
       "acknowledgements"

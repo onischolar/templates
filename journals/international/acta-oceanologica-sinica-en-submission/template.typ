@@ -4,7 +4,7 @@
   {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
   if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
 }
-#import "/__oni__/prelude.typ": latin-serif
+#import "/__oni__/prelude.typ": latin-serif, oni-parts
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   let get(k,d:"")=meta.at(k,default:d)
@@ -57,12 +57,14 @@
   let target(k,n)=label("oni-aos-"+k+"-tail-"+str(n))
   let collect(f,k)=context {
     let n=counter(figure.where(kind:f.kind)).at(f.location()).first()
-    [#metadata((source:f, kind:k, number:n, target:target(k,n)))<oni-aos-deferred-float>]
+    let p=oni-parts(f)
+    if p==none{return f}
+    pdf.artifact([#metadata((source:f, parts:p, kind:k, number:n, target:target(k,n)))<oni-aos-deferred-float> #block(width:100%,above:5pt,below:5pt,align(center,[#if k=="table"{[Table]}else{[Figure]} #n follows after References.]))])
   }
   {
     show figure.where(kind:image):f=>collect(f,"image")
     show figure.where(kind:table):f=>collect(f,"table")
-    show table:q=>[#metadata((source:q, kind:"plain-table"))<oni-aos-deferred-float>]
+    show table:q=>pdf.artifact([#metadata((source:q, kind:"plain-table"))<oni-aos-deferred-float> #block(above:5pt,below:5pt)[Uncaptioned table follows after References.]])
     show ref:r=>context{
       let e=r.element
       if e!=none and e.func()==figure and e.kind in (image,table) {
@@ -87,15 +89,15 @@
     let q=query(<oni-aos-deferred-float>).map(m=>m.value)
     for e in q.filter(e=>e.kind=="image")+q.filter(e=>e.kind!="image"){
       if e.kind=="plain-table" {e.source}else{
-        let f=e.source
-        let cap=if f.caption==none{none}else{f.caption.body}
-        let fig=figure(f.body,kind:"aos-tail-"+e.kind,supplement:if e.kind=="table"{[Table]}else{[Figure]},
-          caption:cap,numbering:_=>str(e.number),placement:none)
-        if e.kind=="table"{
-          show figure.caption:set figure.caption(position:top)
-          show figure:set block(breakable:true)
-          [#fig#e.target]
-        }else{[#fig#e.target]}
+        let p=e.parts
+        let caption()=if p.title!=none{block(width:100%,sticky:e.kind=="table",[#strong[#if e.kind=="table"{[Table]}else{[Figure]} #e.number.] #p.title])}
+        [#metadata(none)#e.target]
+        if e.kind=="table"{caption()}
+        p.body
+        if e.kind=="image"{v(5pt);caption()}
+        if p.translated!=none{block(above:5pt,p.translated)}
+        if p.note!=none{block(above:5pt,p.note)}
+        p.footnotes
       }
     }
   }

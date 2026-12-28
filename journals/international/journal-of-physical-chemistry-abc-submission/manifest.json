@@ -1,0 +1,144 @@
+{
+  "id": "journal-of-physical-chemistry-abc-submission",
+  "name": {
+    "zh": "《物理化学杂志》A/B/C 投稿稿",
+    "en": "The Journal of Physical Chemistry A/B/C Manuscript"
+  },
+  "description": {
+    "zh": "适用于The Journal of Physical Chemistry A/B/C研究论文及综述投稿，支持独立支持材料、仅供评审材料及目录图。",
+    "en": "For research and review submissions to The Journal of Physical Chemistry A/B/C, with separate supporting information, review-only information, and TOC graphic."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-chemical-society",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "The Journal of Physical Chemistry A/B/C Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=jpcafh"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supporting",
+        "review-only",
+        "toc-graphic"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        }
+      },
+      "setup": true,
+      "description": "Choose the manuscript or separate upload. Label schemes/charts for placement at first citation. Legacy graphs are Figures."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding phone"
+      },
+      "description": "Enter the corresponding author’s telephone number including country code."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "article",
+      "options": [
+        "article",
+        "featured",
+        "review",
+        "mini-review",
+        "perspective"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "featured": {
+          "zh": "专题研究论文",
+          "en": "Featured Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "mini-review": {
+          "zh": "短篇综述",
+          "en": "Mini-Review"
+        },
+        "perspective": {
+          "zh": "展望",
+          "en": "Perspective"
+        }
+      },
+      "description": "Featured articles and reviews include each author’s biography; other article types do not."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "schemes",
+    "charts",
+    "graphs",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "author-note",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supporting-information",
+    "review-only",
+    "author-biographies"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "competing-interests",
+      "author-biographies",
+      "data-availability"
+    ],
+    "privateFields": [
+      "correspondence_phone"
+    ]
+  }
+}

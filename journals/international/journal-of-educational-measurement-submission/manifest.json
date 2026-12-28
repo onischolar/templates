@@ -1,0 +1,121 @@
+{
+  "id": "journal-of-educational-measurement-submission",
+  "name": {
+    "zh": "教育测量期刊投稿稿",
+    "en": "Journal of Educational Measurement Submission"
+  },
+  "description": {
+    "zh": "适用于《教育测量期刊》研究论文的匿名投稿稿、具名题名页及独立补充文件。",
+    "en": "For Journal of Educational Measurement anonymised research manuscripts, named title pages and separate supplementary files."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Educational Measurement Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/17453984/homepage/forauthors.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement",
+        "tables",
+        "figures",
+        "titles"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "complete": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "tables": {
+          "zh": "正式表格",
+          "en": "Final tables"
+        },
+        "figures": {
+          "zh": "正式图件",
+          "en": "Final figures"
+        },
+        "titles": {
+          "zh": "正式图题",
+          "en": "Final figure titles"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": "Short title for the running head."
+    },
+    "display_index": {
+      "type": "number",
+      "label": {
+        "zh": "图表序号",
+        "en": "Display index"
+      },
+      "default": 0,
+      "description": "0 exports all displays; enter a positive number to export one. Use for final tables or figures."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "acknowledgements",
+    "author-note",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "permissions",
+    "author-contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permissions",
+      "author-contributions"
+    ]
+  }
+}

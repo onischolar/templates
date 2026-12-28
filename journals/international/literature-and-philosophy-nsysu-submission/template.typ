@@ -8,7 +8,8 @@
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({if en{[(Continued)]}else{[（續）]};v(4pt)})},repeat-caption:true)
   show: oni-figures
   let m(k)=meta.at(k,default:"")
-  let s(k)=slots.at(k,default:none)
+  let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
+  let s(k)=if k=="abstract" and meta.lang_code!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:none)}else{slots.at(k,default:none)}
   let has(c)=c not in (none,"",[])
   let named=not meta.is_blind
   let au=if named{meta.authors}else{()}
@@ -49,6 +50,7 @@
   if has(s("abstract")){
     row(if en{[Abstract]}else{[提　要]},size:if en{12pt}else{14pt},weight:"bold",pos:center,above:12pt,below:8pt,sticky:true)
     row(s("abstract"),indent:if en{0pt}else{2em})
+    if both-zh{row([另填的中文摘要仍保留於原稿，請合併至主摘要後提交。])}
   }
   if meta.keywords_list.len()>0{row([#strong(if en{[Keywords: ]}else{[關鍵詞：]})#meta.keywords_list.join(if en{"; "}else{"、"})])}
   let fmt(..v)={
@@ -87,7 +89,43 @@
   show table.cell:set par(first-line-indent:0pt,leading:if en{12pt}else{5pt},spacing:if en{12pt}else{5pt},justify:false)
   set math.equation(numbering:"(1)",supplement:if en{[Equation]}else{[式]})
   s("body")
-  if has(s("appendix")){heading(numbering:none,if en{[Appendix]}else{[附錄]});s("appendix")}
+  if has(s("appendix")){ context {
+    let saved-headings = counter(heading).get()
+    let saved-images = counter(figure.where(kind: image)).get().first()
+    let saved-tables = counter(figure.where(kind: table)).get().first()
+    let saved-equations = counter(math.equation).get().first()
+    let app-label = if en { [Appendix] } else { [附錄] }
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+    counter(figure.where(kind: image)).update(saved-images)
+    counter(figure.where(kind: table)).update(saved-tables)
+    counter(math.equation).update(saved-equations)
+    counter(heading).update(saved-headings)
+  } }
   if has(s("figures")){s("figures")}
   if has(s("tables")){s("tables")}
   if has(s("notes")){s("notes")}

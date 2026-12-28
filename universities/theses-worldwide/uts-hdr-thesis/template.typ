@@ -14,7 +14,7 @@
   let degree=m("degree",d:"Doctor of Philosophy")
   if degree in ("Other","Professional Doctorate") and has(m("other_degree")) {degree=m("other_degree")}
 
-  let lead=if m("spacing",d:"2")=="2" {12pt}else{6pt}
+  let lead=if m("spacing",d:"2")=="2" {15.6pt}else{8.7pt}
   set document(title:m("title"),author:names)
   set text(font:latin-serif,size:12pt,lang:"en",region:"AU",fill:black,top-edge:1em,bottom-edge:0pt)
   set page(paper:"a4",margin:(left:20mm,right:20mm,top:20mm,bottom:20mm),numbering:none)
@@ -68,8 +68,8 @@
     if ai=="none" {
       parbreak()
       [I did not make substantive use of any generative artificial intelligence tools in the research, analysis, or writing of this thesis, beyond those unavoidably embedded in common software. I take full responsibility for the intellectual contribution, originality, accuracy and integrity of the work. All ideas, interpretations, and written expression are my own.]
-    } else if ai in ("assistive","generative","analytical") or (ai=="mixed" and has(m("ai_capacity"))) {
-      let capacity=if ai=="mixed" {m("ai_capacity")}else{ai}
+    } else if ai in ("assistive","generative","analytical") or ai=="mixed" {
+      let capacity=if ai=="mixed" and has(m("ai_capacity")) {m("ai_capacity")}else{ai}
       parbreak()
       [Generative artificial intelligence tools were used in this thesis in an #capacity capacity. I take full responsibility for the intellectual contribution, originality, accuracy and integrity of the work. I have listed the tools used and described how the outputs were generated and incorporated. All usage was conducted in accordance with UTS guidelines.]
       if has(s("ai-usage")) {
@@ -158,5 +158,9 @@
     }
     emit-app()
     emit-bib()
+  }
+
+  if (m("ai_use",d:"unset") in ("unset","none") or names.len()==0 or not (has(s("body")) or has(s("abstract")))) and not meta.is_blind and ("ai-usage",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text("The AI-usage details are not included in this certificate. Select the appropriate AI-use option and provide the author and thesis text."))
   }
 }

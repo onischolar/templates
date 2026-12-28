@@ -15,7 +15,7 @@
   if degree == "Other" { degree = m("other_degree") }
   let doc-type = m("document_type", d: "thesis")
   let sz = if m("body_size", d: "12") == "11" { 11pt } else { 12pt }
-  let lead = if m("line_spacing", d: "1.5") == "1" { 0pt } else { sz / 2 }
+  let lead = if m("line_spacing", d: "1.5") == "1" { 1.8pt } else { sz*.725 }
   let para-gap = lead + 4pt
   let font = if m("font_family", d: "serif") == "sans" { latin-sans } else { latin-serif }
   let nonempty = has(s("body")) or has(s("abstract")) or has(s("bibliography")) or has(s("appendix"))

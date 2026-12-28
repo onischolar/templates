@@ -5,17 +5,16 @@
     "zh": "IEEE 汇刊"
   },
   "description": {
-    "en": "Two-column journal layout with spanning figures and author biographies. Includes the official IEEE PES Transactions/OAJPE author-paper mode.",
-    "zh": "双栏期刊排版，支持通栏图表和作者简介。 含 IEEE PES Transactions/OAJPE 官方作者稿版本。"
+    "zh": "适用于 Proceedings of the IEEE（Proc. IEEE）、IEEE Internet of Things Journal（IEEE IoT-J、IEEE IoT J.）及采用标准 IEEE Transactions 双栏格式的期刊投稿；IEEE PES 汇刊请使用专用模板，原版式选项保留。",
+    "en": "For Proceedings of the IEEE, IEEE Internet of Things Journal and standard IEEE Transactions two-column submissions. Use the dedicated IEEE PES template for new PES submissions; the legacy mode remains available."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "ieee",
-  "status": "verified",
   "featured": true,
   "reference": {
-    "label": "IEEE Author Center; IEEE PES Author Kit sample, 2023 and current guidance",
+    "label": "IEEE Author Center",
     "url": "https://journals.ieeeauthorcenter.ieee.org/"
   },
   "slotOrder": [
@@ -28,7 +27,8 @@
     "funding",
     "author-contributions",
     "competing-interests",
-    "data-availability"
+    "data-availability",
+    "anonymous-data-availability"
   ],
   "review": {
     "privateFields": [
@@ -40,7 +40,11 @@
     ],
     "privateSlots": [
       "acknowledgements",
-      "biography"
+      "biography",
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "funding"
     ]
   },
   "params": {
@@ -86,8 +90,8 @@
           "en": "Generic IEEE Transactions"
         },
         "pes": {
-          "zh": "IEEE PES 汇刊",
-          "en": "IEEE Power & Energy Society"
+          "zh": "IEEE PES（旧版）",
+          "en": "IEEE PES (legacy)"
         }
       }
     },
@@ -97,7 +101,7 @@
         "zh": "IEEE 会员称号",
         "en": "IEEE membership grade"
       },
-      "description": "Optional grade as actually assigned, e.g. Fellow, IEEE."
+      "description": "Optional grade as assigned, e.g. Fellow, IEEE."
     },
     "paper_note": {
       "type": "string",
@@ -105,7 +109,7 @@
         "zh": "首页论文说明",
         "en": "First-page paper note"
       },
-      "description": "Actual editor-assigned history, support or author notice; no invented dates."
+      "description": "Editor-assigned history, support or author notice."
     }
   },
   "requires": "0.18.4"

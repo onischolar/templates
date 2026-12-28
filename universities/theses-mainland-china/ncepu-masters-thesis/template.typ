@@ -144,7 +144,7 @@
       let hs=query(heading).filter(x=>x.numbering!=none and x.outlined and x.level<=3)
       let i=hs.position(x=>x.location()==y.location())
       let app=query(<ncepu-app>).find(a=>a.location().page()==y.location().page() and y.level==1)
-      let label=if not english{it.body()}else if app!=none{[Appendix #app.value #g("appendices_en").split("|").at(app.value - 1,default:"")]}
+      let label=if not english{it.body()}else if app!=none{[Appendix #numbering("A",app.value) #g("appendices_en").split("|").at(app.value - 1,default:"")]}
         else if i!=none and values.at(i,default:"")!=""{values.at(i)}else{words.at(if y.body.func()==text{y.body.text}else{""},default:it.body())}
       let prefix=if english and y.level==1 and y.numbering!=none{[Chapter #counter(heading).at(y.location()).first()]}else{it.prefix()}
       link(y.location(),it.indented(prefix,[
@@ -220,7 +220,8 @@
           let prefix=if idx==first{items.slice(0,idx)}else{()}
           if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           [#metadata(n)<ncepu-app>]
-          let h=heading([附录#n　#x.body],numbering:none)
+          counter(heading).update(n - 1)
+          let h=if x.body==[]{heading([附录 #numbering("A",n)],numbering:none)}else{heading(x.body,numbering:k=>[附录 #numbering("A",k)],supplement:[节])}
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))

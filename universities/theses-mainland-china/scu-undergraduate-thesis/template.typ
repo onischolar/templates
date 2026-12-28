@@ -139,10 +139,6 @@
   set table(inset:4pt,align:center+horizon)
   set math.equation(supplement:[式],numbering:"(1)",number-align:right)
   let numstyle=g("style") in (none,"","china-national-standard-gb-t-7714-2015-numeric","china-national-standard-gb-t-7714-2025-numeric")
-  show link:it=>{
-    show regex("\\[[0-9, –-]+\\]"):x=>if numstyle{super(x)}else{x}
-    it
-  }
   let prev-heading=false
   for x in children{
     if x==none{continue}
@@ -167,17 +163,21 @@
     counter(heading).update(0)
     set heading(numbering:(..ns)=>{
       let n=ns.pos()
-      [附录#numbering("1.1",..n)]
+      if n.len()==1{[附录 #numbering("A",n.first())]}else{numbering("A.1",..n)}
     })
     show heading.where(level:1):set align(left)
     show heading.where(level:1):set text(font:zh-sans,size:14pt,weight:"bold")
     set text(font:zh-serif,size:10.5pt)
     set par(leading:9.5pt,spacing:9.5pt)
+    let appnum(n)=numbering("A1",calc.max(1,counter(heading).get().first()),n)
+    show figure.where(kind:image):set figure(numbering:appnum)
+    show figure.where(kind:table):set figure(numbering:appnum)
+    set math.equation(numbering:n=>[(#appnum(n))])
     let parts=seq(s("appendix"))
-    if not parts.any(x=>x!=none and x.func()==heading and x.at("depth",default:1)==1){heading([附录1],numbering:none,outlined:true)}
+    if not parts.any(x=>x!=none and x.func()==heading and x.at("depth",default:1)==1){heading([附录 A],numbering:none,outlined:true)}
     let first=true
     for x in parts{
-      if x!=none and x.func()==heading and x.at("depth",default:1)==1{if not first{next()};first=false}
+      if x!=none and x.func()==heading and x.at("depth",default:1)==1{if not first{next()};first=false;counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
       x
     }
   }

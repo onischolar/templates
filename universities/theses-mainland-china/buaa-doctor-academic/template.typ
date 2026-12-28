@@ -36,7 +36,7 @@
   set document(title: meta.title, author: if meta.is_blind { () } else { meta.authors.map(a => a.name) })
   set text(font: zh-serif, lang: "zh", size: 12pt, top-edge: 0.8em, bottom-edge: 0pt)
   set par(justify: true, leading: 8.4pt, spacing: 8.4pt, first-line-indent: (amount: 2em, all: true))
-  if private("cover_pdf") != "" { mount(private("cover_pdf"), get("cover_pages", default: (1,)), front-matter: true) }
+  if private("cover_pdf") != "" { mount(private("cover_pdf"), range(1,calc.max(1,calc.floor(get("cover_pages", default: 1)))+1), front-matter: true) }
   else { front(context {
     mark([中文封面]); set par(first-line-indent: 0pt, justify: false); set block(spacing: 0pt)
     block(height: 35mm, identifiers())
@@ -89,7 +89,7 @@
       ..row("论文提交日期", private("submission_date"), c: "论文答辩日期", d: private("defence_date")),
       ..row("学位授予单位", school, c: "论文授予日期", d: private("degree_date")))
   })
-  if private("statement_pdf") != "" { mount(private("statement_pdf"), get("statement_pages", default: (1,)), front-matter: true) }
+  if private("statement_pdf") != "" { mount(private("statement_pdf"), range(1,calc.max(1,calc.floor(get("statement_pages", default: 1)))+1), front-matter: true) }
   else {
     let declaration(title, slot) = {
       center-text(title, 16pt); v(18pt)
@@ -124,7 +124,7 @@
     show regex("\\[[0-9]+(?::[0-9]+(?:[-–][0-9]+)?)?\\]"): hit => {
       let raw = hit.text
       let m = raw.match(regex("^\\[([0-9]+):([0-9]+(?:[-–][0-9]+)?)\\]$"))
-      super(text(font: latin-serif, if m == none { raw } else { "[" + m.captures.first() + "]" + m.captures.last() }))
+      text(font: latin-serif, if m == none { raw } else { "[" + m.captures.first() + "]" + m.captures.last() })
     }
     it
   }
@@ -298,7 +298,7 @@
     for (k, title) in (("acknowledgements", [致谢]), ("biography", [作者简介])) {
       if k in slots { section(title, slots.at(k)) }
     }
-    if private("decision_pdf") != "" { mount(private("decision_pdf"), get("decision_pages", default: (1,))) }
+    if private("decision_pdf") != "" { mount(private("decision_pdf"), range(1,calc.max(1,calc.floor(get("decision_pages", default: 1)))+1)) }
     if "other-materials" in slots { section([其他材料], slots.at("other-materials")) }
   } else if "blind_publications" in meta {
     section(results, {

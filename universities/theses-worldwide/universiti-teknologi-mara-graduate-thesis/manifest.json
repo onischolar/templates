@@ -1,0 +1,164 @@
+{
+  "id": "universiti-teknologi-mara-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-MY",
+  "citationStyle": "apa-6th-edition",
+  "name": {
+    "zh": "玛拉工艺大学硕博士学位论文",
+    "en": "Universiti Teknologi MARA Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于玛拉工艺大学研究型或混合型硕士、博士的英文与马来语论文。OniScholar 社区模板。",
+    "en": "For English and Malay research and mixed-mode master’s and doctoral theses at Universiti Teknologi MARA. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "IPSis Guidelines on Thesis/Dissertation Format (2026)",
+    "url": "https://ipsis.uitm.edu.my/images/Thesis/rev1_IPSis%20Thesis%20Guideline%202026.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the degree and programme mode.",
+      "setup": true,
+      "default": "master-research",
+      "options": [
+        "master-research",
+        "doctor-research",
+        "master-mixed",
+        "doctor-mixed"
+      ],
+      "optionLabels": {
+        "master-research": {
+          "zh": "研究型硕士",
+          "en": "Master by research"
+        },
+        "doctor-research": {
+          "zh": "研究型博士",
+          "en": "Doctorate by research"
+        },
+        "master-mixed": {
+          "zh": "混合型硕士",
+          "en": "Master by mixed mode"
+        },
+        "doctor-mixed": {
+          "zh": "混合型博士",
+          "en": "Doctorate by mixed mode"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Full degree title and specialisation as on the offer letter.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Full faculty name.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "Month and year of final submission, e.g. July 2026.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student I.D. No."
+      },
+      "description": "Student registration number."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Viva date"
+      },
+      "description": "Day, month and year of the viva voce."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Chairman"
+      },
+      "description": "Name, academic title, faculty and university."
+    },
+    "internal": {
+      "type": "string",
+      "label": {
+        "zh": "校内委员",
+        "en": "Internal examiner"
+      },
+      "description": "Name, academic title, faculty and university."
+    },
+    "external": {
+      "type": "string",
+      "label": {
+        "zh": "校外委员",
+        "en": "External examiner"
+      },
+      "description": "Name, academic title, faculty and university."
+    },
+    "examiner4": {
+      "type": "string",
+      "label": {
+        "zh": "其他委员",
+        "en": "Additional examiner"
+      },
+      "description": "Name, academic title, faculty and university, if applicable."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "IPSis dean"
+      },
+      "description": "Name and title of the current Dean of IPSis."
+    },
+    "binding_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Confirmation date"
+      },
+      "description": "Date on the confirmation letter."
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "abstract",
+    "abstract-ms",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "nomenclature",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "biography",
+    "publications"
+  ]
+}

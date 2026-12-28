@@ -1,0 +1,107 @@
+{
+  "id": "journal-of-economic-literature-submission",
+  "name": {
+    "zh": "经济文献杂志投稿稿",
+    "en": "Journal of Economic Literature Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Journal of Economic Literature》的约稿提案、论文及单独补充附录。",
+    "en": "For Journal of Economic Literature proposals, articles and separate supplemental appendices."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-economic-literature-submission/aea-author-date.csl",
+  "reference": {
+    "label": "Journal of Economic Literature Style Guide",
+    "url": "https://www.aeaweb.org/journals/jel/style-guide"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "default": "manuscript",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "proposal",
+        "manuscript",
+        "supplement",
+        "accepted",
+        "accepted_supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "具名论文",
+          "en": "Named article"
+        },
+        "supplement": {
+          "zh": "独立补充附录",
+          "en": "Separate supplemental appendix"
+        },
+        "accepted": {
+          "zh": "具名接收稿",
+          "en": "Accepted manuscript"
+        },
+        "accepted_supplement": {
+          "zh": "具名补充附录",
+          "en": "Accepted supplemental appendix"
+        },
+        "proposal": {
+          "zh": "约稿提案",
+          "en": "Article proposal"
+        }
+      },
+      "setup": true,
+      "description": "Article includes byline on the first page. Proposals are about 10 pages excluding references; supplemental appendices export separately."
+    },
+    "supplement_source": {
+      "type": "string",
+      "label": {
+        "zh": "补材内容",
+        "en": "Supplement content"
+      },
+      "options": [
+        "slot",
+        "standalone_body"
+      ],
+      "default": "slot",
+      "optionLabels": {
+        "slot": {
+          "zh": "补充材料栏目",
+          "en": "Supplement slot"
+        },
+        "standalone_body": {
+          "zh": "独立稿正文",
+          "en": "Standalone manuscript body"
+        }
+      },
+      "description": "Supplement exports the Supplement slot. Select Standalone manuscript body only in a document written entirely as supplemental material."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "body",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "ethics",
+    "trial-registration"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics",
+      "trial-registration"
+    ]
+  },
+  "requires": "0.18.4"
+}

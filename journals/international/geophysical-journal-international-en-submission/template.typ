@@ -1,5 +1,5 @@
 
-#import "/__oni__/prelude.typ": latin-serif
+#import "/__oni__/prelude.typ": latin-serif, oni-parts, number-text
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta: (:), slots: (:)) = {
@@ -88,6 +88,16 @@
     set text(size:small,top-edge:small,bottom-edge:0pt)
     set par(first-line-indent:0pt,justify:false)
     block(width:100%,sticky:it.kind==table,align(left,[#strong[#if it.supplement==[Fig.] {[Figure]} else {it.supplement} #it.counter.display(it.numbering).] #it.body]))
+  }
+  let graphic-alt(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(graphic-alt).flatten()+graphic-alt(c.at("body",default:none))}
+  let meaningful-alt(values,title)=values.filter(a=>a not in (none,"") and a.replace(regex("[[:space:]]+")," ")!=number-text(title).replace(regex("[[:space:]]+")," ")).dedup()
+  show figure.where(kind:image): f=>context {
+    let p=oni-parts(f)
+    if p==none {f} else {
+      let alts=meaningful-alt(graphic-alt(p.body),p.title)
+      show figure.caption:c=>[ #c#block(width:100%,above:4pt,align(left,text(size:small,[*Alt text:* #if alts.len()>0{alts.join("; ")}else{[Please add a description of this figure for readers who cannot see it.]}]))) ]
+      f
+    }
   }
   set table(stroke:(_,y)=>(top:if y==0 { .5pt },bottom:if y==0 { .5pt }),inset:(x:4pt,y:3pt))
   show table:set text(size:small,top-edge:small,bottom-edge:0pt)

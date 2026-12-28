@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "biological-psychiatry",
   "reference": {
-    "label": "Biological Psychiatry – official instructions and verified source edition (accessed 2026-12-27)",
+    "label": "Biological Psychiatry – official instructions",
     "url": "https://www.biologicalpsychiatryjournal.com/article/S0006-3223(26)01597-0/fulltext"
   },
   "params": {
@@ -63,7 +63,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the complete review copy or required separate files. Put independent attachments in their named slots.",
+      "description": {
+        "zh": "补材文献须独立从1编号；另建仅含补材内容和文献的稿件，再选独立补材。",
+        "en": "Supplement references restart at 1. Create a separate manuscript with only supplement content and references."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -90,6 +93,18 @@
           "zh": "独立补充材料"
         }
       }
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -119,6 +134,9 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability"
     ]
   },
   "requires": "0.18.4"

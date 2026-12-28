@@ -4,7 +4,9 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   show: oni-figures
-  let title-page = meta.at("file_content", default: "manuscript") == "title-page"
+  let mode = meta.at("file_content", default: "manuscript")
+  let title-page = mode == "title-page"
+  let supp-file = mode == "supplemental"
   let numbered = meta.at("section_numbering", default: "numbered") == "numbered"
   let authors = if meta.is_blind { () } else { meta.authors }
   let aff(a) = a.affiliation_list.map(u => if u.at("name_en", default: "") != "" { u.name_en } else { u.name }).filter(s => s != "").dedup()
@@ -19,18 +21,18 @@
     [#a.name#if numbers != "" or star != "" { super(numbers + star) }]
   }
   let summary = meta.at("plain_language_summary", default: "")
-  let data = meta.at("data_availability", default: "")
+  let data = if meta.is_blind {meta.at("anonymous_data_availability",default:"")} else {meta.at("data_availability", default: "")}
   let conflict = if meta.is_blind { meta.at("anonymous_conflict_of_interest", default: "") } else { meta.at("conflict_of_interest", default: "") }
   let contrib = if meta.is_blind { "" } else { meta.at("author_contributions", default: "") }
-  let supplemental = meta.at("supplemental_material", default: "")
+  let supplemental = if meta.is_blind {meta.at("anonymous_supplemental_material",default:"")} else {meta.at("supplemental_material", default: "")}
   let ai = meta.at("generative_ai_declaration", default: "")
   let funding = if meta.is_blind { "" } else { meta.at("funding", default: "") }
   let serif = ("Times New Roman",) + latin-serif
   set document(title: meta.title, author: authors.map(a => a.name))
-  set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: center + bottom)
+  set page(paper: "us-letter", margin: 1in, numbering: if supp-file {"S1"} else {"1"}, number-align: center + bottom)
   set text(font: serif, size: 12pt, lang: "en", region: "US", top-edge: .8em, bottom-edge: .2em)
   set par(first-line-indent: (amount: 36pt, all: true), leading: 15.6pt, spacing: 21.6pt, justify: false)
-  set par.line(numbering: n => text(font: serif, size: 10pt, str(n)), numbering-scope: "document", number-margin: left, number-clearance: 12pt, number-align: right)
+  set par.line(numbering: if supp-file or not meta.at("line_numbers",default:true) {none} else {n => text(font: serif, size: 10pt, str(n))}, numbering-scope: "document", number-margin: left, number-clearance: 12pt, number-align: right)
   set heading(numbering: if numbered { "1.1" } else { none })
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set par(first-line-indent: 0pt, justify: false)
@@ -94,7 +96,27 @@
       }
     })
   }
-  if title-page {
+  let supplement-body() = {
+    heading(numbering:none)[Supplemental Material]
+    if supp-file {
+      context [Pages: #counter(page).final().first(); figures: #counter(figure.where(kind:image)).final().first(); tables: #counter(figure.where(kind:table)).final().first().]
+      parbreak()
+    }
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    show figure.where(kind:image):set figure(supplement:[Supplemental Figure],numbering:"S1")
+    show figure.where(kind:table):set figure(supplement:[Supplemental Table],numbering:"S1")
+    set math.equation(numbering:"(S1)")
+    if "supplemental-content" in slots {slots.at("supplemental-content")}
+  }
+  if supp-file {
+    supplement-body()
+    if slots.bibliography != none and slots.bibliography !=[] {
+      heading(numbering:none)[References]
+      render-bib(slots.bibliography,size:12pt,leading:2.4pt,entry-spacing:8.4pt,hanging-indent:18pt)
+    }
+  } else if title-page {
     if "acknowledgements" in slots and not meta.is_blind {
       heading(numbering: none)[Acknowledgments]
       slots.acknowledgements
@@ -102,6 +124,8 @@
     info([Funding], funding)
     info([Author Contributions], contrib)
     info([Conflict of Interest], conflict)
+    info([Data Availability], data)
+    info([Supplemental Material Statement], supplemental)
     if ids.len() > 0 {
       heading(numbering: none)[ORCID]
       block({
@@ -144,13 +168,19 @@
         ids.map(a => [#a.name: #a.orcid]).join(linebreak())
       })
     }
-    info([Supplemental Material], supplemental)
+    info([Supplemental Material Statement], supplemental)
     info([Declaration of Generative AI and AI-Assisted Technologies], ai)
     if "appendix" in slots {
       counter(heading).update(0)
       set heading(numbering: if numbered {"A.1"} else { none }, supplement: [Appendix])
       slots.appendix
     }
+    if mode == "manuscript" {
+      if slots.at("supplemental-content", default: none) not in (none, [], [ ], "") {
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplemental material: Not included in this submission — export File type → Supplemental material.]))
+      }
+    }
+    if mode=="complete" and "supplemental-content" in slots {supplement-body()}
     if slots.bibliography != none {
       heading(numbering: none)[References]
       render-bib(slots.bibliography, size: 12pt, leading: 2.4pt, entry-spacing: 8.4pt, hanging-indent: 18pt)

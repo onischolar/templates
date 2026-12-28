@@ -81,6 +81,16 @@
     })
   }
   let first=true
+  let nt=counter("sufe-endnote")
+
+  show footnote:n=>{
+    nt.step()
+    context{
+      let i=nt.get().first()
+      [#metadata((i,n.body))<sufe-endnote>]
+      link(label("sufe-endnote-"+str(i)),super([#i]))
+    }
+  }
   if "abstract" in slots{
     v(16pt);align(center,block(width:100%,inset:(x:2em),cen(ttl)));v(16pt);cen([摘　要],n:14pt);v(5pt)
     {set text(font:zh-fangsong,size:10.5pt);set par(leading:5.5pt,spacing:5.5pt);slots.abstract}
@@ -136,16 +146,6 @@
     if e!=none and e.func()==math.equation and e.numbering!=none{
       link(e.location(),[式#numbering(e.numbering,..counter(math.equation).at(e.location()))])
     }else{r}
-  }
-  let nt=counter("sufe-endnote")
-
-  show footnote:n=>{
-    nt.step()
-    context{
-      let i=nt.get().first()
-      [#metadata((i,n.body))<sufe-endnote>]
-      link(label("sufe-endnote-"+str(i)),super([#i]))
-    }
   }
   let notes=context {
     let items=query(<sufe-endnote>)

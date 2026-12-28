@@ -76,12 +76,31 @@
   if meta.keywords_list.len()>0{block(above:5pt,[*Keywords:* #meta.keywords_list.join(", ")])}
   slots.body
   sec("conclusions",[Conclusions])
-  if not meta.is_blind{sec("acknowledgements",[Acknowledgments]);sec("funding",[Funding]);sec("author-contributions",[Author Contributions]);sec("competing-interests",[Competing Interests]);sec("contact-information",[Contact Information])}
-  sec("definitions",[Definitions/Abbreviations])
   bib(size:9pt,lead:3pt)
+  if not meta.is_blind{
+    sec("contact-information",[Contact Information])
+    sec("acknowledgements",[Acknowledgments])
+    sec("funding",[Funding])
+    sec("author-contributions",[Author Contributions])
+    sec("competing-interests",[Competing Interests])
+  }
+  sec("definitions",[Definitions/Abbreviations])
   if has(s("appendix")){
+    // SAE §2, Table 1: appendices are single-column with independent A/B figure, table and equation series.
+    set page(columns:1)
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:none)
+    show heading.where(level:1):set heading(numbering:"A",supplement:[Appendix])
+    let appendix-number(n) = [#numbering("A",counter(heading).get().first())#n]
+    show figure.where(kind:image):set figure(numbering:appendix-number)
+    show figure.where(kind:table):set figure(numbering:appendix-number)
+    set math.equation(numbering:n=>[(#numbering("A",counter(heading).get().first())#n)])
+    show heading.where(level:1):h=>{
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      context [Appendix #counter(heading).display("A"): #h.body]
+    }
     s("appendix")
   }
 }

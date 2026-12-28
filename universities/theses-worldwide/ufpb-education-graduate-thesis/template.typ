@@ -149,6 +149,7 @@
     foreign(k,val("foreign_language",default:"en"),if val("foreign_keywords")!=""{val("foreign_keywords")}else{meta.keywords_en_list.join(". ")})
     next()
   }
+  if not doctoral and has("abstract-other") {block(width:100%,above:6pt,below:6pt,[O segundo resumo em língua estrangeira é incluído na tese de doutorado. Selecione o grau de Doutor ou Doutora.])}
   if doctoral and has("abstract-other"){
     foreign("abstract-other",val("second_language",default:"es"),val("second_keywords"))
     next()

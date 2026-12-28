@@ -111,26 +111,44 @@
       oni-bib-default(mode:"hanging",entries:ordered,hanging-indent:2em,leading:6pt,entry-spacing:6pt)
     }
   }
-  if has(s("appendix")){
-    let app-heads(c)={
-      if c.func()==heading and c.at("depth",default:c.at("level",default:1))==1{1}
-      else if c.has("children"){c.children.fold(0,(total,child)=>total+app-heads(child))}
-      else if c.has("body"){app-heads(c.body)}
-      else if c.has("child"){app-heads(c.child)}
-      else{0}
-    }
-    let count=app-heads(s("appendix"))
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let count=items.filter(it=>it.func()==heading and it.depth==1).len()
     counter(heading).update(0)
-    set heading(numbering:(..ns)=>{
-      let n=ns.pos()
-      if n.len()==1{
-        let name=if english{"Appendix"}else{"附錄"}
-        if count>1{name+" "+numbering(if english{"A"}else{"1"},n.first())}else{name}
-      }else{hnum(..ns)}
-    })
-    if count==0{heading(numbering:none)[#if english{[Appendix]}else{[附錄]}]}
-    oni-run-in-headings(s("appendix"),levels:(4,5))
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { (if english{"Appendix"}else{"附錄"}) + (if count>1{" "+numbering("A",ns.first())}else{""}) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:if english{[Section]}else{[節]})
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:if english{[Equation]}else{[式]})
+      transform(run.join())
+    }}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none,if english{[Appendix]}else{[附錄]})}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
   }
+  if has(s("appendix")){render-appendix(s("appendix"),transform:x=>oni-run-in-headings(x,levels:(4,5)))}
   if english{
     if has(m("chinese_title")) or has(m("chinese_abstract")) or has(paired-zh){
       pagebreak(weak:true)

@@ -104,7 +104,7 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "Enter each author’s actual contribution to the study and manuscript."
+      "description": "Enter each author’s contribution to the study and manuscript."
     },
     "conflict": {
       "type": "string",
@@ -112,7 +112,7 @@
         "zh": "利益冲突",
         "en": "Conflicts of interest"
       },
-      "description": "Enter the authors’ actual disclosure of competing interests."
+      "description": "Enter the authors’ disclosure of competing interests."
     },
     "data_access": {
       "type": "string",
@@ -120,7 +120,7 @@
         "zh": "数据开放声明",
         "en": "Data availability"
       },
-      "description": "Enter the actual data access and sharing statement."
+      "description": "Enter the data access and sharing statement."
     },
     "ethics": {
       "type": "string",
@@ -136,7 +136,7 @@
         "zh": "写作指南",
         "en": "Reporting guidelines"
       },
-      "description": "Enter the actual reporting standard followed."
+      "description": "Enter the reporting standard followed."
     },
     "originality_check": {
       "type": "string",
@@ -144,7 +144,7 @@
         "zh": "文章查重",
         "en": "Similarity check"
       },
-      "description": "Enter the actual similarity assessment, if confirmed."
+      "description": "Enter the similarity assessment, if confirmed."
     },
     "peer_review": {
       "type": "string",
@@ -176,7 +176,43 @@
         "zh": "AI 使用声明",
         "en": "AI disclosure"
       },
-      "description": "Disclose actual use of generative AI and the author’s validation, if required."
+      "description": "Disclose use of generative AI and the author’s validation, if required."
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_data_access": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据声明",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "匿名稿的数据来源和获取条件，不含作者识别信息。",
+        "en": "Data access and availability without author-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": {
+        "zh": "匿名稿使用的伦理审批及知情同意说明，不含作者识别信息。",
+        "en": "Ethics and consent for masked review, without author-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -197,7 +233,10 @@
       "orcid",
       "contributions",
       "peer_review",
-      "copyright"
+      "copyright",
+      "conflict",
+      "data_access",
+      "ethics"
     ],
     "privateSlots": [
       "acknowledgements"

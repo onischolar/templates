@@ -214,6 +214,5 @@
   if not ug{part([索引],slots.at("index",default:[]))}
   if not blind and not ug{part([在学期间发表论文清单],slots.at("publications",default:[]))}
   if not blind{part(if ug{[致谢]}else{[后记]},slots.at("acknowledgements",default:[]))}
-  if ug and p("grade_pdf")!=""{new();asset("grade_pdf")}
   if p("back_cover_pdf")!=""{new();asset("back_cover_pdf")}
 }

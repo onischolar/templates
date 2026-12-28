@@ -9,7 +9,7 @@
   let named=not m("is_blind",d:false)
   let names=if named{m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)}else{()}
   let degree=if has(m("degree_title")){m("degree_title")}else{m("degree",d:"Doctor of Philosophy")}
-  let lineheight=if m("spacing",d:"1.5")=="2"{24pt}else{18pt}
+  let lineheight=if m("spacing",d:"1.5")=="2"{27.6pt}else{20.7pt}
   let lead=lineheight - 12pt
   let final=m("stage",d:"examination")=="final"
   set document(title:m("title"),author:names)

@@ -7,13 +7,13 @@
   let ok(v)=v not in (none,"",[])
   let blind=meta.is_blind
   let aa=if blind{()}else{meta.authors}
-  let title-only=g("output")=="title-page" and not blind
+  let title-only=g("output")=="title-page"
   set document(title:meta.title,author:aa.map(a=>a.name))
   set page(paper:"a4",margin:25mm,footer:context align(center,text(font:latin-serif,size:11pt,counter(page).display("1"))))
   set text(font:latin-serif,size:12pt,lang:"en",hyphenate:false,top-edge:1em,bottom-edge:0pt)
-  set par(justify:false,first-line-indent:(amount:28.35pt,all:true),leading:12pt,spacing:12pt)
+  set par(justify:false,first-line-indent:(amount:28.35pt,all:true),leading:15.6pt,spacing:15.6pt)
   let r(v,n:12pt,above:0pt,below:0pt,hold:false)=block(width:100%,above:above,below:below,sticky:hold,{
-    set par(justify:false,first-line-indent:0pt,leading:12pt,spacing:12pt)
+    set par(justify:false,first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
     align(left,text(size:n,v))
   })
   set heading(numbering:none)
@@ -68,12 +68,10 @@
     if ok(g("email")){r([*Correspondence:* #link("mailto:"+g("email"),g("email"))])}
     if ok(g("phone")){r([*Tel:* #g("phone")])}
     if ok(g("fax")){r([*Fax:* #g("fax")])}
-    thanks()
-    declarations()
     if not title-only{pagebreak(weak:true)}
   }
   if not title-only{
-    set par.line(numbering:"1",numbering-scope:"document",number-margin:left,number-clearance:9pt)
+    set par.line(numbering:"1",numbering-scope:"document",number-margin:left,number-clearance:9pt) if meta.at("line_numbers",default:true)
     r(strong(meta.title),below:12pt,hold:true)
     if ok(s("abstract")){heading(level:1)[Abstract];r(s("abstract"))}
     if meta.keywords_list.len()>0{
@@ -87,16 +85,17 @@
     show figure.caption:c=>context r([#c.supplement #c.counter.display(c.numbering). #c.body],below:6pt,hold:c.kind==table)
     show table:set table(stroke:none,inset:4pt)
     show table.cell:set align(left+top)
-    show table.cell:set text(size:10pt)
-    show table.cell:set par(justify:false,first-line-indent:0pt,leading:2pt)
+    show table.cell:set text(size:12pt)
+    show table.cell:set par(justify:false,first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
     show table.cell:set par.line(numbering:none)
     show table.cell.where(y:0):set align(center+top)
     show table.cell.where(y:0):set table.cell(stroke:(top:.5pt,bottom:.5pt))
     if ok(s("body")){s("body")}
-    declarations(anonymous:true)
+    if not blind{thanks()}
+    declarations(anonymous:blind)
     if ok(s("bibliography")){
       heading(level:1)[References]
-      render-bib(s("bibliography"),size:12pt,leading:12pt,hanging-indent:.5in,entry-spacing:12pt)
+      render-bib(s("bibliography"),size:12pt,leading:15.6pt,hanging-indent:.5in,entry-spacing:15.6pt)
     }
     if ok(s("appendix")){s("appendix")}
   }

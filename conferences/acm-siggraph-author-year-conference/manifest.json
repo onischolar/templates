@@ -1,0 +1,186 @@
+{
+  "id": "acm-siggraph-author-year-conference",
+  "name": {
+    "en": "ACM SIGGRAPH Author-Year Conference Paper",
+    "zh": "ACM SIGGRAPH 著者—年份会议论文"
+  },
+  "description": {
+    "en": "For SIGGRAPH-sponsored ACM conference papers using author-year citations, with manuscript and SIGCONF layouts. Includes the SIGGRAPH Asia Art Papers double-column format.",
+    "zh": "适用于采用 ACM SIGGRAPH 著者—年份引文的会议论文，含单栏初审与双栏会议版。 包含 SIGGRAPH Asia 艺术论文双栏稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/acm-siggraph-author-year-conference/references.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "ACM SIGGRAPH Author Instructions / manuscript and SIGCONF samples",
+    "url": "https://web3d.siggraph.org/2026/submission-guidelines/"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "description": "Optional paper subtitle."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "页眉短标题"
+      },
+      "description": "Optional short paper title."
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "en": "Running authors",
+        "zh": "页眉作者简称"
+      },
+      "description": "Optional short author list for named copies."
+    },
+    "meeting_line": {
+      "type": "string",
+      "label": {
+        "en": "Meeting line",
+        "zh": "会议信息"
+      },
+      "description": "Organizer-provided meeting name, location and dates."
+    },
+    "ccs_concepts": {
+      "type": "string",
+      "label": {
+        "en": "CCS concepts",
+        "zh": "CCS分类"
+      },
+      "description": "Enter ACM Computing Classification System terms."
+    },
+    "reference_format": {
+      "type": "string",
+      "label": {
+        "en": "ACM reference format",
+        "zh": "ACM参考格式"
+      },
+      "description": "Publisher-supplied citation statement."
+    },
+    "publication_footer": {
+      "type": "string",
+      "label": {
+        "en": "Publication footer",
+        "zh": "出版页脚"
+      },
+      "description": "Publisher-supplied rights and DOI text."
+    },
+    "manuscript_format": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript format",
+        "zh": "稿件版式"
+      },
+      "description": "Single-column full paper review or two-column conference/short paper layout.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "sigconf",
+        "asia-art"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Single-column manuscript",
+          "zh": "单栏初审"
+        },
+        "sigconf": {
+          "en": "Two-column SIGCONF",
+          "zh": "双栏会议稿"
+        },
+        "asia-art": {
+          "zh": "SIGGRAPH Asia 艺术论文",
+          "en": "SIGGRAPH Asia Art Papers"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "en": "Review line numbers",
+        "zh": "审稿行号"
+      },
+      "default": "default",
+      "options": [
+        "default",
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "default": {
+          "en": "Anonymous review only",
+          "zh": "匿名审稿"
+        },
+        "on": {
+          "en": "Show",
+          "zh": "显示"
+        },
+        "off": {
+          "en": "Hide",
+          "zh": "隐藏"
+        }
+      }
+    },
+    "submission_id": {
+      "type": "string",
+      "label": {
+        "zh": "投稿编号",
+        "en": "Submission ID"
+      },
+      "description": "Art Papers: enter the assigned submission ID. It replaces personal information in review."
+    },
+    "author_roles": {
+      "type": "string",
+      "label": {
+        "zh": "作者职务",
+        "en": "Author roles"
+      },
+      "description": "Art Papers final: generic title or role for each author, separated by semicolons."
+    },
+    "author_addresses": {
+      "type": "string",
+      "label": {
+        "zh": "作者邮址",
+        "en": "Author postal addresses"
+      },
+      "description": "Art Papers final: postal addresses in author order, separated by semicolons."
+    }
+  },
+  "slotOrder": [
+    "teaser",
+    "teaser-blind",
+    "abstract",
+    "body",
+    "ethics-considerations",
+    "anonymous-ethics-considerations",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "acknowledgements",
+    "anonymous-acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "reference_format",
+      "publication_footer",
+      "running_authors"
+    ],
+    "privateSlots": [
+      "teaser",
+      "acknowledgements",
+      "data-availability",
+      "ethics-considerations"
+    ]
+  }
+}

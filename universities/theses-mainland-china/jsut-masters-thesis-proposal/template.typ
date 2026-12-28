@@ -121,6 +121,7 @@
       next()
       opinion("external-adviser-comments",[校外导师意见：（从行业实践角度对选题的应用价值、技术可行性、实践创新性等作出评价，并给出是否同意研究生参加开题报告会的意见）],[校外导师签字：],173pt)
     }
+    if not pro and s("external-adviser-comments")!=[]{block(width:100%,above:6pt,below:6pt,[校外导师意见在专业学位开题报告中输出；适用时请选择专业学位。])}
     if not pro{next()}else{v(10pt)}
     head([九、开题审核])
     frame({

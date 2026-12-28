@@ -1,0 +1,114 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "id": "landscape-and-urban-planning-submission",
+  "name": {
+    "zh": "《景观与城市规划》投稿稿",
+    "en": "Landscape and Urban Planning Manuscript"
+  },
+  "description": {
+    "zh": "适用于《景观与城市规划》研究论文及相关独立文件投稿。",
+    "en": "For research manuscripts and accompanying submission files for Landscape and Urban Planning."
+  },
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Landscape and Urban Planning guide for authors",
+    "url": "https://www.sciencedirect.com/journal/landscape-and-urban-planning/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover",
+        "highlights",
+        "graphical"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Named review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "highlights": {
+          "zh": "研究要点",
+          "en": "Highlights"
+        },
+        "graphical": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-note",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "supplement",
+    "cover-letter",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-note",
+      "cover-letter",
+      "data-availability"
+    ]
+  }
+}

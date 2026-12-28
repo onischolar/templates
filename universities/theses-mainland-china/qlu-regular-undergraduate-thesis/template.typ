@@ -81,7 +81,7 @@
     if h.numbering==none{[]}else{
       let ns=counter(heading).at(h.location())
       tx(if h.level==1{16pt}else{14pt},
-        if h.level==1{[第#tx(16pt,[#ns.first()],font:latin-serif,b:true)章]}else if h.level==4{[（#ns.at(3,default:1)）]}else{[#numbering("1.1",..ns)]},
+        if h.numbering!="1.1"{numbering(h.numbering,..ns)}else if h.level==1{[第#tx(16pt,[#ns.first()],font:latin-serif,b:true)章]}else if h.level==4{[（#ns.at(3,default:1)）]}else{[#numbering("1.1",..ns)]},
         font:if h.level in (2,3){latin-serif}else{zh-sans},b:true)
     }
   }
@@ -118,7 +118,7 @@
       show outline.entry:e=>context{
         let h=e.element
         let n=h.location().page() - pg(folios.main) + 1
-        let prefix=if h.numbering==none{[]}else if h.level==1{[第 #counter(heading).at(h.location()).first() 章 ]}else{[#numbering("1.1",..counter(heading).at(h.location())) ]}
+        let prefix=if h.numbering==none{[]}else if h.numbering!="1.1"{[#numbering(h.numbering,..counter(heading).at(h.location())) ]}else if h.level==1{[第 #counter(heading).at(h.location()).first() 章 ]}else{[#numbering("1.1",..counter(heading).at(h.location())) ]}
         entry(tx(14pt,prefix+h.body,font:(..latin-serif.slice(0,3), ..zh-sans)),h.location(),n,indent:(h.level - 1)*21pt)
       }
       outline(title:none,depth:3)
@@ -200,16 +200,41 @@
   }
   if has("bibliography"){end([参考文献],render-bib(s("bibliography"),size:10.5pt,leading:10pt,entry-spacing:10pt))}
   if not blind and has("acknowledgements"){end([致#h(4*8pt)谢],s("acknowledgements"))}
-  if has("appendix"){end([附#h(4*8pt)录],{
-    z(app-start)
+  let render-appendix(doc, bare:none, transform:x=>x) = {
     counter(heading).update(0)
-    show heading:it=>context{
-      let ns=counter(heading).at(it.location())
-      let a=numbering("A",ns.at(0,default:1))
-      let prefix=if it.level==1{[附录 #a]}else{[附 #a#numbering("1.1",..ns.slice(1))]}
-      block(above:9pt,below:8pt,no(tx(14pt,prefix+h(12pt)+it.body,b:true)))
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
     }
-    show heading:set heading(numbering:"1.1",outlined:false)
-    s("appendix")
-  })}
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+  if has("appendix"){pagebreak(weak:true);render-appendix(s("appendix"))}
 }

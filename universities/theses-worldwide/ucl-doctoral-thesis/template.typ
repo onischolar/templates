@@ -28,7 +28,7 @@
   } else { (left: 40mm, right: 20mm, y: 20mm) }, numbering: "1", number-align: center + bottom,
     footer-descent: 10pt)
   set text(font: latin-sans.slice(0, 3) + zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
-  let lead = if meta.at("double_spacing", default: false) { 12pt } else { 6pt }
+  let lead = if meta.at("double_spacing", default: false) {15.6pt}else{8.7pt}
   set par(leading: lead, spacing: calc.max(lead, 9pt))
   show quote.where(block: true): set par(leading: 0pt)
   show footnote.entry: set par(leading: 0pt)
@@ -49,8 +49,8 @@
   })
   if named {
     let parts = ("declaration-part-a", "declaration-contributions", "declaration-publications")
-    if parts.all(k => k in slots) {
-      for k in parts {
+    if parts.any(k => k in slots) {
+      for k in parts.filter(k=>k in slots) {
         pagebreak(weak: true)
         block(above: 0pt, below: 0pt, {
           show image: set image(width: 100%, height: if k == parts.last() and "candidate-signature" in slots { 222mm } else { 250mm }, fit: "contain")
@@ -63,10 +63,6 @@
           })
         }
       }
-    } else {
-      front("Doctoral Candidate Thesis Declaration Form", [
-        #link(doc)[Complete and insert the current UCL declaration form before submitting.]
-      ])
     }
   }
   front("Abstract", slots.at("abstract", default: []))

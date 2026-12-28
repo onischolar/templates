@@ -89,7 +89,7 @@
     heading(numbering: none, [APPENDIX])
     counter(heading).update(0)
     {
-      set heading(numbering: "A.1")
+      set heading(numbering: "A.1", supplement: [Appendix])
       s("appendix")
     }
   }

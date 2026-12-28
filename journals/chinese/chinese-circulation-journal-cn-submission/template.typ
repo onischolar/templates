@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let oni-export-notice(en, zh, tw) = {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    text(style:"italic",if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -32,6 +37,7 @@
       let c=s("abstract-"+(if en{"en"}else{"zh"})+"-"+k)
       if ok(c){[#strong(t) #c]}
     }).filter(x=>x!=none)
+    if content.len()>0 and s(if en{"abstract-en"}else{"abstract"}) not in (none,[],[ ],"") {block(width:100%,oni-export-notice("The structured abstract is used; clear its component fields to use the unstructured abstract.","当前使用分项摘要；清空分项后可改用整段摘要。","目前使用分項摘要；清空分項後可改用整段摘要。"))}
     let a=if content.len()>0{content.join(linebreak())}else{s(if en{"abstract-en"}else{"abstract"})}
     if ok(a){row([#strong(if en{[Abstract]}else{[摘要]})　#a],font:if en{latin-serif}else{zh-serif})}
   }
@@ -84,7 +90,7 @@
   let mark=<ccj-deferred-end>
   let dest=<ccj-deferred-target>
   let moved(f)=f.kind in (image,table)
-  let num(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
+  let num(f)=if f.numbering==none{""}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
   show ref:r=>context {
     if r.element!=none and r.element.func()==figure and moved(r.element){
       let found=query(dest).find(x=>x.value==r.element.location())
@@ -93,10 +99,48 @@
   }
   // Defer native figures and tables, retaining the original reference anchor and numbering.
   {
-    show figure:f=>if moved(f){[]}else{f}
+    show figure:f=>if moved(f){pdf.artifact([#metadata(none)])}else{f}
     if named and ok(g("ethics")){row([#strong[伦理审批：]#g("ethics")])}
     s("body")
-    if ok(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+    let render-appendix(doc) = context {
+      let saved-headings = counter(heading).get()
+      let saved-images = counter(figure.where(kind: image)).get().first()
+      let saved-tables = counter(figure.where(kind: table)).get().first()
+      let saved-equations = counter(math.equation).get().first()
+      counter(heading).update(0)
+      set heading(supplement: [附录], numbering: (..args) => {
+        let ns = args.pos()
+        if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+        else { numbering("A.1", ..ns) }
+      })
+      let nodes = doc.fields().at("children", default: (doc,))
+      let cuts = range(nodes.len()).filter(i => nodes.at(i).func() == heading and nodes.at(i).fields().at("depth", default: 1) == 1)
+      let part(content, letter) = {
+        for kind in (image, table) { counter(figure.where(kind: kind)).update(0) }
+        counter(math.equation).update(0)
+        let num(n) = letter + str(n)
+        show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: num)
+        set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+        content
+      }
+      if cuts.len() == 0 {
+        heading(numbering: none)[附录 A]
+        counter(heading).update((1,))
+        part(doc, "A")
+      } else {
+        for (i, start) in cuts.enumerate() {
+          let stop = cuts.at(i + 1, default: nodes.len())
+          nodes.at(start)
+          let prefix = if i == 0 { nodes.slice(0, start) } else { () }
+          part((prefix + nodes.slice(start + 1, stop)).join(), numbering("A", i + 1))
+        }
+      }
+      counter(figure.where(kind: image)).update(saved-images)
+      counter(figure.where(kind: table)).update(saved-tables)
+      counter(math.equation).update(saved-equations)
+      counter(heading).update(saved-headings)
+    }
+    if ok(s("appendix")){ render-appendix(s("appendix")) }
   }
   if named and ok(g("collaborators")){row([#strong[协作组成员：]#g("collaborators")])}
   if named and ok(s("acknowledgements")){row([#strong[致谢：]#s("acknowledgements")])}
@@ -120,7 +164,7 @@
     }else{render-bib(slots.bibliography,size:9.5pt,leading:5pt,entry-spacing:5pt)}
   }
   {
-    show figure:f=>if moved(f){[]}else{f}
+    show figure:f=>if moved(f){pdf.artifact([#metadata(none)])}else{f}
     s("tables")
     s("figures")
   }
@@ -135,12 +179,10 @@
       show figure.caption:set text(size:10pt)
       show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
       set figure(gap:6pt)
-      let table-n=0
       for f in items.sorted(key:f=>if f.kind==table{0}else{1}){
         [#metadata(f.location())#dest]
         if f.kind==table{
-          table-n+=1
-          let caption=[表 #table-n#if f.caption!=none{h(.7em);f.caption.body}]
+          let caption=[表 #num(f)#if f.caption!=none{h(.7em);f.caption.body}]
           let xs=f.body.at("children",default:(f.body,))
           let split=xs.len()==2 and xs.first().func()==table and xs.last().func()==(context []).func()
           let core=if split{xs.first()}else{f.body}
@@ -152,7 +194,9 @@
           let split=xs.len()==2 and xs.last().func()==(context []).func()
           let core=if split{xs.first()}else{f.body}
           show figure.where(kind:image):set block(sticky:split)
-          figure(core,kind:image,placement:none,
+          let caption-number=num(f)
+          figure(core,kind:image,placement:none,alt:f.alt,
+            numbering:if f.numbering==none{none}else{n=>caption-number},
             caption:if f.caption==none{none}else{f.caption.body},supplement:[图])
           if split{
             set figure.caption(position:top)

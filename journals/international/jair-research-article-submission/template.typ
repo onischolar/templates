@@ -78,7 +78,7 @@
     if (slots.at("bibliography",default:none) not in (none,[],[ ])) { heading(numbering:none)[References];render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt) }
     if "appendix" in slots {
       counter(heading).update(0)
-      set heading(numbering: "A.1")
+      set heading(numbering: "A.1", supplement: [Appendix])
       heading(numbering: none)[Appendix]
       slots.appendix
     }

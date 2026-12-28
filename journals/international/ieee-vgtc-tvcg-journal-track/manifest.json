@@ -5,17 +5,17 @@
     "en": "IEEE VGTC TVCG Journal Track Full Paper"
   },
   "description": {
-    "zh": "适用于 IEEE VIS 正式长文、IEEE PacificVis TVCG 期刊轨道等 VGTC 专刊论文投稿。",
-    "en": "For full-paper submissions to IEEE VIS and the IEEE PacificVis TVCG journal track."
+    "zh": "适用于 IEEE VIS 长文、PacificVis TVCG 期刊轨道投稿及 IEEE VR／ISMAR 录用为 TVCG 专刊的终稿。",
+    "en": "For VIS full papers, PacificVis TVCG track submissions, and VR/ISMAR accepted TVCG special-issue camera-ready papers."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "reference": {
-    "label": "IEEE VGTC TVCG Journal Track formatting guidelines",
+    "label": "IEEE VGTC TVCG Journal Style",
     "url": "https://tc.computer.org/vgtc/publications/journal/"
   },
-  "citationStyle": "ieee",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ieee-vgtc-tvcg-journal-track/references.csl",
   "params": {
     "membership": {
       "type": "string",
@@ -24,6 +24,35 @@
         "en": "Membership"
       },
       "description": "IEEE membership in author order (Member or Student Member; semicolon-separated without spaces)"
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export part"
+      },
+      "default": "full",
+      "setup": true,
+      "options": [
+        "full",
+        "main",
+        "appendix"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整稿（含附录）",
+          "en": "Full paper with appendices"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendices"
+        }
+      },
+      "description": "Main ends at References; separate appendices may be uploaded as supplements. VIS/PacificVis TVCG: 9+2 pages."
     }
   },
   "review": {
@@ -37,6 +66,7 @@
   },
   "slotOrder": [
     "teaser",
+    "teaser-blind",
     "abstract",
     "opening",
     "body",
@@ -44,6 +74,7 @@
     "figure-credits",
     "acknowledgements",
     "author-contributions",
+    "ai-use",
     "bibliography",
     "appendix"
   ]

@@ -28,7 +28,9 @@
  let flip()=pagebreak(weak:true)
  let gap=if m("line-spacing",d:"double")=="one-and-half"{8.7pt}else{15.6pt}
  let step=12pt+gap
- set document(title:title,author:names,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:names,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:1in,numbering:none,header:none,footer:none)
  set text(font:latin-serif,size:12pt,lang:"en",region:"US",hyphenate:false,top-edge:1em,bottom-edge:0pt,fill:black)
  set par(first-line-indent:(amount:36pt,all:true),leading:gap,spacing:gap,justify:false)
@@ -85,6 +87,7 @@
  }else{()})
  v(43.2pt,weak:false)
  if has("abstract-en"){s("abstract-en")}else{s("abstract")}
+ keyword-note
  if m("copyright",d:false) and not blind and author!=""{
    flip();align(center+horizon,flush([Copyright, #year, by #m("rights-owner",d:author), All Rights Reserved.]))
  }

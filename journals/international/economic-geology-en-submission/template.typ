@@ -72,4 +72,11 @@
   if has("bibliography") { heading(level: 1)[References]; render-bib(slot("bibliography"), hanging-indent: 1em) }
   if has("figure_captions") { pagebreak(weak: true); heading(level: 1)[Figure Captions]; slot("figure_captions") }
   if has("tables") { pagebreak(weak: true); heading(level: 1)[Tables]; slot("tables") }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_type",default:"article")=="article" {
+    if omitted-slot("appendix") {omission-notice("Appendix material is not included in this main export. Select Separate supplement (appendix) to view or export it.")}
+  }
 }

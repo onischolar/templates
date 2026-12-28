@@ -1,0 +1,127 @@
+{
+  "id": "economic-inquiry-submission",
+  "name": {
+    "zh": "经济学探究投稿稿",
+    "en": "Economic Inquiry Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Economic Inquiry》的匿名投稿稿、独立题名页、图表和补充材料。",
+    "en": "For Economic Inquiry manuscripts, with anonymous review, a named title page, separate artwork and supporting information."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "harvard-cite-them-right",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "WEAI Submission Instructions and Style Guidelines",
+    "url": "https://www.weai.org/submit-a-manuscript"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "manuscript-separated",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "manuscript-separated": {
+          "zh": "主稿（图表另交）",
+          "en": "Main manuscript (separate artwork)"
+        },
+        "review-copy": {
+          "zh": "完整核对稿（非投稿）",
+          "en": "Complete checking copy (not for submission)"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "setup": true
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL codes"
+      },
+      "description": "At least three JEL categories, principal code first. Example: D12, C91, G41."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "permitted-material",
+    "ai-declaration",
+    "cover-letter",
+    "figure-legends",
+    "abbreviations"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "permitted-material",
+      "ai-declaration",
+      "cover-letter",
+      "abbreviations"
+    ]
+  },
+  "class": "article"
+}

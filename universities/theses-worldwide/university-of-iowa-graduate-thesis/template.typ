@@ -125,7 +125,8 @@
   set table(align:left+top)
   show table.cell:set text(size:10pt)
   show table.cell:set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
-  show footnote.entry:set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
+  show footnote.entry:set text(size:10.2pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:gap*10.2/12,spacing:gap*10.2/12)
   if ok(s("body")){
     show heading.where(level:2):set heading(numbering:none) if not g("number_subheads",d:false)
     show heading.where(level:3):set heading(numbering:none) if not g("number_subheads",d:false)

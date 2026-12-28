@@ -116,18 +116,10 @@
     inset: (x: 0.7em, y: 0.42em),
     align: (x, y) => if x == 0 { left + horizon } else { center + horizon }
   )
-  let compact-inset = (x, y) => (x: 0.25em, y: 0.42em)
-  show table: it => {
-    // Dense tables keep normal text and line spacing but use narrower horizontal padding.
-    if it.columns.len() > 6 and it.inset != compact-inset {
-      let args = it.fields()
-      let cells = args.remove("children")
-      args.insert("inset", compact-inset)
-      table(..args, ..cells)
-    } else {
-      align(center, block(stroke: (bottom: 0.9pt + luma(20)), inset: (bottom: 0pt), it))
-    }
-  }
+  let dense-table = selector(table.where(columns: (auto,) * 7)).or(..range(8, 80).map(n => table.where(columns: (auto,) * n)))
+  show dense-table: set table(inset: (x: 0.25em, y: 0.42em))
+  show table: it => align(center, block(stroke: (bottom: 0.9pt + luma(20)), inset: (bottom: 0pt), it))
+
 
   show math.equation.where(block: true): set block(spacing: pitch)
 

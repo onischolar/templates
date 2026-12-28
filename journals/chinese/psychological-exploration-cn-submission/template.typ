@@ -1,6 +1,23 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  // Notes in the front matter remain readable without relying on page-bottom
+  // placement inside a floating full-width block.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
+
   show figure.where(kind:image,placement:none):set block(above:15.72pt,below:15.72pt)
   show figure.where(kind:image):it=>context{
     if it.placement!=none{set place(clearance:calc.max((15.72pt).to-absolute(),place.clearance.to-absolute()));it}else{it}
@@ -54,7 +71,7 @@
   block(sticky:true,above:if x.level==1{7pt}else{4pt},below:4pt,{
    set par(first-line-indent:0pt,leading:g,spacing:g)
    text(font:face,weight:if x.level==1{"bold"}else{"regular"},[
-    #if x.level <= 3{counter(heading).display("1.1.1");h(.65em)}
+    #if x.level <= 3 and x.numbering!=none{counter(heading).display(x.numbering);h(.65em)}
     #x.body
    ])
   })
@@ -92,7 +109,7 @@
  pad(x:26pt,{
   set text(font:zh-kai,size:mini,top-edge:mini,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:5.2pt,spacing:5.2pt,justify:true)
-  if p(s("abstract")){par([#black[摘　要：]#s("abstract")])}
+  if p(s("abstract")){[#black[摘　要：]#s("abstract")]}
   if meta.keywords_list.len()>0{par([#black[关键词：]#meta.keywords_list.join("；")])}
  })
  let checked=f(if meta.is_blind{"check_blind"}else{"check_named"})
@@ -137,11 +154,52 @@
   pad(x:18pt,{
    set text(font:latin-serif,size:mini,top-edge:mini,bottom-edge:0pt,lang:"en")
    set par(first-line-indent:0pt,leading:5.4pt,spacing:5.4pt,justify:true)
-   if p(s("abstract-en")){par([#strong[Abstract:] #s("abstract-en")])}
+   if p(s("abstract-en")){[#strong[Abstract:] #s("abstract-en")]}
    if meta.keywords_en_list.len()>0{par([#strong[Key words:] #meta.keywords_en_list.join("; ")])}
   })
  }
- if p(s("appendix")){block(sticky:true,above:g,black[附录]);s("appendix")}
+ if p(s("appendix")){
+    let appendix-content = s("appendix")
+    context {
+      let heading-before = counter(heading).get()
+      let image-before = counter(figure.where(kind:image)).get()
+      let table-before = counter(figure.where(kind:table)).get()
+      let equation-before = counter(math.equation).get()
+      counter(heading).update(0)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        let appendix-number(..nums) = {
+          let ns = nums.pos()
+          if ns.len() == 1 { "附录 "+numbering("A",ns.first()) }
+          else { numbering("A.1",..ns) }
+        }
+        let appendix-item-number(n) = numbering("A",calc.max(1,counter(heading).get().first()))+str(n)
+        set heading(numbering:appendix-number,supplement:[附录])
+        set figure(numbering:appendix-item-number)
+        show figure.where(kind:image):set figure(numbering:appendix-item-number)
+        show figure.where(kind:table):set figure(numbering:appendix-item-number)
+        set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show math.equation.where(block:true):set math.equation(numbering:n=>"("+appendix-item-number(n)+")")
+        show heading.where(level:1): h=>{
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          h
+        }
+        let appendix-children=appendix-content.fields().at("children",default:(appendix-content,))
+        if not appendix-children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1) {
+          heading(numbering:none)[附录 A]
+        }
+        appendix-content
+      }
+      counter(heading).update(heading-before)
+      counter(figure.where(kind:image)).update(image-before)
+      counter(figure.where(kind:table)).update(table-before)
+      counter(math.equation).update(equation-before)
+    }
+  }
  }
  if back!=[]{
   set page(columns:1)

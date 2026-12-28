@@ -3,12 +3,12 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
-  let slot(k) = slots.at(k, default: none)
+  let slot(k) = slots.at(if meta.is_blind and k in ("data-availability",) {k+"-blind"} else {k}, default: none)
   let get(k, default: "") = meta.at(k, default: default)
   let filled(v) = v not in (none, [], [ ], "")
   let has(k) = filled(slot(k))
-  let mode = get("document_mode", default: "review-copy")
-  let named = not meta.is_blind and mode != "anonymous-main"
+  let mode = get("document_mode", default: "manuscript")
+  let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en", default: "") != "" {
     u.name_en
@@ -42,7 +42,8 @@
   }
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 1in, numbering: "1", number-align: bottom + right)
-  set text(font: latin-serif, size: 12pt, lang: "en", top-edge: 1em, bottom-edge: 0pt, hyphenate: false)
+  set par.line(numbering:"1",numbering-scope:"document",number-margin:left,number-clearance:9pt) if mode in ("manuscript","review-copy") and meta.at("line_numbers",default:true)
+  set text(font: ("Arial",)+latin-sans, size: 12pt, lang: "en", top-edge: 1em, bottom-edge: 0pt, hyphenate: false)
   set par(first-line-indent: 0pt, leading: 5.0pt, spacing: 8.0pt, justify: false)
   set heading(numbering: none)
   show heading: set text(size: 12pt, weight: "bold")
@@ -104,7 +105,16 @@
     set figure(numbering: "S1")
     set math.equation(numbering: "(S1)")
     slot("supporting-information")
-    part("appendix", "Appendix")
+    if has("appendix") {
+      counter(heading).update(0)
+      set heading(numbering:"A.1",supplement:[Appendix])
+      show heading.where(level:1):h=>context block(width:100%,sticky:true,strong([Appendix #numbering("A",counter(heading).at(h.location()).first()). #h.body]))
+      slot("appendix")
+    }
+    if (has("appendix") or has("supporting-information")) and has("bibliography") {
+      heading(numbering: none)[Supplementary References]
+      render-bib(slots.bibliography, size: 12pt, leading: 5.0pt, entry-spacing: 6.0pt)
+    }
   } else if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {
@@ -118,8 +128,11 @@
       set par(first-line-indent: 0pt, justify: false)
       field("correspondence_address", "Correspondence address:")
       if has("correspondence") {slot("correspondence");parbreak()}
+      part("equal-contribution", "Equal contributions", titled: false)
+      part("joint-supervision", "Joint supervision", titled: false)
     }
     if mode != "title-page" {
+      if has("abstract") or has("body") or has("introduction") {pagebreak(weak:true)}
       if has("abstract") {
         heading(numbering: none)[Abstract]
         if has("abstract") {slot("abstract"); parbreak()}
@@ -129,22 +142,49 @@
       part("results", "Results")
       if has("body") {slot("body");parbreak()}
       part("discussion", "Discussion")
+      part("conclusion", "Conclusions")
       part("methods", "Methods")
+      part("tables", "Tables")
+      part("figures", "Figures")
       part("data-availability", "Data Availability Statement")
       part("code-availability", "Code Availability")
-      if has("bibliography") {
+      if has("bibliography") or has("bib_manual") {
         heading(numbering:none)[References]
-        render-bib(slots.bibliography, size: 12pt, leading: 5.0pt, entry-spacing: 6.0pt)
+        if has("bibliography") {render-bib(slots.bibliography, size: 12pt, leading: 5.0pt, entry-spacing: 6.0pt)}else{slot("bib_manual")}
       }
       if named {part("acknowledgements", "Acknowledgments")}
       if named {part("funding", "Funding")}
       if named {part("author-contributions", "Author Contributions")}
       if named {part("competing-interests", "Conflict of Interest")}
       part("figure-legends", "Figure Legends")
-      part("tables", "Tables")
-      part("figures", "Figures")
-      if mode == "review-copy" {part("appendix", "Appendix")}
+      if mode == "review-copy" and has("appendix") {
+        counter(heading).update(0)
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        {
+          set heading(numbering:"A.1",supplement:[Appendix])
+          show heading.where(level:1):h=>context {
+            counter(figure.where(kind:image)).update(0)
+            counter(figure.where(kind:table)).update(0)
+            counter(math.equation).update(0)
+            block(width:100%,above:15pt,below:5pt,sticky:true,strong([Appendix #numbering("A",counter(heading).at(h.location()).first()). #h.body]))
+          }
+          let an(n)=[#numbering("A",counter(heading).get().first()).#n]
+          set figure(numbering:an)
+          set math.equation(numbering:n=>[(#an(n))])
+          slot("appendix")
+        }
+      }
       if mode == "review-copy" {part("supporting-information", "Supporting Information")}
     }
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_mode",default:"review-copy")=="manuscript" {
+    if omitted-slot("appendix") {omission-notice("Appendix material is not included in this main export. Select Separate supporting material to view or export it.")}
+    if omitted-slot("supporting-information") {omission-notice("Supporting information is not included in this main export. Select Separate supporting material to view or export it.")}
   }
 }

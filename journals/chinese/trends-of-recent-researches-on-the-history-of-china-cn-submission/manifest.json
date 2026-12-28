@@ -13,7 +13,7 @@
   "lang": "zh-CN",
   "requires": "0.18.4",
   "reference": {
-    "label": "2026-01-01施行《文稿技术规范》，官网2026-12-03发布",
+    "label": "文稿技术规范",
     "url": "https://lsxb.ajcass.com/cn/skzgsyjdt/newsInfo/27490/0"
   },
   "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
@@ -34,7 +34,7 @@
         "zh": "基金项目",
         "en": "Funding"
       },
-      "description": "填写真实基金名称及项目编号。",
+      "description": "填写基金名称及项目编号。",
       "default": "",
       "setup": false
     },
@@ -54,17 +54,7 @@
         "zh": "通信作者",
         "en": "Corresponding author"
       },
-      "description": "填写实际姓名、单位和联系邮箱。",
-      "default": "",
-      "setup": false
-    },
-    "corresponding_name": {
-      "type": "string",
-      "label": {
-        "zh": "通信作者姓名",
-        "en": "Corresponding author name"
-      },
-      "description": "填写作者列表中的实际姓名。",
+      "description": "填写姓名、单位和联系邮箱。",
       "default": "",
       "setup": false
     },
@@ -74,7 +64,7 @@
         "zh": "通信邮箱",
         "en": "Correspondence email"
       },
-      "description": "填写实际电子邮箱。",
+      "description": "填写电子邮箱。",
       "default": "",
       "setup": false
     },
@@ -84,7 +74,7 @@
         "zh": "通讯地址",
         "en": "Postal address"
       },
-      "description": "填写作者真实通讯地址、邮编。",
+      "description": "填写作者通讯地址、邮编。",
       "default": "",
       "setup": false
     },
@@ -94,7 +84,7 @@
         "zh": "联系电话",
         "en": "Telephone"
       },
-      "description": "填写作者真实联系电话。",
+      "description": "填写作者联系电话。",
       "default": "",
       "setup": false
     },
@@ -104,9 +94,38 @@
         "zh": "附文献资料页",
         "en": "Reference material sheet"
       },
-      "description": "开启后另页输出手录文献，仅供作者整理；正式投稿关闭。",
+      "description": "另页输出手录和自动文献；投稿主稿默认不列书目。",
       "default": false,
       "setup": false
+    },
+    "submission_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "options": [
+        "auto",
+        "submission",
+        "with-references"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿主稿（不列书目）",
+          "en": "Manuscript without bibliography"
+        },
+        "with-references": {
+          "zh": "附文献资料页",
+          "en": "With reference records"
+        },
+        "auto": {
+          "zh": "自动（手录文献另页）",
+          "en": "Auto (manual references attached)"
+        }
+      },
+      "default": "auto",
+      "setup": true,
+      "description": "手录文献默认另页；正式投稿可选不列书目的主稿。"
     }
   }
 }

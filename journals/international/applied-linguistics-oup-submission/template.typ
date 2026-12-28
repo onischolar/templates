@@ -5,9 +5,30 @@
   let g(k,d:"") = meta.at(k,default:d)
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, [], [ ], "")
+  let image-alts(c,t)={
+    if c==none{return ()}
+    if c.func()==image {
+      let a=c.at("alt",default:none)
+      return (if has(a) and a!=number-text(t){a}else{none},)
+    }
+    let result=()
+    if c.has("children"){for x in c.children{result+=image-alts(x,t)}}
+    if c.has("body"){result+=image-alts(c.body,t)}
+    result
+  }
+  let real-alt(p)=if p==none{()}else{image-alts(p.body,p.title)}
+  let alt-line(values)={
+    let supplied=values.filter(v=>v!=none)
+    if supplied.len()>0{[Alt text: #supplied.join("; ")]}
+    if supplied.len()==0 or values.any(v=>v==none){
+      if supplied.len()>0{linebreak()}
+      [Alt text: Add a distinct image description before submission.]
+    }
+  }
   let available(k) = has(s(k))
-  let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover","biography")
+  let selected-file=g("document_part",d:"manuscript")
+  let mode=selected-file
+  let named = not meta.is_blind and mode in ("title","review-copy","cover","biography","manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -96,18 +117,24 @@
       [#metadata((index:i,body:it.body))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
     }
   }
-  let endnotes() = context {
+  let endnotes(include-manual:true) = context {
     let entries = query(<submission-endnote>).map(e => e.value)
-    if entries.len()>0 or available("notes") {
-      pagebreak(weak:true)
+    if entries.len()>0 or (include-manual and available("notes")) {
+      if include-manual {pagebreak(weak:true)}
       heading(numbering:none)[Endnotes]
-      for e in entries {
+      for i in entries.map(e=>e.index).dedup() {
+        let e=entries.find(e=>e.index==i)
         block(width:100%,[#metadata(none)#label("submission-endnote-"+str(e.index))#super(str(e.index)) #e.body])
       }
-      if available("notes") {s("notes")}
+      if include-manual and available("notes") {s("notes")}
     }
   }
 
+  show figure.where(kind:image):f=>context {
+    let values=real-alt(oni-parts(f))
+    show figure.caption:c=>[#c#linebreak()#alt-line(values)]
+    f
+  }
   let fnum(f) = counter(figure.where(kind:f.kind)).at(f.location()).first()
   let dest(k,n) = label("submission-display-"+(if k==table{"table"}else{"image"})+"-"+str(n))
   show ref: r => context {
@@ -117,20 +144,12 @@
       link(dest(f.kind,fnum(f)),[#if name!=none{[#name ]}#numbering(f.numbering,fnum(f))])
     } else {r}
   }
-  let alt-list(c) = {
-    if c==none {return ()}
-    if c.func()==image { return if has(c.at("alt",default:none)) {(c.alt,)}else{()} }
-    let result=()
-    if "children" in c.fields() { for child in c.children {result += alt-list(child)} }
-    if "body" in c.fields() { result += alt-list(c.body) }
-    result
-  }
   let mark(f) = context {
     let p = oni-parts(f)
     if p==none { return f }
     let n=fnum(f)
     block(width:100%,above:12pt,below:12pt,align(center,link(dest(f.kind,n),[[#f.supplement #numbering(f.numbering,n) NEAR HERE]])))
-    [#metadata((origin:f.location(),kind:f.kind,n:n,lab:numbering(f.numbering,n),body:p.body,title:p.title,translated:p.translated,note:p.note,supplement:f.supplement,alt:alt-list(p.body)))<submission-deferred>]
+    [#metadata((origin:f.location(),kind:f.kind,n:n,lab:numbering(f.numbering,n),body:p.body,title:p.title,translated:p.translated,note:p.note,supplement:f.supplement,alt:real-alt(p)))<submission-deferred>]
   }
   let deferred(k) = context {
     for item in query(<submission-deferred>).map(x=>x.value).filter(x => x.kind==k) {
@@ -142,9 +161,7 @@
           block(width:100%,above:0pt,below:8pt,sticky:k==table,strong([#item.supplement #item.lab]))
           block(width:100%,below:8pt,sticky:k==table,item.title)
         }
-        if item.kind==image and true and item.alt.len()>0 {
-          block(width:100%,below:8pt,[#strong[Alt text:] #item.alt.join("; ")])
-        }
+        if item.kind==image {block(width:100%,below:8pt,alt-line(item.alt))}
       }
       if k==table {caption()}
       item.body
@@ -177,5 +194,14 @@
     deferred(image)
     if mode=="review-copy" {section("Supplementary material","supplement")}
 
+  }
+  if mode not in ("manuscript","review-copy") {endnotes(include-manual:false)}
+  if mode=="supplement" and (available("supplement") or available("appendix")){refs()}
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
   }
 }

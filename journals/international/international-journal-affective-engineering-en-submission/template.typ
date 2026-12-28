@@ -121,7 +121,10 @@
       if not blind and has(g("preprint_note")) {pad(right:18pt,flow([#strong[Preprint:] #g("preprint_note")],s:7pt,p:8.05pt))}
     },block(width:100%,fill:rgb("#E9E8FC"),inset:(left:17.1pt,right:14.6pt,top:20pt,bottom:16pt),{ 
       let ab=slots.at("abstract",default:none)
-      if ab!=none {flow([#strong[Abstract:] #ab],s:9pt,p:11pt,just:true)}
+      if ab!=none {
+        show footnote: f => [(#f.body)]
+        flow([#strong[Abstract:] #ab],s:9pt,p:11pt,just:true)
+      }
       if has(g("keywords_list")) {
         if ab!=none {v(9pt)}
         flow([#strong[Keywords:] #g("keywords_list").join(", ")],s:9pt,p:11pt)

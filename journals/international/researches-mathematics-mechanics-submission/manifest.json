@@ -14,7 +14,7 @@
   "requires": "0.18.4",
   "citationStyle": "apa",
   "reference": {
-    "label": "Current 2026 author instructions — Researches in Mathematics and Mechanics; 2026 Vol. 31 issue 1 original journal samples",
+    "label": "Current 2026 author instructions — Researches in Mathematics and Mechanics",
     "url": "https://rmm-journal.onu.edu.ua/about/submissions"
   },
   "params": {
@@ -66,7 +66,7 @@
         "zh": "AI 使用声明",
         "en": "AI declaration"
       },
-      "description": "Describe the actual use or non-use of AI tools according to the journal policy."
+      "description": "Describe the use or non-use of AI tools according to the journal policy."
     },
     "conflict_of_interest": {
       "type": "string",
@@ -74,7 +74,7 @@
         "zh": "利益冲突",
         "en": "Competing interests"
       },
-      "description": "Disclose actual interests or state their absence, if applicable."
+      "description": "Disclose interests or state their absence, if applicable."
     },
     "funding_statement": {
       "type": "string",
@@ -82,7 +82,7 @@
         "zh": "资助信息",
         "en": "Funding"
       },
-      "description": "Enter the actual sources of research funding or state that none were received."
+      "description": "Enter the sources of research funding or state that none were received."
     },
     "corresponding_author": {
       "type": "string",
@@ -91,6 +91,18 @@
         "en": "Corresponding author"
       },
       "description": "Enter the name of the author designated for correspondence."
+    },
+    "anonymous_conflict_of_interest": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict statement"
+      },
+      "description": {
+        "zh": "匿名稿中不含作者身份的利益关系声明。",
+        "en": "Competing interests without author-identifying details."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -102,17 +114,20 @@
     "funding",
     "ai-declaration",
     "conflict-of-interest",
+    "conflict-of-interest-blind",
     "bibliography",
     "appendix"
   ],
   "review": {
     "privateFields": [
       "corresponding_author",
-      "funding_statement"
+      "funding_statement",
+      "conflict_of_interest"
     ],
     "privateSlots": [
       "funding",
-      "acknowledgements"
+      "acknowledgements",
+      "conflict-of-interest"
     ]
   }
 }

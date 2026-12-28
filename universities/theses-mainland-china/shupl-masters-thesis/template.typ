@@ -87,16 +87,23 @@
     {
       set text(font:if en{latin-serif}else{zh-serif},lang:if en{"en"}else{"zh"},size:14pt,top-edge:14pt,bottom-edge:0pt)
       set par(leading:6pt,spacing:6pt)
-      show figure: none
-      show table: none
-      show image: none
+      show figure.where(kind: image): set figure(alt:if en {"Figure omitted from the abstract."} else {"摘要中的图未排入。"})
+      show figure.where(kind: table): set figure(alt:if en {"Table omitted from the abstract."} else {"摘要中的表未排入。"})
+      show figure.where(kind: image): _ => block(width:100%,above:4pt,below:4pt,if en {[Figure omitted from the abstract in this format. Move it to the main text.]} else {[此版式摘要不排图，请移至正文。]})
+      show figure.where(kind: table): _ => block(width:100%,above:4pt,below:4pt,if en {[Table omitted from the abstract in this format. Move it to the main text.]} else {[此版式摘要不排表，请移至正文。]})
+      let omitted-raw-table=label("oni-abstract-raw-table-"+if en {"en"} else {"zh"})
+      show table: _ => [#metadata(none)#omitted-raw-table]
+      show image: _ => block(width:100%,above:4pt,below:4pt,if en {[Figure omitted from the abstract in this format. Move it to the main text.]} else {[此版式摘要不排图，请移至正文。]});
       c
+      context if query(omitted-raw-table).len()>0 {
+        block(width:100%,above:4pt,below:4pt,if en {[Uncaptioned table omitted from the abstract in this format. Move it to the main text.]} else {[此版式摘要不排无题表，请移至正文。]})
+      }
       let kw=meta.at(if en{"keywords_en_list"}else{"keywords_list"},default:())
       if kw.len()>0 {
         v(1fr)
         set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:6pt)
         pt(if en{15pt}else{14pt},if en{[KEY WORDS：]}else{[关键词：]},f:if en{latin-serif}else{zh-sans},w:"bold")
-        pt(14pt,if en{kw.map(k=>if k.len()>0{upper(k.slice(0,1))+k.slice(1)}else{k}).join("; ")}else{kw.join("；")},f:if en{latin-serif}else{zh-serif},w:if en{"regular"}else{"bold"})
+        pt(14pt,if en{kw.map(k=>if k.len()>0{(if k.len()>0 {upper(k.clusters().first())+k.clusters().slice(1).join()} else {k})}else{k}).join("; ")}else{kw.join("；")},f:if en{latin-serif}else{zh-serif},w:if en{"regular"}else{"bold"})
       }
     }
   }

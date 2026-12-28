@@ -5,8 +5,8 @@
     "en": "ACM Small Journal and FSE Manuscript"
   },
   "description": {
-    "zh": "适用于 FSE 主轨及 ACM 使用 acmsmall 小开本的期刊，如 CSUR、JACM、PACMHCI、TOSEM、TODS、TACO 等。",
-    "en": "For FSE research submissions and ACM journals using acmsmall, including CSUR, JACM, PACMHCI, TOSEM, TODS and TACO."
+    "zh": "适用于 FSE 主轨及 ACM 使用 acmsmall 小开本的期刊，如 CSUR、JACM（Journal of the ACM）、PACMHCI、TOSEM、TODS、TACO 等。亦适用于ISSTA、OOPSLA、PLDI、POPL、SIGMETRICS/POMACS；亦适用于 ACM TOCHI、TIOT 的小开本论文，以及所对应的 CSCW、UbiComp/ISWC 已录用期刊展示稿。",
+    "en": "For FSE research submissions and ACM journals using acmsmall, including CSUR, Journal of the ACM (JACM), PACMHCI, TOSEM, TODS and TACO. Also covers ISSTA, OOPSLA, PLDI, POPL, SIGMETRICS/POMACS initial review; also small-format manuscripts for ACM Transactions on Computer-Human Interaction (TOCHI) and ACM Transactions on Internet of Things (TIOT), including corresponding accepted-journal presentation routes for CSCW and UbiComp/ISWC."
   },
   "class": "article",
   "category": "journal",
@@ -107,6 +107,89 @@
           "zh": "无行号阅读稿"
         }
       }
+    },
+    "venue": {
+      "type": "string",
+      "label": {
+        "en": "Conference format",
+        "zh": "会议版式"
+      },
+      "description": "Select FSE or CoNEXT as applicable. CoNEXT requires an Ethical Considerations statement, including when the work raises none.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "issta",
+        "oopsla",
+        "pldi",
+        "popl",
+        "sigmetrics",
+        "pods",
+        "conext"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Original ACM Small / FSE",
+          "zh": "原 ACM Small / FSE"
+        },
+        "issta": {
+          "en": "ISSTA / PACMSE",
+          "zh": "ISSTA / PACMSE"
+        },
+        "oopsla": {
+          "en": "OOPSLA / PACMPL",
+          "zh": "OOPSLA / PACMPL"
+        },
+        "pldi": {
+          "en": "PLDI / PACMPL",
+          "zh": "PLDI / PACMPL"
+        },
+        "popl": {
+          "en": "POPL / PACMPL",
+          "zh": "POPL / PACMPL"
+        },
+        "sigmetrics": {
+          "en": "SIGMETRICS / POMACS",
+          "zh": "SIGMETRICS / POMACS"
+        },
+        "pods": {
+          "en": "PODS / PACMMOD",
+          "zh": "PODS／PACMMOD"
+        },
+        "conext": {
+          "en": "CoNEXT / PACMNET",
+          "zh": "CoNEXT／PACMNET"
+        }
+      }
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": "Choose venue submission, complete proof, or separate appendix. POPL/PLDI/OOPSLA supplementary material can be exported independently.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Venue submission",
+          "zh": "按会议要求"
+        },
+        "complete": {
+          "en": "Complete reading copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -115,6 +198,9 @@
     "data-availability",
     "data-availability-blind",
     "acknowledgements",
+    "ai-use",
+    "ethics-considerations",
+    "ethics-considerations-blind",
     "bibliography",
     "appendix"
   ],
@@ -127,7 +213,8 @@
     "privateSlots": [
       "data-availability",
       "acknowledgements",
-      "author-contact"
+      "author-contact",
+      "ethics-considerations"
     ]
   },
   "requires": "0.18.4"

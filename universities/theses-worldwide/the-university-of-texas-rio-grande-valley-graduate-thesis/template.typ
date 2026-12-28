@@ -13,7 +13,11 @@
   let major=get("major")
   let single=1.8pt
   let double=15.6pt
-  let full=has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography")) or has(at("vita"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("appendix")) or has(at("bibliography")) or has(at("vita"))
+    or has(at("abbreviations"))
+    or (not meta.is_blind and (has(at("dedication")) or has(at("acknowledgements"))))
+  )
   let rows=if has(get("committee_members")){str(get("committee_members")).split("\n").filter(s=>s!="")}else{()}
   let blank-marker=<utrgv-blank>
   let folio(n)=context{

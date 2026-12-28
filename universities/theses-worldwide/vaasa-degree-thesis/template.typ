@@ -14,7 +14,7 @@
   let loc(a,b,c) = if local {b} else if sv {c} else {a}
   let tr(a,b) = if local { b } else { a }
   let mode = val("original_type")
-  let work = ("body","abstract","abstract-en","abstract-fi","acknowledgements","bibliography","appendix","ai_statement","original_publications","contribution","article-title-pages","abbreviations","summary","dedication").any(has)
+  let work = ("body","abstract","abstract-en","abstract-fi","abstract-sv","acknowledgements","bibliography","appendix","ai_statement","original_publications","contribution","article-title-pages","abbreviations","summary","dedication").any(has)
   show: oni-academic-defaults
   set document(title: if title in (none,"",[]) { [Thesis] } else { title }, author:names)
 
@@ -23,10 +23,10 @@
   let year=val("year")
   set page(paper:"a4",margin:30mm,numbering:none)
   set text(font:calibri,size:12pt,lang:loc("en","fi","sv"),top-edge:0.9em,bottom-edge:-0.15em)
-  set par(justify:false,leading:6pt,spacing:24pt,first-line-indent:0pt)
+  set par(justify:false,leading:8.1pt,spacing:24pt,first-line-indent:0pt)
   set heading(numbering:"1.1")
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading:set par(first-line-indent:0pt,justify:false,leading:8.1pt)
   show heading:set block(width:100%,above:42pt,below:24pt,sticky:true)
   show heading.where(level:1):set text(size:16pt)
   show heading.where(level:1):set block(above:0pt,below:24pt)
@@ -64,10 +64,11 @@
   })
   if work {
     set page(numbering:"1",number-align:top+center,header-ascent:50%)
-    let al=if val("abstract_language") in ("","auto") {loc("en","fi","sv")}else{val("abstract_language")}
+    let selected=if val("abstract_language") in ("","auto") {loc("en","fi","sv")}else{val("abstract_language")}
+    let abskey=if has("abstract") {"abstract"}else if has("abstract-"+selected){"abstract-"+selected}else{("abstract-en","abstract-fi","abstract-sv").find(has)}
+    let al=if abskey==none or abskey=="abstract"{selected}else{abskey.split("-").last()}
     let a(k,e,f,v)=if al=="fi" {f} else if al=="sv" {v}else{e}
-    let abskey=if has("abstract") {"abstract"} else if has("abstract-"+al) {"abstract-"+al} else if has("abstract-en") {"abstract-en"}else{"abstract-fi"}
-    if has(abskey) {
+    if abskey!=none and has(abskey) {
       {
         set text(size:11pt)
         set par(justify:false,leading:2pt,spacing:4pt)
@@ -118,7 +119,7 @@
     if has("bibliography") {
       pagebreak(weak:true)
       heading(numbering:none,loc([References],[Lähteet],[Referenser]))
-      render-bib(s("bibliography"),size:12pt,leading:6pt,entry-spacing:6pt,hanging-indent:12.5mm)
+      render-bib(s("bibliography"),size:12pt,leading:8.1pt,entry-spacing:6pt,hanging-indent:12.5mm)
     }
     if has("appendix") {
       pagebreak(weak:true)

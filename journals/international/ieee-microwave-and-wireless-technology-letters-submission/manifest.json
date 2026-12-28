@@ -1,0 +1,132 @@
+{
+  "id": "ieee-microwave-and-wireless-technology-letters-submission",
+  "name": {
+    "zh": "IEEE 微波与无线技术快报投稿稿",
+    "en": "IEEE Microwave and Wireless Technology Letters Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE Microwave and Wireless Technology Letters 的合并投稿文件与录用论文稿。",
+    "en": "For IEEE Microwave and Wireless Technology Letters combined submission and clean accepted letters."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "IEEE Microwave and Wireless Technology Letters Manuscript Author Guidelines",
+    "url": "https://mtt.org/publications/mwtl/information-for-authors/"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Combined file includes cover, graphical abstract, letter and revisions. Append related prior-work source PDFs after export as required.",
+      "options": [
+        "submission",
+        "manuscript",
+        "preview",
+        "response",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "合并投稿文件",
+          "en": "Combined submission PDF"
+        },
+        "manuscript": {
+          "zh": "干净论文稿",
+          "en": "Clean letter manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "response": {
+          "zh": "逐条回复",
+          "en": "Response to reviewers"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "submission",
+      "setup": true
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional first-page manuscript history. Mark exactly one corresponding author in the author list."
+    },
+    "previous_id": {
+      "type": "string",
+      "label": {
+        "zh": "上次稿件编号",
+        "en": "Previous manuscript ID"
+      },
+      "description": "Previous submission ID for a revision or resubmission, if applicable."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "figures",
+    "cover-letter",
+    "graphical-abstract",
+    "marked-manuscript",
+    "response-to-reviewers",
+    "related-work"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note",
+      "previous_id"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "cover-letter",
+      "marked-manuscript",
+      "response-to-reviewers",
+      "related-work",
+      "data-availability"
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "international-studies-perspectives-submission",
+  "name": {
+    "zh": "国际研究视角（International Studies Perspectives）投稿稿",
+    "en": "International Studies Perspectives Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《International Studies Perspectives》研究论文、匿名主稿、具名全文和独立补充材料。",
+    "en": "For International Studies Perspectives research articles, including anonymous and named manuscripts, cover page and supplementary file."
+  },
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "chicago-author-date-17th-edition",
+  "lang": "en-US",
+  "reference": {
+    "label": "International Studies Perspectives — Instructions to Authors",
+    "url": "https://academic.oup.com/isp/pages/General_Instructions"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The anonymous review switch controls author visibility. Select the required file or complete checking copy.",
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Full manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Mailing address of the corresponding author."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "The journal prefers 1.5 line spacing and accepts double spacing.",
+      "setup": true,
+      "default": "one-half",
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-note",
+    "ai-declaration",
+    "author-contributions",
+    "ethics-statement",
+    "transparency-statement",
+    "present-affiliation",
+    "permission"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-note",
+      "author-contributions",
+      "ethics-statement",
+      "transparency-statement",
+      "present-affiliation",
+      "permission",
+      "data-availability"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.19.0"
+}

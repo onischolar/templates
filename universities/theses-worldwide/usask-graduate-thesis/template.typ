@@ -83,8 +83,8 @@
   emit([Permission to Use and Copyright statement],pad(left:56.7pt,right:56.7pt,param("permission")))
  }
  let ai=m("ai-use")
- if ai=="not-used"{emit([Declaration of use of Generative Artificial Intelligence technologies],[No generative artificial intelligence technology was used in the preparation of this thesis or dissertation.])}
- if ai=="used"{emit([Declaration of use of Generative Artificial Intelligence technologies],s("declaration"))}
+ if has(s("declaration")){emit([Declaration of use of Generative Artificial Intelligence technologies],s("declaration"))}
+ else if ai=="not-used"{emit([Declaration of use of Generative Artificial Intelligence technologies],[No generative artificial intelligence technology was used in the preparation of this thesis or dissertation.])}
  if has(s("abstract")){
   v(23.4pt);head([Abstract])
   s("abstract")

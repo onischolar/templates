@@ -1,0 +1,92 @@
+{
+  "id": "bucharest-university-of-economic-studies-management-bachelor-master-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ro-RO",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/bucharest-university-of-economic-studies-management-bachelor-master-thesis/ase-management.csl",
+  "name": {
+    "zh": "布加勒斯特经济研究学院管理学院学士及硕士学位论文",
+    "en": "Bucharest University of Economic Studies, Faculty of Management — Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于布加勒斯特经济研究学院管理学院的本科和硕士学位论文。OniScholar 社区模板。",
+    "en": "For bachelor’s and master’s theses at the Faculty of Management, Bucharest University of Economic Studies. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Ghid de redactare a lucrării de licență și a disertației (2025)",
+    "url": "https://management.ase.ro/wp-content/uploads/2025/09/GHID-DE-ELABORARE-A-LUCRARILOR-DE-LICENTA-DISERTATIILOR-actualizat.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Tipul lucrării: licență sau disertație.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "default": "master",
+      "optionLabels": {
+        "bachelor": {
+          "zh": "学士论文",
+          "en": "Lucrare de licență"
+        },
+        "master": {
+          "zh": "硕士论文",
+          "en": "Disertație"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Scientific supervisor"
+      },
+      "description": "Titlul academic și numele conducătorului științific.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Anul susținerii, de exemplu 2026.",
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Titlul scurt pentru antet, dacă titlul lucrării este lung.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography",
+    "webography"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

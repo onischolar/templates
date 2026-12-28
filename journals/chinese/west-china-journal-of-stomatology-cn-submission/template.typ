@@ -27,7 +27,7 @@
   set page(paper:"a4",margin:25mm,
     numbering:"1",number-align:center+bottom,footer-descent:25%)
   set text(font:zh-serif,lang:"zh",size:12pt,top-edge:1em,bottom-edge:0pt)
-  let pitch=if g("line_spacing")=="double"{24pt}else{18pt}
+  let pitch=if g("line_spacing")=="double"{27.6pt}else{20.7pt}
   set par(first-line-indent:(amount:2em,all:true),justify:true,leading:pitch - 12pt,spacing:pitch - 12pt)
   let row(c,fs:10.5pt,pitch:17pt,font:zh-serif,weight:"regular",style:"normal",where:left)=block(width:100%,{
     set text(font:font,size:fs,weight:weight,style:style,top-edge:fs,bottom-edge:0pt)
@@ -140,15 +140,15 @@
     set text(size:9pt)
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
     if slots.bib_entries.len()>0 and (tr.len()>0 or ov.len()>0){
-      render-bib(slots.at("bib_manual",default:none),size:9pt,leading:4pt)
+      render-bib(slots.at("bib_manual",default:none),size:9pt,leading:if g("line_spacing")=="double"{11.7pt}else{6.5pt})
       let entries=slots.bib_entries.map(e=>{
         let c=ov.at(e.key,default:e.body)
         let trans=tr.at(e.key,default:none)
         e.insert("body",if has(trans){[#c#linebreak()#text(font:latin-serif,trans)]}else{c})
         e
       })
-      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:9pt,leading:4pt)
-    }else{render-bib(slots.bibliography,size:9pt,leading:4pt)}
+      render-bib(oni-bib-default(mode:"hanging",entries:entries),size:9pt,leading:if g("line_spacing")=="double"{11.7pt}else{6.5pt})
+    }else{render-bib(slots.bibliography,size:9pt,leading:if g("line_spacing")=="double"{11.7pt}else{6.5pt})}
 
   }
 }

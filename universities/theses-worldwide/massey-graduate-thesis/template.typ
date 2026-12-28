@@ -15,7 +15,7 @@
   let campus=m("campus",d:"not-specified")
   let campus-label=if campus=="Other campus"{m("campus_name")}else if campus=="not-specified"{""}else{campus}
   let sz=int(m("body_size",d:"12"))*1pt
-  let lead=if m("spacing",d:"2")=="1.5"{sz*.5}else{sz}
+  let lead=if m("spacing",d:"2")=="1.5"{sz*.725}else{sz*1.3}
   let body-font=if m("font_family",d:"serif")=="sans"{latin-sans}else{latin-serif}
   set document(title:m("title"),author:names)
   set text(font:body-font,size:sz,lang:"en",region:"NZ",fill:black,top-edge:1em,bottom-edge:0pt)

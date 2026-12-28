@@ -1,0 +1,88 @@
+{
+  "id": "colm-2026-conference-paper",
+  "name": {
+    "zh": "COLM 2026 语言模型会议论文",
+    "en": "COLM 2026 Conference Paper"
+  },
+  "description": {
+    "zh": "适用于 COLM 2026 语言模型会议匿名审稿、录用定稿及预印本。",
+    "en": "For anonymous review, camera-ready and preprint papers for the 2026 Conference on Language Modeling."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "COLM 2026 LaTeX Template",
+    "url": "https://github.com/COLM-org/Template/releases/tag/2026"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版本",
+        "en": "Manuscript version"
+      },
+      "description": "Review is anonymous and uses line numbers; select final or preprint for named versions. Enable the software’s anonymous review switch for an",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "final",
+        "preprint"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名审稿",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "录用定稿",
+          "en": "Final camera-ready"
+        },
+        "preprint": {
+          "zh": "预印本",
+          "en": "Preprint"
+        }
+      },
+      "setup": true
+    },
+    "review_lines": {
+      "type": "boolean",
+      "label": {
+        "zh": "审稿行号",
+        "en": "Review line numbers"
+      },
+      "description": "Keep line numbers enabled for review. Disable only to check accessible PDF output.",
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "contact-details",
+    "data-availability",
+    "author-note",
+    "ethics-statement",
+    "anonymous-ethics-statement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "contact-details",
+      "data-availability",
+      "author-note",
+      "ethics-statement"
+    ]
+  },
+  "class": "article"
+}

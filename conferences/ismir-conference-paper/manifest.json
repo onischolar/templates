@@ -1,0 +1,112 @@
+{
+  "id": "ismir-conference-paper",
+  "name": {
+    "zh": "ISMIR 国际音乐信息检索会议论文",
+    "en": "International Society for Music Information Retrieval Conference (ISMIR) Paper"
+  },
+  "description": {
+    "zh": "适用于 ISMIR 国际音乐信息检索会议匿名审稿及具名终稿。",
+    "en": "For anonymized review and camera-ready papers at the ISMIR conference."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ismir-conference-paper/references.csl",
+  "reference": {
+    "label": "ISMIR 2027 Call for Papers and official paper template",
+    "url": "https://ismir2027.ismir.net/call-for-papers.html"
+  },
+  "params": {
+    "paper_stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Paper stage"
+      },
+      "description": "Select review or final. Both require an Ethics Statement. Enable the software’s anonymous review switch for an anonymous submission.",
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名审稿",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "具名终稿",
+          "en": "Camera-ready paper"
+        }
+      }
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "ISMIR discourages PDF supplements. Appendices are not part of the submission PDF.",
+      "default": "paper",
+      "setup": true,
+      "options": [
+        "paper",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "会议论文",
+          "en": "Conference paper"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "审稿行号",
+        "en": "Review line numbers"
+      },
+      "default": true,
+      "description": "Required for review; removed automatically in the final paper."
+    },
+    "copyright_notice": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright notice"
+      },
+      "description": "Final paper: enter the current organizer-supplied ISMIR copyright and attribution notice."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "anonymous-ethics",
+    "reproducibility",
+    "ai-use",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "copyright_notice"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "ethics"
+    ]
+  }
+}

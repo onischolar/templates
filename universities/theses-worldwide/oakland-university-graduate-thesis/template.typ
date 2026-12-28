@@ -9,7 +9,16 @@
   let type-name=if doc{"dissertation"}else{"thesis"}
   let lead=15.6pt
   let single=1.8pt
-  let full=has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+    or has(at("preface"))
+    or has(at("abbreviations"))
+    or has(at("symbols"))
+    or has(at("nomenclature"))
+    or has(at("glossary"))
+    or has(at("endnotes"))
+    or (not meta.is_blind and (has(at("dedication")) or has(at("acknowledgements"))))
+  )
   let folio(fmt)=context align(center,counter(page).display(fmt))
   let chapter-word(n)=("ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE","TEN","ELEVEN","TWELVE","THIRTEEN","FOURTEEN","FIFTEEN","SIXTEEN","SEVENTEEN","EIGHTEEN","NINETEEN","TWENTY").at(calc.max(0,n - 1),default:str(n))
   let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}

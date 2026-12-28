@@ -37,7 +37,7 @@
         line(length:100%,stroke:.5pt)
         v(8pt)
         if "abstract" in slots{align(left,block(width:100%,[*Abstract:* #slots.abstract]))}
-        if keys.len()>0{align(left,block(width:100%,above:5pt,[*Keywords:* #keys.slice(0,calc.min(10,keys.len())).join(", ").]))}
+        if keys.len()>0{align(left,block(width:100%,above:5pt,[*Keywords:* #keys.join(", ").]))}
         v(8pt)
         line(length:100%,stroke:.5pt)
       }
@@ -76,13 +76,18 @@
     if "acknowledgements" in slots{slots.acknowledgements}
     if meta.at("funding",default:"")!=""{parbreak();meta.funding}
   }
-  if slots.bibliography!=none and slots.bibliography!=[]{
+  if slots.at("ai-use",default:none) not in (none,[],[ ]){
+    heading(numbering:none)[Declaration of generative AI and AI-assisted technologies in the writing process]
+    slots.at("ai-use")
+  }
+  if slots.bibliography not in (none,[],[ ]) or slots.at("bib_manual",default:none) not in (none,[],[ ]){
     heading(numbering:none)[References]
-    render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt,hanging-indent:1em)
+    if slots.bibliography not in (none,[],[ ]){render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt,hanging-indent:1em)}
+    else{slots.at("bib_manual")}
   }
   if "appendix" in slots{
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1",supplement:[Appendix])
     show heading.where(level:1):it=>{
       let n=context counter(heading).display("A.")
       block(width:100%,sticky:true,align(center,[Appendix #n #it.body]))

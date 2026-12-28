@@ -1,0 +1,136 @@
+{
+  "id": "wind-energy-research-submission",
+  "name": {
+    "zh": "《风能》投稿稿",
+    "en": "Wind Energy Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于风能研究论文投稿，含主稿及相关独立材料。",
+    "en": "Research manuscript submission for Wind Energy, with separate document outputs where required."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "reference": {
+    "label": "Wind Energy — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/10991824/homepage/forauthors.html"
+  },
+  "citationStyle": "american-medical-association",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "appendix",
+        "revision",
+        "tables",
+        "figures"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "独立支持材料"
+        },
+        "appendix": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        },
+        "revision": {
+          "en": "Revision manuscript",
+          "zh": "修订主稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        }
+      },
+      "setup": true,
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "description": "Choose manuscript or a separate upload. Complete proof retains the supplied contents."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Short title under 70 characters."
+    },
+    "figures_start_number": {
+      "type": "number",
+      "label": {
+        "en": "First figure number",
+        "zh": "首图编号"
+      },
+      "default": 1,
+      "description": "For Separate figures when preceding body images exist. Enter the first figure number shown in the manuscript, e.g. 5."
+    },
+    "tables_start_number": {
+      "type": "number",
+      "label": {
+        "en": "First table number",
+        "zh": "首表编号"
+      },
+      "default": 1,
+      "description": "For Separate tables when preceding body tables exist. Enter the first table number shown in the manuscript, e.g. 4."
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "correspondence",
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement"
+    ]
+  },
+  "slotOrder": [
+    "correspondence",
+    "present-addresses",
+    "acknowledgements",
+    "funding",
+    "abstract",
+    "practitioner-points",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "body",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ethics-statement",
+    "ai-declaration",
+    "appendix",
+    "supporting-note",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "supplementary"
+  ],
+  "requires": "0.18.4"
+}

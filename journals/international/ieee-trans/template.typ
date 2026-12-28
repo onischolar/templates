@@ -2,6 +2,25 @@
 #import "/__oni__/bib.typ": render-bib
 
 
+#let ieee-appendices(body) = {
+  let nodes = body.fields().at("children", default: (body,))
+  let major = nodes.filter(it => it.func() == heading and it.depth == 1)
+  let multiple = major.len() > 1
+  counter(heading).update(0)
+  set heading(numbering: if multiple { "A.1" } else { none }, supplement: [Appendix])
+  show heading.where(level: 1): h => context {
+    let n = counter(heading).at(h.location())
+    block(width: 100%, above: 9pt, below: 3pt, sticky: true, align(center, smallcaps([
+      Appendix#if multiple { [ #numbering("A", n.first())] }
+      #if h.body not in ([], [Appendix]) { linebreak(); h.body }
+    ])))
+  }
+  if major.len() == 0 {
+    block(width: 100%, above: 9pt, below: 3pt, sticky: true, align(center, smallcaps[Appendix]))
+  }
+  body
+}
+
 #let pes-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
   let named=not meta.is_blind
@@ -68,7 +87,7 @@
   if has(slot("abstract")){block(above:3pt,below:5pt,text(size:9pt,weight:"bold",[#emph[Abstract]—#slot("abstract")]))}
   if meta.keywords_list.len()>0{block(below:7pt,text(size:9pt,weight:"bold",[#emph[Index Terms]—#meta.keywords_list.join(", ")]))}
   oni-run-in-headings(slots.body,levels:(3,4))
-  if has(slot("appendix")){heading(numbering:none)[Appendix];slot("appendix")}
+  if has(slot("appendix")){ieee-appendices(slot("appendix"))}
   for (key,label) in (("acknowledgements",[Acknowledgements]),("funding",[Funding]),("author-contributions",[Author Contributions]),("competing-interests",[Competing interests]),("data-availability",[Data availability])) {
     if (named or key=="data-availability") and has(slot(key)){heading(numbering:none,label);slot(key)}
   }
@@ -77,6 +96,14 @@
 }
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
   if meta.at("journal_mode",default:"generic")=="pes" {return pes-template(meta:meta,slots:slots)}
   show: oni-academic-defaults
   let blind = meta.at("is_blind", default: false)
@@ -115,10 +142,17 @@
   if abstract != "" { par[*Abstract*—#abstract] }
   if meta.at("keywords", default: "") != "" { par[*Index Terms*—#meta.keywords] }
   slots.at("body", default: [])
-  if "appendix" in slots { slots.appendix }
+  if "appendix" in slots { ieee-appendices(slots.appendix) }
   if "acknowledgements" in slots and not blind {
     heading(numbering: none, [Acknowledgements])
     slots.acknowledgements
+  }
+  for (key,title) in (("funding",[Funding]),("author-contributions",[Author contributions]),("competing-interests",[Competing interests]),("data-availability",[Data availability])) {
+    let value=slots.at(key,default:none)
+    if (not blind or key=="data-availability") and value not in (none, [], [ ], "") {
+      heading(numbering:none,title)
+      value
+    }
   }
   if slots.at("bibliography", default: none) != none {
     heading(numbering: none, [References])

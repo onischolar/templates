@@ -12,7 +12,7 @@
   let named = not m("is_blind", d: false)
   let names = if named { m("authors", d: ()).map(a => a.at("name", default: "")).filter(has) } else { () }
   let degree = if m("degree", d: "Doctor of Philosophy") == "other" { m("degree_other") } else { m("degree", d: "Doctor of Philosophy") }
-  let gap = if m("line_spacing", d: "one-half") == "double" { 12pt } else { 6pt }
+  let gap = if m("line_spacing", d: "one-half") == "double" { 15.6pt } else { 8.7pt }
   set document(title: m("title"), author: names)
   set text(font: latin-serif, size: 12pt, fill: black, lang: "en", region: "GB", top-edge: 1em, bottom-edge: 0pt)
   set par(justify: false, leading: gap, spacing: gap, first-line-indent: 0pt)

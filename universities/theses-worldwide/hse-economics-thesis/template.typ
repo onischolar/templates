@@ -166,13 +166,18 @@
     }
   }
   if not summary{
-    context if query(heading.where(outlined:true)).len()>0{
-      part(tr([Оглавление],[Contents]),outline(title:none,depth:3,indent:12pt),listed:false)
-      pagebreak(weak:true)
+    let omitted-section-notice={
+      if research and not summary and (has(s("abstract")) or has(s("abstract-en"))) {
+        block(width:100%,above:8pt,below:8pt,tr([Резюме диссертации не включено в этот PDF. Выберите «Резюме диссертации» в настройках экспорта для отдельного файла.],[The dissertation summary is not included in this PDF. Select Dissertation summary in the export options.]))
+      }
     }
+    context if query(heading.where(outlined:true)).len()>0{
+      part(tr([Оглавление],[Contents]),{outline(title:none,depth:3,indent:12pt);omitted-section-notice},listed:false)
+      pagebreak(weak:true)
+    }else{omitted-section-notice}
   }
-  if not research and has(s("abstract")){part(tr([Аннотация],[Abstract]),s("abstract"),listed:false)}
-  if not research and has(s("abstract-en")){part([Abstract],s("abstract-en"),listed:false)}
+  if (not research or summary) and has(s("abstract")){part(tr([Аннотация],[Abstract]),s("abstract"),listed:false)}
+  if (not research or summary) and has(s("abstract-en")){part([Abstract],s("abstract-en"),listed:false)}
   if named and has(s("acknowledgements")){part(tr([Благодарности],[Acknowledgments]),s("acknowledgements"),listed:false)}
   if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),newpage:not summary,owned-heading:true)}
   s("body")

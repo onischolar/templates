@@ -7,7 +7,7 @@
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet")
+  let named = not meta.is_blind and mode in ("title","review-copy","cover","data-sheet", "manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title=g("title")
   set document(title:title,author:authors.map(a=>a.name))
@@ -15,8 +15,14 @@
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading: set par(first-line-indent:0pt,leading:10pt,spacing:15.6pt,justify:false)
-  show heading: set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:1):set par(first-line-indent:0pt,leading:10pt,spacing:15.6pt,justify:false)
+  show heading.where(level:2):set par(first-line-indent:0pt,leading:10pt,spacing:15.6pt,justify:false)
+  show heading.where(level:3):set par(first-line-indent:0pt,leading:10pt,spacing:15.6pt,justify:false)
+  show heading.where(level:6):set par(first-line-indent:0pt,leading:10pt,spacing:15.6pt,justify:false)
+  show heading.where(level:1):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:2):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:3):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
+  show heading.where(level:6):set block(width:100%,above:24pt,below:15.6pt,sticky:true)
   show heading: set text(size:12pt,weight:"bold")
   show heading.where(level:2): set text(size:12pt,weight:"bold")
   show heading.where(level:3): set text(size:12pt,weight:"bold",style:"italic")
@@ -100,15 +106,15 @@
       [#metadata((index:i,body:it.body))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
     }
   }
-  let endnotes() = context {
+  let endnotes(include-manual:true) = context {
     let entries = query(<submission-endnote>).map(e => e.value)
-    if entries.len()>0 or available("notes") {
-      pagebreak(weak:true)
+    if entries.len()>0 or (include-manual and available("notes")) {
+      if include-manual {pagebreak(weak:true)}
       heading(numbering:none)[Notes]
       for e in entries {
         block(width:100%,[#metadata(none)#label("submission-endnote-"+str(e.index))#super(str(e.index)) #e.body])
       }
-      if available("notes") {s("notes")}
+      if include-manual and available("notes") {s("notes")}
     }
   }
 
@@ -138,5 +144,14 @@
       if mode=="review-copy"{section("Supplementary material","supplement")}
     }
 
+  }
+  if mode not in ("manuscript","review-copy") {endnotes(include-manual:false)}
+  if mode=="supplement" and (available("supplement")){refs()}
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
   }
 }

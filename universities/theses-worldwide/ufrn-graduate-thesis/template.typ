@@ -86,6 +86,7 @@
     v(1.5fr)
     centre(upper(city))
     centre(field("year"))
+    if license=="none" and present("license-icon") {block(width:100%,above:6pt,below:6pt,[O símbolo da licença é incluído quando uma licença Creative Commons é selecionada. Escolha a licença correspondente.])}
     if license!="none"{v(14pt);licensing()}
   }
   page-next()

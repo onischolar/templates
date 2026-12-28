@@ -1,0 +1,149 @@
+{
+  "id": "rsc-article-with-titles-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "RSC 期刊投稿稿（参考文献含篇名）",
+    "en": "RSC Article Manuscript with Reference Titles"
+  },
+  "description": {
+    "zh": "适用于英国皇家化学会采用带文章篇名的顺序数字引文格式的期刊研究论文与综述，含补充材料和目录图文。",
+    "en": "RSC research and review manuscripts requiring article titles in numbered references, with separate supplementary information and TOC graphic/text."
+  },
+  "reference": {
+    "label": "RSC Author Guidelines: article titles required",
+    "url": "https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/food-and-function"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rsc-article-with-titles-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Export SI separately. Revision TOC graphic 8 × 4 cm; TOC text 1–2 sentences, ≤250 characters.",
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "toc-graphic",
+        "toc-text"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        },
+        "toc-text": {
+          "zh": "目录文字",
+          "en": "TOC text"
+        }
+      },
+      "default": "preview",
+      "setup": true
+    },
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "description": "Select two-column article layout or a single-column review manuscript.",
+      "options": [
+        "article",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "双栏稿",
+          "en": "Two-column article"
+        },
+        "review": {
+          "zh": "单栏审阅稿",
+          "en": "Single-column review"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the manuscript type.",
+      "options": [
+        "Article",
+        "Review",
+        "Perspective"
+      ],
+      "optionLabels": {
+        "Article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        }
+      },
+      "default": "Article",
+      "setup": true
+    },
+    "journal_name": {
+      "type": "string",
+      "label": {
+        "zh": "期刊名",
+        "en": "Journal name"
+      },
+      "description": "Enter the target journal name, e.g. Food & Function.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "notes",
+    "bibliography",
+    "supplementary-information",
+    "toc-graphic",
+    "toc-text"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests",
+      "data-availability"
+    ]
+  }
+}

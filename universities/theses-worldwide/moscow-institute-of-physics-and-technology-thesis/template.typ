@@ -205,13 +205,20 @@
     if not research and has(s("abstract")){
       part([Аннотация],s("abstract"),listed:false)
     }
+    let omitted-section-notice={
+      if named and (has(s("abstract-cover-verso")) or has(s("publications"))){block(width:100%,above:8pt,below:8pt,tr([Оборот титульного листа и публикуемые работы выводятся в режиме автореферата кандидатской или докторской диссертации.],[Cover verso and publications belong to the Candidate/Doctor author abstract.]))}
+      if not research and (has(s("glossary")) or has(s("illustrations"))){block(width:100%,above:8pt,below:8pt,tr([Отдельный словарь и список иллюстраций предусмотрены в исследовательской диссертации; для других работ поместите сведения в текст или приложение.],[Separate glossary and illustration list are provided in the research dissertation format; for other degrees put the material in the text or appendix.]))}
+      if research and has(s("abstract")) {
+        block(width:100%,above:8pt,below:8pt,tr([Автореферат не включён в этот PDF. Выберите «Автореферат» в настройках экспорта для отдельного файла.],[The author abstract is not included in this PDF. Select Author abstract in the export options to create the separate file.]))
+      }
+    }
     context if query(heading.where(outlined:true)).len()>0{
       part(if research{tr([Оглавление],[Contents])}else{[Содержание]},{
         set par(first-line-indent:0pt)
-        outline(title:none,depth:4,indent:12pt)
+        {outline(title:none,depth:4,indent:12pt);omitted-section-notice}
       },listed:false)
       pagebreak(weak:true)
-    }
+    }else{omitted-section-notice}
     if not research and has(s("abbreviations")){part([Обозначения и сокращения],s("abbreviations"))}
     if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),owned-heading:true)}
     s("body")

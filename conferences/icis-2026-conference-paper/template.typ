@@ -10,20 +10,36 @@
   let identity(a, k) = a.at(k, default: "")
   let title-short = meta.at("short_title", default: "")
   let submission = meta.at("submission_type", default: "Completed Research Paper")
-  let anonymous-types = ("Completed Research Paper", "Short Paper", "Teaching Case")
+  let anonymous-types = ("Completed Research Paper", "Short Paper", "Teaching Case", "Full Paper", "Emergent Research Forum Paper")
+  let conference = meta.at("conference",default:"icis-2026")
+  let stage = meta.at("submission_stage",default:"camera-ready")
+  let custom-footer = meta.at("conference_footer",default:"")
+  let footer-text = if custom-footer!="" {text(custom-footer)} else if conference=="custom" {[]} else if conference=="pacis-2027" {
+    [Pacific-Asia Conference on Information Systems, Auckland 2027]
+  } else if conference=="amcis-2026" {
+    [Thirty-second Americas Conference on Information Systems, Reno, 2026]
+  } else {
+    [Forty-Seventh International Conference on Information Systems, Lisbon, Portugal 2026]
+  }
   let lead = 3.4pt
   set document(title: meta.title, author: authors.map(a => a.name))
-  set text(font: latin-serif, size: 10pt, lang: meta.lang_code, top-edge: 0.8em, bottom-edge: 0pt)
+  set text(font: ("Georgia",)+latin-serif, size: 10pt, lang: meta.lang_code, top-edge: 0.8em, bottom-edge: 0pt)
   set par(justify: true, first-line-indent: 0pt, leading: lead, spacing: lead + 6pt)
   set page(paper: "us-letter", margin: 1in, header-ascent: 27pt, footer-descent: 27pt,
     header: if title-short != "" { align(right, text(size: 9pt, style: "italic", title-short)) } else { none },
     footer: context {
       set text(size: 9pt, style: "italic")
       set par(first-line-indent: 0pt)
-      grid(columns: (1fr, auto, 1fr), [], [Forty-Seventh International Conference on Information Systems, Lisbon, Portugal 2026],
+      grid(columns: (1fr, auto, 1fr), [], footer-text,
         align(right, text(weight: "bold", style: "normal", counter(page).display("1"))))
     })
 
+  if stage=="online-abstract" {
+    set page(header:none,footer:none)
+    if slots.at("abstract",default:none) not in (none,[],[ ]) {slots.abstract}
+    if meta.keywords_list.len()>0 {parbreak();[Keywords: #meta.keywords_list.join(", ")]}
+    return
+  }
   {
     set par(justify: false, first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
     align(center, {
@@ -62,7 +78,7 @@
         else { grid(columns: (1fr, 1fr), column-gutter: 12pt, ..pair.map(cell)) })
     }
   }
-  if not blind and ("abstract" in slots or meta.keywords_list.len() > 0) {
+  if stage=="camera-ready" and ("abstract" in slots or meta.keywords_list.len() > 0) {
     if "abstract" in slots {
       block(width: 100%, below: 10pt, above: 10pt, sticky: true, align(center, text(size: 13pt, weight: "bold")[Abstract]))
       pad(x: 0.5in, block(width: 100%, {
@@ -78,6 +94,12 @@
         [#strong[Keywords:] #meta.keywords_list.join(", ")]
       }))
     }
+  }
+
+  if stage=="initial" and (slots.at("abstract",default:none) not in (none,[],[ ]) or meta.keywords_list.len()>0) {
+    block(width:100%,above:6pt,below:6pt,text(style:"italic",if meta.lang_code=="zh" {
+      if meta.at("lang",default:"") in ("zh-TW","zh-HK","zh-Hant") {[初次投稿的摘要與關鍵詞須在 PCS 另填。選擇「線上摘要及關鍵詞」可查看及匯出。]}else{[初次投稿的摘要与关键词须在 PCS 另填。选择「在线摘要及关键词」可查看及导出。]}
+    }else{[The abstract and keywords are submitted in PCS rather than in the initial paper. Choose Online abstract and keywords to view or export them.]}))
   }
 
   set heading(numbering: none)
@@ -115,9 +137,19 @@
     if "acknowledgements" in slots { slots.acknowledgements }
     if "funding" in slots { slots.funding }
   }
-  if slots.bibliography != none and slots.bibliography != [] {
+  if slots.at("bibliography",default:none) not in (none,[]) or slots.at("bib_manual",default:none) not in (none,[]) {
     heading[References]
-    render-bib(slots.bibliography, size: 10pt, leading: lead, entry-spacing: lead, hanging-indent: 18pt)
+    if slots.at("bibliography",default:none) not in (none,[]) {render-bib(slots.bibliography,size:10pt,leading:lead,entry-spacing:lead,hanging-indent:18pt)}
+    else {slots.bib_manual}
   }
-  if "appendix" in slots { heading[Appendix]; slots.appendix }
+  if "appendix" in slots {
+    counter(heading).update(0)
+    let doc=slots.appendix
+    let nodes=doc.at("children",default:(doc,))
+    let has-head=nodes.any(n=>n.func()==heading and n.depth==1)
+    set heading(numbering:(..n)=>numbering("A.1",..n),supplement:[Appendix])
+    show heading.where(level:1):h=>context block(width:100%,above:10pt,below:10pt,sticky:true,strong([Appendix #numbering("A",counter(heading).at(h.location()).first())#if h.body!=[] and h.body!=[Appendix]{[: #h.body]}]))
+    if not has-head {heading(level:1)[Appendix]}
+    doc
+  }
 }

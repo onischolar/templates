@@ -8,14 +8,14 @@
     "en": "Korean Journal of Radiology Submission"
   },
   "description": {
-    "zh": "适用于 Korean Journal of Radiology 英文投稿稿、独立完整题名页。",
-    "en": "For English manuscripts and separate full title pages submitted to Korean Journal of Radiology."
+    "zh": "适用于《韩国放射学杂志》英文投稿。附录通过「投稿文件」中的「补充材料」另存，支持独立题名页和匿名主稿。",
+    "en": "English submissions to Korean Journal of Radiology. Export appendices via Document part → Supplement; includes title page and blinded main options."
   },
   "reference": {
-    "label": "Instructions for Authors, March 2026; official 2022 Full Title Page Word template",
-    "url": "https://www.kjronline.org/index.php?body=instruction"
+    "label": "Publication Instructions for Authors, March 2026",
+    "url": "https://pc.kjronline.org/index.php?body=Instruction"
   },
-  "citationStyle": "elsevier-vancouver",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/korean-journal-of-radiology-submission/citation.csl",
   "requires": "0.18.4",
   "slotOrder": [
     "abstract",
@@ -36,7 +36,8 @@
     "tables",
     "figure-legends",
     "figures",
-    "supplementary"
+    "supplementary",
+    "supplementary-references"
   ],
   "params": {
     "document_part": {
@@ -45,12 +46,13 @@
         "zh": "投稿文件",
         "en": "Document part"
       },
-      "description": "Export the blinded main document and the full title page as separate files.",
+      "description": "Export appendices via Supplement. For independently numbered automatic citations, create a new Supplement manuscript.",
       "setup": true,
       "default": "Blinded main document",
       "options": [
         "Blinded main document",
-        "Full title page"
+        "Full title page",
+        "Supplement"
       ],
       "optionLabels": {
         "Blinded main document": {
@@ -60,6 +62,10 @@
         "Full title page": {
           "zh": "完整题名页",
           "en": "Full title page"
+        },
+        "Supplement": {
+          "zh": "独立补充材料（含附录）",
+          "en": "Separate supplement (appendices)"
         }
       }
     },
@@ -197,7 +203,7 @@
         "zh": "摘要词数",
         "en": "Abstract word count"
       },
-      "description": "Enter the actual abstract word count."
+      "description": "Enter the abstract word count."
     },
     "main_word_count": {
       "type": "string",
@@ -205,7 +211,49 @@
         "zh": "正文词数",
         "en": "Main-text word count"
       },
-      "description": "Enter the actual main-text word count, excluding abstract, references, tables and legends."
+      "description": "Enter the main-text word count, excluding abstract, references, tables and legends."
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "提交阶段",
+        "en": "Submission stage"
+      },
+      "description": "Initial: image follows its legend. Revised: legends only; upload the images separately.",
+      "setup": true,
+      "default": "Initial",
+      "options": [
+        "Initial",
+        "Revised"
+      ],
+      "optionLabels": {
+        "Initial": {
+          "zh": "初投",
+          "en": "Initial"
+        },
+        "Revised": {
+          "zh": "修回",
+          "en": "Revised"
+        }
+      }
     }
+  },
+  "review": {
+    "privateFields": [
+      "running_head",
+      "correspondence_degree",
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "equal-contribution",
+      "orcid-ids",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "data-availability"
+    ]
   }
 }

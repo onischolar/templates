@@ -1,0 +1,225 @@
+{
+  "id": "st-johns-university-new-york-graduate-thesis",
+  "name": {
+    "zh": "圣约翰大学（纽约）硕博学位论文",
+    "en": "St. John’s University (New York) Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于纽约圣约翰大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at St. John’s University in New York. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Electronic Dissertation and Theses Format Requirements",
+    "url": "https://www.stjohns.edu/sites/default/files/2024-10/SJU_ETD_FormatRequirements_For_review_rev_09_27_2024.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Department or school name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the optional copyright notice.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Name of the bibliography section for your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official school or college name.",
+      "setup": true,
+      "default": ""
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Date approved"
+      },
+      "description": "Date the mentor approved the final content.",
+      "setup": false,
+      "default": ""
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font"
+      },
+      "description": "Arial is preferred; Times New Roman if required.",
+      "setup": true,
+      "default": "arial",
+      "options": [
+        "arial",
+        "times"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        }
+      }
+    },
+    "heading_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbers"
+      },
+      "description": "Choose chapter and subsection numbering.",
+      "setup": false,
+      "default": "plain",
+      "options": [
+        "plain",
+        "numbered"
+      ],
+      "optionLabels": {
+        "plain": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        }
+      }
+    },
+    "bachelor_degree": {
+      "type": "string",
+      "label": {
+        "zh": "本科学位",
+        "en": "Baccalaureate degree"
+      },
+      "description": "Degree, university, city and major.",
+      "setup": false,
+      "default": ""
+    },
+    "bachelor_date": {
+      "type": "string",
+      "label": {
+        "zh": "本科毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Month and year of undergraduate graduation.",
+      "setup": false,
+      "default": ""
+    },
+    "other_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位证书",
+        "en": "Other degrees"
+      },
+      "description": "Degree or certificate, university, city and major.",
+      "setup": false,
+      "default": ""
+    },
+    "other_dates": {
+      "type": "string",
+      "label": {
+        "zh": "其他毕业日期",
+        "en": "Other dates"
+      },
+      "description": "Graduation month and year for each degree.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "body",
+    "appendix",
+    "bibliography",
+    "vita"
+  ]
+}

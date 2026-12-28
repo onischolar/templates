@@ -1,0 +1,133 @@
+{
+  "id": "world-economy-wiley-submission",
+  "name": {
+    "zh": "世界经济（Wiley）投稿稿",
+    "en": "The World Economy Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Wiley《The World Economy》研究论文投稿、题名页及单独提交的补充材料。",
+    "en": "For The World Economy research submissions, title pages and separate supporting material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "The World Economy Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14679701/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "figures"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete named manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "figures": {
+          "zh": "独立图表",
+          "en": "Figures and tables"
+        }
+      },
+      "setup": true,
+      "description": "Initial named manuscript; title page and supporting material can be exported separately. Use Figures and tables for separate display files."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "double",
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Running title of fewer than 40 characters."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "supplement",
+    "present-addresses",
+    "permissions",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "present-addresses",
+      "permissions"
+    ]
+  },
+  "requires": "0.19.0"
+}

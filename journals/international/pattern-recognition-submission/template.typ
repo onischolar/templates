@@ -1,6 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots={
+    let out=slots
+    for (k,safe) in (("competing-interests","competing-interests-blind"), ("data-availability","data-availability-blind"),) {
+      let v=slots.at(safe,default:none)
+      if meta.is_blind {out.insert(k,v)}
+      else if slots.at(k,default:none) in (none,[],[ ]) and v not in (none,[],[ ]) {out.insert(k,v)}
+    }
+    out
+  }
   show: oni-academic-defaults
   let s(k) = slots.at(k, default: [])
   let g(k, d: "") = meta.at(k, default: d)
@@ -73,11 +82,16 @@
     if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
     if has(g("word_count")){block(width:100%,text(size:10pt,[Word count: #g("word_count")]))}
     s("body")
-    if not meta.is_blind {sec("acknowledgements",[Acknowledgements]);sec("funding",[Funding]);sec("author-contributions",[CRediT authorship contribution statement])}
+    if not meta.is_blind {sec("funding",[Funding]);sec("author-contributions",[CRediT authorship contribution statement])}
     sec("competing-interests",[Declaration of competing interest])
     sec("data-availability",[Data availability])
     sec("ai-declaration",[Declaration of generative AI and AI-assisted technologies])
-    if has(s("appendix")) {
+    if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
+    if has(s("appendix")) { context {
+      let saved-headings = counter(heading).get()
+      let saved-images = counter(figure.where(kind: image)).get().first()
+      let saved-tables = counter(figure.where(kind: table)).get().first()
+      let saved-equations = counter(math.equation).get().first()
       let ap=s("appendix")
       let pieces=if ap.has("children"){ap.children}else{(ap,)}
       let starts=range(pieces.len()).filter(i=>pieces.at(i).func()==heading and pieces.at(i).at("depth",default:1)==1)
@@ -91,17 +105,38 @@
         counter(math.equation).update(0)
         {
           set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
-          show heading.where(level:1): h=>block(width:100%,above:pitch,below:pitch - 10pt,sticky:true,strong([Appendix #letter. #h.body]))
+          show heading.where(level:1): h=>block(width:100%,above:pitch,below:pitch - 10pt,sticky:true,strong([Appendix #letter. #if h.body!=[Appendix]{h.body}]))
           show figure.where(kind:table): set figure(numbering:n=>numbering("A.1",i+1,n))
           show figure.where(kind:image): set figure(numbering:n=>numbering("A.1",i+1,n))
           set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
-          if starts.len()==0{heading(level:1,[])}
+          if starts.len()==0{heading(level:1,[Appendix])}
           pieces.slice(start,stop).join()
         }
       }
-    }
+      counter(figure.where(kind: image)).update(saved-images)
+      counter(figure.where(kind: table)).update(saved-tables)
+      counter(math.equation).update(saved-equations)
+      counter(heading).update(saved-headings)
+    } }
     bib([References],10pt,pitch - 10pt)
     if not meta.is_blind {sec("author-biographies",[Author biographies])}
+  }
+  if part == "main" {
+    if has(s("highlights")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: Not included in this submission — export Document output → Highlights.]))
+    }
+    if has(s("graphical-abstract")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Graphical abstract: Not included in this submission — export Document output → Graphical abstract.]))
+    }
+    if has(s("supplementary")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: Not included in this submission — export Document output → Supplementary material.]))
+    }
+    if has(s("figure-legends")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Separate figure captions: Not included in this submission — export Document output → Separate figure captions.]))
+    }
+    if has(s("figures")) {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Separate figures: Not included in this submission — export Document output → Separate figures.]))
+    }
   }
   if part=="highlights" or (part=="preview" and has(s("highlights"))) {
     if part=="preview"{pagebreak(weak:true)}
@@ -114,6 +149,7 @@
   if part=="supplement" or (part=="preview" and has(s("supplementary"))) {
     if part=="preview"{pagebreak(weak:true)}
     sec("supplementary",[Supplementary material])
+    if part=="supplement" and has(s("supplementary")) {bib([References],10pt,pitch - 10pt)}
   }
   if part=="figure-captions" or (part=="preview" and has(s("figure-legends"))) {
     if part=="preview" {pagebreak(weak:true)}

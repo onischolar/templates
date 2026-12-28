@@ -12,11 +12,11 @@
     "en": "For Applied Energy, Automation in Construction, Engineering Structures, Reliability Engineering & System Safety, International Journal of Mechanical Sciences, Fuel, Energy Conversion and Management and International Journal of Hydrogen Energy, with separate attachments and review-spacing options."
   },
   "reference": {
-    "label": "Elsevier Applied Energy Guide for Authors, updated 9 Dec 2026; Automation in Construction current official Guide for Authors (continuous line/page numbers; Vancouver examples); Engineering Structures current guide (12 pt, double spaced), Reliability Engineering & System Safety current guide (Vancouver); International Journal of Mechanical Sciences and Fuel current Guide for Authors (double spacing, Vancouver reference examples); Dec 2026 Energy Conversion and Management and International Journal of Hydrogen Energy Guide for Authors (Vancouver)",
+    "label": "Elsevier Applied Energy Guide for Authors, updated 9 Dec 2026",
     "url": "https://www.sciencedirect.com/science/journal/03062619/publish/guide-for-authors"
   },
-  "citationStyle": "applied-energy",
-  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/applied-energy-submission/citation-locator.csl",
+  "requires": "0.19.0",
   "params": {
     "document_part": {
       "type": "string",
@@ -24,13 +24,18 @@
         "zh": "输出文件",
         "en": "Document output"
       },
-      "description": "Main manuscript, complete proof or a separate upload.",
+      "description": "Choose the main or separate file. Novelty statement: scope, significance, novelty; author biography: up to 100 words per author for JMP.",
       "options": [
         "preview",
         "main",
         "highlights",
         "graphical-abstract",
-        "supplement"
+        "supplement",
+        "novelty-statement",
+        "biographies",
+        "figures",
+        "tables",
+        "captions"
       ],
       "optionLabels": {
         "preview": {
@@ -52,6 +57,26 @@
         "supplement": {
           "zh": "独立补充材料",
           "en": "Supplementary material"
+        },
+        "novelty-statement": {
+          "zh": "独立创新说明",
+          "en": "Novelty statement"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Author biographies"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
         }
       },
       "default": "preview",
@@ -63,7 +88,7 @@
         "zh": "通信信息",
         "en": "Corresponding author"
       },
-      "description": "Name, full postal address and email; enter one author for Reliability Engineering & System Safety."
+      "description": "Name, postal address, email and phone where required; use one corresponding author for JMS and RESS."
     },
     "word_count": {
       "type": "string",
@@ -71,7 +96,7 @@
         "zh": "字数",
         "en": "Word count"
       },
-      "description": "Fuel: preferably ≤20 double-spaced pages. IJHE research: ≤8,000 words and 12 figures/tables."
+      "description": "RESS ≤13,000 words; Fuel preferably ≤20 double-spaced pages; IJHE research ≤8,000 words and 12 figures/tables."
     },
     "line_numbers": {
       "type": "boolean",
@@ -89,9 +114,52 @@
         "zh": "双倍行距",
         "en": "Double line spacing"
       },
-      "description": "Enable for Engineering Structures, International Journal of Mechanical Sciences or Fuel.",
+      "description": "Enable for IJMS, Fuel and Taiwan Institute of Chemical Engineers; Engineering Structures uses full 12 pt double mode.",
       "default": false,
       "setup": true
+    },
+    "corresponding_mark": {
+      "type": "boolean",
+      "label": {
+        "zh": "通讯作者星号",
+        "en": "Corresponding author asterisk"
+      },
+      "description": "Enable for Journal of the Taiwan Institute of Chemical Engineers.",
+      "default": false
+    },
+    "table_caption_position": {
+      "type": "string",
+      "label": {
+        "zh": "表题位置",
+        "en": "Table caption position"
+      },
+      "description": "Choose Below table for International Journal of Hydrogen Energy initial submissions; otherwise use Above table.",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "表格上方",
+          "en": "Above table"
+        },
+        "bottom": {
+          "zh": "表格下方",
+          "en": "Below table"
+        }
+      },
+      "default": "top",
+      "setup": true
+    },
+    "full_review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "全文12pt双倍",
+        "en": "12 pt double throughout"
+      },
+      "default": false,
+      "setup": true,
+      "description": "Engineering Structures: 12 pt double throughout, single column, regular ≤30 / review ≤40 pages, excluding references."
     }
   },
   "slotOrder": [
@@ -102,13 +170,19 @@
     "author-contributions",
     "competing-interests",
     "data-availability",
+    "data-availability-blind",
     "ai-declaration",
     "appendix",
     "bibliography",
     "highlights",
     "graphical-abstract",
     "supplementary",
-    "contact-details"
+    "contact-details",
+    "novelty-statement",
+    "author-biographies",
+    "tables",
+    "figures",
+    "figure-legends"
   ],
   "review": {
     "privateFields": [
@@ -129,7 +203,8 @@
       "funding",
       "contact-details",
       "author-note",
-      "competing-interests"
+      "competing-interests",
+      "data-availability"
     ]
   }
 }

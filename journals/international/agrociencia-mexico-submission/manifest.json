@@ -1,0 +1,116 @@
+{
+  "id": "agrociencia-mexico-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Agrociencia (Colegio de Postgraduados, México) – Research Article",
+    "zh": "《农业科学》（墨西哥）研究论文投稿"
+  },
+  "description": {
+    "en": "Research manuscript for Agrociencia (Colegio de Postgraduados, México) in Spanish or English, with the journal’s specified reference format and author information.",
+    "zh": "适用于《农业科学》（墨西哥）西班牙语或英语研究论文投稿，含该刊规定的参考文献格式与作者信息。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/agrociencia-mexico-submission/citation.csl",
+  "reference": {
+    "label": "Agrociencia (Colegio de Postgraduados, México) – Guía de autores 2026",
+    "url": "https://agrociencia-colpos.org/index.php/agrociencia/issue/view/194"
+  },
+  "params": {
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Numeración de líneas",
+        "zh": "行号"
+      },
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "标题页"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "文章类型"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "note",
+        "essay"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "note": {
+          "en": "Scientific note",
+          "zh": "科研简报"
+        },
+        "essay": {
+          "en": "Essay",
+          "zh": "论述"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "cover-letter",
+    "author-contacts"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "cover-letter",
+      "author-contacts"
+    ]
+  }
+}

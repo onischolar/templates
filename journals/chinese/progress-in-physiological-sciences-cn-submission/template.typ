@@ -12,7 +12,7 @@
   let p(k)=meta.at(k,default:"")
   let has(x)=x not in (none,[],[ ],"",())
   let scale=if p("line_spacing")=="2"{2}else{1.5}
-  let pitch=12pt*scale
+  let pitch=13.8pt*scale
   let authors=if meta.is_blind{()}else{meta.authors}
   let all-units=authors.map(a=>a.affiliation_list).flatten()
   let units=all-units.map(u=>u.name).filter(has).dedup()
@@ -44,7 +44,7 @@
   let row(c,size:12pt,font:zh-serif,bold:false,a:left,sticky:false)=if has(c){
     block(width:100%,sticky:sticky,above:pitch - 12pt,below:pitch - 12pt,{
       set text(font:font,size:size,weight:if bold{"bold"}else{"regular"})
-      set par(first-line-indent:0pt,leading:size*(scale - 1),spacing:size*(scale - 1),justify:false)
+      set par(first-line-indent:0pt,leading:size*(1.15*scale - 1),spacing:size*(1.15*scale - 1),justify:false)
       align(a,c)
     })
   }
@@ -107,5 +107,33 @@
       render-bib(oni-bib-default(mode:"hanging",entries:bare),size:12pt,leading:pitch - 12pt,hanging-indent:1em)
     }
   }
-  if has(s("appendix")){s("appendix")}
+  if has(s("appendix")){
+    let app-label = [附录]
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+  }
 }

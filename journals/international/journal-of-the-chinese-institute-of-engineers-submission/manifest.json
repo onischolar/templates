@@ -1,0 +1,69 @@
+{
+  "id": "journal-of-the-chinese-institute-of-engineers-submission",
+  "name": {
+    "zh": "中华工程师学会学报投稿论文",
+    "en": "Journal of the Chinese Institute of Engineers Submission"
+  },
+  "description": {
+    "zh": "适用于中华工程师学会学报的英文研究论文投稿。",
+    "en": "For research manuscript submissions to Journal of the Chinese Institute of Engineers."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Journal of the Chinese Institute of Engineers Author Guidelines",
+    "url": "https://jcie.ntust.edu.tw/p/406-1077-82018,r1652.php?Lang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-chinese-institute-of-engineers-submission/citation.csl",
+  "requires": "0.18.4",
+  "params": {
+    "subject_index": {
+      "type": "string",
+      "label": {
+        "zh": "主题索引",
+        "en": "Subject index"
+      },
+      "description": "Subject index, e.g. Structural Engineering."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "options": [
+        "full",
+        "short"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整论文",
+          "en": "Full Paper"
+        },
+        "short": {
+          "zh": "短文",
+          "en": "Short Paper"
+        }
+      },
+      "default": "full",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "nomenclature",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

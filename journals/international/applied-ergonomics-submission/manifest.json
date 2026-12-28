@@ -1,0 +1,113 @@
+{
+  "id": "applied-ergonomics-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《应用工效学》投稿稿",
+    "en": "Applied Ergonomics Manuscript"
+  },
+  "description": {
+    "zh": "适用于《应用工效学》（Applied Ergonomics）研究论文及投稿相关文件。",
+    "en": "Research manuscripts and accompanying submission files for Applied Ergonomics."
+  },
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "Applied Ergonomics Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/applied-ergonomics/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the main manuscript or the appropriate separate file.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "figures",
+        "highlights",
+        "graphical-abstract",
+        "conflicts"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "具名完整核对稿",
+          "en": "Complete named review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "highlights": {
+          "zh": "独立研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "conflicts": {
+          "zh": "利益冲突声明",
+          "en": "Competing interests statement"
+        }
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Enter the article type, e.g. Research article."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "ethics",
+    "ai-declaration",
+    "data-availability",
+    "highlights",
+    "graphical-abstract",
+    "contact-details"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "contact-details",
+      "ethics"
+    ]
+  }
+}

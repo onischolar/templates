@@ -2,6 +2,12 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
@@ -65,6 +71,10 @@
   show footnote.entry: set par.line(numbering:none)
   if mode == "supplement" {
     part("appendix","Supplementary material")
+    if has("appendix") and has("bibliography") {
+      heading(numbering: none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16pt)
+    }
   } else {
   if not is-main or not false {
     {
@@ -123,16 +133,28 @@
   part("discussion","Discussion")
   part("conclusions","Conclusions")
   part("abbreviations","Abbreviations")
-  let decls = (("ethics", "Ethics approval and consent to participate"), ("consent-publication", "Consent for publication"), ("data-availability", "Availability of data and materials"), ("competing-interests", "Competing interests"), ("funding", "Funding"), ("author-contributions", "Author contributions"), ("acknowledgements", "Acknowledgments"), ("authors-information", "Authors’ information"),)
-  if decls.any(x=>has(x.first())) {
-    heading(numbering:none)[Declarations]
-    for (k,title) in decls {
-      if (k not in ("author-contributions","funding","competing-interests","acknowledgements") or named) and has(k) {
-        heading(level:2,numbering:none,title)
-        slot(k)
-        parbreak()
-      }
-    }
+  let decls = (
+    ("ethics", "Ethics approval and consent to participate", false),
+    ("consent-publication", "Consent for publication", false),
+    ("data-availability", "Availability of data and materials", false),
+    ("competing-interests", "Competing interests", true),
+    ("funding", "Funding", true),
+    ("author-contributions", "Authors’ contributions", true),
+    ("acknowledgements", "Acknowledgements", true),
+    ("authors-information", "Authors’ information", true),
+  )
+  let na = str(get("not_applicable_declarations",default:"")).split(regex("\\s*;\\s*"))
+  let available-decls = decls.filter(item=>{
+    let (k,title,private)=item
+    let statement = if named { k } else { "anonymous-" + k }
+    (not private or named) and (has(statement) or k in na or title in na)
+  })
+  if available-decls.len()>0 {heading(numbering:none)[Declarations]}
+  for (k,title,private) in available-decls {
+    heading(level:2,numbering:none,title)
+    let statement = if named { k } else { "anonymous-" + k }
+    if has(statement) {slot(statement)} else if k in na or title in na {[Not applicable]}
+    parbreak()
   }
   if has("bibliography") {
 
@@ -142,7 +164,11 @@
   part("figure-legends","Figure legends")
   part("tables","Tables")
   part("figures","Figures")
-  if not is-main { part("appendix","Supplementary material") }
+  if not is-main { part("appendix","Supplementary material") } else if mode == "manuscript" {
+    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
+    }
+  }
   }
   }
 }

@@ -173,4 +173,14 @@
       id-table(s("pending-grants"))
     }
   }
+  if (b1 and not blind) and ("current-grants","pending-grants",).any(key=>slots.at(key,default:none) not in (none, "", [], [ ], ())) {
+    let language=meta.at("lang",default:"en")
+    let code=meta.at("lang_code",default:"en")
+    let notice=if language in ("zh-TW","zh-HK","zh-Hant") { "當前和待批基金資訊在B2中。請選擇“B2 實施與基金資訊”檢視。" }
+      else if code=="zh" { "当前和待批基金信息在B2中。请选择“B2 实施与基金信息”查看。" }
+      else if code=="ja" { "The Funding ID tables are part of Part B2. Select “Part B2 (implementation and funding ID)” to include them." }
+      else if code=="de" { "The Funding ID tables are part of Part B2. Select “Part B2 (implementation and funding ID)” to include them." }
+      else { "The Funding ID tables are part of Part B2. Select “Part B2 (implementation and funding ID)” to include them." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

@@ -150,4 +150,56 @@
     narrative
     if bib { pagebreak(weak: true); references }
   }
+  let oni-omission-notice(key, en, zh, hant, fr) = {
+    if slots.at(key, default: none) not in (none, "", [], [ ], ()) {
+      let code = meta.at("lang_code", default: "en")
+      let lang = meta.at("lang", default: "en")
+      let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { hant }
+        else if code == "zh" { zh }
+        else if code == "fr" { fr }
+        else { en }
+      block(width: 100%, above: 5pt, inset: 5pt, stroke: 0.5pt, breakable: true, text(weight: "bold", notice))
+    }
+  }
+  if selected == "narrative" {
+    oni-omission-notice("abstract", "Abstract not included in this export — choose Combined draft to review it before submission.", "此导出件不包含摘要，提交前请切换至合并草稿查看并按申请规定处理。", "此導出件不包含摘要，提交前請切換至合並草稿查看並按申請規定处理。", "Résumé ne figure pas dans cet export — choisissez Combined draft pour le vérifier avant soumission.")
+  }
+  if meta.at("attachment", default: "draft") in ("summary", "narrative",) and (slots.at("bibliography", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) or slots.at("bib_entries", default: ()).len() > 0) {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "文獻表不列在此匯出稿中。請在匯出選項中選擇「參考文獻」產生。" }
+      else if code == "zh" { "文献表不列在此导出件中。请在导出选项中选择“参考文献”生成。" }
+      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « Bibliography & References Cited » dans les options d’export." }
+      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「Bibliography & References Cited」を選択してください。" }
+      else { "The reference list belongs in a separate export. Select “Bibliography & References Cited” in the export options to create it." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (program!="fas" or grant!="workshop") and ("workshop-justification","previous-meetings","organising-committee","workshop-agenda","workshop-announcement",).any(k=>slots.at(k,default:none) not in (none, "", [], [ ], ())) {
+    let lang=meta.at("lang",default:"en")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant") { "研討會欄目屬於基礎與應用科學（FAS）的研討會專案，請切換這兩個選項後匯出研究計劃。" }
+      else if meta.at("lang_code",default:"en")=="zh" { "研讨会栏目属于基础与应用科学（FAS）的研讨会项目，请切换这两个选项后导出研究计划。" }
+      else { "The workshop fields apply to FAS / Workshop. Choose those options in the application and export the Project Narrative." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (program!="fas" or grant!="sabbatical") and ("sabbatical-interests","sabbatical-project","sabbatical-capabilities","sabbatical-future",).any(k=>slots.at(k,default:none) not in (none, "", [], [ ], ())) {
+    let lang=meta.at("lang",default:"en")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant") { "學術休假欄目屬於FAS學術休假專案，請切換對應選項後匯出研究計劃。" }
+      else if meta.at("lang_code",default:"en")=="zh" { "学术休假栏目属于FAS学术休假项目，请切换对应选项后导出研究计划。" }
+      else { "Sabbatical fields apply to FAS / Sabbatical. Choose those options and export the Project Narrative." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (program!="fas" or grant!="equipment") and ("equipment-need",).any(k=>slots.at(k,default:none) not in (none, "", [], [ ], ())) {
+    let lang=meta.at("lang",default:"en")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant") { "裝置需求欄目屬於FAS裝置專案，請切換對應選項後匯出研究計劃。" }
+      else if meta.at("lang_code",default:"en")=="zh" { "设备需求栏目属于FAS设备项目，请切换对应选项后导出研究计划。" }
+      else { "Equipment need applies to FAS / Equipment. Choose those options and export the Project Narrative." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(notice))
+  }
+  if (program!="fas" or grant!="seed") and ("seed-competitiveness",).any(k=>slots.at(k,default:none) not in (none, "", [], [ ], ())) {
+    let lang=meta.at("lang",default:"en")
+    let notice=if lang in ("zh-TW","zh-HK","zh-Hant") { "未來AFRI競爭力欄目屬於FAS種子專案，請切換對應選項後匯出研究計劃。" }
+      else if meta.at("lang_code",default:"en")=="zh" { "未来AFRI竞争力栏目属于FAS种子项目，请切换对应选项后导出研究计划。" }
+      else { "Future AFRI competitiveness applies to FAS / Seed. Choose those options and export the Project Narrative." }
+    block(width:100%,above:5pt,inset:5pt,stroke:.5pt,text(notice))
+  }
 }

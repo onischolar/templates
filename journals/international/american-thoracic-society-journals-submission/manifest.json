@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "american-journal-of-respiratory-and-critical-care-medicine",
   "reference": {
-    "label": "American Journal of Respiratory and Critical Care Medicine – official author instructions (accessed 2026-12-27)",
+    "label": "American Journal of Respiratory and Critical Care Medicine – official author instructions",
     "url": "https://academic.oup.com/ajrccm/pages/author-guidelines"
   },
   "params": {
@@ -66,6 +66,35 @@
       "description": "Optional continuous manuscript line numbers, strongly recommended.",
       "default": true,
       "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "figures-file"
+      ],
+      "default": "review-copy",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "Choose a manuscript or separate files. Separate figures automatically collects all manuscript images.",
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -87,7 +116,9 @@
     "body",
     "discussion",
     "ethics",
+    "ethics-blind",
     "data-availability",
+    "data-availability-blind",
     "bibliography",
     "tables",
     "figure-legends",
@@ -98,6 +129,13 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "ethics",
+      "author-contributions",
+      "competing-interests",
+      "funding"
     ]
   },
   "requires": "0.18.4"

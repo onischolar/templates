@@ -3,6 +3,18 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  let alt-plain(c)=if c==none {""} else if c.has("text") {c.text} else if c.func() in ([ ].func(),linebreak,parbreak) {" "} else if c.has("children") {c.children.map(alt-plain).join("")} else if c.has("body") {alt-plain(c.body)} else {""}
+  let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=alt-plain(title)).dedup()
+  let alt-line(body,title)=block(width:100%,above:4pt,align(left,[*Alt text:* #let values=meaningful-alt(body,title); #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
+  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+    p.body
+    p.captions
+    alt-line(p.body,p.title)
+    if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+    p.footnotes
+  }
+  show: oni-figures.with(layout:alt-layout)
   let get(k, default: none) = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
@@ -10,7 +22,7 @@
   let mode = get("document_mode", default: "review-copy")
   let is-title = mode == "title-page"
   let is-main = mode == "manuscript"
-  let named = not meta.is_blind and not is-main
+  let named = not meta.is_blind and mode not in ("supplement","figures-file","tables-file")
 
   let authors = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en",default:"") != "" { u.name_en } else { u.at("name",default:"") }
@@ -64,8 +76,12 @@
   } else if mode == "supplement" {
     if meta.title != "" { block(below:12pt,text(size:14pt,weight:"bold",meta.title)) }
     part("appendix","Supplementary material")
+    if has("appendix") and has("bibliography") {
+      heading(numbering:none)[References]
+      render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
+    }
   } else {
-  if not is-main or not true {
+  if not is-main or named {
     {
       set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
       if meta.title != "" { block(below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold",meta.title)) }
@@ -104,7 +120,7 @@
     if meta.title!="" { block(below:12pt, text(size:14pt,weight:"bold",meta.title)) }
   }
   if not is-title {
-  if (meta.title!="" or authors.len()>0) and (has-abstract or has-body) and not (is-main and true) { pagebreak(weak:true) }
+  if (meta.title!="" or authors.len()>0) and (has-abstract or has-body) and not (is-main and not named) { pagebreak(weak:true) }
   if has-abstract {
     {
       set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
@@ -123,7 +139,7 @@
   part("results","Results")
   if has("body") { slot("body"); parbreak() }
   part("discussion","Discussion")
-  part("ethics","Ethics approval and consent to participate")
+  part(if not meta.is_blind {"ethics"} else {"anonymous-ethics"},"Ethics approval and consent to participate")
   if has("bibliography") {
     pagebreak(weak:true)
 

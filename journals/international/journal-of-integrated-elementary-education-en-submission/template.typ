@@ -1,6 +1,13 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let meta = {
+    let out = meta
+    if meta.is_blind {
+      for (key, safe) in (("conflicts","anonymous_conflicts"), ("data_availability","anonymous_data_availability"),) { out.insert(key, meta.at(safe, default: "")) }
+    }
+    out
+  }
   show: oni-academic-defaults
   let g(key) = meta.at(key, default: "")
   let s(key) = slots.at(key, default: none)

@@ -15,7 +15,11 @@
   let style=get("heading_style",d:"apa")
   let apa=style=="apa"
   let runlevels=if apa{(5,6)}else if style in ("ama","asa"){(4,)}else{()}
-  let full=has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+    or has(at("abbreviations"))
+    or (not meta.is_blind and (has(at("dedication")) or has(at("acknowledgements"))))
+  )
   let grad=get("graduation")
   let pyramid(title)=context{
     let words=str(title).split(" ")

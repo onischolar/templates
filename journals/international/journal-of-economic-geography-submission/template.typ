@@ -1,13 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let alt-required(values,title)={
+    let cap=number-text(title)
+    let missing(x)=x==none or x=="" or x==cap
+    let a=values.filter(x=>not missing(x)).dedup()
+    if a.len()>0{block(width:100%,above:3pt,below:3pt,[#strong[Alt text:] #a.join("; ")])}
+    if values.len()==0 or values.any(missing){block(width:100%,above:3pt,below:3pt,[#strong[Alt text:] Add a description of this image for accessibility.])}
+  }
+
   show: oni-academic-defaults
   let g(k,d:"") = meta.at(k,default:d)
   let s(k) = slots.at(k,default:none)
   let has(x) = x not in (none, [], [ ], "")
   let available(k) = has(s(k))
   let mode = g("document_part",d:"manuscript")
-  let named = not meta.is_blind and mode in ("title","review-copy","cover","biography")
+  let named = not meta.is_blind and mode in ("title","review-copy","cover","biography", "manuscript")
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
   let affiliations(a) = a.at("affiliation_list",default:()).map(u => if has(u.at("name_en",default:"")) {u.name_en} else { u.at("name",default:"") }).filter(has).dedup()
@@ -97,7 +105,7 @@
   }
   let alt-list(c) = {
     if c==none {return ()}
-    if c.func()==image { return if has(c.at("alt",default:none)) {(c.alt,)}else{()} }
+    if c.func()==image { return (c.at("alt",default:none),) }
     let result=()
     if "children" in c.fields() { for child in c.children {result += alt-list(child)} }
     if "body" in c.fields() { result += alt-list(c.body) }
@@ -120,9 +128,7 @@
           block(width:100%,above:0pt,below:8pt,sticky:k==table,strong([#item.supplement #item.lab]))
           block(width:100%,below:8pt,sticky:k==table,item.title)
         }
-        if item.kind==image and true and item.alt.len()>0 {
-          block(width:100%,below:8pt,[#strong[Alt text:] #item.alt.join("; ")])
-        }
+        if item.kind==image {alt-required(item.alt,item.title)}
       }
       if k==table {caption()}
       item.body
@@ -135,7 +141,7 @@
   let appendix() = {if available("appendix"){pagebreak(weak:true);flow(s("appendix"),levels:())}}
 
   if mode=="title" {first-title();if named{ident();private()}}
-  else if mode=="supplement" {suppl();appendix()}
+  else if mode=="supplement" {suppl();appendix();if available("supplement") or available("appendix"){refs()}}
 
   else {
     first-title()
@@ -154,5 +160,12 @@
     deferred(image)
     if mode=="review-copy" {section("Supplementary material","supplement")}
 
+  }
+
+  // Non-empty sections left out of a submission variant must remain findable.
+  let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
+  let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
+  if meta.at("document_part",default:"manuscript")=="manuscript" {
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
   }
 }

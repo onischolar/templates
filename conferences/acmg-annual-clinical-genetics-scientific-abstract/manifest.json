@@ -1,0 +1,67 @@
+{
+  "id": "acmg-annual-clinical-genetics-scientific-abstract",
+  "name": {
+    "zh": "美国医学遗传学与基因组学学会 ACMG 年会科研摘要",
+    "en": "American College of Medical Genetics and Genomics (ACMG) Annual Clinical Genetics Meeting Scientific Abstract"
+  },
+  "description": {
+    "zh": "适用于 ACMG 年会科研摘要。题名≤20词，正文300—600词，四栏结构；投稿不含加粗、下划线、图表或参考文献。完整草稿保留图表。",
+    "en": "Scientific abstract for the ACMG Annual Clinical Genetics Meeting. Title ≤20 words, body 300–600 words, four sections. No bold, underline, graphics or literature references in submission; complete-draft mode retains figures and tables."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ACMG Annual Clinical Genetics Meeting Scientific Abstract Submission",
+    "url": "https://www.acmgmeeting.net/scientific-abstract-submission"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "bibliography",
+    "tables",
+    "figures",
+    "conflict-of-interest",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete-draft"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿摘要（无图表）",
+          "en": "Submission proof (no graphics)"
+        },
+        "complete-draft": {
+          "zh": "完整草稿（含图表）",
+          "en": "Complete draft (with graphics)"
+        }
+      },
+      "description": "Submission proof flags prohibited figures/tables; complete draft includes them for review.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "funding",
+      "conflict-of-interest",
+      "ai-disclosure"
+    ]
+  }
+}

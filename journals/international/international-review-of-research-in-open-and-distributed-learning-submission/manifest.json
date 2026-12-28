@@ -1,0 +1,98 @@
+{
+  "id": "international-review-of-research-in-open-and-distributed-learning-submission",
+  "name": {
+    "zh": "《开放与远程学习研究国际评论》投稿稿",
+    "en": "The International Review of Research in Open and Distributed Learning Manuscript"
+  },
+  "description": {
+    "zh": "适用于《开放与远程学习研究国际评论》按APA第7版要求制作的匿名及具名核对稿。",
+    "en": "For IRRODL research articles and reviews in its APA 7 submission format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-review-of-research-in-open-and-distributed-learning-submission/style.csl",
+  "reference": {
+    "label": "The International Review of Research in Open and Distributed Learning Author Guidelines",
+    "url": "https://www.irrodl.org/index.php/irrodl/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select review manuscript or named review copy. Mask identifying self-cita. Use the software anonymous review switch for anonymous submission",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "review-copy": {
+          "zh": "具名核对稿",
+          "en": "Named review copy"
+        }
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Total words including abstract, references, tables, figures and appendices, e.g. 5620.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Short running title in uppercase, e.g. ONLINE LEARNING.",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Article category if needed, e.g. Literature Review."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "endnotes",
+    "figures",
+    "tables",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "ethics",
+    "conflicts"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics",
+      "conflicts"
+    ]
+  }
+}

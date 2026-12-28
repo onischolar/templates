@@ -39,7 +39,8 @@
   let front-slot(k,title,outlined:true) = if has(at(k)) {front-heading(title,at(k),outlined:outlined)}
   let cover-title = meta.title
   let folio(n) = context align.with(center)(counter(page).display(n))
-  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()})
+  set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()},keywords:keys)
+  let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
   show: oni-academic-defaults.with(continued: (p,last) => if p>0 {
     context {
       let f=query(figure.where(kind:table).before(here())).last(default:none)
@@ -79,6 +80,7 @@
       front-heading([ABSTRACT],{
         center-lines((name,meta.title,if has(get("advisor")) {[(Major Professor: #get("advisor"))]} else {[]}),leading:lead)
         abs
+        keyword-note
       },outlined:false)
     }
     front-slot("preface",[PREFACE],outlined:false)
@@ -139,6 +141,7 @@
         node
       }
     }
+    if not has(abs) {keyword-note}
     if has(at("appendix")) {
       pagebreak(weak:true)
       counter(heading).update(0)
@@ -158,5 +161,5 @@
       })
     }
     if has(at("vita")) {pagebreak(weak:true);set page(footer:none,numbering:none);front-heading([VITA],at("vita"),outlined:false)}
-  }
+  } else {keyword-note}
 }

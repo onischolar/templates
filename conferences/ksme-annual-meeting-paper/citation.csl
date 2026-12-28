@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>KSME Annual Meeting</title>
+    <id>https://www.onischolar.com/styles/ksme-annual-meeting-paper</id>
+    <author>
+      <name>Michael Berkowitz</name>
+      <email>mberkowi@gmu.edu</email>
+    </author>
+    <contributor>
+      <name>Julian Onions</name>
+      <email>julian.onions@gmail.com</email>
+    </contributor>
+    <contributor>
+      <name>Rintze Zelle</name>
+      <uri>http://twitter.com/rintzezelle</uri>
+    </contributor>
+    <contributor>
+      <name>Stephen Frank</name>
+      <uri>http://www.zotero.org/sfrank</uri>
+    </contributor>
+    <contributor>
+      <name>Sebastian Karcher</name>
+    </contributor>
+    <contributor>
+      <name>Giuseppe Silano</name>
+      <email>g.silano89@gmail.com</email>
+      <uri>http://giuseppesilano.net</uri>
+    </contributor>
+    <contributor>
+      <name>Patrick O'Brien</name>
+    </contributor>
+    <contributor>
+      <name>Brenton M. Wiernik</name>
+    </contributor>
+    <contributor>
+      <name>Oliver Couch</name>
+      <email>oliver.couch@gmail.com</email>
+    </contributor>
+    <contributor>
+      <name>Andrew Dunning</name>
+      <uri>https://orcid.org/0000-0003-0464-5036</uri>
+    </contributor>
+    <category citation-format="numeric" />
+    <category field="engineering" />
+    <category field="generic-base" />
+    <summary>IEEE style as per the 2023 guidelines.</summary>
+    <updated>2024-03-27T11:41:27+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+    <link href="https://www.onischolar.com/styles/ksme-annual-meeting-paper" rel="self" />
+    <link href="http://www.zotero.org/styles/ieee" rel="template" />
+    <link href="https://ksme.or.kr/Proceedings/2026a/sub04_1.asp" rel="documentation" />
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name delimiter=", " and="text" delimiter-precedes-last="always" initialize-with=". " name-as-sort-order="all" sort-separator=", " />
+      <substitute>
+        <text variable="title" />
+      </substitute>
+    </names>
+  </macro>
+  <citation collapse="citation-number">
+    <layout prefix="(" suffix=")" delimiter=", " vertical-align="sup">
+      <group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="100" et-al-use-first="99" entry-spacing="0" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" prefix="(" suffix=") " />
+      <group delimiter=", ">
+        <text macro="author" />
+        <date variable="issued">
+          <date-part name="year" />
+        </date>
+        <text variable="title" quotes="true" />
+        <choose>
+          <if type="article-journal article-magazine article-newspaper paper-conference" match="any">
+            <group delimiter=", ">
+              <text variable="container-title" form="short" />
+              <text variable="volume" prefix="Vol. " />
+              <text variable="issue" prefix="No. " />
+              <text variable="page" prefix="pp. " />
+            </group>
+          </if>
+          <else>
+            <group delimiter=", ">
+              <text variable="publisher" />
+              <text variable="publisher-place" />
+              <text variable="edition" suffix=" ed." />
+              <text variable="page" prefix="pp. " />
+            </group>
+          </else>
+        </choose>
+        <choose>
+          <if variable="DOI">
+            <text variable="DOI" prefix="doi: " />
+          </if>
+          <else-if variable="ISBN">
+            <text variable="ISBN" prefix="ISBN: " />
+          </else-if>
+          <else>
+            <text variable="URL" />
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>

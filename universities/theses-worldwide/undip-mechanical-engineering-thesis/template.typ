@@ -130,6 +130,7 @@
     }
     if has(s("approval")){s("approval")}
     next()
+    if not phd and has(s("originality")) {block(width:100%,above:6pt,below:6pt,[Surat pernyataan keaslian pada bagian ini dicetak untuk disertasi. Pilih Disertasi.])}
     if phd {
       front([SURAT PERNYATAAN KEASLIAN])
       if has(s("originality")){s("originality")}else{[Saya menyatakan bahwa disertasi ini adalah karya saya sendiri. Semua sumber dan kontribusi orang lain telah saya nyatakan sesuai dengan kaidah ilmiah.];v(18mm);align(right,[Semarang, #g("approval_date")#v(15mm)#names#linebreak()NIM. #g("student_id")])}

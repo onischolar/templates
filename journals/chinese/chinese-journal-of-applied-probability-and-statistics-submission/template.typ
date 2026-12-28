@@ -82,7 +82,7 @@
   block(width:100%,inset:(x:14.2pt),{
     let title-font=L(zh-strong,latin-serif)
     let abstract-font=L(zh-fangsong,latin-serif)
-    let primary-ab=if en and has(s("abstract-en")){s("abstract-en")}else{s("abstract")}
+    let primary-ab=if en and has(s("abstract-en")){s("abstract-en")}else if not en and not has(s("abstract")){s("abstract-zh")}else{s("abstract")}
     if has(primary-ab){front([#text(font:title-font,weight:"bold")[#L([摘　要：],[Abstract: ])]#primary-ab],font:abstract-font,below:1pt)}
     let kw=if en and meta.keywords_en_list.len()>0{meta.keywords_en_list}else{meta.keywords_list}
     if kw.len()>0{front([#text(font:title-font,weight:"bold")[#L([关键词：],[Keywords: ])]#kw.join("; ")],font:abstract-font,below:1pt)}
@@ -173,5 +173,10 @@
     if has(other-ab){front([#strong(L([Abstract: ],[摘要：]))#other-ab],size:L(9pt,10.5pt),font:L(latin-serif,zh-fangsong))}
     if has(other-kw){front([#strong(L([Keywords: ],[关键词：]))#other-kw],size:L(9pt,10.5pt),font:f)}
     if has(other-cl){front([#strong(L([2020 Mathematics Subject Classification: ],[中图分类号：]))#other-cl],size:L(9pt,10.5pt),font:f)}
+  }
+  if has(s("abstract")) and has(s(if en {"abstract-en"} else {"abstract-zh"})) and s("abstract")!=s(if en {"abstract-en"} else {"abstract-zh"}) {
+    block(width:100%,text(style:"italic",if en {"Both English abstract fields contain text. The other version is retained in your manuscript. Clear the English-specific abstract field to use it."}
+      else if meta.at("lang",default:"zh-CN")=="zh-TW" {"兩個中文摘要欄都有內容。目前使用主摘要；若要改用中文專用欄，請清空主摘要。"}
+      else {"两个中文摘要栏都有内容。当前使用主摘要；如需改用中文专用栏，请清空主摘要。"}))
   }
 }

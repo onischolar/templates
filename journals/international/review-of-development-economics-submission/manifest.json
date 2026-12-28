@@ -1,0 +1,173 @@
+{
+  "id": "review-of-development-economics-submission",
+  "name": {
+    "zh": "发展经济学评论投稿稿",
+    "en": "Review of Development Economics Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Review of Development Economics》的投稿稿、独立题名页、图表和补充材料。",
+    "en": "For Review of Development Economics regular articles and notes, with JEL codes, an anonymous manuscript, separate title page, artwork and supporting files."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/review-of-development-economics-submission/rde-apa6.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Review of Development Economics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14679361/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "manuscript-separated",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "manuscript-separated": {
+          "zh": "主稿（图表另交）",
+          "en": "Main manuscript (separate artwork)"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": "Choose an export file; review controls identity. Abstract ≤200 words; cover letter explains fit/authorship; data availability required.",
+      "setup": true
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL codes"
+      },
+      "description": "JEL classifications. Example: O11, O15, F63. Optional additional terms belong in Keywords."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "regular",
+        "note"
+      ],
+      "default": "regular",
+      "optionLabels": {
+        "regular": {
+          "zh": "研究论文",
+          "en": "Regular article"
+        },
+        "note": {
+          "zh": "研究简报",
+          "en": "Note"
+        }
+      },
+      "description": "Regular articles up to 9,000 words; Notes up to 2,500, including references and figures/tables.",
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "options": [
+        "not-specified",
+        "confirmed-none"
+      ],
+      "default": "not-specified",
+      "optionLabels": {
+        "not-specified": {
+          "zh": "未选择或填写声明",
+          "en": "Not specified / provide statement"
+        },
+        "confirmed-none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        }
+      },
+      "description": "Select “Confirm no competing interests” only after all authors agree; otherwise supply the statement."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "author-contributions",
+    "permitted-material",
+    "ai-declaration",
+    "cover-letter",
+    "figure-legends",
+    "authorship-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "author-contributions",
+      "permitted-material",
+      "cover-letter",
+      "authorship-declaration"
+    ]
+  },
+  "class": "article"
+}

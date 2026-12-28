@@ -156,6 +156,7 @@
     }
     }
   }
+  if not doctoral and named and (has("publications") or has("contribution") or has("biography")){block(width:100%,above:6pt,below:6pt,[Vorveröffentlichungen, Eigenanteilserklärung und Lebenslauf gehören zur Promotionsfassung. Wählen Sie die Dissertation, wenn diese zutrifft.])}
   if doctoral {
     if has("abstract") { part([Zusammenfassung], s("abstract")) }
     if has("abstract-en") { part([Abstract], s("abstract-en")) }

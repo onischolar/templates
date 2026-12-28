@@ -1,5 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
+// A bare appendix still needs a semantic title. Its visible label is already the numbering.
+#let oni-bare-app-cn = [附录#metadata("oni-bare-appendix")]
+#let oni-bare-app-en = [Appendix#metadata("oni-bare-appendix")]
+#let oni-is-bare-app(body) = body == oni-bare-app-cn or body == oni-bare-app-en
+#let oni-app-visible(body) = if oni-is-bare-app(body) { [] } else { body }
+#let oni-app-outline(it) = if it.element.func() == heading and oni-is-bare-app(it.element.body) {
+  show link: set text(fill: black)
+  link(it.element.location(), it.indented(it.prefix(), [#text(" ")#box(width:1fr,it.fill) #text("\u{2060}")#it.page()]))
+} else { it }
+#let oni-app-label(it, gap: 0pt) = { context numbering(it.numbering, ..counter(heading).at(it.location())); if gap > 0pt { v(gap) } }
 #let oni-template(meta:(:),slots:(:))={
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k)=slots.at(k,default:[])
@@ -80,7 +90,7 @@
     let n=headnum(it)
     if it.level==3{[#n#h(1em)#it.body]}else{[#n#it.body]}
   }
-  if m("toc",d:true)!=false{
+  {
     center-line(tx([目录],size:15pt))
     v(21pt)
     {
@@ -156,10 +166,10 @@
       show heading.where(level:1):it=>{
         ap.step()
         block(sticky:true,above:0pt,below:8pt,plain(black(context[
-          #metadata((src:it.location(),n:ap.get().first(),synthetic:it.body==[]))<bvca-appendix-heading>附录 #ap.display("1")#if it.body!=[]{[　#it.body]}
+          #metadata((src:it.location(),n:ap.get().first(),synthetic:oni-is-bare-app(it.body)))<bvca-appendix-heading>附录 #ap.display("1")#if not oni-is-bare-app(it.body) and it.body!=[]{[　#it.body]}
         ],size:14pt)))
       }
-      if synthetic{heading(outlined:true,[])}
+      if synthetic{heading(outlined:true,oni-bare-app-cn)}
       s("appendix")
     }
   }

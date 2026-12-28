@@ -1,0 +1,199 @@
+{
+  "id": "pediatrics-international-original-article-submission",
+  "name": {
+    "zh": "《国际儿科学》原创论文投稿",
+    "en": "Pediatrics International Original Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Pediatrics International 原创研究投稿论文。",
+    "en": "Original research submission manuscript for Pediatrics International."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pediatrics-international-original-article-submission/references.csl",
+  "reference": {
+    "label": "Pediatrics International Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1442200x/homepage/ForAuthors.html"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "Choose main manuscript, complete proof or separate submission files; all artwork is collected automatically.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures-file",
+        "tables-file",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "表件核对稿",
+          "en": "Table proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Corresponding author postal address.",
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main text word count"
+      },
+      "description": "Main text word count (up to 4,000 words including abstract; excludes references, tables and figures.)",
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验登记号",
+        "en": "Trial registration"
+      },
+      "description": "Clinical trial registration number, if applicable.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    },
+    "text_pages": {
+      "type": "string",
+      "label": {
+        "zh": "正文页数",
+        "en": "Text pages"
+      },
+      "description": "Text pages in manuscript.",
+      "default": ""
+    },
+    "reference_pages": {
+      "type": "string",
+      "label": {
+        "zh": "文献页数",
+        "en": "Reference pages"
+      },
+      "description": "Reference pages in manuscript.",
+      "default": ""
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数",
+        "en": "Tables"
+      },
+      "description": "Tables in manuscript.",
+      "default": ""
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Figures"
+      },
+      "description": "Figures in manuscript.",
+      "default": ""
+    },
+    "legend_count": {
+      "type": "string",
+      "label": {
+        "zh": "图例数量",
+        "en": "Figure legends"
+      },
+      "description": "Figure legends in manuscript.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "credit",
+    "author-contributions",
+    "data-availability",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-references",
+    "cover-letter",
+    "collaborators"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ],
+    "privateSlots": [
+      "consent",
+      "ethics"
+    ]
+  },
+  "requires": "0.19.0"
+}

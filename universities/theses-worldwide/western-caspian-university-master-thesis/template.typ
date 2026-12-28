@@ -46,7 +46,7 @@
     }
     q.footnotes
   })
-  set document(title:meta.title,author:if has(author){(author,)}else{()})
+  set document(title:meta.title,author:if has(author){(author,)}else{()},keywords:meta.keywords_list)
   let lead=7pt
   set text(font:latin-serif,size:14pt,lang:language,region:tr("AZ","RU","US"),fill:black,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:12.5mm,all:true),leading:lead,spacing:lead,justify:true)
@@ -78,12 +78,17 @@
           v(6pt)
         }
       }
+      if has(s("abstract")) {
+        block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,
+          tr([Ümumi xülasə ayrıca göstərilmir. Mətni müvafiq strukturlaşdırılmış xülasə bölmələrinə köçürün.],[Общее резюме не выводится отдельно. Перенесите текст в соответствующие разделы структурированного резюме.],[The general abstract is not included alongside the structured summary. Move its text into the corresponding summary sections.]))
+      }
     }else if has(s("abstract")){s("abstract")}else{s("body")}
     if meta.keywords_list.len()>0{v(12pt);[ #emph(tr([Açar sözlər:],[Ключевые слова:],[Keywords:])) #meta.keywords_list.join(", ")]}
     if named and has(author){
       block(breakable:false,above:12pt,grid(columns:(1fr,auto),align:(left,right),author,line(length:35mm,stroke:.5pt)))
     }
   }else{
+    if meta.keywords_list.len()>0{block(width:100%,above:6pt,below:6pt,tr([Açar sözlər ayrıca xülasə sənədində göstərilir. Çıxış növü üçün Xülasə seçin.],[Ключевые слова приводятся в отдельной аннотации. Выберите «Резюме» в параметрах вывода.],[Keywords appear in the separately submitted summary. Select Summary in the output settings.]))}
     {
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
       c(strong(tr(
@@ -286,5 +291,9 @@
       })
     }
     if has(s("abbreviations")){section(tr([İXTİSARLAR VƏ ŞƏRTİ İŞARƏLƏR],[СПИСОК СОКРАЩЕНИЙ И УСЛОВНЫХ ОБОЗНАЧЕНИЙ],[ABBREVIATIONS AND SYMBOLS]),s("abbreviations"))}
+  }
+
+  if (p("document_type",default:"thesis")!="summary") and ("abstract", "summary-relevance", "summary-aim", "summary-methods", "summary-data", "summary-limits", "summary-novelty", "summary-use",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(tr([Xülasə ayrıca ixrac olunur. Sənəd növündə “Xülasə” seçin.],[Резюме экспортируется отдельно. Выберите «Резюме» в типе документа.],[The summary is exported separately. Select Summary in Document type.])))
   }
 }

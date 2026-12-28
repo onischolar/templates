@@ -5,6 +5,8 @@
   let get(k)=meta.at(k,default:"")
   let people=if meta.is_blind{()}else{meta.authors}
   let support=get("output_part")=="supporting"
+  let complete=get("output_part")=="complete"
+  let has(k)=slots.at(k,default:none) not in (none,[],[ ])
   let is-cor(a)=a.at("corresponding",default:a.at("email",default:"")!="")
   let initialed(n)={
     let words=n.split(" ").filter(s=>s!="")
@@ -56,7 +58,26 @@
   show figure.caption:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   show figure.caption.where(position:top):set block(sticky:true)
   set table(stroke:(_,y)=>if y==0{(top:.5pt,bottom:.5pt)}else{none},inset:(x:5pt,y:3pt))
-  show table:t=>block(stroke:(bottom:.5pt),breakable:true,t)
+  let note-count(c)={
+    if c.func()==footnote{1}
+    else if c.has("children"){c.children.map(note-count).sum(default:0)}
+    else if c.has("body"){note-count(c.body)}
+    else{0}
+  }
+  let table-notes=counter("oni-advanced-table-notes")
+  show table: t=>block(stroke:(bottom:.5pt),breakable:true,{
+    let n=note-count(t)
+    if n>0{
+      context{
+        let prior=counter(footnote).get().first()
+        let prior-table=table-notes.get().first()
+        counter(footnote).update(prior-table)
+        {set footnote(numbering:"a)");t}
+        table-notes.update(prior-table+n)
+        counter(footnote).update(prior)
+      }
+    }else{t}
+  })
   show table:set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
   show table:set text(size:10pt)
   let eq(n)=strong[(#str(n))]
@@ -73,6 +94,9 @@
     section([Experimental Section],"experimental-methods")
     section([Ethics Statement],"ethics-statement")
     section([Supporting Information],"supporting-note")
+    if not complete and has("supporting-information"){
+      block(width:100%,above:5pt,below:5pt,text(style:"italic",[Supporting information: Export separately using Export file → Separate supporting information.]))
+    }
     if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){
       heading[Acknowledgements]
       if "acknowledgements" in slots{slots.acknowledgements}
@@ -87,6 +111,7 @@
     render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt)
   }
   if not support{
+    if not meta.is_blind {section([Author Biographies],"author-biographies")}
     let graphic=slots.at("toc-graphic",default:[])
     let words=slots.at("toc-text",default:if get("toc_text")!=""{text(get("toc_text"))}else{[]})
     if graphic!=[] or words!=[]{
@@ -95,9 +120,17 @@
         if words!=[]{block(width:100%,below:8pt,words)}
         if graphic!=[]{
           show figure:f=>f.body
-          graphic
+          let wide=meta.at("toc_shape",default:"standard")=="wide"
+          let w=if wide{110mm}else{55mm}
+          let h0=if wide{20mm}else{50mm}
+          set image(width:w,height:h0,fit:"contain")
+          align(left,block(width:w,height:h0,align(center+horizon,graphic)))
         }
       })
+    }
+    if complete and has("supporting-information"){
+      heading[Supporting Information]
+      slots.at("supporting-information")
     }
   }
 }

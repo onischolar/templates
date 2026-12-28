@@ -131,7 +131,7 @@
   }
   let spread(items,app:false)={
     let k=0
-    if app and not items.any(is-chapter){new();restart();k=1;heading([附录],numbering:none)}
+    if app and not items.any(is-chapter){new();restart();k=1;heading([附录 A],numbering:none);counter(heading).update(1)}
     let first=if app{items.position(is-chapter)}else{none}
     for (idx,x) in items.enumerate(){
       if first!=none and idx < first{continue}
@@ -140,15 +140,18 @@
         if app{
           let prefix=if idx==first{items.slice(0,idx)}else{()}
           if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-          let h=heading([附录　#x.body],numbering:none)
+          counter(heading).update(k - 1)
+          let h=heading(x.body,numbering:n=>[附录 #numbering("A",n)],supplement:[节])
           let a=x.at("label",default:none)
           if a==none{h}else{[#h#a]}
-          {set figure(numbering:n=>numbering("1.1",k,n));set math.equation(numbering:n=>[(#numbering("1.1",k,n))]);prefix.join()}
+          counter(heading).update((k,0))
+          {set figure(numbering:n=>numbering("A1",k,n));set math.equation(numbering:n=>[(#numbering("A1",k,n))]);prefix.join()}
         }else{x}
       }else{
         let j=calc.max(1,k)
-        set figure(numbering:n=>numbering("1.1",j,n))
-        set math.equation(numbering:n=>[(#numbering("1.1",j,n))])
+        set heading(numbering:if app{"A.1"}else{num})
+        set figure(numbering:n=>numbering(if app{"A1"}else{"1.1"},j,n))
+        set math.equation(numbering:n=>[(#numbering(if app{"A1"}else{"1.1"},j,n))])
         x
       }
     }

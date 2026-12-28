@@ -1,0 +1,104 @@
+{
+  "id": "acs-est-engineering-water-submission",
+  "name": {
+    "zh": "ACS 环境科学与技术工程及水研究期刊投稿稿",
+    "en": "ACS ES&T Engineering / ACS ES&T Water Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ACS ES&T Engineering 和 ACS ES&T Water 研究论文、综述及展望投稿，支持独立支持材料与评审材料。",
+    "en": "For research, review and perspective submissions to ACS ES&T Engineering / ACS ES&T Water, with separate supporting and review-only materials."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-chemical-society",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "ACS ES&T Engineering Author Guidelines",
+    "url": "https://researcher-resources.acs.org/publish/author_guidelines?coden=aeecco"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supporting",
+        "review-only",
+        "toc-graphic"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "review-only": {
+          "zh": "仅供评审材料",
+          "en": "Review-only information"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "TOC graphic"
+        }
+      },
+      "setup": true,
+      "description": "Choose the manuscript or separate upload. Label schemes/charts for placement at first citation. Legacy graphs are Figures."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter word-equivalents according to the article type and journal instructions."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "key-messages",
+    "schemes",
+    "charts",
+    "graphs",
+    "supporting-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "author-note",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supporting-information",
+    "review-only"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ethics-statement"
+    ]
+  }
+}

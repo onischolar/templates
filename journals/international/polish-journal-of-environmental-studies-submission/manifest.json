@@ -1,0 +1,75 @@
+{
+  "id": "polish-journal-of-environmental-studies-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/polish-journal-of-environmental-studies-submission/pjoes.csl",
+  "name": {
+    "zh": "《波兰环境研究杂志》投稿论文",
+    "en": "Polish Journal of Environmental Studies — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《波兰环境研究杂志》原创研究和综述论文投稿。",
+    "en": "For original research and review manuscripts submitted to the Polish Journal of Environmental Studies."
+  },
+  "reference": {
+    "label": "Polish Journal of Environmental Studies — Instructions for Authors",
+    "url": "https://www.pjoes.com/Instructions-for-Authors,819.html"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Choose the article category.",
+      "setup": true,
+      "options": [
+        "Original Research",
+        "Review"
+      ],
+      "default": "Original Research"
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number, including country code.",
+      "setup": false
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author’s fax number, if applicable.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "conflict-of-interest",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "phone",
+      "fax"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

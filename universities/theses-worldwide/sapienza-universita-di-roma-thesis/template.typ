@@ -117,7 +117,7 @@
     appendix-mode.update(true)
     counter(heading).update(0)
     heading(numbering:none)[Appendice]
-    set heading(numbering: "A.1")
+    set heading(numbering: "A.1", supplement: [Appendice])
     prose(sl("appendix"))
   }
   if has(sl("bibliography")) { section("Bibliografia", render-bib(sl("bibliography"), size:10pt, leading:4pt), listed:true) }

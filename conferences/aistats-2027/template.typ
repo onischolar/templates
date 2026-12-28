@@ -139,7 +139,7 @@
   if "appendix" in slots{
     set page(..setup,columns:if meta.at("appendix_single_column",default:false){1}else{2})
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendix])
     let c=slots.appendix
     if not nodes(c).any(x=>x.func()==heading and x.depth==1){heading[Appendix]}
     run(c)

@@ -108,7 +108,32 @@
   }
   let bib=s("bibliography")
   if has(bib){heading(numbering:none)[參考書目];render-bib(bib,size:12pt,leading:2.4pt,entry-spacing:2.4pt,hanging-indent:2em)}
-  if has(s("appendix")){pagebreak(weak:true);heading(numbering:none)[附錄];s("appendix")}
+  if has(s("appendix")){pagebreak(weak:true);{
+      let ap-content=s("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-count=ap-items.filter(x=>x.func()==heading and x.depth==1).len()
+      counter(heading).update(0)
+      set heading(numbering:(..ns)=>{
+        let nums=ns.pos()
+        if nums.len()==1 {
+          if ap-count<=1 {[附錄]}else{[附錄#numbering("一",nums.first())]}
+        }else{[附錄#if ap-count>1{numbering("一",nums.first())}#numbering("（一）",nums.last())]}
+      },supplement:[附錄])
+      if ap-count==0 {
+        heading(numbering:none)[附錄]
+        counter(heading).update(1)
+        ap-content
+      }else{
+        let started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if started{pagebreak(weak:true)}
+            started=true
+          }
+          it
+        }
+      }
+    }}
   if has(g("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0{
     pagebreak(weak:true)
     line-row(g("title_en"),fs:14pt,font:latin-serif,en:true,weight:"bold",edge:center,gap:8pt)

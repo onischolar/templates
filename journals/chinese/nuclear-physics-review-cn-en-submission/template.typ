@@ -1,6 +1,13 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let meta = {
+    let out = meta
+    if meta.is_blind {
+      for (key, safe) in (("data_availability","anonymous_data_availability"), ("data_availability_en","anonymous_data_availability_en"),) { out.insert(key, meta.at(safe, default: "")) }
+    }
+    out
+  }
   show:oni-academic-defaults
   let en = meta.lang_code=="en"
   let bf = if en {latin-serif} else {zh-serif}
@@ -87,7 +94,35 @@
   show table.cell:set par(first-line-indent:0pt,leading:3.75pt,spacing:3.75pt,justify:false)
   set math.equation(numbering:"(1)",number-align:right,supplement:if en{[Eq.]}else{[式]})
   if has(s("body")){s("body")}
-  if has(s("appendix")){s("appendix")}
+  if has(s("appendix")){
+    let app-label = if en { [Appendix] } else { [附录] }
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+  }
   if not meta.is_blind and has(s("acknowledgements")){row([#strong[#if en{[Acknowledgements: ]}else{[致谢：]}]#s("acknowledgements")])}
   let dat=if en{p("data_availability_en")}else{p("data_availability")}
   if has(dat){row([#strong[#if en{[Data availability statement: ]}else{[数据可用性声明：]}]#dat])}

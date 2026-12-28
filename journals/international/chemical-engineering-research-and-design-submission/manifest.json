@@ -1,0 +1,117 @@
+{
+  "id": "chemical-engineering-research-and-design-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《化学工程研究与设计》投稿稿",
+    "en": "Chemical Engineering Research and Design Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Chemical Engineering Research and Design 的研究论文、综述和短篇通讯投稿，支持独立研究亮点与补充材料。",
+    "en": "For research, review and short communication submissions to Chemical Engineering Research and Design, with separate highlights and supplementary material."
+  },
+  "reference": {
+    "label": "Chemical Engineering Research and Design Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/chemical-engineering-research-and-design/publish/guide-for-authors"
+  },
+  "citationStyle": "elsevier-harvard",
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Main manuscript, complete proof or a separate upload. Highlights: 3–5 bullets, up to 85 characters each.",
+      "options": [
+        "main",
+        "preview",
+        "highlights",
+        "supplement",
+        "captions"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the postal address for the single designated corresponding author."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the word count. Short communications: up to 2,000 words including illustrations and tables."
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": "Optional wider review spacing. Do not add line numbers; the submission system adds them."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "supplementary",
+    "contact-details",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "contact-details",
+      "data-availability"
+    ]
+  }
+}

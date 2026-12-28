@@ -24,7 +24,7 @@
   set heading(numbering:nfmt)
   show heading:h=>context{
     let l=h.level
-    let label=if h.numbering==none{[]}else{nfmt(..counter(heading).at(h.location()))}
+    let label=if h.numbering==none{[]}else if h.numbering==nfmt {nfmt(..counter(heading).at(h.location()))} else {[#numbering(h.numbering,..counter(heading).at(h.location())) ]}
     block(width:100%,sticky:true,above:if l==1{16pt}else{7pt},below:if l==1{13pt}else{7pt},
       if l==1{cen(fmt([#label#h.body],s:14pt,f:zh-sans,w:"regular"))}
       else{plain(pad(left:2em,fmt([#label#h.body],f:zh-serif)))})
@@ -121,8 +121,26 @@
   }
   if "appendix" in slots{
     v(10pt)
-    cen(fmt([附录],s:14pt,f:zh-sans,w:"regular"))
-    slots.appendix
+    let app-label = [附录]
+    let app = slots.appendix
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #ns.first()] } else { numbering("1.1", ..ns) }
+    }
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show figure.where(kind: image): set figure(numbering: "1", supplement: [附图])
+    show figure.where(kind: table): set figure(numbering: "1", supplement: [附表])
+    show math.equation.where(block: true): set math.equation(numbering: "(1)", supplement: [附录式])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label 1])
+      counter(heading).update(1)
+    }
+    app
   }
   if "abstract-en" in slots or get("title_en")!=""{
     v(20pt)

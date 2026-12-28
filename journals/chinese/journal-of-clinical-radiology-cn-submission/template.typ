@@ -110,7 +110,7 @@
   }
   if has(g("ethics")){row([#strong[伦理审批：]#g("ethics")],size:10.5pt,pitch:16pt)}
   {
-    show figure:f=>if moving(f){[]}else{f}
+    show figure:f=>if moving(f){pdf.artifact([#metadata(none)])}else{f}
     s("body")
     if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
   }
@@ -139,7 +139,7 @@
     }else{render-bib(slots.bibliography,size:10.5pt,leading:5pt)}
   }
   {
-    show figure:f=>if moving(f){[]}else{f}
+    show figure:f=>if moving(f){pdf.artifact([#metadata(none)])}else{f}
     s("tables")
     s("figures")
   }

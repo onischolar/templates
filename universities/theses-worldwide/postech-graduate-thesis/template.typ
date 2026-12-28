@@ -166,7 +166,7 @@
   if slots.bibliography not in (none,[],[ ]){part([REFERENCES],render-bib(slots.bibliography,hanging-indent:2em))}
   if "appendix" in slots{
     part([Appendix],{
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [Appendix])
       counter(heading).update(0)
       s("appendix")
     })

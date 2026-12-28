@@ -1,10 +1,217 @@
 {
-  "id":"usenix-conference-paper",
-  "name":{"zh":"USENIX 通用双栏论文","en":"USENIX Two-Column Conference Paper"},
-  "description":{"zh":"适用于 USENIX Security、OSDI 等采用 USENIX 标准双栏格式的会议论文投稿。","en":"For submissions to USENIX Security, OSDI, and other conferences using the standard USENIX two-column layout."},
-  "class":"article","category":"journal","lang":"en-US","citationStyle":"springer-lecture-notes-in-computer-science-alphabetical",
-  "reference":{"label":"USENIX Conference Paper Templates and USENIX Security 2027 Author Kit","url":"https://www.usenix.org/conferences/author-resources/paper-templates"},
-  "params":{"camera_ready":{"type":"boolean","label":{"zh":"正式出版稿（不印页码）；投稿留空","en":"Camera-ready (omit page numbers); leave off for review"},"default":false}},
-  "slotOrder":["abstract","body","acknowledgements","ethics-considerations","open-science","appendix","bibliography"],
-  "review":{"privateSlots":["acknowledgements","author-contact"]}
+  "id": "usenix-conference-paper",
+  "name": {
+    "zh": "USENIX 通用双栏论文",
+    "en": "USENIX Two-Column Conference Paper"
+  },
+  "description": {
+    "zh": "适用于使用 USENIX 标准双栏版式的会议论文。",
+    "en": "Conference papers using the standard USENIX two-column layout."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/usenix-conference-paper/references.csl",
+  "reference": {
+    "label": "USENIX Conference Paper Templates",
+    "url": "https://www.usenix.org/conferences/author-resources/paper-templates"
+  },
+  "params": {
+    "camera_ready": {
+      "type": "boolean",
+      "label": {
+        "zh": "终稿（无页码）",
+        "en": "Camera-ready"
+      },
+      "default": false,
+      "description": "Omit page numbers for the camera-ready version."
+    },
+    "venue": {
+      "type": "string",
+      "label": {
+        "en": "Meeting",
+        "zh": "会议"
+      },
+      "description": "Select the applicable conference. ATC refers to the final 2025 historical edition.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "fast",
+        "nsdi",
+        "atc",
+        "soups",
+        "woot",
+        "security"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Standard USENIX",
+          "zh": "标准 USENIX"
+        },
+        "fast": {
+          "en": "FAST",
+          "zh": "FAST"
+        },
+        "nsdi": {
+          "en": "NSDI",
+          "zh": "NSDI"
+        },
+        "atc": {
+          "en": "ATC (historical 2025)",
+          "zh": "ATC（历史2025届）"
+        },
+        "soups": {
+          "en": "SOUPS",
+          "zh": "SOUPS"
+        },
+        "woot": {
+          "en": "WOOT",
+          "zh": "WOOT"
+        },
+        "security": {
+          "en": "USENIX Security",
+          "zh": "USENIX 安全研讨会"
+        }
+      }
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": "Use the venue submission, complete reading copy, or separate appendix. Select anonymous review to anonymize supplementary material.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "complete",
+        "supplement"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Venue submission",
+          "zh": "按会议要求"
+        },
+        "complete": {
+          "en": "Complete reading copy",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Separate appendix",
+          "zh": "独立附录"
+        }
+      }
+    },
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "en": "Paper type",
+        "zh": "论文类型"
+      },
+      "description": "FAST: short or deployed system; SOUPS: SoK or Replication; WOOT/Security: SoK.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "short",
+        "deployed",
+        "short-deployed",
+        "sok",
+        "replication"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Long research paper",
+          "zh": "长篇研究论文"
+        },
+        "short": {
+          "en": "Short paper",
+          "zh": "短文"
+        },
+        "deployed": {
+          "en": "Deployed systems",
+          "zh": "已部署系统"
+        },
+        "short-deployed": {
+          "en": "Short deployed-systems paper",
+          "zh": "已部署系统短文"
+        },
+        "sok": {
+          "en": "Systematization of Knowledge (SoK)",
+          "zh": "知识系统化论文"
+        },
+        "replication": {
+          "en": "Replication",
+          "zh": "复现研究"
+        }
+      }
+    },
+    "nsdi_track": {
+      "type": "string",
+      "label": {
+        "en": "NSDI track",
+        "zh": "NSDI轨道"
+      },
+      "description": "For NSDI indicate the selected track on the title page.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "traditional",
+        "frontiers",
+        "operational"
+      ],
+      "optionLabels": {
+        "standard": {
+          "en": "Not selected",
+          "zh": "未选"
+        },
+        "traditional": {
+          "en": "Traditional Research Track",
+          "zh": "传统研究轨道"
+        },
+        "frontiers": {
+          "en": "Frontiers Track",
+          "zh": "前沿轨道"
+        },
+        "operational": {
+          "en": "Operational Systems Track",
+          "zh": "运行系统轨道"
+        }
+      }
+    },
+    "soups_meeting_details": {
+      "type": "string",
+      "label": {
+        "en": "SOUPS meeting details",
+        "zh": "SOUPS 会议信息"
+      },
+      "description": "Year, dates and location, e.g. 2027. August 8–10, Denver, CO, United States."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "availability",
+    "availability-blind",
+    "ethics-considerations",
+    "anonymous-ethics-considerations",
+    "open-science",
+    "open-science-blind",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact",
+      "open-science",
+      "availability",
+      "ethics-considerations"
+    ]
+  },
+  "requires": "0.18.4"
 }

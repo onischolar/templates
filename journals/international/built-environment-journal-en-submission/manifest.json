@@ -39,28 +39,31 @@
         "zh": "作者简介",
         "en": "Author biographies"
       },
-      "description": "Title page: actual author biographies, one named paragraph per author"
+      "description": "Title page: author biographies, one named paragraph per author"
     },
     "funding": {
       "type": "string",
       "label": {
-        "zh": "题名页：致谢及资助（如实填写）",
-        "en": "Title page: actual acknowledgements and funding statement"
-      }
+        "zh": "致谢及资助",
+        "en": "Title page: acknowledgements and funding statement"
+      },
+      "description": "Enter acknowledgements and funding sources for the separate title page."
     },
     "coi": {
       "type": "string",
       "label": {
-        "zh": "题名页：利益冲突声明（如实填写）",
-        "en": "Title page: actual conflict-of-interest statement"
-      }
+        "zh": "利益冲突",
+        "en": "Title page: conflict-of-interest statement"
+      },
+      "description": "Enter the conflict-of-interest statement for the separate title page."
     },
     "contributions": {
       "type": "string",
       "label": {
-        "zh": "题名页：作者贡献（如实填写）",
-        "en": "Title page: actual author contributions"
-      }
+        "zh": "作者贡献",
+        "en": "Title page: author contributions"
+      },
+      "description": "Enter each author’s contribution for the separate title page."
     },
     "ethics": {
       "type": "string",
@@ -68,7 +71,7 @@
         "zh": "伦理声明",
         "en": "Ethics"
       },
-      "description": "Title page: actual ethics statement chosen and supplied by the author"
+      "description": "Title page: ethics statement chosen and supplied by the author"
     },
     "ai_declaration": {
       "type": "string",
@@ -76,7 +79,7 @@
         "zh": "AI使用声明",
         "en": "AI declaration"
       },
-      "description": "Anonymous manuscript: actual non-identifying generative-AI statement"
+      "description": "Anonymous manuscript: non-identifying generative-AI statement"
     },
     "data_availability": {
       "type": "string",
@@ -84,7 +87,16 @@
         "zh": "数据可用性",
         "en": "Data availability"
       },
-      "description": "Anonymous manuscript: actual non-identifying data or supplementary-materials statement"
+      "description": "Anonymous manuscript: non-identifying data or supplementary-materials statement"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbering"
+      },
+      "default": true,
+      "description": "Keep line numbers for review. Turn off for an accessible reading copy with complex multi-page tables."
     }
   },
   "review": {
@@ -98,5 +110,6 @@
     "privateSlots": [
       "acknowledgements"
     ]
-  }
+  },
+  "requires": "0.18.4"
 }

@@ -114,6 +114,8 @@
   if has(s("appendix")){
     br()
     {
+      counter(heading).update(0)
+      set heading(numbering:"A.1",supplement:[Appendix])
       context{if query(top-e).len()==0{apps.step();a-head([])}}
       show heading:e=>{
         if e.level==1{

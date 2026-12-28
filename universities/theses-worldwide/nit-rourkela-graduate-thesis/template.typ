@@ -12,7 +12,7 @@
   let degree=(phd:"Doctor of Philosophy",mtech:"Master of Technology",mres:"Master of Technology (by Research)",msc:"Master of Science",btech:"Bachelor of Technology").at(d,default:"Doctor of Philosophy")
   let sans=vfield("font_family",d:"serif")=="sans"
   let body-size=if sans{11pt}else{12pt}
-  let lead=body-size*.5
+  let lead=body-size*.725
   let face=if sans{latin-sans}else{latin-serif}
   let chapter-size=if sans{22pt}else{24pt}
   let level-two=if sans{16pt}else{17pt}

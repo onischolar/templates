@@ -1,0 +1,229 @@
+{
+  "id": "journal-of-arthroplasty-original-research-submission",
+  "name": {
+    "zh": "关节成形术杂志（JOA）原创研究论文投稿",
+    "en": "The Journal of Arthroplasty Original Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于《The Journal of Arthroplasty》原创研究及按原创研究投稿的系统综述、荟萃分析；支持独立题名页及双盲正文导出。",
+    "en": "Original research articles and systematic reviews/meta-analyses for The Journal of Arthroplasty; separate title-page and anonymized manuscript export."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-arthroplasty-original-research-submission/locator.csl",
+  "reference": {
+    "label": "The Journal of Arthroplasty Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/the-journal-of-arthroplasty/publish/guide-for-authors"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "完整核对稿不是投稿稿；投稿时选匿名主稿及独立题名页。图件稿只含图和图注。",
+        "en": "Complete preview is for checking; submit the anonymized manuscript and separate title page. Figures file contains figures and legends."
+      },
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "title-page",
+        "supplement",
+        "artwork",
+        "figures-file"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "artwork": {
+          "zh": "独立图表",
+          "en": "Separate artwork"
+        },
+        "figures-file": {
+          "zh": "图件稿",
+          "en": "Figures file"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的邮寄地址。",
+        "en": "Corresponding author’s mailing address."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Correspondence phone"
+      },
+      "description": {
+        "zh": "含国际区号。",
+        "en": "Telephone including country code."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": {
+        "zh": "按作者顺序用分号分隔。",
+        "en": "Degrees in author order separated by semicolons."
+      },
+      "default": ""
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": {
+        "zh": "选择1.5倍或双倍。",
+        "en": "Choose 1.5 or double spacing."
+      },
+      "default": "double",
+      "setup": true,
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 spacing"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double spacing"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "主稿需连续行号。",
+        "en": "Continuous line numbering for the manuscript."
+      },
+      "default": true
+    },
+    "group_authorship": {
+      "type": "string",
+      "label": {
+        "zh": "协作组署名",
+        "en": "Group authorship"
+      },
+      "description": {
+        "zh": "研究协作组或联盟名称。",
+        "en": "Name of research group or collaborative consortium."
+      },
+      "default": ""
+    },
+    "prospero": {
+      "type": "string",
+      "label": {
+        "zh": "PROSPERO 注册号",
+        "en": "PROSPERO registration"
+      },
+      "description": {
+        "zh": "系统综述的注册编号或未注册原因。",
+        "en": "Registry number or explanation for an unregistered systematic review."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "注册编号",
+        "en": "Registration ID"
+      },
+      "description": "Trial or systematic review registry identifier, e.g. NCT01234567 or CRD42012345678.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "limitations",
+    "conclusions",
+    "ethics",
+    "consent",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "author-contributions",
+    "credit",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary",
+    "supplementary-references",
+    "data-analyses",
+    "highlights",
+    "abbreviations",
+    "group-members",
+    "correspondence",
+    "competing-interests"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "conflict-of-interest",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "consent",
+      "data-availability",
+      "correspondence",
+      "group-members"
+    ]
+  }
+}

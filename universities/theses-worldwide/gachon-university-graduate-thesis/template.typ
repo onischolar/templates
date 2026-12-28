@@ -135,7 +135,7 @@
   }
   let nodes(x)=if x.has("children"){x.children}else{(x,)}
   let chapters=nodes(slots.body).any(x=>x.func()==heading)
-  let firstabs=s("abstract")
+  let firstabs=if has(s("abstract")){s("abstract")}else{s(if en{"abstract-en"}else{"abstract-ko"})}
   let lastabs=if en{s("abstract-ko")}else{s("abstract-en")}
   let front(t,c)={
     show heading:it=>block(width:100%,sticky:true,above:0pt,below:20pt,align(center,text(it.body,size:16pt,weight:"bold")))

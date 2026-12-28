@@ -2,6 +2,23 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve any note supplied in the abstract as a parenthetical note;
+  // the spanning abstract cannot retain a page-bottom footnote.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
+
  let named=not meta.is_blind
  let authors=if named {meta.authors}else{()}
  let get(d,k)=d.at(k,default:none)
@@ -62,10 +79,43 @@
      [#metadata(n.body)<yywz-note>#super(link(label("yywz-note-"+str(i)),seq(i)))]
    }
    slots.body
-   if "appendix" in slots {
-     line(txt([附录],s:12pt,f:zh-sans),above:10pt,below:5pt,sticky:true)
-     slots.appendix
-   }
+   let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+   if "appendix" in slots {render-appendix(slots.appendix, bare:{line(txt([附录],s:12pt,f:zh-sans),above:10pt,below:5pt,sticky:true)})}
  }
  context {
    let notes=query(<yywz-note>)
@@ -83,7 +133,7 @@
    render-bib(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
  }
  let info=("author_biography","correspondence_address","contact_postal_code","contact_phone","contact_email")
- if named and (authors.len()>0 or info.any(k=>has(val(k)))) {
+ if named and (authors.len()>0 or info.any(k=>has(val(k))) or has(slots.at("acknowledgements",default:none))) {
    pagebreak()
    set par(first-line-indent:0pt,justify:false)
    line(txt([作者简介],s:12pt,f:zh-sans),below:7pt,sticky:true)
@@ -96,5 +146,6 @@
    row("邮政编码：",val("contact_postal_code"))
    row("联系电话：",val("contact_phone"))
    row("电子邮箱：",val("contact_email"))
+   row("致谢：",slots.at("acknowledgements",default:none))
  }
 }

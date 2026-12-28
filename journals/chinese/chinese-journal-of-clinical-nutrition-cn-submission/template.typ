@@ -2,6 +2,16 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let meta=if meta.is_blind{
+    let result=meta
+    for (field,anonymous) in (
+      ("ethics","anonymous_ethics"),
+      ("conflict","anonymous_conflict"),
+    ){
+      result.insert(field,meta.at(anonymous,default:""))
+    }
+    result
+  }else{meta}
   show: oni-academic-defaults
   show: oni-caption-en-above
   show: oni-figures.with(translated:(image:[Figure],table:[Table]))
@@ -91,7 +101,59 @@
   show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
   set math.equation(numbering:"(1)",supplement:[式])
   body
-  if has(s("appendix")) {s("appendix")}
+  if has(s("appendix")) {context{
+      let prior-head=counter(heading).get()
+      let prior-fig=counter(figure.where(kind:image)).get()
+      let prior-tab=counter(figure.where(kind:table)).get()
+      let prior-eq=counter(math.equation).get()
+      {
+      let ap-content=s("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }
+      counter(heading).update(prior-head)
+      counter(figure.where(kind:image)).update(prior-fig)
+      counter(figure.where(kind:table)).update(prior-tab)
+      counter(math.equation).update(prior-eq)
+    }}
   for (key,caption) in (("ethics","伦理声明"),("conflict","利益冲突"),("contributions","作者贡献")) {
     if has(m(key)) and (signed or key!="contributions") {line([*#caption：*#m(key)],size:11pt)}
   }

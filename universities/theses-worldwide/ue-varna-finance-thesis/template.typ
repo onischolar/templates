@@ -89,6 +89,7 @@
       body
     }
   }
+  if p("include_abstract",default:"no")!="yes" and has(s("abstract")){block(width:100%,above:6pt,below:6pt,tr([Резюмето не е включено в този PDF. Включете опцията за резюме.],[The abstract is not included in this PDF. Enable Include abstract to export it.]))}
   if p("include_abstract",default:"no")=="yes" and has(s("abstract")){
     section(tr([РЕЗЮМЕ],[ABSTRACT]),s("abstract"),listed:false)
     next()

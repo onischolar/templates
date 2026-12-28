@@ -1,0 +1,168 @@
+{
+  "id": "university-of-maryland-baltimore-graduate-thesis",
+  "name": {
+    "zh": "马里兰大学巴尔的摩分校硕博学位论文",
+    "en": "University of Maryland, Baltimore Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于马里兰大学巴尔的摩分校硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at the University of Maryland, Baltimore. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Electronic Thesis and Dissertation Style Guide 2026",
+    "url": "https://graduate.umaryland.edu/media/graduate-school/documents/graduation-and-degree-certification/ETD-Style-Guide-2026.docx"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the optional copyright notice.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Name of the bibliography section for your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Year only, e.g. 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font"
+      },
+      "description": "Times New Roman 12 pt or Courier 10 pt.",
+      "setup": true,
+      "default": "times",
+      "options": [
+        "times",
+        "courier"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "courier": {
+          "zh": "Courier",
+          "en": "Courier"
+        }
+      }
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "联系邮箱",
+        "en": "Permanent email"
+      },
+      "description": "An email that remains active after graduation.",
+      "setup": false,
+      "default": ""
+    },
+    "heading_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbers"
+      },
+      "description": "Choose chapter and subsection numbering.",
+      "setup": false,
+      "default": "numbered",
+      "options": [
+        "plain",
+        "numbered"
+      ],
+      "optionLabels": {
+        "plain": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "vita",
+    "abstract",
+    "copyright",
+    "preface",
+    "foreword",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "appendix",
+    "glossary",
+    "bibliography",
+    "index"
+  ]
+}

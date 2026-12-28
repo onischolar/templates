@@ -87,6 +87,7 @@
   if not oral and named{
     if printing and has(s("authorization")){s("authorization");next()}
     if has(s("approval")){set page(background:none);cover(approval:true);next();set page(background:wm)}
+    if not printing and has(s("copyright")) {block(width:100%,above:6pt,below:6pt,if en{[The supplied copyright authorization belongs in the printed thesis. Select Printed thesis to export it.]}else{[已填的著作權授權文件僅裝訂於紙本；選擇「紙本論文」即可輸出。]})}
     if printing and has(s("copyright")){s("copyright");next()}
   }
   set page(numbering:"i",number-align:center,footer-descent:6mm)
@@ -103,7 +104,14 @@
     s("acknowledgements")
     next()
   }
-  let zabs=if en{s("abstract-zh")}else{s("abstract")}
+  let merge-primary(k) = {
+    let a = s("abstract")
+    let b = s(k)
+    if b in (none, [], [ ]) or b == a { a }
+    else if a in (none, [], [ ]) { b }
+    else { a; parbreak(); b }
+  }
+  let zabs=if en{s("abstract-zh")}else{merge-primary("abstract-zh")}
   if has(zabs){
     zh({title-heading([中文提要]);zabs
       let keys=if en{g("keywords_zh",d:"")}else{meta.keywords_list.join("、")}
@@ -111,7 +119,7 @@
     })
     next()
   }
-  let eabs=if en{s("abstract")}else{s("abstract-en")}
+  let eabs=if en{merge-primary("abstract-en")}else{s("abstract-en")}
   if has(eabs){
     text-en({title-heading([Abstract]);eabs
       let keys=if en{meta.keywords_list}else{meta.keywords_en_list}
@@ -216,7 +224,7 @@
   if has(s("appendix")){
     next()
     counter(heading).update(0)
-    set heading(numbering:(..ns)=>if ns.pos().len()==1{if en{[Appendix #numbering("A",ns.pos().first()) ]}else{[附錄#numbering("一",ns.pos().first())　]}}else{numbering("A.1",..ns.pos())},supplement:if en{[Appendix]}else{[附錄]})
+    set heading(numbering:(..ns)=>if ns.pos().len()==1{if en{[Appendix #numbering("A",ns.pos().first()) ]}else{[附錄 #numbering("A",ns.pos().first())　]}}else{numbering("A.1",..ns.pos())},supplement:if en{[Appendix]}else{[附錄]})
     set figure(numbering:n=>[#numbering("A",counter(heading).get().first()).#n])
     set math.equation(numbering:n=>[(#numbering("A",counter(heading).get().first()).#n)])
     show heading.where(level:1):set text(size:12pt,weight:"bold")

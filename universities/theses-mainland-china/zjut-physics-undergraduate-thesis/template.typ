@@ -55,21 +55,6 @@
     })
     if not ug{v(16pt);cen([提交日期：#g("date")],n:14pt)}
   },m:(top:23mm,bottom:16mm,x:if ug{48mm}else{40mm}))}
-  if not ug{
-    set text(font:latin-serif)
-    if not blind and g("cover_en_pdf")!=""{oni-embed-pdf-pages(g("cover_en_pdf"),pages:(1,))}
-    else{leaf({
-      v(35pt);cen(g("title_en"),n:16pt,f:latin-serif,w:"bold");v(28pt)
-      for t in ("Dissertation Submitted to",en-school,"in partial fulfillment of the requirement","for the degree of",g("degree_en")){cen(t,n:14pt,f:latin-serif);v(14pt)}
-      align(center,image("seal.png",width:32mm));v(18pt)
-      if not blind{
-        cen([by],n:14pt,f:latin-serif);v(8pt);cen(p("author_en"),n:14pt,f:latin-serif);v(20pt)
-        cen([Dissertation Supervisor: #p("advisor_en")],n:14pt,f:latin-serif)
-        if p("co_advisor_en")!=""{v(8pt);cen([Associate Supervisor: #p("co_advisor_en")],n:14pt,f:latin-serif)}
-      }
-      v(28pt);cen(g("date_en"),n:14pt,f:latin-serif)
-    })}
-  }
   if not blind{
     if g("declaration_pdf")!=""{oni-embed-pdf-pages(g("declaration_pdf"),pages:(1,))}
     else{leaf({
@@ -109,18 +94,6 @@
         txt([论文（设计）指导教师（签名）　　　学科（方向）负责人（签名）#linebreak()主管院长（签名）])
       })}
     }
-  }
-  if not ug{
-    if not blind and g("title_pdf")!=""{oni-embed-pdf-pages(g("title_pdf"),pages:(1,))}
-    else{leaf({
-      grid(columns:(1fr,1fr),row-gutter:6pt,txt([中图分类号　#g("classification")],n:10.5pt),txt([学校代码　10337],n:10.5pt),txt([UDC　#g("udc")],n:10.5pt),txt([密级　#g("confidentiality")],n:10.5pt),grid.cell(colspan:2,txt([研究生类别　#g("training")],n:10.5pt)))
-      v(42pt);logo(63.5mm,12.4mm);v(19pt);cen(degree+"学位论文",n:20pt,f:sans,w:"bold");v(53pt)
-      cen(meta.title,n:16pt,f:sans,w:"bold");v(19pt);cen(g("title_en"),n:16pt,f:latin-serif);v(28pt)
-      grid(columns:(1fr,1fr),column-gutter:8pt,row-gutter:12pt,
-        txt([作者姓名　#name],n:14pt),txt([第一导师　#advisor],n:14pt),txt([学位类型　#dtype],n:14pt),txt([#(if pro{"合作导师"}else{"第二导师"})　#second],n:14pt),
-        txt([学科专业　#major],n:14pt),txt([培养单位　#department],n:14pt),txt([研究方向　#g("research")],n:14pt),txt([答辩委员会主席　#p("chair")],n:14pt))
-      v(50pt);txt([答辩日期：#g("defense_date")],n:14pt)
-    })}
   }
   let pg(loc)={
     let a=query(<zjut-front>).at(0,default:none);let b=query(<zjut-body>).at(0,default:none)
@@ -236,13 +209,13 @@
     for x in items{
       if root(x){
         if n>0 or app{new()};reset();n+=1
-        if app{let h=heading([附录#n　#x.body],numbering:none);let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]};counter(heading).update((n,0))}
+        if app{counter(heading).update(n - 1);let h=heading(x.body,numbering:k=>[附录 #numbering("A",k)],supplement:[节]);let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]};counter(heading).update((n,0))}
         else{x}
       }else{
         let q=calc.max(1,n)
-        set heading(numbering:if app{(..ys)=>numbering("1.1",..ys.pos())}else{chapter})
-        set figure(numbering:k=>if app{[附#(q)-#k]}else{numbering("1-1",q,k)})
-        set math.equation(numbering:k=>if app{[（附#(q)-#k）]}else{[（#(q)-#k）]})
+        set heading(numbering:if app{(..ys)=>numbering("A.1",..ys.pos())}else{chapter})
+        set figure(numbering:k=>if app{[#numbering("A-1",q,k)]}else{numbering("1-1",q,k)})
+        set math.equation(numbering:k=>if app{[（#numbering("A-1",q,k)）]}else{[（#(q)-#k）]})
         x
       }
     }

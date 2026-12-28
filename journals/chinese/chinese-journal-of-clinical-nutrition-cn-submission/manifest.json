@@ -13,7 +13,7 @@
   "category": "journal",
   "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A.csl",
   "reference": {
-    "label": "编辑部2015-03-30现行稿约及2026年34卷第5期原刊目录",
+    "label": "编辑部2015-03-30现行稿约",
     "url": "https://www.cjcn.cn/author/65752.jhtml"
   },
   "params": {
@@ -48,7 +48,7 @@
         "zh": "基金项目",
         "en": "Funding"
       },
-      "description": "填写实际基金名称和编号。"
+      "description": "填写基金名称和编号。"
     },
     "funding_en": {
       "type": "string",
@@ -56,7 +56,7 @@
         "zh": "英文基金",
         "en": "Funding in English"
       },
-      "description": "填写实际基金英文名称和编号。"
+      "description": "填写基金英文名称和编号。"
     },
     "trial_registration": {
       "type": "string",
@@ -64,7 +64,7 @@
         "zh": "试验注册",
         "en": "Trial registration"
       },
-      "description": "填写实际注册机构和注册号；无需注册则留空。"
+      "description": "填写注册机构和注册号；无需注册则留空。"
     },
     "trial_registration_en": {
       "type": "string",
@@ -72,7 +72,7 @@
         "zh": "英文试验注册",
         "en": "Trial registration in English"
       },
-      "description": "填写实际注册机构英文名和注册号。"
+      "description": "填写注册机构英文名和注册号。"
     },
     "ethics": {
       "type": "string",
@@ -80,7 +80,7 @@
         "zh": "伦理声明",
         "en": "Ethics statement"
       },
-      "description": "填写真实伦理审批及知情同意情况。"
+      "description": "填写伦理审批及知情同意情况。"
     },
     "conflict": {
       "type": "string",
@@ -88,7 +88,7 @@
         "zh": "利益冲突",
         "en": "Conflicts of interest"
       },
-      "description": "填写各作者实际利益冲突情况。"
+      "description": "填写各作者利益冲突情况。"
     },
     "contributions": {
       "type": "string",
@@ -96,7 +96,23 @@
         "zh": "作者贡献",
         "en": "Author contributions"
       },
-      "description": "填写各作者真实贡献。"
+      "description": "填写各作者贡献。"
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics statement"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
+    },
+    "anonymous_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflicts of interest"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "slotOrder": [
@@ -114,7 +130,9 @@
       "correspondence_en",
       "funding",
       "funding_en",
-      "contributions"
+      "contributions",
+      "ethics",
+      "conflict"
     ],
     "privateSlots": [
       "acknowledgements"

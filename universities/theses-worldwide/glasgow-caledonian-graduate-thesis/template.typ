@@ -13,7 +13,7 @@
   let names=if named {m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)} else {()}
   let award=if m("degree",d:"phd")=="other" {m("degree_title")} else {(phd:"Doctor of Philosophy",mphil:"Master of Philosophy",other:"Other research degree",).at(m("degree",d:"phd"),default:"Doctor of Philosophy")}
   let sz=12pt
-  let lead=6pt
+  let lead=8.7pt
   let gap=12pt
   let jump()=pagebreak(weak:true)
   set document(title:if has(m("title")){m("title")}else{"Glasgow Caledonian University Thesis"},author:names)

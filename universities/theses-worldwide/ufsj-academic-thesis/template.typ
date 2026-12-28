@@ -2,9 +2,14 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   let p(k,d:"")=meta.at(k,default:d)
-  let s(k)=slots.at(k,default:[])
+  let s(k)={
+    let main=slots.at(k,default:[])
+    let pt=slots.at("abstract-pt",default:none)
+    if k=="abstract" and meta.lang_code!="en" and pt not in (none,[],[ ]){if main in (none,[],[ ]){pt}else{[#main#parbreak()#pt]}}else{main}
+  }
   let has(x)=x not in (none,"",[],[ ])
   let en=meta.lang_code=="en"
+
   let tr(a,b)=if en{b}else{a}
   let named=not meta.is_blind
   let authors=if named{meta.authors.map(a=>a.name)}else{()}
@@ -134,7 +139,7 @@
     }
     next()
   }
-  if named and (pg or has(p("program")) or p("ai_use",d:"unselected")!="unselected"){
+  if named and (pg or has(p("program")) or p("ai_use",d:"unselected")!="unselected" or has(s("ai_description"))){
     {
       set text(font:latin-sans,lang:"pt",size:12pt)
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)

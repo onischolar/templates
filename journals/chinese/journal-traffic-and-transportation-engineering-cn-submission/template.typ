@@ -60,7 +60,7 @@
       let dates=((m("received"),"Received"),(m("revised"),"Received in revised form"),(m("accepted"),"Accepted")).filter(x=>x.first()!="")
       if dates.len()>0{item([Publication history: ],dates.map(x=>x.last()+" "+x.first()).join("; "),font:latin-serif)}
       if s("funding-en")!=[]{item([Funding: ],s("funding-en"),font:latin-serif)}
-      if marked and s("corresponding-bio-en")!=[]{item([\*Corresponding author: ],s("corresponding-bio-en"),font:latin-serif)}
+      if s("corresponding-bio-en")!=[]{item([\*Corresponding author: ],s("corresponding-bio-en"),font:latin-serif)}
     }
     v(8pt)
   })
@@ -76,7 +76,7 @@
       if dates.len()>0{[出版历程：#dates.map(x=>x.join()).join("，")]},
       if s("funding")!=[]{[基金项目：#s("funding")]},
       if s("author-bio")!=[]{[作者简介：#s("author-bio")]}else if first.at("biography",default:"")!="" or first.at("email",default:"")!=""{[作者简介：#bio(first)]},
-      if marked{[\*通信作者：#if s("corresponding-bio")!=[]{s("corresponding-bio")}else{bio(corr)}]},
+      if marked or s("corresponding-bio")!=[]{[\*通信作者：#if s("corresponding-bio")!=[]{s("corresponding-bio")}else{bio(corr)}]},
     ).filter(x=>x!=none)
   }
   context if measure(front(),width:width).height<=500pt{
@@ -147,7 +147,35 @@
     f
   }
   slots.body
-  if s("appendix")!=[]{s("appendix")}
+  if s("appendix")!=[]{
+    let app-label = [附录]
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+  }
   if not blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
   if slots.at("bibliography",default:none) not in (none,[],[ ]){
     block(sticky:true,above:9pt,below:4pt,text(font:hei,weight:"regular")[参考文献：#linebreak()#text(font:latin-serif,weight:"bold")[References:]])

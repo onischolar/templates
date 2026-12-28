@@ -4,7 +4,7 @@
   let get(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in ("",none,[],())
   let part=get("document_part",d:"preview")
-  let blind=get("is_blind")==true or part=="main"
+  let blind=meta.is_blind
   let authors=if blind{()}else{get("authors",d:())}
   let names=authors.map(a=>if has(a.at("name_en",default:"")){a.name_en}else{a.name})
   let aff(a)=a.at("affiliation_list",default:()).filter(u=>has(u.name)).dedup(key:u=>u.name)
@@ -17,7 +17,7 @@
   set text(font:("Arial",) + latin-sans,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en")
   set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
   let title()=block(width:100%,below:9pt,sticky:true,text(size:14pt,top-edge:14pt,bottom-edge:0pt,weight:"bold",meta.title))
-  if not blind and (authors.len()>0 or part=="title-page"){
+  if part=="title-page" or (not blind and authors.len()>0){
     title()
     for (i,a) in authors.enumerate(){
       block(width:100%,above:4pt,below:4pt,breakable:true,{
@@ -36,9 +36,9 @@
     if has(ack) or has(funding){band("Acknowledgments");if has(ack){ack;parbreak()};if has(funding){funding;parbreak()}}
     if has(get("publication_history")){band("Publication History");get("publication_history");parbreak()}
     if has(get("conflict_statement")){band("Declaration of Interest");get("conflict_statement");parbreak()}
-    if part=="preview"{pagebreak(weak:true)}
+    if part in ("preview","main"){pagebreak(weak:true)}
   }
-  if part!="title-page" or blind{
+  if part!="title-page"{
     title()
     let abs=slots.at("abstract",default:none)
     let labels=(("Background:","abstract_background"),("Methods:","abstract_methods"),("Results:","abstract_results"),("Conclusions:","abstract_conclusions"))

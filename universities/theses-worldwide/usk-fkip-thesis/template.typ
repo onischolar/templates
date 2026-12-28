@@ -180,35 +180,42 @@
   show table.cell:set text(size:fs)
   show table.cell:set par(first-line-indent:0pt,leading:single,spacing:single,justify:false)
   show figure.where(kind:table):f=>context{
-    let t=f.body.fields().at("children",default:(f.body,)).first()
-    let hd=t.fields().at("children",default:()).first(default:none)
-    if f.caption!=none and hd!=none and hd.func()==table.header{
-      let n=t.columns.len()
-      let equal=t.columns.all(x=>x==auto)
-      let available=140mm
-      let tw=if equal{available}else{measure(t,width:available).width}
-      set table(stroke:(x,y)=>(top:none,bottom:if y==0{.45pt}else{none}))
-      show table:t2=>{let attrs=t2.fields();let children=attrs.remove("children");if children.any(c=>c.func()==table.footer){t2}else{table(..attrs,..children,table.footer(repeat:false,table.cell(colspan:n,inset:0pt,stroke:(top:.5pt),[])))}}
-      
-      show table.cell:c=>context{
-        let head=c.y==0
-        let continued=head and here().page()>f.location().page()
-        let cap=if continued{
-          let num=f.caption.counter.at(f.location()).first()
-          let chap=counter(heading).at(f.location()).first()
-          let appendix=query(metadata.where(value:"appendix-start")).any(m=>m.location().page()<=f.location().page())
-          let prefix=if appendix{numbering("A",chap)+"."}else{str(chap)+"."}
-          block(width:tw+2pt,above:0pt,below:0pt,fill:white,inset:(bottom:6pt),align(left,compact([Tabel #prefix#num (lanjutan)])))
-        }else{[]}
-        let gap=if continued{measure(cap,width:tw).height}else{0pt}
-        block(width:if equal{tw*c.colspan/n}else{auto},above:0pt,below:0pt,{
-          if head and c.x==0{if continued{place(top+left,dx:-1pt,cap)};place(top+left,dy:gap,line(length:tw,stroke:.5pt))}
-          if continued{v(gap,weak:false)}
-          block(width:100%,inset:2pt,align(if head{center+top}else{left+top},c.body))
-        })
+    let p=oni-parts(f)
+    if p==none or p.body.func()!=table or f.caption==none{return f}
+    let t=p.body
+    let children=t.children
+    let hd=children.first(default:none)
+    if hd==none or hd.func()!=table.header{return f}
+    let n=t.columns.len()
+    let equal=t.columns.all(x=>x==auto)
+    let available=140mm
+    let opts=t.fields()
+    let _=opts.remove("children")
+    if equal{opts.insert("columns",(1fr,)*n)}
+    opts.insert("inset",0pt)
+    opts.insert("align",(_,y)=>if y<=1{center+top}else{left+top})
+    opts.insert("stroke",(_,y)=>if y==1{(top:.5pt,bottom:.45pt)}else{none})
+    let cap=context{
+      if here().page()>f.location().page(){
+        let num=f.caption.counter.at(f.location()).first()
+        let chap=counter(heading).at(f.location()).first()
+        let appendix=query(metadata.where(value:"appendix-start")).any(m=>m.location().page()<=f.location().page())
+        let prefix=if appendix{numbering("A",chap)+"."}else{str(chap)+"."}
+        block(width:100%,above:0pt,below:0pt,inset:(bottom:6pt),align(left,compact([Tabel #prefix#num (lanjutan)])))
       }
-      f
-    }else{f}
+    }
+    let new-header=table.header(table.cell(colspan:n,inset:0pt,stroke:none,cap),..hd.children)
+    let rest=children.slice(1)
+    let closing=block(height:4pt)
+    let rows=if children.any(c=>c.func()==table.footer){rest}else{rest+(table.footer(repeat:false,table.cell(colspan:n,inset:0pt,stroke:(top:.5pt),closing)),)}
+    show table.cell:c=>if c.y==0 or c.body==closing{c.body}else{block(width:100%,inset:2pt,align(if c.y==1{center+top}else{left+top},c.body))}
+    block(width:100%,breakable:true,[
+      #if p.above{p.captions;v(f.gap,weak:true)}
+      #align(center,table(..opts,new-header,..rows))
+      #if not p.above{v(f.gap,weak:true);p.captions}
+      #if p.note!=none{block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+      #p.footnotes
+    ])
   }
   set math.equation(numbering:n=>[(#n)],supplement:[Persamaan])
   show quote.where(block:true):set par(leading:single,spacing:single)

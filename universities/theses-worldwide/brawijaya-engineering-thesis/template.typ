@@ -138,6 +138,9 @@
     next()
     if ug and has(s("plagiarism-certificate")){front([SERTIFIKAT BEBAS PLAGIASI],outlined:false);s("plagiarism-certificate");next()}
     if has(s("dedication")){v(1fr);align(right,emph(s("dedication")));v(1fr);next()}
+    if ug and has(s("biography")){
+      block(width:100%,above:6pt,below:6pt,[Riwayat hidup dimuat dalam format tesis atau disertasi. Pilih jenis naskah yang sesuai.])
+    }
     if not ug{
       if has(s("biography")){front([RIWAYAT HIDUP],outlined:false);s("biography");next()}
       if has(s("acknowledgements")){front([UCAPAN TERIMA KASIH],outlined:false);s("acknowledgements");next()}

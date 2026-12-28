@@ -188,7 +188,11 @@
   counter(footnote).update(0)
   if supplement{
     if valid(s("appendix")){s("appendix")}else{s("body")}
-  }else{s("body")}
+  }else{
+    s("body")
+    if valid(s("appendix")){block(above:7.8pt,below:7.8pt,[附录未排入正文稿。请在「导出文件」中选择「独立附加说明（附录）」另存。])}
+  }
+  if not blind and not supplement and valid(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}
   let refs=slots.at("bib_entries",default:())
   if refs.len()>0 or (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     block(sticky:true,above:7.8pt,below:gap,text(font:black,size:point,weight:"bold",[参考文献：]))

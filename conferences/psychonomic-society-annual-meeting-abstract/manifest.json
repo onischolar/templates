@@ -1,0 +1,139 @@
+{
+  "id": "psychonomic-society-annual-meeting-abstract",
+  "name": {
+    "zh": "心理科学学会年会研究摘要",
+    "en": "Psychonomic Society Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 Psychonomic Society 年会的口头报告及海报摘要提交。",
+    "en": "For spoken and poster research abstracts at the Psychonomic Society Annual Meeting."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Psychonomic Society 2026 Annual Meeting Call for Abstracts",
+    "url": "https://www.psychonomic.org/page/2026callforabstracts"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Abstract text is limited to 1,250 characters including spaces; the title is excluded.",
+      "default": "abstract",
+      "options": [
+        "abstract",
+        "abstract-text",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "摘要与会议信息",
+          "en": "Abstract and submission details"
+        },
+        "abstract-text": {
+          "zh": "摘要文字",
+          "en": "Abstract text only"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "setup": true
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告类型",
+        "en": "Presentation type"
+      },
+      "default": "Poster",
+      "options": [
+        "Poster",
+        "Spoken presentation",
+        "Data Blitz"
+      ],
+      "setup": true
+    },
+    "topic_1": {
+      "type": "string",
+      "label": {
+        "zh": "主题一",
+        "en": "Topic 1"
+      },
+      "description": "Choose the first topic in the conference portal."
+    },
+    "topic_2": {
+      "type": "string",
+      "label": {
+        "zh": "主题二",
+        "en": "Topic 2"
+      },
+      "description": "Choose the second topic in the conference portal."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenter"
+      }
+    },
+    "membership": {
+      "type": "string",
+      "label": {
+        "zh": "会员类别",
+        "en": "Membership"
+      },
+      "description": "E.g. Graduate Student Member."
+    },
+    "sponsor_name": {
+      "type": "string",
+      "label": {
+        "zh": "推荐人",
+        "en": "Sponsor name"
+      }
+    },
+    "sponsor_email": {
+      "type": "string",
+      "label": {
+        "zh": "推荐人邮箱",
+        "en": "Sponsor email"
+      }
+    },
+    "sponsor_id": {
+      "type": "string",
+      "label": {
+        "zh": "推荐人会员号",
+        "en": "Sponsor member ID"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "conflicts",
+    "anonymous-conflicts"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter",
+      "membership",
+      "sponsor_name",
+      "sponsor_email",
+      "sponsor_id"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "conflicts"
+    ]
+  },
+  "requires": "0.19.0"
+}

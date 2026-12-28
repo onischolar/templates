@@ -1,0 +1,139 @@
+{
+  "id": "youngstown-state-university-graduate-thesis",
+  "name": {
+    "zh": "扬斯敦州立大学硕士与博士学位论文",
+    "en": "Youngstown State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于扬斯敦州立大学硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For thesis and dissertation at Youngstown State University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thesis/Dissertation Template (June 2026)",
+    "url": "https://d2607mcc9g3c6f.cloudfront.net/sites/default/files/2026-06/thesisdissertation_template_document-6-26.docx"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official award name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Official academic program name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Degree award month and year, e.g. May 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Thesis advisor"
+      },
+      "description": "Advisor’s full name.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "graduate_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "description": "Name of dean of Graduate Studies.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the copyright year if registered; otherwise omit.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "ai-statement",
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateParams": [
+      "advisor",
+      "committee",
+      "graduate_dean"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "preface",
+      "approval",
+      "ai-statement"
+    ]
+  }
+}

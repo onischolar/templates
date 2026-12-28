@@ -15,11 +15,13 @@
   let section(c,k)={
     if available(k){heading(numbering:none,c);s(k);parbreak()}
   }
-  let refs(lead:12pt,gap:12pt)={
-    if available("bibliography"){
+  let refs(lead:15.6pt,gap:15.6pt)={
+    if available("bibliography") or available("bib_manual"){
       pagebreak(weak:true)
       heading(numbering:none)[References]
-      render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:gap)
+      if available("bibliography") {
+        render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:gap)
+      } else { s("bib_manual") }
     }
   }
   let first-title(..args)={
@@ -31,7 +33,7 @@
   }
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set page(paper:"us-letter",margin:1in,numbering:none)
-  set par(first-line-indent:(amount:.5in,all:true),leading:12pt,spacing:12pt,justify:false)
+  set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
   show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
   show heading:set block(width:100%,above:18pt,below:6pt,sticky:true)
@@ -49,7 +51,7 @@
   show raw.where(block:true):oni-raw-block
 
   let part=g("output_part",d:"manuscript")
-  let named=part in ("title","disclosure") and not meta.is_blind
+  let named= part in ("title","disclosure","manuscript") and not meta.is_blind
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
   set page(numbering:"1",number-align:bottom+center)
   set heading(numbering:"1.1")
@@ -72,6 +74,7 @@
     return
   }
   first-title()
+  if named{for a in authors{describe-a(a);parbreak()};section([Author note],"author-note");section([Acknowledgements],"acknowledgements");section([Funding],"funding")}
   if available("abstract"){
     section([Abstract],"abstract")
     if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join("; ")])}

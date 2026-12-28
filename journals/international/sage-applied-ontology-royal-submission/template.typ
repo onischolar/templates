@@ -65,11 +65,26 @@
   let section(head, data) = if data != none and data != "" and data != [] { heading(head); data }
   if not meta.is_blind {
     section([Acknowledgements], slots.at("acknowledgements", default: none))
-    section([Declaration of conflicting interests], get("conflicts"))
-    section([Funding], get("funding"))
-    section([Author Biographies], slots.at("author-biographies", default: slots.at("biography", default: none)))
   }
-  section([Data availability], get(if meta.is_blind {"anonymous_data"} else {"data"}))
+  if not meta.is_blind {
+    heading[Statements and Declarations]
+    for (label,key) in (([Ethical considerations],"ethics"),([Consent to participate],"consent-participate"),([Consent for publication],"consent-publication"),([Declaration of conflicting interest],"conflicts"),([Funding statement],"funding"),([Data availability],"data-availability")) {
+      if not meta.is_blind or key not in ("conflicts","funding") {
+        heading(level:2,numbering:none,label)
+        let value=if key=="data-availability"{get(if meta.is_blind {"anonymous_data"} else {"data"})}else if key in ("conflicts","funding"){get(key)}else{slots.at(key,default:none)}
+        if value not in (none,"",[],[ ]){value}else{[Not applicable]}
+        parbreak()
+      }
+    }
+  } else {
+    let items=(( [Ethical considerations], slots.at("anonymous-ethics",default:none)),([Consent to participate],slots.at("anonymous-consent",default:none)),([Consent for publication],slots.at("anonymous-consent-publication",default:none)),([Data availability],get("anonymous_data")),([AI use declaration],slots.at("anonymous-ai-declaration",default:none)))
+    let present(x)=x not in (none,"",[],[ ])
+    if items.any(x=>present(x.last())) {
+      heading[Statements and Declarations]
+      for (label,value) in items {if present(value){heading(level:2,numbering:none,label);value;parbreak()}}
+    }
+  }
+  if not meta.is_blind {section([Author Biographies], slots.at("author-biographies", default: slots.at("biography", default: none)))}
   section([Supplemental material], slots.at("supplement", default: none))
   section([Notes], slots.at("endnotes", default: none))
   if slots.bibliography != none and slots.bibliography != [] {

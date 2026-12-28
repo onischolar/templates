@@ -32,7 +32,9 @@
    align(center,c)
  })
  let lines(cs)=cs.join(linebreak())
- set document(title:title,author:names,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:names,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:1in,numbering:none,header:none,footer:none)
  set text(font:latin-serif,lang:"en",region:"US",size:12pt,fill:black,hyphenate:false,top-edge:1em,bottom-edge:0pt)
  set par(justify:false,leading:15.6pt,spacing:15.6pt,first-line-indent:(amount:36pt,all:true))
@@ -86,6 +88,7 @@
  flip()
  front([Abstract],gap:if phd {59.7pt}else{66.6pt},listed:false)
  {set par(first-line-indent:0pt);s("abstract")}
+ keyword-note
  set page(numbering:"i",footer:folio("i"),footer-descent:0pt)
  counter(page).update(5)
  if not blind and m("preface")!=""{front([Preface],top:40.8pt,gap:if phd{22.7pt}else{29.6pt},listed:false);{set par(first-line-indent:0pt,justify:true);m("preface")};flip()}

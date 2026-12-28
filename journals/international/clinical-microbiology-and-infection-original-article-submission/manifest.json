@@ -1,0 +1,164 @@
+{
+  "id": "clinical-microbiology-and-infection-original-article-submission",
+  "name": {
+    "zh": "临床微生物学与感染（CMI）原创研究论文投稿",
+    "en": "Clinical Microbiology and Infection Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于《Clinical Microbiology and Infection》原创研究论文；300词结构化摘要、正文双倍行距与连续行号，温哥华数字引文。",
+    "en": "Original Articles for Clinical Microbiology and Infection. Structured abstract ≤300 words, double-spaced text with continuous line numbering and Vancouver numeric citations."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clinical-microbiology-and-infection-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Clinical Microbiology and Infection Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/clinical-microbiology-and-infection/publish/guide-for-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "figures-file"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "manuscript": {
+          "zh": "正文稿",
+          "en": "Main manuscript"
+        },
+        "figures-file": {
+          "zh": "图件稿",
+          "en": "Figures file"
+        }
+      },
+      "description": {
+        "zh": "选择完整稿、主稿或独立图件。匿名由软件开关控制。",
+        "en": "Choose the full manuscript, main manuscript, or separate figures. Anonymity follows the software switch."
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "description": "Required for the formatted manuscript; turn off only for an accessible reading copy if needed.",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address of the corresponding author.",
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "International telephone number.",
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "International fax number.",
+      "default": ""
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymous ethics"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "ethics",
+    "data-availability",
+    "ai-disclosure",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "author-contributions",
+    "credit",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "trial_registration",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "conflict-of-interest",
+      "credit",
+      "author-contributions",
+      "ethics",
+      "data-availability"
+    ]
+  }
+}

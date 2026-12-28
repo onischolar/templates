@@ -2,6 +2,42 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   show: oni-figures.with(translated:(image:[Fig.],table:[Table]),layout:p=>{
     let cap=block(width:100%,sticky:p.above,{
@@ -97,7 +133,7 @@
     oni-run-in-headings(slot("body"),levels:(3,))
   }
   if not meta.is_blind and has(slot("acknowledgements")){row([致谢：#slot("acknowledgements")])}
-  if has(slot("appendix")){heading(numbering:none)[附录];oni-run-in-headings(slot("appendix"),levels:(3,))}
+  if has(slot("appendix")){render-appendix(oni-run-in-headings(slot("appendix"),levels:(3,)))}
   if has(slot("bibliography")) or has(slot("bib_manual")){
     block(width:100%,above:6pt,below:4pt,sticky:true,text(font:zh-strong,size:10.5pt)[参考文献：])
     render-bib(slot("bibliography"),size:7.5pt,leading:4pt,hanging-indent:1.4em)

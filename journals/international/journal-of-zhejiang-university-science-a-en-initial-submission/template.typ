@@ -6,7 +6,7 @@
   let has(v)=v not in ("",none,(),[])
   let blind=get("is_blind")==true
   let part=get("output_part",d:"proof")
-  let byline=not blind and part!="main"
+  let byline=not meta.is_blind
   let main=blind or part!="title"
   let authors=if byline {get("authors",d:())} else {()}
   let nm(a)=if has(a.at("name_en",default:"")) {a.name_en} else {a.name}

@@ -1,6 +1,42 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show: oni-academic-defaults
   show: oni-figures.with(layout: p => {
     let cap = block(width: 100%, sticky: p.above, above: if p.above {0pt} else {5pt}, below: if p.above {5pt} else {0pt}, {
@@ -91,7 +127,7 @@
   set math.equation(numbering: "(1)", number-align: end)
   if has(slot("body")) { oni-run-in-headings(slot("body"), levels: (3, 4)) }
   if not meta.is_blind and has(slot("acknowledgements")) { row([#strong[致谢：]#slot("acknowledgements")]) }
-  if has(slot("appendix")) { heading(numbering: none)[附录]; oni-run-in-headings(slot("appendix"), levels: (3, 4)) }
+  if has(slot("appendix")) { render-appendix(oni-run-in-headings(slot("appendix"), levels: (3, 4))) }
   if has(get("ai_statement")) { row([#strong[AI使用说明：]#get("ai_statement")], fs: 10.5pt, pitch: 17pt) }
   if has(get("title_en")) { row(get("title_en"), fs: 14pt, face: latin-serif, pitch: 20pt, where: center, gap: 8pt, weight: "bold", sticky: true) }
   if has(slot("abstract-en")) { row([#strong[Abstract: ]#slot("abstract-en")], fs: 10pt, face: latin-serif, pitch: 16pt) }

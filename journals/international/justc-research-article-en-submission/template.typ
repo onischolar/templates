@@ -47,7 +47,9 @@
   show heading:it=>context {sec(if it.level==1 {it.body} else {[#hnum(it). #it.body]},level:it.level)}
   set math.equation(numbering:"(1)")
   set figure(numbering:"1")
+  show figure.where(kind:image):set figure(alt:"Figure content is displayed at the end of the manuscript.")
   show figure.where(kind:image):_=>metadata(none)
+  show figure.where(kind:table):set figure(alt:"Table content is displayed at the end of the manuscript.")
   show figure.where(kind:table):_=>metadata(none)
   let moved(k)=k==image or k==table
   let fig-name(k,n)=[#if k==image {[Figure]} else {[Table]} #n]

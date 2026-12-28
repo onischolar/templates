@@ -1,0 +1,60 @@
+{
+  "id": "esa-sociology-conference-abstract",
+  "name": {
+    "zh": "欧洲社会学协会 ESA 大会摘要",
+    "en": "European Sociological Association (ESA) Conference Abstract"
+  },
+  "description": {
+    "zh": "适用于 ESA 双年大会研究网络、跨组研讨、研究专题及半全体会议的论文摘要。",
+    "en": "For ESA biennial conference paper abstracts in research networks, joint sessions, research streams and semi-plenaries."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "17th ESA Conference Call for Papers — Notes for Authors, p. 3",
+    "url": "https://www.europeansociology.org/media/27141b71-85ad-40d5-beec-ea503a82e585"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The ESA conference accepts an abstract up to 250 words and does not require a full paper. The complete copy is for personal checking.",
+      "setup": true,
+      "default": "abstract",
+      "options": [
+        "abstract",
+        "proof"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "投稿摘要",
+          "en": "Submission abstract"
+        },
+        "proof": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

@@ -54,7 +54,7 @@
   }
   set heading(numbering:section)
   show heading:hd=>context{
-    let n=if hd.numbering==none{[]}else{section(..counter(heading).at(hd.location()))}
+    let n=if hd.numbering==none{[]}else if hd.numbering==section{section(..counter(heading).at(hd.location()))}else{[#numbering(hd.numbering,..counter(heading).at(hd.location())) ]}
     block(width:100%,sticky:true,above:lead,below:lead,{
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
       pad(left:if hd.level==1{0pt}else{2em},
@@ -120,7 +120,35 @@
   show table.cell:c=>if has-note(c.body){render-endnotes(c.body)}else{c}
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   render-endnotes(s("body"))
-  if has(s("appendix")){heading(numbering:none)[附录];render-endnotes(s("appendix"))}
+  if has(s("appendix")){
+    let app-label = [附录]
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    render-endnotes(app)
+  }
   if not meta.is_blind and has(s("acknowledgements")){full([致谢：#s("acknowledgements")],fs:8.83pt)}
   context{
     let notes=query(<flw-endnote>)

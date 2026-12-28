@@ -1,6 +1,42 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show:oni-academic-defaults
   set footnote(numbering: page-footnotes("①"))
   show: oni-caption-en-above
@@ -31,7 +67,7 @@
   set par(first-line-indent:(amount:2em,all:true),leading:lead,spacing:lead,justify:true)
   set heading(numbering:"1.1")
   show heading:hd=>context{
-    let n=if hd.numbering==none{[]}else{numbering("1.1",..counter(heading).at(hd.location()))}
+    let n=if hd.numbering==none{[]}else{numbering(hd.numbering,..counter(heading).at(hd.location()))}
     block(width:100%,sticky:true,above:if hd.level==1{pitch}else{lead},below:lead,{
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
       text(font:zh-sans,weight:"bold",size:if hd.level==1{11.8pt}else{size},[#n#h(.85em)#hd.body])
@@ -108,7 +144,7 @@
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   s("body")
-  if has("appendix"){heading(numbering:none)[附录];s("appendix")}
+  if has("appendix"){render-appendix(s("appendix"))}
   if not meta.is_blind and g("author_contributions")!=""{
     field([作者贡献声明：],g("author_contributions"))
   }

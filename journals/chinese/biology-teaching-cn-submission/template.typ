@@ -102,7 +102,7 @@
   show table: set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   set math.equation(numbering:"(1)",number-align:end)
   let inline-title(it)=context [
-    #h(-2em)#text(font:zh-kai,size:10.5pt,weight:"regular")[#numbering("1.1",..counter(heading).at(it.location()))#h(1em)#it.body]#h(1em)
+    #h(-2em)#text(font:zh-kai,size:10.5pt,weight:"regular")[#numbering(it.numbering,..counter(heading).at(it.location()))#h(1em)#it.body]#h(1em)
   ]
   show heading.where(level:2):inline-title
   show heading.where(level:3):inline-title
@@ -111,7 +111,43 @@
   show heading.where(level:6):inline-title
 
   oni-run-in-headings(slot("body"),levels:(2,3,4,5,6))
-  if present(slot("appendix")) {heading(numbering:none)[附录];oni-run-in-headings(slot("appendix"),levels:(2,3,4,5,6))}
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { "附录 " + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:[节])
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:[式])
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none)[附录]}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+  if present(slot("appendix")) {render-appendix(slot("appendix"), bare:{heading(numbering:none)[附录]}, transform:x=>oni-run-in-headings(x,levels:(2,3,4,5,6)))}
   if named and present(slot("acknowledgements")) {heading(numbering:none)[致谢];slot("acknowledgements")}
   if named and present(get("funding")) {
     [（基金项目：#get("funding")）]

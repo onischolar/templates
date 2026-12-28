@@ -2,6 +2,23 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  // Notes in the front matter remain readable without relying on page-bottom
+  // placement inside a floating full-width block.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
+
  show: oni-academic-defaults
  set page(paper:"a4",margin:25.4mm,header:none,footer:none,numbering:none)
  show footnote.entry: _=>[]
@@ -11,7 +28,7 @@
  let ok(x)=x!=none and x!="" and x!=[]
  let m(k)=meta.at(k,default:none)
  let s(k)=slots.at(k,default:[])
- let p(l,b)=if ok(b){par([#l#b])}
+ let p(l,b)=if ok(b){[#l#b];parbreak()}
  let centerline(b,size:12pt,face:zh-serif,bold:false,above:7pt,below:7pt)=if ok(b){
   block(width:100%,sticky:true,above:above,below:below,{
    set par(first-line-indent:0pt,justify:false)
@@ -43,7 +60,7 @@
   let v=au(x).map(u=>u.name).dedup().filter(u=>not en or enname(u)!=none)
   if v.len()>0{super(v.map(u=>str(n(u))).join(","))}
  }
- if authors.len()>0 or (not meta.is_blind and ("author_bio","author_bio_en","contact","contact_en","funding","funding_en").any(k=>ok(m(k)))){
+ if authors.len()>0 or (not meta.is_blind and (("author_bio","author_bio_en","contact","contact_en","funding","funding_en").any(k=>ok(m(k))) or ok(s("acknowledgements")))){
   title-zh()
   {
    set par(first-line-indent:0pt)
@@ -58,6 +75,7 @@
    let mails=authors.map(a=>a.at("email",default:none)).filter(ok).dedup()
    p([电子邮箱：],mails.join("；"))
    p([资助项目：],m("funding"))
+   p([致谢：],s("acknowledgements"))
   }
   title-en()
   {
@@ -99,7 +117,49 @@
    }
   }
   slots.body
-  if ok(s("appendix")){centerline([附录]);s("appendix")}
+  if ok(s("appendix")){{
+      let ap-content=s("appendix")
+      let ap-items=ap-content.fields().at("children",default:(ap-content,))
+      let ap-has-title=ap-items.any(x=>x.func()==heading and x.depth==1)
+      counter(heading).update(0)
+      let ap-heading(..ns)={
+        let nums=ns.pos()
+        if nums.len()==1 {[附录 #numbering("A",nums.first())]}
+        else {numbering("A.1",..nums)}
+      }
+      set heading(numbering:ap-heading,supplement:[附录])
+      let render-appendix(run,index)={
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        let ap-number(n)=numbering("A1",index,n)
+        show figure.where(kind:image):set figure(numbering:ap-number)
+        show figure.where(kind:table):set figure(numbering:ap-number)
+        set math.equation(numbering:n=>[(#ap-number(n))])
+        run.join()
+      }
+      if not ap-has-title {
+        heading(numbering:none)[附录 A]
+        counter(heading).update(1)
+        render-appendix(ap-items,1)
+      }else{
+        let ap-run=()
+        let ap-index=1
+        let ap-started=false
+        for it in ap-items {
+          if it.func()==heading and it.depth==1 {
+            if ap-started {
+              render-appendix(ap-run,ap-index)
+              ap-run=()
+              ap-index+=1
+            }
+            ap-started=true
+          }
+          ap-run.push(it)
+        }
+        render-appendix(ap-run,ap-index)
+      }
+    }}
  }
  let en-lines(k)={
   let v=m(k)

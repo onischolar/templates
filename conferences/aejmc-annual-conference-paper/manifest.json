@@ -1,0 +1,77 @@
+{
+  "id": "aejmc-annual-conference-paper",
+  "name": {
+    "zh": "美国新闻传播教育学会 AEJMC 年会论文",
+    "en": "Association for Education in Journalism and Mass Communication (AEJMC) Conference Paper"
+  },
+  "description": {
+    "zh": "适用于 AEJMC 年会完整论文、学生竞赛及研究进行中提案的匿名投稿。",
+    "en": "For AEJMC annual conference full papers, student competition submissions, and research-in-progress proposals."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "AEJMC Uniform Call for Papers (2026) and 2027 Mass Communication and Society Division Paper Call",
+    "url": "https://community.aejmc.org/aejmc-events/conference/paper-competition"
+  },
+  "params": {
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Submission type"
+      },
+      "description": "MC&S accepts full papers only; Moeller is the MC&S student contest. RIP applies to participating groups.",
+      "setup": true,
+      "default": "full",
+      "options": [
+        "full",
+        "student",
+        "moeller",
+        "progress"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整论文",
+          "en": "Full paper"
+        },
+        "student": {
+          "zh": "学生竞赛",
+          "en": "Student Paper Competition"
+        },
+        "moeller": {
+          "zh": "Moeller学生竞赛",
+          "en": "Moeller Student Paper Competition"
+        },
+        "progress": {
+          "zh": "研究进行中",
+          "en": "Research in Progress"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Short paper title for the running head, up to 50 characters."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai-declaration",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

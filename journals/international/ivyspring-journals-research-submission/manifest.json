@@ -12,10 +12,10 @@
     "en": "For submissions to the Ivyspring journals Theranostics, Nanotheranostics, International Journal of Biological Sciences, Journal of Cancer, International Journal of Medical Sciences."
   },
   "reference": {
-    "label": "Theranostics manuscript format and matching Ivyspring journal Instructions for Authors, December 2026",
+    "label": "Theranostics Instructions for Authors",
     "url": "https://www.thno.org/ms/author"
   },
-  "citationStyle": "nlm-citation-sequence-brackets",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ivyspring-journals-research-submission/citation.csl",
   "requires": "0.18.4",
   "slotOrder": [
     "abstract",
@@ -141,7 +141,7 @@
         "zh": "通讯地址",
         "en": "Correspondence address"
       },
-      "description": "Enter the corresponding author actual full postal address.",
+      "description": "Enter the corresponding author full postal address.",
       "setup": false,
       "default": ""
     },
@@ -151,7 +151,7 @@
         "zh": "通讯电话",
         "en": "Correspondence phone"
       },
-      "description": "Enter an actual phone number if applicable.",
+      "description": "Enter an phone number if applicable.",
       "setup": false,
       "default": ""
     },
@@ -161,7 +161,7 @@
         "zh": "传真",
         "en": "Fax"
       },
-      "description": "Enter an actual fax number if applicable.",
+      "description": "Enter an fax number if applicable.",
       "setup": false,
       "default": ""
     },
@@ -174,6 +174,24 @@
       "description": "Enter abbreviations and definitions separated by semicolons, e.g. QA: quality assurance.",
       "setup": false,
       "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Optional for other journals; IJBS submission always includes line numbers.",
+      "default": false
+    },
+    "accessible_reading_copy": {
+      "type": "boolean",
+      "label": {
+        "zh": "无障碍阅读版",
+        "en": "Accessible reading copy"
+      },
+      "description": "For a separate reading copy, omit line numbers. Turn off for journal submission.",
+      "default": false
     }
   }
 }

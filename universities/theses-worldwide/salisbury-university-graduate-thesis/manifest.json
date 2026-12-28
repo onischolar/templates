@@ -1,0 +1,174 @@
+{
+  "id": "salisbury-university-graduate-thesis",
+  "name": {
+    "zh": "索尔兹伯里大学硕士与博士学位论文",
+    "en": "Salisbury University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于索尔兹伯里大学硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For theses and dissertations at Salisbury University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate School Scholarly Project Manual",
+    "url": "https://www.salisbury.edu/administration/academic-affairs/graduate-studies-and-research/graduate-studies/_files/Scholarly-project-Manual.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Department or school name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and department.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names and departments, separated by semicolons.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the optional copyright notice.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Name of the bibliography section for your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "approval": {
+      "type": "string",
+      "label": {
+        "zh": "审批页",
+        "en": "Approval page"
+      },
+      "description": "Standard signatures, nursing approval names, or omit the accompanying sheet.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "nursing",
+        "none"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "签字页",
+          "en": "Standard"
+        },
+        "nursing": {
+          "zh": "护理学院",
+          "en": "Nursing"
+        },
+        "none": {
+          "zh": "不附",
+          "en": "Omit"
+        }
+      }
+    },
+    "program_director": {
+      "type": "string",
+      "label": {
+        "zh": "项目主任",
+        "en": "Program director"
+      },
+      "description": "Name of the graduate program director.",
+      "setup": false,
+      "default": ""
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Date of nursing approval.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "endnotes",
+    "appendix"
+  ]
+}

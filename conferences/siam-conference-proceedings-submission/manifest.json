@@ -5,17 +5,17 @@
     "en": "SIAM Proceedings and SODA Review Manuscript"
   },
   "description": {
-    "zh": "适用于 SIAM 会议论文（ACDA、ALENEX、CT、PP、SDM、SODA 等），另有 SODA 2027 初审单栏格式。",
-    "en": "For SIAM proceedings papers (ACDA, ALENEX, CT, PP, SDM, SODA and related events); includes SODA 2027 review format."
+    "zh": "适用于 SIAM 会议论文，包括 SODA 匿名审稿与单栏终稿、SOSA 署名审稿。",
+    "en": "SIAM proceedings manuscripts, including SODA anonymous review and single-column final papers, and SOSA named review."
   },
   "class": "article",
   "category": "general",
   "lang": "en-US",
   "reference": {
-    "label": "SIAM Proceedings official macros 2.0 January 2025; SODA27 and ACDA27 submissions",
+    "label": "SIAM Proceedings official macros 2.0 January 2025",
     "url": "https://www.siam.org/publications/proceedings/"
   },
-  "citationStyle": "association-for-computing-machinery",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/siam-conference-proceedings-submission/references.csl",
   "requires": "0.18.4",
   "params": {
     "format": {
@@ -24,10 +24,14 @@
         "zh": "稿件版式",
         "en": "Manuscript format"
       },
-      "description": "Select proceedings format or the SODA 2027 single-column anonymous review layout.",
+      "description": "Choose conference and review/final layout. Enable anonymous review for SODA and ALENEX. Review-only ALENEX appendices are separate.",
       "options": [
         "proceedings",
-        "soda-review"
+        "soda-review",
+        "soda-final",
+        "sosa-review",
+        "alenex-review",
+        "alenex-final"
       ],
       "optionLabels": {
         "proceedings": {
@@ -35,8 +39,24 @@
           "en": "Proceedings"
         },
         "soda-review": {
-          "zh": "SODA 匿名审稿",
+          "zh": "SODA 审稿版",
           "en": "SODA review"
+        },
+        "soda-final": {
+          "en": "SODA final single column",
+          "zh": "SODA 单栏终稿"
+        },
+        "sosa-review": {
+          "zh": "SOSA 审稿版",
+          "en": "SOSA review"
+        },
+        "alenex-review": {
+          "zh": "ALENEX 审稿版",
+          "en": "ALENEX review"
+        },
+        "alenex-final": {
+          "en": "ALENEX proceedings",
+          "zh": "ALENEX 正式论文"
         }
       },
       "default": "proceedings",
@@ -48,7 +68,15 @@
         "zh": "版权声明",
         "en": "Copyright line"
       },
-      "description": "Enter the exact statement from the signed copyright form; leave blank if unassigned."
+      "description": "For SODA final, enter the copyright statement from the organizer’s signed form."
+    },
+    "journal_status": {
+      "type": "string",
+      "label": {
+        "en": "Journal submission status",
+        "zh": "期刊投稿状态"
+      },
+      "description": "ALENEX: disclose the status of any simultaneous journal submission on the first page."
     }
   },
   "slotOrder": [
@@ -59,6 +87,8 @@
     "funding",
     "author-contributions",
     "data-availability",
+    "anonymous-acknowledgements",
+    "ai-use",
     "bibliography"
   ],
   "review": {

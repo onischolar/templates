@@ -15,7 +15,7 @@
   let step = 24pt
   set document(title: m("title"), author: people)
   set text(font: latin-sans, size: 12pt, fill: black, lang: "en", region: "GB", top-edge: 1em, bottom-edge: 0pt)
-  set par(leading: 12pt, spacing: 12pt, justify: false, first-line-indent: 0pt)
+  set par(leading: 15.6pt, spacing: 15.6pt, justify: false, first-line-indent: 0pt)
   set page(paper: "a4", margin: (left: 30mm, right: 20mm, top: 30mm, bottom: 30mm), number-align: center + bottom, numbering: if m("prelim_numbering") == "none" { none } else { "i" })
   let next() = pagebreak(weak: true)
   let front-heading(x) = {

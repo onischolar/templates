@@ -5,10 +5,10 @@
 #let oni-template(meta:(:),slots:(:))={
   let get(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",(),[])
-  let blind=get("is_blind")==true
-  let mode=if blind {"review"}else{get("export_part",d:"final")}
-  let covered=mode=="cover" and not blind
-  let hid=blind or mode=="review"
+  let blind=meta.is_blind
+  let mode=get("export_part",d:"final")
+  let covered=mode=="cover"
+  let hid=blind
   let authors=if hid{()}else{get("authors",d:())}
   let own(a)=a.at("affiliation_list",default:()).filter(u=>has(u.name))
   let pool=authors.map(own).flatten()
@@ -73,7 +73,7 @@
     }
     if mode=="final" {block(width:100%,below:base,fill:blue,align(right,strong[Research Paper]))}
     title()
-    if mode=="final" and authors.len()>0 {
+    if mode in ("final","review") and authors.len()>0 {
       block(width:100%,below:base,align(left,authors.map(a=>{
         let refs=own(a).map(u=>u.name).dedup().map(n=>str(ids.position(k=>k==n)+1))
         [#nm(a)#if refs.len()>0 {super(refs.join(","))}#if a.at("corresponding",default:false)==true {[\*]}]
@@ -102,7 +102,7 @@
       slots.body
     }
     if "appendix" in slots {slots.appendix}
-    if not hid and mode=="final" and "acknowledgements" in slots {
+    if not hid and mode in ("final","preview","review") and "acknowledgements" in slots {
       label1([Acknowledgements])
       slots.acknowledgements
     }
@@ -118,4 +118,8 @@
       if entries.len()>0 {oni-bib-default(mode:"plain",entries:entries,leading:1.65pt,entry-spacing:12.65pt)}
     }
   }
+
+
+
+
 }

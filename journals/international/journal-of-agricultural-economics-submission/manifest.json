@@ -1,0 +1,140 @@
+{
+  "id": "journal-of-agricultural-economics-submission",
+  "name": {
+    "zh": "农业经济学期刊投稿稿",
+    "en": "Journal of Agricultural Economics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Agricultural Economics 匿名初稿、修回稿、具名题名页、图表与补充材料。",
+    "en": "For Journal of Agricultural Economics initial and revised anonymous manuscripts, named title page, artwork and supporting material."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Journal of Agricultural Economics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14779552/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "revised",
+        "title",
+        "review-copy",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "合并图表文件",
+          "en": "Separate figures and tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "revised": {
+          "zh": "修订稿",
+          "en": "Revised manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
+        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+      },
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Manuscript word count, for example 7500."
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL codes"
+      },
+      "description": "Economic literature classification codes, for example Q12; Q18."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "author-note",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "anonymous-data-availability",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "practitioner-points",
+    "anonymous-acknowledgements",
+    "human-subjects-deception",
+    "permission",
+    "trial-registration",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "human-subjects-deception",
+      "permission",
+      "trial-registration"
+    ]
+  },
+  "class": "article"
+}

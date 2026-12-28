@@ -89,6 +89,29 @@
       "description": "Enable continuous line numbers for journal review.",
       "setup": true,
       "default": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement section",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "Declare none",
+          "zh": "无利益冲突"
+        }
+      },
+      "description": "Select Declare none only if it applies to all authors; otherwise enter the competing interests statement."
     }
   },
   "slotOrder": [
@@ -104,8 +127,10 @@
     "conclusion",
     "acknowledgements",
     "competing-interests",
+    "anonymous-competing-interests",
     "author-contributions",
     "data-availability",
+    "anonymous-data-availability",
     "bibliography",
     "appendix",
     "figure-legends",
@@ -124,7 +149,8 @@
       "funding",
       "author-contributions",
       "competing-interests",
-      "ai-disclosure"
+      "ai-disclosure",
+      "data-availability"
     ]
   }
 }

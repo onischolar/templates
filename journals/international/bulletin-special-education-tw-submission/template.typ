@@ -6,7 +6,7 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let has(c)=c not in (none,"",[])
-  let named=m("document_kind")=="accepted" and not meta.is_blind
+  let named = not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let face=if en{latin-serif}else{zh-serif}
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({if en{[(continued)]}else{[（續）]};v(4pt)})},repeat-caption:true,table-align:left)
@@ -45,9 +45,10 @@
     }
   }
   if star and has(m("corresponding")) and not authors.any(a=>a.name==m("corresponding")){row(footnote(numbering:"*",identity))}
-  if has(s("abstract")){
-    if en{row([#strong[Abstract] #s("abstract")],indent:.5in,above:12pt)}
-    else{row(s("abstract"),indent:2em,above:12pt)}
+  let primary-ab=if has(s("abstract")){s("abstract")}else{s(if en{"abstract-en"}else{"abstract-zh"})}
+  if has(primary-ab){
+    if en{row([#strong[Abstract] #primary-ab],indent:.5in,above:12pt)}
+    else{row(primary-ab,indent:2em,above:12pt)}
   }
   if meta.keywords_list.len()>0{row([#strong(if en{[Keywords: ]}else{[關鍵詞：]})#meta.keywords_list.join(if en{", "}else{"、"})],below:12pt)}
   set heading(numbering:(..n)=>{
@@ -132,5 +133,10 @@
     }
     if has(translated){row(local(translated),f:f,indent:if en{2em}else{.5in})}
     if has(kw){row(local([#strong(if en{[關鍵詞：]}else{[Keywords: ]})#kw]),f:f)}
+  }
+  if has(s("abstract")) and has(s(if en {"abstract-en"} else {"abstract-zh"})) and s("abstract")!=s(if en {"abstract-en"} else {"abstract-zh"}) {
+    block(width:100%,text(style:"italic",if en {"Both English abstract fields contain text. The other version is retained in your manuscript. Clear the main abstract field to use it."}
+      else if meta.at("lang",default:"zh-CN")=="zh-TW" {"兩個中文摘要欄都有內容。目前使用主摘要；若要改用中文專用欄，請清空主摘要。"}
+      else {"两个中文摘要栏都有内容。当前使用主摘要；如需改用中文专用栏，请清空主摘要。"}))
   }
 }

@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "sleep",
   "reference": {
-    "label": "SLEEP – official author instructions (accessed 2026-12-27)",
+    "label": "SLEEP – official author instructions",
     "url": "https://academic.oup.com/sleep/pages/author-guidelines"
   },
   "params": {
@@ -63,7 +63,7 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Complete manuscript includes appendices and citations. Select Separate supplementary material to export only the Appendix slot.",
+      "description": "For independently numbered references, create a separate supplement manuscript with only its own content and references.",
       "setup": true,
       "default": "review-copy",
       "options": [
@@ -100,8 +100,10 @@
     "discussion",
     "acknowledgements",
     "data-availability",
+    "data-availability-blind",
     "author-contributions",
     "ethics",
+    "ethics-blind",
     "bibliography",
     "tables",
     "figure-legends",
@@ -112,6 +114,10 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "ethics"
     ]
   },
   "requires": "0.18.4"

@@ -41,14 +41,15 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "For separate files, place separately submitted figures and tables in their respective sections. Main text retains captions.",
+      "description": "Separate figures, tables or supporting material. Create a separate draft for supplemental references not in the main text.",
       "setup": true,
       "default": "review-copy",
       "options": [
         "review-copy",
         "manuscript",
         "figures-file",
-        "tables-file"
+        "tables-file",
+        "supplement"
       ],
       "optionLabels": {
         "review-copy": {
@@ -66,6 +67,10 @@
         "tables-file": {
           "zh": "独立表格",
           "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
         }
       }
     }
@@ -83,11 +88,13 @@
     "acknowledgements",
     "funding",
     "data-availability",
+    "data-availability-blind",
     "competing-interests",
     "bibliography",
     "figure-legends",
     "tables",
-    "figures"
+    "figures",
+    "supporting-information"
   ],
   "requires": "0.18.4",
   "review": {
@@ -96,7 +103,9 @@
       "acknowledgements",
       "author-contributions",
       "funding",
-      "correspondence"
+      "correspondence",
+      "data-availability",
+      "competing-interests"
     ]
   }
 }

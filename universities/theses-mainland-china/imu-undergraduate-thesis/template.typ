@@ -120,16 +120,18 @@
   }
   let spread(items,app:false)={
     let k=0
-    if app and not items.any(is-chapter){new();restart();k=1;heading([附录 1],numbering:none)}
+    if app and not items.any(is-chapter){new();restart();k=1;heading([附录 A],numbering:none);counter(heading).update(1)}
     for x in items{
       if is-chapter(x){
         if app or k>0{new-chapter()}
         restart()
         if app{
           k+=1
-          let h=heading([附录 #numbering("1",k)　#x.body],numbering:none)
+          counter(heading).update(k - 1)
+          let h=heading(x.body,numbering:n=>[附录 #numbering("A",n)],supplement:[节])
           let a=x.at("label",default:none)
           if a==none{h}else{[#h#a]}
+          counter(heading).update((k,0))
         }else if x.body in ([结论],[结论与展望],[结论与建议],[总结与展望]){
           let h=heading(x.body,numbering:none)
           let a=x.at("label",default:none)
@@ -141,9 +143,9 @@
         if label==none{h}else{[#h#label]}
       }else{
         let j=calc.max(1,k)
-        set figure(numbering:n=>numbering(if app{"1-1"}else{"1.1"},j,n))
-        set math.equation(numbering:n=>[(#numbering(if app{"1-1"}else{"1.1"},j,n))])
-        x
+        set figure(numbering:n=>numbering(if app{"A1"}else{"1.1"},j,n))
+        set math.equation(numbering:n=>[(#numbering(if app{"A1"}else{"1.1"},j,n))])
+        if app{set heading(numbering:"A.1",supplement:[节]);x}else{x}
       }
     }
   }

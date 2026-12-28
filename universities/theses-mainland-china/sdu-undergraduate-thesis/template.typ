@@ -170,7 +170,7 @@
   if has("appendix"){
     next()
     counter(heading).update(0)
-    set heading(numbering:(..ns)=>{let n=ns.pos();if n.len()==1{[#if english{[Appendix]}else{[附　录]} #numbering("A",n.first())]}else{numbering("A.1",..n)}})
+    set heading(numbering:(..ns)=>{let n=ns.pos();if n.len()==1{[#if english{[Appendix]}else{[附录]} #numbering("A",n.first())]}else{numbering("A.1",..n)}})
     show heading.where(level:1):set text(size:18pt)
     let app-figure(n)=numbering("A.1",calc.max(1,counter(heading).get().first()),n)
     let app-table(n)=numbering("A-1",calc.max(1,counter(heading).get().first()),n)
@@ -179,7 +179,7 @@
     set math.equation(numbering:n=>[(#app-table(n))])
     let ap=seq(s("appendix"))
     reset()
-    if not ap.any(x=>x!=none and x.func()==heading and x.at("depth",default:1)==1){heading(if english{[Appendix A]}else{[附　录 A]},numbering:none,outlined:true)}
+    if not ap.any(x=>x!=none and x.func()==heading and x.at("depth",default:1)==1){heading(if english{[Appendix A]}else{[附　录 A]},numbering:none,outlined:true);counter(heading).update(1)}
     for x in ap{
       if x!=none and x.func()==heading and x.at("depth",default:1)==1{reset()}
       x

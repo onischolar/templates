@@ -64,6 +64,10 @@
   } else if mode == "supplement" {
     if meta.title != "" { block(below:11pt,text(size:14pt,weight:"bold",meta.title)) }
     part("appendix","Supplementary material")
+    if has("appendix") and has("bibliography") {
+      heading(numbering:none)[References]
+      render-bib(slots.bibliography,size:11pt,leading:15.6pt,entry-spacing:16pt)
+    }
   } else {
   if not is-main or not false {
     {

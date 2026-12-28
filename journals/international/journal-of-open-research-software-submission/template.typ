@@ -1,10 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let slots = if meta.is_blind {
+    let review-slots = slots
+    for (original, anonymous) in (("competing-interests", "anonymous-competing-interests"),) {
+      let _ = review-slots.remove(original, default: none)
+      if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
+    }
+    review-slots
+  } else { slots }
+  let valid-alt(a,t)=a not in (none,"") and a.replace(regex("[[:space:]]+")," ")!="" and a.replace(regex("[[:space:]]+")," ")!=number-text(t).replace(regex("[[:space:]]+")," ")
   show: oni-academic-defaults
   let s(k) = slots.at(k, default: [])
   let g(k, d: "") = meta.at(k, default: d)
   let has(x) = x not in (none, "", [], [ ])
+  let mode=g("document_mode",d:"manuscript")
+  let main=mode=="manuscript"
   let authors = if meta.is_blind { () } else { meta.authors }
   let affiliations(a) = a.at("affiliation_list", default: ()).map(u => if u.at("name_en", default: "") != "" { u.name_en } else { u.name }).filter(u => u != "").dedup()
   let units = authors.map(affiliations).flatten().dedup()
@@ -22,7 +33,7 @@
     }
   }
 
-  set document(title: if has(meta.title) { meta.title } else { "Software metapaper" }, author: authors.map(a => a.name))
+  set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: (top: 72pt, x: 89.85pt, bottom: 113.4pt), numbering: none)
   set text(font: latin-serif, size: 12pt, lang: "en", top-edge: 0.8em, bottom-edge: -0.2em)
   set par(first-line-indent: 0pt, leading: 3pt, spacing: 9pt, justify: false)
@@ -37,11 +48,40 @@
   show figure.where(kind: image): set figure(supplement: [Figure])
   show figure.where(kind: table): set figure(supplement: [Table])
   show figure.where(kind: table): set figure.caption(position: top)
-  set figure.caption(separator: [. ])
+  set figure.caption(separator: [: ])
   show figure.caption: set text(size: 10pt)
   show figure.caption: set par(first-line-indent: 0pt, leading: 2.5pt, spacing: 3pt, justify: false)
   show figure.caption: set align(left)
   show figure.caption.where(position: top): set block(sticky: true)
+  let alt-list(x) = {
+    if x==none{return ()}
+    if x.func()==image {
+      let a=x.at("alt",default:none)
+      if a in (none,"",[]){()}else{(a,)}
+    }else if x.has("children"){x.children.map(alt-list).flatten()}
+    else if x.has("body"){alt-list(x.body)}
+    else {()}
+  }
+  show figure.where(kind:image):set figure(alt:"Legend for figure supplied separately") if main
+  show figure.where(kind:image): it=>if main {context {
+      let p=oni-parts(it)
+      if p==none {it}else{
+        block(width:100%,above:6pt,below:6pt,sticky:p.note!=none,align(left,{
+          if p.number!=none{strong(p.number);[: ]}
+          if p.title!=none{p.title}
+        }))
+        if p.body.func()==grid{
+          show image:none
+          show figure.where(kind:"oni-subfigure"):set figure(alt:"Legend for separately supplied panel")
+          p.body
+        }
+        if p.translated!=none{block(p.translated)}
+        if p.note!=none{block(p.note)}
+        let alts=alt-list(p.body).filter(a => valid-alt(a,p.title)).dedup()
+        block(width:100%,align(left,[*Alt text:* #if alts.len()>0{alts.join("; ")}else{[Supply a concise description of this figure, distinct from its caption.]}]))
+        p.footnotes
+      }
+    }}else{it}
   show table: set text(size: 10pt)
   show table: set par(leading: 2pt, spacing: 3pt)
   set table(inset: (x: 3pt, y: 4pt))

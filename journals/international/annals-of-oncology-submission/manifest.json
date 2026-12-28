@@ -1,0 +1,107 @@
+{
+  "id": "annals-of-oncology-submission",
+  "name": {
+    "zh": "《Annals of Oncology》研究论文投稿稿",
+    "en": "Annals of Oncology (Ann Oncol) Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Annals of Oncology（Ann Oncol）研究论文投稿，含结构式摘要与独立补充材料导出。",
+    "en": "For Annals of Oncology (Ann Oncol) research submissions with structured abstracts and separate supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "annals-of-oncology",
+  "reference": {
+    "label": "General Instructions",
+    "url": "https://academic.oup.com/annonc/pages/General_Instructions"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Enter the type, for example Original Article.",
+      "default": "Original Article",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter full street, city, postcode, country and phone details."
+    },
+    "output_part": {
+      "type": "string",
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "For independently numbered references, create a separate supplement manuscript with only its own content and references.",
+      "options": [
+        "manuscript",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "论文正文",
+          "en": "Manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据可用性",
+        "en": "Anonymous data availability"
+      },
+      "description": {
+        "zh": "供匿名审稿填写，不含可识别作者或机构的信息。",
+        "en": "Statement for anonymized review without author- or institution-identifying details."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "key-message",
+    "highlights",
+    "body",
+    "acknowledgements",
+    "funding",
+    "disclosure",
+    "data-availability",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "disclosure",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4"
+}

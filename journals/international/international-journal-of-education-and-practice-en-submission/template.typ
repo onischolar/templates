@@ -6,7 +6,7 @@
  let p(k)=meta.at(k,default:"")
  let ok(v)=v not in (none,"",[],[ ])
  let part=p("manuscript_part")
- let named=not meta.is_blind and part!="manuscript"
+ let named = not meta.is_blind and ((part!="manuscript") or part in ("manuscript",))
  let authors=if named{meta.authors}else{()}
  let T(c,z:12pt,w:"regular",sty:"normal")=text(c,font:latin-serif,size:z,top-edge:z,bottom-edge:0pt,weight:w,style:sty,lang:"en")
  let B(c,above:0pt,below:0pt,sticky:false)=block(width:100%,above:above,below:below,sticky:sticky,c)

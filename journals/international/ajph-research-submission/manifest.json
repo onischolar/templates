@@ -13,7 +13,7 @@
   "lang": "en-US",
   "citationStyle": "american-journal-of-public-health",
   "reference": {
-    "label": "AJPH Author Guidelines (official text archived in University of Toledo 2023 thesis appendix, pp. 116–118)",
+    "label": "AJPH Author Guidelines",
     "url": "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send%3Faccession%3Dtoledo1683235900093888%26disposition%3Dinline#page=133"
   },
   "params": {
@@ -63,28 +63,28 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Select anonymous manuscript, named title page, or full review copy. Do not include identifying text in review sections.",
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
       "setup": true,
       "options": [
         "manuscript",
-        "review-copy",
-        "title-page"
+        "title-page",
+        "review-copy"
       ],
       "optionLabels": {
         "manuscript": {
-          "en": "Anonymous manuscript (separate title page)",
-          "zh": "匿名正文（独立题名页）"
+          "zh": "主稿",
+          "en": "Main manuscript"
         },
         "review-copy": {
           "en": "Complete review copy (includes figures)",
           "zh": "完整核对稿（含图）"
         },
         "title-page": {
-          "en": "Separate title page",
-          "zh": "独立题名页"
+          "zh": "独立题名页",
+          "en": "Separate title page"
         }
       },
-      "default": "review-copy"
+      "default": "manuscript"
     },
     "line_numbers": {
       "type": "boolean",
@@ -117,6 +117,7 @@
     "discussion",
     "public-health-implications",
     "data-availability",
+    "data-availability-blind",
     "bibliography",
     "tables",
     "figure-legends",
@@ -127,6 +128,12 @@
     "privateFields": [
       "author_degrees",
       "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "funding"
     ]
   },
   "requires": "0.18.4"

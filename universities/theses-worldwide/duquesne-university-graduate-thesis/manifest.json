@@ -1,0 +1,205 @@
+{
+  "id": "duquesne-university-graduate-thesis",
+  "name": {
+    "zh": "迪尤肯大学硕博学位论文",
+    "en": "Duquesne University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于迪尤肯大学研究生学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Duquesne University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ETD Formatting Guidelines and 2026 Front Matter Template",
+    "url": "https://guides.library.duq.edu/etd/templates"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree name, e.g. Master of Science.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Department or school name.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Month and year of graduation.",
+      "setup": true,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Name and title; separate lines with |, e.g. Ada Example | Professor of Physics.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Separate members with semicolons, names and titles with |, e.g. Ada Example | Professor; Joe Example | Professor.",
+      "setup": false,
+      "default": ""
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the optional copyright notice.",
+      "setup": false,
+      "default": ""
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Name of the bibliography section for your citation style.",
+      "setup": false,
+      "default": ""
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or dissertation.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "margin": {
+      "type": "string",
+      "label": {
+        "zh": "左右边距",
+        "en": "Side margins"
+      },
+      "description": "Match school or department requirements.",
+      "setup": true,
+      "default": "normal",
+      "options": [
+        "normal",
+        "wide"
+      ],
+      "optionLabels": {
+        "normal": {
+          "zh": "1 英寸",
+          "en": "1 inch"
+        },
+        "wide": {
+          "zh": "1.25 英寸",
+          "en": "1.25 inches"
+        }
+      }
+    },
+    "copyright_mode": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include a notice or the required blank copyright page.",
+      "setup": false,
+      "default": "notice",
+      "options": [
+        "notice",
+        "none"
+      ],
+      "optionLabels": {
+        "notice": {
+          "zh": "版权声明",
+          "en": "Copyright notice"
+        },
+        "none": {
+          "zh": "留空",
+          "en": "Blank copyright page"
+        }
+      }
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批日期",
+        "en": "Approval date"
+      },
+      "description": "Defense or approval date.",
+      "setup": false,
+      "default": ""
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Name and title; separate lines with |, e.g. Ada Example | Professor of Physics.",
+      "setup": false,
+      "default": ""
+    },
+    "department_head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Name and title; separate lines with |, e.g. Ada Example | Professor of Physics.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "copyright",
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "introduction",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ]
+}

@@ -76,7 +76,7 @@
   }
   let nfmt(..ns)=ns.pos().map(str).join(".")
   let head-num(it)=if it.numbering==none{[]}else{context {numbering(nfmt,..counter(heading).at(it.location()))+h(.6em)}}
-  if m("toc",d:true)!=false{
+  {
     v(23pt)
     heading-center([目　录])
     {

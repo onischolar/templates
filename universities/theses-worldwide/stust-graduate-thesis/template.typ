@@ -66,7 +66,13 @@
   })
   cover()
   let nodes(x) = if x.has("children") { x.children } else { (x,) }
-  let full = has(s("abstract")) or has(s("abstract-en")) or has(s("abstract-zh")) or has(s("approval")) or has(slots.body)
+  let full = (
+    has(s("abstract")) or has(s("abstract-en")) or has(s("abstract-zh")) or has(s("approval")) or has(slots.body)
+    or has(s("bibliography"))
+    or has(s("appendix"))
+    or has(s("bib_manual"))
+    or (not meta.is_blind and (has(s("acknowledgements")) or has(s("vita"))))
+  )
   if full {
     if physical { page(..paper,numbering:none,header:none,footer:none,[]) }
     cover()

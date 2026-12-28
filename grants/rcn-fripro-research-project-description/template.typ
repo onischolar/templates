@@ -60,4 +60,30 @@
   sec("management","3.2 Project organisation and management")
   refs()
   if has(s("appendix")){answer-content("appendix")}
+
+  // Filled fields belonging to another official form or attachment remain in the manuscript.
+  let omitted-field-notice(keys, en, zh, tw, ko, ar, private:false) = {
+    if (not private or not meta.is_blind) and keys.any(k => slots.at(k,default:none) not in (none,"",[],[ ],())) {
+      let lang = meta.at("lang", default:"en")
+      let code = meta.at("lang_code", default:"en")
+      let notice = if lang in ("zh-TW","zh-HK","zh-Hant") { "目前匯出稿未包含已填寫的其他欄目。" + tw }
+      else if code == "zh" { "当前导出件不包含已填写的其他栏目。" + zh }
+      else if code == "ko" and ko != en { "현재 내보내기에 다른 양식의 입력 내용이 포함되어 있지 않습니다. " + ko }
+      else if code == "ar" and ar != en { "هذا التصدير لا يتضمن محتوى النموذج الآخر. " + ar }
+      else { "Content entered for another form is not included in this export. " + en }
+      block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,breakable:true,text(notice))
+    }
+  }
+  if m("scheme",d:"researcher") != "mobility" {
+    omitted-field-notice(
+      (
+      "career-prospects",
+    ),
+      "Choose International mobility under Project type to review career prospects.",
+      "请切换“国际流动研究者”查看职业前景。",
+      "請切換“國際流動研究者”查看職業前景。",
+      "Choose International mobility under Project type to review career prospects.",
+      "Choose International mobility under Project type to review career prospects.",
+    )
+  }
 }

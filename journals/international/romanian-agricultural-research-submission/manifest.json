@@ -1,0 +1,66 @@
+{
+  "id": "romanian-agricultural-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/romanian-agricultural-research-submission/rar.csl",
+  "name": {
+    "zh": "《罗马尼亚农业研究》投稿论文",
+    "en": "Romanian Agricultural Research — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《罗马尼亚农业研究》研究论文投稿。",
+    "en": "For research manuscripts submitted to Romanian Agricultural Research."
+  },
+  "reference": {
+    "label": "Romanian Agricultural Research — Instructions to Authors",
+    "url": "https://new.incda-fundulea.ro/index.php?Itemid=133&id=33&lang=en&option=com_content&view=article"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the manuscript or cover letter.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "cover-letter"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿附信",
+          "en": "Cover letter"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

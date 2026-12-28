@@ -77,8 +77,14 @@
       let c=s("abstract-"+(if en{"en"}else{"zh"})+"-"+k)
       if has(c){[#strong(l) #c]}
     }).filter(v=>v!=none)
-    if src.len()>0{src.join([　])}
-    else{s(if en{"abstract-en"}else{"abstract"})}
+    let whole=s(if en{"abstract-en"}else{"abstract"})
+    if src.len()>0 {
+      src.join([　])
+      if has(whole) {
+        linebreak()
+        [当前使用分项摘要；清空分项后可改用整段摘要。]
+      }
+    } else { whole }
   }
   if has(abst()){row([#text(font:zh-strong)[\[摘要\]] #abst()],font:zh-serif,fs:10.5pt)}
   if meta.keywords_list.len()>0{row([#text(font:zh-strong)[关键词：]#meta.keywords_list.join("；")],font:zh-serif,fs:10.5pt)}

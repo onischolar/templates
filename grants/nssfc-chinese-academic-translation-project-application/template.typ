@@ -106,6 +106,7 @@
       bdc([通讯地址]),table.cell(colspan:3,val("press_address")),
       bdc([机构网址]),table.cell(colspan:3,val("press_website")),
       bdc([联系人]),if blind{[] }else{val("press_contact")},bdc([职务]),val("press_role"),
+      bdc([部门]),table.cell(colspan:3,val("press_department")),
       bdc([电话]),if blind{[]}else{val("press_phone")},bdc([邮箱]),if blind{[]}else{val("press_email")},
       bdc([预计发行量（册）]),val("print_run"),bdc([发行商]),val("distributor"),
       bdc([纸质发行地区]),val("print_markets"),bdc([数字发行平台]),val("digital_platform"))

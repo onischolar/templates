@@ -28,7 +28,7 @@
   let face = if get("face", d: "serif") == "serif" { latin-serif } else { latin-sans }
   let size = if get("size", d: "12") == "11" { 11pt } else { 12pt }
   let double = get("spacing", d: "1.5") == "Double"
-  let lead = if double { if size == 11pt { 16pt } else { 15.6pt } } else { size * .5 }
+  let lead = if double { if size == 11pt { 16pt } else { 15.6pt } } else { size*.725 }
   let pg = lead + 8pt
   let binding = get("binding", d: "Electronic") == "Bound hard copy"
   let left-margin = if binding { 40mm } else { 25mm }
@@ -146,7 +146,7 @@
     if has(s("appendix")) {
       next()
       counter(heading).update(0)
-      set heading(numbering: "A.1")
+      set heading(numbering: "A.1", supplement: [Appendix])
       s("appendix")
     }
     if named { front([Published Works], s("publications")) }

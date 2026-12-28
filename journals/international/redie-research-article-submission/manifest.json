@@ -1,0 +1,71 @@
+{
+  "id": "redie-research-article-submission",
+  "name": {
+    "en": "Revista Electrónica de Investigación Educativa (REDIE) Research Article",
+    "zh": "《电子教育研究杂志》（REDIE）研究论文投稿"
+  },
+  "description": {
+    "en": "Manuscript template for research articles submitted to Revista Electrónica de Investigación Educativa (REDIE).",
+    "zh": "适用于墨西哥下加利福尼亚自治大学《电子教育研究杂志》（REDIE）研究论文投稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "es",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/redie-research-article-submission/citation.csl",
+  "reference": {
+    "label": "REDIE Directrices para autores y plantilla APA 7",
+    "url": "https://redie.uabc.mx/redie/authorGuidelinesv3"
+  },
+  "requires": "0.19.0",
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Archivo",
+        "zh": "导出文件"
+      },
+      "description": {
+        "en": "Elija el manuscrito o la página inicial de identificación. Active el anonimato de forma independiente.",
+        "zh": "选择主稿或独立作者信息页；匿名开关独立控制。"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscrito",
+          "zh": "投稿稿"
+        },
+        "title-page": {
+          "en": "Página inicial",
+          "zh": "作者信息页"
+        },
+        "complete": {
+          "en": "Documento completo",
+          "zh": "完整稿"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "conflict-of-interest",
+    "funding",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "conflict-of-interest",
+      "funding"
+    ]
+  }
+}

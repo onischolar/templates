@@ -1,0 +1,66 @@
+{
+  "id": "ecpr-general-conference-paper",
+  "name": {
+    "zh": "欧洲政治研究联合会 ECPR 大会论文",
+    "en": "European Consortium for Political Research (ECPR) General Conference Paper"
+  },
+  "description": {
+    "zh": "适用于 ECPR 大会个人论文、专题组提案和初投论文摘要。",
+    "en": "For ECPR General Conference papers, individual paper abstracts and panel proposals."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "ECPR GC27 Guidelines and Deadlines — Individual Papers and Panel Proposals",
+    "url": "https://ecpr.eu/Events/Event/Content?EventID=373&ID=1710"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Proposal: title, abstract and 3–8 approved keywords. Accepted papers are shared before the meeting.",
+      "setup": true,
+      "default": "paper",
+      "options": [
+        "paper",
+        "abstract",
+        "panel"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "会议论文",
+          "en": "Conference paper"
+        },
+        "abstract": {
+          "zh": "论文摘要",
+          "en": "Paper abstract"
+        },
+        "panel": {
+          "zh": "专题组提案",
+          "en": "Panel proposal"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "panel-papers",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

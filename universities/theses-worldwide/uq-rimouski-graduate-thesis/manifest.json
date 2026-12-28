@@ -1,0 +1,165 @@
+{
+  "id": "uq-rimouski-graduate-thesis",
+  "name": {
+    "zh": "魁北克大学里穆斯基分校硕士与博士学位论文",
+    "en": "Université du Québec à Rimouski Mémoire et Thèse"
+  },
+  "description": {
+    "zh": "适用于魁北克大学里穆斯基分校传统格式硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For conventional master’s and doctoral theses at Université du Québec à Rimouski. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Guide de rédaction des mémoires et thèses, mai 2021",
+    "url": "https://biblio.uqar.ca/ld.php?content_id=35242884"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Type de document"
+      },
+      "description": "Mémoire de maîtrise ou thèse de doctorat.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Mémoire"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Thèse"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Grade"
+      },
+      "description": "Ex. maître ès sciences.",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Nom du programme.",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Date de dépôt"
+      },
+      "description": "Mois et année.",
+      "setup": true,
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Membres du jury"
+      },
+      "description": "Nom, rôle et établissement; séparer par des points-virgules.",
+      "setup": false,
+      "default": ""
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Direction"
+      },
+      "description": "Nom et établissement.",
+      "setup": true,
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Sous-titre"
+      },
+      "description": "Sous-titre du travail.",
+      "setup": false,
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "Mots-clés anglais"
+      },
+      "description": "Mots-clés anglais, séparés par des virgules.",
+      "setup": false,
+      "default": ""
+    },
+    "initial_date": {
+      "type": "string",
+      "label": {
+        "zh": "初次提交日期",
+        "en": "Dépôt initial"
+      },
+      "description": "Date du dépôt initial.",
+      "setup": false,
+      "default": ""
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript version"
+      },
+      "description": "Electronic review omits the binding leaves. Select the printed version to include the blank protective pages required by the guide.",
+      "setup": false,
+      "default": "draft",
+      "options": [
+        "draft",
+        "print"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "电子审阅稿",
+          "en": "Electronic review PDF"
+        },
+        "print": {
+          "zh": "装订印刷稿",
+          "en": "Printed binding version"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "avertissement",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography",
+    "index"
+  ]
+}

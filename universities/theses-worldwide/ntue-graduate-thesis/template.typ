@@ -182,4 +182,8 @@
     if not nodes(s("appendix")).any(x => x.func() == heading and x.depth == 1) { heading(words.app, numbering: none) }
     s("appendix")
   }
+
+  if (not printed) and not meta.is_blind and ("declaration",).any(k=>slots.at(k,default:none) not in (none,"",[],[ ],())) {
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(if meta.lang_code == "zh" { "已填簽名之原創性暨生成式 AI 聲明不列於電子版。請切換「紙本版」查看，依規定裝訂於審定書之後。" } else { "The signed originality and AI declaration is included in the printed thesis only. Choose Print edition to review it." }))
+  }
 }

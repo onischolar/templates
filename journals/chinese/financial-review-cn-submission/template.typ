@@ -133,7 +133,17 @@
   }
   slot("body")
   if has(slot("appendix")) {
-    heading(numbering: none)[附录]
+    let app = slot("appendix")
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { [附录 #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    counter(heading).update(0)
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none)[附录 A]
+      counter(heading).update(1)
+    }
     counter(figure.where(kind: image)).update(0)
     counter(figure.where(kind: table)).update(0)
     counter(math.equation).update(0)
@@ -141,7 +151,7 @@
       show figure.where(kind: image): set figure(supplement: [附图])
       show figure.where(kind: table): set figure(supplement: [附表])
       set math.equation(numbering: "（附1）", supplement: [式])
-      slot("appendix")
+      app
     }
   }
   let refs = slots.at("bib_entries", default: ())

@@ -11,7 +11,7 @@
   let main-font=("Perpetua",)+latin-serif
   let article=p("article_type",default:"research")
   let author-doc=p("output_type",default:"manuscript")=="author-details"
-  let named=not meta.is_blind and (author-doc or article=="review")
+  let named=not meta.is_blind
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
   set text(font:main-font,size:11pt,lang:lang,top-edge:1em,bottom-edge:0pt)
@@ -69,10 +69,12 @@
     if named{author-block();v(7pt)}
     let abslabel=tr([Resumen:], [Resum:], [Abstract:])
     let kwlabel=tr([Palabras clave:], [Paraules clau:], [Keywords:])
-    if has(s("abstract")){
+    let own-key="abstract-"+lang
+    let own-abstract=if has(s("abstract")){s("abstract")}else{s(own-key)}
+    if has(own-abstract){
       block(width:100%,inset:(left:12.5mm),above:10pt,below:5pt,{
         set par(first-line-indent:0pt,leading:3.5pt,spacing:6pt,justify:true)
-        [#strong(abslabel) #s("abstract")]
+        [#strong(abslabel) #own-abstract]
         if meta.keywords_list.len()>0{parbreak();[#strong(kwlabel) #meta.keywords_list.join("; ")]}
       })
     }else if meta.keywords_list.len()>0{
@@ -80,6 +82,9 @@
         set par(first-line-indent:0pt,justify:false)
         [#strong(kwlabel) #meta.keywords_list.join("; ")]
       })
+    }
+    if has(s("abstract")) and has(s(own-key)) and s("abstract")!=s(own-key) {
+      block(width:100%,inset:(left:12.5mm),text(size:9pt,style:"italic",tr([Se han completado dos resúmenes en la misma lengua. Se utiliza el resumen principal; vacíe ese campo para usar el otro.],[S’han emplenat dos resums en la mateixa llengua. S’utilitza el resum principal; buideu aquest camp per a utilitzar l’altre.],[Two same-language abstract fields contain text. The main abstract is used; clear it to use the other version.])))
     }
     let translated(key,ttl,a,klabel,content,keys,code)={
       if has(ttl) or has(content) or has(keys){

@@ -1,0 +1,84 @@
+{
+  "id": "haaga-helia-university-of-applied-sciences-thesis",
+  "name": {
+    "zh": "哈格-赫利亚应用科学大学学位论文",
+    "en": "Haaga-Helia University of Applied Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于哈格-赫利亚应用科学大学英语本科及硕士论文。OniScholar 社区模板。",
+    "en": "For English-language bachelor’s and master’s theses at Haaga-Helia University of Applied Sciences. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "haaga-helia-university-of-applied-sciences-harvard",
+  "reference": {
+    "label": "Guidelines for long reports and theses",
+    "url": "https://mediapankki.haaga-helia.fi/sharing/product/594609af0a1c3ac0?lang=fi"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Select the type of UAS degree.",
+      "setup": true,
+      "default": "bachelor",
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Degree awarded, e.g. Bachelor of Business Administration.",
+      "setup": true,
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of completion, e.g. 2027.",
+      "setup": true,
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Subtitle, if applicable.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

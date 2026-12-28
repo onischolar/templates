@@ -1,45 +1,31 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-
 #let oni-template(meta: (:), slots: (:)) = {
+  let locale-notice(en,zh,tw)=if meta.at("lang",default:"en") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.at("lang_code",default:"en")=="zh"{zh}else{en}
   show: oni-academic-defaults
-  let slot(k) = slots.at(k, default: none)
+  let slot(k) = slots.at(if meta.is_blind and k in ("data-availability",) {k+"-blind"} else {k}, default: none)
   let get(k, default: "") = meta.at(k, default: default)
   let filled(v) = v not in (none, [], [ ], "")
   let has(k) = filled(slot(k))
   let mode = get("document_mode", default: "review-copy")
-  let named = not meta.is_blind and mode != "anonymous-main"
+  let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
-  let affname(u) = if u.at("name_en", default: "") != "" {
-    u.name_en
-  } else {
-    u.at("name", default: "")
-  }
+  let affname(u) = if u.at("name_en",default:"")!=""{u.name_en}else{u.at("name",default:"")}
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
   let all-units = authors.map(units).flatten().dedup()
-  let contacts = authors.filter(a => a.at("corresponding", default: false))
-  if contacts.len() == 0 {
-    let eligible = authors.filter(a => filled(a.at("email", default: "")))
-    if eligible.len() > 0 { contacts = (eligible.first(),) }
-  }
-  let part(k, title, titled: true) = {
-    if has(k) {
-      let content = slot(k)
-      let nodes = content.fields().at("children", default: (content,))
-      if titled and not nodes.any(h => h.func() == heading and (h.fields().at("level", default: auto) == 1 or (h.fields().at("level", default: auto) == auto and h.fields().at("depth", default: 1) == 1))) {
-        if k in ("introduction","methods","results","discussion","conclusion") {heading(title)} else {heading(numbering: none, title)}
-      }
-      content
-      parbreak()
+  let designated=authors.filter(a=>a.at("corresponding",default:false))
+  let eligible=authors.filter(a=>filled(a.at("email",default:"")))
+  let contacts=if designated.len()>0{designated}else{eligible.slice(0,calc.min(1,eligible.len()))}
+  let part(k, title, titled: true) = if has(k) {
+    let content = slot(k)
+    let nodes = content.fields().at("children", default: (content,))
+    if titled and not nodes.any(h => h.func() == heading and (h.fields().at("level", default: auto) == 1 or (h.fields().at("level", default: auto) == auto and h.fields().at("depth", default: 1) == 1))) {
+      if k in ("introduction","methods","results","discussion","conclusion") {heading(title)} else {heading(numbering: none, title)}
     }
+    content
+    parbreak()
   }
-  let field(k, label) = {
-    let value = get(k)
-    if filled(value) {
-      [#strong(label) #value]
-      parbreak()
-    }
-  }
+  let field(k,label)=if filled(get(k)){block(width:100%,[#strong(label) #get(k)])}
   let spacing-style = get("spacing_style", default: "double")
   let lead = if spacing-style == "normal" {5pt} else {15.6pt}
   let space = if spacing-style == "normal" {8pt} else {18.6pt}
@@ -51,57 +37,125 @@
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set block(above: space + 6pt, below: lead, sticky: true)
   show heading: set par(first-line-indent: 0pt)
-  show heading.where(level: 2): set text(size: 12pt, weight: "bold")
   show heading.where(level: 3): set text(size: 12pt, style: "italic")
-  show heading.where(level: 4): set text(size: 11pt, weight: "regular", style: "italic")
-  show heading.where(level: 5): set text(size: 11pt, weight: "regular")
-  show heading.where(level: 6): set text(size: 11pt, weight: "regular", style: "italic")
-  set par.line(numbering: n => text(size: 9pt, str(n)), numbering-scope: "document", number-margin: left, number-align: right, number-clearance: 10pt) if get("line_numbers", default: true)
-  show raw: set par.line(numbering: none)
-  show figure: set par.line(numbering: none)
-  show footnote.entry: set par.line(numbering: none)
+  show heading.where(level:4).or(heading.where(level:6)): set text(size:11pt,weight:"regular",style:"italic")
+  show heading.where(level:5): set text(size:11pt,weight:"regular")
+  set par.line(numbering: n => text(size: 9pt, str(n)), numbering-scope: "document", number-margin: left, number-align: right, number-clearance: 10pt) if get("line_numbers", default: true) and mode!="notation-file"
+  show selector(raw).or(figure).or(footnote.entry):set par.line(numbering:none)
   show footnote.entry: set text(size: 10pt) if spacing-style == "double-all"
   show footnote.entry: set par(leading: 13pt, spacing: 13pt) if spacing-style == "double-all"
   set figure(numbering: "1", gap: 7pt)
   set figure.caption(separator: [. ])
-  show figure.where(kind: table): set figure.caption(position: top)
-  show figure.where(kind: image): set figure.caption(position: bottom)
-  show figure.caption: set par(first-line-indent:0pt, leading: lead, spacing: lead)
-  show figure.caption: it => block(width: 100%, sticky: it.position == top, align(left, it))
+  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:lead)
+  show figure.caption:it=>block(width:100%,sticky:it.position==top,align(left,it))
   show figure: set block(above: space, below: space)
   set table(align: left + top, inset: (x: 4pt, y: 6pt))
   show table.cell: set par(first-line-indent: 0pt, leading: if spacing-style == "double-all" {lead} else {4pt}, spacing: if spacing-style == "double-all" {lead} else {4pt}, justify: false)
   set math.equation(numbering: "(1)", number-align: right)
   show math.equation.where(block: true): set block(above: 12pt, below: 12pt)
-  let title-line() = {
-    if filled(meta.title) {
-      block(width: 100%, below: 12pt, sticky: authors.len() > 0,
-        text(size: 14pt, weight: "bold", meta.title))
+  let title-line()=if filled(meta.title){block(width:100%,below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold",meta.title))}
+  let author-line() = if authors.len() > 0 {
+    block(width: 100%, below: 8pt, {
+      for (i, a) in authors.enumerate() {
+        if i > 0 { if i == authors.len()-1 { [ and ] } else { [, ] } }
+        a.name
+        let markers = units(a).map(u => numbering("a", all-units.position(x => x == u)+1))
+        if markers.len() > 0 {super(markers.join(","))}
+        if a in contacts {super("*")}
+        if filled(a.at("note",default:"")){footnote(a.note)}
+      }
+    })
+    for (i,u) in all-units.enumerate(){block(width:100%,[#super(numbering("a",i+1)) #u])}
+    for a in authors.filter(a=>filled(a.at("address",default:"")) and a not in contacts and a.address not in units(a)){block(width:100%,[#a.name: #a.address])}
+    for a in contacts {
+      [*Corresponding author:* #a.name]
+      let e = a.at("email", default: "")
+      if filled(e){[, #link("mailto:" + e, e)]}
+      if filled(a.at("address",default:"")){[, #a.address]}
+      parbreak()
     }
   }
-  let author-line() = {
-    if authors.len() > 0 {
-      set par(first-line-indent: 0pt, justify: false)
-      block(width: 100%, below: 8pt, {
-        for (i, a) in authors.enumerate() {
-          if i > 0 { if i == authors.len()-1 { [ and ] } else { [, ] } }
-          a.name
-          let markers = units(a).map(u => numbering("a", all-units.position(x => x == u)+1))
-          if markers.len() > 0 {super(markers.join(","))}
-          if a in contacts {super("*")}
-        }
-      })
-      for (i, u) in all-units.enumerate() {
-        [#super(numbering("a", i+1)) #u]
-        parbreak()
-      }
-      for a in contacts {
-        [*Corresponding author:* #a.name]
-        let e = a.at("email", default: "")
-        if filled(e) {[, #link("mailto:" + e, e)]}
-        parbreak()
+  let refs-list()=if has("bibliography") or has("bib_manual"){
+    heading(numbering:none)[References]
+    if has("bibliography"){render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:lead+1pt)}
+    else{slot("bib_manual")}
+  }
+  let source-art(content) = {
+    show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context {
+      let p=oni-parts(f)
+      if p!=none {
+        let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
+        pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<export-art>])
       }
     }
+    show table:t=>pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,note:none,translated:none,footnotes:[]))<export-art>])
+    show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(raw).or(quote).or(line).or(rect):none
+    show footnote:f=>context {pdf.artifact([#metadata(f.location())<export-hidden-note>])}
+    pdf.artifact(content)
+  }
+  show footnote.entry:f=>context {if not query(<export-table-note>).any(m=>m.value.loc==f.note.location()) and not query(<export-hidden-note>).any(m=>m.value==f.note.location()){f}}
+  let table-body(body)=context {
+    let start=here()
+    counter("export-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("export-table-note").step()
+        context{
+          let mark=str(counter("export-table-note").get().first())
+          [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<export-table-note>]
+        }
+      }
+      body
+    }
+    context {
+      for m in query(selector(<export-table-note>).after(start).before(here())){
+        block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])
+      }
+    }
+  }
+  show: if get("line_numbers",default:true){body=>body}else{oni-figures.with(layout:p=>if p.kind==table{
+    p.words
+    if p.above{p.captions;v(7pt,weak:true)}
+    table-body(p.body)
+    if not p.above{v(7pt,weak:true);p.captions}
+    if p.note!=none{block(width:100%,above:4pt,p.note)}
+    p.footnotes
+  }else{oni-figure-layout(p)})}
+  let separate-art(kind, legends:false)=context {
+    let items=query(<export-art>).map(m=>m.value).filter(x=>x.kind==kind)
+    for (i,x) in items.enumerate(){
+      let caption=if x.n!=none or x.title!=none{[#x.supplement #x.n. #if x.title!=none{x.title}]}
+      if not legends and i>0{pagebreak(weak:true)}
+      if kind==table and caption!=none{block(width:100%,below:6pt,sticky:true,caption)}
+      if not legends{if kind==table{table-body(x.body)}else{align(center,x.body)}}
+      if kind!=table and caption!=none{block(width:100%,above:6pt,caption)}
+      if x.translated!=none{block(x.translated)}
+      if x.note!=none{block(x.note)}
+      if not legends{x.footnotes}
+    }
+  }
+  let appendix() = if has("appendix") {
+    set heading(numbering: "A.1", supplement: [Appendix])
+    counter(heading).update(0)
+    show heading.where(level:1): h => {
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      context {
+        let n=counter(heading).at(h.location()).first()
+        block(width:100%,sticky:true,[Appendix #numbering("A",n)#if h.body != [Appendix] {[. #h.body]}])
+      }
+    }
+    let appendix-number(n) = [#numbering("A",counter(heading).get().first()).#n]
+    set figure(numbering: appendix-number)
+    set math.equation(numbering: n => [(#appendix-number(n))])
+    let content = slot("appendix")
+    let nodes = content.fields().at("children",default:(content,))
+    if not nodes.any(h => h.func() == heading and (h.fields().at("level",default:auto)==1 or (h.fields().at("level",default:auto)==auto and h.fields().at("depth",default:1)==1))) {
+      heading[Appendix]
+    }
+    content
   }
   if mode == "supplement" {
     title-line()
@@ -110,79 +164,95 @@
     set figure(numbering: "S1")
     set math.equation(numbering: "(S1)")
     slot("supporting-information")
-    
-  } else if mode == "figures-file" {
-    part("figures", "Figures")
-  } else if mode == "tables-file" {
-    part("tables", "Tables")
-  } else if mode == "legends-file" {
-    part("figure-legends", "Figure legends")
-  } else if mode == "highlights" {
-    part("highlights", "Highlights")
+    if has("supporting-information"){refs-list()}
+  } else if mode in ("figures-file","tables-file","legends-file") {
+    set footnote.entry(separator:none)
+    set par.line(numbering:none)
+    source-art(("introduction","methods","results","body","discussion","conclusion").map(k=>slots.at(k,default:[])).join())
+    source-art(("tables","figures").map(k=>slots.at(k,default:[])).join())
+    source-art(appendix())
+    if mode=="legends-file"{part("figure-legends","Figure legends")}
+    separate-art(if mode=="tables-file"{table}else{image},legends:mode=="legends-file")
+  } else if mode in ("highlights","biographies-file","notation-file"){
+    if mode=="highlights"{part("highlights","Highlights")}
+    else if mode=="notation-file"{part("notation","Nomenclature")}
+    else if named{part("author-biographies","Author biographies")}
   } else if mode == "graphical-abstract" {
-    part("graphical-abstract", "Graphical abstract")
+    set page(width: 13cm, height: auto, margin: 0pt, numbering: none, header: none, footer: none)
+    set par.line(numbering: none)
+    set par(leading: 0pt, spacing: 0pt)
+    show figure: set block(above: 0pt, below: 0pt)
+    show figure: it => it.body
+    if has("graphical-abstract") {slot("graphical-abstract")}
   } else {
     title-line()
     author-line()
     if named {
-      set par(first-line-indent: 0pt, justify: false)
       field("correspondence_address", "Correspondence address:")
       field("word_count", "Word count:")
       if has("correspondence") {slot("correspondence");parbreak()}
     }
     if mode != "title-page" {
-      if has("abstract") {
-        heading(numbering: none)[Abstract]
-        {
-          set heading(numbering: none)
-          show heading: set text(size: 12pt, weight: "bold")
-          show heading: set block(above: space, below: lead, sticky: true)
-          slot("abstract")
-          parbreak()
-        }
-      }
+      part("abstract","Abstract")
       if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
-      part("introduction", "Introduction")
-      part("methods", "Materials and Methods")
-      part("results", "Results")
-      if has("body") {slot("body");parbreak()}
-      part("discussion", "Discussion")
-      part("conclusion", "Conclusion")
-      if named {part("acknowledgements", "Acknowledgments")}
-      if named {part("funding", "Funding")}
-      if named {part("author-contributions", "Author Contributions")}
-      if named {part("competing-interests", "Conflict of Interest")}
+      field("inspec_codes","INSPEC classification codes:")
+      if mode=="manuscript" and has("notation"){block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Nomenclature: Submit separately. Select “Separate nomenclature” under Export file.","符号表需另交，请在“导出文件”选择“独立符号表”。","符號表須另行提交，請在「匯出檔案」選擇「獨立符號表」。")))}
+      let sections=(("introduction","Introduction"),("methods","Materials and Methods"),("results","Results"),("discussion","Discussion"),("conclusion","Conclusion"))
+      let aliases=(introduction:("introduction","background"),methods:("methods","method","materials and methods","materials & methods","experimental","experimental methods","experimental section"),results:("results","result","results and discussion","results & discussion"),discussion:("discussion",),conclusion:("conclusion","conclusions"))
+      let key(h)=aliases.keys().find(k=>lower(number-text(h.body)) in aliases.at(k))
+      let body = slot("body")
+      let nodes = if filled(body) {body.fields().at("children", default: (body,))} else {()}
+      let headings = nodes.enumerate().filter(((i, h)) => h.func() == heading and h.fields().at("depth", default: 0) == 1 and key(h) != none)
+      let keys = headings.map(((i, h)) => key(h))
+      if headings.len() == 0 {
+        for (k,label) in sections.slice(0,3){part(k,label)}
+        if filled(body) {body; parbreak()}
+        for (k,label) in sections.slice(3){part(k,label)}
+      } else {
+        let placements = sections.enumerate().filter(((r, pair)) => pair.first() not in keys).map(((r, pair)) => {
+          let next = headings.find(((i, h)) => sections.position(s => s.first() == key(h)) > r)
+          (if next == none {nodes.len()} else {next.first()}, pair)
+        })
+        show heading.where(level: 1): h => context {
+          h
+          let k = key(h)
+          if k != none and k in keys and has(k) {
+            let seen = counter("epsl-named-" + k)
+            if seen.get().first() == 0 {
+              seen.step()
+              slot(k)
+              parbreak()
+            }
+          }
+        }
+        for (i, x) in nodes.enumerate() {
+          for (_, pair) in placements.filter(((j, pair)) => j == i) {
+            part(pair.first(), pair.last())
+          }
+          x
+        }
+        for (_, pair) in placements.filter(((j, pair)) => j == nodes.len()) {
+          part(pair.first(), pair.last())
+        }
+        parbreak()
+      }
+      if named{for (k,label) in (("funding","Funding"),("author-contributions","Author Contributions"),("competing-interests","Conflict of Interest")){part(k,label)}}
       part("data-availability", "Data Availability Statement")
       part("ai-disclosure", "Disclosure of AI Use")
-      if has("bibliography") {
-        heading(numbering:none)[References]
-        render-bib(slots.bibliography, size: 12pt, leading: lead, entry-spacing: lead + 1pt)
-      }
+      if named {part("acknowledgements", "Acknowledgments")}
+      refs-list()
       part("tables", "Tables")
       part("figure-legends", "Figure Legends")
       part("figures", "Figures")
-      if has("appendix") {
-        set heading(numbering: "Appendix A.1", supplement: [Appendix])
-        counter(heading).update(0)
-        show heading.where(level:1): h => {
-          counter(figure.where(kind:image)).update(0)
-          counter(figure.where(kind:table)).update(0)
-          counter(math.equation).update(0)
-          h
+      appendix()
+      if mode=="review-copy" and has("notation"){pagebreak(weak:true);part("notation","Nomenclature")}
+      for (key,label,msg) in (("highlights","Highlights",locale-notice("Highlights: Submit this separately. Select “Highlights” under Export file to create it.","研究亮点需另交。请在“导出文件”中选择“研究亮点”生成文件。","研究亮點須另行提交。請在「匯出檔案」中選擇「研究亮點」產生檔案。")),("graphical-abstract","Graphical abstract",locale-notice("Graphical abstract: Submit this separately. Select “Graphical abstract” under Export file to create it.","图形摘要需另交。请在“导出文件”中选择“图形摘要”生成文件。","圖形摘要須另行提交。請在「匯出檔案」中選擇「圖形摘要」產生檔案。")),("supporting-information","Supporting Information",locale-notice("Supporting information: Submit this separately. Select “Separate supporting material” under Export file to create it.","支持材料需另交。请在“导出文件”中选择“独立补材”生成文件。","支持材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。"))){
+        if mode=="review-copy"{part(key,label)}
+        else if mode=="manuscript" and has(key){
+          block(width:100%,above:6pt,below:6pt,text(style:"italic",msg))
         }
-        let appendix-number(n) = [#numbering("A",counter(heading).get().first()).#n]
-        set figure(numbering: appendix-number)
-        set math.equation(numbering: n => [(#appendix-number(n))])
-        let content = slot("appendix")
-        let nodes = content.fields().at("children",default:(content,))
-        if not nodes.any(h => h.func() == heading and (h.fields().at("level",default:auto)==1 or (h.fields().at("level",default:auto)==auto and h.fields().at("depth",default:1)==1))) {
-          heading[Appendix]
-        }
-        content
       }
-      if mode == "review-copy" {part("highlights","Highlights")}
-      if mode == "review-copy" {part("graphical-abstract","Graphical abstract")}
-      if mode == "review-copy" {part("supporting-information", "Supporting Information")}
+      if named and mode == "review-copy" {part("author-biographies", "Author biographies")}
     }
   }
 }

@@ -105,7 +105,7 @@
   }
   if has-ms{
     pagebreak()
-    if not meta.is_blind and m("copyright_mode",d:"blank")=="notice"{
+    if not meta.is_blind and (m("copyright_mode",d:"blank")=="notice" or present(s("copyright"))){
       align(center,{
         set text(font:latin-serif,size:12pt)
         set par(leading:12pt,spacing:12pt,first-line-indent:0pt)

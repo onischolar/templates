@@ -17,7 +17,7 @@
   let date=m("graduation_date")
   let sz=float(m("body_size",d:"11"))*1pt
   let family=if m("font_family",d:"sans")=="sans"{latin-sans}else{latin-serif}
-  let pitch=2.04*sz
+  let pitch=2.3*sz
   let lead=pitch - sz
   let single=.15*sz
   let margin=(left:if m("hardbound",d:false){1.5in}else{1in},right:1in,y:1in)

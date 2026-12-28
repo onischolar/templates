@@ -12,7 +12,7 @@
   let degree=if selected=="Other degree" and has(m("degree_title")){m("degree_title")}else{selected}
   let font=if m("font_family",d:"serif")=="sans"{("Arial",)+latin-sans}else{latin-serif}
   let sz=int(m("body_size",d:"12"))*1pt
-  let lead=if m("spacing",d:"2")=="2"{sz}else{sz*.5}
+  let lead=if m("spacing",d:"2")=="2"{sz*1.3}else{sz*.725}
   let fr=m("lang_code",d:"en")=="fr"
   let tr(en,frtext)=if fr{frtext}else{en}
   set document(title:m("title"),author:names)

@@ -14,7 +14,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:30mm,numbering:none)
   set text(font:face,size:12pt,lang:if english{"en"}else{"zh"},region:if english{"US"}else{"TW"},top-edge:12pt,bottom-edge:0pt)
-  set par(first-line-indent:(amount:if english{2em}else{2em},all:true),leading:6pt,spacing:6pt,justify:false)
+  set par(first-line-indent:(amount:if english{2em}else{2em},all:true),leading:8.7pt,spacing:8.7pt,justify:false)
   set footnote(numbering:"1")
   set footnote.entry(separator:line(length:40mm,stroke:.5pt),gap:4pt,clearance:8pt)
   show footnote.entry:set text(size:10pt)

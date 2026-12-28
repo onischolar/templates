@@ -13,7 +13,11 @@
   let ar-font=("Traditional Arabic",)+latin-serif
   let fontsize=if arabic{18pt}else{14pt}
   let lead=if arabic{2.7pt}else{10.15pt}
-  let full=filled(slot("body")) or filled(slot("abstract")) or filled(slot("bibliography")) or filled(slot("appendix"))
+  let full= (
+    filled(slot("body")) or filled(slot("abstract")) or filled(slot("bibliography")) or filled(slot("appendix"))
+    or filled(slot("bib_manual"))
+    or (not meta.is_blind and (filled(slot("acknowledgements"))))
+  )
   let degree(a)=if a{if phd{[الدكتوراه]}else{[الماجستير]}}else{if phd{[Ph.D.]}else{[Master's]}}
   let title(a)=if a==arabic{meta.title}else if a{get("title_ar")}else{get("title_en")}
   let name(a)=if not visible{""}else if a==arabic{author}else if a{get("author_ar")}else{get("author_en")}

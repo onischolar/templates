@@ -27,30 +27,30 @@
   let org=tr([Федеральное государственное автономное \ образовательное учреждение высшего образования \ *«СИБИРСКИЙ ФЕДЕРАЛЬНЫЙ УНИВЕРСИТЕТ»*],[Federal State Autonomous Educational Institution of Higher Education \ *SIBERIAN FEDERAL UNIVERSITY*])
   let ministry=tr([Министерство науки и высшего образования РФ],[Ministry of Science and Higher Education of the Russian Federation])
   let title=if degree=="bachelor"{tr([БАКАЛАВРСКАЯ РАБОТА],[BACHELOR'S THESIS])}else if degree=="specialist"{tr([ДИПЛОМНАЯ РАБОТА],[DIPLOMA THESIS])}else if project{tr([ДИПЛОМНЫЙ ПРОЕКТ],[DIPLOMA PROJECT])}else{tr([МАГИСТЕРСКАЯ ДИССЕРТАЦИЯ],[MASTER'S THESIS])}
-  let fieldline(v,label)=block(width:100%,{
+  let ruled-field(v,label,always:false,size:10pt)=block(width:100%,{
     align(center,v)
-    if not has(v){line(length:100%,stroke:.4pt)}
-    align(center,text(size:10pt,label))
+    if always or not has(v){line(length:100%,stroke:.4pt)}
+    align(center,text(size:size,label))
   })
-  let sign-cell(v,label)=block(width:100%,{
-    align(center,v)
-    line(length:100%,stroke:.4pt)
-    align(center,text(size:9pt,label))
-  })
+  let sign-cell(v,label)=ruled-field(v,label,always:true,size:9pt)
   let sign-row(role,rank,person,ranked:true)=block(width:100%,{
     set text(size:12pt,hyphenate:false)
     grid(columns:(24%,20%,26%,30%),column-gutter:1.5mm,align:(left+bottom,center+bottom,center+bottom,center+bottom),
       role,sign-cell([],tr([подпись, дата],[signature, date])),
       if ranked{sign-cell(rank,tr([должность, ученая степень],[position, degree]))}else{[]},sign-cell(person,tr([инициалы, фамилия],[initials, surname])))
   })
+  let optional-sign(role,rank,person,ranked:true)=if has(person){
+    v(5pt)
+    sign-row(role,rank,person,ranked:ranked)
+  }
   let extra=not research and named and has(s("approval-supplement"))
   if not research{
     centerline(ministry)
     centerline(org)
     v(5mm)
-    fieldline(p("faculty"),tr([институт],[institute]))
+    ruled-field(p("faculty"),tr([институт],[institute]))
     v(3mm)
-    fieldline(p("department"),tr([кафедра],[department]))
+    ruled-field(p("department"),tr([кафедра],[department]))
     v(.35fr)
     if named{
       align(right,block(width:47%,align(left,{
@@ -65,15 +65,15 @@
     centerline(strong(title))
     v(5mm)
     if degree=="master"{
-      fieldline(strong(meta.title),tr([тема],[title]))
+      ruled-field(strong(meta.title),tr([тема],[title]))
       v(3mm)
-      fieldline(p("field"),tr([код и наименование направления],[field code and name]))
+      ruled-field(p("field"),tr([код и наименование направления],[field code and name]))
       v(3mm)
-      fieldline(p("profile"),tr([код и наименование магистерской программы],[programme code and name]))
+      ruled-field(p("profile"),tr([код и наименование магистерской программы],[programme code and name]))
     }else{
-      fieldline(p("field"),tr([код и наименование направления (специальности)],[field code and name]))
+      ruled-field(p("field"),tr([код и наименование направления (специальности)],[field code and name]))
       v(3mm)
-      fieldline(strong(meta.title),tr([тема],[title]))
+      ruled-field(strong(meta.title),tr([тема],[title]))
       if project{
         if has(p("project_code")){centerline(p("project_code"))}
         centerline(tr([Пояснительная записка],[Explanatory text]))
@@ -84,35 +84,26 @@
       sign-row(tr([Руководитель],[Supervisor]),p("supervisor_rank"),p("supervisor"))
       v(5pt)
       sign-row(tr([Выпускник],[Graduate]),[],names,ranked:false)
-      if has(p("reviewer")){
-        v(5pt)
-        sign-row(tr([Рецензент],[Reviewer]),p("reviewer_rank"),p("reviewer"))
-      }
+      optional-sign(tr([Рецензент],[Reviewer]),p("reviewer_rank"),p("reviewer"))
       if not extra{
-        for i in ("1","2") {
-          if has(p("consultant"+i)){
-            v(5pt)
-            sign-row([#tr([Консультант],[Consultant]) \ #p("consultant"+i+"_section")],[],p("consultant"+i),ranked:false)
-          }
-        }
-        if has(p("review_control")){
+        for i in ("1","2").filter(i=>has(p("consultant"+i))){
           v(5pt)
-          sign-row(tr([Нормоконтролер],[Standards reviewer]),[],p("review_control"),ranked:false)
+          sign-row([#tr([Консультант],[Consultant]) \ #p("consultant"+i+"_section")],[],p("consultant"+i),ranked:false)
         }
+        optional-sign(tr([Нормоконтролер],[Standards reviewer]),[],p("review_control"),ranked:false)
       }
     }
     v(.45fr)
-    centerline([#tr("Красноярск","Krasnoyarsk") #p("year")])
   }else{
     if not referat{centerline(org)}
     v(.5fr)
     align(right,tr([На правах рукописи],[As a manuscript]))
     v(.45fr)
     if named{centerline(names)}
-    v(.5fr)
-    centerline(strong(meta.title))
-    v(.5fr)
-    centerline(p("specialty"))
+    for x in (strong(meta.title),p("specialty")){
+      v(.5fr)
+      centerline(x)
+    }
     v(.5fr)
     centerline(if referat{tr([АВТОРЕФЕРАТ],[AUTHOR ABSTRACT])}else{tr([ДИССЕРТАЦИЯ],[DISSERTATION])})
     centerline([#if referat{tr([диссертации на соискание учёной степени],[of the dissertation for the degree of])}else{tr([на соискание учёной степени],[for the degree of])} \ #if en{[#if doctor{[Doctor]}else{[Candidate]} of #p("science_branch_en")]}else{[#if doctor{[доктора]}else{[кандидата]} #p("science_branch") наук]}])
@@ -124,8 +115,8 @@
       ])))
     }
     v(.65fr)
-    centerline([#tr("Красноярск","Krasnoyarsk") #p("year")])
   }
+  centerline([#tr("Красноярск","Krasnoyarsk") #p("year")])
   pagebreak(weak:true)
   if extra{
     set text(size:14pt)
@@ -138,10 +129,7 @@
     pagebreak(weak:true)
   }
   if not research and named and has(s("assignment")){
-    centerline(ministry)
-    centerline(org)
-    centerline(p("faculty"))
-    centerline(p("department"))
+    for x in (ministry,org,p("faculty"),p("department")){centerline(x)}
     v(10mm)
     centerline(strong(tr([ЗАДАНИЕ НА ВЫПУСКНУЮ КВАЛИФИКАЦИОННУЮ РАБОТУ],[ASSIGNMENT FOR THE FINAL QUALIFYING WORK])))
     set par(leading:4pt,spacing:8pt)
@@ -196,10 +184,8 @@
   let indent=if research{15mm}else{12.5mm}
   set par(leading:gap,spacing:gap,justify:true,first-line-indent:(amount:indent,all:true))
   set heading(numbering:"1.1")
-  let reset-numbering()={
-    counter(figure.where(kind:image)).update(0)
-    counter(figure.where(kind:table)).update(0)
-    counter(math.equation).update(0)
+  let reset-numbering()=for target in (figure.where(kind:image),figure.where(kind:table),math.equation){
+    counter(target).update(0)
   }
   show heading:set text(size:14pt,weight:"bold",hyphenate:false)
   show heading:set par(first-line-indent:0pt,justify:false,leading:gap,spacing:gap)
@@ -218,7 +204,8 @@
     let owned-root=if owned-heading{slot-nodes.position(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))}
     let remaining-slot=if owned-root==none{body}else{(slot-nodes.slice(0,owned-root)+slot-nodes.slice(owned-root+1)).join()}
     if new-page{pagebreak(weak:true)}
-    if referat and not new-page{block(width:100%,sticky:true,if owned-root==none{heading(numbering:none,outlined:listed,title)}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}})}else{if owned-root==none{heading(numbering:none,outlined:listed,title)}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}}}
+    let h=if owned-root==none{heading(numbering:none,outlined:listed,title)}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}}
+    if referat and not new-page{block(width:100%,sticky:true,h)}else{h}
     remaining-slot
   }
   show heading.where(numbering:none):h=>align(center,text(weight:"bold",upper(h.body)))
@@ -301,10 +288,15 @@
     if named and has(s("abstract-cover-verso")){s("abstract-cover-verso");pagebreak(weak:true)}
     if has(s("abstract")){part(tr([Общая характеристика работы],[General description]),s("abstract"),listed:false)}
     part(tr([Основное содержание работы],[Main content]),s("body"),listed:false,new-page:false)
-    if has(s("conclusion")){part(tr([Заключение],[Conclusion]),s("conclusion"),listed:false,new-page:false)}
-    if has(s("publications")){part(tr([Список работ, опубликованных по теме диссертации],[Publications related to the dissertation]),s("publications"),listed:false,new-page:false)}
+    for (key,title) in (("conclusion",tr([Заключение],[Conclusion])),("publications",tr([Список работ, опубликованных по теме диссертации],[Publications related to the dissertation]))).filter(v=>has(s(v.first()))){part(title,s(key),listed:false,new-page:false)}
     bib()
   }else{
+    let omitted-section-notice=if research and (has(s("abstract")) or has(s("abstract-en"))){
+      block(width:100%,above:8pt,below:8pt,tr(
+        [Автореферат не включён в этот PDF. Выберите «Автореферат» в настройках экспорта для отдельного файла.],
+        [The author abstract is not included in this PDF. Select Author abstract in the export options to create the separate file.]
+      ))
+    }
     if not research and has(s("abstract")){
       part(tr([Реферат],[Abstract]),{
         context{
@@ -330,13 +322,17 @@
       part(tr([Содержание],[Contents]),{
         set par(first-line-indent:0pt)
         outline(title:none,depth:3,indent:7pt)
+        omitted-section-notice
       },listed:false)
-    }
+    }else{omitted-section-notice}
     if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),owned-heading:true)}
     s("body")
-    if has(s("conclusion")){part(tr([Заключение],[Conclusion]),s("conclusion"))}
-    if has(s("abbreviations")){part(tr([Список сокращений],[Abbreviations]),s("abbreviations"))}
-    if research and has(s("glossary")){part(tr([Словарь терминов],[Glossary]),s("glossary"))}
+    for (key,ru,eng) in (("conclusion",[Заключение],[Conclusion]),("abbreviations",[Список сокращений],[Abbreviations]),("glossary",[Словарь терминов],[Glossary])){
+      if has(s(key)) and (key!="glossary" or research){part(tr(ru,eng),s(key))}
+    }
+    if not research and has(s("glossary")) {block(width:100%,above:6pt,below:6pt,tr([Словарь терминов включается в диссертацию на степень кандидата или доктора наук. Выберите соответствующую степень.],[The glossary is included in a Candidate or Doctor of Sciences dissertation. Select the applicable degree.]))}
+    if named and has(s("abstract-cover-verso")) {block(width:100%,above:6pt,below:6pt,tr([Оборот титульного листа автореферата не входит в этот PDF. Выберите научную степень и вывод «Автореферат».],[The reverse of the abstract title page is not included in this PDF. Select a research degree and Author’s abstract output.]))}
+    if named and has(s("publications")) {block(width:100%,above:6pt,below:6pt,tr([Список публикаций по теме диссертации выводится в автореферате: выберите научную степень и вывод «Автореферат».],[The list of publications is included in the author’s abstract. Select a research degree and Author’s abstract output.]))}
     bib()
     if has(s("appendix")){
       pagebreak(weak:true)

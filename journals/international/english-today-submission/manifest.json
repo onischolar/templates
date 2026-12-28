@@ -1,0 +1,111 @@
+{
+  "id": "english-today-submission",
+  "name": {
+    "zh": "《今日英语》投稿稿",
+    "en": "English Today Manuscript"
+  },
+  "description": {
+    "zh": "《今日英语》研究论文投稿、题页及独立补充材料。",
+    "en": "Research manuscript, title page and supplementary material for English Today."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/english-today-submission/style.csl",
+  "reference": {
+    "label": "English Today Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/english-today/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择导出内容；匿名开关只控制姓名和身份信息，不改变导出内容。",
+        "en": "Choose the export part. The anonymity switch controls author identity only; it does not change the selected part."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "具名完整核对稿",
+          "en": "Complete named review copy"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement section",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "Declare none",
+          "zh": "无利益冲突"
+        }
+      },
+      "description": "Select Declare none only if it applies to all authors; otherwise enter the competing interests statement."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "anonymous-data-availability",
+    "author-bio",
+    "originality",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "author-bio",
+      "originality",
+      "data-availability"
+    ]
+  }
+}

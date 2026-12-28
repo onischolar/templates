@@ -2,13 +2,20 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let slot(k) = slots.at(k, default: none)
   let get(k, default: "") = meta.at(k, default: default)
   let filled(v) = v not in (none, [], [ ], "")
   let has(k) = filled(slot(k))
-  let mode = get("document_mode", default: "review-copy")
-  let named = not meta.is_blind and mode in ("review-copy","title-page")
+  let selected-file=get("document_mode", default: "anonymous-main")
+  let mode=selected-file
+  let named = not meta.is_blind and mode in ("review-copy","title-page","anonymous-main")
   let authors = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en", default: "") != "" {
     u.name_en
@@ -109,6 +116,13 @@
     set math.equation(numbering: "(S1)")
     slot("supporting-information")
     part("appendix", "Appendix")
+    if (has("supporting-information") or has("appendix")) and has("bibliography") {
+      heading(numbering:none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
+    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
+      heading(numbering:none)[References]
+      slot("bib_manual")
+    }
   } else if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {
@@ -151,9 +165,17 @@
       part("tables", "Tables")
       part("figure-legends", "Figure Legends")
       part("figures", "Figures")
-      if mode == "review-copy" {part("appendix", "Appendix")}
+      if mode == "review-copy" {part("appendix", "Appendix")} else if mode == "anonymous-main" {
+        if slots.at("appendix", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supporting material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补材”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。")))
+    }
+      }
       if mode == "review-copy" and named {part("data-availability", "Data Availability Statement")}
-      if mode == "review-copy" {part("supporting-information", "Supporting Information")}
+      if mode == "review-copy" {part("supporting-information", "Supporting Information")} else if mode == "anonymous-main" {
+        if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting Information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补材”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。")))
+    }
+      }
     }
   }
 }

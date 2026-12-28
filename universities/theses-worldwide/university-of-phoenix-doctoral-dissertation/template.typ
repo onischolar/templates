@@ -7,7 +7,7 @@
   let name=if not meta.is_blind and meta.authors.len()>0{meta.authors.first().name}else{""}
   let font=("Times New Roman",)+latin-serif
   let sz=12pt
-  let lead=12pt
+  let lead=15.6pt
   let single=2pt
   let members=((get("chair"),get("chair_degree"),if has(get("cochair")){"Co-Chair"}else{"Chair"}),
     (get("cochair"),get("cochair_degree"),"Co-Chair"),

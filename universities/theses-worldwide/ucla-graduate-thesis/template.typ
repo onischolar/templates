@@ -23,7 +23,7 @@
   let role = if chairs.len() > 1 { "Co-Chair" } else { "Chair" }
   let has-bib = filled("bibliography") or slots.at("bib_entries", default: ()).len() > 0
   let substantial = filled("body") or filled("abstract") or filled("introduction") or filled("appendix") or has-bib
-  let double = 13.7pt
+  let double = 15.6pt
   let single = 1.6pt
   let next() = pagebreak(weak: true)
   let folio(fmt) = context place(top + center, dy: 1pt, counter(page).display(fmt))

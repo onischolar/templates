@@ -5,7 +5,6 @@
   let at(k) = slots.at(k,default:none)
   let has(x) = x not in (none,"",[],[ ],())
   let name = if not meta.is_blind and meta.authors.len()>0 {meta.authors.first().name} else {""}
-  let doc = if get("document_kind",d:"thesis") == "dissertation" {"Dissertation"} else {"Thesis"}
   let sz = 12pt
   let single = sz*.15
   let lead = sz*1.3

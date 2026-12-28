@@ -1,0 +1,76 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "id": "pmla-submission",
+  "name": {
+    "zh": "《美国现代语言协会会刊》投稿稿",
+    "en": "PMLA Manuscript"
+  },
+  "description": {
+    "zh": "适用于《美国现代语言协会会刊》研究论文及其投稿所需独立文件。",
+    "en": "For research manuscripts and accompanying submission files for PMLA."
+  },
+  "citationStyle": "modern-language-association",
+  "reference": {
+    "label": "PMLA Author Instructions",
+    "url": "https://www.cambridge.org/core/journals/pmla/information/author-instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "accepted"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Review copy"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "description": "Choose the main manuscript or one of the required separate files. Named review copy is for checking, not blinded submission.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "figures",
+    "tables",
+    "endnotes",
+    "english-summary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts"
+    ]
+  }
+}

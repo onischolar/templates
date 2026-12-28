@@ -1,5 +1,41 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%96%87%E8%89%BA%E4%BA%89%E9%B8%A3/%E6%96%87%E8%89%BA%E4%BA%89%E9%B8%A3.csl")
   let emit-auto = other-style and slots.bib_entries.len()>0
   show:oni-academic-defaults
@@ -86,7 +122,7 @@
     }
     set math.equation(numbering:"(1)",supplement:[式])
     if has(s("body")){s("body")}
-    if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+    if has(s("appendix")){render-appendix(s("appendix"))}
     if named and has(s("acknowledgements")){row([致谢：#s("acknowledgements")],pos:left,size:10.5pt)}
   }
   if named and has(g("funding")){row([\[#g("funding")\]],size:10.5pt,pos:left,above:12pt)}

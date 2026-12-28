@@ -7,8 +7,9 @@
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
   let filled(v) = v not in ("", none, [], [ ])
-  let mode = get("document_mode", default: "review-copy")
-  let named = not meta.is_blind and mode in ("review-copy", "title-page")
+  let selected-file=get("document_mode", default: "anonymous-main")
+  let mode=selected-file
+  let named = not meta.is_blind and mode in ("review-copy","title-page","anonymous-main")
   let authors = if named {meta.authors} else {()}
   let affname(u) = if u.at("name_en", default: "") != "" {u.name_en} else {u.at("name", default: "")}
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
@@ -60,10 +61,32 @@
   if mode == "supplement" {
     if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
     if named and authors.len()>0 {authors.map(a=>a.name).join(", ");parbreak()}
-    set figure(numbering:"S1")
-    set math.equation(numbering:"(S1)")
-    part("supporting-information", "Supporting information")
-    part("appendix", "Appendix")
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    let pieces=(slot("supporting-information"),slot("appendix")).filter(filled).map(c=>c.fields().at("children",default:(c,))).flatten()
+    let starts=range(pieces.len()).filter(i=>pieces.at(i).func()==heading and pieces.at(i).at("depth",default:1)==1)
+    for i in range(calc.max(1,starts.len())){
+      let lo=if i==0{0}else{starts.at(i)}
+      let hi=starts.at(i+1,default:pieces.len())
+      let mark="S"+str(i+1)
+      {
+        set heading(numbering:(..n)=>if n.pos().len()==1{mark}else{mark+"."+n.pos().slice(1).map(str).join(".")},supplement:[Appendix])
+        show heading.where(level:1):h=>block(width:100%,above:15pt,below:5pt,sticky:true,strong([Appendix #mark. #if h.body != [Appendix]{h.body}]))
+        show figure.where(kind:image):set figure(numbering:n=>mark+"."+str(n))
+        show figure.where(kind:table):set figure(numbering:n=>mark+"."+str(n))
+        set math.equation(numbering:n=>[(#mark.#n)])
+        if starts.len()==0 and pieces.len()>0{heading(level:1)[Supporting material]}
+        pieces.slice(lo,hi).join()
+      }
+    }
+    if (has("supporting-information") or has("appendix")) and has("bibliography") {
+      heading(numbering: none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)
+    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
+      heading(numbering: none)[References]
+      slot("bib_manual")
+    }
   } else if mode == "figures-file" {
     part("figures", "Figures")
   } else if mode == "tables-file" {
@@ -135,12 +158,15 @@
         heading(numbering: none)[References]
         render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)
       }
-      part("data-accessibility", "Data accessibility")
+      if has("data-accessibility"){part("data-accessibility","Data accessibility")}
       part("tables", "Tables")
       part("figure-legends", "Figure legends")
       part("figures", "Figures")
       part("appendix", "Appendix")
-      part("supporting-information", "Supporting information")
+      if mode=="review-copy"{part("supporting-information","Supporting information")}
+      else if has("supporting-information"){
+        block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supporting information: export separately using Export file → Separate supporting material.]))
+      }
     }
   }
 }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="pt-BR" demote-non-dropping-particle="never">
+  <info><title>Revista Brasileira de Ciências Sociais</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-brasileira-de-ciencias-sociais-submission/references.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-brasileira-de-ciencias-sociais-submission/references.csl" rel="self"/><link href="https://submission.scielo.br/index.php/rbcsoc/about/submissions" rel="documentation"/><updated>2026-12-28T00:00:00+00:00</updated></info>
+  <locale><style-options punctuation-in-quote="false"/><terms><term name="and">e</term><term name="editor" form="short">org.</term><term name="et-al">et al.</term></terms></locale>
+  <macro name="short-author"><names variable="author"><name form="short" and="text" delimiter=", "/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="author"><names variable="author"><name name-as-sort-order="all" sort-separator=", " delimiter="; "><name-part name="family" text-case="uppercase"/></name><substitute><names variable="editor"/><text variable="title" quotes="true"/></substitute></names></macro>
+  <macro name="year"><group delimiter=" "><date variable="original-date" prefix="[" suffix="]"><date-part name="year"/></date><group delimiter=""><date variable="issued"><date-part name="year"/></date><text variable="year-suffix"/></group></group></macro>
+  <macro name="publisher"><group delimiter=", "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="web"><group delimiter=", "><text variable="URL" prefix="Disponível em "/><date variable="accessed" prefix="consultado em " delimiter="/"><date-part name="day" form="numeric-leading-zeros"/><date-part name="month" form="numeric-leading-zeros"/><date-part name="year"/></date></group></macro>
+  <macro name="locator"><choose><if variable="article-number"><text variable="article-number"/></if><else><text variable="page"/></else></choose></macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><text macro="short-author"/><text macro="year"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout>
+  </citation>
+  <bibliography>
+    <sort><key macro="author"/><key variable="issued"/><key variable="title"/></sort>
+    <layout suffix="."><group delimiter=". "><text macro="author"/><group delimiter=", "><text macro="year" prefix="(" suffix=")"/><choose>
+      <if type="article-journal article-magazine"><group delimiter=". "><text variable="title" quotes="true"/><group delimiter=", "><text variable="container-title" font-style="italic"/><group delimiter=": "><group delimiter=", "><text variable="volume"/><text variable="issue"/></group><text macro="locator"/></group></group></group></if>
+      <else-if type="chapter"><group delimiter=", "><text variable="title" quotes="true"/><group delimiter=" "><text value="in" font-style="italic"/><names variable="editor"><name initialize-with="." delimiter="; "/><label form="short" prefix=" (" suffix=")"/></names></group><text variable="container-title" font-style="italic"/><text macro="publisher"/></group></else-if>
+      <else-if type="book"><group delimiter=". "><text variable="title" font-style="italic"/><group delimiter=", "><names variable="translator" prefix="Tradução de "><name/></names><group delimiter=" "><number variable="edition" form="ordinal"/><text value="edição"/></group><text macro="publisher"/></group></group></else-if>
+      <else-if type="thesis"><group delimiter=". "><text variable="title" font-style="italic"/><group delimiter=", "><text variable="genre"/><text variable="publisher"/><text variable="publisher-place"/></group></group></else-if>
+      <else-if type="article-newspaper"><group delimiter=". "><text variable="title" quotes="true"/><group delimiter=", "><text variable="container-title" font-style="italic"/><date variable="issued"><date-part name="day"/><date-part name="month" form="short" prefix=" "/></date></group><text macro="web"/></group></else-if>
+      <else-if type="paper-conference"><group delimiter=". "><text variable="title"/><group delimiter=", "><text variable="container-title" prefix="In: " font-style="italic"/><text variable="event-place"/></group><text macro="web"/></group></else-if>
+      <else><group delimiter=". "><text variable="title"/><text macro="web"/></group></else>
+    </choose></group><text variable="DOI" prefix="DOI: "/></group></layout>
+  </bibliography>
+</style>

@@ -13,7 +13,7 @@
   let names = if named { m("authors", d: ()).map(a => a.at("name", default: "")).filter(has) } else { () }
   let degree = m("degree", d: "PhD")
   if degree == "Other" { degree = m("other_degree") }
-  let lead = if m("line_spacing") == "1" { 0pt } else if m("line_spacing") == "2" { 12pt } else { 6pt }
+  let lead = if m("line_spacing") == "1" { 1.8pt } else if m("line_spacing") == "2" { 15.6pt } else { 8.7pt }
   let preview = m("output_mode", d: "preview") == "preview"
   let examination = m("submission_stage", d: "archive") == "examination"
   set document(title: m("title"), author: names)
@@ -91,7 +91,7 @@
       outline(title: none, target: figure.where(kind: kind, outlined: true), indent: 0pt)
     }
   }
-  if has(s("body")) or has(s("appendix")) or has(s("bibliography")) or has(s("supplementary_data")) or (examination and has(s("ethics_letter"))) {
+  if has(s("body")) or has(s("appendix")) or has(s("bibliography")) or has(s("supplementary_data")) or (named and has(s("ethics_letter"))) {
     fresh()
     set page(numbering: "1")
     counter(page).update(1)
@@ -131,6 +131,7 @@
       heading(numbering: none, [Supplementary Data])
       s("supplementary_data")
     }
+    if not examination and named and has(s("ethics_letter")){block(width:100%,above:6pt,below:6pt,[The full ethical opinion letter belongs to the examination version. For the final Library copy, include an ethics statement in Acknowledgements and Statements instead.])}
     if examination and named and has(s("ethics_letter")) {
       heading(numbering: none, [Ethical Opinion Letter])
       s("ethics_letter")

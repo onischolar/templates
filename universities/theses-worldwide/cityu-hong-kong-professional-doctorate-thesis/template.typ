@@ -79,9 +79,10 @@
   show heading.where(level: 1): set align(center)
   let h0(t) = heading(level: 1, numbering: none, t)
   let front(t, body) = { h0(t); body; next() }
-  if has("abstract") {
+  let primary-parts=(s("abstract"),s(if en{"abstract-en"}else{"abstract-zh"})).filter(x=>x not in (none,[],[ ])).dedup()
+  if primary-parts.len()>0 {
     front(tr([摘要], [Abstract]), {
-      s("abstract")
+      primary-parts.join(parbreak())
       if meta.keywords != "" { parbreak(); [#strong(tr([關鍵詞：], [Keywords:])) #meta.keywords] }
     })
   }

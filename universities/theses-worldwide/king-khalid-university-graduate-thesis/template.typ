@@ -100,11 +100,12 @@
     if named and has(slot("acknowledgements")){
       front(tr([Acknowledgements],[الشكر والتقدير]),{set text(size:if ar{14pt}else{12pt});set par(first-line-indent:(amount:1cm,all:true),justify:true);slot("acknowledgements")})
     }
-    if has(if ar{slot("abstract")}else{slot("abstract_ar")}) {
+    let arabic-abstract=if ar and has(slot("abstract")){slot("abstract")}else{slot("abstract_ar")}
+    if has(arabic-abstract) {
       set text(font:ar-face,lang:"ar",dir:rtl,size:14pt,top-edge:14pt)
       front([مستخلص الرسالة باللغة العربية],{
         set par(first-line-indent:(amount:1cm,all:true),leading:0pt,spacing:0pt,justify:true)
-        if ar{slot("abstract")}else{slot("abstract_ar")}
+        arabic-abstract
       })
     }
     if has(if ar{slot("abstract_en")}else{slot("abstract")}) {

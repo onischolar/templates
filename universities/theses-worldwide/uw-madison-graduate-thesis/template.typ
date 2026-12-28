@@ -18,7 +18,7 @@
   let author = public-names.join(", ")
   let date = if meta.is_blind { "" } else { get("oral_date") }
   let team = if meta.is_blind { () } else { get("committee").split("\n").map(str.trim).filter(has) }
-  let db = 13.7pt
+  let db = 15.6pt
   let sg = 1.6pt
   let next() = pagebreak(weak: true)
   let has-bib = present("bibliography") or slots.at("bib_entries", default: ()).len() > 0

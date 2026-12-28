@@ -69,7 +69,7 @@
     if present(s("appendix")) {
       heading(level: 1, numbering: none, if german { [Anhang] } else { [Appendix] })
       {
-        set heading(numbering: "A.1")
+        set heading(numbering: "A.1", supplement: if german { [Anhang] } else { [Appendix] })
         counter(heading).update(0)
         s("appendix")
       }

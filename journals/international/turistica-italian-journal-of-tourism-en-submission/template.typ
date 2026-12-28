@@ -5,10 +5,10 @@
  let g(k)={let x=meta.at(k,default:"");if x==none{""}else{x}}
  let s(k)=slots.at(k,default:none)
  let ok(v)=v not in ("",none,[])
- let mode=g("output")
- let cover=not meta.is_blind and mode!="manuscript"
- let main=meta.is_blind or mode!="title-page"
- let people=if cover{meta.authors}else{()}
+ let mode = g("output")
+ let cover = mode!="manuscript"
+ let main=mode!="title-page"
+ let people=if meta.is_blind{()}else{meta.authors}
  let unit(u)=if ok(u.at("name_en",default:"")){u.name_en}else{u.name}
  let article=if g("article_type")=="practice"{[Practice Paper]}else{[Academic Research Paper]}
  let row(c,n:12pt,a:left,above:0pt,below:0pt,sticky:false,just:false)=block(width:100%,above:above,below:below,sticky:sticky,{
@@ -66,6 +66,7 @@
  if main{
   set par.line(numbering:n=>text(size:9pt,str(n)),numbering-scope:"document",number-clearance:7pt)
   front()
+  if not meta.is_blind and mode=="manuscript"{for a in people{row(strong(a.name),sticky:true,above:9pt,below:12pt);info(a)}}
   abstract()
   set heading(numbering:(..ns)=>numbering("1.",..ns))
   show heading:hd=>context{

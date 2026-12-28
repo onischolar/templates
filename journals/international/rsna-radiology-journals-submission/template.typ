@@ -108,7 +108,7 @@
     if has(s("figures")) and out=="manuscript"{
       show figure.where(kind:image):it=>{
         let p=oni-parts(it)
-        if p==none{it}else{p.captions;if p.note!=none{p.note};p.footnotes}
+        if p==none{it}else{p.captions;if p.note!=none{p.note};[Source artwork is not included here. Choose Output → Figures to export a figure proof or Complete private preview to see the full manuscript.];p.footnotes}
       }
       s("figures")
     }

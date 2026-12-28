@@ -134,6 +134,12 @@
         slot("acknowledgements")
         next()
       }
+      if has("abstract"){
+        block(width:100%,above:8pt,below:8pt,{
+          set par(first-line-indent:0pt,leading:sg,spacing:sg)
+          [The abstract is not included in this PDF. Select the separate Abstract output to create it.]
+        })
+      }
       let listings(title,sel)={
         front(title)
         set par(first-line-indent:0pt,leading:sg,spacing:sg)

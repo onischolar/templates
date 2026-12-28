@@ -1,0 +1,199 @@
+{
+  "id": "brazilian-journal-of-psychiatry-submission",
+  "name": {
+    "zh": "《巴西精神病学杂志》投稿稿",
+    "en": "Brazilian Journal of Psychiatry Manuscript"
+  },
+  "description": {
+    "zh": "《巴西精神病学杂志》研究等投稿稿，温哥华引文，文末表格与图例。",
+    "en": "Original articles and other accepted article types, Vancouver references, end-position tables and figure legends."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Brazilian Journal of Psychiatry — Instructions for authors",
+    "url": "https://www.scielo.br/journal/rbp/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/brazilian-journal-of-psychiatry-submission/references.csl",
+  "requires": "0.19.0",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Research, review, brief communication, special article, letter or editorial.",
+      "options": [
+        "original",
+        "review",
+        "brief",
+        "special",
+        "letter",
+        "editorial"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "原创研究",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "brief": {
+          "zh": "简报",
+          "en": "Brief communication"
+        },
+        "special": {
+          "zh": "专题文章",
+          "en": "Special article"
+        },
+        "letter": {
+          "zh": "来信",
+          "en": "Letter"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "description": "Main manuscript, title page, separate figure proof, supplementary material, cover letter or complete proof.",
+      "options": [
+        "main",
+        "title",
+        "tables",
+        "figures",
+        "supplement",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "tables": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "figures": {
+          "zh": "图片核对稿",
+          "en": "Figures proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "figures_end": {
+      "type": "string",
+      "label": {
+        "zh": "图件位置",
+        "en": "Figure placement"
+      },
+      "description": "Legends remain in the manuscript; optionally include figures at the end.",
+      "options": [
+        "separate",
+        "included"
+      ],
+      "optionLabels": {
+        "separate": {
+          "zh": "图片另交",
+          "en": "Separate figures"
+        },
+        "included": {
+          "zh": "附于文末",
+          "en": "Include at end"
+        }
+      },
+      "default": "separate",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Up to 50 characters."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Postal address of the corresponding author."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author’s telephone number."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-use",
+    "supplementary",
+    "cover-letter",
+    "ethics",
+    "anonymous-ethics",
+    "anonymous-author-contributions",
+    "clinical-trial-registration",
+    "previous-presentation"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethics",
+      "cover-letter",
+      "previous-presentation"
+    ]
+  },
+  "class": "article"
+}

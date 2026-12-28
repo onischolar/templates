@@ -6,7 +6,7 @@
  let s(k)=slots.at(k,default:none)
  let ok(v)=v not in (none,"",[])
  let titlefile=not meta.is_blind and g("output")=="title-page"
- let named=not meta.is_blind and (titlefile or g("output")=="preview")
+ let named = not meta.is_blind and (((titlefile or g("output")=="preview")) or g("output") in ("main",))
  let authors=if named{meta.authors}else{()}
  let unit-name(x)=if ok(x.at("name_en",default:"")){x.name_en}else{x.name}
  let units(a)=a.affiliation_list.map(unit-name).filter(ok).dedup()
@@ -51,14 +51,16 @@
     })
   set columns(gutter:12pt)
   place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,{
-  if named{row(emph([Named preview. Upload the anonymous manuscript and the separate title page.]),n:9pt,bot:9pt)}
   row([Research Article],n:14.3pt,top:47pt,bot:13pt,sticky:true)
   row(strong(meta.title),n:21pt,bot:if named{20pt}else{16pt},sticky:true)
   if named and authors.len()>0{
    row(authors.map(a=>[#a.name#if units(a).len()>0{super(nums(a))}]).join([, ],last:[, and ]),n:12pt,bot:13pt)
    for (i,u) in all.enumerate(){row([#str(i+1). #emph(u)],n:9pt)}
   }
-  if ok(ab){row([#strong[Abstract] — #ab],n:7.6pt,font:latin-sans,top:8pt,bot:4pt)}
+  if ok(ab) {
+   show footnote: f => [(#f.body)]
+   row([#strong[Abstract] — #ab],n:7.6pt,font:latin-sans,top:8pt,bot:4pt)
+  }
   if meta.keywords_list.len()>0{row([#strong[Keywords] — #kw],n:7.6pt,font:latin-sans,bot:10pt)}
   }))
   set heading(numbering:(..n)=>{

@@ -1,0 +1,128 @@
+{
+  "id": "rmets-double-anonymous-meteorology-submission",
+  "name": {
+    "zh": "英国皇家气象学会双匿名气象期刊投稿稿",
+    "en": "Royal Meteorological Society Double-Anonymous Meteorology Manuscript"
+  },
+  "description": {
+    "zh": "适用于英国皇家气象学会相应期刊自由格式投稿，独立图形摘要和支持材料。包括双匿名主稿与独立题名页。",
+    "en": "For Royal Meteorological Society free-format submissions, with separate graphical abstract and supporting material. Anonymous manuscripts and separate title pages."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "reference": {
+    "label": "Royal Meteorological Society — Author Guidelines",
+    "url": "https://rmets.onlinelibrary.wiley.com/hub/journal/14698080/about/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rmets-double-anonymous-meteorology-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "preview",
+        "supplement",
+        "graphical-abstract",
+        "title"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "supplement": {
+          "en": "Supporting material",
+          "zh": "独立支持材料"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": "Choose the required manuscript or separate upload file. Complete proof shows all supplied sections. Use the review switch."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题"
+      },
+      "description": "Short running title under 70 characters, if provided."
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "en": "Journal",
+        "zh": "期刊"
+      },
+      "options": [
+        "metapps",
+        "asl"
+      ],
+      "optionLabels": {
+        "metapps": {
+          "en": "Meteorological Applications",
+          "zh": "Meteorological Applications"
+        },
+        "asl": {
+          "en": "Atmospheric Science Letters",
+          "zh": "Atmospheric Science Letters"
+        }
+      },
+      "default": "metapps",
+      "setup": true,
+      "description": "Meteorological Applications graphical abstracts are anonymous; Atmospheric Science Letters graphical abstracts include author names."
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "present-addresses",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "ai-declaration",
+    "appendix",
+    "supporting-note",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "supporting-information",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "short_title"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "present-addresses",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4"
+}

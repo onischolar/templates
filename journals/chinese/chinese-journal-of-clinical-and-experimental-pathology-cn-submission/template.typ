@@ -2,6 +2,13 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  let meta = {
+    let out = meta
+    if meta.is_blind {
+      for (key, safe) in (("conflict_statement","anonymous_conflict_statement"),) { out.insert(key, meta.at(safe, default: "")) }
+    }
+    out
+  }
   show: oni-academic-defaults
   show: oni-figures.with(translated:(image:[Fig.],table:[Tab.]))
   let m(k)=meta.at(k,default:"")
@@ -81,7 +88,43 @@
   set page(..frame,columns:2) if two
   set columns(gutter:7mm)
   body
-  if has(s("appendix")) {s("appendix")}
+  if has(s("appendix")) { context {
+    let saved-headings = counter(heading).get()
+    let saved-images = counter(figure.where(kind: image)).get().first()
+    let saved-tables = counter(figure.where(kind: table)).get().first()
+    let saved-equations = counter(math.equation).get().first()
+    let app-label = [附录]
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+    counter(figure.where(kind: image)).update(saved-images)
+    counter(figure.where(kind: table)).update(saved-tables)
+    counter(math.equation).update(saved-equations)
+    counter(heading).update(saved-headings)
+  } }
   if signed and has(s("acknowledgements")) {row([*致谢：*#s("acknowledgements")],size:9pt)}
   if signed and has(m("ethics_statement")) {row([*伦理声明：*#m("ethics_statement")],size:9pt)}
   if has(m("conflict_statement")) {row([*利益冲突：*#m("conflict_statement")],size:9pt)}

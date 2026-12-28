@@ -14,7 +14,7 @@
   let degree=if chosen=="phd"{tr("Doctor of Philosophy","Dochtúir Fealsúnachta")}else if chosen=="mphil"{tr("Master of Philosophy","Máistir Fealsúnachta")}else if chosen=="ma"{tr("Master of Arts","Máistir Ealaíon")}else if chosen=="msc"{tr("Master of Science","Máistir Eolaíochta")}else{m("degree_title")}
   let named=not m("is_blind",d:false)
   let names=if named{m("authors",d:()).map(a=>a.at("name",default:"")).filter(has)}else{()}
-  let lead=if m("spacing",d:"1.5")=="2"{12pt}else{6pt}
+  let lead=if m("spacing",d:"1.5")=="2"{15.6pt}else{8.7pt}
   let volume=m("volume_number")
   let total=m("volume_total")
   let prefix=if has(volume) and has(total){str(volume)+"-"}else{""}

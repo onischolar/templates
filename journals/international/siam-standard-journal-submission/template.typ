@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  let part=meta.at("document_part",default:"main")
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let affiliation(a) = a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup()
@@ -44,7 +45,7 @@
       })
     },
   )
-  set par.line(numbering: n => text(size: 8pt, fill: gray, str(n)), number-clearance: 9pt, numbering-scope: "document")
+  set par.line(numbering: n => text(size: 8pt, fill: gray, str(n)), number-clearance: 9pt, numbering-scope: "document") if meta.at("line_numbers",default:true) and part!="supplement"
   show footnote.entry: set par.line(numbering: none)
   show table: set par.line(numbering: none)
   show table: set text(size: 8pt)
@@ -106,6 +107,31 @@
   show figure.caption: set par(first-line-indent: 0pt, leading: 2pt)
   show figure.caption: set align(center)
   set table(inset: (x: 4pt, y: 3pt))
+  let supplement=slots.at("supplementary-information",default:none)
+  let has-supplement=supplement not in (none,[],[ ],"")
+  let supplemental()={
+    block(width:100%,below:8pt,align(center,strong([SUPPLEMENTARY MATERIAL])))
+    if meta.title!=""{block(width:100%,below:8pt,align(center,meta.title))}
+    if named and authors.len()>0 {block(width:100%,below:8pt,align(center,names))}
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    set figure(numbering:"S1")
+    set math.equation(numbering:"(S1)")
+    if has-supplement{supplement}
+  }
+  if part=="supplement"{
+    set page(numbering:"S1",header:none,footer:none)
+    supplemental()
+    if slots.at("bibliography",default:none) not in (none,[],[ ]) {
+      block(width:100%,above:11pt,below:8pt,align(center,text(size:8pt,[REFERENCES])))
+      render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt)
+    }else if slots.at("bib_manual",default:none) not in (none,[],[ ]) {
+      heading(numbering:none)[References]
+      slots.at("bib_manual")
+    }
+    return
+  }
   let underline-title(name, value) = block(above: 6pt, below: 3pt, {
     set text(size: 8pt)
     set par(first-line-indent: 14.4pt, leading: 2pt, spacing: 2pt)
@@ -176,8 +202,22 @@
     heading(numbering: none)[Acknowledgments]
     slots.acknowledgements
   }
+  if slots.at("ai-declaration",default:none) not in (none,[],[ ]) {
+    heading(numbering:none)[AI disclosure]
+    slots.at("ai-declaration")
+  }
   if slots.bibliography not in (none,[],[ ]) {
     block(width: 100%, above: 11pt, below: 8pt, align(center, text(size: 8pt, [REFERENCES])))
     render-bib(slots.bibliography, size: 8pt, leading: 2pt, entry-spacing: 2pt)
+  }else if slots.at("bib_manual",default:none) not in (none,[],[ ]) {
+    block(width:100%,above:11pt,below:8pt,align(center,text(size:8pt,[REFERENCES])))
+    slots.at("bib_manual")
+  }
+  if has-supplement and part=="main"{
+    block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary material: export separately using Document output → Supplementary material.]))
+  }
+  if has-supplement and part=="preview"{
+    pagebreak(weak:true)
+    supplemental()
   }
 }

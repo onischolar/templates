@@ -1,0 +1,194 @@
+{
+  "id": "pediatric-research-original-article-submission",
+  "name": {
+    "zh": "儿科研究原创论文投稿",
+    "en": "Pediatric Research Original Article Submission"
+  },
+  "description": {
+    "zh": "儿科学和儿童发育研究原创论文，12点衬线双倍行距、封面影响陈述、结构摘要、Nature式数字上标引文，图表和补材独立。",
+    "en": "Original research for Pediatric Research: double-spaced 12-point serif text, title-page Impact statement, structured abstract, and separate artwork, tables and supplements."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/pediatric-research-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Pediatric Research Preparation of Articles",
+    "url": "https://www.nature.com/pr/authors-and-referees/preparation-of-articles"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": {
+        "zh": "按投稿须知分件导出；补材独立编号时另建仅含补材和文献的稿件。",
+        "en": "Export submission parts separately. Create a new supplement manuscript if supplemental references require independent numbering."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "complete",
+        "figures-file",
+        "tables-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整预览",
+          "en": "Full preview"
+        },
+        "figures-file": {
+          "zh": "图件预览",
+          "en": "Figure proof"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Tables file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "如 +1 555 0100。",
+        "en": "Telephone, e.g. +1 555 0100."
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "如 +1 555 0101。",
+        "en": "Fax, e.g. +1 555 0101."
+      },
+      "default": ""
+    },
+    "study_category": {
+      "type": "string",
+      "label": {
+        "zh": "研究类别",
+        "en": "Study category"
+      },
+      "description": {
+        "zh": "选择稿件所属研究类别。",
+        "en": "Select the appropriate study category."
+      },
+      "default": "Clinical research",
+      "options": [
+        "Clinical research",
+        "Basic science",
+        "Population study",
+        "Quality improvement"
+      ],
+      "optionLabels": {
+        "Clinical research": {
+          "zh": "临床研究",
+          "en": "Clinical research"
+        },
+        "Basic science": {
+          "zh": "基础科学",
+          "en": "Basic science"
+        },
+        "Population study": {
+          "zh": "人群研究",
+          "en": "Population study"
+        },
+        "Quality improvement": {
+          "zh": "质量改进",
+          "en": "Quality improvement"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "impact",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "ethics",
+    "anonymous-ethics",
+    "consent-participate",
+    "anonymous-consent-participate",
+    "trial-registration",
+    "ai-methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "consent",
+    "anonymous-consent",
+    "ai-disclosure",
+    "correspondence",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-references"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "ai-disclosure",
+      "consent-participate",
+      "competing-interests",
+      "consent",
+      "data-availability",
+      "ethics"
+    ]
+  }
+}

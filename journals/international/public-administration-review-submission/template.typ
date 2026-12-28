@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
@@ -52,8 +58,10 @@
   show heading.where(level:3):h=>strong(emph([#h.body. ]))
   let named-manuscript=false
 
-  let mode=g("document_part",d:"manuscript")
-  let named=not meta.is_blind and (mode in ("title","review-copy","accepted") or named-manuscript)
+  let selected-file=g("document_part",d:"manuscript")
+
+  let mode=selected-file
+  let named=not meta.is_blind and (mode in ("title","review-copy","accepted","manuscript") or named-manuscript)
   set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
   set page(numbering:"1",number-align:top+right)
   let ident()={
@@ -87,7 +95,7 @@
     first-title([Supplementary material])
     if named {for a in authors{block(a.name)}}
     first-title()
-    section("Supplementary material","supplement")
+    if available("supplement") {s("supplement");parbreak()}
     if available("appendix"){section("Appendix","appendix")}
   }
 
@@ -102,14 +110,14 @@
       [#metadata((index:i,body:it.body))<submission-endnote>#link(label("submission-endnote-"+str(i)),super(str(i)))]
     }
   }
-  let endnotes()=context{
+  let endnotes(include-manual:true)=context{
     let entries=query(<submission-endnote>).map(e=>e.value)
-    if entries.len()>0 or available("notes"){
+    if entries.len()>0 or (include-manual and available("notes")){
       heading(numbering:none)[Notes]
       for e in entries{
         block(width:100%,[#metadata(none)#label("submission-endnote-"+str(e.index))#super(str(e.index)) #e.body])
       }
-      if available("notes"){s("notes")}
+      if include-manual and available("notes"){s("notes")}
     }
   }
 
@@ -173,6 +181,12 @@
     deferred(table)
     deferred(image)
     if available("appendix"){pagebreak(weak:true);section("Appendix","appendix")}
-    if mode=="review-copy"{section("Supplementary material","supplement")}
+    if mode=="review-copy"{section("Supplementary material","supplement")} else if mode == "manuscript" {
+      if slots.at("supplement", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+    }
+    }
   }
+  if mode not in ("manuscript","review-copy") {endnotes(include-manual:false)}
+  if mode=="supplement" and (available("supplement") or available("appendix")){refs(lead:15.6pt,gap:15.6pt)}
 }

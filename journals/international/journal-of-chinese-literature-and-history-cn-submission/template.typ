@@ -84,14 +84,53 @@
   show figure.caption: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: false)
   set math.equation(numbering: "(1)", number-align: right)
   slots.body
-  if has(s("appendix")) { heading(numbering: none)[附錄]; s("appendix") }
+  if has(s("appendix")) {
+    let app-label = [附錄]
+    let app = s("appendix")
+    let app-number(..args) = {
+      let ns = args.pos()
+      if ns.len() == 1 { [#app-label #numbering("A", ns.first())] } else { numbering("A.1", ..ns) }
+    }
+    let app-item-number(n) = [#numbering("A", calc.max(1, counter(heading).get().at(0, default: 1)))#n]
+    set heading(numbering: app-number, supplement: app-label)
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    show heading.where(level: 1): h => {
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      h
+    }
+    show figure.where(kind: image): set figure(numbering: app-item-number)
+    show figure.where(kind: table): set figure(numbering: app-item-number)
+    show math.equation.where(block: true): set math.equation(numbering: n => [(#app-item-number(n))])
+    let children = app.at("children", default: (app,))
+    if not children.any(h => h.func() == heading and h.depth == 1) {
+      heading(numbering: none, [#app-label A])
+      counter(heading).update(1)
+    }
+    app
+  }
   line-row(g("title_en"),fs:14pt,font:latin-serif,en:true,weight:"bold",edge:center,gap:8pt)
   field([Abstract: ],s("abstract-en"),en:true)
   if meta.keywords_en_list.len()>0{field([Keywords: ],meta.keywords_en_list.join(", "),en:true)}
-  if g("submission_part")=="with-references" and has(s("bib_manual")){
+  if (meta.at("submission_part",default:"auto")=="with-references" or (meta.at("submission_part",default:"auto")=="auto" and has(s("bib_manual")))) and (has(s("bib_manual")) or has(s("bibliography"))){
     pagebreak(weak:true)
     line-row([文獻資料頁],fs:14pt,font:zh-strong,weight:"bold",edge:center)
-    render-bib(s("bib_manual"),size:12pt,leading:8pt,entry-spacing:8pt,hanging-indent:2em)
+    let references=if has(s("bibliography")){s("bibliography")}else{s("bib_manual")}
+    render-bib(references,size:12pt,leading:8pt,entry-spacing:8pt,hanging-indent:2em)
   }
+  }
+  if meta.at("submission_part", default: "auto") in ("manuscript", "author",) and slots.at("bib_manual", default: none) not in (none, "", [], [ ], ()) {
+    let lang = meta.at("lang", default: "zh-TW")
+    let code = meta.at("lang_code", default: "en")
+    let notice = if lang in ("zh-TW", "zh-HK", "zh-Hant") { "手錄文獻資料未列入此匯出稿，請在匯出選項中選擇「附文獻資料頁」查看。" }
+      else if code == "zh" { "手录文献资料不包含在本导出件中，请在导出选项中选择“附文獻資料頁”查看。" }
+      else if code == "fr" { "La liste des références ne figure pas dans cet export. Sélectionnez « Include reference records » dans les options d’export." }
+      else if code == "ja" { "この出力には参考文献一覧がありません。出力設定から「Include reference records」を選択してください。" }
+      else { "The reference records are not included in this export. Select “Include reference records” in the export options to review them." }
+    block(width:100%,above:5pt,below:3pt,inset:5pt,stroke:.5pt,text(notice))
   }
 }

@@ -108,7 +108,7 @@
     ]
     br()
   }
-  context if m("toc",d:true)!=false and (query(heading).any(h=>h.outlined and h.level<=2) or ("abstract","abstract-en","symbols","bibliography","appendix","acknowledgements","declaration").any(k=>has(s(k)))){
+  context if (query(heading).any(h=>h.outlined and h.level<=2) or ("abstract","abstract-en","symbols","bibliography","appendix","acknowledgements","declaration").any(k=>has(s(k)))){
     [#metadata(none)<cczu-toc>]
     sect([目　录],z:16pt,below:70pt)
     {
@@ -206,6 +206,8 @@
   if has(s("appendix")){
     br()
     {
+      counter(heading).update(0)
+      set heading(numbering:(..ns)=>numbering("A.1",..ns.pos()),supplement:[节])
       set figure(numbering:af)
       set math.equation(numbering:n=>[(#af(n))])
       context{
@@ -218,7 +220,7 @@
           app-start()
           app-head(e.body)
         }else{
-          block(above:9pt,below:9pt,sticky:true,flat(tx(e.body,b:true)))
+          block(above:9pt,below:9pt,sticky:true,flat(tx(context [#numbering(e.numbering,..counter(heading).at(e.location())) #e.body],b:true)))
         }
       }
       let ax=if s("appendix").func()==[].func(){s("appendix").children}else{(s("appendix"),)}

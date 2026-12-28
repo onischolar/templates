@@ -1,5 +1,19 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    set heading(numbering: (..args) => "附录" + numbering("1.1", ..args.pos()), supplement: [附录])
+    show figure.where(kind: image): set figure(supplement: [附图], numbering: "1")
+    show figure.where(kind: table): set figure(supplement: [附表], numbering: "1")
+    set math.equation(numbering: n => "（A" + str(n) + "）", supplement: [式])
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    if not items.any(it => it.func() == heading and it.depth == 1) { heading[ ] }
+    doc
+  }
   show:oni-academic-defaults
   set footnote(numbering: page-footnotes("①"))
   let face=zh-serif
@@ -21,7 +35,7 @@
   set heading(numbering:num)
   show heading:h=>context{
     let n=h.level
-    let lab=if h.numbering!=none{[ #num(..counter(heading).at(h.location()))]}else{[]}
+    let lab=if h.numbering!=none{[ #(if h.supplement==[附录]{[#numbering(h.numbering, ..counter(heading).at(h.location())) ]}else{num(..counter(heading).at(h.location()))})]}else{[]}
     let label=fmt([#lab#h.body],s:if n==1{14pt}else{12pt},w:"bold")
     block(width:100%,above:if n==1{16pt}else{4pt},below:if n==1{12pt}else{3pt},sticky:true,
       if n==1{cen(label)}else{plain(pad(left:2em,label))})
@@ -133,12 +147,8 @@
     }
   }else if slots.at("bibliography",default:none) not in (none,[]){v(12pt);plain(fmt([参考文献],s:10.5pt,w:"bold"));v(4pt);set text(font:face,size:7.5pt);set par(first-line-indent:(amount:2em,all:true),leading:4pt,justify:true);slots.bibliography}
   if "appendix" in slots{
-    v(10pt);cen(fmt([附录],s:14pt,w:"bold"))
-    counter(figure.where(kind:image)).update(0)
-    counter(figure.where(kind:table)).update(0)
-    show figure.where(kind:image):set figure(supplement:[附图])
-    show figure.where(kind:table):set figure(supplement:[附表])
-    slots.appendix
+    v(10pt)
+    render-appendix(slots.appendix)
   }
   if "abstract-en" in slots or "summary-zh" in slots{
     pagebreak(weak:true)

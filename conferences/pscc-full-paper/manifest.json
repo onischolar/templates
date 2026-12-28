@@ -1,0 +1,65 @@
+{
+  "id": "pscc-full-paper",
+  "name": {
+    "zh": "电力系统计算会议（PSCC）全文论文",
+    "en": "Power Systems Computation Conference (PSCC) Full Paper"
+  },
+  "description": {
+    "zh": "适用于电力系统计算会议 PSCC 全文论文。采用双栏 Letter 纸张、会议专用页脚和顺序编码引文；摘要最多 150 词，关键词最多 5 个。",
+    "en": "For Power Systems Computation Conference full papers, using the Letter two-column layout, conference footer and numbered references. Abstract maximum 150 words, up to five keywords."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/pscc-full-paper/references.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "PSCC 2026 Full Paper Template and Call for Papers",
+    "url": "https://pscc2026.cy/call-for-papers/"
+  },
+  "params": {
+    "conference_edition": {
+      "type": "string",
+      "label": {
+        "zh": "会议届次",
+        "en": "Conference edition"
+      },
+      "description": "Ordinal edition, e.g., 24th."
+    },
+    "conference_year": {
+      "type": "string",
+      "label": {
+        "zh": "会议年份",
+        "en": "Conference year"
+      },
+      "description": "Four-digit conference year."
+    },
+    "conference_venue": {
+      "type": "string",
+      "label": {
+        "zh": "会议地点及日期",
+        "en": "Conference venue and dates"
+      },
+      "description": "City, country and event dates, e.g., Limassol, Cyprus — June 8–12, 2026."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "funding",
+    "author-note",
+    "acknowledgements",
+    "ai-use",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "author-note",
+      "acknowledgements"
+    ]
+  }
+}

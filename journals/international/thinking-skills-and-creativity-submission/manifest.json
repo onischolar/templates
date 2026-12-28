@@ -1,0 +1,151 @@
+{
+  "id": "thinking-skills-and-creativity-submission",
+  "name": {
+    "en": "Thinking Skills and Creativity Submission",
+    "zh": "思维技能与创造力投稿稿"
+  },
+  "description": {
+    "en": "For Thinking Skills and Creativity manuscripts, title pages, separate artwork, highlights and supporting files.",
+    "zh": "适用于《思维技能与创造力》论文投稿、题名页、独立图件、亮点及补材。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/thinking-skills-and-creativity-submission/apa7-website-access.csl",
+  "reference": {
+    "label": "Thinking Skills and Creativity Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/thinking-skills-and-creativity/publish/guide-for-authors"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "description": "Choose the file to export. The anonymous-review setting independently controls author identification.",
+      "options": [
+        "manuscript",
+        "title",
+        "initial-full",
+        "named",
+        "figures",
+        "tables",
+        "appendix",
+        "supplement",
+        "complete",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "具名完整核对稿",
+          "en": "Named complete checking copy"
+        },
+        "named": {
+          "zh": "题名页和主稿",
+          "en": "Title page and main manuscript"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "initial-full": {
+          "en": "Initial manuscript with artwork",
+          "zh": "完整初投稿"
+        },
+        "highlights": {
+          "en": "Highlights",
+          "zh": "研究亮点"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "setup": true
+    },
+    "figure_index": {
+      "type": "number",
+      "label": {
+        "zh": "图序号",
+        "en": "Figure index"
+      },
+      "default": 0,
+      "description": "0 exports all; enter a positive figure number for one artwork file."
+    },
+    "table_index": {
+      "type": "number",
+      "label": {
+        "zh": "表序号",
+        "en": "Table index"
+      },
+      "default": 0,
+      "description": "0 exports all tables; enter a positive index to export one table."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "figures",
+    "tables",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "permissions",
+    "author-contributions",
+    "notes",
+    "ai-disclosure",
+    "group-authorship",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "permissions",
+      "author-contributions",
+      "group-authorship"
+    ]
+  }
+}

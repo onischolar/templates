@@ -2,13 +2,29 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let image-alt-values(c)=if c==none {()} else if c.func()==image {(c.at("alt",default:none),)} else {c.at("children",default:()).map(image-alt-values).flatten()+image-alt-values(c.at("body",default:none))}
+  let meaningful-alt(body,title)=image-alt-values(body).filter(a=>a not in (none,"") and a!=number-text(title)).dedup()
+  let alt-line(values)=block(width:100%,above:4pt,align(left,[*Alt text:* #if values.len()==0 {[Please add a description of this figure for readers who cannot see it.]} else {values.join("; ")}]))
+  let alt-layout(p)=if p.kind!=image {oni-figure-layout(p)} else {
+    oni-figure-layout((..p,note:none,footnotes:none))
+    alt-line(meaningful-alt(p.body,p.title))
+    if p.note!=none {block(above:0.35em,align(left,text(size:0.85em,p.note)))}
+    p.footnotes
+  }
+  let export-notice(en, cn, tw) = {
+    let lang = meta.at("lang", default: "en")
+    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
+    else if meta.at("lang_code", default: "en") == "zh" { cn }
+    else { en }
+  }
   show: oni-academic-defaults
-  let slot(k) = slots.at(k, default: none)
+  show: oni-figures.with(layout:alt-layout)
+  let slot(k) = slots.at(if meta.is_blind and k in ("data-availability",) {k+"-blind"} else {k}, default: none)
   let get(k, default: "") = meta.at(k, default: default)
   let filled(v) = v not in (none, [], [ ], "")
   let has(k) = filled(slot(k))
   let mode = get("document_mode", default: "review-copy")
-  let named = not meta.is_blind and mode != "anonymous-main"
+  let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en", default: "") != "" {
     u.name_en
@@ -110,6 +126,22 @@
       }
     }
   }
+  let source-art(content)={
+
+    show selector(figure.where(kind:image)).or(figure.where(kind:table)):f=>context {
+      let p=oni-parts(f)
+      if p!=none {pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,captions:p.captions,note:p.note,translated:p.translated,footnotes:p.footnotes))<visible-art>])}
+    }
+    show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,captions:[],note:none,translated:none,footnotes:[]))<visible-art>])
+    show selector(text).or(heading).or(ref).or(math.equation).or(list).or(enum).or(parbreak).or(raw).or(quote).or(line).or(rect):none
+    show footnote:f=>context {pdf.artifact([#metadata(f.location())<visible-hidden-note>])}
+    pdf.artifact(content)
+  }
+  let images-file()={
+    set footnote.entry(separator:none)
+    source-art(("introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
+    context {for (i,x) in query(<visible-art>).filter(m=>m.value.kind==image).enumerate(){if i>0{pagebreak(weak:true)};align(center,x.value.body)}}
+  }
   if mode == "supplement" {
     title-line()
     if named and authors.len() > 0 {authors.map(a => a.name).join(", "); parbreak()}
@@ -117,12 +149,38 @@
     set figure(numbering: "S1")
     set math.equation(numbering: "(S1)")
     slot("supporting-information")
+    if has("supporting-information") and has("bibliography") {
+      heading(numbering:none)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 15.6pt, entry-spacing: 16.6pt)
+    } else if has("supporting-information") and has("bib_manual") {
+      heading(numbering:none)[References]
+      slot("bib_manual")
+    }
     
   } else if mode == "figures-file" {
-    part("figures", "Figures")
+    images-file()
   } else if mode == "tables-file" {
-    part("tables", "Tables")
+    set footnote.entry(separator:none)
+    source-art(("introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
+    context {
+      for (i,x) in query(<visible-art>).map(m=>m.value).filter(x=>x.kind==table).enumerate(){
+        if i>0{pagebreak(weak:true)}
+        if x.captions!=[] {block(width:100%,sticky:true,x.captions)}
+        x.body
+        if x.note!=none{block(x.note)}
+        x.footnotes
+      }
+    }
   } else if mode == "legends-file" {
+    set footnote.entry(separator:none)
+    source-art(("introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
+    context {
+      for x in query(<visible-art>).map(m=>m.value).filter(m=>m.kind==image) {
+        x.captions
+        alt-line(meaningful-alt(x.body,x.title))
+        if x.note!=none {block(x.note)}
+      }
+    }
     part("figure-legends", "Figure legends")
   } else {
     if filled(get("short_title")) {text(weight:"bold",upper(get("short_title")));parbreak()}
@@ -160,7 +218,11 @@
       part("figure-legends", "Figure Legends")
       part("tables", "Tables")
       part("figures", "Figures")
-      if mode == "review-copy" {part("supporting-information", "Supporting Information")}
+      if mode == "review-copy" {part("supporting-information", "Supporting Information")} else if mode == "manuscript" {
+        if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting Information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补材”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。")))
+    }
+      }
     }
   }
 }

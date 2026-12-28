@@ -114,7 +114,7 @@
     counter(math.equation).update(0)
     counter(heading).update(0)
     {
-      set heading(numbering:"A.1")
+      set heading(numbering:"A.1", supplement: [Appendix])
       set figure(numbering:n=>"A"+str(n))
       set math.equation(numbering:n=>"(A"+str(n)+")")
       s("appendix")

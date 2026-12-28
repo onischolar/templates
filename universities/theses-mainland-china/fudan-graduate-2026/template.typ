@@ -26,7 +26,7 @@
 
   let cover = meta.at("cover_pdf", default: "")
   if not meta.is_blind and cover != "" {
-    oni-embed-pdf-pages(cover, pages: meta.at("cover_pages", default: (1,)))
+    oni-embed-pdf-pages(cover, pages: range(1,calc.max(1,calc.floor(meta.at("cover_pages", default: 1)))+1))
   } else {
     page(paper: "a4", margin: 1in, header: none, footer: none)[
       #set par(first-line-indent: 0pt, justify: false, leading: 0.35em, spacing: 9pt)
@@ -188,7 +188,7 @@
     if "acknowledgements" in slots { section([致谢], slots.acknowledgements) }
     if "publications" in slots { section([攻读学位期间的研究成果], slots.publications) }
     let statement = meta.at("statement_pdf", default: "")
-    if statement != "" { oni-embed-pdf-pages(statement, pages: meta.at("statement_pages", default: (1,))) }
+    if statement != "" { oni-embed-pdf-pages(statement, pages: range(1,calc.max(1,calc.floor(meta.at("statement_pages", default: 1)))+1)) }
     else if "declaration" in slots {
       page(paper: "a4", margin: 1in, header: none, footer: none, numbering: none)[
         #heading(numbering: none, outlined: false)[学位论文独创性声明与使用授权声明]

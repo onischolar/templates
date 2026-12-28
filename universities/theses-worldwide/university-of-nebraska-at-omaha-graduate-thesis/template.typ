@@ -11,7 +11,13 @@
   let visible=not meta.is_blind
   let name=if visible and meta.authors.len()>0{meta.authors.first().name}else{""}
   let grad=get("graduation")
-  let full=has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+  let full= (
+    has(at("body")) or has(at("abstract")) or has(at("bibliography")) or has(at("appendix"))
+    or has(at("funding"))
+    or has(at("abbreviations"))
+    or has(at("multimedia"))
+    or (not meta.is_blind and (has(at("dedication")) or has(at("acknowledgements"))))
+  )
   let lead=15.6pt
   let single=1.8pt
   let committee=if visible and has(get("committee")){str(get("committee")).split("\n").filter(s=>s!="")}else{()}

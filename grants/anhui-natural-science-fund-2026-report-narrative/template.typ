@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let oni-export-notice(en, zh, tw) = {
+    let lang = meta.at("lang", default: "en-US")
+    let code = meta.at("lang_code", default: "en")
+    text(style:"italic",if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if code=="zh"{zh}else{en})
+  }
   show: oni-academic-defaults
   let slot(k) = slots.at(k, default: [])
   let has(k) = slot(k) not in (none, [], [ ])
@@ -58,7 +63,7 @@
         )).flatten())
     }))
   }
-  let intro = if has("basis") { slot("basis") } else if has("body") { slot("body") } else { [] }
+  let intro = if has("basis") { slot("basis") + if has("body") and slot("body")!=slot("basis"){parbreak()+slot("body")} } else if has("body") { slot("body") } else { [] }
   let body-intro = if has("bibliography") {
     intro + parbreak() + render-bib(slot("bibliography"), hanging-indent: 16pt)
   } else { intro }
@@ -104,4 +109,5 @@
     ([6、其他], "other", 150pt),
   ) }
   prompt-frame(common + more)
+  if not talent and (has("achievements") or has("outcomes")) {block(width:100%,oni-export-notice("The academic achievements and outcomes fields belong to talent project categories A or B. Select A or B to export them.","主要学术成绩和标志性成果栏目属于人才类项目，请选择 A 类或 B 类导出。","主要學術成績和標誌性成果欄目屬於人才類專案，請選擇 A 類或 B 類匯出。"))}
 }

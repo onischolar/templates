@@ -1,0 +1,89 @@
+{
+  "id": "reviews-of-modern-physics-submission",
+  "name": {
+    "zh": "《Reviews of Modern Physics》综述投稿稿",
+    "en": "Reviews of Modern Physics (RMP) Review Submission"
+  },
+  "description": {
+    "zh": "适用于 Reviews of Modern Physics（RMP、Rev. Mod. Phys.）综述及 Colloquium 投稿，含自动目录和著者-出版年引文。",
+    "en": "For Reviews of Modern Physics (RMP, Rev. Mod. Phys.) reviews and colloquia, with automatic contents and author–year references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Notes on Manuscript Preparation",
+    "url": "https://journals.aps.org/rmp/info/man_prep.html"
+  },
+  "citationStyle": "reviews-of-modern-physics-with-titles",
+  "requires": "0.18.4",
+  "params": {
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "description": "Select the manuscript layout",
+      "options": [
+        "reprint",
+        "preprint"
+      ],
+      "optionLabels": {
+        "reprint": {
+          "zh": "双栏重印稿",
+          "en": "Two-column reprint"
+        },
+        "preprint": {
+          "zh": "单栏预印稿",
+          "en": "Single-column preprint"
+        }
+      },
+      "default": "reprint"
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作组",
+        "en": "Collaboration"
+      },
+      "description": "Name of a collaboration, if applicable"
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Manuscript date, e.g. January 15, 2026"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "appendix",
+    "bibliography",
+    "supplementary-material"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "author-contact",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests"
+    ]
+  }
+}

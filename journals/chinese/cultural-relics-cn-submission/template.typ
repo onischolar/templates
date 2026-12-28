@@ -1,5 +1,58 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
+  // Preserve any note supplied in the abstract as a parenthetical note;
+  // the spanning abstract cannot retain a page-bottom footnote.
+  let abstract-note(c, en:false) = {
+    show footnote: note => if en {[(#note.body)]} else {[（#note.body）]}
+    c
+  }
+  let contains-note(c) = if c in (none,[],[ ],"") {false}
+    else if c.func() == footnote {true}
+    else if c.has("children") {c.children.any(contains-note)}
+    else if c.has("body") {contains-note(c.body)}
+    else {false}
+  let slots = slots
+  for k in ("abstract","abstract-en") {
+    let c = slots.at(k,default:none)
+    if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
+  }
+
   let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl")
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
@@ -25,7 +78,7 @@
   }
   set heading(numbering:nfmt)
   show heading:h=>context{
-    let n=if h.numbering==none{[]}else{nfmt(..counter(heading).at(h.location()))}
+    let n=if h.numbering==none{[]}else{if h.supplement==[附录]{[#numbering(h.numbering, ..counter(heading).at(h.location())) ]}else{nfmt(..counter(heading).at(h.location()))}}
     block(width:100%,sticky:true,above:lead,below:lead,{
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
       align(if h.level==1{center}else{left},text(font:if h.level==1{zh-sans}else{zh-serif},
@@ -118,7 +171,7 @@
   show table.cell:c=>if has-note(c.body){render-endnotes(c.body)}else{c}
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   render-endnotes(s("body"))
-  if has("appendix"){heading(numbering:none)[附录];render-endnotes(s("appendix"))}
+  if has("appendix"){render-appendix(render-endnotes(s("appendix")))}
   if not meta.is_blind and g("funding")!=""{full([基金项目：#g("funding")],size:10pt)}
   if not meta.is_blind and has("acknowledgements"){full([致谢：#s("acknowledgements")],size:10pt)}
   if g("title_en")!=""{full(g("title_en"),font:latin-serif,where:center)}
@@ -138,8 +191,12 @@
       }
     }
   }
-  if other-style and slots.bib_entries.len() > 0 {
+  if other-style and slots.at("bibliography", default: none) not in (none, [], [ ]) {
     parbreak()
     slots.at("bibliography", default: none)
+  } else if not other-style and slots.at("bib_manual", default: none) not in (none, [], [ ]) {
+    block(width: 100%, above: 6pt, below: 6pt, [
+      本刊采用注释体；文末手录参考文献不单独列出。请将这些文献移入正文对应的脚注或尾注。
+    ])
   }
 }

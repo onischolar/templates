@@ -88,7 +88,7 @@
     if has(m("keywords_en")){parbreak();flat([#tx([Keywords: ],f:latin-serif,b:true)#m("keywords_en").replace(regex("[,，;；]+ *"),"; ")])}
     br()
   }
-  if m("toc",d:true)!=false{
+  {
     sec([目　　录])
     {
       show outline.entry:r=>context{

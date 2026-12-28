@@ -1,0 +1,122 @@
+{
+  "id": "ieee-information-theory-journals-submission",
+  "name": {
+    "zh": "IEEE 信息论学会期刊投稿稿",
+    "en": "IEEE Information Theory Society Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE 信息论学会两刊的单栏审稿稿与双栏录用稿。",
+    "en": "For IEEE Information Theory Society single-column review manuscripts and two-column accepted papers."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "IEEE Information Theory Society Journal Manuscript Author Guidelines",
+    "url": "https://www.itsoc.org/it-trans/author-info"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": "Review: 12 pt single column, double spaced. Accepted: two columns. Abstract: T-IT up to 250 words; JSAIT 75–200 words.",
+      "options": [
+        "review",
+        "final",
+        "preview",
+        "supplement",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "审稿稿",
+          "en": "Review manuscript"
+        },
+        "final": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "review",
+      "setup": true
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "figures",
+    "graphical-abstract",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "cover-letter",
+      "data-availability"
+    ]
+  }
+}

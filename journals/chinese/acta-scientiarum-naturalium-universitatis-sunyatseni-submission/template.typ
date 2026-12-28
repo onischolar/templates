@@ -112,7 +112,44 @@
   set math.equation(numbering: "(1)", number-align: end)
   if has(slot("body")) { slot("body") }
   if not meta.is_blind and has(slot("acknowledgements")) { row([#strong(if english {[Acknowledgements: ]} else {[致谢：]})#slot("acknowledgements")]) }
-  if has(slot("appendix")) { heading(numbering: none, if english {[Appendix]} else {[附录]}); slot("appendix") }
+  let render-appendix(doc, bare:none, transform:x=>x) = {
+    counter(heading).update(0)
+    set heading(numbering:(..args)=>{
+      let ns=args.pos()
+      if ns.len()==1 { (if english{"Appendix "}else{"附录 "}) + numbering("A",ns.first()) + " " }
+      else { numbering("A.1",..ns) + " " }
+    },supplement:if english{[Section]}else{[节]})
+    let part(run)=if run.len()>0{context{
+      let letter=numbering("A",calc.max(1,counter(heading).get().first()))
+      let num(n)=letter+str(n)
+      show figure.where(kind:image):set figure(numbering:num)
+      show figure.where(kind:table):set figure(numbering:num)
+      set math.equation(numbering:n=>"("+num(n)+")",supplement:if english{[Equation]}else{[式]})
+      transform(run.join())
+    }}
+    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let run=()
+    if not items.any(it=>it.func()==heading and it.depth==1){
+      if bare==none{heading(numbering:none,if english{[Appendix]}else{[附录]})}else{bare}
+      counter(heading).update(1)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items{
+      if it.func()==heading and it.depth==1{
+        part(run)
+        run=()
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        it
+      }else{run.push(it)}
+    }
+    part(run)
+  }
+
+  if has(slot("appendix")){render-appendix(slot("appendix"))}
   if has(slot("bibliography")) {
     block(width: 100%, sticky: true, above: 8pt, below: 5pt, text(font: if english {latin-serif} else {zh-strong}, size: 11pt, if english {[References]} else {[参考文献：]}))
     render-bib(slot("bibliography"), size: 9pt, leading: 5pt, hanging-indent: 1.5em)

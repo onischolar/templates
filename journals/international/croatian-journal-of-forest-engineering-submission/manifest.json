@@ -1,0 +1,108 @@
+{
+  "id": "croatian-journal-of-forest-engineering-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/croatian-journal-of-forest-engineering-submission/crojfe.csl",
+  "name": {
+    "zh": "《克罗地亚森林工程杂志》投稿论文",
+    "en": "Croatian Journal of Forest Engineering — Manuscript"
+  },
+  "description": {
+    "zh": "适用于《克罗地亚森林工程杂志》研究论文、综述及初步报告投稿。",
+    "en": "For research articles, reviews and preliminary notes submitted to the Croatian Journal of Forest Engineering."
+  },
+  "reference": {
+    "label": "CROJFE — Instructions for Authors and CROJFE_template",
+    "url": "https://crojfe.com/authors-reviewers/instructions-for-authors/"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select original scientific paper, review or preliminary note.",
+      "setup": true,
+      "options": [
+        "Original scientific paper",
+        "Subject review",
+        "Preliminary note"
+      ],
+      "default": "Original scientific paper",
+      "optionLabels": {
+        "Original scientific paper": {
+          "zh": "研究论文",
+          "en": "Original scientific paper"
+        },
+        "Subject review": {
+          "zh": "综述",
+          "en": "Subject review"
+        },
+        "Preliminary note": {
+          "zh": "初步报告",
+          "en": "Preliminary note"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": "Print continuous line numbers as in the official manuscript file.",
+      "default": true,
+      "setup": false
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Complete manuscript or separate tables.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "完整主稿",
+          "en": "Complete manuscript"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "patents",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflict-of-interest",
+    "ethics-statement",
+    "appendix",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

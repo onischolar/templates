@@ -9,7 +9,7 @@
   let kind=if doc{"dissertation"}else{"thesis"}
   let font=if get("body_font",d:"arial")=="arial"{latin-sans}else{latin-serif}
   let sz=12pt
-  let lead=sz
+  let lead=sz*1.3
   let single=lead
   let abstract-lead=.15*sz
   let covers=false

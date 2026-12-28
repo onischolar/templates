@@ -1,0 +1,81 @@
+{
+  "id": "aps-annual-convention-research-submission",
+  "name": {
+    "zh": "心理科学协会 APS 年会研究摘要",
+    "en": "Association for Psychological Science (APS) Annual Convention Submission"
+  },
+  "description": {
+    "zh": "适用于心理科学协会 APS 年会研究报告、专题会议及海报的摘要和研究正文分栏整理稿。",
+    "en": "For drafting APS Annual Convention research abstracts and required narrative fields."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "2027 APS Annual Convention Submission Rules and Guidelines",
+    "url": "https://www.psychologicalscience.org/conventions/2027-aps-annual-convention/submission-rules-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export part"
+      },
+      "default": "review-copy",
+      "options": [
+        "research",
+        "symposium",
+        "abstract",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究摘要及三栏正文",
+          "en": "Research abstract and narrative"
+        },
+        "symposium": {
+          "zh": "专题会议摘要及摘要说明",
+          "en": "Symposium abstract and supporting summary"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Abstract field"
+        },
+        "review-copy": {
+          "zh": "完整整理稿（含所填材料）",
+          "en": "Complete drafting copy"
+        }
+      },
+      "description": "Abstract ≤50 words; each research narrative field ≤100 words. Symposium supporting summary ≤500 words.",
+      "setup": true
+    },
+    "subject_area": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Subject area"
+      },
+      "description": "Enter the subject area selected in the submission portal, e.g. Cognitive Psychology.",
+      "default": "",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods-and-results",
+    "discussion-implications",
+    "body",
+    "supporting-summary",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": []
+  }
+}

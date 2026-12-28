@@ -1,0 +1,18 @@
+{
+  "id": "winter-simulation-conference-paper",
+  "name": {"zh": "冬季仿真会议（WSC）论文", "en": "Winter Simulation Conference Paper"},
+  "description": {"zh": "适用于 Winter Simulation Conference 的正式会议论文及完整稿件核对。", "en": "For full papers submitted to the Winter Simulation Conference."},
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/winter-simulation-conference-paper/references.csl",
+  "reference": {"label": "WSC 2026 Instructions for Authors", "url": "https://meetings.informs.org/wordpress/wsc2026/files/2026/02/wsc26paper.pdf"},
+  "params": {
+    "conference_year": {"type":"string","label":{"zh":"会议年份","en":"Conference year"},"description":{"zh":"会议年份，例如 2026。","en":"Conference year, e.g. 2026."},"setup":true},
+    "proceedings_editors": {"type":"string","label":{"zh":"论文集编者","en":"Proceedings editors"},"description":{"zh":"论文集提供的编者行，包含 eds.。","en":"Editor line supplied by the proceedings editors, including eds."}},
+    "running_authors": {"type":"string","label":{"zh":"作者页眉","en":"Author running head"},"description":{"zh":"作者姓氏，按署名顺序。留空时自动生成。","en":"Author surnames in byline order. Leave blank for an automatically generated running head."}},
+    "export_file": {"type":"string","label":{"zh":"导出内容","en":"Export content"},"default":"paper","options":["paper","complete"],"optionLabels":{"paper":{"zh":"投稿主稿","en":"Main paper"},"complete":{"zh":"完整核对稿","en":"Complete checking copy"}}}
+  },
+  "slotOrder":["abstract","body","figures","tables","acknowledgements","funding","ai-use","appendix","bibliography","additional-reading","biography"],
+  "review":{"privateSlots":["acknowledgements","funding","biography"],"privateFields":["running_authors"]}
+}

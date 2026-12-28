@@ -1,0 +1,69 @@
+{
+  "id": "ieee-aps-ursi-one-page",
+  "name": {
+    "zh": "IEEE AP-S／USNC-URSI 单页摘要",
+    "en": "IEEE AP-S / USNC-URSI One-Page Abstract"
+  },
+  "description": {
+    "zh": "适用于 IEEE AP-S／USNC-URSI 单栏单页摘要，文献随正文完整引注，不单列文献表。",
+    "en": "For AP-S and USNC-URSI one-page single-column abstracts. Cite complete sources inline; no separate reference list."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ieee-aps-ursi-one-page/citation.csl",
+  "reference": {
+    "label": "2027 AP-S and URSI Call for Papers and Templates",
+    "url": "https://2027.apsursi.org/call_for_papers.php"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "affiliation-websites": {
+      "type": "string",
+      "label": {
+        "zh": "单位网址",
+        "en": "Organization websites"
+      },
+      "description": "Optional organization web addresses, e.g. https://example.org."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "abstract",
+        "proof"
+      ],
+      "default": "abstract",
+      "setup": true,
+      "optionLabels": {
+        "abstract": {
+          "zh": "投稿摘要",
+          "en": "Submission abstract"
+        },
+        "proof": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "description": "The submission has inline references only; review copy includes the separate reference list if supplied."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "affiliation-websites"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

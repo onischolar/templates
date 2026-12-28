@@ -31,7 +31,9 @@
  let center-lines(c,lead:gap)=block(width:100%,above:0pt,below:0pt,breakable:false,align(center,txt(c,lead:lead)))
  let grouped(v)=v.join(linebreak())
  let writing(x)={x.split("\n").map(v=>v.replace(regex("^\\s+|\\s+$"),"")).filter(v=>v!="").map(v=>par(v)).join()}
- set document(title:title,author:names,keywords:m("keywords_list",d:()))
+ let keys = (meta.keywords_list + meta.keywords_en_list).dedup()
+ set document(title:title,author:names,keywords:keys)
+ let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
  set page(paper:"us-letter",margin:72pt,numbering:none,header:none,footer:none)
  set text(font:latin-serif,size:12pt,weight:"regular",style:"normal",fill:black,lang:"en",region:"US",hyphenate:false,top-edge:1em,bottom-edge:0pt)
  set par(first-line-indent:(amount:36pt,all:true),leading:gap,spacing:gap,justify:false)
@@ -76,6 +78,7 @@
    center-lines(grouped((upper(title),upper(author))),lead:27.6pt)
    v(gap,weak:true)
    s("abstract")
+   keyword-note
  }
  if not blind and has("acknowledgements"){flip();head([ACKNOWLEDGMENTS]);s("acknowledgements")}
  let float-kind(k)=query(figure.where(kind:k)).filter(e=>e.caption!=none and e.outlined)
@@ -168,6 +171,7 @@
    set heading(numbering:numbering-fn)
    (if anchor {a.slice(1)}else{a}).join()
  }
+ if not has("abstract") {keyword-note}
  if has("bibliography") or slots.at("bib_entries",default:()).len()>0{
    flip();head(upper(m("references-title",d:"References")))
    render-bib(s("bibliography"),size:12pt,leading:gap,entry-spacing:gap,hanging-indent:36pt)

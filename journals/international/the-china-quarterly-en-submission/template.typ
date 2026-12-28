@@ -26,6 +26,7 @@
       parbreak()
     }
   }
+  if not blind and has(get("competing_interests")){band("Competing interests");get("competing_interests");parbreak()}
   if has(abs){band("Abstract");abs;parbreak()}
   if keys.len()>0{[#strong[Keywords:] #keys.join("; ")];parbreak()}
   set heading(numbering:none)
@@ -48,7 +49,6 @@
   if has(slots.at("appendix",default:none)){band("Appendix");slots.appendix;parbreak()}
   if not blind and has(slots.at("acknowledgements",default:none)){band("Acknowledgements");slots.acknowledgements;parbreak()}
   if not blind and has(get("funding_statement")){band("Funding statement");get("funding_statement");parbreak()}
-  if not blind and has(get("competing_interests")){band("Competing interests");get("competing_interests");parbreak()}
   let rr=slots.at("bib_entries",default:())
   if rr.len()>0 or has(slots.at("bibliography",default:none)){
     band("References")

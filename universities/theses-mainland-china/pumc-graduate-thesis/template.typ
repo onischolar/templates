@@ -130,7 +130,7 @@
     if "abstract-en" in slots{
       show heading:set text(font:latin-serif)
       set text(font:latin-serif,lang:"en")
-      recto();if g("title_en")!=""{cen(g("title_en"),n:16pt,font:latin-serif,w:"bold");v(4pt)};heading([ABSTRACT],numbering:none,outlined:false);slots.at("abstract-en");kw([KEYWORDS: ],meta.keywords_en_list.map(x=>upper(x.slice(0,1))+x.slice(1)),"; ")
+      recto();if g("title_en")!=""{cen(g("title_en"),n:16pt,font:latin-serif,w:"bold");v(4pt)};heading([ABSTRACT],numbering:none,outlined:false);slots.at("abstract-en");kw([KEYWORDS: ],meta.keywords_en_list.map(x=>(if x.len()>0 {upper(x.clusters().first())+x.clusters().slice(1).join()} else {x})),"; ")
     }
     if body.any(root){
       show outline.entry:it=>link(it.element.location(),it.indented(it.prefix(),[
@@ -193,7 +193,8 @@
       if root(x){
         if appendix{recto()}else{pagebreak(weak:true)};reset();n+=1
         if appendix{
-          let h=heading([附录#if items.filter(root).len()>1{[ #n]}　#x.body],numbering:none)
+          counter(heading).update(n - 1)
+          let h=if items.filter(root).len()>1{heading(x.body,numbering:k=>[附录#k ],supplement:[节])}else{heading([附录　#x.body],numbering:none)}
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))
@@ -202,7 +203,7 @@
       }else{
         let i=calc.max(1,n)
         let f=if appendix{"A1"}else{"1.1"}
-        set heading(numbering:if appendix{(..xs)=>numbering("A.1",..xs.pos())}else{chapter})
+        set heading(numbering:if appendix{(..xs)=>numbering("1.1",..xs.pos())}else{chapter})
         set figure(numbering:k=>numbering("1-1",i,k))
         show figure.where(kind:image):set figure(supplement:if appendix{[附图]}else{[图]})
         show figure.where(kind:table):set figure(supplement:if appendix{[附表]}else{[表]})

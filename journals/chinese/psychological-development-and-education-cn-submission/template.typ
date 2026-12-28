@@ -1,6 +1,42 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let render-appendix(doc) = {
+    if doc in (none, [], [ ]) { return }
+    counter(heading).update(0)
+    set heading(numbering: (..args) => {
+      let ns = args.pos()
+      if ns.len() == 1 { "附录 " + numbering("A", ns.first()) }
+      else { numbering("A.1", ..ns) }
+    }, supplement: [附录])
+    let part(run) = if run.len() > 0 { context {
+      let letter = numbering("A", calc.max(1, counter(heading).get().first()))
+      let num(n) = letter + str(n)
+      show figure.where(kind: image): set figure(numbering: num)
+      show figure.where(kind: table): set figure(numbering: num)
+      set math.equation(numbering: n => "(" + num(n) + ")", supplement: [式])
+      run.join()
+    }}
+    let items = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let run = ()
+    if not items.any(it => it.func() == heading and it.depth == 1) {
+      heading[ ]
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+    }
+    for it in items {
+      if it.func() == heading and it.depth == 1 {
+        part(run)
+        run = ()
+        counter(figure.where(kind: image)).update(0)
+        counter(figure.where(kind: table)).update(0)
+        counter(math.equation).update(0)
+        it
+      } else { run.push(it) }
+    }
+    part(run)
+  }
   show:oni-academic-defaults
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
@@ -70,12 +106,6 @@
   set table(inset:(x:4pt,y:3pt),stroke:none)
   show table:set text(size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  show table:t=>{
-    let header=t.children.first(default:none)
-    if header!=none and header.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      block(breakable:true,table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.85pt),..header.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.85pt)))
-    }else{t}
-  }
   let records=authors.map(units-of).flatten()
   let units=records.map(u=>u.name).dedup()
   let affiliation-numbers(a)=if units.len() < 2{""}else{own(a).map(u=>str(units.position(x=>x==u)+1)).join(",")}
@@ -107,7 +137,13 @@
 
   if slots.at("bibliography",default:none) not in (none,[]) {
     printed([参考文献],font:sans,size:12pt,weight:"bold",above:6pt,below:4pt,keep:true)
-    render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt)
+    slots.at("bib_manual", default: none)
+    let entries=slots.at("bib_entries",default:())
+    let ordered=entries.filter(e=>e.lang!="zh")+entries.filter(e=>e.lang=="zh")
+    if ordered.len()>0 {
+      set text(size:10.5pt)
+      oni-bib-default(mode:"hanging",entries:ordered,hanging-indent:21pt,leading:5pt,entry-spacing:5pt)
+    }
   }
 
   if get("title_en")=="" and get("subtitle_en")=="" and authors.any(a=>a.at("name_en",default:"")!="" or a.at("family_en",default:"")!=""){v(9pt)}
@@ -117,6 +153,6 @@
   if has("abstract-en"){printed([*Abstract:* #slots.at("abstract-en")],font:latin-serif,size:10.5pt,above:4pt)}
   if meta.keywords_en_list.len()>0{printed([*Keywords:* #meta.keywords_en_list.join("; ")],font:latin-serif,size:10.5pt)}
 
-  if has("appendix"){printed([附录],font:sans,weight:"bold",above:6pt,keep:true);slots.appendix}
+  if has("appendix"){render-appendix(slots.appendix)}
   if has("research-materials"){printed([研究材料],font:sans,weight:"bold",above:6pt,keep:true);slots.at("research-materials")}
 }

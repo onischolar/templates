@@ -11,9 +11,9 @@
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "citationStyle": "apa",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-research-marketing-submission/apa7-website-access.csl",
   "reference": {
-    "label": "International Journal of Research in Marketing author guidelines (accessed 2026-12-27)",
+    "label": "International Journal of Research in Marketing author guidelines",
     "url": "https://www.sciencedirect.com/journal/international-journal-of-research-in-marketing/publish/guide-for-authors"
   },
   "params": {
@@ -36,15 +36,15 @@
       ],
       "optionLabels": {
         "manuscript": {
-          "zh": "匿名主稿",
-          "en": "Anonymous manuscript"
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
         },
         "title": {
-          "zh": "具名题名页",
-          "en": "Named title page"
+          "zh": "题名页",
+          "en": "title page"
         },
         "review-copy": {
-          "zh": "具名完整稿",
+          "zh": "完整稿",
           "en": "Complete named manuscript"
         },
         "supplement": {
@@ -68,7 +68,10 @@
           "en": "Figure captions"
         }
       },
-      "description": "Export anonymous main or named title page. Use separate figure, supplement and highlights files when required.",
+      "description": {
+        "zh": "选择稿件或独立提交文件。是否匿名由软件的匿名审稿开关决定。",
+        "en": "Choose the manuscript or a separate submission file. Anonymity follows the anonymous-review switch."
+      },
       "setup": true
     },
     "short_title": {
@@ -85,17 +88,7 @@
         "zh": "字数",
         "en": "Word count"
       },
-      "description": "Enter the actual manuscript word count if required."
-    },
-    "number_headings": {
-      "type": "boolean",
-      "label": {
-        "zh": "章节编号",
-        "en": "Number headings"
-      },
-      "default": true,
-      "setup": true,
-      "description": "Keep numbered sections for Computers & Education; JESP may use unnumbered headings."
+      "description": "Enter the manuscript word count if required."
     }
   },
   "slotOrder": [
@@ -133,7 +126,6 @@
       "consent-publication",
       "conflicts",
       "funding",
-      "ai-declaration",
       "data-availability",
       "biography",
       "data-description",

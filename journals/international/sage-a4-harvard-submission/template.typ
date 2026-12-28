@@ -43,6 +43,7 @@
         text(font: latin-sans, weight: "bold", size: 11.5pt, names.join(", ", last: " and ")))
     }
     if "abstract" in slots {
+      show footnote: f => [(#f.body)]
       block(above: 3pt, below: 8pt, text(font: latin-sans, size: 9.5pt)[#strong[Abstract] #linebreak() #slots.abstract])
     }
     if meta.keywords_list.len() > 0 {

@@ -1,0 +1,94 @@
+{
+  "id": "device-research-conference-abstract",
+  "name": {
+    "zh": "器件研究会议（DRC）及电子材料会议（EMC）摘要",
+    "en": "Device Research Conference (DRC) and Electronic Materials Conference (EMC) Abstract"
+  },
+  "description": {
+    "zh": "适用于 DRC 与 EMC 两页评审摘要及 EMC 仅正文的出版稿。",
+    "en": "Two-page review abstract for DRC and EMC and the text-only published abstract for EMC."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "DRC 2026 official author instructions and abstract template",
+    "url": "https://deviceresearchconference.org/2026/authors/initial-author-instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document version",
+        "zh": "稿件版本"
+      },
+      "options": [
+        "review",
+        "published"
+      ],
+      "default": "review",
+      "optionLabels": {
+        "review": {
+          "en": "Review (text and illustrations)",
+          "zh": "评审（正文和图表）"
+        },
+        "published": {
+          "en": "Text-only version (EMC)",
+          "zh": "仅正文（EMC）"
+        }
+      },
+      "description": "For DRC, fit text and references on page 1 and all supplied artwork on page 2. EMC publication uses text-only.",
+      "setup": true
+    },
+    "presenter_address": {
+      "type": "string",
+      "label": {
+        "en": "Contact address",
+        "zh": "通讯地址"
+      },
+      "description": "Street, city, state, postal code, and country."
+    },
+    "presenter_phone": {
+      "type": "string",
+      "label": {
+        "en": "Contact telephone",
+        "zh": "通讯电话"
+      },
+      "description": "Telephone with country code, e.g. +1 555 0100."
+    },
+    "presenter_email": {
+      "type": "string",
+      "label": {
+        "en": "Contact email",
+        "zh": "通讯邮箱"
+      },
+      "description": "Email address for the submitting or corresponding author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter_contact",
+      "funding",
+      "presenter_name",
+      "presenter_address",
+      "presenter_phone",
+      "presenter_email"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contact-details",
+      "author-biographies"
+    ]
+  }
+}

@@ -207,7 +207,7 @@
     {
       set text(font:sf)
       set par(first-line-indent:0pt,leading:6pt,spacing:lead,justify:false)
-      outline(title:none,depth:3,indent:1em)
+      outline(title:none,depth:3,indent:0pt)
     }
     next()
   }

@@ -12,7 +12,7 @@
   let tr(n,e)=if nl {n} else {e}
   let named=not meta.is_blind
   let names=if named {meta.authors.map(a=>a.name).filter(x=>x!="")} else {()}
-  let print=val("edition")!="draft"
+  let print=val("edition")=="print"
   let joint=val("degree_mode")=="joint"
   let work=("dedication","acknowledgements","preface","abstract","summary-nl","summary-en","abbreviations","body","bibliography","appendix","vita","publications","funding").any(has)
   let text-list(k)=val(k).split(regex(";[ ]*")).filter(x=>x!="")
@@ -83,8 +83,8 @@
       if joint and has("partner-logo") {logo("partner-logo",20mm)})
   }
   if work {
-    pagebreak(weak:true)
-    {
+    if print or ("isbn","nur","deposit").any(k => val(k)!="") {
+      pagebreak(weak:true)
       set text(font:("UGent Panno Text",)+latin-sans,size:10pt)
       v(1fr)
       if val("isbn")!="" {block([ISBN #val("isbn")])}
@@ -114,8 +114,10 @@
         group(tr([Promotor(en)],[Supervisors]),"committee_supervisors",fall:"supervisors")
       })
     }
-    pagebreak(weak:true)
-    v(1fr)
+    if print {
+      pagebreak(weak:true)
+      v(1fr)
+    }
     pagebreak(weak:true)
     counter(page).update(1)
     set page(margin:(inside:22.5mm,outside:22.5mm,top:24mm,bottom:24mm),numbering:"i",number-align:center)

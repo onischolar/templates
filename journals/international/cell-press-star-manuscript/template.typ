@@ -35,7 +35,7 @@ if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
   set page(paper:"us-letter",margin:1in)
   set text(font:sans,size:10pt,lang:meta.lang_code,top-edge:.8em,bottom-edge:0pt,hyphenate:true)
   set par(justify:true,leading:3.5pt,spacing:9.5pt,first-line-indent:0pt)
-  set par.line(numbering:"1",number-align:right,number-margin:left,number-clearance:14pt)
+  set par.line(numbering:if meta.at("line_numbers",default:true){"1"}else{none},number-align:right,number-margin:left,number-clearance:14pt)
   show par.line: set text(size:11pt,weight:"regular",fill:black)
   show link: set text(fill:linkblue)
   show regex("\\S{39,}"): t=>t.text.clusters().chunks(7).map(s=>s.join("")).join(sym.zws)
@@ -68,20 +68,11 @@ if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
   set table(inset:(x:4pt,y:3pt),stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}))
   show table: set text(size:9pt)
   show table: set par(first-line-indent:0pt,leading:3.2pt,spacing:3.2pt)
-  show table: it=>context {
-    let s=here(); let c=counter("cell-table-note")
-    block(breakable:true,stroke:(bottom:.5pt),{
-      show footnote: f=>context {c.step();context {
-        let k=numbering("a",c.get().first() - c.at(s).first())
-        [#super(k)#metadata((table:s,key:k,body:f.body)) <cell-table-note>]
-      }}
-      it
-    })
-    for hit in query(<cell-table-note>).filter(x=>x.value.table==s) {block(text(size:8pt)[#super(hit.value.key)#h(.3em)#hit.value.body])}
+  show table: it=>block(breakable:true,stroke:(bottom:.5pt),it)
+  set footnote(numbering:"a")
+  show footnote.entry: f=>context {
+    if not query(<cell-inline-footnote>).any(x=>x.value==f.note.location()){f}
   }
-  show footnote: f=>context [ (#f.body)]
-  show footnote.entry: _=>[]
-  set footnote.entry(separator:[])
   show raw: set text(font:mono-stack,size:9pt)
   show raw.where(block:true): oni-raw-block
   let sub(k,t,allow:true,l:1)={
@@ -113,7 +104,10 @@ if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
     slots.abstract
   }
   if meta.keywords_list.len()>0 {heading[KEYWORDS]; meta.keywords_list.join(", ")}
-  slots.body
+  {
+    show footnote: f=>context [ (#f.body)#metadata(f.location())<cell-inline-footnote>]
+    slots.body
+  }
   if (named and "lead-contact" in slots) or "materials-availability" in slots or "data-availability" in slots or (named and "resource-availability" in slots) {
     heading[RESOURCE AVAILABILITY]
     if named and "resource-availability" in slots {slots.at("resource-availability")}
@@ -137,11 +131,15 @@ if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
     heading[STAR★METHODS]
     if "key-resources-table" in slots {
       heading[KEY RESOURCES TABLE]
-      let widths=(5238fr,2250fr,2088fr)
+      let widths=(261.9pt,112.5pt,104.4pt)
       set text(size:8pt)
       show table: set table(stroke:(_,y)=>(top:if y<=1 {1.5pt} else {.25pt},left:.25pt,right:.25pt,bottom:.25pt),inset:(x:5.5pt,y:3pt))
       show table: set text(size:8pt)
-      show table: it=>if it.columns==widths {it} else {table(columns:widths,..it.children)}
+      show table.cell: it=>{
+        let start=it.x
+        let end=start + it.colspan
+        if start>=0 and end<=widths.len() {block(width:widths.slice(start,end).sum(),it)} else {it}
+      }
       pad(right:-10.8pt,slots.at("key-resources-table"))
     }
     if "star-methods" in slots {slots.at("star-methods")}
@@ -149,7 +147,7 @@ if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
   }
   if "appendix" in slots {
     counter(heading).update(0)
-    set heading(numbering:"A.1")
+    set heading(numbering:"A.1", supplement: [Appendix])
     slots.appendix
   }
 }

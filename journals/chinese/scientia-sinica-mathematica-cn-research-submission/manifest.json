@@ -137,7 +137,7 @@
         "zh": "利益冲突声明",
         "en": "Conflict of interest"
       },
-      "description": "利益冲突声明正文（按作者实际情况填写）"
+      "description": "利益冲突声明正文（按作者情况填写）"
     },
     "ai_declaration": {
       "type": "string",
@@ -154,6 +154,14 @@
         "en": "Description of accompanying supplemental materials"
       },
       "description": "如有"
+    },
+    "anonymous_conflicts": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突声明",
+        "en": "Anonymous conflict of interest"
+      },
+      "description": "匿名稿填写不含姓名、机构及可识别信息的必要声明。"
     }
   },
   "slotOrder": [
@@ -168,12 +176,12 @@
     "privateFields": [
       "funding",
       "citation_en",
-      "manuscript_note"
+      "manuscript_note",
+      "conflicts"
     ],
     "privateSlots": [
       "acknowledgements"
     ]
   },
-  "version": "1.0.0",
   "updatedAt": "2026-12-18"
 }

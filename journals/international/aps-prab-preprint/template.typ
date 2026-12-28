@@ -122,7 +122,18 @@
       block(above:2pt, align(left,text(size:nd)[#super(t.value.n)#h(.2em)#t.value.body]))
     }}
   }}
-  show figure.where(kind:table): f=>{show table:it=>table-layout(it,f);f}
+  show figure.where(kind:table): f=>{
+    let parts=oni-parts(f)
+    if parts==none or parts.body.func()!=table {return f}
+    let contents=block(width:100%,breakable:true,{
+      if parts.captions!=none{parts.captions}
+      table-layout(parts.body,f)
+      if parts.note!=none{parts.note}
+      parts.footnotes
+    })
+    if f.placement==none {contents}
+    else {place(f.placement,scope:f.scope,float:true,contents)}
+  }
   show raw: set text(font:mono-stack,size:small)
   show raw.where(block:true): oni-raw-block
   let byline(i,a)={
@@ -206,6 +217,10 @@
     let n=parts.filter(p=>p.func()==heading and p.depth==1).len()
     let i=0
     counter(heading).update(0)
+    if n==0{
+      heading(supplement:[Appendix],numbering:none)[Appendix]
+      counter(math.equation).update(0)
+    }
     for p in parts {
       if p.func()==heading and p.depth==1 {
         i+=1

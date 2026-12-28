@@ -1,0 +1,140 @@
+{
+  "id": "journal-of-experimental-political-science-submission",
+  "name": {
+    "zh": "实验政治科学杂志投稿稿",
+    "en": "Journal of Experimental Political Science Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Journal of Experimental Political Science》匿名投稿主稿、独立题名页及补充材料。",
+    "en": "For Journal of Experimental Political Science manuscripts, separate title pages and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-experimental-political-science-submission/journal-of-experimental-political-science.csl",
+  "reference": {
+    "label": "Journal of Experimental Political Science Submission Guidelines",
+    "url": "https://www.cambridge.org/core/journals/journal-of-experimental-political-science/information/author-instructions/submitting-your-materials"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择导出文件。匿名审稿开关只控制署名及身份信息。",
+        "en": "Choose an export file. Anonymous review changes only author identity and personal information."
+      },
+      "setup": true,
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "abstract",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "supplement": {
+          "zh": "补充附录",
+          "en": "Supplementary Appendix"
+        },
+        "complete": {
+          "zh": "具名核对稿",
+          "en": "Named checking copy"
+        },
+        "abstract": {
+          "zh": "摘要",
+          "en": "Abstract"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "short",
+        "replication",
+        "meta"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "short": {
+          "zh": "短报告",
+          "en": "Short Report"
+        },
+        "replication": {
+          "zh": "重复研究",
+          "en": "Replication"
+        },
+        "meta": {
+          "zh": "元分析",
+          "en": "Meta-Analysis"
+        }
+      },
+      "description": "Research: 4000 words; Short Report: 1000; Replication: 3000; Meta-Analysis: 4000.",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Word count excludes title page, references and supplementary appendix."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "human-subjects",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "reporting-information",
+    "preregistration",
+    "author-information",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics-approval",
+    "author-contributions",
+    "preregistration-editor"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateSlots": [
+      "author-information",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics-approval",
+      "author-contributions",
+      "preregistration-editor",
+      "data-availability"
+    ]
+  },
+  "class": "article"
+}

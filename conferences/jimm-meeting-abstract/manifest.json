@@ -1,0 +1,70 @@
+{
+  "id": "jimm-meeting-abstract",
+  "name": {
+    "zh": "日本金属学会春秋讲演大会概要",
+    "en": "JIMM Spring and Autumn Meeting Abstract"
+  },
+  "description": {
+    "zh": "适用于日本金属学会春秋讲演大会的一页日文或英文讲演概要。",
+    "en": "For one-page Japanese or English abstracts submitted to the Japan Institute of Metals and Materials spring and autumn meetings."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "2027年春期講演大会 講演概要原稿作成・投稿方法",
+    "url": "https://jimm.jp/event/lecture/2027spr/meeting-guide.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student-status"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title accompanying a Japanese title."
+    },
+    "title-ja": {
+      "type": "string",
+      "label": {
+        "zh": "日文题名",
+        "en": "Japanese title"
+      },
+      "description": "Japanese title accompanying an English title."
+    },
+    "presenter-index": {
+      "type": "string",
+      "default": "1",
+      "label": {
+        "zh": "报告人序号",
+        "en": "Presenter number"
+      },
+      "description": "Position of the presenting author, e.g. 1."
+    },
+    "student-status": {
+      "type": "string",
+      "label": {
+        "zh": "学生类别",
+        "en": "Author student status"
+      },
+      "description": "Comma-separated author status, e.g. B,M,D,P. Leave positions empty for other authors."
+    }
+  },
+  "requires": "0.18.4"
+}

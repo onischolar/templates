@@ -136,6 +136,7 @@
     } else { heading(level: 1)[Anhang]; a }
   }
   if has("ai-documentation") { part([Dokumentation verwendeter KI-Hilfsmittel], s("ai-documentation")) }
+  if not doctoral and named and (has("publications") or has("contribution") or has("biography")){block(width:100%,above:6pt,below:6pt,[Publikationsverzeichnis, Eigenanteilserklärung und wissenschaftlicher Bildungsgang gehören zur Promotionsfassung. Wählen Sie die Dissertation, wenn diese zutrifft.])}
   if doctoral {
     if has("abstract") { part([Zusammenfassung], s("abstract")) }
     if has("abstract-en") { part([Abstract], s("abstract-en")) }

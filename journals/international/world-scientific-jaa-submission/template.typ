@@ -74,14 +74,39 @@
   show figure.caption:set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
   show figure.caption.where(position:top):set block(sticky:true)
   show figure:set block(above:8pt,below:8pt)
-  set table(stroke:none,inset:3pt)
+  set table(stroke:(_,y)=>(top:if y==0 {.7pt},bottom:if y==0 {.5pt}),inset:3pt)
   show table:set text(size:8pt)
   show table:set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
+  // Rebuild the ruled table outside its own show rule, preserving PDF/UA table semantics.
+  let ruled(t)={
+    let h=t.children.at(0,default:none)
+    if h!=none and h.func()==table.header and not t.children.any(k=>k.func()==table.hline){
+      let fields=t.fields()
+      let children=fields.remove("children")
+      fields.insert("stroke",none)
+      table(..fields,table.header(table.hline(stroke:.7pt),..h.children,table.hline(stroke:.5pt)),..children.slice(1),table.hline(stroke:.7pt))
+    }else{t}
+  }
+  // A Markdown table without a caption is a bare table, not a figure.
+  // Keep its native table and add the last rule outside the table semantics.
   show table:t=>{
     let h=t.children.at(0,default:none)
     if h!=none and h.func()==table.header and not t.children.any(k=>k.func()==table.hline){
-      table(columns:t.columns,table.header(table.hline(stroke:.7pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.7pt))
+      align(center,block(breakable:true,stroke:(bottom:.7pt),t))
     }else{t}
+  }
+  show figure.where(kind:table): f=>{
+    let parts=oni-parts(f)
+    if parts==none or parts.body.func()!=table {return f}
+    let content=block(width:100%,breakable:true,{
+      if parts.captions!=none {parts.captions}
+      v(figure.gap,weak:true)
+      align(center,ruled(parts.body))
+      if parts.note!=none {parts.note}
+      parts.footnotes
+    })
+    if f.placement==none {content}
+    else {place(f.placement,scope:f.scope,float:true,content)}
   }
   slots.body
   if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){

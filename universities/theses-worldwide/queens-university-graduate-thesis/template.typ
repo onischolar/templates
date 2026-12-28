@@ -80,7 +80,7 @@
   emit([Disclosure of Sources of Funding and Conflicts of Interest],as-text(m("funding-disclosure")))
  }
  let explicit=m("ai-use",d:"unspecified")
- let ai=if explicit=="no"{[In the preparation of this thesis/dissertation, no Artificial Intelligence tools were used.]}else if explicit=="yes" and z(m("ai-disclosure")){as-text(m("ai-disclosure"))}else if not blind{emph([Draft: complete the required disclosure. If you used AI, state the tools, purpose and how you reviewed the output.])}else{[]}
+ let ai=if explicit=="no"{[In the preparation of this thesis/dissertation, no Artificial Intelligence tools were used.]}else if explicit=="yes" and z(m("ai-disclosure")){as-text(m("ai-disclosure"))}else{[]}
  let disclosure=if blind{[]}else{s("declaration")}
  let combined=if has(disclosure) and has(ai){disclosure+parbreak()+ai}else{disclosure+ai}
  emit([Statement of Originality and Disclosure of Use of Artificial Intelligence],combined)

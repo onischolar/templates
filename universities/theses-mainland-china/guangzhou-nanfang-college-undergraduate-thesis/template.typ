@@ -176,10 +176,6 @@
     [#link(l,numbering(it.note.numbering, ..counter(footnote).at(it.note.location())))#h(.5em)#it.note.body]
   }
   let numeric=g("style") in (none,"","china-national-standard-gb-t-7714-2015-numeric")
-  show link:it=>{
-    show regex("\\[[0-9, –-]+\\]"):x=>if numeric{super(x)}else{x}
-    it
-  }
   let reset()={
     counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0)
