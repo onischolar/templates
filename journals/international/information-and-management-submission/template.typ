@@ -6,6 +6,9 @@
   let g(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in (none,[],[ ],(),"")
   let mode=g("document_part",d:"main")
+  let lrp-spacing=g("submission_spacing",d:"standard")=="double-single-references"
+  let body-leading=if lrp-spacing{15.6pt}else{8.7pt}
+  let ref-leading=if lrp-spacing{1.8pt}else{8.7pt}
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let affiliations(a)=a.at("affiliation_list",default:()).map(x=>if has(x.at("name_en",default:"")){x.name_en}else{x.at("name",default:"")}).filter(has).dedup()
@@ -13,20 +16,20 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+center)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
+  set par(first-line-indent:0pt,leading:body-leading,spacing:body-leading,justify:false)
   set heading(numbering:"1.1")
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set block(width:100%,above:16pt,below:8.7pt,sticky:true)
-  show heading:set par(first-line-indent:0pt,leading:8.7pt)
+  show heading:set block(width:100%,above:16pt,below:body-leading,sticky:true)
+  show heading:set par(first-line-indent:0pt,leading:body-leading)
   set figure(gap:6pt)
   set figure.caption(separator:[. ])
-  show figure.caption:set text(size:11pt)
-  show figure.caption:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
+  show figure.caption:set text(size:if lrp-spacing{12pt}else{11pt})
+  show figure.caption:set par(first-line-indent:0pt,leading:if lrp-spacing{body-leading}else{4.5pt},spacing:if lrp-spacing{body-leading}else{4.5pt},justify:false)
   show figure.caption.where(position:top):set block(sticky:true,below:4pt)
   show figure.where(kind:table):set figure.caption(position:top)
   set table(inset:(x:4pt,y:3pt),align:left+top)
-  show table:set text(size:11pt)
-  show table.cell:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
+  show table:set text(size:if lrp-spacing{12pt}else{11pt})
+  show table.cell:set par(first-line-indent:0pt,leading:if lrp-spacing{body-leading}else{4.5pt},spacing:if lrp-spacing{body-leading}else{4.5pt})
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:3.8pt,spacing:3.8pt,first-line-indent:0pt)
   set math.equation(numbering:"(1)",number-align:right)
@@ -68,7 +71,7 @@
     if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join("; ")])}
     if has(g("jel_codes")){block([*JEL classification:* #g("jel_codes")])}
   }
-  let references()=if has(s("bibliography")) or has(s("bib_manual")){heading(numbering:none)[References];if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:8.7pt,entry-spacing:8.7pt,hanging-indent:1.27cm)}else{s("bib_manual")}}
+  let references()=if has(s("bibliography")) or has(s("bib_manual")){heading(numbering:none)[References];if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:ref-leading,entry-spacing:ref-leading,hanging-indent:1.27cm)}else{set par(leading:ref-leading,spacing:ref-leading);s("bib_manual")}}
   let appendix()={
     let body=s("appendix")
     if not has(body){return}

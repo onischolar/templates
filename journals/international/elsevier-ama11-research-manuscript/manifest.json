@@ -1,0 +1,230 @@
+{
+  "id": "elsevier-ama11-research-manuscript",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Elsevier AMA 11 上标数字制研究投稿稿",
+    "en": "Elsevier AMA 11 Superscript Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 AMA 第11版上标数字引文、单栏主稿及独立图形摘要等提交要求的研究和综述投稿稿。",
+    "en": "Research and review manuscripts following AMA 11 superscript references, single-column text, and separate artwork and graphical abstracts."
+  },
+  "reference": {
+    "label": "International Journal of Rock Mechanics and Mining Sciences — Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/international-journal-of-rock-mechanics-and-mining-sciences/publish/guide-for-authors?via=ihub"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿保留正文图表。亮点、图形摘要、作者简介、图说明、支持材料从相应导出选项单独提交。",
+        "en": "Main keeps manuscript artwork. Highlights, graphical abstract, author biographies, captions and supporting materials have separate exports."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "全文字数；需要时填写。",
+        "en": "Manuscript word count, if requested."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "审稿需双倍行距时启用。",
+        "en": "Enable for a double-spaced review manuscript if requested."
+      }
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "1.5倍行距",
+        "en": "1.5 line spacing"
+      },
+      "description": {
+        "zh": "审稿需1.5倍行距时启用。",
+        "en": "Enable for 1.5 line spacing if requested; leave double spacing off."
+      },
+      "default": false,
+      "setup": true
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结构",
+        "en": "Abstract format"
+      },
+      "description": {
+        "zh": "普通或结构摘要。",
+        "en": "Choose the manuscript’s standard or structured abstract."
+      },
+      "options": [
+        "standard",
+        "structured"
+      ],
+      "default": "standard",
+      "setup": true,
+      "optionLabels": {
+        "standard": {
+          "zh": "普通摘要",
+          "en": "Standard abstract"
+        },
+        "structured": {
+          "zh": "五段结构摘要",
+          "en": "Five-part structured abstract"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement"
+    ]
+  }
+}

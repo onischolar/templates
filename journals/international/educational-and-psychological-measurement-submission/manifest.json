@@ -73,6 +73,32 @@
       },
       "default": "",
       "description": "Clinical trial registry name, URL and registration number; if applicable."
+    },
+    "ai_disclosure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用声明位置",
+        "en": "AI disclosure placement"
+      },
+      "default": "title",
+      "options": [
+        "title",
+        "methods"
+      ],
+      "optionLabels": {
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "methods": {
+          "zh": "正文方法部分",
+          "en": "Methods section"
+        }
+      },
+      "description": {
+        "zh": "如须知要求正文方法部分披露AI使用，选择Methods；匿名稿只印所填匿名声明。",
+        "en": "Choose Methods if the journal requires disclosure there. Anonymous manuscripts use the anonymized disclosure only."
+      }
     }
   },
   "slotOrder": [
@@ -94,6 +120,7 @@
     "consent-participate",
     "consent-publication",
     "ai-declaration",
+    "anonymous-ai-declaration",
     "cover-letter"
   ],
   "review": {

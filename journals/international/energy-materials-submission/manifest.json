@@ -1,0 +1,140 @@
+{
+  "id": "energy-materials-submission",
+  "name": {
+    "zh": "Energy Materials 投稿稿",
+    "en": "Energy Materials manuscript"
+  },
+  "description": {
+    "zh": "适用于 Energy Materials 的研究论文、综述和快报，支持独立图形摘要及完整声明。",
+    "en": "For Energy Materials articles, reviews and communications, with separate graphical abstract, supplementary materials and complete declarations."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/energy-materials-submission/citation-locator.csl",
+  "reference": {
+    "label": "Energy Materials Author Instructions",
+    "url": "https://www.oaepublish.com/energymater/author_instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Export named manuscript, graphical abstract (≥1228 × 730 pixels), supporting information, complete proof or cover letter.",
+        "zh": "导出具名主稿、独立图形摘要（≥1228×730像素）、补充材料、完整核对稿或投稿信。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "en": "Double spacing",
+        "zh": "双倍行距"
+      },
+      "default": false
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通信邮寄地址"
+      },
+      "default": ""
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "en": "Inapplicable declarations",
+        "zh": "不适用声明"
+      },
+      "default": "",
+      "description": {
+        "en": "Confirmed inapplicable keys: data-availability; ai-declaration; funding; competing-interests; ethics-statement; consent-publication.",
+        "zh": "填写确认不适用的声明键，以分号隔开，如 data-availability; funding。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "body",
+    "results-and-discussion",
+    "conclusions",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "bibliography",
+    "appendix",
+    "supporting-note",
+    "supplementary-information",
+    "graphical-abstract",
+    "abbreviations",
+    "author-note",
+    "cover-letter"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "cover-letter",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "competing-interests",
+      "ethics-statement",
+      "consent-publication"
+    ],
+    "privateFields": [
+      "corresponding_postal_address"
+    ]
+  }
+}

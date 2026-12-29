@@ -1,0 +1,196 @@
+{
+  "id": "bioscience-overview-forum-submission",
+  "name": {
+    "zh": "《生物科学》综述与论坛投稿稿",
+    "en": "BioScience — Overview and Forum manuscript"
+  },
+  "description": {
+    "zh": "适用于 BioScience 综述、论坛及研究类投稿；12pt 双倍行距、文末表格与带替代文字的图题。",
+    "en": "BioScience Overview, Forum and eligible research manuscripts; double spaced, end tables and figure captions with alt text."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/bioscience-overview-forum-submission/citation.csl",
+  "reference": {
+    "label": "BioScience General Instructions",
+    "url": "https://academic.oup.com/bioscience/pages/general_instructions"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿在文末印表与图题；图件、补材、作者贡献及投稿信分别导出。",
+        "en": "Main manuscript includes tables and figure captions at the end. Artwork, supplements, contributions and cover letter are separate."
+      },
+      "options": [
+        "main",
+        "title",
+        "figures",
+        "supplement",
+        "contributions",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿（表与图题在末）",
+          "en": "Manuscript with end tables and figure captions"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图片核对稿",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supporting material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "contributions": {
+          "zh": "作者贡献单独声明",
+          "en": "Separate author contribution statement"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Full mailing address"
+      },
+      "description": {
+        "zh": "填写通信地址。",
+        "en": "Enter full mailing address."
+      },
+      "default": ""
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在作者确认无竞争利益时选择。",
+        "en": "Select only when all authors confirm that there are no competing interests."
+      },
+      "default": false
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "en": "Present-address author",
+        "zh": "现地址作者"
+      },
+      "description": {
+        "en": "Name of the author whose address has changed.",
+        "zh": "需要列现地址的作者全名。"
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "en": "Present address",
+        "zh": "现地址"
+      },
+      "description": {
+        "en": "Current institution and full postal address.",
+        "zh": "当前单位和完整邮寄地址。"
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Corresponding author telephone"
+      },
+      "description": {
+        "zh": "填写联系电话。",
+        "en": "Enter corresponding author telephone."
+      },
+      "default": ""
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者职务及邮寄地址",
+        "en": "Author titles and postal addresses"
+      },
+      "description": {
+        "zh": "按作者分别填写姓名、职务和含国家的完整邮寄地址。",
+        "en": "List each author’s name, professional title and postal address including country."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "data-availability",
+    "data-availability-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "competing-interests-blind",
+    "cover-letter",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "author-note",
+    "ai-declaration-blind",
+    "author-biography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "present_address",
+      "present_address_author",
+      "telephone",
+      "author_details"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "permission-to-reproduce",
+      "author-note",
+      "ai-declaration",
+      "cover-letter",
+      "author-biography"
+    ]
+  }
+}

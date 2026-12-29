@@ -1,0 +1,197 @@
+{
+  "id": "communications-in-transportation-research-submission",
+  "name": {
+    "zh": "交通研究通讯（英文）投稿稿",
+    "en": "Communications in Transportation Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Communications in Transportation Research 研究及综述论文，可分别导出具名题页、匿名主稿、作者简介、图件、亮点与补充材料。",
+    "en": "Research and review manuscripts for Communications in Transportation Research, with separate title page, artwork, biographies, highlights and electronic supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/communications-in-transportation-research-submission/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "COMMTR Submission Guidelines",
+    "url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1498119308628897794&issn=2097-5023"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "supplement",
+        "highlights",
+        "legends",
+        "cover",
+        "graphical-abstract",
+        "biography"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "legends": {
+          "zh": "图件说明",
+          "en": "Figure legends"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "biography": {
+          "zh": "作者简介",
+          "en": "Author biographies"
+        }
+      },
+      "description": {
+        "zh": "具名题页和匿名主稿分别导出；另可导出补材、图摘、亮点、图件和完整核对稿。",
+        "en": "Choose manuscript, title page, artwork, legends, highlights, graphical abstract, biography, supplement, cover letter or complete copy."
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突声明",
+        "en": "Competing interests"
+      },
+      "default": "not-specified",
+      "options": [
+        "not-specified",
+        "none-declared",
+        "separate-file"
+      ],
+      "optionLabels": {
+        "not-specified": {
+          "zh": "未选择或填写声明",
+          "en": "Not selected / use statement"
+        },
+        "none-declared": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no competing interests"
+        },
+        "separate-file": {
+          "zh": "单独提交声明",
+          "en": "Submit declaration separately"
+        }
+      },
+      "description": "Select no conflict only if confirmed by all authors; otherwise supply your declaration or submit it separately."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true
+    },
+    "figures_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件位置",
+        "en": "Artwork placement"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "正文中",
+          "en": "Within manuscript"
+        },
+        "separate": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "replication-data",
+    "replication-data-blind",
+    "supplementary-caption",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplement",
+    "highlights",
+    "contact-details",
+    "author-note",
+    "present-address",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "data-availability",
+    "ai-declaration",
+    "anonymous-data-availability",
+    "anonymous-ai-declaration",
+    "cover-letter",
+    "figure-legends",
+    "graphical-abstract",
+    "biography"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "present-address",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "data-availability",
+      "cover-letter",
+      "replication-data",
+      "biography"
+    ]
+  },
+  "class": "article"
+}

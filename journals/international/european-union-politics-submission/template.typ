@@ -46,6 +46,9 @@
       block(width:100%,sticky:true,[#strong(a.name)#if units.len()>0{linebreak();units.join("; ")}#if has(a.at("orcid",default:"")){linebreak();[ORCID: #a.orcid]}])
       if a.at("corresponding",default:false){
         block([*Correspondence:* #a.name#for v in (a.at("address",default:""),a.at("phone",default:""),a.at("email",default:"")){if has(v){linebreak();v}}])
+      } else if g("all_author_contacts",d:false){
+        let details=(a.at("address",default:""),a.at("phone",default:""),a.at("email",default:"")).filter(has)
+        if details.len()>0{block([#strong[Contact details:]#for v in details{linebreak();v}])}
       }
     }
     section("Contact details","contact-details")
@@ -56,6 +59,7 @@
     section("Abstract","abstract")
     if present("trial-registration"){block([*Trial registration:* #s("trial-registration")])}
     keywords()
+    section("Highlights","highlights")
   }
   let decl-empty(k)={
     if k=="ethics" and g("ethics_status")=="not-required"{[Ethical approval was not required for this study.]}
@@ -72,9 +76,10 @@
       if present(key){s(key)}else{decl-empty(key)}
       parbreak()
     }
+    section("AI use disclosure","ai-declaration")
   }
   let safe-statements()={
-    for (label,key) in (("Ethical considerations","anonymous-ethics"),("Consent to participate","anonymous-consent"),("Consent for publication","anonymous-consent-publication"),("Data availability","anonymous-data-availability")){section(label,key)}
+    for (label,key) in (("Ethical considerations","anonymous-ethics"),("Consent to participate","anonymous-consent"),("Consent for publication","anonymous-consent-publication"),("Data availability","anonymous-data-availability"),("AI use disclosure","anonymous-ai-declaration")){section(label,key)}
   }
   let appendix()={
     let material=s("appendix")
@@ -117,15 +122,15 @@
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:if descriptions.len()>0{descriptions.join("; ")}else{f.at("alt",default:none)}))<submission-art>])
         if not source-only{
-          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — the table follows References.\]]))}
-          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — the figure follows References.]))}
+          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — submitted in the separate tables file.\]]))}
+          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — submitted in the separate artwork file.]))}
         }
       }else if not source-only{f}
     }
     if tables or source-only{
       show table:t=>pdf.artifact([
         #if tables{[#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:none,supplement:[Table],alt:none))<submission-art>]}
-        #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert table here — the table follows References.\]]))}
+        #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert table here — submitted in the separate tables file.\]]))}
       ])
       if source-only{
         show text:none
@@ -172,20 +177,28 @@
     capture(main-text(),source-only:true,tables:mode=="tables",images:mode!="tables")
     if mode=="tables"{deferred(table)}else{deferred(image,artwork:mode=="figures");section("Figure legends","figure-legends")}
   }
+  else if mode=="data-readme"{title(t:[Replication README]);s("replication-readme")}
   else if mode=="supplement"{title(t:[Supplementary material]);s("supplement");refs()}
   else{
     title()
     if named{identity()}
     abstract()
-    main-text()
+    let separate = mode=="manuscript" and g("artwork_placement",d:"inline")=="separate"
+    if separate{
+      capture(main-text(),tables:true,images:true)
+      context{if query(<submission-art>).len()>0{notice("Figures and tables indicated above are submitted in separate artwork and table files. Select the corresponding export to obtain them.", "图表按照投稿要求另交，请选择对应图件或表格导出。", "圖表依投稿要求另交，請選擇對應圖件或表格匯出。")}}
+    }else{main-text()}
     if not named{safe-statements()}
-    section("AI use disclosure","ai-declaration")
+    if mode=="manuscript" and named{section("AI use disclosure","ai-declaration")}
     if mode=="review-copy" and named{declarations();section("Author biography","author-biography")}
     if mode=="manuscript" and named and ("acknowledgements","author-contributions","ethics","consent-participate","consent-publication","conflicts","funding","data-availability","author-biography").any(present){
       notice("Author declarations and acknowledgments are provided on the separate title page. Choose Separate title page to export them.","声明和致谢另交，请选择独立题名页导出。","聲明與致謝另交，請選擇獨立題名頁匯出。")
     }
     refs()
     section("Figure legends","figure-legends")
+    if present("replication-readme"){
+      if mode=="review-copy"{section("Replication README","replication-readme")}else{notice("The replication README is submitted separately. Select Separate replication README to export it.","数据复制说明另交，请选择独立数据复制说明导出。","資料重製說明另交，請選擇獨立資料重製說明匯出。")}
+    }
     if present("supplement"){
       if mode=="review-copy"{section("Supplementary material","supplement")}
       else{notice("Supplementary material is submitted separately. Choose Supplementary material to export it.","补充材料另交，请选择独立补充材料导出。","補充資料另交，請選擇獨立補充資料匯出。")}

@@ -8,6 +8,7 @@
   let available(k) = has(s(k))
   let selected-file=g("document_part",d:"manuscript")
   let mode=selected-file
+  let end-ack=g("acknowledgments_placement",d:"title-page")=="end-of-manuscript"
   let named = not meta.is_blind
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
@@ -85,7 +86,9 @@
     if has(x) { if levels.len()>0 { oni-run-in-headings(x,levels:levels) } else {x} }
   }
   let private() = {
-    if mode in ("title","review-copy"){section("Acknowledgments","acknowledgements")}else if available("acknowledgements"){block(width:100%,[Acknowledgments belong on the separate title page.])}
+    if not end-ack{
+      if mode in ("title","review-copy"){section("Acknowledgments","acknowledgements")}else if available("acknowledgements"){block(width:100%,[Acknowledgments belong on the separate title page.])}
+    }
     section("CRediT authorship contribution statement","author-contributions")
     if false and (available("ethics") or available("consent-participate") or available("consent-publication") or available("conflicts") or available("funding") or available("data-availability")) {
       heading(numbering:none)[Statements and Declarations]
@@ -93,7 +96,7 @@
     section("Ethical considerations","ethics")
     section("Consent to participate","consent-participate")
     section("Consent for publication","consent-publication")
-    if mode in ("title","review-copy"){
+    if mode in ("title","review-copy") or end-ack{
       if available("conflicts"){section("Declaration of competing interests","conflicts")}else if g("conflict_status",d:"unspecified")=="none"{heading(numbering:none)[Declaration of competing interests];[The authors declare no competing interests.]}
     }else if available("conflicts") or g("conflict_status",d:"unspecified")=="none"{block(width:100%,[The declaration of competing interests belongs on the separate title page.])}
     section("Funding","funding")
@@ -209,6 +212,7 @@
     if not named or not available("data-availability"){section("Data availability","data-availability-blind")}
     if named{private()}
     ai-statement()
+    if named and end-ack{section("Acknowledgments","acknowledgements")}
     refs()
     if mode=="review-copy" {if available("supplement") or available("supplementary-caption"){pagebreak(weak:true);suppl()};if named{section("Author biographies","biography")};section("Highlights","highlights");section("Graphical abstract","graphical-abstract");if named and has-cover{heading(numbering:none)[Cover letter];cover-fields();s("cover-letter")}}
   }

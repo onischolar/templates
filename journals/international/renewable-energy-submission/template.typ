@@ -163,6 +163,12 @@
     separate-art(if part=="tables"{table}else{image},legends:part=="captions")
     return
   }
+  let cover()=if not meta.is_blind {
+    author-front()
+    sec("cover-letter",[Cover letter])
+    sec("cover-related-work",[Relevant prior publications])
+  }
+  if part=="cover-letter"{cover();return}
   if part=="title-page"{
     author-front()
     if not meta.is_blind{
@@ -196,6 +202,7 @@
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
     bib([References],11pt,if g("double_spacing",d:false){14.3pt}else if g("review_spacing",d:false){7.98pt}else{4pt})
     if part == "main" {
+      if not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work"))){block(width:100%,[The cover letter is submitted separately.])}
       if has(s("highlights")) {
         block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: Not included in this submission.]))
       }
@@ -213,6 +220,7 @@
       }
     }
   }
+  if part=="preview" and not meta.is_blind and (has(s("cover-letter")) or has(s("cover-related-work"))){pagebreak(weak:true);cover()}
   if part=="highlights" or (part=="preview" and has(s("highlights"))) {
     if part=="preview"{pagebreak(weak:true)}
     sec("highlights",[Highlights])

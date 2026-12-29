@@ -1,12 +1,12 @@
 {
   "id": "elsevier-harvard-policy-double-anonymous-submission",
   "name": {
-    "zh": "Elsevier 哈佛作者—年份制双盲政策研究投稿稿",
-    "en": "Elsevier Harvard Policy Research Manuscript (Double-Anonymous)"
+    "zh": "Elsevier 哈佛作者—年份制研究投稿稿（单盲／双盲）",
+    "en": "Elsevier Harvard Research Manuscript (Single/Double Anonymous)"
   },
   "description": {
-    "zh": "适用于 Environmental Impact Assessment Review、Food Policy、Environmental Innovation and Societal Transitions 的研究论文投稿。支持独立具名题名页、图件、图形摘要与研究亮点。",
-    "en": "For research submissions to Environmental Impact Assessment Review, Food Policy and Environmental Innovation and Societal Transitions, with separate named title page, artwork, graphical abstract and highlights."
+    "zh": "适用于采用 Elsevier 哈佛作者—年份制的期刊研究论文投稿，支持单盲／双盲、独立题页、图件和亮点。",
+    "en": "For Elsevier Harvard author–date research submissions, with single- or double-anonymous layouts and separate title page, artwork, and highlights."
   },
   "class": "article",
   "category": "journal",
@@ -79,8 +79,8 @@
         }
       },
       "description": {
-        "zh": "题页和主稿分别导出；图件、亮点、图摘、作者简介及投稿信另交。",
-        "en": "Export named title and anonymous main separately; supply artwork, highlights, graphical abstract, biographies and cover letter as needed."
+        "zh": "单盲导具名主稿；双盲分别导题页和匿名主稿。图件、亮点、图摘等可独立导出。",
+        "en": "Use named main for single-anonymous, separate named title and blind main for double-anonymous."
       },
       "setup": true
     },
@@ -251,6 +251,32 @@
       "description": {
         "zh": "JEL 分类代码，例如 D12、I21。",
         "en": "JEL classification codes, e.g. D12, I21."
+      }
+    },
+    "acknowledgments_placement": {
+      "type": "string",
+      "label": {
+        "zh": "致谢位置",
+        "en": "Acknowledgments placement"
+      },
+      "options": [
+        "title-page",
+        "end-of-manuscript"
+      ],
+      "default": "title-page",
+      "optionLabels": {
+        "title-page": {
+          "zh": "独立题名页（双匿名）",
+          "en": "Separate title page (double anonymous)"
+        },
+        "end-of-manuscript": {
+          "zh": "具名主稿书目前（单匿名）",
+          "en": "Before references in named main (single anonymous)"
+        }
+      },
+      "description": {
+        "zh": "单盲期刊选具名主稿，致谢在参考文献前，利益声明随主稿。",
+        "en": "For single-anonymous use, acknowledgments precede references; interests appear in named main."
       }
     }
   },

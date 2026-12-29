@@ -7,6 +7,7 @@
   let has(x)=x not in (none,"",[],[ ])
   let available(k)=has(s(k))
   let mode = g("document_part",d:"manuscript")
+  let ai-place=g("ai_disclosure_placement",d:"title")
   let named=not meta.is_blind and mode in ("title","complete","cover", "manuscript")
   let authors=if named{meta.authors}else{()}
   set document(title:meta.title,author:authors.map(a=>a.name))
@@ -60,7 +61,9 @@
       heading(level:2,numbering:none,label);if available(k){s(k)}else{[Not applicable]};parbreak()
     }
     sect("Permissions","permissions")
-    sect("AI use disclosure","ai-declaration")
+    if ai-place=="title" or mode=="title"{
+      if available("ai-declaration"){sect("AI use disclosure","ai-declaration")}else{sect("AI use disclosure","anonymous-ai-declaration")}
+    }
   }
   let titlepage()={
     title()
@@ -83,6 +86,28 @@
     else{s("bib_manual")}
   }
   let flow(x)=if has(x){oni-run-in-headings(x,levels:(4,5))}
+  let heading-text(x)={
+    if x.func()==text{x.text}
+    else if x.has("children"){x.children.map(heading-text).join("")}
+    else if x.has("body"){heading-text(x.body)}
+    else{""}
+  }
+  let method-ai(x)={
+    let disclosure=if named and available("ai-declaration"){s("ai-declaration")}else{s("anonymous-ai-declaration")}
+    if not has(disclosure){flow(x);return}
+    let pieces=if not has(x){()}else if x.has("children"){x.children}else{(x,)}
+    let hi=pieces.position(h=>h.func()==heading and heading-text(h.body).match(regex("(?i)^(method|methods|methodology|materials and methods|method and materials|methods and materials|material and methods|research methods|research methodology)$"))!=none)
+    if hi==none{
+      flow(x)
+      heading(level:1,numbering:none)[AI use in methods]
+      disclosure
+    }else{
+      let depth=pieces.at(hi).at("depth",default:1)
+      let next=range(hi+1,pieces.len()).find(i=>pieces.at(i).func()==heading and pieces.at(i).at("depth",default:1)<=depth)
+      let stop=if next==none{pieces.len()}else{next}
+      flow(pieces.slice(0,stop).join()+parbreak()+heading(level:calc.min(depth+1,6),numbering:none,[AI use disclosure])+disclosure+parbreak()+pieces.slice(stop).join())
+    }
+  }
   let fnum(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
   let defer(f,marker:false)=context{
     let parts=oni-parts(f)
@@ -165,7 +190,10 @@
     if named{titlepage();pagebreak(weak:true)}
     title()
     abs()
-    flow(s("body"))
+    if ai-place=="methods"{method-ai(s("body"))}else{
+      flow(s("body"))
+      if not named{sect("AI use disclosure","anonymous-ai-declaration")}
+    }
     s("tables")
     s("figures")
     refs()

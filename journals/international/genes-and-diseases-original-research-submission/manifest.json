@@ -1,0 +1,219 @@
+{
+  "id": "genes-and-diseases-original-research-submission",
+  "name": {
+    "zh": "《基因与疾病》原创研究论文投稿稿",
+    "en": "Genes & Diseases Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Genes & Diseases 原创研究论文投稿。",
+    "en": "For original research articles submitted to Genes & Diseases."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Genes & Diseases Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/genes-and-diseases/guide-for-authors/"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "默认完整核对稿，主稿、图表、图题及补材可分别导出；初审允许一个PDF。",
+        "en": "Complete proof is default. Main manuscript, artwork, tables, legends and supplementary material can be exported separately."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full mailing address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者联系电话。",
+        "en": "Telephone of the corresponding author."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址；多位作者用分号隔开。",
+        "en": "Author full name | present address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": {
+        "zh": "未获专项资助时选择无，否则填资助声明。",
+        "en": "Select none only if no specific funding was received; otherwise fill the funding statement."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "确认无利益冲突时选择无，否则填冲突声明。",
+        "en": "Select none only if there are no competing interests; otherwise fill the declaration."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Corresponding author fax number."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "abstract",
+    "abbreviations",
+    "body",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "present_address",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "contact-details",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

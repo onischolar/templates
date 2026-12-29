@@ -40,8 +40,8 @@
         "en": "Export file"
       },
       "description": {
-        "zh": "主稿及附件分导；双匿名另交具名题页。经济计量、太平洋金融每位作者简介≤100词。制冷符号表独立、图摘13cm。",
-        "en": "Export main and separate files with named title for double-blind; EM/PBFJ biographies ≤100 words each; refrigeration notation separate."
+        "zh": "选择主稿、题页或独立附件；投稿信和作者近期成果可单独导出。",
+        "en": "Choose manuscript, title page or separate attachment; export the cover letter and recent relevant publications separately."
       },
       "options": [
         "review-copy",
@@ -54,7 +54,8 @@
         "highlights",
         "graphical-abstract",
         "biographies-file",
-        "notation-file"
+        "notation-file",
+        "cover-letter"
       ],
       "optionLabels": {
         "review-copy": {
@@ -100,6 +101,10 @@
         "title-page": {
           "zh": "独立题名页",
           "en": "Separate title page"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
         }
       },
       "setup": true,
@@ -111,7 +116,10 @@
         "zh": "行号",
         "en": "Line numbers"
       },
-      "description": "Enable where required; turn off for IJP, IJR, Ocean Engineering, Geoenergy, JLPPI and Artificial Intelligence in Agriculture.",
+      "description": {
+        "zh": "按所投期刊须知选择是否印连续行号。",
+        "en": "Enable continuous line numbers if required by the journal."
+      },
       "default": true,
       "setup": true
     },
@@ -121,11 +129,15 @@
         "zh": "行距",
         "en": "Line spacing"
       },
-      "description": "Double for EPSL/Ocean Engineering/Geoderma; standard for IJP, PSEP, Geoenergy, JLPPI and Artificial Intelligence in Agriculture.",
+      "description": {
+        "zh": "按须知选择常规、双倍、全文双倍，或12pt字号配24pt固定行距。",
+        "en": "Choose standard, double, double throughout, or exact 24pt baseline with 12pt text."
+      },
       "options": [
         "double",
         "double-all",
-        "normal"
+        "normal",
+        "fixed-24pt"
       ],
       "optionLabels": {
         "double": {
@@ -139,6 +151,10 @@
         "normal": {
           "zh": "常规行距",
           "en": "Standard spacing"
+        },
+        "fixed-24pt": {
+          "zh": "12pt 正文、24pt 行距",
+          "en": "12pt text, 24pt baseline"
         }
       },
       "default": "double",
@@ -177,6 +193,32 @@
           "en": "Lowercase letters"
         }
       }
+    },
+    "table_caption_position": {
+      "type": "string",
+      "label": {
+        "zh": "表题位置",
+        "en": "Table caption position"
+      },
+      "description": {
+        "zh": "按投稿须知选择表格标题位于表上方或下方。",
+        "en": "Place table captions above or below tables, as required by the journal."
+      },
+      "options": [
+        "above",
+        "below"
+      ],
+      "default": "above",
+      "optionLabels": {
+        "above": {
+          "zh": "表格上方",
+          "en": "Above table"
+        },
+        "below": {
+          "zh": "表格下方",
+          "en": "Below table"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -210,7 +252,9 @@
     "highlights",
     "graphical-abstract",
     "author-biographies",
-    "notation"
+    "notation",
+    "cover-letter",
+    "cover-publications"
   ],
   "review": {
     "privateFields": [
@@ -224,7 +268,9 @@
       "competing-interests",
       "author-biographies",
       "data-availability",
-      "ai-disclosure"
+      "ai-disclosure",
+      "cover-letter",
+      "cover-publications"
     ]
   },
   "requires": "0.18.4"

@@ -1,0 +1,126 @@
+{
+  "id": "ieee-control-systems-magazine-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "IEEE《控制系统杂志》投稿稿",
+    "en": "IEEE Control Systems Magazine — Submission"
+  },
+  "description": {
+    "zh": "适用于 IEEE Control Systems Magazine 单栏技术特写和综述投稿，含摘要侧栏、文末图表及独立作者信息。",
+    "en": "Single-column technical feature and review submissions to IEEE Control Systems Magazine, with summary sidebars, end artwork and separate author information."
+  },
+  "reference": {
+    "label": "Author Guidelines and sample manuscript (2025 / 2019 review format)",
+    "url": "https://www.ieeecss.org/sites/ieeecss/files/2025-03/Author_guidelines_updated_2025.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ieee-control-systems-magazine-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿稿不排脚注，完整核对稿保留。可单独导出作者信息与侧栏。",
+        "en": "Submission omits footnotes; complete review copy preserves them. Export author details or sidebars separately."
+      },
+      "options": [
+        "submission",
+        "complete",
+        "author-details",
+        "sidebars"
+      ],
+      "default": "submission",
+      "setup": true,
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿稿",
+          "en": "Submission manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "author-details": {
+          "zh": "作者信息核对",
+          "en": "Author information proof"
+        },
+        "sidebars": {
+          "zh": "侧栏核对",
+          "en": "Sidebar proof"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": {
+        "zh": "题名下方的副标题，不用冒号。",
+        "en": "Subtitle on a separate line; no colon."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": false,
+      "description": {
+        "zh": "审稿时需要时启用。",
+        "en": "Enable manuscript line numbers if requested for review."
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "summary",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "sidebar",
+    "appendix",
+    "supplementary",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "contact-details",
+    "author-note",
+    "author-biographies",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "contact-details",
+      "author-note",
+      "author-biographies",
+      "biography"
+    ]
+  }
+}

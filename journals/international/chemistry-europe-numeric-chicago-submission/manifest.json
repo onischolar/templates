@@ -1,0 +1,167 @@
+{
+  "id": "chemistry-europe-numeric-chicago-submission",
+  "name": {
+    "zh": "Chemistry Europe 数字 Chicago 投稿稿",
+    "en": "Chemistry Europe Numeric Chicago Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 Chemistry Europe 现行编号 Chicago 引文、正文内图表和末页图文摘要格式的研究论文与综述。",
+    "en": "Research and review manuscripts using Chemistry Europe’s numeric Chicago references, embedded figures and tables, and last-page graphical abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Analytical Science Advances — Notice to Authors",
+    "url": "https://chemistry-europe.onlinelibrary.wiley.com/hub/journal/26285452/notice-to-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chemistry-europe-numeric-chicago-submission/citation.csl",
+  "slotOrder": [
+    "dedication",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "schemes",
+    "experimental-methods",
+    "summary-outlook",
+    "glossary",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "supporting-note",
+    "acknowledgements",
+    "funding-statement",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-contributions",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "author-biographies",
+    "toc-text",
+    "toc-graphic",
+    "supporting-contents",
+    "supporting-information",
+    "cover-letter",
+    "author-addresses",
+    "author-note"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "supporting",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "研究论文主稿",
+          "en": "Main manuscript"
+        },
+        "supporting": {
+          "zh": "支持材料",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes the last-page TOC entry. Export supporting information or cover letter separately, or complete proof.",
+        "zh": "主稿末页含目录条目；支持材料、投稿信单独导出，或选择完整核对稿。"
+      }
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence postal address"
+      },
+      "default": "",
+      "description": "Full postal address of the corresponding author."
+    },
+    "toc_text": {
+      "type": "string",
+      "label": {
+        "zh": "目录图文字",
+        "en": "TOC description"
+      },
+      "default": "",
+      "description": {
+        "zh": "不超过50词及450字符（含空格）。",
+        "en": "Up to 50 words and 450 characters including spaces."
+      }
+    },
+    "toc_shape": {
+      "type": "string",
+      "label": {
+        "zh": "目录图尺寸",
+        "en": "TOC graphic size"
+      },
+      "default": "standard",
+      "options": [
+        "standard",
+        "wide"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "55 × 50 mm",
+          "en": "55 × 50 mm"
+        },
+        "wide": {
+          "zh": "115 × 25 mm",
+          "en": "115 × 25 mm"
+        }
+      },
+      "description": "Choose the graphical abstract format; graphics are contained without stretching or cropping."
+    },
+    "cofirst_authors": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Joint first authors"
+      },
+      "default": "",
+      "description": "Names exactly as entered in the author list, separated by a semicolon."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_postal_address",
+      "cofirst_authors"
+    ],
+    "privateSlots": [
+      "dedication",
+      "author-addresses",
+      "author-biographies",
+      "cover-letter",
+      "acknowledgements",
+      "funding-statement",
+      "conflict-of-interest",
+      "ethics-statement",
+      "author-note",
+      "biography",
+      "publications",
+      "declaration",
+      "ai-declaration",
+      "author-contributions",
+      "data-availability"
+    ]
+  }
+}

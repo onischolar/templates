@@ -17,6 +17,10 @@
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
   let mode=g("document_part",d:"main")
+  let alternate=g("transactions_style",d:"standard")=="alternate"
+  let front-font=if alternate{latin-sans}else{latin-serif}
+  let accent=if alternate{rgb("#004393")}else{black}
+  let allow-bios=g("include_biographies",d:true)
   let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
   let nums(..args)={
     let n=args.pos()
@@ -39,7 +43,7 @@
   }
   let notice(t)=block(width:100%,above:5pt,below:4pt,text(style:"italic",t))
   set document(title:meta.title,author:authors.map(a=>a.name),keywords:meta.keywords_list)
-  set page(paper:"us-letter",margin:48pt,columns:2,numbering:"1",number-align:top+right)
+  set page(paper:"us-letter",margin:if alternate{(x:49pt,top:54pt,bottom:54pt)}else{48pt},columns:2,numbering:"1",number-align:top+right)
   set columns(gutter:12pt)
   set text(font:latin-serif,size:10pt,top-edge:.85em,bottom-edge:-.15em)
   set par(leading:2pt,spacing:2pt,justify:true,first-line-indent:(amount:4.2mm,all:true))
@@ -47,10 +51,11 @@
   show heading:set text(size:10pt,weight:"regular")
   show heading:set block(width:100%,above:8pt,below:3pt,sticky:true)
   show heading.where(level:1).or(heading.where(level:2).or(heading.where(level:5).or(heading.where(level:6).or(heading.where(level:7).or(heading.where(level:8).or(heading.where(level:9))))))):set par(first-line-indent:0pt,justify:false)
-  show heading.where(level:1):h=>align(center,smallcaps(h))
+  show heading.where(level:1):h=>align(center,if alternate{text(font:latin-sans,fill:accent,smallcaps(h))}else{smallcaps(h)})
   show heading.where(level:2):set text(style:"italic")
-  show heading.where(level:3):it=>context [#h(4.2mm)#emph[#if it.numbering!=none{numbering(it.numbering,..counter(heading).at(it.location()))} #it.body:]#h(.35em)]
-  show heading.where(level:4):it=>context [#h(4.2mm)#emph[#if it.numbering!=none{numbering(it.numbering,..counter(heading).at(it.location()))} #it.body:]#h(.35em)]
+  show heading.where(level:2):set text(font:latin-sans) if alternate
+  show heading.where(level:3):it=>context {let htext=emph[#if it.numbering!=none{numbering(it.numbering,..counter(heading).at(it.location()))} #it.body:];[#h(4.2mm)#if alternate{text(font:latin-sans,fill:accent,size:9pt,htext)}else{htext}#h(.35em)]}
+  show heading.where(level:4):it=>context {let htext=emph[#if it.numbering!=none{numbering(it.numbering,..counter(heading).at(it.location()))} #it.body:];[#h(4.2mm)#if alternate{text(font:latin-sans,fill:accent,size:9pt,htext)}else{htext}#h(.35em)]}
   set math.equation(numbering:"(1)")
   show ref:r=>context{
     let e=r.element
@@ -66,6 +71,7 @@
   show figure.where(kind:table):set figure(supplement:[TABLE],numbering:"I")
   show figure.where(kind:table):set figure.caption(position:top,separator:linebreak())
   show figure.caption:set text(size:8pt)
+  show figure.caption:set text(font:latin-sans) if alternate
   show figure.caption:set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
   show figure.caption.where(kind:table):set align(center)
   show figure.caption.where(position:top):set block(sticky:true)
@@ -102,9 +108,9 @@
   if has(meta.title) or authors.len()>0{
     place(top,scope:"parent",float:true,clearance:30pt,block(width:100%,{
       set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
-      if has(meta.title){block(width:100%,below:10pt,align(center,text(size:24pt,meta.title)))}
+      if has(meta.title){block(width:100%,below:10pt,align(center,text(font:front-font,fill:accent,size:24pt,meta.title)))}
       if authors.len()>0{
-        block(width:100%,align(center,text(size:11pt,[
+        block(width:100%,align(center,text(font:front-font,size:11pt,[
           #authors.map(a=>a.name).join(", ",last:" and ")#if has(g("member_grade")){[, #emph(g("member_grade"))]}
         ])))
       }
@@ -129,11 +135,11 @@
   if has(s("abstract")){
     block(width:100%,above:3pt,below:6pt,{
       set par(first-line-indent:(amount:4.2mm,all:true))
-      text(size:9pt,weight:"bold",[#emph[Abstract]—#s("abstract")])
+      text(font:front-font,size:9pt,weight:"bold",[#emph[Abstract]—#s("abstract")])
     })
   }
   if meta.keywords_list.len()>0{
-    block(width:100%,below:6pt,text(size:9pt,weight:"bold",[#emph[Index Terms]—#meta.keywords_list.sorted(key: lower).join(", ")]))
+    block(width:100%,below:6pt,text(font:front-font,size:9pt,weight:"bold",[#emph[Index Terms]—#meta.keywords_list.sorted(key: lower).join(", ")]))
   }
   section("nomenclature",[Nomenclature])
   oni-run-in-headings(slots.at("body",default:[]),levels:(3,4))
@@ -168,7 +174,7 @@
   section("data-availability",[Data Availability])
   refs()
   if named and (has(s("biography")) or has(s("author-biographies"))){
-    if mode=="preview" or g("article_type",d:"regular") in ("regular","survey"){
+    if mode=="preview" or (allow-bios and g("article_type",d:"regular") in ("regular","survey")){
       heading(numbering:none)[Author Biographies]
       set text(size:8pt)
       set par(leading:2pt,spacing:3pt)
@@ -178,7 +184,7 @@
       s("biography")
       s("author-biographies")
     }else{
-      notice([Author biographies are not required for this article type. Complete proof retains them.])
+      notice(if not allow-bios{[Author biographies are not published by this journal; their content is retained in the complete proof.]}else{[Author biographies are not required for this article type. Complete proof retains them.]})
     }
   }
   if mode=="preview"{

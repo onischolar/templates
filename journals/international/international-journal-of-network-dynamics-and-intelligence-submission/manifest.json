@@ -1,0 +1,148 @@
+{
+  "id": "international-journal-of-network-dynamics-and-intelligence-submission",
+  "name": {
+    "zh": "International Journal of Network Dynamics and Intelligence（原创研究投稿）",
+    "en": "International Journal of Network Dynamics and Intelligence (Article submission)"
+  },
+  "description": {
+    "zh": "适用于 International Journal of Network Dynamics and Intelligence 原创研究投稿。",
+    "en": "Original research Article submission for the International Journal of Network Dynamics and Intelligence."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-network-dynamics-and-intelligence-submission/citation.csl",
+  "reference": {
+    "label": "International Journal of Network Dynamics and Intelligence · Instructions for Authors",
+    "url": "https://www.sciltp.com/journals/ijndi/instructionForAuthors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Main is a named manuscript. Export the cover letter, optional 13 × 5 cm graphical abstract or supplement separately.",
+        "zh": "主稿具名；投稿信、可选图形摘要（13×5厘米）、补充材料分别导出。"
+      },
+      "options": [
+        "preview",
+        "main",
+        "supporting",
+        "graphical-abstract",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "独立图形摘要"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "en": "Double spacing",
+        "zh": "双倍行距"
+      },
+      "default": false
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通信邮寄地址"
+      },
+      "default": ""
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "en": "Inapplicable declarations",
+        "zh": "不适用声明"
+      },
+      "default": "",
+      "description": {
+        "en": "Confirmed inapplicable keys: ethics-statement; consent-publication; data-availability.",
+        "zh": "确认不适用的声明键，以分号分隔，例如 ethics-statement。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "body",
+    "results-and-discussion",
+    "conclusions",
+    "figures",
+    "tables",
+    "supporting-note",
+    "author-contributions",
+    "funding",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "graphical-abstract",
+    "supplementary-information",
+    "abbreviations",
+    "author-note",
+    "cover-letter",
+    "cover-originality",
+    "cover-author-approval"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "cover-letter",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "competing-interests",
+      "ethics-statement",
+      "consent-publication",
+      "cover-originality",
+      "cover-author-approval"
+    ],
+    "privateFields": [
+      "corresponding_postal_address"
+    ]
+  }
+}

@@ -23,7 +23,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Research articles 4,000–9,000 words; unstructured abstract 150 words, ≥5 keywords. Choose file independently of anonymity.",
+      "description": {
+        "zh": "独立题名页、主稿和必要的独立文件；匿名仅隐去身份，不改变导出内容。摘要、关键词与篇幅按所投期刊须知。",
+        "en": "Choose main, title page or separate file. Anonymity hides identity only. Follow the journal’s abstract, keyword and length limits."
+      },
       "setup": true,
       "default": "manuscript",
       "options": [
@@ -34,6 +37,7 @@
         "tables",
         "legends",
         "supplement",
+        "data-readme",
         "cover"
       ],
       "optionLabels": {
@@ -68,6 +72,10 @@
         "cover": {
           "zh": "投稿信",
           "en": "Cover letter"
+        },
+        "data-readme": {
+          "zh": "独立数据复制说明",
+          "en": "Separate replication README"
         }
       }
     },
@@ -139,17 +147,57 @@
         }
       },
       "description": "Select No funding if applicable; otherwise enter the support details in Funding statement."
+    },
+    "artwork_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图表位置",
+        "en": "Figures and tables"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "主稿中",
+          "en": "Within the manuscript"
+        },
+        "separate": {
+          "zh": "另交独立文件",
+          "en": "Separate submission files"
+        }
+      },
+      "description": {
+        "zh": "须知要求图表另交时，选独立文件并分别导出图件和表格。完整核对稿保留全部内容。",
+        "en": "Select separate files if required by the journal; export artwork and tables individually. The complete checking copy retains all content."
+      }
+    },
+    "all_author_contacts": {
+      "type": "boolean",
+      "label": {
+        "zh": "列出所有作者联系方式",
+        "en": "Include all author contact details"
+      },
+      "default": false,
+      "description": {
+        "zh": "须知要求每位作者的联系方式时开启；匿名稿仍隐藏所有作者信息。",
+        "en": "Enable when the journal requires every author’s contact details. Anonymous review still hides author identities."
+      }
     }
   },
   "slotOrder": [
     "abstract",
     "trial-registration",
+    "highlights",
     "body",
     "figures",
     "tables",
     "appendix",
     "bibliography",
     "supplement",
+    "replication-readme",
     "acknowledgements",
     "author-contributions",
     "ethics",
@@ -167,6 +215,7 @@
     "author-biography",
     "cover-letter",
     "ai-declaration",
+    "anonymous-ai-declaration",
     "figure-legends"
   ],
   "review": {
@@ -182,7 +231,8 @@
       "contact-details",
       "present-address",
       "author-biography",
-      "cover-letter"
+      "cover-letter",
+      "ai-declaration"
     ]
   },
   "class": "article"

@@ -1,0 +1,213 @@
+{
+  "id": "frontiers-in-ecology-and-the-environment-submission",
+  "name": {
+    "zh": "《生态与环境前沿》投稿稿",
+    "en": "Frontiers in Ecology and the Environment — Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Frontiers in Ecology and the Environment 投稿，开放研究声明、连续行号、图题表格和专栏置于文末。",
+    "en": "Frontiers in Ecology and the Environment manuscripts with Open Research, continuous line numbers and end captions, tables and panels."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "frontiers-in-ecology-and-the-environment",
+  "reference": {
+    "label": "Frontiers in Ecology and the Environment — Author Guidelines",
+    "url": "https://esajournals.onlinelibrary.wiley.com/hub/journal/15409309/resources/author-guidelines-FEE"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿末尾依次图题、表格、专栏；原图及补材另交。",
+        "en": "Main ends with figure captions, tables and panels; artwork and Appendix S1 separately."
+      },
+      "options": [
+        "main",
+        "title",
+        "figures",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图片核对稿",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "supplement": {
+          "zh": "补材 Appendix S1",
+          "en": "Supporting information — Appendix S1"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Full mailing address"
+      },
+      "description": {
+        "zh": "填写通信地址。",
+        "en": "Enter full mailing address."
+      },
+      "default": ""
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在作者确认无竞争利益时选择。",
+        "en": "Select only when all authors confirm that there are no competing interests."
+      },
+      "default": false
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "description": {
+        "zh": "投稿要求行号；仅在无障碍预览有需要时关闭。",
+        "en": "Line numbers are required for submission; disable only for an accessible preview if needed."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Corresponding author telephone"
+      },
+      "description": {
+        "zh": "填写联系电话。",
+        "en": "Enter corresponding author telephone."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "综述、观点稿需要 In a nutshell（3–4条、100词内）。",
+        "en": "Concise Reviews and Concepts and Questions require 3–4 In a nutshell bullets (up to 100 words)."
+      },
+      "options": [
+        "research",
+        "review",
+        "concepts",
+        "forum"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究通讯",
+          "en": "Research Communication"
+        },
+        "review": {
+          "zh": "简明综述",
+          "en": "Concise Review"
+        },
+        "concepts": {
+          "zh": "概念与问题",
+          "en": "Concepts and Questions"
+        },
+        "forum": {
+          "zh": "读者论坛",
+          "en": "Reader’s Forum"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "in-a-nutshell",
+    "panels",
+    "open-research",
+    "open-research-blind",
+    "supporting-panels",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "data-availability",
+    "data-availability-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "competing-interests-blind",
+    "cover-letter",
+    "permission-to-reproduce",
+    "permission-to-reproduce-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "author-note",
+    "ai-declaration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "present_address",
+      "present_address_author",
+      "telephone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "permission-to-reproduce",
+      "trial-registration",
+      "author-note",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

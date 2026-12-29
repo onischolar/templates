@@ -1,0 +1,211 @@
+{
+  "id": "clinical-psychology-review-submission",
+  "name": {
+    "zh": "《临床心理学评论》投稿稿",
+    "en": "Clinical Psychology Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Clinical Psychology Review 综述投稿，采用 APA 7、临床意义栏目、独立图件、亮点及图摘。",
+    "en": "Review manuscripts for Clinical Psychology Review, APA 7 with clinical implications, separate artwork, highlights and graphical abstract."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/clinical-psychology-review-submission/apa7-website-access.csl",
+  "reference": {
+    "label": "Clinical Psychology Review Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/clinical-psychology-review/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "主稿、题页、图表、补材、亮点及图摘可分别导出。",
+        "en": "Choose main, title page, artwork, supplement, highlights, graphical abstract or complete proof."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "legends",
+        "supplement",
+        "cover",
+        "tables",
+        "highlights",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图摘",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写少于40字符的短题。",
+        "en": "Running title shorter than 40 characters."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选无，否则填写利益冲突声明。",
+        "en": "Choose None only when no conflict exists; otherwise complete the declaration."
+      }
+    },
+    "artwork_layout": {
+      "type": "string",
+      "label": {
+        "zh": "图表编排",
+        "en": "Artwork layout"
+      },
+      "default": "separate-figures",
+      "setup": true,
+      "options": [
+        "separate-figures",
+        "inline"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图表随文",
+          "en": "Inline figures and tables"
+        },
+        "separate-figures": {
+          "zh": "图件另交",
+          "en": "Separate figures"
+        }
+      },
+      "description": {
+        "zh": "主稿保留表格，投稿原图另交；内嵌文字图件可随文。",
+        "en": "Keep tables in the main document and supply original figures separately; inline text graphics may remain embedded."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "permission",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "supplement",
+    "figure-legends",
+    "cover-letter",
+    "consent",
+    "trial-registration",
+    "clinical-implications",
+    "meta-analysis-references",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "permission",
+      "ai-declaration",
+      "cover-letter",
+      "consent",
+      "trial-registration"
+    ]
+  }
+}

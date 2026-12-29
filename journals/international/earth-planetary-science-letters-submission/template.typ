@@ -26,8 +26,8 @@
   let structured-abstract = (("abstract-context-objective","Context and Objective"),("abstract-methods","Methods"),("abstract-results-conclusions","Results and Conclusions"),("abstract-significance","Significance"))
   let field(k,label)=if filled(get(k)){block(width:100%,[#strong(label) #get(k)])}
   let spacing-style = get("spacing_style", default: "double")
-  let lead = if spacing-style == "normal" {5pt} else {15.6pt}
-  let space = if spacing-style == "normal" {8pt} else {18.6pt}
+  let lead = if spacing-style == "normal" {5pt} else if spacing-style=="fixed-24pt" {12pt} else {15.6pt}
+  let space = if spacing-style == "normal" {8pt} else if spacing-style=="fixed-24pt" {12pt} else {18.6pt}
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 1in, numbering: "1", number-align: bottom + right)
   set text(font: latin-serif, size: 12pt, lang: "en", top-edge: 1em, bottom-edge: 0pt, hyphenate: false)
@@ -37,20 +37,20 @@
   show heading: set block(above: space + 6pt, below: lead, sticky: true)
   show heading: set par(first-line-indent: 0pt)
   show heading.where(level: 3): set text(size: 12pt, style: "italic")
-  show heading.where(level:4).or(heading.where(level:6)): set text(size:11pt,weight:"regular",style:"italic")
-  show heading.where(level:5): set text(size:11pt,weight:"regular")
+  show heading.where(level:4).or(heading.where(level:6)): set text(size:if spacing-style=="fixed-24pt"{12pt}else{11pt},weight:"regular",style:"italic")
+  show heading.where(level:5): set text(size:if spacing-style=="fixed-24pt"{12pt}else{11pt},weight:"regular")
   set par.line(numbering: n => text(size: 9pt, str(n)), numbering-scope: "document", number-margin: left, number-align: right, number-clearance: 10pt) if get("line_numbers", default: true) and mode!="notation-file"
   show selector(raw).or(figure).or(footnote.entry):set par.line(numbering:none)
-  show footnote.entry: set text(size: 10pt) if spacing-style == "double-all"
-  show footnote.entry: set par(leading: 13pt, spacing: 13pt) if spacing-style == "double-all"
+  show footnote.entry: set text(size: if spacing-style=="fixed-24pt"{12pt}else{10pt}) if spacing-style in ("double-all","fixed-24pt")
+  show footnote.entry: set par(leading: if spacing-style=="fixed-24pt"{12pt}else{13pt}, spacing: if spacing-style=="fixed-24pt"{12pt}else{13pt}) if spacing-style in ("double-all","fixed-24pt")
   set figure(numbering: "1", gap: 7pt)
   set figure.caption(separator: [. ])
-  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table):set figure.caption(position:if get("table_caption_position",default:"above")=="below"{bottom}else{top})
   show figure.caption:set par(first-line-indent:0pt,leading:lead,spacing:lead)
   show figure.caption:it=>block(width:100%,sticky:it.position==top,align(left,it))
   show figure: set block(above: space, below: space)
   set table(align: left + top, inset: (x: 4pt, y: 6pt))
-  show table.cell: set par(first-line-indent: 0pt, leading: if spacing-style == "double-all" {lead} else {4pt}, spacing: if spacing-style == "double-all" {lead} else {4pt}, justify: false)
+  show table.cell: set par(first-line-indent: 0pt, leading: if spacing-style in ("double-all","fixed-24pt") {lead} else {4pt}, spacing: if spacing-style in ("double-all","fixed-24pt") {lead} else {4pt}, justify: false)
   set math.equation(numbering: "(1)", number-align: right)
   show math.equation.where(block: true): set block(above: 12pt, below: 12pt)
   let title-line()=if filled(meta.title){block(width:100%,below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold")[#meta.title#if mode in ("review-copy","manuscript") and has("abbreviations"){footnote([Abbreviations: #slot("abbreviations")])}])}
@@ -77,7 +77,7 @@
   }
   let refs-list()=if has("bibliography") or has("bib_manual"){
     heading(numbering:none)[References]
-    if has("bibliography"){render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:lead+1pt)}
+    if has("bibliography"){render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:if spacing-style=="fixed-24pt"{lead}else{lead+1pt})}
     else{slot("bib_manual")}
   }
   let source-art(content) = {
@@ -120,14 +120,14 @@
     if not p.above{v(7pt,weak:true);p.captions}
     if p.note!=none{block(width:100%,above:4pt,p.note)}
     p.footnotes
-  }else{oni-figure-layout(p)})}
+  }else if spacing-style=="fixed-24pt"{oni-figure-layout(p+(note:none,footnotes:none));if p.note!=none{block(above:0.35em,align(left,p.note))};p.footnotes}else{oni-figure-layout(p)})}
   let separate-art(kind, legends:false)=context {
     for (i,x) in query(<export-art>).map(m=>m.value).filter(x=>x.kind==kind).enumerate(){
       let caption=if x.n!=none or x.title!=none{[#x.supplement #x.n. #if x.title!=none{x.title}]}
       if not legends and i>0{pagebreak(weak:true)}
-      if kind==table and caption!=none{block(width:100%,below:6pt,sticky:true,caption)}
+      if kind==table and caption!=none and get("table_caption_position",default:"above")=="above"{block(width:100%,below:6pt,sticky:true,caption)}
       if not legends{if kind==table{table-body(x.body)}else{align(center,x.body)}}
-      if kind!=table and caption!=none{block(width:100%,above:6pt,caption)}
+      if (kind!=table or get("table_caption_position",default:"above")=="below") and caption!=none{block(width:100%,above:6pt,caption)}
       if x.translated!=none{block(x.translated)}
       if x.note!=none{block(x.note)}
       if not legends{x.footnotes}
@@ -169,9 +169,10 @@
     source-art(appendix())
     if mode=="legends-file"{part("figure-legends","Figure legends")}
     separate-art(if mode=="tables-file"{table}else{image},legends:mode=="legends-file")
-  } else if mode in ("highlights","biographies-file","notation-file"){
+  } else if mode in ("highlights","biographies-file","notation-file","cover-letter"){
     if mode=="highlights"{part("highlights","Highlights")}
     else if mode=="notation-file"{part("notation","Nomenclature")}
+    else if named and mode=="cover-letter"{title-line();author-line();part("cover-letter","Cover letter");part("cover-publications","Recent relevant publications")}
     else if named{part("author-biographies","Author biographies")}
   } else if mode == "graphical-abstract" {
     set page(width: 13cm, height: auto, margin: 0pt, numbering: none, header: none, footer: none)
@@ -246,6 +247,7 @@
       part("figure-legends", "Figure Legends")
       part("figures", "Figures")
       appendix()
+      if named and (has("cover-letter") or has("cover-publications")){if mode=="review-copy"{pagebreak(weak:true);part("cover-letter","Cover letter");part("cover-publications","Recent relevant publications")}else{block(width:100%,[The cover letter and recent relevant publications are submitted separately.])}}
       if mode=="review-copy" and has("notation"){pagebreak(weak:true);part("notation","Nomenclature")}
       for (key,label,msg) in (("highlights","Highlights",locale-notice("Highlights are supplied separately.","研究亮点另行提交。","研究亮點另行提交。")),("graphical-abstract","Graphical abstract",locale-notice("Graphical abstract is supplied separately.","图形摘要另行提交。","圖形摘要另行提交。")),("supporting-information","Supporting Information",locale-notice("Supporting information is supplied separately.","补充材料另行提交。","補充材料另行提交。")),("author-biographies","Author biographies",locale-notice("Author biographies are supplied separately.","作者简介另行提交。","作者簡介另行提交。"))){
         if mode=="review-copy" and (named or key!="author-biographies"){part(key,label)}

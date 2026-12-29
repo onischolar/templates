@@ -62,6 +62,10 @@
     section("ethics",[Ethics approval statement])
     if has(s("data-availability")) or mode=="title"{heading(numbering:none)[Data availability statement];s("data-availability");parbreak()}
     section("permission",[Permission to reproduce material])
+    if mode in ("title","complete"){
+      section("consent",[Patient consent statement])
+      section("trial-registration",[Clinical trial registration])
+    }else if has(s("consent")) or has(s("trial-registration")){block(width:100%,[Patient consent and clinical trial statements belong on the separate title page.])}
   }
   let abstract()={
     section("abstract",[Abstract])

@@ -1,0 +1,179 @@
+{
+  "id": "ieee-geoscience-and-remote-sensing-magazine-submission",
+  "name": {
+    "en": "IEEE Geoscience and Remote Sensing Magazine Manuscript",
+    "zh": "IEEE 地球科学与遥感杂志投稿稿"
+  },
+  "description": {
+    "en": "For IEEE Geoscience and Remote Sensing Magazine review and tutorial white papers, full manuscripts, columns and supporting material.",
+    "zh": "适用于 IEEE 地球科学与遥感杂志的综述、教程、白皮书、专栏及补充材料。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "GRSM Instructions for Authors",
+    "url": "https://www.grss-ieee.org/instructions-for-authors/"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "white-paper",
+        "column",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "en": "Full review or tutorial manuscript",
+          "zh": "综述或教程全文"
+        },
+        "white-paper": {
+          "en": "White Paper (preliminary extended abstract)",
+          "zh": "白皮书（预审扩展摘要）"
+        },
+        "column": {
+          "en": "Column paper",
+          "zh": "专栏文章"
+        },
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "graphical-abstract": {
+          "en": "Graphical abstract",
+          "zh": "图形摘要"
+        },
+        "supplement": {
+          "en": "Supplementary material",
+          "zh": "补充材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Review/tutorial: White Paper (1–1.5 pages), then invited full paper. Invited issues and columns skip it; columns use IEEE double-column.",
+        "zh": "综述及教程先交白皮书（通常 1–1.5 页），获邀后交全文。特邀专刊与专栏无需白皮书，专栏 IEEE 双栏不超过五页。"
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    },
+    "white_paper_kind": {
+      "type": "string",
+      "label": {
+        "en": "White Paper type",
+        "zh": "白皮书类型"
+      },
+      "default": "review",
+      "options": [
+        "review",
+        "tutorial",
+        "special-issue"
+      ],
+      "optionLabels": {
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "tutorial": {
+          "en": "Tutorial",
+          "zh": "教程"
+        },
+        "special-issue": {
+          "en": "Special issue",
+          "zh": "专刊"
+        }
+      }
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "en": "Paper size",
+        "zh": "纸张"
+      },
+      "options": [
+        "us-letter",
+        "a4"
+      ],
+      "default": "us-letter",
+      "optionLabels": {
+        "us-letter": {
+          "en": "US Letter",
+          "zh": "美式 Letter"
+        },
+        "a4": {
+          "en": "A4",
+          "zh": "A4"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "white-paper",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

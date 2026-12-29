@@ -11,6 +11,7 @@
   let units(x) = x.at("affiliation_list",default:()).filter(u=>has(u.name))
   let orgs = a.map(units).flatten().dedup(key:u=>u.name)
   let author-notes=a.filter(x=>has(x.at("note",default:"")))
+  let compact=g("eleven_pt_one_half",d:false)
   let marks(x)=units(x).map(u=>numbering("a",orgs.position(v=>v.name==u.name)+1)).join(",")
   let sec(k, label) = {
     if has(s(k)) {
@@ -41,32 +42,32 @@
   let author-front()={
     if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
     if a.len()>0{
-      block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(marks(x))}#if x.at("corresponding",default:false){super("*")}#if x in author-notes{footnote(x.note)}]).join(", "))
+      block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(marks(x))}#if x.at("corresponding",default:false){super("*")}#if x in author-notes{footnote(x.note)}#if has(x.at("present_address",default:"")){footnote([Present address: #x.present_address])}]).join(", "))
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
     }
     contact()
   }
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center)
-  set text(font:latin-serif,size:12pt,top-edge:.85em,bottom-edge:-.15em)
-  set par(leading:if g("double_spacing",d:false){15.6pt}else{9pt},spacing:if g("double_spacing",d:false){15.6pt}else{8pt},justify:false,first-line-indent:0pt)
+  set text(font:latin-serif,size:if compact{11pt}else{12pt},top-edge:.85em,bottom-edge:-.15em)
+  set par(leading:if compact{8pt}else if g("double_spacing",d:false){15.6pt}else{9pt},spacing:if compact{8pt}else if g("double_spacing",d:false){15.6pt}else{8pt},justify:false,first-line-indent:0pt)
   set heading(numbering:"1.1")
-  show heading:set text(size:12pt,weight:"bold")
+  show heading:set text(size:if compact{11pt}else{12pt},weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(above:if g("double_spacing",d:false){20pt}else{12pt},below:if g("double_spacing",d:false){15.6pt}else{6pt},sticky:true)
   show heading.where(level:2):set text(size:11pt,style:"italic")
   show heading.where(level:3):set text(size:11pt,weight:"regular",style:"italic")
-  show heading.where(level:4):set text(size:10pt,weight:"regular")
+  show heading.where(level:4):set text(size:if compact{11pt}else{10pt},weight:"regular")
   set math.equation(numbering:"(1)")
   set figure(gap:6pt)
   show figure.where(kind:table): set figure.caption(position:top)
-  show figure.caption: set par(first-line-indent:0pt,leading:if g("double_spacing",d:false){11.7pt}else{3pt},spacing:if g("double_spacing",d:false){11.7pt}else{3pt},justify:false)
-  show figure.caption: set text(size:9pt)
+  show figure.caption: set par(first-line-indent:0pt,leading:if compact{8pt}else if g("double_spacing",d:false){11.7pt}else{3pt},spacing:if compact{8pt}else if g("double_spacing",d:false){11.7pt}else{3pt},justify:false)
+  show figure.caption: set text(size:if compact{11pt}else{9pt})
   show figure.caption.where(position:top): set block(sticky:true)
-  show table: set text(size:9pt)
-  show table.cell: set par(leading:if g("double_spacing",d:false){11.7pt}else{3pt},spacing:if g("double_spacing",d:false){11.7pt}else{3pt},first-line-indent:0pt)
+  show table: set text(size:if compact{11pt}else{9pt})
+  show table.cell: set par(leading:if compact{8pt}else if g("double_spacing",d:false){11.7pt}else{3pt},spacing:if compact{8pt}else if g("double_spacing",d:false){11.7pt}else{3pt},first-line-indent:0pt)
   set table(inset: (x:3pt,y:3pt))
-  show footnote.entry: set text(size:8pt)
-  show footnote.entry: set par(first-line-indent:0pt,leading:if g("double_spacing",d:false){10.4pt}else{2pt})
+  show footnote.entry: set text(size:if compact{11pt}else{8pt})
+  show footnote.entry: set par(first-line-indent:0pt,leading:if compact{8pt}else if g("double_spacing",d:false){10.4pt}else{2pt})
 
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
   // Collect original numbered figures and raw tables only in the separate export.
@@ -198,7 +199,7 @@
     sec("figures",[Figures])
     sec(if meta.is_blind or not has(s("ai-declaration")){"ai-declaration-blind"}else{"ai-declaration"},[Declaration of generative AI and AI-assisted technologies])
     if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
-    bib([References],11pt,if g("double_spacing",d:false){14.3pt}else{4pt})
+    bib([References],11pt,if compact{8pt}else if g("double_spacing",d:false){14.3pt}else{4pt})
     render-appendix()
     if part == "main" {
       if has(s("highlights")) {
@@ -233,7 +234,7 @@
   if part=="supplement" or (part=="preview" and has(s("supplementary"))) {
     if part=="preview"{pagebreak(weak:true)}
     sec("supplementary",[Supplementary material])
-    if part=="supplement" and has(s("supplementary")) {bib([References],11pt,if g("double_spacing",d:false){14.3pt}else{4pt})}
+    if part=="supplement" and has(s("supplementary")) {bib([References],11pt,if compact{8pt}else if g("double_spacing",d:false){14.3pt}else{4pt})}
   }
   if part=="preview" and has(s("figure-legends")) {
     if part=="preview" {pagebreak(weak:true)}

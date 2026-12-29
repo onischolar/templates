@@ -1,0 +1,176 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta: (:),slots: (:))={
+  show: oni-academic-defaults
+  let get(k)=meta.at(k,default:"")
+  let s(k)=slots.at(k,default:[])
+  let has(k)=s(k) not in (none,[],[ ])
+  let named=not meta.is_blind
+  let people=if named{meta.authors}else{()}
+  let mode=get("document_part")
+  let full=mode=="complete"
+  let support=mode=="supporting"
+  let cover=mode=="cover-letter"
+  let affinity(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(v=>v!="").dedup()
+  let units=people.map(affinity).flatten().dedup()
+  let cor(a)=a.at("corresponding",default:false)
+  let addresses=people.filter(cor).map(a=>a.at("email",default:"")).filter(v=>v!="").dedup()
+  set document(title:meta.title,author:people.map(a=>a.name),keywords:meta.keywords_list)
+  set page(paper:"a4",margin:25mm,numbering:"1")
+  set text(font:latin-serif,size:11pt,lang:"en",top-edge:1em,bottom-edge:0pt)
+  set par(leading:3pt,spacing:6pt,first-line-indent:0pt,justify:true)
+  set heading(numbering:"1.")
+  show heading:set block(above:10pt,below:6pt,sticky:true)
+  show heading:set text(size:13pt,weight:"bold")
+  show heading.where(level:2):set text(size:12pt)
+  show heading.where(level:3):set text(size:11pt,style:"italic")
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set text(size:10.5pt,style:"italic")
+  set math.equation(numbering:n=>strong[(#str(n))],number-align:right)
+  set figure.caption(separator:[. ])
+  set figure(gap:5pt)
+  show figure.where(kind:image):set figure(supplement:[Figure])
+  show figure.where(kind:table):set figure(supplement:[Table])
+  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.caption:set text(size:10pt)
+  show figure.caption:set par(leading:2.5pt,spacing:3pt,first-line-indent:0pt,justify:false)
+  set table(stroke:(_,y)=>if y==0{(top:.5pt,bottom:.5pt)}else{none},inset:(x:5pt,y:3pt))
+  show table:set text(size:10pt)
+  show table.cell:set par(leading:2.5pt,spacing:3pt,first-line-indent:0pt)
+  show table:set footnote(numbering:"[a]")
+  show footnote.entry:f=>context {
+    if not query(<tcr-table-note>).any(m=>m.value.loc==f.note.location()){f}
+  }
+  let table-body(body)=context {
+    let start=here()
+    counter("tcr-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("tcr-table-note").step()
+        context {
+          let mark="["+numbering("a",counter("tcr-table-note").get().first())+"]"
+          [#super(mark)#metadata((mark:mark,loc:f.location(),body:f.body))<tcr-table-note>]
+        }
+      }
+      body
+    }
+    context {
+      for m in query(selector(<tcr-table-note>).after(start).before(here())){
+        block(width:100%,above:4pt,text(size:9pt)[#m.value.mark #m.value.body])
+      }
+    }
+  }
+  show: oni-figures.with(layout:p=>{
+    if p.kind==table {
+      p.words
+      if p.above{p.captions;v(4pt,weak:true)}
+      table-body(p.body)
+      if not p.above{p.captions}
+      if p.note!=none{block(above:4pt,p.note)}
+    }else{oni-figure-layout(p)}
+  })
+  show footnote.entry:set text(size:9pt)
+  show footnote.entry:set par(leading:2.5pt,spacing:3pt,first-line-indent:0pt)
+  let sec(label,key)={if has(key){heading(numbering:none,outlined:false,level:1,label);s(key)}}
+  let name-line={
+    block(width:100%,below:8pt,text(size:16pt,weight:"bold",meta.title))
+    if named and people.len()>0{
+      block(width:100%,below:6pt,people.map(a=>{
+        let indexes=affinity(a).map(u=>"["+numbering("a",units.position(v=>v==u)+1)+"]").join(",")
+        [#a.name#if indexes!=""{super(indexes)}#if cor(a){super("[*]")}]
+      }).join(", "))
+      for (i,u) in units.enumerate(){
+        block(width:100%,below:4pt,text(size:10pt)[#super("["+numbering("a",i+1)+"]") #u])
+      }
+      if get("corresponding_postal_address")!=""{block(width:100%,below:4pt,text(size:10pt)[Correspondence: #get("corresponding_postal_address")])}
+      if get("corresponding_fax")!=""{block(width:100%,below:4pt,text(size:10pt)[Fax: #get("corresponding_fax")])}
+      if addresses.len()>0{block(width:100%,below:4pt,text(size:10pt)[E-mail: #addresses.map(e=>link("mailto:"+e,e)).join("; ")])}
+      for a in people{
+        let orcid=a.at("orcid",default:"")
+        if orcid!=""{block(width:100%,below:3pt,text(size:9pt)[#a.name: ORCID #orcid])}
+      }
+      if has("author-addresses"){s("author-addresses")}
+      if has("dedication"){block(below:8pt,emph(s("dedication")))}
+    }
+  }
+  let refs()={
+    if has("bibliography") or has("bib_manual"){
+      heading(numbering:none,outlined:false)[References]
+      if has("bibliography"){render-bib(slots.bibliography,size:10pt,leading:3pt,entry-spacing:3pt)}
+      else{s("bib_manual")}
+    }
+  }
+  let supporting(include-bib:true)={
+    heading(numbering:none)[Supporting Information]
+    name-line
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    set figure(numbering:"S1")
+    set math.equation(numbering:"(S1)")
+    if has("supporting-information"){s("supporting-information")}
+    if include-bib{refs()}
+  }
+  let letter()={
+    heading(numbering:none)[Cover Letter]
+    name-line
+    if named and has("cover-letter"){s("cover-letter")}
+  }
+  if support{supporting()}
+  else if cover{letter()}
+  else{
+    name-line
+    if has("supporting-note"){block(width:100%,below:5pt,s("supporting-note"))}
+    if has("abstract"){block(width:100%,above:8pt,below:7pt,[*Abstract:* #s("abstract")])}
+    if meta.keywords_list.len()>0{block(width:100%,below:9pt,[*Keywords:* #meta.keywords_list.sorted(key:x=>lower(x)).join(" · ")])}
+    if has("frontispiece"){align(center,s("frontispiece"))}
+    s("body")
+    s("tables")
+    s("figures")
+    {
+      show figure.where(kind:image):set figure(supplement:[Scheme])
+      s("schemes")
+    }
+    if has("summary-outlook"){heading[Summary and Outlook];s("summary-outlook")}
+    sec([Glossary],"glossary")
+    sec([Ethics Statement],if named{"ethics-statement"}else{"ethics-statement-blind"})
+    if named{sec([Acknowledgements],"acknowledgements");sec([Funding],"funding-statement")}
+    sec([Conflict of Interest],if named{"conflict-of-interest"}else{"conflict-of-interest-blind"})
+    if has("supporting-information") and not full{block(width:100%,above:6pt,text(style:"italic")[Supporting Information is provided as a separate file.])}
+    refs()
+    if has("appendix"){
+      let pieces=s("appendix").at("children",default:(s("appendix"),))
+      let starts=range(pieces.len()).filter(i=>pieces.at(i).func()==heading and pieces.at(i).depth==1)
+      for i in range(calc.max(1,starts.len())){
+        let letter=numbering("A",i+1)
+        let start=if i==0{0}else{starts.at(i)}
+        let stop=starts.at(i+1,default:pieces.len())
+        counter(heading).update(0)
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        {
+          set heading(supplement:[Appendix],numbering:(..n)=>if n.pos().len()==1{letter}else{letter+"."+n.pos().slice(1).map(str).join(".")})
+          show heading.where(level:1):h=>block(width:100%,sticky:true,strong([Appendix #letter. #if h.body!=[Appendix]{h.body}]))
+          set figure(numbering:n=>numbering("A.1",i+1,n))
+          set math.equation(numbering:n=>[(#numbering("A.1",i+1,n))])
+          if starts.len()==0{heading[Appendix]}
+          pieces.slice(start,stop).join()
+        }
+      }
+    }
+    if named{sec([Biographical Sketches],"author-biographies")}
+    if get("toc_text")!="" or has("toc-text") or has("toc-graphic"){
+      heading(numbering:none,outlined:false)[Table of Contents Entry]
+      if get("toc_text")!=""{block(width:100%,below:6pt,get("toc_text"))}
+      if has("toc-text"){s("toc-text")}
+      if has("toc-graphic"){
+        show figure:f=>f.body
+        set image(width:50mm,fit:"contain")
+        align(left,block(width:50mm,s("toc-graphic")))
+      }
+    }
+    if full and has("supporting-information"){pagebreak(weak:true);supporting(include-bib:false)}
+    if full and named and has("cover-letter"){pagebreak(weak:true);letter()}
+    if not full and named and has("cover-letter"){block(width:100%,above:6pt,text(style:"italic")[The cover letter is exported separately.])}
+  }
+}

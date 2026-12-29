@@ -1,0 +1,182 @@
+{
+  "id": "biosystems-engineering-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《生物系统工程》研究论文投稿稿",
+    "en": "Biosystems Engineering Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Biosystems Engineering 研究论文、研究简报及综述投稿，支持 Science4Impact 声明、符号表及独立投稿信。",
+    "en": "For Biosystems Engineering research papers, research notes and reviews, with the Science4Impact Statement, nomenclature and separate cover letter."
+  },
+  "reference": {
+    "label": "Biosystems Engineering Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/biosystems-engineering/publish/guide-for-authors?dgcid=SD_ecom_referral_journals"
+  },
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "按须知选择主稿、投稿信、亮点、图摘、图表、补材或完整稿。",
+        "en": "Select manuscript, cover letter, highlights, graphical abstract, artwork, supplement or complete review copy."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Separate cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "一位通讯作者的完整邮寄地址和联系电话。",
+        "en": "Full postal address and telephone number of the single corresponding author."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "审稿行号",
+        "en": "Review line numbering"
+      },
+      "default": true,
+      "description": {
+        "zh": "正式稿须保留连续行号，仅制作阅读稿时可关闭。",
+        "en": "Keep continuous line numbers in submission; disable only for a reading proof."
+      },
+      "setup": true
+    },
+    "coauthor_phd_track": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士生第一作者通道",
+        "en": "PhD-Track"
+      },
+      "default": false,
+      "description": {
+        "zh": "第一作者为在读博士生并申请期刊 PhD-Track 时启用。",
+        "en": "Select only when the first author is a current PhD candidate and the authors elect the PhD-Track."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "science4impact-statement",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "scope-fitting-statement",
+    "top-three-references",
+    "submission-confirmations"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "coauthor_phd_track"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "scope-fitting-statement",
+      "top-three-references",
+      "submission-confirmations"
+    ]
+  }
+}

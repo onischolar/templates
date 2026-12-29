@@ -1,0 +1,124 @@
+{
+  "id": "ccs-chemistry-submission",
+  "name": {
+    "zh": "CCS Chemistry（中国化学会旗舰刊）投稿稿",
+    "en": "CCS Chemistry manuscript"
+  },
+  "description": {
+    "zh": "适用于 CCS Chemistry 的研究论文、快报和短综述投稿稿，含声明、目录图及独立支持材料。",
+    "en": "For CCS Chemistry research articles, communications and mini reviews, with disclosures, TOC graphics and separate supporting information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ccs-chemistry-submission/citation-locator.csl",
+  "reference": {
+    "label": "CCS Chemistry Author Guidelines 2025",
+    "url": "https://pubs.chemsoc.org.cn/pb-assets/css-documents/CCS%20Chemistry%20Author%20Guidelines%202025-1740430536853.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "输出文件"
+      },
+      "description": {
+        "en": "Main includes the final TOC graphic page. Export significance (≤80 words), cover letter, supporting or review-only material separately.",
+        "zh": "主稿末页为目录图；研究意义声明（≤80词）、投稿信、支持与审稿材料另交。"
+      },
+      "options": [
+        "main",
+        "supporting",
+        "review-only",
+        "significance",
+        "cover-letter",
+        "preview"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Complete proof",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Main manuscript",
+          "zh": "论文主稿"
+        },
+        "supporting": {
+          "en": "Supporting information",
+          "zh": "独立支持材料"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        },
+        "review-only": {
+          "zh": "仅供审稿的支持材料",
+          "en": "Review-only supporting information"
+        },
+        "significance": {
+          "zh": "研究意义声明",
+          "en": "Significance statement"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding postal address",
+        "zh": "通信邮寄地址"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "body",
+    "results-and-discussion",
+    "conclusions",
+    "tables",
+    "figures",
+    "structures",
+    "schemes",
+    "charts",
+    "supporting-note",
+    "disclosures",
+    "disclosures-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "preprint-statement",
+    "acknowledgements",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "supplementary-information",
+    "review-only-material",
+    "significance-statement",
+    "author-note",
+    "cover-letter",
+    "abbreviations"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "cover-letter",
+      "disclosures",
+      "competing-interests",
+      "preprint-statement",
+      "ai-declaration"
+    ],
+    "privateFields": [
+      "corresponding_postal_address"
+    ]
+  }
+}

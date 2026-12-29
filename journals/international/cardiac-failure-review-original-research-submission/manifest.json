@@ -1,0 +1,329 @@
+{
+  "id": "cardiac-failure-review-original-research-submission",
+  "name": {
+    "zh": "《心力衰竭评论》原创研究论文投稿稿",
+    "en": "Cardiac Failure Review Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于 Cardiac Failure Review 原创研究论文投稿。",
+    "en": "For original research articles submitted to Cardiac Failure Review."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cardiac-failure-review-original-research-submission/cfr.csl",
+  "reference": {
+    "label": "Cardiac Failure Review Submission Guidelines",
+    "url": "https://www.cfrjournal.com/guideline/submission-guidelines-cfr?language_content_entity=en"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "默认完整核对稿。主稿连续行号；超两页的表填原编号后自动移入补材，原图另交。",
+        "en": "Complete proof is default. Main manuscript has line numbers; selected long tables move to supplementary material. Artwork is separate."
+      },
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "legends",
+        "tables",
+        "supplement",
+        "conflict",
+        "cover-letter",
+        "response-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure file"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "en": "Main tables",
+          "zh": "主稿表格"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "conflict": {
+          "zh": "利益冲突声明",
+          "en": "Competing interests"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response-letter": {
+          "en": "Response letter",
+          "zh": "回复审稿人"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通信邮箱。",
+        "en": "Corresponding author’s email address."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信地址。",
+        "en": "Full postal address, including country."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "利益冲突。",
+        "en": "Select None only if there are no competing interests."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": {
+        "zh": "资助情况。",
+        "en": "Select None only if no external funding was received."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "supplemental_table_numbers": {
+      "type": "string",
+      "label": {
+        "en": "Supplemental table numbers",
+        "zh": "补材表编号"
+      },
+      "description": {
+        "zh": "原稿中需要作为补材的表号（超过两页），逗号分隔，例如2, 4。",
+        "en": "Original table numbers of tables over two pages, e.g. 2, 4. They are exported as supplementary tables."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "主稿默认连续行号；核对稿可关闭，投稿保留。",
+        "en": "Required in the main manuscript. Disable only for accessibility review copies if needed."
+      },
+      "default": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "不含摘要、参考文献、附带声明。",
+        "en": "Excludes abstract, references and accompanying statements."
+      },
+      "default": ""
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "description": {
+        "zh": "未选择则不作声明；文本栏优先。",
+        "en": "Select only if applicable. Enter a statement for other cases."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      }
+    },
+    "consent_status": {
+      "type": "string",
+      "label": {
+        "zh": "知情同意",
+        "en": "Informed consent"
+      },
+      "description": {
+        "zh": "未选择则不作声明；文本栏优先。",
+        "en": "Select only if applicable. Enter a statement for other cases."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      }
+    },
+    "data_status": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性",
+        "en": "Data availability"
+      },
+      "description": {
+        "zh": "未选择则不作声明；文本栏优先。",
+        "en": "Select only if applicable. Enter a statement for other cases."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "clinical-perspectives",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "supplementary-caption",
+    "response-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_email",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "response-letter"
+    ]
+  },
+  "class": "article"
+}

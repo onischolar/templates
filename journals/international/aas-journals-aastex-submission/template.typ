@@ -3,7 +3,49 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
-  show: oni-figures
+  let pasp = meta.at("submission_profile",default:"aas") == "pasp"
+  let pasp-table(t) = {
+    let head = t.children.first(default:none)
+    if head == none or head.func() != table.header or t.children.any(x=>x.func() in (table.hline,table.footer)) { return t }
+    let fields=t.fields()
+    let children=fields.remove("children")
+    let hdr=head.fields()
+    let cells=hdr.remove("children")
+    let n=t.columns.len()
+    fields.insert("stroke",none)
+    let space=table.cell(colspan:n,inset:0pt,box(height:1.5pt))
+    table(..fields,table.header(..hdr,table.hline(stroke:.45pt),space,table.hline(stroke:.45pt),..cells,table.hline(stroke:.45pt)),..children.slice(1),table.footer(repeat:false,table.hline(stroke:.45pt)))
+  }
+  let pasp-table-body(body) = context {
+    let start=here()
+    counter("pasp-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("pasp-table-note").step()
+        context {
+          let mark=numbering("a",counter("pasp-table-note").get().first())
+          [#super(mark)#metadata((loc:f.location(),mark:mark,body:f.body)) <pasp-table-note>]
+        }
+      }
+      body
+    }
+    context for m in query(selector(<pasp-table-note>).after(start).before(here())) {
+      block(width:100%,above:3pt,[#super(m.value.mark) #m.value.body])
+    }
+  }
+  show footnote.entry:e=>context {
+    if not pasp or not query(<pasp-table-note>).any(m=>m.value.loc==e.note.location()){e}
+  } 
+  show: oni-figures.with(layout: parts=>{
+    if pasp and parts.kind==table {
+      parts.words
+      if parts.above {parts.captions;v(6pt,weak:true)}
+      pasp-table-body(if parts.body.func()==table{pasp-table(parts.body)}else{parts.body})
+      if not parts.above {v(6pt,weak:true);parts.captions}
+      if parts.note!=none {block(above:3pt,parts.note)}
+      parts.footnotes
+    }else{oni-figure-layout(parts)}
+  })
   let draft = meta.at("layout", default: "compact") == "draft"
   let size = if draft { 12pt } else { 10pt }
   let lead = if draft { 6pt } else { 2.45pt }
@@ -13,7 +55,7 @@
   let units = authors.map(aff).flatten().dedup()
   let emails = authors.filter(a => a.at("email", default: "") != "")
   let primary = authors.find(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
-  let selected = if primary != none { (primary,) } else if emails.len() > 0 { (emails.first(),) } else { () }
+  let selected = if pasp { emails } else if primary != none { (primary,) } else if emails.len() > 0 { (emails.first(),) } else { () }
   let short-title = meta.at("short_title", default: "")
   let short-authors = if meta.is_blind { "" } else { meta.at("short_authors", default: "") }
   let collab = if meta.is_blind { "" } else { meta.at("collaboration", default: "") }
@@ -37,7 +79,7 @@
     })
   set text(font: font, size: size, lang: "en", top-edge: 0.8em, bottom-edge: 0.2em)
   set par(first-line-indent: (amount: if draft { 18pt } else { 9pt }, all: true), leading: lead, spacing: lead, justify: not draft)
-  set par.line(numbering: n => text(font: latin-sans, size: if draft { 8pt } else { 5pt }, str(n)), numbering-scope: "document", number-margin: left, number-clearance: 9pt, number-align: right)
+  set par.line(numbering: n => text(font: latin-sans, size: if draft { 8pt } else { 5pt }, str(n)), numbering-scope: "document", number-margin: left, number-clearance: 9pt, number-align: right) if not pasp
   set heading(numbering: "1.1.")
   show heading: set text(size: size, weight: "regular")
   show heading: set par(first-line-indent: 0pt, justify: false)
@@ -72,6 +114,7 @@
     })
   }
   set math.equation(numbering: "(1)")
+  set footnote.entry(separator:none) if pasp
   show footnote.entry: set text(size: if draft { 10pt } else { 8pt })
   show footnote.entry: set par(first-line-indent: 0pt, leading: 2pt, spacing: 2pt)
   show footnote.entry: set par.line(numbering: none)
@@ -92,14 +135,14 @@
         set text(size: if draft { 12pt } else { 8pt }, style: "italic")
         align(center, units.enumerate().map(((i, u)) => [#super(str(i + 1)) #u]).join(linebreak()))
       }
-      if selected.len() > 0 and draft {
+      if selected.len() > 0 and (draft or pasp) {
         v(6pt)
         set text(size: 10pt)
-        align(center, [Email: #selected.map(a => a.email).join("; ")])
+        if pasp { for a in selected { block(width:100%,align(center,[#if a==primary or (primary==none and a==selected.first()) { [Corresponding author: ] }#a.name, #a.email])) } } else {align(center, [Email: #selected.map(a => a.email).join("; ")])}
       }
     })
   }
-  if selected.len() > 0 and not draft {
+  if selected.len() > 0 and not draft and not pasp {
     place(bottom, float: true, clearance: 6pt, block(width: 100%, {
       set text(size: 8pt)
       set par(first-line-indent: 0pt, leading: 2pt, spacing: 2pt)
@@ -135,9 +178,12 @@
     counter(heading).update(0)
     counter(math.equation).update(0)
     set heading(numbering: "A.1.")
+    if pasp { counter(figure.where(kind:table)).update(0) }
+    show figure.where(kind:table): set figure(numbering:n=>[#numbering("A",calc.max(1,counter(heading).get().first()))#n]) if pasp
     set math.equation(numbering: n => [(#numbering("A", calc.max(1, counter(heading).get().first()))#n)])
     show heading.where(level: 1): hdr => context {
       counter(math.equation).update(0)
+      if pasp { counter(figure.where(kind:table)).update(0) }
       block(width: 100%, sticky: true, align(center, if hdr.numbering == none { upper(hdr.body) } else { [#numbering(hdr.numbering, ..counter(heading).at(hdr.location())) #upper(hdr.body)] }))
     }
     slots.appendix

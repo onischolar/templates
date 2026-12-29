@@ -1,0 +1,131 @@
+{
+  "id": "the-chemical-record-review-submission",
+  "name": {
+    "zh": "The Chemical Record（化学记录）综述投稿稿",
+    "en": "The Chemical Record Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 The Chemical Record 的 Personal Account、Review 和 Essay 投稿稿。",
+    "en": "For Personal Accounts, Reviews and Essays submitted to The Chemical Record."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "The Chemical Record — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15280691/homepage/2920_authors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-chemical-record-review-submission/citation.csl",
+  "slotOrder": [
+    "dedication",
+    "supporting-note",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "schemes",
+    "summary-outlook",
+    "glossary",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "acknowledgements",
+    "funding-statement",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "appendix",
+    "author-biographies",
+    "toc-text",
+    "toc-graphic",
+    "frontispiece",
+    "supporting-information",
+    "cover-letter",
+    "author-addresses"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "supporting",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "综述主稿",
+          "en": "Main manuscript"
+        },
+        "supporting": {
+          "zh": "支持材料",
+          "en": "Supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "setup": true,
+      "description": {
+        "en": "Main includes figures, tables, biographies and the TOC entry. Export supporting information and cover letter separately.",
+        "zh": "主稿含图表、作者简介及目录条目，支持材料和投稿信单独导出。"
+      }
+    },
+    "corresponding_postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence postal address"
+      },
+      "default": "",
+      "description": "Full postal address of the corresponding author."
+    },
+    "corresponding_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "default": "",
+      "description": "Corresponding author fax, if available."
+    },
+    "toc_text": {
+      "type": "string",
+      "label": {
+        "zh": "目录图文字",
+        "en": "TOC description"
+      },
+      "default": "",
+      "description": "Up to 600 characters."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_postal_address",
+      "corresponding_fax"
+    ],
+    "privateSlots": [
+      "dedication",
+      "author-addresses",
+      "author-biographies",
+      "cover-letter",
+      "acknowledgements",
+      "funding-statement",
+      "conflict-of-interest",
+      "ethics-statement",
+      "author-note",
+      "biography",
+      "publications",
+      "declaration"
+    ]
+  }
+}

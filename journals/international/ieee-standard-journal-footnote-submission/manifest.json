@@ -119,6 +119,46 @@
         }
       },
       "description": "Some journals omit biographies in brief, short, practitioner and letter/comment papers. Complete proof retains them."
+    },
+    "transactions_style": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE排版体例",
+        "en": "IEEE Transactions style"
+      },
+      "description": {
+        "zh": "TNSRE可采用官方彩色 Alternate Transactions。",
+        "en": "TNSRE provides the colored Alternate Transactions manuscript template."
+      },
+      "default": "standard",
+      "options": [
+        "standard",
+        "alternate"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "标准Transactions",
+          "en": "Standard Transactions"
+        },
+        "alternate": {
+          "zh": "彩色Alternate",
+          "en": "Alternate Transactions"
+        }
+      },
+      "setup": true
+    },
+    "include_biographies": {
+      "type": "boolean",
+      "label": {
+        "zh": "主稿作者简介",
+        "en": "Author biographies in manuscript"
+      },
+      "description": {
+        "zh": "EMBS期刊（TNSRE）不刊登作者简介，投稿时关闭；完整核对稿保留。",
+        "en": "EMBS journals such as TNSRE do not publish author biographies. Disable for submission; complete proof retains them."
+      },
+      "default": true,
+      "setup": true
     }
   },
   "slotOrder": [

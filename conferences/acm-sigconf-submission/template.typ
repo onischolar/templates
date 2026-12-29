@@ -11,6 +11,7 @@
   let sac=venue=="sac"
   let sigmod=venue=="sigmod"
   let asiaccs=venue=="asiaccs"
+  let chiir=venue=="chiir"
   let hri=venue=="hri"
   let pact=venue=="pact"
   let hotnets=venue=="hotnets"
@@ -34,7 +35,7 @@
   let isca-mode=venue=="isca" or isca!=""
   let isca-label=if g("isca_year")==""{[ISCA]}else{[ISCA #g("isca_year")]}
   let review=b or g("review_copy")==true
-  let ruled=review and g("no_review_lines")!=true and not sigmobile and not hri and not hotnets and not spaa and venue not in ("ewsn","hotos","icail","iswc","iva")
+  let ruled=review and g("no_review_lines")!=true and not sigmobile and not hri and not hotnets and not spaa and venue not in ("ewsn","hotos","icail","iswc","iva","chiir")
   let pts=if not spaa and (sigmobile or hotnets or sac or venue=="hotos" or ((venue=="ewsn") and b) or (not (venue=="ewsn") and g("body_10pt")==true)){10pt}else{9pt}
   let authors=if b{()}else{meta.authors}
   let names=authors.map(a=>a.name)
@@ -50,7 +51,7 @@
       if calc.odd(here().page()){meeting}else if isca!=""{[#isca-label Submission \##isca]}else{aif})
   }
   let fol=context if (review and not hri and venue not in ("iswc","iva")) or sigmobile or hotnets or spaa or venue in ("ewsn","hotos"){align(center,text(counter(page).display("1"),size:if sigmobile{10pt}else if hotnets{8pt}else{7pt}))}
-  let face=if sac {("Times New Roman",)+latin-serif} else if venue in ("cidr","gecco","icail","hotos") or sigmobile or sigcse or asiaccs or hotnets or nime or codaspy or secdev or spaa or hscc or (venue=="ewsn") or isca-mode {("Linux Libertine O",)+latin-serif} else {latin-serif.slice(3)}
+  let face=if sac {("Times New Roman",)+latin-serif} else if venue in ("cidr","gecco","icail","hotos") or sigmobile or sigcse or asiaccs or chiir or hotnets or nime or codaspy or secdev or spaa or hscc or (venue=="ewsn") or isca-mode {("Linux Libertine O",)+latin-serif} else {latin-serif.slice(3)}
   set document(title:paper-title,author:if supplement{()}else{names})
   set page(paper:if nime{"a4"}else{"us-letter"},margin:if nime{(x:53.8pt,top:82pt,bottom:76pt)}else if hotnets{(x:53.8pt,top:56.8pt,bottom:72.7pt)}else if sigmobile{(x:54pt,top:63pt,bottom:63pt)}else if venue=="hotos"{(x:54pt,top:54pt,bottom:54pt)}else if sac or (venue=="ewsn") {(x:54pt,top:72pt,bottom:72pt)}else{(x:54pt,top:82pt,bottom:74pt)},columns:2,header:if sigmobile or hotnets or venue=="hotos" or supplement{none}else{hline},header-ascent:15pt,footer:fol,footer-descent:if hotnets{-12pt}else{6pt},background:if venue=="icdcn" and b and not supplement{pdf.artifact(align(center+horizon,rotate(-45deg,text(size:36pt,fill:luma(90%),align(center,[Unpublished working draft. #linebreak() Not for distribution.])))))}else{none},numbering:none)
   set columns(gutter:if (venue=="ewsn"){18pt}else if venue=="hotos"{.33in}else if hotnets or nime{23.9pt}else{24pt})
@@ -151,8 +152,8 @@
   if not supplement{
   if not spaa-cover and "abstract" in slots{section([Abstract],slots.abstract)}
   if not spaa-cover and slots.at("self-assessment",default:[])!=[]{if spaa-brief and export-file!="complete"{block(text(style:"italic")[Self-assessment is not included in a brief announcement. Select a regular paper to include it.])}else{section([Self-Assessment of Relevance],slots.at("self-assessment"))}}
-  if not (hotnets or nime) and g("ccs_concepts")!=""{section([CCS Concepts],g("ccs_concepts"))}
-  if meta.keywords_list.len()>0{section([Keywords],meta.keywords_list.join(", "))}
+  if not (hotnets or nime) and (g("ccs_concepts")!="" or chiir){section([CCS Concepts],g("ccs_concepts"))}
+  if meta.keywords_list.len()>0 or chiir{section([Keywords],meta.keywords_list.join(", "))}
   if b and (sigcse or venue=="icdcn") {
     section([ACM Reference Format:], [#text(size: 9pt)[Anonymous authors. #meta.title. ACM citation and DOI to be added in the final version.]])
     place(bottom + left, scope: "column", float: true, clearance: 4pt, block(width: 100%, {
@@ -161,7 +162,7 @@
       if venue=="icdcn"{text(fill:luma(45%),[Unpublished working draft. Not for distribution.])}else{[ACM copyright and DOI placeholder]}
       v(7 * 8pt)
     }))
-  } else if asiaccs and b {
+  } else if (asiaccs or chiir) and b {
     section([ACM Reference Format:],text(size:9pt)[Anonymous authors. #paper-title. ACM publication details to be assigned.])
     place(bottom+left,scope:"column",float:true,clearance:4pt,block(width:100%,{
       set text(size:7pt)
@@ -172,7 +173,8 @@
       [ISBN and DOI: assigned by the publisher.]
     }))
   } else if g("reference_format")!="" and not b and not hotnets and not nime and not (venue=="ewsn") {section([ACM Reference Format:],g("reference_format"))}
-  if not b and not hotnets and not (venue=="ewsn") and (g("publication_footer")!="" or asiaccs or nime){
+  else if chiir and not b {section([ACM Reference Format:],text(size:9pt)[#if names.len()>0 { [#names.join(", "). ] }#paper-title. ACM publication details to be supplied.])}
+  if not b and not hotnets and not (venue=="ewsn") and (g("publication_footer")!="" or asiaccs or nime or chiir){
     place(bottom+left,scope:"column",float:true,clearance:4pt,block(width:100%,{
       set text(size:if sigmobile{10pt}else{7pt})
       set par(first-line-indent:0pt,justify:false,leading:1.5pt,spacing:1.5pt)

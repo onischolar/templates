@@ -87,7 +87,8 @@
       if has(b){render-bib(b,size:12pt,leading:6pt,entry-spacing:6pt,hanging-indent:18pt)}else{m}
     }
   }
-  let appendix()=if has(s("appendix")){
+  let appendix()=if has(s("appendix")){context{
+    let saved=(counter(heading),counter(figure.where(kind:image)),counter(figure.where(kind:table)),counter(math.equation)).map(c=>(c,c.get()))
     let a=s("appendix")
     let children=a.fields().at("children",default:(a,))
     if not children.any(x=>x.func()==heading and x.fields().at("depth",default:0)==1){heading(numbering:none)[Appendix]}
@@ -105,7 +106,8 @@
       h
     }
     a;parbreak()
-  }
+    for (c,n) in saved{c.update(n)}
+  }}
   let title()={
     if has(meta.title){block(width:100%,above:6pt,below:12pt,text(size:16pt,weight:"bold",meta.title))}
     if authors.len()>0{

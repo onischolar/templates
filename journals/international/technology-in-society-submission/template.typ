@@ -8,6 +8,7 @@
   let available(k) = has(s(k))
   let selected-file=g("document_part",d:"manuscript")
   let mode=selected-file
+  let end-ack=g("acknowledgments_placement",d:"title-page")=="end-of-manuscript"
   let named = not meta.is_blind
   let authors = if named { meta.at("authors",default:()) } else { () }
   let title = g("title")
@@ -17,6 +18,12 @@
   set page(paper:"a4",margin:1in,numbering:"1",number-align:top+right)
   set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
+  let line-on=g("line_numbers",d:false) and mode in ("manuscript","review-copy")
+  set par.line(numbering:n=>text(size:9pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if line-on
+  show figure: set par.line(numbering:none) if line-on
+  show table: set par.line(numbering:none) if line-on
+  show raw: set par.line(numbering:none) if line-on
+  show footnote.entry: set par.line(numbering:none) if line-on
   set heading(numbering:none)
   show heading: set par(first-line-indent:0pt, justify:false,leading:10pt)
   show heading: set block(width:100%,above:24pt,below:15.6pt,sticky:true)
@@ -86,7 +93,9 @@
     if has(x) { if levels.len()>0 { oni-run-in-headings(x,levels:levels) } else {x} }
   }
   let private() = {
-    if mode in ("title","review-copy"){section("Acknowledgments","acknowledgements")}else if available("acknowledgements"){block(width:100%,[Acknowledgments belong on the separate title page.])}
+    if not end-ack {
+      if mode in ("title","review-copy"){section("Acknowledgments","acknowledgements")}else if available("acknowledgements"){block(width:100%,[Acknowledgments belong on the separate title page.])}
+    }
     section("CRediT authorship contribution statement","author-contributions")
     if false and (available("ethics") or available("consent-participate") or available("consent-publication") or available("conflicts") or available("funding") or available("data-availability")) {
       heading(numbering:none)[Statements and Declarations]
@@ -199,6 +208,7 @@
     if not named or not available("data-availability"){section("Data availability","data-availability-blind")}
     if named{private()}
     ai-statement()
+    if named and end-ack{section("Acknowledgments","acknowledgements")}
     refs()
     if mode=="review-copy" {if available("supplement") or available("supplementary-caption"){pagebreak(weak:true);suppl()};if named{section("Author biographies","biography")};section("Highlights","highlights");section("Graphical abstract","graphical-abstract");if named{section("Cover letter","cover-letter")}}
   }
