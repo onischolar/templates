@@ -92,6 +92,13 @@
   }
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:4pt)
+  show ref:r=>context{
+    let e=r.element
+    if e!=none and e.func()==figure and e.kind in (image,table) and e.numbering!=none{
+      let n=numbering(e.numbering,..counter(figure.where(kind:e.kind)).at(e.location()))
+      link(e.location(),if e.kind==table{[表#n]}else{[图#n]})
+    }else{r}
+  }
   set figure.caption(separator:h(.6em))
   show figure.where(kind:image):set figure(supplement:[Fig.])
   show figure.where(kind:table):set figure(supplement:[Table])
@@ -102,12 +109,7 @@
   set table(stroke:none,align:center+horizon,inset:(x:2pt,y:2pt))
   show table:set text(font:latin-serif,size:9pt)
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:0pt)
-  show table:t=>{
-    let top=t.children.at(0,default:none)
-    if top!=none and top.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.7pt),..top.children,table.hline(stroke:.4pt)),..t.children.slice(1),table.hline(stroke:.7pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.7pt,bottom:.4pt)})
   show raw:set text(font:mono-stack,size:9pt)
   show raw.where(block:true):oni-raw-block
   v(8pt)

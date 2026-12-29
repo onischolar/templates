@@ -21,7 +21,7 @@
   set document(title:meta.title,author:names)
   let cover()={
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt,justify:false)
-    v(6mm);align(center,image("wordmark.jpg",width:153mm));v(16mm)
+    v(6mm);align(center,image("wordmark.jpg",alt:"南京师范大学中北学院校徽及中英文校名",width:153mm));v(16mm)
     align(center,tx([毕 业 论 文（设计）],size:22pt,font:ch,w:"bold"));v(16mm)
     align(center,tx(meta.title,size:22pt,font:ch,w:"bold"));v(23mm)
     let ruled(c)=block(width:100%,stroke:(bottom:.5pt),inset:(bottom:3pt),align(center,tx(c,size:15pt)))

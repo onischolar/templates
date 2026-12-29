@@ -26,7 +26,7 @@
   {
     set text(font:zh-sans+latin-sans,size:14pt)
     v(15.15pt)
-    align(center,image("university-name.png",width:202.65pt))
+    align(center,image("university-name.png",alt:"河南师范大学校名",width:202.65pt))
     v(91pt)
     align(center,text(size:22pt,weight:"bold",[本科毕业论文（设计）开题报告]))
     v(114pt)

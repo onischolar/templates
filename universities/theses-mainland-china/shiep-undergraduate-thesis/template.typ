@@ -33,7 +33,7 @@
     v(42pt)
     heading-text([本科毕业设计（论文）],size:36pt)
     v(90pt)
-    align(center,image("cover-emblem.png",width:136.5pt))
+    align(center,image("cover-emblem.png",alt:"上海电力大学校徽",width:136.5pt))
     v(28pt)
     pad(left:33pt,right:33pt,block(width:100%,{
       let blank(x)=block(width:100%,stroke:(bottom:.65pt),inset:(bottom:2pt),above:0pt,below:0pt,if x==""{[#h(1em)]}else{x})

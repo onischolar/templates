@@ -13,7 +13,7 @@
   "category": "journal",
   "citationStyle": "apa",
   "reference": {
-    "label": "Publisher current Author Guidelines – Molecular Ecology and Molecular Ecology Resources Submission",
+    "label": "Molecular Ecology Author Guidelines",
     "url": "https://onlinelibrary.wiley.com/page/journal/1365294x/homepage/forauthors.html"
   },
   "params": {
@@ -23,7 +23,10 @@
         "zh": "短题",
         "en": "Running title"
       },
-      "description": "Enter the abbreviated title within the journal limit."
+      "description": {
+        "zh": "短题名少于45个字符。",
+        "en": "Running title of fewer than 45 characters."
+      }
     },
     "correspondence_address": {
       "type": "string",
@@ -47,15 +50,22 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Choose the complete manuscript or a separate file. Supplementary material uses its own slot and appendices.",
+      "description": {
+        "zh": "完整含补材；主稿不含另交补材、译摘和投稿信。",
+        "en": "Complete includes all material; main excludes supporting information, translated abstract and cover letter."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
         "review-copy",
+        "main",
+        "title-page",
         "supplement",
+        "translated-abstract",
         "figures-file",
         "tables-file",
-        "legends-file"
+        "legends-file",
+        "cover-letter"
       ],
       "optionLabels": {
         "review-copy": {
@@ -77,6 +87,22 @@
         "legends-file": {
           "zh": "独立图说明",
           "en": "Separate figure legends"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "translated-abstract": {
+          "zh": "译文摘要",
+          "en": "Translated abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
         }
       }
     }
@@ -100,7 +126,21 @@
     "figures",
     "figure-legends",
     "appendix",
-    "supporting-information"
+    "supporting-information",
+    "conclusion",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "patient-consent",
+    "patient-consent-blind",
+    "permission",
+    "permission-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "competing-interests-blind",
+    "data-accessibility-blind",
+    "benefit-sharing-blind",
+    "translated-abstract",
+    "cover-letter"
   ],
   "requires": "0.18.4",
   "review": {

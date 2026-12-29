@@ -24,7 +24,7 @@
   }
   page(..paper,{
     set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
-    pos(89.85pt,71.95pt,415.6pt,image("wordmark.png",width:415.6pt,height:215.3pt))
+    pos(89.85pt,71.95pt,415.6pt,image("wordmark.png",alt:"温州理工学院校徽及中英文校名",width:415.6pt,height:215.3pt))
     pos(89.85pt,339.3pt,415.6pt,mid(bold([本科毕业设计（论文）],size:26pt)))
     pos(89.85pt,433pt,415.6pt,mid(bold([文献综述],size:26pt)))
     let fields=(

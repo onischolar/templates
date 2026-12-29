@@ -24,8 +24,8 @@
   let degree = if equivalent { [同等学力人员申请硕士学位论文] } else { [硕士研究生学位论文] }
   {
     set par(first-line-indent:0pt, justify:false)
-    place(top+left,dx:384.75pt,dy:1.65pt,image("emblem.png",width:112.5pt,height:110.25pt))
-    place(top+left,dx:62pt,dy:112pt,image("wordmark.png",width:314.65pt,height:63.4pt))
+    place(top+left,dx:384.75pt,dy:1.65pt,image("emblem.png",alt:"广西艺术学院校徽",width:112.5pt,height:110.25pt))
+    place(top+left,dx:62pt,dy:112pt,image("wordmark.png",alt:"广西艺术学院校名",width:314.65pt,height:63.4pt))
     v(198pt)
     move(dx:-20pt, block(width:520pt,text(font:zh-sans,size:36pt,weight:"bold",degree)))
     v(48pt)

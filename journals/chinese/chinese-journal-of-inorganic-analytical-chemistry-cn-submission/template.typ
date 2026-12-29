@@ -98,12 +98,7 @@
  set table(stroke:none,align:center,inset:(x:3pt,y:2pt))
  show table.cell:set text(font:serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:4.3pt,spacing:4.3pt)
- show table:t=>{
-  let hd=t.children.at(0,default:none)
-  if hd!=none and hd.func()==table.header and not t.children.any(y=>y.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.9pt),..hd.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.9pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.9pt,bottom:.5pt)})
  v(44.1pt)
  textline(meta.title,18pt,ff:zh-sans,w:"bold",ctr:true,sticky:true)
  authors()

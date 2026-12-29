@@ -24,7 +24,7 @@
   let ct=[毕业论文（设计）诚信承诺书]
   if not blind{
     page[
-      #place(top+left,dx:127pt,dy:9pt,image("ayxy-cover-emblem.jpg",width:68.55pt,height:48.20pt,fit:"stretch"))
+      #place(top+left,dx:127pt,dy:9pt,image("ayxy-cover-emblem.jpg",alt:"安阳学院校徽",width:68.55pt,height:48.20pt,fit:"stretch"))
       #v(19pt)
       #pad(left:38pt)[#mid(text([安阳学院],font:zh-kai,size:26pt))]
       #pad(left:38pt)[#mid(text([ANYANG UNIVERSITY],font:latin-serif,size:12pt))]

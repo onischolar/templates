@@ -93,12 +93,7 @@
  set table(stroke:none,align:center,inset:(x:3pt,y:2.1pt))
  show table.cell:set text(font:serif,size:8.5pt,top-edge:8.5pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
- show table:x=>{
-  let hd=x.children.at(0,default:none)
-  if hd!=none and hd.func()==table.header and not x.children.any(v=>v.func() in (table.hline,table.vline)){
-   table(columns:x.columns,align:x.align,inset:x.inset,table.header(table.hline(stroke:1pt),..hd.children,table.hline(stroke:.5pt)),..x.children.slice(1),table.hline(stroke:1pt))
-  }else{x}
- }
+ set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.5pt)})
  let field(label,v,en:false)=if p(v){
   block(width:100%,pad(x:21pt,lineblock([#t(label,8.5pt,ff:if en{latin}else{sans},w:"bold")#v],8.5pt,ff:if en{latin}else{serif},gap:7.1pt)))
  }

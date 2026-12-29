@@ -21,7 +21,7 @@
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   page(..paper,header:none,footer:none,{
     set par(first-line-indent:0pt,leading:7pt,spacing:7pt,justify:false)
-    v(23.7mm);align(center,image("school-wordmark.png",width:99.25mm));v(17mm)
+    v(23.7mm);align(center,image("school-wordmark.png",alt:"芜湖学院校徽及中英文校名",width:99.25mm));v(17mm)
     center-title([本科学生毕业设计（论文）],size:32pt)
     v(38mm)
     let supervisor=safe("supervisor");let rank=safe("supervisor_title")

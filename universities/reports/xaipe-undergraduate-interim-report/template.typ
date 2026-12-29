@@ -22,9 +22,9 @@
 
   let sheet=(paper:"a4",margin:(left:41.8mm,right:31.8mm,y:25.4mm),numbering:none,header:none,footer:none)
   page(..sheet,{
-    align(center,image("wordmark.jpeg",width:291pt))
+    align(center,image("wordmark.jpeg",alt:"西安体育学院校名",width:291pt))
     v(20pt);cent([本科生毕业论文（设计）中期检查报告],22pt)
-    v(22pt);align(center,image("seal.jpeg",width:157pt))
+    v(22pt);align(center,image("seal.jpeg",alt:"西安体育学院校徽",width:157pt))
     v(34pt)
     let pairs=(( [论文题目：],meta.title),([学生姓名：],names.join("、")),([学生学号：],field("student_id")),([所学专业：],field("major")),([所属学院：],field("school")),([指导教师：],[#field("mentor")　（#field("mentor_rank")）]),([所属学院：],field("mentor_school")))
     grid(columns:(106pt,1fr),row-gutter:9pt,align:left+horizon,
@@ -39,7 +39,7 @@
       [签名和落款日期由本人亲笔填写；表格空间不足时可延页。],[指导教师审核签署意见。])
   })
   set page(..sheet,header:{
-    grid(columns:(auto,auto,1fr),align:bottom,gutter:3pt,image("header-mark.png",width:22pt),image("header-name.png",width:87pt),align(right,text([毕业论文（设计）中期检查报告],size:10.5pt)))
+    grid(columns:(auto,auto,1fr),align:bottom,gutter:3pt,image("header-mark.png",alt:"西安体育学院校徽",width:22pt),image("header-name.png",alt:"西安体育学院校名",width:87pt),align(right,text([毕业论文（设计）中期检查报告],size:10.5pt)))
     line(length:100%,stroke:.5pt)
   },header-ascent:22%)
   set text(size:12pt)

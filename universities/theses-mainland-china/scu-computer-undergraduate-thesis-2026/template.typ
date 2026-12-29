@@ -18,11 +18,11 @@
   if not blind {
     page(paper: "a4", margin: paper, header: none, footer: none, numbering: none, {
       set par(leading: 8pt, spacing: 8pt, first-line-indent: 0pt)
-      align(center, image("wordmark.png", width: 74mm))
+      align(center, image("wordmark.png",alt:"四川大学校名", width: 74mm))
       v(14pt)
       middle([本科毕业设计（论文）], size: 26pt)
       v(15pt)
-      align(center, image("school.png", width: 39mm))
+      align(center, image("school.png",alt:"四川大学校徽", width: 39mm))
       v(25pt)
       set text(font: zh-kai, size: 14pt, weight: "bold", top-edge: 14pt)
       align(center, block(width: 139mm, grid(columns: (63pt, 1fr), column-gutter: 9pt, row-gutter: 15pt, align: horizon,

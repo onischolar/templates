@@ -71,6 +71,8 @@
     set heading(numbering:"A.1.")
     s("appendix")
   }
+  heading(level:1,numbering:none,outlined:false)[AI USE DECLARATION]
+  if has(s("ai-declaration")){s("ai-declaration")}
   bib(size:10pt,lead:3pt)
   if authors.len()>0 {
     v(12pt)

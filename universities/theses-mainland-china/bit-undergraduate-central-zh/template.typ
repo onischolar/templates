@@ -30,7 +30,7 @@
     side({
       set text(font:latin-serif,size:14pt,top-edge:.83em,bottom-edge:.17em)
       set par(first-line-indent:0pt,justify:false,leading:6pt)
-      v(52pt);align(center,image("assets/wordmark.png",width:98.7mm))
+      v(52pt);align(center,image("assets/wordmark.png",alt:"北京理工大学校名",width:98.7mm))
       v(21pt);mid([本科生毕业设计（论文）],26pt,font:zh-serif,weight:"bold")
       v(30pt);mid(meta.title,22pt,font:zh-sans,weight:"bold")
       if g("title_en")!=""{v(7pt);mid(g("title_en"),16pt,weight:"bold")}

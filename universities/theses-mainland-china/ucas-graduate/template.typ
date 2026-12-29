@@ -22,7 +22,7 @@
     cover({
       set par(first-line-indent: 0pt, justify: false, leading: 0.28em)
       v(74pt)
-      align(center, image("wordmark.png", width: 10.55cm))
+      align(center, image("wordmark.png",alt:"中国科学院大学校徽及中英文校名", width: 10.55cm))
       v(32pt)
       cover-line([#degree#[]学位论文], size: 26pt, bold: true, font: zh-sans)
       v(54pt)

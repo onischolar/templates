@@ -25,7 +25,7 @@
       grid(columns:(auto,28mm,12mm,auto,30mm),row-gutter:8pt,align:left+bottom,
         [分类编号：],fill(g("classification"),25mm),[],[单位代码：],fill("10065",28mm),
         [密　　级：],fill(g("security"),25mm),[],[学　　号：],fill(g("student_id"),28mm))
-      v(23mm);align(center,image("university.png",width:91mm));v(12mm)
+      v(23mm);align(center,image("university.png",alt:"天津师范大学校名",width:91mm));v(12mm)
       line([公共管理硕士（MPA）],size:29pt,font:serif,bold:false)
       v(10mm);line([专业学位论文],size:28pt,bold:false);v(19mm)
       grid(columns:(auto,1fr),column-gutter:4pt,align:left+top,text([论文题目：],size:17pt),text(meta.title,size:17pt,weight:"bold"))

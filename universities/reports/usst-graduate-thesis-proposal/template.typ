@@ -21,7 +21,7 @@
   set text(font:(..latin-serif,..zh-kai),size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
   plain({
-    v(15mm);align(center,image("wordmark.png",width:139mm));v(15mm)
+    v(15mm);align(center,image("wordmark.png",alt:"上海理工大学校徽及校名",width:139mm));v(15mm)
     align(center,tx([研究生学位论文开题报告],size:26pt));v(38mm)
     align(center,block(width:118mm,grid(columns:(54mm,1fr),column-gutter:2mm,row-gutter:17pt,align:left+bottom,
       ..((([学位论文选题名称],meta.title),([学科专业、研究方向],g("major_field")),([研 究 生 学 号],safe("student_id")),

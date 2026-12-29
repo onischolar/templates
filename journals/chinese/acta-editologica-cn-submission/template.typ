@@ -85,12 +85,7 @@
  set table(stroke:none,align:center,inset:(x:3pt,y:2.5pt))
  show table.cell:set text(size:8.5pt,top-edge:8.5pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:4.2pt,spacing:4.2pt)
- show table:t=>{
-  let hd=t.children.at(0,default:none)
-  if hd!=none and hd.func()==table.header and not t.children.any(z=>z.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.7pt),..hd.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.7pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.7pt,bottom:.45pt)})
  let unperiod(t)={
   if t.func()==text{
    if t.text.ends-with(".") or t.text.ends-with("．") or t.text.ends-with("。"){text(t.text.replace(regex("[.．。]$"),""))}else{t}

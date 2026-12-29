@@ -29,7 +29,7 @@
   page(..sheet,{
     set par(first-line-indent:0pt)
     v(24pt)
-    align(center,grid(columns:(62.4pt,214.2pt),gutter:41pt,align:center+horizon,image("crest.png",width:62.4pt),image("wordmark.png",width:214.2pt)))
+    align(center,grid(columns:(62.4pt,214.2pt),gutter:41pt,align:center+horizon,image("crest.png",alt:"西安工程大学校徽",width:62.4pt),image("wordmark.png",alt:"西安工程大学中英文校名",width:214.2pt)))
     v(29pt);cent([硕士学位论文],42pt)
     v(39pt);cent(meta.title,22pt)
     v(81pt)
@@ -41,7 +41,7 @@
     page(..sheet,{
       set par(first-line-indent:0pt)
       grid(columns:(1fr,auto),align:left+horizon,[学校代码　10709],[中图分类号　#get("ccl")])
-      v(45pt);align(center,image("title-mark.png",width:181.5pt))
+      v(45pt);align(center,image("title-mark.png",alt:"西安工程大学校名",width:181.5pt))
       v(19pt);cent([硕士学位论文],27.8pt)
       v(52pt);cent(meta.title,18pt)
       v(16pt);align(center,text(get("title_en"),size:15pt))
@@ -61,7 +61,7 @@
       parbreak()
       [答辩日期：#field("defense_date")]
     })
-    page(..sheet,align(center,image("declaration-official.png",width:448pt)))
+    page(..sheet,align(center,image("declaration-official.png",alt:"学位论文独创性声明（1）。本人郑重声明：所呈交的学位论文是本人在导师的指导下，独立进行研究工作所取得的成果。除文中已经注明引用的内容外，本论文不包含任何其他个人或集体已经发表或撰写过的作品成果。对本文的研究做出重要贡献的个人和集体，均已在文中以明确方式标明。本人如违反上述声明，愿意承担因论文成果不实产生的法律纠纷，并接受学校因此对我的处理。学位论文作者签名、日期。\n学位论文独创性声明（2）。本人声明：研究生所提交的本篇学位论文已经本人审阅，确系在本人指导下由该生独立完成的研究成果。本人如违反上述声明，愿意接受学校按照有关规定做出的任何处理。指导教师签名、日期。\n学位论文版权使用授权书。本学位论文作者完全了解学校有关保留、使用学位论文的规定，同意学校保留并向国家有关部门或机构送交论文的复印件和电子版，允许论文被查阅和借阅。本人授权西安工程大学教学目的使用本学位论文，将全部或部分内容编入有关数据库进行检索，可以采用影印、缩印或扫描等复制手段保存和汇编本学位论文。本学位论文属于：空白填写处。学位论文作者签名、日期；指导教师签名、日期。",width:448pt)))
   }
   let blank-verso(loc)=calc.even(loc.page()) and query(<xpu-recto>).any(x=>x.location().page()+1==loc.page())
   let folio(fmt)=context{

@@ -33,7 +33,7 @@
       fill:gradient.linear((rgb("#b0e6b5"),0%),(rgb("#d0f7d3"),32%),(rgb("#e0fde1"),49%),(rgb("#e0fde1"),100%),angle:90deg),{
       set par(first-line-indent:0pt,leading:7pt,spacing:7pt,justify:false)
       topdata;v(13mm)
-      align(center,image("wordmark.png",width:140mm));v(11mm)
+      align(center,image("wordmark.png",alt:"安徽工程大学校徽及中英文校名",width:140mm));v(11mm)
       align(center,text([硕士学位论文],font:zh-sans,fill:rgb("#c70013"),size:38pt,weight:"bold"));v(10mm)
       grid(columns:(23mm,1fr),column-gutter:3mm,align:left+bottom,tx([题目],size:18pt,font:ch,w:"bold"),field(meta.title,size:18pt))
       v(18mm)

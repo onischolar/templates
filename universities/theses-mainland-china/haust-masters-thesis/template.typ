@@ -21,7 +21,7 @@
       label([中图分类号：],get("classification")),label([密级：],get("confidentiality")),
       label([UDC：],get("udc")),label([学号：],pv("student_id"))))
     v(70pt)
-    align(center,grid(columns:(2cm,7cm),column-gutter:10pt,align:horizon,image("emblem.png",width:2cm),image("wordmark.png",height:2cm)))
+    align(center,grid(columns:(2cm,7cm),column-gutter:10pt,align:horizon,image("emblem.png",alt:"河南科技大学校徽",width:2cm),image("wordmark.png",alt:"河南科技大学中英文校名",height:2cm)))
     v(40pt)
     ct(if get("thesis_kind") == ""{[硕士学位论文]}else{get("thesis_kind")},s:36pt,f:zh-sans)
     v(44pt);ct(meta.title,s:18pt);v(38pt)

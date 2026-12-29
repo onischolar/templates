@@ -88,14 +88,7 @@
   set table(stroke: none, inset: (x: 4pt, y: 3pt), align: center)
   show table: set text(font: cn, size: 7.5pt)
   show table: set par(first-line-indent: 0pt, leading: 3pt, spacing: 3pt)
-  show table: t => {
-    let h = t.children.at(0, default: none)
-    if h != none and h.func() == table.header and not t.children.any(e => e.func() == table.hline) {
-      block(breakable: true, table(columns: t.columns, align: t.align,
-        table.header(table.hline(stroke: .8pt), ..h.children, table.hline(stroke: .4pt)),
-        ..t.children.slice(1), table.hline(stroke: .8pt)))
-    } else { t }
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.4pt)})
   show figure.where(kind: table): f => context {
     let parts = f.body.at("children", default: ())
     block(breakable: true, above: 9pt, below: 9pt, if f.caption != none and parts.len() == 2 and parts.first().func() == table {

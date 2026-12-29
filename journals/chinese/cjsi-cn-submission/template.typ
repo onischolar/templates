@@ -135,12 +135,7 @@
   show figure.where(kind:table):f=>context{
     let cs=f.body.at("children",default:())
     let n=if f.caption!=none and f.numbering!=none{f.caption.counter.display(f.numbering)}else{[]}
-    show table:t=>{
-      let h=t.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.75pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-      }else{t}
-    }
+    set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.5pt)})
     let rendered=block(breakable:true,above:7pt,below:7pt,if f.caption!=none and cs.len()==2 and cs.first().func()==table{
       f.caption
       {show align:_=>[];show block.where(above:.35em):b=>if b.body.func()!=align{block(sticky:true,width:100%,above:2pt,centered([Table #n #b.body],font:en))};cs.last()}

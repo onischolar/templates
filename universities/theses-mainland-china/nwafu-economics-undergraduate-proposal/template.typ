@@ -23,7 +23,7 @@
     align(right,grid(columns:(auto,90pt),align:bottom,column-gutter:6pt,
       text(size:14pt,weight:"bold")[学 号：],text(size:16pt)[#private("student_id")]))
     v(59pt)
-    align(center,image("wordmark.png",width:278.8pt))
+    align(center,image("wordmark.png",alt:"西北农林科技大学校徽及中英文校名",width:278.8pt))
     v(47pt)
     center-line([本科生毕业论文开题报告],25pt,f:black,w:"bold")
     v(57pt)

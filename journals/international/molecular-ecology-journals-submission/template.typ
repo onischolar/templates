@@ -7,8 +7,9 @@
   let has(k) = slot(k) not in (none, [], [ ])
   let filled(v) = v not in ("", none, [], [ ])
   let mode = get("document_mode", default: "review-copy")
-  let named = not meta.is_blind and mode != "anonymous-main"
+  let named = not meta.is_blind
   let authors = if named {meta.authors} else {()}
+  let priv(k)=if named{k}else{k+"-blind"}
   let affname(u) = if u.at("name_en", default: "") != "" {u.name_en} else {u.at("name", default: "")}
   let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
   let all-units = authors.map(units).flatten().dedup()
@@ -21,6 +22,31 @@
       }
       content
       parbreak()
+    }
+  }
+  let refs()={
+    if has("bibliography") or has("bib_manual"){
+      heading(numbering:none)[References]
+      if has("bibliography"){render-bib(slots.bibliography,size:12pt,leading:8.7pt,entry-spacing:9.7pt)}else{slot("bib_manual")}
+      parbreak()
+    }
+  }
+  let declarations()={
+    if named{part("funding","Funding")}
+    part(priv("competing-interests"),"Conflict of interest")
+    for (k,t) in (("ethics-approval","Ethics approval"),("patient-consent","Patient consent"),("permission","Permission to reproduce material"),("trial-registration","Clinical trial registration")){
+      part(priv(k),t)
+    }
+  }
+  let accessibility()={
+    if has(priv("data-accessibility")) or has(priv("benefit-sharing")) or has("body"){
+      heading(numbering:none)[Data Accessibility and Benefit-Sharing]
+      heading(level:2,numbering:none)[Data Accessibility Statement]
+      if has(priv("data-accessibility")){slot(priv("data-accessibility"));parbreak()}
+      if has(priv("benefit-sharing")){
+        heading(level:2,numbering:none)[Benefit-Sharing Statement]
+        slot(priv("benefit-sharing"));parbreak()
+      }
     }
   }
   let field(k, label) = {
@@ -38,7 +64,6 @@
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set block(above: 17.7pt, below: 8.7pt, sticky: true)
   show heading: set par(first-line-indent: 0pt)
-  show heading.where(level: 2): set text(size: 12pt, weight: "bold")
   show heading.where(level: 3): set text(size: 12pt, style: "italic")
   show heading.where(level: 4): set text(size: 12pt, weight: "regular", style: "italic")
   show heading.where(level: 5): set text(size: 12pt, weight: "regular")
@@ -66,7 +91,52 @@
   show footnote.entry: set text(size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
   set footnote.entry(clearance: 12pt, gap: 5pt)
-  let separate(kind, legends:false, each-page:false) = {
+  show footnote.entry:e=>context if not query(<independent-note>).any(m=>m.value==e.note.location()){e}
+  set footnote.entry(separator:if mode in ("figures-file","tables-file","legends-file"){none}else{line(length:30%,stroke:.5pt)})
+  let heading-key(h)={
+    let n=lower(h.body.at("text",default:""))
+    if n in ("introduction","background"){"introduction"}
+    else if n in ("methods","materials and methods","experimental procedures"){"methods"}
+    else if n in ("results","findings"){"results"}
+    else if n=="discussion"{"discussion"}
+    else if n in ("conclusion","conclusions"){"conclusion"}
+  }
+  let body-flow()={
+    let body=slot("body")
+    let nodes=if has("body"){body.at("children",default:(body,))}else{()}
+    let body-has(k)=nodes.any(n=>n.func()==heading and n.depth==1 and heading-key(n)==k)
+    for (k,t) in (("introduction","Introduction"),("methods","Materials and Methods"),("results","Results")){
+      if not body-has(k){part(k,t)}
+    }
+    if has("body"){
+      show heading.where(level:1):h=>context{
+        h
+        let k=heading-key(h)
+        if k!=none and has(k){
+          let seen=counter("mec-section-"+k)
+          if seen.get().first()==0{seen.step();text(weight:"regular",style:"normal",slot(k));parbreak()}
+        }
+      }
+      body;parbreak()
+    }
+    for (k,t) in (("discussion","Discussion"),("conclusion","Conclusion")){
+      if not body-has(k){part(k,t)}
+    }
+  }
+  let supplements()={
+    counter(heading).update(0)
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    set figure(numbering:"S1")
+    set math.equation(numbering:"(S1)")
+    part("supporting-information","Supporting information")
+    if has("appendix"){
+      set heading(numbering:"A.1",supplement:[Appendix])
+      part("appendix","Appendix")
+    }
+  }
+  let separate(kind, legends:false) = {
     {
       show figure: f => context {
         if f.kind in (image,table) {
@@ -81,16 +151,13 @@
       show selector(text).or(raw).or(quote).or(heading).or(ref).or(math.equation):none
       show footnote:f=>context{pdf.artifact([#metadata(f.location())<independent-note>])}
       show selector(list).or(enum).or(parbreak):none
-      pdf.artifact({
-        for k in ("abstract", "introduction", "methods", "results", "body", "discussion", "tables", "figures") {if has(k){slot(k)}}
-      })
+      for k in ("abstract","introduction","methods","results","body","discussion","conclusion","tables","figures"){
+        if has(k){slot(k)}
+      }
     }
     context {
-      let shown=false
       for p in query(<independent-object>).map(x=>x.value).filter(p=>p.kind==kind) {
         let cap=if p.number!=none or p.title!=none {[#p.number#if p.number!=none and p.title!=none{p.separator}#p.title]}else{none}
-        if each-page and shown {pagebreak(weak:true)}
-        shown=true
         if legends {
           if cap!=none{block(width:100%,above:8pt,below:8pt,cap)}
         }else if p.kind==table {
@@ -103,16 +170,16 @@
     }
   }
   if mode == "supplement" {
-    if filled(meta.title) {block(below: 12pt, text(size: 14pt, weight: "bold", meta.title))}
-    part("supporting-information", "Supporting information")
-    part("appendix", "Appendix")
-    if (has("supporting-information") or has("appendix")) and has("bibliography") {
-      heading(numbering: none)[References]
-      render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)
-    } else if (has("supporting-information") or has("appendix")) and has("bib_manual") {
-      heading(numbering: none)[References]
-      slot("bib_manual")
-    }
+    if filled(meta.title){block(below:12pt,text(size:14pt,weight:"bold",meta.title))}
+    if named and authors.len()>0{block(below:12pt,authors.map(a=>a.name).join(", "))}
+    supplements()
+    if has("supporting-information") or has("appendix"){refs()}
+  } else if mode=="translated-abstract"{
+    if filled(meta.title){block(below:12pt,text(size:14pt,weight:"bold",meta.title))}
+    part("translated-abstract","Translated abstract")
+  } else if mode=="cover-letter"{
+    if filled(meta.title){block(below:12pt,text(size:14pt,weight:"bold",meta.title))}
+    if named{part("cover-letter","Cover letter")}
   } else if mode == "figures-file" {
     heading(numbering:none)[Figures]
     separate(image)
@@ -141,6 +208,15 @@
         [#super(str(i+1)) #u]
         parbreak()
       }
+      for a in authors{
+        let e=a.at("email",default:"")
+        let oid=a.at("orcid",default:"")
+        if filled(e) or filled(oid){
+          [#a.name: #if filled(e){link("mailto:"+e,e)}#if filled(e) and filled(oid){[; ]}#if filled(oid){oid}]
+          parbreak()
+        }
+        if filled(a.at("present_address",default:"")){[#a.name#footnote([Present address: #a.present_address])];parbreak()}
+      }
       let contacts = authors.filter(a => a.at("corresponding", default: false))
       if contacts.len() == 0 {
         let eligible = authors.filter(a => filled(a.at("email", default: "")))
@@ -148,8 +224,6 @@
       }
       for a in contacts {
         [*Corresponding author:* #a.name]
-        let e = a.at("email", default: "")
-        if filled(e) {[, #link("mailto:" + e, e)]}
         parbreak()
       }
     }
@@ -160,44 +234,26 @@
       field("correspondence_phone", "Correspondence telephone:")
       if has("correspondence") {slot("correspondence"); parbreak()}
     }
+    declarations()
     if mode == "title-page" {
-      if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")]; parbreak()}
+      if meta.keywords_list.len()>0{[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
+      accessibility()
     } else {
-      if has("abstract") {
-        heading(numbering: none)[Abstract]
-        if has("abstract") {slot("abstract"); parbreak()}
-      }
+      part("abstract","Abstract")
       if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
-      part("introduction", "Introduction")
-      part("methods", "Materials and Methods")
-      part("results", "Results")
-      if has("body") {slot("body");parbreak()}
-      part("discussion", "Discussion")
+      body-flow()
       if named {part("acknowledgements", "Acknowledgments")}
-      if named {part("funding", "Funding")}
-      if named {part("competing-interests", "Conflict of interest")}
-      if has("bibliography") {
-        heading(numbering: none)[References]
-        render-bib(slots.bibliography, size: 12pt, leading: 8.7pt, entry-spacing: 9.7pt)
-      }
-      if has("data-accessibility") or has("benefit-sharing"){
-        heading(numbering:none)[Data Accessibility and Benefit-Sharing]
-        if has("data-accessibility"){
-          heading(level:2,numbering:none)[Data Accessibility Statement]
-          slot("data-accessibility")
-        }
-        if has("benefit-sharing"){
-          heading(level:2,numbering:none)[Benefit-Sharing Statement]
-          slot("benefit-sharing")
-          parbreak()
-        }
-      }
+      refs()
+      accessibility()
       if named {part("author-contributions", "Author contributions")}
       part("tables", "Tables")
       part("figures", "Figures")
       part("figure-legends", "Figure legends")
-      part("appendix", "Appendix")
-      part("supporting-information", "Supporting information")
+      if mode=="review-copy"{
+        supplements()
+        part("translated-abstract","Translated abstract")
+        if named{part("cover-letter","Cover letter")}
+      }
     }
   }
 }

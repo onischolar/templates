@@ -184,14 +184,6 @@
         link(it.target,tr([Düstur],[Формула],[Equation]))
       }else{it}
     }
-    let summary-filled=meta.keywords_list.len()>0 or ("abstract","summary-relevance","summary-aim","summary-methods","summary-data","summary-limits","summary-novelty","summary-use").any(k=>has(s(k)))
-    if summary-filled{
-      block(width:100%,above:6pt,below:10pt,stroke:.5pt,inset:5pt,{
-        set text(size:10pt)
-        set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
-        tr([Xülasə və açar sözlər ayrıca müdafiə sənədində göstərilir. Sənəd növündə “Xülasə” seçin.],[Резюме и ключевые слова приводятся в отдельном документе для защиты. Выберите «Резюме» в типе документа.],[The abstract and keywords appear in the separate defense summary. Select Summary in Document type.])
-      })
-    }
     context if query(heading.where(outlined:true)).len()>0{
       heading(numbering:none,outlined:false,tr([MÜNDƏRİCAT],[СОДЕРЖАНИЕ],[TABLE OF CONTENTS]))
       {

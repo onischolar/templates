@@ -136,12 +136,7 @@
   set table(align:left+top,stroke:none,inset:(x:3pt,y:2.5pt))
   show table:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
-  show table:t=>{
-    let head=t.children.at(0,default:none)
-    if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.8pt),..head.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.8pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.5pt)})
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   let front=block(width:100%,{
     if p(g("doi")) or p(g("special_column")){full([#g("special_column")#if p(g("doi")){[　DOI: #g("doi")]}],font:zh-serif,size:10.5pt,below:5pt)}

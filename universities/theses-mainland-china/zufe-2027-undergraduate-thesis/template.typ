@@ -23,7 +23,7 @@
   set text(font:cw,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),justify:true,leading:10pt,spacing:10pt)
   plain({
-    if not blind{align(right,image("school-mark.png",width:50mm))}
+    if not blind{align(right,image("school-mark.png",alt:"浙江财经大学校徽及校名",width:50mm))}
     v(17mm)
     align(center,tx([本　科　生　毕　业　论　文（设计）],size:26pt,weight:"bold"))
     v(23mm)

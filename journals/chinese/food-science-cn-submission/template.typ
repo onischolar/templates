@@ -119,13 +119,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
   show figure.caption:c=>block(width:100%,sticky:c.position==top,align(center,c))
   set table(align:left+top,stroke:none,inset:(x:2.5pt,y:2.5pt))
-  show table:t=>{
-    let head=t.children.at(0,default:none)
-    if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:1.5pt),
-        ..head.children,table.hline(stroke:.75pt)),..t.children.slice(1),table.hline(stroke:1.5pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1.5pt,bottom:.75pt)})
   show table.cell:set text(font:zh-serif,size:7.5pt)
   show table.cell:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   set math.equation(numbering:"(1)",number-align:end)

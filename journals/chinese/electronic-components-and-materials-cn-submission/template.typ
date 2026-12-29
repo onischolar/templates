@@ -121,12 +121,7 @@
  set table(stroke:none,align:center,inset:(x:3pt,y:2.5pt))
  show table.cell:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
- show table:t=>{
-  let hd=t.children.at(0,default:none)
-  if hd!=none and hd.func()==table.header and not t.children.any(v=>v.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.42pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.42pt)})
  let field(label,arg,en:false,space:22.1pt)=if p(arg){
   set text(font:if en{latin-serif}else{font},size:9pt,top-edge:9pt,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:space,spacing:space,justify:true)

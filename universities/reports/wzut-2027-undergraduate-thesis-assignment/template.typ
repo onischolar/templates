@@ -21,7 +21,7 @@
   if not anon{
     set par(first-line-indent:no-indent,leading:3pt,spacing:3pt,justify:false)
     let cover(compact:false)={
-    mid(image("assets/cover-mark.png",width:415.3pt))
+    mid(image("assets/cover-mark.png",alt:"温州理工学院校徽及中英文校名",width:415.3pt))
     v(21pt)
     mid(bold([本科毕业设计（论文）],z:26pt))
     v(if compact{36pt}else{60pt})

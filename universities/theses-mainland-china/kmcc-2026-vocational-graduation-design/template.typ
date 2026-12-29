@@ -25,7 +25,7 @@
       [学科分类号：#m("classification")]
     }))))
     v(22mm)
-    align(center,image("wordmark.png",width:131.3mm))
+    align(center,image("wordmark.png",alt:"昆明城市学院校徽及中英文校名",width:131.3mm))
     label([专科毕业设计],size:24pt,font:kai)
     v(10mm)
     label(meta.title,size:22pt,font:hei)

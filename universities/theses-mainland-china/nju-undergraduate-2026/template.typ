@@ -31,7 +31,7 @@
     page(paper: "a4", margin: margins, header: none, footer: none)[
       #set par(first-line-indent: 0pt, justify: false, leading: 0.4em, spacing: 10pt)
       #align(center)[
-        #image("wordmark.png", width: 3.8cm)
+        #image("wordmark.png",alt:"南京大学校徽及校名", width: 3.8cm)
         #v(16pt)
         #text(font: zh-sans, size: 26pt, weight: "bold")[南京大学本科生毕业论文]
         #v(0.7fr)

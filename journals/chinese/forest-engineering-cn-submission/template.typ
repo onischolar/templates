@@ -129,12 +129,7 @@
   let en=if c.x==0 or c.y==0{cells.at(plain(x),default:none)}
   if p(en){[ #x#linebreak()#face(en,7.5pt,font:latin-serif) ]}else{c}
  }
- show table:t=>{
-  let hd=t.children.at(0,default:none)
-  if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.42pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.42pt)})
  let field(k,v,en:false)=if p(v){
   set par(first-line-indent:0pt,leading:4.4pt,spacing:4.4pt,justify:true)
   par([#face(k,9pt,font:if en{latin-serif}else{black},w:"bold")#face(v,9pt,font:if en{latin-serif}else{zh-kai})])

@@ -1,0 +1,250 @@
+{
+  "id": "clinical-microbiology-reviews-review-submission",
+  "name": {
+    "zh": "《临床微生物学评论》综述投稿稿",
+    "en": "Clinical Microbiology Reviews Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Clinical Microbiology Reviews 与 Microbiology and Molecular Biology Reviews 的综述稿及独立投稿文件。",
+    "en": "Review manuscripts and separate submission files for Clinical Microbiology Reviews and Microbiology and Molecular Biology Reviews."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-society-for-microbiology",
+  "reference": {
+    "label": "Clinical Microbiology Reviews Article Types and Formatting",
+    "url": "https://journals.asm.org/journal/CMR/article-types"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者姓名及邮寄地址。",
+        "en": "Full postal address for the corresponding author."
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通讯作者电子邮箱。",
+        "en": "Email address of the corresponding author."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“确认无”；否则填写声明。",
+        "en": "Select None only if all authors confirm it; otherwise use the competing-interests statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资金支持",
+        "en": "Funding support"
+      },
+      "description": {
+        "zh": "确认无资助时选“确认无”，否则填写资助声明。",
+        "en": "Select None only if no funding was received; otherwise fill the funding statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初稿含全文及图表；复审文字、图件、照片、投稿信、预投稿可独立导出。",
+        "en": "Initial includes all text and artwork. Revision text, figures, tables, bio photos, supplement and inquiry can be exported separately."
+      },
+      "default": "main",
+      "options": [
+        "complete",
+        "main",
+        "revision",
+        "title-page",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover-letter",
+        "inquiry",
+        "bio-photos"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "初审完整稿",
+          "en": "Initial complete manuscript"
+        },
+        "revision": {
+          "zh": "复审主稿",
+          "en": "Revised manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "inquiry": {
+          "zh": "预投稿文件",
+          "en": "Presubmission inquiry"
+        },
+        "bio-photos": {
+          "zh": "作者照片",
+          "en": "Author photographs"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题不超过54字符，含空格。",
+        "en": "Running title, up to 54 characters including spaces."
+      }
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名|现址；多组用分号分隔。",
+        "en": "Full author name | current address; semicolon separates rows."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "introduction",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "ethical-statement",
+    "ethical-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "inquiry-outline",
+    "inquiry-author-references",
+    "inquiry-other-references",
+    "author-photos",
+    "co-first-order",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "present_address"
+    ],
+    "privateSlots": [
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "author-contributions",
+      "data-availability",
+      "ethical-statement",
+      "ai-disclosure",
+      "cover-letter",
+      "author-biographies",
+      "author-photos",
+      "co-first-order",
+      "author-note"
+    ]
+  }
+}

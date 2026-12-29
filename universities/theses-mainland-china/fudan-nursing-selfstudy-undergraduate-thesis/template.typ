@@ -32,7 +32,7 @@
   let sheet=(paper:"a4",margin:(top:26mm,bottom:25.4mm,left:28mm,right:28mm),header:none,footer:none,numbering:none)
   let field(c,n:14pt)=paint(c,n:n,f:zh-sans,l:n+5pt)
   page(..sheet,margin:(top:13mm,bottom:25.4mm,left:29mm,right:28mm),{
-    v(13pt);align(center,image("school-emblem.jpg",width:89.85pt));v(47pt)
+    v(13pt);align(center,image("school-emblem.jpg",alt:"复旦大学校徽",width:89.85pt));v(47pt)
     ce([复旦大学终身教育学院自学考试本科],n:26pt,f:zh-sans,l:35pt)
     v(36pt);align(center,grid(columns:(auto,auto,auto,auto),column-gutter:57pt,
       ..([毕],[业],[论],[文]).map(c=>paint(c,n:60pt,f:zh-sans,l:67pt))))

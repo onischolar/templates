@@ -107,12 +107,8 @@
   set table(stroke:none,align:left+top,inset:(x:3pt,y:2.5pt))
   show table.cell:set text(font:cn,size:8.5pt)
   show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline or x.func()==table.vline){
-      table(columns:t.columns,align:t.align,inset:t.inset,stroke:none,table.header(table.hline(stroke:.75pt),..h.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.45pt)})
+  show table:it=>block(breakable:true,stroke:(bottom:.75pt),it)
   let bilingual-tail(tail,n,kind)={
     show block:x=>if x.body.func()!=align{[#kind#h(.3em)#n#h(.6em)#x.body]}
     tail

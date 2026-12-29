@@ -131,7 +131,7 @@
   section("nomenclature",[Nomenclature])
   oni-run-in-headings(slots.at("body",default:[]),levels:(3,4))
   if mode=="main" and has(s("appendix")){
-    notice([Appendices: Not included in this submission — export Document output → Appendices and supplementary material.])
+    notice([Appendices are supplied separately.])
   }
   if (named and has(s("acknowledgements"))) or has(s("ai-declaration")){
     heading(numbering:none)[Acknowledgment]
@@ -171,7 +171,7 @@
     }
     if has(s("supplementary")){pagebreak(weak:true);section("supplementary",[Supplementary Material])}
   }else{
-    if has(s("graphical-abstract")){notice([Graphical abstract: Not included in this submission — export Document output → Graphical abstract.])}
-    if has(s("supplementary")){notice([Supplementary material: Not included in this manuscript — export Document output → Appendices and supplementary material.])}
+    if has(s("graphical-abstract")){notice([The graphical abstract is supplied separately.])}
+    if has(s("supplementary")){notice([Supplementary material is supplied separately.])}
   }
 }

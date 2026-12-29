@@ -111,12 +111,7 @@
  show figure.caption.where(kind:table):set text(font:hei,size:9pt,top-edge:9pt,bottom-edge:0pt,weight:"bold")
  show figure.caption.where(position:top):c=>block(sticky:true,c)
  set table(stroke:none,inset:(x:3pt,y:2.7pt))
- show table:t=>{
-  let h=t.children.at(0,default:none)
-  if h!=none and h.func()==table.header and not t.children.any(k=>k.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.7pt),..h.children,table.hline(stroke:.4pt)),..t.children.slice(1),table.hline(stroke:.7pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.7pt,bottom:.4pt)})
  show table:set text(font:song,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show table:set par(first-line-indent:0pt,leading:3.9pt,spacing:3.9pt)
  {

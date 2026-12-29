@@ -117,15 +117,8 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
-  show table:t=>{
-    set text(size:9pt)
-    let hd=t.children.at(0,default:none)
-    if hd!=none and hd.func()==table.header and not t.children.any(c=>c.func()==table.hline){
-      table(columns:t.at("columns"),stroke:none,
-        table.header(table.hline(stroke:1pt),..hd.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.5pt)})
+  show table: set text(size:9pt)
   slots.body
   if has("appendix"){{
       let ap-content=slots.appendix

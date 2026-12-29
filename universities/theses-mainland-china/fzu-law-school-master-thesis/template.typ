@@ -28,13 +28,13 @@
       let side(t,v)=[#t #underline(v)]
       grid(columns:(1fr,150pt,1fr),column-gutter:4pt,
         text(size:10pt,[#side([分类号：],g("classification")) #side([收藏编号：],g("archive_no")) 学校代码：10386]),
-        if not blind{image("university.png",width:150pt)}else{align(center,text(school,font:head,size:22pt))},
+        if not blind{image("university.png",alt:"福州大学校徽及校名",width:150pt)}else{align(center,text(school,font:head,size:22pt))},
         text(size:10pt,[#side([学号：],val("student_id")) #side([编号：],val("thesis_no"))]))
       if academic{
-        if not blind{align(center,image("academic.png",width:385pt))}
+        if not blind{align(center,image("academic.png",alt:"学术型硕士研究生学位（毕业）论文",width:385pt))}
         else{align(center,text([学术型硕士研究生学位（毕业）论文],font:zh-kai,size:19pt))}
       }else{
-        if not blind{align(center,image("professional.png",width:402pt))}
+        if not blind{align(center,image("professional.png",alt:"法律硕士专业学位研究生学位（毕业）论文",width:402pt))}
         else{align(center,text([法律硕士专业学位研究生学位（毕业）论文],font:zh-kai,size:19pt))}
         if g("research_type")!=""{block(above:6pt,align(center,text([（#g("research_type")）],font:zh-kai,size:14pt)))}
       }

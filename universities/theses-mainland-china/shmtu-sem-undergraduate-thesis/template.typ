@@ -43,11 +43,11 @@
         let excess=calc.max(0pt,measure(details(),width:445pt).height - 290pt)
         flush(tx([学号：#m("student_id")],z:16pt))
         v(calc.max(20pt,64pt - excess*.55))
-        mid(image("cover-wordmark.png",width:252pt))
+        mid(image("cover-wordmark.png",alt:"上海海事大学校名",width:252pt))
         v(9pt)
         mid(tx([本科毕业论文（设计）],z:36pt,b:true))
         v(calc.max(18pt,54pt - excess*.45))
-        mid(image("cover-crest.png",width:105.72pt))
+        mid(image("cover-crest.png",alt:"上海海事大学校徽",width:105.72pt))
         v(1fr)
         details(gap:calc.max(8pt,14pt - calc.max(0pt,excess - 50pt)/7))
       }

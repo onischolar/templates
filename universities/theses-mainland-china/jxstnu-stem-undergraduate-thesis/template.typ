@@ -17,7 +17,7 @@
   set par(first-line-indent:(amount:2em,all:true),leading:11.4pt,spacing:11.4pt,justify:true)
   set page(paper:"a4",margin:20mm,header:none,footer:none)
   show raw.where(block:true): oni-raw-block
-  let signature(k)=if m(k)!=""{box(image("/"+m(k).trim("/",at:start)))}else{box(baseline:1pt,line(length:120pt,stroke:.5pt))}
+  let signature(k)=if m(k)!=""{box(image("/"+m(k).trim("/",at:start),alt:"毕业论文（设计）作者签名"))}else{box(baseline:1pt,line(length:120pt,stroke:.5pt))}
   let cover(inner:false) = page(margin:(left:43.3mm,right:31mm,top:0pt,bottom:0pt))[
     #set par(first-line-indent:0pt,justify:false,leading:0pt,spacing:0pt)
     #if inner [
@@ -30,7 +30,7 @@
       #v(133pt)
     ]else[
       #v(151.8pt)
-      #move(dx:-17.4pt,block(width:100%,mid(image("assets/cover-wordmark.png",width:140.2mm,height:26.6mm,fit:"stretch"))))
+      #move(dx:-17.4pt,block(width:100%,mid(image("assets/cover-wordmark.png",alt:"江西科技师范大学校徽及中英文校名",width:140.2mm,height:26.6mm,fit:"stretch"))))
       #v(87pt)
       #move(dx:-17.4pt,block(width:100%,mid(kai([本科生毕业论文（设计）],size:26pt,bold:true))))
       #v(134.5pt)

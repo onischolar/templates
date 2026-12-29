@@ -73,12 +73,7 @@
  show figure.caption:set par(first-line-indent:0pt,leading:4.1pt,spacing:4.1pt)
  set table(stroke:none,inset:(x:3pt,y:3pt))
  show table.cell:set par(first-line-indent:0pt,leading:4.1pt,spacing:4.1pt)
- show table:t=>{
-  let head=t.children.at(0,default:none)
-  if head!=none and head.func()==table.header and not t.children.any(x=>x.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.6pt),..head.children,table.hline(stroke:.4pt)),..t.children.slice(1),table.hline(stroke:.6pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.6pt,bottom:.4pt)})
  let f=if meta.is_blind{[]}else{
   (("[基金项目]",m("funding")),("[作者简介]",m("bio")),("",s("acknowledgements"))).filter(p=>ok(p.last())).map(p=>[#lab(p.first())#p.last()]).join(linebreak())
  }

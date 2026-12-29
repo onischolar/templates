@@ -1,0 +1,220 @@
+{
+  "id": "cancer-communications-original-article-submission",
+  "name": {
+    "zh": "《癌症通讯》原创研究投稿稿",
+    "en": "Cancer Communications Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Cancer Communications 原创研究投稿。",
+    "en": "Original research manuscripts for Cancer Communications."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cancer-communications-original-article-submission/citation.csl",
+  "reference": {
+    "label": "Cancer Communications Manuscript Submission Template and Author Guidelines",
+    "url": "https://spj.science.org/page/cancomm/for-authors/"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者姓名及邮寄地址。",
+        "en": "Full postal address for the corresponding author."
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通讯作者电子邮箱。",
+        "en": "Email address of the corresponding author."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿保正文、表与图题；另交图件、补材请选择对应文件。",
+        "en": "Main includes text, end tables and legends. Select figures or supplementary material to produce separate files."
+      },
+      "default": "main",
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "figures",
+        "legends",
+        "supplement",
+        "tables",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“确认无”；否则填写声明。",
+        "en": "Select None only if all authors confirm it; otherwise use the competing-interests statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资金支持",
+        "en": "Funding support"
+      },
+      "description": {
+        "zh": "确认无资助时选“确认无”，否则填写资助声明。",
+        "en": "Select None only if no funding was received; otherwise fill the funding statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "登记机构、网址及注册号。",
+        "en": "Trial registry, URL and registration number."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "abbreviations",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethical-statement",
+    "ethical-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "graphical-abstract",
+    "appendix",
+    "supplementary",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ethical-statement",
+      "ai-disclosure"
+    ]
+  }
+}

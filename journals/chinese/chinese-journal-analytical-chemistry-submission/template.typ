@@ -151,13 +151,7 @@
   set table(stroke:none,inset:(x:4pt,y:3pt))
   show table:set text(size:7.5pt)
   show table:set par(first-line-indent:0pt,leading:3.75pt,spacing:3.75pt,justify:false)
-  show table: t=>{
-    let first=t.children.first(default:none)
-    if first!=none and first.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.8pt),..first.children,table.hline(stroke:.45pt)),
-        ..t.children.slice(1),table.hline(stroke:.8pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.45pt)})
   show footnote.entry:set text(size:7.5pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3.75pt)
   let contact = authors.find(a=>a.at("corresponding",default:false))

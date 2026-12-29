@@ -77,7 +77,7 @@
       block[#(if g("study_mode")=="full" {[☒]}else{[□]})全日制　#(if g("study_mode")=="part" {[☒]}else{[□]})非全日制]
     }
     v(if professional and not doctor { 18pt } else { 34pt })
-    align(left, pad(left: 7pt, image("school-emblem.png", width: 76pt)))
+    align(left, pad(left: 7pt, image("school-emblem.png",alt:"天津工业大学校徽", width: 76pt)))
     v(34pt)
     block(text(font:cn,size:22pt,weight:"bold",meta.title))
     if g("title_en")!="" { block(text(font:latin-serif + zh-serif,size:18pt,weight:"bold",g("title_en"))) }

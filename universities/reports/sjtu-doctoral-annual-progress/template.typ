@@ -22,7 +22,7 @@
   if not blind{
     page(..base,header:none,footer:none,numbering:none,{
       set par(first-line-indent:0pt,justify:false)
-      align(center,image("university.png",width:283.2pt));v(11mm);ctr([博士研究生学位论文年度进展报告],n:26pt)
+      align(center,image("university.png",alt:"上海交通大学校徽及中英文校名",width:283.2pt));v(11mm);ctr([博士研究生学位论文年度进展报告],n:26pt)
       v(4pt);ctr([Annual Progress Report for SJTU Doctoral Student],n:15pt)
       v(12mm)
       align(center,grid(columns:(45mm,94mm),row-gutter:4pt,align:left+horizon,

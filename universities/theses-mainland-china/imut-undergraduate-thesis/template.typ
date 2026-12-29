@@ -83,14 +83,14 @@
       set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt, justify: false)
       v(24pt)
       grid(columns: (1fr,1fr),align: (left,left + horizon),
-        pad(left: if design {4pt} else {13pt}, image("school-emblem.png",width:81.6pt)),
+        pad(left: if design {4pt} else {13pt}, image("school-emblem.png",alt:"内蒙古工业大学校徽",width:81.6pt)),
         text(size:10.5pt,weight:"bold")[
           学校代码：10128
           #linebreak()
           学　　号：#if named {g("student_no")}
         ])
       v(if design { 50pt } else { 35pt })
-      image("school-name.png",width:226pt)
+      image("school-name.png",alt:"内蒙古工业大学校名",width:226pt)
       v(26pt)
       block(text(font:sans,size:40pt,weight:"bold")[本科#kind])
       v(96pt)

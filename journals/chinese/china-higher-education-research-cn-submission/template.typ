@@ -66,13 +66,7 @@
   set table(stroke:none,inset:(x:2.5pt,y:2.8pt),align:center)
   show table:set text(size:9.5pt)
   show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(c=>c.func()==table.hline){
-      table(columns:t.columns,table.header(table.hline(stroke:1pt),..h.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.5pt)})
   set math.equation(numbering:"（1）",number-align:right)
   slots.body
   let render-appendix(doc) = {

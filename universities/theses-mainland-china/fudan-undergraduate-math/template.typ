@@ -29,7 +29,7 @@
       #align(right)[学校代码：10246]
       #v(0.5fr)
       #align(center)[
-        #image("wordmark.pdf", width: 46%)
+        #image("wordmark.svg",alt:"复旦大学校名", width: 46%)
         #v(10pt)
         #text(font: zh-sans, size: 22pt, weight: "bold")[本科毕业论文]
         #v(0.8fr)

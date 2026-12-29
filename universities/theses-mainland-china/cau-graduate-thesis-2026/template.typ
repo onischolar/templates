@@ -32,7 +32,7 @@
         [分类号：#g("classification")],align(right,[单位代码：10019]),
         [密　级：#g("security")],align(right,[学　　号：#private("student_id")]))
       v(38pt,weak:true)
-      align(center,image("cau-wordmark.jpg",width:92mm))
+      align(center,image("cau-wordmark.jpg",alt:"中国农业大学校名",width:92mm))
       v(14pt)
       ctitle([#level#[]学位论文],size:22pt,font:zh-serif)
       v(14pt)

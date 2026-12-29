@@ -25,7 +25,7 @@
     stroke:(bottom:.56pt),if x==""{[#h(1em)]}else{x}))
   page(..props,margin:(left:72pt,right:72pt,top:72pt,bottom:65pt),{
     let wide=(meta.title,get("college"),get("major"),author.join("、"),priv("student_id"),priv("student_class"),priv("phone"),priv("email"),priv("site"),priv("organization"),priv("advisor"),priv("external_advisor")).any(x=>x!=none and str(x).len()>18)
-    place(top+left,image("midterm-emblem.png",width:85.35pt))
+    place(top+left,image("midterm-emblem.png",alt:"上海电力大学校徽",width:85.35pt))
     v(if wide{30pt}else{41pt})
     align(center,pad(right:33pt,text(font:sans,size:42pt,weight:"bold")[上海电力大学]))
     v(if wide{38pt}else{49pt})

@@ -49,12 +49,7 @@
  set table(align:left,stroke:none,inset:(x:3pt,y:3.6pt))
  show table.cell:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:7.6pt,spacing:7.6pt)
- show table:t=>{
-  let h=t.children.at(0,default:none)
-  if h!=none and h.func()==table.header and not t.children.any(r=>r.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.75pt),..h.children,table.hline(stroke:.4pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.4pt)})
  show math.equation:set math.equation(numbering:"（1）")
  let authors-for=(:)
  let no-unit=()

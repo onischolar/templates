@@ -1,0 +1,248 @@
+{
+  "id": "endocrine-reviews-review-article-submission",
+  "name": {
+    "zh": "《内分泌评论》综述投稿稿",
+    "en": "Endocrine Reviews Review Article Submission"
+  },
+  "description": {
+    "zh": "适用于Endocrine Reviews Review Article投稿。",
+    "en": "Endocrine Reviews Review Article."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/endocrine-reviews-review-article-submission/citation.csl",
+  "reference": {
+    "label": "Endocrine Author Guidelines",
+    "url": "https://academic.oup.com/EDRV/pages/Author_Guidelines"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者姓名及邮寄地址。",
+        "en": "Full postal address for the corresponding author."
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通讯作者电子邮箱。",
+        "en": "Email address of the corresponding author."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“确认无”；否则填写声明。",
+        "en": "Select None only if all authors confirm it; otherwise use the competing-interests statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资金支持",
+        "en": "Funding support"
+      },
+      "description": {
+        "zh": "确认无资助时选“确认无”，否则填写资助声明。",
+        "en": "Select None only if no funding was received; otherwise fill the funding statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "reprint_address": {
+      "type": "string",
+      "label": {
+        "zh": "重印联系",
+        "en": "Reprint address"
+      },
+      "description": {
+        "zh": "重印联系人的姓名及地址。",
+        "en": "Name and address for reprint requests."
+      }
+    },
+    "co_first_authors": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first authors"
+      },
+      "description": {
+        "zh": "共同第一作者全名，以分号分隔。",
+        "en": "Full names of co-first authors, separated by semicolons."
+      }
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      },
+      "description": {
+        "zh": "预计综述完成日期，填入实际日期。",
+        "en": "Expected completion date of the planned review."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初审含文末图表，复审图表另交；可导出独立计划或补材。",
+        "en": "Initial: end figures and tables. Revision: separate files. Article plan and repository material can be exported separately."
+      },
+      "default": "main",
+      "options": [
+        "complete",
+        "main",
+        "revision",
+        "title-page",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover-letter",
+        "article-plan"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "初审稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "复审主稿",
+          "en": "Revised manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "article-plan": {
+          "zh": "综述计划",
+          "en": "Article plan"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "essential-points",
+    "body",
+    "introduction",
+    "search-strategy",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "disclosure-summary",
+    "disclosure-summary-blind",
+    "acknowledgements",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "plan-outline",
+    "plan-narrative",
+    "plan-top-articles",
+    "plan-cv"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "reprint_address",
+      "co_first_authors"
+    ],
+    "privateSlots": [
+      "funding",
+      "competing-interests",
+      "disclosure-summary",
+      "acknowledgements",
+      "ai-disclosure",
+      "cover-letter",
+      "plan-cv"
+    ]
+  }
+}

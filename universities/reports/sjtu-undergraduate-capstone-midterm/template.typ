@@ -21,13 +21,13 @@
   page(..base,header:none,context {
     set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
     let cover-body(reduction:0pt)={
-    align(center,image("school-name.png",width:420pt))
+    align(center,image("school-name.png",alt:"上海交通大学校名",width:420pt))
     v(1pt)
     align(center,text(font:latin-serif,size:19pt)[SHANGHAI JIAO TONG UNIVERSITY])
     v(calc.max(10pt,47pt - reduction*.36))
     align(center,text(size:22pt)[本科生毕业设计（论文）中期检查报告])
     v(calc.max(10pt,39pt - reduction*.30))
-    align(center,image("school-seal.png",width:164pt))
+    align(center,image("school-seal.png",alt:"上海交通大学校徽",width:164pt))
     v(calc.max(10pt,44pt - reduction*.34))
     grid(columns:(85pt,1fr),align:left+horizon,text(size:16pt)[论文题目：],field(text(size:16pt,meta.title)))
     v(8pt)
@@ -57,7 +57,7 @@
       [《上海交通大学本科生毕业设计（论文）中期检查报告》将作为答辩资格审查的主要材料之一。],
       [本表格不够可自行扩页。])
   })
-  let badge=image("running-wordmark.png",width:126pt)
+  let badge=image("running-wordmark.png",alt:"上海交通大学校徽及中英文校名",width:126pt)
   let header=block(width:100%,stroke:(bottom:.55pt),inset:(bottom:2pt),
     grid(columns:(126pt,1fr),align:bottom,
       badge,align(center,text(size:9pt)[毕业设计（论文）中期检查报告])))

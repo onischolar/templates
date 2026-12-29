@@ -69,7 +69,7 @@
       align(center,{
         set par(first-line-indent:0pt,justify:false)
         v(220pt)
-        image("school-name.png",width:193pt)
+        image("school-name.png",alt:"河北师范大学校名",width:193pt)
         v(25pt)
         text(font:cn,size:22pt)[本科生毕业论文（设计）册]
         v(1fr)
@@ -89,7 +89,7 @@
     align(center,{
       set par(first-line-indent:0pt,justify:false)
       v(31pt)
-      image("school-name.png",width:193pt)
+      image("school-name.png",alt:"河北师范大学校名",width:193pt)
       v(36pt)
       text(font:cn,size:24pt,weight:"bold")[本科生毕业论文设计]
       v(60pt)

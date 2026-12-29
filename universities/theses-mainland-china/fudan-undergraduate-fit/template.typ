@@ -28,11 +28,11 @@
     page(paper: "a4", margin: margins, header: none, footer: none)[
       #set par(first-line-indent: 0pt, justify: false, leading: 0.4em, spacing: 8pt)
       #align(center)[
-        #image("wordmark.png", width: 7cm)
+        #image("wordmark.png",alt:"复旦大学校名", width: 7cm)
         #v(0.4fr)
         #text(font: zh-sans, size: 35pt, weight: "bold", cover-title)
         #v(12pt)
-        #image("seal.png", width: 3.7cm)
+        #image("seal.png",alt:"复旦大学校徽", width: 3.7cm)
         #v(1fr)
         #text(font: zh-sans, size: 18pt, weight: "bold", meta.title)
         #v(0.9fr)

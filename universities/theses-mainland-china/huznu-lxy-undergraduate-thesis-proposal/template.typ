@@ -21,7 +21,7 @@
   page(..paper,{
     set par(leading:4pt,spacing:4pt,first-line-indent:0pt,justify:false)
     v(43.85pt)
-    align(center,image("wordmark.png",width:356.35pt))
+    align(center,image("wordmark.png",alt:"湖州师范大学校徽及校名",width:356.35pt))
     v(95pt)
     center-label(title,30pt)
     let mark(c)=text(font:black,size:16pt,weight:"bold",c)

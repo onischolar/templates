@@ -25,13 +25,13 @@
   page(paper:"a4",margin:(x:0pt,y:0pt),header:none,footer:none,{
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
     let x=if pro {79.45pt}else{85.1pt}
-    place(top+left,dx:x,dy:72.1pt,image("seal.jpg",width:79.5pt))
+    place(top+left,dx:x,dy:72.1pt,image("seal.jpg",alt:"上海海事大学校徽",width:79.5pt))
     place(top+left,dx:if pro {333pt}else{339pt},dy:88.2pt,stack(spacing:6pt,
       pt(14pt,[学校代码：10254],f:zh-kai),
       pt(14pt,[　学　号：#priv("student_id")],f:zh-kai),
       pt(14pt,[　密　级：#g("security")],f:zh-kai),
     ))
-    place(top+center,dy:225pt,image("wordmark.jpg",width:304.45pt))
+    place(top+center,dy:225pt,image("wordmark.jpg",alt:"上海海事大学校名",width:304.45pt))
     place(top+center,dy:287pt,center-row(22pt,[SHANGHAI MARITIME UNIVERSITY],f:latin-serif))
     place(top+center,dy:326pt,center-row(26pt,text(tracking:3pt,[硕士学位论文]),f:black,w:"bold"))
     place(top+center,dy:360pt,center-row(18pt,[MASTER’S THESIS],f:latin-serif))

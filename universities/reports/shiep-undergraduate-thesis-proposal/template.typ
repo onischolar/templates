@@ -24,7 +24,7 @@
     stroke:(bottom:.6pt),if x==""{[#h(1em)]}else{x}))
   page(..props,margin:(left:72pt,right:72pt,top:72pt,bottom:65pt),{
     let cover(compact:false)={
-    place(top+left,image("proposal-emblem.png",width:83.1pt))
+    place(top+left,image("proposal-emblem.png",alt:"上海电力大学校徽",width:83.1pt))
     v(41pt)
     align(center,pad(right:33pt,text(font:sans,size:42pt,weight:"bold")[上海电力大学]))
     v(if compact{28pt}else{49pt})

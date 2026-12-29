@@ -52,12 +52,7 @@
  set table(stroke:none,align:center,inset:(x:3.5pt,y:3pt))
  show table.cell:set text(size:8.8pt,top-edge:8.8pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
- show table:t=>{
-  let h=t.children.at(0,default:none)
-  if h!=none and h.func()==table.header and not t.children.any(d=>d.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.7pt),..h.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.7pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.7pt,bottom:.45pt)})
  v(54pt)
  center-line(meta.title,face:font,size:22.5pt,weight:"bold",below:28pt)
  if a.len()>0{center-line(a.map(v=>v.name).join("　"),face:zh-kai,size:13.68pt,below:18pt)}

@@ -22,14 +22,18 @@
         "en": "Export file",
         "zh": "导出文件"
       },
-      "description": "Choose a complete review PDF, submission text with separate source images, separate supplement, or graphical abstract.",
+      "description": {
+        "zh": "完整核对稿含正文图表；投稿正文、补材、图形摘要、投稿信可分别导出。",
+        "en": "Complete review PDF contains figures and tables. Separate outputs: submission text, supplement, graphical abstract, cover letter."
+      },
       "default": "review-copy",
       "setup": true,
       "options": [
         "review-copy",
         "submission",
         "supplement",
-        "graphical-abstract"
+        "graphical-abstract",
+        "cover-letter"
       ],
       "optionLabels": {
         "review-copy": {
@@ -47,6 +51,10 @@
         "graphical-abstract": {
           "en": "Separate graphical abstract",
           "zh": "独立图形摘要"
+        },
+        "cover-letter": {
+          "en": "Separate cover letter",
+          "zh": "独立投稿信"
         }
       }
     },
@@ -81,6 +89,32 @@
         "zh": "正文词数"
       },
       "description": "Enter the total manuscript word count."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "description": {
+        "en": "Choose No interests only if all authors confirm it. A filled Disclosure statement takes precedence.",
+        "zh": "所有作者确认无利益冲突时才选择无。已有声明优先。"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not specified",
+          "zh": "未指定"
+        },
+        "none": {
+          "en": "No interests",
+          "zh": "无利益冲突"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -94,6 +128,7 @@
     "body",
     "discussion",
     "conclusions",
+    "geolocation",
     "acknowledgements",
     "competing-interests",
     "competing-interests-blind",
@@ -113,7 +148,8 @@
     "appendix",
     "supporting-information",
     "graphical-summary",
-    "graphical-abstract"
+    "graphical-abstract",
+    "cover-letter"
   ],
   "review": {
     "privateFields": [
@@ -129,7 +165,8 @@
       "competing-interests",
       "consent-publication",
       "data-availability",
-      "ethics"
+      "ethics",
+      "cover-letter"
     ]
   },
   "requires": "0.18.4",

@@ -20,7 +20,7 @@
   if not blind{
     page(margin:(..p,top:103.2pt,bottom:105pt))[
       #set par(first-line-indent:0pt,justify:false,spacing:0pt,leading:3pt)
-      #mid(image("nwnu-wordmark.svg",width:82.55mm))
+      #mid(image("nwnu-wordmark.svg",alt:"西北师范大学校名",width:82.55mm))
       #v(47.5pt)
       #mid(t([高等学历继续教育本科毕业论文（设计）],f:zh-sans,z:22pt))
       #v(1fr)

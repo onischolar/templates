@@ -21,7 +21,7 @@
   page(..paper,{
     set text(font:zh-sans,size:18pt,top-edge:1em,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:6pt,spacing:0pt,justify:false)
-    exact(198.2pt,72pt,198.9pt,image("wordmark.png",width:198.9pt))
+    exact(198.2pt,72pt,198.9pt,image("wordmark.png",alt:"东南大学校徽及校名",width:198.9pt))
     exact(81pt,153pt,432pt,align(center,text(tracking:.65pt,cap([本科毕业设计（论文）开题报告],size:26pt,weight:"bold"))))
     exact(103.1pt,274pt,111pt,[毕业设计])
     exact(85.2pt,321.2pt,125pt,[（论文）题目])

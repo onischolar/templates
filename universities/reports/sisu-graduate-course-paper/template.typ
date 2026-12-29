@@ -21,7 +21,7 @@
       #set par(first-line-indent:0pt,justify:false,leading:7pt,spacing:7pt)
       #align(right,tx([硕士研究生课程论文],z:15pt,b:true))
       #v(96pt)
-      #align(left,image("school-wordmark.png",width:394.5pt))
+      #align(left,image("school-wordmark.png",alt:"四川外国语大学校徽及校名",width:394.5pt))
       #v(1fr)
       #mid(tx(m("title"),z:25pt,f:zh-kai,b:true))
       #if has(m("subtitle")){v(12pt);mid(tx(m("subtitle"),z:16pt,f:zh-kai,b:true))}

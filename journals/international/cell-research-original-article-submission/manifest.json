@@ -1,0 +1,204 @@
+{
+  "id": "cell-research-original-article-submission",
+  "name": {
+    "zh": "《Cell Research》研究论文投稿稿",
+    "en": "Cell Research Article Manuscript"
+  },
+  "description": {
+    "zh": "适用于《Cell Research》研究论文（Article）投稿稿，含独立标题页、原图和补充材料导出。",
+    "en": "Original research manuscripts for Cell Research, with separate title page, figures and supplementary material."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "nature",
+  "reference": {
+    "label": "Cell Research — Guide to Authors (2026)",
+    "url": "https://www.nature.com/documents/cr-gta.pdf"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文、图题及表；原图、附录及补充材料选独立导出。完整含全部。",
+        "en": "Main includes text, captions and tables; export figures and supplements separately. Complete includes all."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "cover-letter",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        }
+      },
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "简短题名，不超过60个字符。",
+        "en": "Concise running title, at most 60 characters."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通讯作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话，含国家区号。",
+        "en": "Corresponding author phone, including country code."
+      }
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通讯作者传真号码。",
+        "en": "Corresponding author fax number."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "作者确认无利益冲突时选择“确认无”，否则填写声明栏目。",
+        "en": "Select None only if all authors confirm no competing interests; otherwise fill the statement."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿保留连续行号，关闭可核对无行号版。",
+        "en": "Keep continuous line numbers for submission; turn off for a reading copy."
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "cover-letter",
+    "correspondence",
+    "equal-contribution",
+    "abstract",
+    "introduction",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "methods",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "correspondence",
+      "equal-contribution",
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability"
+    ]
+  },
+  "class": "article"
+}

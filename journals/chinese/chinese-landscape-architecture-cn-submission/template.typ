@@ -85,12 +85,7 @@
  set table(stroke:none,align:center,inset:(x:3pt,y:2.5pt))
  show table.cell:set text(size:7pt,top-edge:7pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
- show table:t=>{
-  let th=t.children.at(0,default:none)
-  if th!=none and th.func()==table.header and not t.children.any(z=>z.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.68pt),..th.children,table.hline(stroke:.38pt)),..t.children.slice(1),table.hline(stroke:.68pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.68pt,bottom:.38pt)})
  set math.equation(numbering:"(1)")
  let lead(x,z,font,above:0pt,below:0pt)=block(width:100%,above:above,below:below,sticky:true,{
   set par(first-line-indent:0pt,leading:if z==16pt{13.4pt}else{1.65pt},spacing:if z==16pt{13.4pt}else{1.65pt})

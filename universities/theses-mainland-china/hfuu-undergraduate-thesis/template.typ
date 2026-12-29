@@ -22,10 +22,10 @@
   page(..paper,header:none,footer:none,{
     set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
     align(right,text([学校代码：#meta.at("school_code",default:"11059")],size:12pt))
-    v(3mm);align(center,image("printed-wordmark.png",width:103mm));v(6mm)
+    v(3mm);align(center,image("printed-wordmark.png",alt:"合肥大学中英文校名",width:103mm));v(6mm)
     ctitle([毕业设计（论文）],size:37pt);v(8pt)
     ctitle([BACHELOR DISSERTATION],size:24pt,font:latin-serif);v(1mm)
-    align(center,image("printed-crest.png",width:46mm));v(12mm)
+    align(center,image("printed-crest.png",alt:"合肥大学校徽",width:46mm));v(12mm)
     align(center,block(width:137mm,grid(columns:(31mm,1fr),column-gutter:2mm,row-gutter:9pt,align:left+bottom,
       text([课题名称],font:kf,size:16pt),field(meta.title),text([专　　业],font:kf,size:16pt),field(g("major")),
       text([姓　　名],font:kf,size:16pt),field(names.join("、")),text([学　　号],font:kf,size:16pt),field(safe("student_id")),

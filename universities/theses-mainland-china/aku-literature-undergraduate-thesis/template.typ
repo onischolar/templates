@@ -30,7 +30,7 @@
       place(top+left,dx:0pt,dy:0pt,[#text(font:zh-sans,size:14pt,weight:"bold")[学号：]#text(font:zh-serif,size:12pt,field("student_id"))])
     }
     v(113pt)
-    align(center,grid(columns:(90pt,153pt),align:center+horizon,image("crest.png",width:90pt),image("wordmark.png",width:153pt)))
+    align(center,grid(columns:(90pt,153pt),align:center+horizon,image("crest.png",alt:"安康学院校徽",width:90pt),image("wordmark.png",alt:"安康学院校名",width:153pt)))
     v(37pt);align(center,text([#get("cohort") 届本科毕业论文（设计）],size:27pt,weight:"bold"))
     v(58pt)
     align(center,text([题目：#meta.title],size:16pt,weight:"bold"))
@@ -43,7 +43,7 @@
   let foot=context align(center,text(size:10.5pt,counter(page).display("1")))
   if not blind{
     counter(page).update(1)
-    page(..sheet,footer:foot,align(center,image("declaration.png",width:427pt)))
+    page(..sheet,footer:foot,align(center,image("declaration.png",alt:"本科毕业论文（设计）。本人声明所呈交的本科毕业论文（设计）是我个人在指导教师的指导下独立进行研究工作取得的研究结果。尽我所知，除文中已经注明引用的内容和致谢的地方外，本论文（设计）不包含其他个人或集体已经发表或撰写过的研究成果，也不包含本人或他人已申请学位或其他用途使用过的成果。对本论文（设计）的研究做出重要贡献的个人和集体，均已在文中作了明确说明并表示谢意。如违反此声明，一切后果与法律责任均由本人承担。学生签名、日期。\n本科毕业论文（设计）。本人在指导教师的指导下所完成的本科毕业论文（设计）及相关成果，知识产权归属安康学院。本人同意安康学院保存或向国家有关部门或机构送交论文的纸质版和电子版，允许论文（设计）被查阅和借阅。本人保证，在毕业离开安康学院后，发表或者使用本毕业论文（设计）及其相关的工作成果时，将以安康学院为第一署名单位，否则，愿意按《中华人民共和国著作权法》等有关规定接受处理并承担法律责任。学生签名、日期；指导教师签名、日期。",width:427pt)))
   }
   page(..sheet,footer:foot,{
     v(10pt)

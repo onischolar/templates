@@ -30,7 +30,7 @@
       if en{[CLC Index:]}else{[中图分类法：]},p("clc")))
     #v(25pt)
     #align(center)[
-      #if en {image("seal.png",width:28mm)} else {image("wordmark.png",width:62mm)}
+      #if en {image("seal.png",alt:"东华大学校徽",width:28mm)} else {image("wordmark.png",alt:"东华大学校名",width:62mm)}
       #v(17pt)
       #if en{text(font:latin-serif,size:18pt,edeg)}else{text(font:zh-serif,size:22pt,cdeg+deg+"学位论文")}
       #v(24pt)

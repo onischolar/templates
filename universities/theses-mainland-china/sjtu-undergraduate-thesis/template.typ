@@ -24,7 +24,7 @@
   set par(leading:11.4pt,spacing:11.4pt,first-line-indent:(amount:21pt,all:true),justify:true)
   page(..sheet,margin:(left:30mm,right:30mm,top:25.4mm,bottom:26mm),header:none,footer:none,{
     set par(first-line-indent:0pt,leading:7pt,spacing:7pt,justify:false)
-    align(center,image(seal,width:89pt))
+    align(center,image(seal,alt:"上海交通大学校徽",width:89pt))
     v(34pt)
     align(center,text(font:zh-sans,size:18pt,titlebar))
     v(88pt)

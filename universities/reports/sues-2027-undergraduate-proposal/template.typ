@@ -27,7 +27,7 @@
   if not meta.is_blind {
     page(paper:"a4",margin:(x:25.4mm,top:20mm,bottom:15mm),header:none,footer:none,numbering:none,{
       set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
-      pad(left:27.3pt,image("wordmark.png",width:156pt))
+      pad(left:27.3pt,image("wordmark.png",alt:"上海工程技术大学校名",width:156pt))
       v(144pt)
       align(center,text([本科生毕业设计（论文）开题报告],font:zh-sans,size:26pt))
       v(199pt)

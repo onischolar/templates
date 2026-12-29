@@ -60,7 +60,7 @@
         ]
       } else {
         align(center)[
-          #image("wordmark.png", width: 8.4cm)
+          #image("wordmark.png",alt:"北京大学校徽及校名", width: 8.4cm)
           #v(20pt)
           #text(font: zh-sans, size: 36pt)[#degree#[]研究生学位论文]
           #v(32pt)

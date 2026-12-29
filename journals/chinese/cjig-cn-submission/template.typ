@@ -145,13 +145,7 @@
   set table(stroke:none,inset:(x:3pt,y:3pt))
   show table:set text(size:7.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
-  show table:t=>{
-    let head=t.children.first(default:none)
-    if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.8pt),..head.children,table.hline(stroke:.45pt)),
-        ..t.children.slice(1),table.hline(stroke:.8pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.45pt)})
   show footnote.entry:set text(size:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt)
   show link:l=>{show regex("\\S{30,}"): x=>x.text.clusters().chunks(8).map(c=>c.join()).join(sym.zws);l}

@@ -4,7 +4,14 @@
   // Preserve the original manuscript heading label on the real semantic heading.
   let labeled(h, target:none) = if target==none {h} else {[#h#target]}
 
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(continued:(page,last)=>context {
+    if page>0{
+      let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+      if f!=none and f.numbering!=none{
+        block(width:100%,inset:(bottom:6pt),align(center,text(font:latin-serif+zh-serif,size:10.5pt,weight:"regular")[表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）]))
+      }
+    }
+  })
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let p(k)=if b{""}else{g(k)}
@@ -205,24 +212,10 @@
   show figure.where(kind:table):set figure(supplement:[表],gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(above:6pt,below:6pt)
-  set table(stroke:none,align:center+horizon,inset:(x:4pt,y:3pt))
+  set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.6pt)},align:center+horizon,inset:(x:4pt,y:3pt))
   show table:set text(font:face,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
-  show figure.where(kind:table):fg=>{
-    show table:it=>{
-      let headr=it.children.at(0,default:none)
-      if headr==none or headr.func()!=table.header or it.children.any(x=>x.func()==table.hline){it}
-      else{
-        let nextrow=table.cell(colspan:headr.children.len(),inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
-          block(above:0pt,below:0pt,inset:(bottom:6pt),c([表#numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))（续）],n:10.5pt))
-        })
-        table(columns:it.columns,align:it.align,inset:it.inset,
-          table.header(nextrow,table.hline(stroke:1pt),..headr.children,table.hline(stroke:.6pt)),
-          ..it.children.slice(1),table.hline(stroke:1pt))
-      }
-    }
-    fg
-  }
+
   let bychapter=g("chapter_figures")==true
   let render(xs,k,app:false)={
     if app or bychapter{

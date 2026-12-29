@@ -29,7 +29,7 @@
     align(center,{
       set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:6pt)
       v(5mm)
-      align(left,image("official-emblem.png",width:29mm))
+      align(left,image("official-emblem.png",alt:"北京科技大学校徽",width:29mm))
       v(16mm)
       block(text(font:cn,size:24pt)[北　京　科　技　大　学])
       v(20mm)

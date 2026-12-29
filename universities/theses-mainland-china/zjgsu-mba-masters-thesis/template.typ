@@ -69,7 +69,7 @@
       v(15.7pt)
       blockline(boxes())
       v(11.2pt)
-      blockline(pad(left:7.5pt,grid(columns:(66.55pt,333.6pt),gutter:.15pt,align:left+bottom,image("cn-crest.png",width:66.55pt),image("cn-wordmark.png",width:333.6pt))))
+      blockline(pad(left:7.5pt,grid(columns:(66.55pt,333.6pt),gutter:.15pt,align:left+bottom,image("cn-crest.png",alt:"浙江工商大学校徽",width:66.55pt),image("cn-wordmark.png",alt:"浙江工商大学校名",width:333.6pt))))
       v(36pt)
       centerline(tx([工商管理硕士（MBA）],z:42pt,f:black,b:true))
       v(12.5pt)
@@ -104,7 +104,7 @@
         block(width:100%,above:0pt,below:37pt,pad(left:41.5pt,grid(columns:(93.5pt,236pt),tx(l,z:15pt,f:latin-serif,b:true),field)))
       }
       v(calc.max(14pt,93.9pt - over-title - over-fields))
-      blockline(pad(left:134.75pt,image("en-crest.png",width:130pt)))
+      blockline(pad(left:134.75pt,image("en-crest.png",alt:"浙江工商大学校徽",width:130pt)))
       v(18.2pt)
       for l in (m("date_en"),[School of Business Administration (MBA School )],[Zhejiang Gongshang University],[Hangzhou, 310018, P. R. China]) {
         block(width:100%,above:0pt,below:10.8pt,align(center,plain(tx(l,z:15pt,f:latin-serif,b:true))))

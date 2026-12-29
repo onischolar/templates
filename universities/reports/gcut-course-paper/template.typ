@@ -25,7 +25,7 @@
   set par(first-line-indent:0pt,leading:10pt,spacing:10pt)
   page(..sheet,{
     set par(justify:false)
-    align(center,image("official-wordmark.png",width:469.1pt))
+    align(center,image("official-wordmark.png",alt:"广州城市理工学院校徽及中英文校名",width:469.1pt))
     v(132pt);align(center,text([《#get("course")》],size:26pt))
     v(61pt);align(center,text([课程论文],size:42pt))
     v(26pt)

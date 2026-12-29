@@ -22,7 +22,7 @@
     set text(font:cn,size:16pt,top-edge:16pt,bottom-edge:0pt)
     v(53pt);centered([石河子大学],26pt,f:zh-serif);v(15pt)
     centered(text(tracking:2.5pt,[本科毕业论文（设计）]),25pt)
-    v(9pt);align(center,image("badge.jpg",width:61pt))
+    v(9pt);align(center,image("badge.jpg",alt:"石河子大学校徽",width:61pt))
     v(8pt);centered(meta.title,22pt)
     if g("subtitle")!=""{v(4pt);centered(g("subtitle"),22pt)}
     v(.79fr)

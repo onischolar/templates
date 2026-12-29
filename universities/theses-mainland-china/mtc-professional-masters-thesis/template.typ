@@ -34,7 +34,7 @@
   page(..sheet,{
     set par(first-line-indent:0pt)
     v(23pt)
-    align(center,image(if blind{"official-mark-blind.png"}else{"official-mark.png"},width:343.5pt))
+    align(center,image(if blind{"official-mark-blind.png"}else{"official-mark.png"},alt:"绵阳师范学院校徽及中英文校名",width:343.5pt))
     v(33pt);align(center,text([专业硕士学位论文],size:31.8pt,font:zh-sans))
     v(35pt);align(center,text(meta.title,size:22pt,font:zh-sans))
     v(if blind{83pt}else{42pt})
@@ -78,8 +78,8 @@
       v(48pt);align(center,[by  #text(if field("author_en")==""{names.join(", ")}else{field("author_en")},size:18pt,weight:"bold")])
       v(29pt);align(center,[Supervisor: #field("mentor_en")  #field("date_en")])
     })
-    page(..sheet,align(center,image("declaration-1.png",width:454pt)))
-    page(..sheet,align(center,image("declaration-2.png",width:454pt)))
+    page(..sheet,align(center,image("declaration-1.png",alt:"论文独创性声明。本人郑重声明：所呈交的学位论文是我个人在导师指导下进行研究工作所取得的成果。尽我所知，除了文中特别加以标注和致谢的地方外，学位论文中不包含其他个人或集体已经发表或撰写过的研究成果，也不包含为获得绵阳师范学院或其它教育机构的学位或证书所使用过的材料。与我一同工作的同志对本研究所做的任何贡献均已在论文中作了明确的说明并表示了谢意。研究生签名、日期。\n关于论文使用授权的声明。本人在导师及校外指导教师的共同指导下完成的本硕士学位论文，知识产权归本人、绵阳师范学院和校外实践基地共有。本人完全了解绵阳师范学院有关收集、保存、使用学位论文的规定，同意学校保存或向国家有关部门或机构送交论文的纸质版和电子版，允许论文被查阅和借阅。本人授权绵阳师范学院可以将本学位论文的全部或部分内容编入有关数据库进行检索，可以采用任何复制手段保存和汇编本学位论文。本人离校后发表本学位论文中的成果时，第一署名单位应为绵阳师范学院，也可根据专业实践协议署校外指导教师所在单位为第一署名单位。",width:454pt)))
+    page(..sheet,align(center,image("declaration-2.png",alt:"可选：本论文延迟若干年后公开，到期后适用本授权。（限制级及涉密学位论文请在方框内划“√”，并填写延迟公开时限。不勾选此项，默认为公开。）论文作者签名、日期；指导教师签名、日期；校外导师签名、日期。",width:454pt)))
   }
   let folio(fmt)=context{
     let p=counter(page).get().first()

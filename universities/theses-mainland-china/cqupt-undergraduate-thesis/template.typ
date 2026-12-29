@@ -21,9 +21,9 @@
       set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
       set text(size:14pt,weight:"bold")
       align(right,block(width:56mm,grid(columns:(23mm,1fr),row-gutter:5pt,[编　号：],line(g("document_no")),[审定成绩：],line(g("grade")))))
-      v(5mm);align(center,image("logo1.jpg",width:108mm))
+      v(5mm);align(center,image("logo1.jpg",alt:"重庆邮电大学校名",width:108mm))
       v(2mm);fmt([本科毕业设计（论文）],n:26pt,f:cn)
-      v(3mm);align(center,image("logo2.jpg",width:35mm));v(4mm)
+      v(3mm);align(center,image("logo2.jpg",alt:"重庆邮电大学校徽",width:35mm));v(4mm)
       let rows=(([中文题目],meta.title),([英文题目],g("title_en")),([学院名称],g("school")),([学生姓名],names.join("、")),
         ([专　业],g("major")),([班　级],g("student_class")),([学　号],g("student_id")),([指导教师],g("advisor")),([答辩组负责人],g("defense_lead")))
       align(center,block(width:139mm,grid(columns:(33mm,1fr),row-gutter:3pt,align:left+horizon,
@@ -31,7 +31,7 @@
       v(9mm);fmt(g("completed"),n:14pt,f:cn);v(2mm);fmt([重庆邮电大学教务处制],n:14pt,f:cn)
     })
     if g("declaration_pdf")!=""{oni-embed-pdf-pages(g("declaration_pdf"),pages:(1,))}
-    else{page(paper:"a4",margin:0pt,header:none,footer:none,image("official-unsigned-form.pdf",page:1,width:100%,height:100%))}
+    else{page(paper:"a4",margin:0pt,header:none,footer:none,image("official-unsigned-form.svg",alt:"学院本科毕业设计（论文）诚信承诺书。本人郑重承诺：我向学院呈交的论文《空白题名》，是本人在指导教师的指导下，独立进行研究工作所取得的成果。除文中已经注明引用的内容外，本论文不含任何其他个人或集体已经发表或撰写过的作品成果。对本文的研究做出重要贡献的个人和集体，均已在文中以明确方式标明并致谢。本人完全意识到本声明的法律结果由本人承担。年级、专业、班级、承诺人签名、日期。\n学位论文版权使用授权书。本人完全了解重庆邮电大学有权保留、使用学位论文纸质版和电子版的规定，即学校有权向国家有关部门或机构送交论文，允许论文被查阅和借阅等。本人授权重庆邮电大学可以公布本学位论文的全部或部分内容，可编入有关数据库或信息系统进行检索、分析或评价，可以采用影印、缩印、扫描或拷贝等复制手段保存、汇编本学位论文。（注：保密的学位论文在解密后适用本授权书。）学生签名、指导老师签名及各自的日期。",width:100%,height:100%))}
   }
   let foot(n)=context align(center,text(counter(page).display(n),font:cn,size:9pt))
   let hr(c)=block(width:100%,inset:(bottom:3pt),stroke:(bottom:.5pt),align(center,text(c,size:10.5pt,font:cn)))

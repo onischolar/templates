@@ -34,7 +34,7 @@
   set par(first-line-indent:(amount:24pt,all:true),leading:9.5pt,spacing:9.5pt,justify:true)
   let cover(named)=bare({
     set par(first-line-indent:0pt,justify:false,leading:7pt,spacing:7pt)
-    if named{grid(columns:(1fr,auto),align:(left+top,right+top),image("ybu-emblem.png",width:25mm),[
+    if named{grid(columns:(1fr,auto),align:(left+top,right+top),image("ybu-emblem.png",alt:"延边大学校徽",width:25mm),[
       学校代码：10184\
       分 类 号：#g("clc")
     ])}else{v(25mm)}

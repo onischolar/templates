@@ -19,7 +19,7 @@
   let title-row(body)=block(width:100%,stroke:base-line,inset:(x:5pt,y:8pt),breakable:false,text(body,weight:"bold"))
   if not meta.is_blind {
     page(..paper,{
-      v(30pt);align(center,image("wordmark.jpeg",width:299pt));v(11pt)
+      v(30pt);align(center,image("wordmark.jpeg",alt:"上海电机学院校徽及中英文校名",width:299pt));v(11pt)
       align(center,text([硕士研究生学位论文开题报告],font:hei,size:26pt))
       v(126pt)
       let labels=("论　文　题　目","类别（领域）","研　究　方　向","校　内　导　师","企业导师及单位","学　　　　　号","姓　　　　　名","学　　　　　院","论文起止年限","申 请 开 题 日 期")

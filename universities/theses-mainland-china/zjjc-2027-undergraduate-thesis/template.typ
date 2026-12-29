@@ -21,7 +21,7 @@
   page(..paper,header:none,footer:none,{
     set par(justify:false,first-line-indent:0pt,leading:8pt,spacing:8pt)
     align(center,{
-      image("zjjc-2027-wordmark.png",width:124mm)
+      image("zjjc-2027-wordmark.png",alt:"吉首大学张家界学院校名",width:124mm)
       v(14mm);tx([毕业论文（设计）],size:26pt,font:ch,weight:"bold")
       v(18mm)
       let row(a,b)=(align(center,tx(a,size:16pt,font:ch,weight:"bold")),block(width:100%,stroke:(bottom:.5pt),inset:(bottom:3pt),align(center,tx(b,size:16pt,font:ch,weight:"bold"))))

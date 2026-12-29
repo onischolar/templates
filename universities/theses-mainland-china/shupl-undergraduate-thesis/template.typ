@@ -33,7 +33,7 @@
       set page(margin:(left:90pt,right:90pt,top:133.1pt,bottom:42.5pt))
       set par(leading:5pt,spacing:5pt,first-line-indent:0pt,justify:false)
       set text(font:zh-sans,size:22pt,top-edge:22pt)
-      align(center,image("shupl-wordmark.png",width:348.5pt))
+      align(center,image("shupl-wordmark.png",alt:"上海政法学院校徽及校名",width:348.5pt))
       v(41.5pt)
       align(center,text(size:36pt,top-edge:36pt,[毕#h(54pt)业#h(54pt)论#h(54pt)文]))
       let titled(label,val)=grid(columns:(135pt,1fr),align:left+top,inset:0pt,label,

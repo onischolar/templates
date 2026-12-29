@@ -10,12 +10,6 @@
     }
     result
   } else { slots }
-  let export-notice(en, cn, tw) = {
-    let lang = meta.at("lang", default: "en")
-    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
-    else if meta.at("lang_code", default: "en") == "zh" { cn }
-    else { en }
-  }
   show: oni-academic-defaults
   let g(k, d: "") = meta.at(k, default: d)
   let s(k) = slots.at(k, default: none)
@@ -56,11 +50,12 @@
   let body-content = s("body")
   let body-headings = if filled(body-content) {body-content.fields().at("children", default:(body-content,)).filter(x=>x.func()==heading and x.fields().at("depth",default:0)==1)}else{()}
   let body-has(key) = body-headings.any(h=>heading-key(h)==key)
-  let body-section(title,key) = if not body-has(key) {section(title,key)}
+  let body-section(title,key) = if not body-has(key) {section(title,key);if key=="methods" and has("ethics"){if not has(key){heading(numbering:none)[Materials and Methods]};section("Ethics approval","ethics")}}
   let print-body() = if filled(body-content) {
     show heading.where(level:1): h=>context {
       h
       let key=heading-key(h)
+      if key=="methods" and has("ethics"){let seen=counter("ethics-in-methods");if seen.get().first()==0{seen.step();section("Ethics approval","ethics")}}
       if key!=none and has(key) {
         let seen=counter("named-section-"+key)
         if seen.get().first()==0 {seen.step();s(key);parbreak()}
@@ -116,10 +111,10 @@
     }
     for x in items{
       if k==table or images {pagebreak(weak:true)}
-      let cap=[#strong[#x.supplement #numbering(x.numbering,x.n).] #if x.title!=none{x.title}]
-      pdf.artifact([#metadata(none)#dest(k,x.n)])
+      let cap=if x.n!=none{[#strong[#x.supplement #numbering(x.numbering,x.n).] #if x.title!=none{x.title}]}else{none}
+      if x.n!=none{pdf.artifact([#metadata(none)#dest(k,x.n)])}
       if k==table{
-        block(width:100%,below:6pt,sticky:true,cap)
+        if cap!=none{block(width:100%,below:6pt,sticky:true,cap)}
         x.body
       }else{
         if images{align(center,x.body)}
@@ -127,17 +122,18 @@
       }
       if x.translated!=none{block(x.translated)}
       if x.note!=none{block(x.note)}
-      x.footnotes
+      if x.footnotes!=none{x.footnotes}
     }
   }
   let title-page(details:true) = {
     if filled(meta.title){block(width:100%,below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold",meta.title))}
     if details and authors.len()>0 {
       block(authors.map(a => [
-        #a.name#if units.len()>1 and aff(a).len()>0{super(aff(a).map(u=>str(units.position(x=>x==u)+1)).join(","))}
+        #a.name#if filled(a.at("orcid",default:"")){[ (#a.orcid)]}#if units.len()>1 and aff(a).len()>0{super(aff(a).map(u=>str(units.position(x=>x==u)+1)).join(","))}
         #if a in contacts{super[\*]}
       ]).join([, ]))
       for (i,u) in units.enumerate(){block([#if units.len()>1{super(str(i+1))}#u])}
+      for a in authors.filter(a=>filled(a.at("email",default:"")) and not contacts.contains(a)){field([Email (#a.name):],link("mailto:"+a.email,a.email))}
       for a in contacts{
         field([Corresponding author:],a.name)
         let email=a.at("email",default:"")
@@ -146,15 +142,15 @@
       if named{field([Correspondence:],s("correspondence"))}
       if named{field([Correspondence address:],g("correspondence_address"))}
       if named{field([Telephone:],g("telephone"))}
-      if named{field([Running title:],g("short_title"))}
-      if named{field([Word count:],g("word_count"))}
       if named{field([Equal contribution:],s("equal-contribution"))}
       if named{field([Author note:],s("author-note"))}
       
     }
+    if details{field([Running title:],g("short_title"));field([Word count:],g("word_count"))}
   }
   let abstract()={
     if has("abstract"){section("Abstract","abstract")}
+    if has("trial-registration"){field([Clinical trial registration:],s("trial-registration"))}
     if meta.keywords_list.len()>0{field([Keywords:],meta.keywords_list.join("; "))}
     
   }
@@ -165,7 +161,31 @@
       else{s("bib_manual")}
     }
   }
-  if mode=="supplement"{
+  let appendices()={
+    let doc=s("appendix")
+    if filled(doc){
+      set heading(numbering:(..ns)=>if ns.pos().len()==1{[Appendix #numbering("A",ns.pos().first()).]}else{numbering("A.1",..ns.pos())},supplement:[Appendix])
+      counter(heading).update(0)
+      let nodes=doc.at("children",default:(doc,))
+      let part=0
+      if not nodes.any(e=>e.func()==heading and e.depth==1){heading(numbering:none)[Appendix A];counter(heading).update(1);part=1}
+      for e in nodes{
+        if e.func()==heading and e.depth==1{
+          part+=1
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
+          counter(math.equation).update(0)
+          e
+        }else{
+          let letter=calc.max(1,part)
+          show figure.where(kind:image).or(figure.where(kind:table)):set figure(numbering:n=>numbering("A.1",letter,n))
+          set math.equation(numbering:n=>[(#numbering("A.1",letter,n))])
+          e
+        }
+      }
+    }
+  }
+  if mode=="cover-letter"{title-page();if named{section("Cover letter","cover-letter")}}else if mode=="supplement"{
     if filled(meta.title){block(width:100%,below:12pt,sticky:true,strong[Supplementary material for #meta.title])}
     if authors.len()>0{block(authors.map(a=>a.name).join([, ]))}
     if has("appendix") or has("supporting-information"){
@@ -175,6 +195,7 @@
   }else if mode=="graphical-abstract"{
     title-page(details:false)
     if authors.len()>0{block(authors.map(a=>[#a.name#if a in contacts{super[\*]}]).join([, ]))}
+    set figure(numbering:none)
     show image: set image(width:50mm,height:60mm,fit:"contain")
     section("Graphical summary","graphical-summary")
     if has("graphical-abstract"){s("graphical-abstract")}
@@ -188,35 +209,34 @@
       show figure.where(kind:table):set figure(alt:"Table after the references.") if main
       show figure.where(kind:image):it=>if main{record(it)}else{it}
       show figure.where(kind:table):it=>if main{record(it)}else{it}
+      show table:it=>if main{pdf.artifact([#metadata((origin:none,kind:table,n:none,numbering:none,supplement:[Table],body:it,title:none,translated:none,note:none,footnotes:none))<journal-deferred>])}else{it}
       body-section("Introduction","introduction")
       body-section("Materials and Methods","methods")
       body-section("Results","results")
       print-body()
       body-section("Discussion","discussion")
       body-section("Conclusions","conclusions")
-      section("Acknowledgements","acknowledgements")
-      section("Declaration of Interest Statement","competing-interests")
+      section("Geolocation","geolocation")
+      if named{section("Acknowledgements","acknowledgements")}
+      heading(numbering:none)[Disclosure of interest]
+      if has("competing-interests"){s("competing-interests")}else if g("conflict_status")=="none"{[The authors report no conflict of interest.]}
+      parbreak()
       if named { section("Funding","funding") }
-      section("Ethics approval","ethics")
       section("Patient consent","consent-publication")
-      section("Clinical trial registration","trial-registration")
-      section("Data availability statement","data-availability")
+      heading(numbering:none)[Data availability statement]
+      if has("data-availability"){s("data-availability");parbreak()}
       if named { section("Author Contributions","author-contributions") }
       print-references()
       if has("tables"){s("tables")}
       if not main and has("figure-legends"){section("Figure legends","figure-legends")}
       if has("figures"){s("figures")}
     }
+    appendices()
     if main{deferred(table)}
     if main{deferred(image)}
-    if not main{section("Supplementary material","appendix");section("Supporting information","supporting-information")} else if mode == "submission" {
-      if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
-    }
-      if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
-    }
-    }
-    if not main{section("Graphical summary","graphical-summary");if has("graphical-abstract"){s("graphical-abstract")}}
+    if not main{section("Supporting information","supporting-information")}
+    else if has("supporting-information") { [Supplementary material is submitted separately.];parbreak() }
+    if named and has("cover-letter"){if not main{section("Cover letter","cover-letter")}else{[Cover letter supplied separately.];parbreak()}}
+    if not main{section("Graphical summary","graphical-summary");if has("graphical-abstract"){{set figure(numbering:none);s("graphical-abstract")}}}else if has("graphical-summary") or has("graphical-abstract"){[Graphical abstract supplied separately.];parbreak()}
   }
 }

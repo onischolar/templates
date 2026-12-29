@@ -25,7 +25,7 @@
   set page(..paper,header:none,footer:none)
   page(..paper,header:none,footer:none,{
     let cover(compact:false)={
-      v(29mm);align(center,image("wordmark.jpg",width:114mm));v(if compact{12mm}else{24mm})
+      v(29mm);align(center,image("wordmark.jpg",alt:"湖州学院校徽及中英文校名",width:114mm));v(if compact{12mm}else{24mm})
       title([本科毕业论文（设计）开题报告]);v(if compact{20mm}else{43mm})
       let long(x)=if x==none{false}else{str(x).len()>12}
       let pair(l,x,m,y)=if long(x) or long(y){(tx(l,size:14pt),field(x),tx(m,size:14pt),field(y))}

@@ -23,7 +23,7 @@
   if named {
     set page(margin:(top:85pt,bottom:39pt,left:60.05pt,right:48pt))
     set par(leading:6pt,spacing:6pt,first-line-indent:0pt,justify:false)
-    image("sxdtdx-wordmark.png",width:190.9pt)
+    image("sxdtdx-wordmark.png",alt:"山西大同大学校徽及中英文校名",width:190.9pt)
     v(61pt)
     block(inset:(left:78.05pt),text(font:zh-sans,size:42pt,top-edge:42pt,[高等学历继续教育]))
     v(38pt)

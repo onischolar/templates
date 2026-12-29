@@ -28,7 +28,7 @@
     let small(t,v)=grid(columns:(1.35fr,1fr),column-gutter:1pt,rr(t,size:9pt),block(width:100%,stroke:(bottom:.3pt),inset:(bottom:1pt),rr(v,size:9pt)))
     grid(columns:(1fr,50mm,1fr),column-gutter:10pt,align:top,
       block({v(4mm);small([分类号],g("classification"));v(1mm);small([收藏编号],g("archive"));v(1mm);small([学校代码],[10386])}),
-      align(center,image("university.jpg",width:44mm)),
+      align(center,image("university.jpg",alt:"福州大学校徽及校名",width:44mm)),
       block({v(4mm);small([学号],dc("student_id"));v(1mm);small([编号],dc("number"))}))
     v(3mm)
     center-title(if engineering{[工程类#level#[]专业学位研究生学位（毕业）论文]}else{[#level#[]研究生学位（毕业）论文]},size:if engineering{16pt}else{19pt},font:zh-kai)

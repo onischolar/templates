@@ -45,12 +45,7 @@
  set table(stroke:none,align:center,inset:(x:3.5pt,y:3pt))
  show table.cell:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
- show table:t=>{
-  let hd=t.children.at(0,default:none)
-  if hd!=none and hd.func()==table.header and not t.children.any(c=>c.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.7pt),..hd.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.7pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.7pt,bottom:.45pt)})
  center-line(meta.title,size:22pt,font:bodyfont,weight:"bold",below:12pt)
  if a.len()>0{
   let names=a.map(x=>[#x.name#if us.len()>1 and own(x).len()>0{super(own(x).map(n).join(", "))}]).join("，")

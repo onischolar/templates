@@ -104,12 +104,7 @@
  set table(stroke:none,align:center,inset:(x:3pt,y:3pt))
  show table.cell:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
- show table:t=>{
-  let hd=t.children.at(0,default:none)
-  if hd!=none and hd.func()==table.header and not t.children.any(v=>v.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.7pt),..hd.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.7pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.7pt,bottom:.45pt)})
  set columns(gutter:7mm)
  let notes=(if p(f("bio")){[#strong[作者简介：]#f("bio")]},if p(f("corresponding_zh")){[#strong[通讯作者：]#f("corresponding_zh")]},if p(f("funding")){[#strong[基金项目：]#f("funding")]}).filter(p)
  place(top,scope:"parent",float:true,clearance:0pt,{

@@ -36,7 +36,7 @@
         [], align(right, project))
       #v(0.45fr)
       #align(center)[
-        #if not meta.is_blind { image("wordmark.png", width: 7.6cm); v(10pt) }
+        #if not meta.is_blind { image("wordmark.png",alt:"复旦大学校名", width: 7.6cm); v(10pt) }
         #text(font: zh-sans, size: 24pt, weight: "bold")[#level#[]学位论文]
         #if track != "" { v(7pt); text(font: zh-serif, size: 18pt)[（#track）] }
         #v(0.8fr)

@@ -13,7 +13,7 @@
   set heading(numbering:"1.1.")
   {
     set par(first-line-indent:0pt,justify:false)
-    align(center,image("wordmark.png",width:207.6pt));v(34pt)
+    align(center,image("wordmark.png",alt:"上海商学院中英文校名",width:207.6pt));v(34pt)
     align(center,text([研究生课程（论文类）试卷],font:hei,size:24pt,weight:"bold"));v(21pt)
     let year=if m("academic_year")=="" {[　　 / 　　]} else {m("academic_year")}
     let term=if m("semester")=="" {[　　]} else {m("semester")}

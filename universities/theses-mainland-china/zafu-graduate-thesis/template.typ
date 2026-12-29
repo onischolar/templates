@@ -28,7 +28,7 @@
     grid(columns:(31mm,1fr,25mm,1fr),column-gutter:3mm,row-gutter:5pt,align:left+bottom,
       [中图分类号：],rule(g("classification"),s:12pt,w:"regular"),[学校代码：],rule([10341],s:12pt,w:"regular"),
       [UDC 分类号：],rule(g("udc"),s:12pt,w:"regular"),[密　　级：],rule(g("secrecy",default:"无"),s:12pt,w:"regular"))
-    v(6mm);align(center,image("school.jpg",width:91mm));v(4mm)
+    v(6mm);align(center,image("school.jpg",alt:"浙江农林大学校徽及中英文校名",width:91mm));v(4mm)
     title(thesis,s:24pt,font:cw);v(4mm);title([（#kind）],font:cw)
     v(13mm)
     grid(columns:(31mm,1fr),column-gutter:3mm,row-gutter:7pt,align:left+bottom,

@@ -36,7 +36,7 @@
   set par(first-line-indent:(amount:2em,all:true),leading:3pt,spacing:3pt,justify:true)
   bare({
     v(16mm)
-    align(center,image("assets/scnu-mark.jpg",width:121mm))
+    align(center,image("assets/scnu-mark.jpg",alt:"华南师范大学校徽及中英文校名",width:121mm))
     v(13mm)
     center-title([毕　业　论　文],font:zh,size:32pt)
     v(8mm)

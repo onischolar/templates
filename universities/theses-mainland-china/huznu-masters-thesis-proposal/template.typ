@@ -16,7 +16,7 @@
   set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
   set page(paper: "a4", margin: (left: 68.4pt, right: 68.3pt, top: 72.8pt, bottom: 78.2pt), header: none, footer: none)
   page(paper: "a4", margin: (x: 68.4pt, top: 0pt, bottom: 0pt), header: none, footer: none, {
-    place(top + center, dy: 91.4pt, image("wordmark.jpeg", width: 414.3pt))
+    place(top + center, dy: 91.4pt, image("wordmark.jpeg",alt:"湖州师范大学校徽及中英文校名", width: 414.3pt))
     place(top + center, dy: 238.7pt, mark([硕士研究生学位论文开题报告], size: 26pt))
     let rule(val) = block(width: 244.5pt, height: 33pt, inset: (bottom: 3.7pt), stroke: (bottom: .6pt), align(bottom + left, val))
     let field(label) = align(bottom, mark(label, size: 14pt))

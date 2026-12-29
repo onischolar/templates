@@ -151,12 +151,7 @@
   set table(stroke:none,align:left+top,inset:(x:2.3pt,y:2pt))
   show table:set text(font:latin-serif,size:9pt)
   show table:set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.75pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.5pt)})
   set math.equation(numbering:"(1)",number-align:end)
   // Required anonymous research highlights sheet if supplied (review papers may omit).
   if p(slot("highlights")){

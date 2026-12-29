@@ -50,7 +50,7 @@
       v(22pt)
     }
     #grid(columns:(82.65pt,218.15pt),column-gutter:19pt,align:(top,top),
-      image("cover-emblem.png",width:82.65pt),pad(top:10.4pt,image("cover-wordmark.png",width:218.15pt)))
+      image("cover-emblem.png",alt:"四川外国语大学校徽",width:82.65pt),pad(top:10.4pt,image("cover-wordmark.png",alt:"四川外国语大学校名",width:218.15pt)))
     #v(11pt)
     #mid(tx([硕士学位论文],z:13pt,b:true))
     #v(if blind{.66fr}else{1fr})

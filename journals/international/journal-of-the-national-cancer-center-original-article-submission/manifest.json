@@ -1,0 +1,249 @@
+{
+  "id": "journal-of-the-national-cancer-center-original-article-submission",
+  "name": {
+    "zh": "《国家癌症中心杂志》原创研究投稿稿",
+    "en": "Journal of the National Cancer Center Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于Journal of the National Cancer Center Original Article投稿。",
+    "en": "Journal of the National Cancer Center Original Article."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Journal of the National Cancer Center Author Guidelines",
+    "url": "https://www.sciencedirect.com/journal/journal-of-the-national-cancer-center/publish/guide-for-authors"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者姓名及邮寄地址。",
+        "en": "Full postal address for the corresponding author."
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通讯作者电子邮箱。",
+        "en": "Email address of the corresponding author."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": {
+        "zh": "所有作者确认无利益冲突时选“确认无”；否则填写声明。",
+        "en": "Select None only if all authors confirm it; otherwise use the competing-interests statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资金支持",
+        "en": "Funding support"
+      },
+      "description": {
+        "zh": "确认无资助时选“确认无”，否则填写资助声明。",
+        "en": "Select None only if no funding was received; otherwise fill the funding statement."
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "登记机构、网址及注册号。",
+        "en": "Trial registry, URL and registration number."
+      }
+    },
+    "group_authors": {
+      "type": "string",
+      "label": {
+        "zh": "团体署名",
+        "en": "Group authorship"
+      },
+      "description": {
+        "zh": "团体作者的全称。",
+        "en": "Full name of a named author group."
+      }
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名和现址，每组用竖线分隔；多组用分号。",
+        "en": "Full author name | current address; separate multiple rows with semicolons."
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文、图题和表；图形摘要、图件、补材、亮点各自导出。",
+        "en": "Main contains text, legends and tables; separate outputs include graphical abstract, artwork, supplement and highlights."
+      },
+      "default": "main",
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "figures",
+        "tables",
+        "legends",
+        "graphical",
+        "supplement",
+        "highlights",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "初审稿",
+          "en": "Initial manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "graphical": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "abbreviations",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ethical-statement",
+    "ethical-statement-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "graphical-abstract",
+    "highlights",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "group_authors",
+      "present_address"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "ethical-statement",
+      "ai-disclosure",
+      "acknowledgements",
+      "cover-letter"
+    ]
+  }
+}

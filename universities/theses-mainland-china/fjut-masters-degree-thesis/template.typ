@@ -30,7 +30,7 @@
     grid(columns:(auto,118pt,1fr,auto,97pt),column-gutter:5pt,row-gutter:13pt,align:bottom,
       t([分 类 号],size:10.5pt),line(t(g("classification"),size:10.5pt)),[],t([密级],size:10.5pt),line(t(category,size:10.5pt)),
       t([学校代码],size:10.5pt),line(t([10388],size:10.5pt)),[],t([学号],size:10.5pt),line(t(private("student_id"),size:10.5pt)))
-    v(69pt);align(center,image("official-wordmark.png",width:298pt))
+    v(69pt);align(center,image("official-wordmark.png",alt:"福建理工大学校徽及中英文校名",width:298pt))
     v(38pt);ctr(if professional{[硕士专业学位研究生学位（毕业）论文]}else{[学术型硕士研究生学位（毕业）论文]},size:22pt,b:false)
     v(52pt);align(center,block(width:420pt,{set par(leading:13pt,spacing:13pt);ctr(meta.title,size:22pt,font:kf)}))
     v(70pt)

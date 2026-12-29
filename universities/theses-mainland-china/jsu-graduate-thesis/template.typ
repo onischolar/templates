@@ -1,7 +1,14 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(continued:(page,last)=>context {
+    if page>0{
+      let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+      if f!=none and f.numbering!=none{
+        block(width:100%,inset:(bottom:5pt),align(center,text(font:zh-kai,size:10.5pt,weight:"regular")[表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）]))
+      }
+    }
+  })
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
@@ -105,19 +112,8 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show table:set text(font:zh-kai,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  set table(stroke:none,inset:(x:3pt,y:2.5pt),align:center+horizon)
-  show figure.where(kind:table):f=>{
-    show table:t=>{
-      let a=t.children.at(0,default:none)
-      if a!=none and a.func()==table.header and not t.children.any(k=>k.func()==table.hline){
-        let cont=table.cell(colspan:a.children.len(),inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          block(inset:(bottom:5pt),align(center,[表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）]))
-        })
-        table(columns:t.columns,table.header(cont,table.hline(stroke:1pt),..a.children,table.hline(stroke:.55pt)),..t.children.slice(1),table.hline(stroke:1pt))
-      }else{t}
-    }
-    f
-  }
+  set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.55pt)},inset:(x:3pt,y:2.5pt),align:center+horizon)
+
   let content(c,appendix:false)={
     set heading(numbering:if appendix{
       (..nums)=>{let a=nums.pos();if a.len()==1{[附录 #numbering("A",a.first())]}else{numbering("A.1",..a)}}

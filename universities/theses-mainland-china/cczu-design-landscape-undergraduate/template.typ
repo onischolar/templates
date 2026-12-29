@@ -39,7 +39,7 @@
     let track=g("track",d:"环境设计")
     let palette=("环境设计":rgb("#009800"),"视觉传达设计":rgb("#f0bd00"),"产品设计":rgb("#613c90"),"数字媒体艺术":rgb("#1457a0"),"园林":rgb("#14babd"))
     grid(columns:(1fr,1fr),align:(left+bottom,right+bottom),
-      if not blind{image("assets/college.png",width:72mm)}else{box(height:17mm)},
+      if not blind{image("assets/college.png",alt:"常州大学美术与设计学院中英文院名及标志",width:72mm)}else{box(height:17mm)},
       if not blind{box(width:37mm,fill:palette.at(track,default:rgb("#009800")),radius:(top-left:7pt),inset:(y:2pt),align(center,text(track,fill:white,weight:"bold")))}else{[]})
     line(length:100%,stroke:.35pt+rgb("#bfc4c7"))
     align(right,text([#(if g("year")!=""{[#g("year")届]})本科毕业设计报告书],size:24pt))

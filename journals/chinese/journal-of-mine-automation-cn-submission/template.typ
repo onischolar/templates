@@ -43,7 +43,8 @@
       let c=s("abstract-"+(if en{"en"}else{"zh"})+"-"+k)
       if has(c){[#strong([【#l】])#c]}
     }).filter(v=>v!=none)
-    if parts.len()>0{parts.join()}else{s(if en{"abstract-en"}else{"abstract"})}
+    let general=s(if en{"abstract-en"}else{"abstract"})
+    if parts.len()>0{if has(general){general;parbreak()};parts.join()}else{general}
   }
   let front=block(width:100%,{
     row(meta.title,size:20pt,pitch:28pt,font:zh-strong,weight:"bold",where:center)

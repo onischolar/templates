@@ -23,7 +23,7 @@
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   page(..paper,header:none,footer:none,{
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt,justify:false)
-    v(21mm);align(center,image("wordmark.jpg",width:116mm));v(24mm)
+    v(21mm);align(center,image("wordmark.jpg",alt:"湖州学院校徽及中英文校名",width:116mm));v(24mm)
     align(center,tx([#g("graduation_year") 届本科毕业论文（设计）],size:23pt,w:"bold"));v(25mm)
     grid(columns:(41mm,1fr),column-gutter:3mm,row-gutter:13pt,align:left+bottom,
       [论　文　题　目：],field(tx(meta.title,size:16pt,w:"bold")),

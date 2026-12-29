@@ -35,14 +35,7 @@
   set table(stroke:none,inset:(x:4pt,y:3pt))
   show table:set text(font:zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:3.1pt,spacing:3.1pt)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline or x.func()==table.vline) {
-      table(columns:t.columns,align:t.align,inset:t.inset,
-        table.header(table.hline(stroke:.8pt),..h.children,table.hline(stroke:.45pt)),
-        ..t.children.slice(1),table.hline(stroke:.8pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.45pt)})
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure.caption(position:top)

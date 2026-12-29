@@ -21,7 +21,7 @@
   set par(first-line-indent: 0pt, leading: 5.3pt, spacing: 5.3pt)
   let line(x, size: 16pt, bold: false, font: sans) = text(font: font, size: size, weight: if bold { "bold" } else { "regular" }, top-edge: 1em, bottom-edge: 0pt, x)
   page(paper: "a4", margin: 0pt, header: none, footer: none, {
-    place(top + left, dx: 106.8pt, dy: 56.7pt, image("wordmark.png", width: 398.75pt))
+    place(top + left, dx: 106.8pt, dy: 56.7pt, image("wordmark.png",alt:"浙江师范大学校徽及中英文校名", width: 398.75pt))
     place(top + left, dx: 102.1pt, dy: 218.7pt, line([研究生学位论文开题报告书], size: 26pt, bold: true))
     place(top + left, dx: 101.1pt, dy: 257.3pt, line([（#kind）], bold: true))
     place(top + left, dx: 131.1pt, dy: 325.1pt, grid(

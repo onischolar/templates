@@ -26,7 +26,7 @@
   }
   page(..paper,{
     set par(first-line-indent:0pt,leading:3.8pt,spacing:3.8pt,justify:false)
-    pos(177.7pt,150.65pt,244.95pt,image("wordmark.png",width:244.95pt,height:74.7pt))
+    pos(177.7pt,150.65pt,244.95pt,image("wordmark.png",alt:"东华大学校徽及中英文校名",width:244.95pt,height:74.7pt))
     pos(89.85pt,303.5pt,415.6pt,mid(text(font:serif,size:22pt,weight:"bold")[毕业论文（设计）开题报告书]))
     let fields=(
       ([课 题 名 称 ：],meta.title),

@@ -38,7 +38,7 @@
   set par(first-line-indent:(amount:21pt,all:true),leading:5.24pt,spacing:5.24pt,justify:true)
   let cover=page(..geo,header:none,footer:none,numbering:none,{
     set par(first-line-indent:0pt,leading:5.24pt,spacing:5.24pt,justify:false)
-    align(center,image("assets/official-wordmark.png",width:120mm,height:30mm,fit:"contain"))
+    align(center,image("assets/official-wordmark.png",alt:"东北农业大学校名",width:120mm,height:30mm,fit:"contain"))
     row(adult-work,n:26pt,font:zh-kai,centered:true,pitch:30pt)
     v(2*step)
     row(meta.title,n:22pt,font:hei,bold:true,centered:true,pitch:26pt)
@@ -181,7 +181,7 @@
     for i in pg{
       page(paper:"a4",margin:0pt,header:none,footer:none,numbering:none,{
         if i==1{[#metadata(none)<neau-signed>]}
-        image("/"+p("signed_declaration"),page:i,width:210mm,height:297mm,fit:"contain")
+        image("/"+p("signed_declaration"),alt:"已签署的本科毕业论文声明页",page:i,width:210mm,height:297mm,fit:"contain")
       })
     }
   }

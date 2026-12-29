@@ -5,7 +5,14 @@
     let tag=if source==none{none}else{source.at("label",default:none)}
     if tag==none{h}else{[#h#tag]}
   }
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(continued:(page,last)=>context {
+    if page>0{
+      let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+      if f!=none and f.numbering!=none{
+        block(width:100%,inset:(bottom:5pt),align(center,text(font:latin-serif+zh-serif,size:10.5pt,weight:"regular")[表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）]))
+      }
+    }
+  })
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let ns=if b{()}else{meta.authors.map(x=>x.name)}
@@ -130,23 +137,8 @@
   show figure:set block(above:20pt,below:20pt)
   show table:set text(font:face,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
-  set table(stroke:none,align:center+horizon,inset:(x:3pt,y:3pt))
-  show figure.where(kind:table):fg=>{
-    show table:it=>{
-      let hdr=it.children.at(0,default:none)
-      if hdr==none or hdr.func()!=table.header or it.children.any(x=>x.func()==table.hline){it}
-      else{
-        let cont=table.cell(colspan:hdr.children.len(),inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
-          let sel=figure.where(kind:table)
-          c([表 #numbering(fg.numbering,..counter(sel).at(fg.location()))（续）],n:10.5pt);v(5pt,weak:false)
-        })
-        table(columns:it.columns,align:it.align,inset:it.inset,
-          table.header(cont,table.hline(stroke:1pt),..hdr.children,table.hline(stroke:.65pt)),
-          ..it.children.slice(1),table.hline(stroke:1pt))
-      }
-    }
-    fg
-  }
+  set table(stroke:(_,y)=>if y==0{(top:1pt,bottom:.65pt)},align:center+horizon,inset:(x:3pt,y:3pt))
+
   let render(xs,k,app:false)={
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)
     counter(math.equation.where(block:true)).update(0);counter(footnote).update(0)

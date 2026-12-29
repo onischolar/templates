@@ -43,15 +43,8 @@
   show figure.where(kind:table):set figure.caption(position:top)
   set table(stroke:none,inset:(x:3pt,y:4pt),align:center)
   show table:set text(size:9pt)
-  show table:t=>{
-    set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(e=>e.func()==table.hline){
-      block(breakable:true,table(columns:t.columns,align:t.align,
-        table.header(table.hline(stroke:.8pt),..h.children,table.hline(stroke:.45pt)),
-        ..t.children.slice(1),table.hline(stroke:.8pt)))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.45pt)})
+  show table: set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   let title-line()={
     style(meta.title,size:14pt,weight:"bold")
     if get("subtitle")!=""{v(7pt);style([——#get("subtitle")],size:12pt,weight:"bold")}

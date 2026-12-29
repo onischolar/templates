@@ -90,12 +90,7 @@
  show figure.caption:set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt)
  show figure.caption.where(position:top):c=>block(sticky:true,c)
  set table(stroke:none,inset:(x:4pt,y:3pt))
- show table:t=>{
-  let head=t.children.at(0,default:none)
-  if head!=none and head.func()==table.header and not t.children.any(x=>x.func() in (table.hline,table.vline)){
-    table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.75pt),..head.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.45pt)})
  let note(p)=if p.len()>0{
   let bio=if ok(f("bio")){f("bio")}else{p.map(x=>x.name).join("、")}
   let rows=(("基金项目：",f("funding")),("作者简介：",bio),("联系方式：",f("contact")),("致谢：",s("acknowledgements")))

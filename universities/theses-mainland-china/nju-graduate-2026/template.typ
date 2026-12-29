@@ -39,7 +39,7 @@
       ]))
       #v(10pt)
       #align(center)[
-        #image("wordmark.png", width: 3.8cm)
+        #image("wordmark.png",alt:"南京大学校徽及校名", width: 3.8cm)
         #v(14pt)
         #text(font: zh-sans, size: 30pt, weight: "bold")[#level#[]学位论文]
         #v(0.65fr)

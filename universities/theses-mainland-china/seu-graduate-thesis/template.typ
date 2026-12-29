@@ -35,15 +35,15 @@
   if not b and f("cover_pdf")!=""{oni-embed-pdf-pages(f("cover_pdf"))}
   else{
     page(width:440mm,height:297mm,margin:0pt,header:none,footer:none,numbering:none,{
-      place(top+left,dx:26.46mm,dy:37.65mm,image("assets/inner-backdrop.jpg",width:164.7mm))
+      place(top+left,dx:26.46mm,dy:37.65mm,image("assets/inner-backdrop.jpg",alt:"东南大学内封底图，校园建筑剪影与版面装饰线",width:164.7mm))
       if not pro{
-        if phd{place(top+left,dx:239.7mm,dy:2.9mm,image("assets/phd-layout.jpg",width:181.5mm))}
-        else{place(top+left,dx:225.35mm,dy:7.45mm,image("assets/ms-layout.jpg",width:204mm))}
+        if phd{place(top+left,dx:239.7mm,dy:2.9mm,image("assets/phd-layout.jpg",alt:"东南大学博士学位论文，校园建筑剪影",width:181.5mm))}
+        else{place(top+left,dx:225.35mm,dy:7.45mm,image("assets/ms-layout.jpg",alt:"东南大学硕士学位论文，校园建筑剪影",width:204mm))}
       }else{
-        place(top+left,dx:if phd{239mm}else{239.7mm},dy:if phd{5mm}else{17mm},image("assets/pro-layout.jpg",width:181mm))
+        place(top+left,dx:if phd{239mm}else{239.7mm},dy:if phd{5mm}else{17mm},image("assets/pro-layout.jpg",alt:"东南大学校名，校园建筑剪影",width:181mm))
         place(top+left,dx:251mm,dy:if phd{112mm}else{121mm},block(width:150mm,c(hd,n:36pt,w:"bold")))
       }
-      place(top+left,dx:387.7mm,dy:18.94mm,image("assets/seal.jpg",width:19.72mm))
+      place(top+left,dx:387.7mm,dy:18.94mm,image("assets/seal.jpg",alt:"东南大学校徽",width:19.72mm))
       // The printed cover spans back, spine and front. Art stays fixed; all editable front matter flows.
       grid(columns:(209mm,14mm,217mm),align:top+left,[],
         block(width:100%,inset:(top:32mm,x:2mm),{
@@ -82,7 +82,7 @@
     })
   }
   bare({
-    v(28mm);c(image("assets/wordmark.png",width:49mm));v(27pt)
+    v(28mm);c(image("assets/wordmark.png",alt:"东南大学校名",width:49mm));v(27pt)
     c(hd,n:36pt,w:"bold");v(93pt);c(full-title,n:22pt,w:"bold")
     v(57pt)
     if f("major")!=""{c([专业名称：#f("major")],n:16pt,w:"bold")}
@@ -109,7 +109,7 @@
     if f("date_en")!=""{v(8pt);q(f("date_en"))}
   })
   if not b and f("signed_declarations_pdf")!=""{oni-embed-pdf-pages(f("signed_declarations_pdf"))}
-  else{page(paper:"a4",margin:0pt,header:none,footer:none,image("assets/unsigned-declarations.pdf",width:210mm,height:297mm,fit:"stretch"))}
+  else{page(paper:"a4",margin:0pt,header:none,footer:none,image("assets/unsigned-declarations.svg",alt:"东南大学学位论文独创性声明。本人声明所呈交的学位论文是我个人在导师指导下进行的研究工作及取得的研究成果。尽我所知，除了文中特别加以标注和致谢的地方外，论文中不包含其他人已经发表或撰写过的研究成果，也不包含为获得东南大学或其它教育机构的学位或证书而使用过的材料。与我一同工作的同志对本研究所做的任何贡献均已在论文中作了明确的说明并表示了谢意。研究生签名、日期。\n东南大学学位论文使用授权声明。东南大学、中国科学技术信息研究所、国家图书馆、《中国学术期刊（光盘版）》电子杂志社有限公司、万方数据电子出版社、北京万方数据股份有限公司有权保留本人所送交学位论文的复印件和电子文档，可以采用影印、缩印或其他复制手段保存论文。本人电子文档的内容和纸质论文的内容相一致。除在保密期内的保密论文外，允许论文被查阅和借阅，可以公布（包括以电子信息形式刊登）论文的全部内容或中、英文摘要等部分内容。论文的公布（包括以电子信息形式刊登）授权东南大学研究生院办理。研究生签名、导师签名、日期。",width:210mm,height:297mm,fit:"stretch"))}
   let fol(pat)=context c(counter(page).display(pat),n:10.5pt)
   let hnum(..ns)={
     let n=ns.pos()

@@ -56,7 +56,7 @@
     align(center,{
       set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:6pt)
       v(16mm)
-      image("official-cover-heading.png",width:120mm)
+      image("official-cover-heading.png",alt:"辽宁传媒学院校徽及中英文校名，本科毕业论文",width:120mm)
       v(14mm)
       block(text(font:hei,size:18pt,weight:"regular",meta.title))
       if g("subtitle")!="" {block(text(font:fang,size:14pt)[——#g("subtitle")])}

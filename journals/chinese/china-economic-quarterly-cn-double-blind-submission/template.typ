@@ -41,7 +41,7 @@
     kv([通信作者地址：],m("contact_address"))
     if s("acknowledgements")!=[]{lineblock([致谢：#s("acknowledgements")])}
   }
-  if not blind and m("cover_only")=="yes"{return page(..dim,numbering:none,header:none,footer:none,author-cover())}
+  if not blind and m("cover_only")=="yes"{return {set document(title:meta.title,author:());page(..dim,numbering:none,header:none,footer:none,author-cover())}}
   if authors.len()>0{page(..dim,numbering:none,header:none,footer:none,author-cover())}
   let ai=m("ai_disclosure_pdf")
   if ai!=""{oni-embed-pdf-pages(ai,pages:range(1,int(m("ai_disclosure_count",fallback:"1"))+1))}
@@ -103,13 +103,7 @@
   set table(stroke:none,inset:(x:2.2pt,y:2.4pt),align:center)
   show table:set text(font:face,size:fs)
   show table:set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt)
-  show table:t=>{
-    let q=t.children.at(0,default:none)
-    if q!=none and q.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.8pt),..q.children,table.hline(stroke:.45pt)),
-        ..t.children.slice(1),table.hline(stroke:.8pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.45pt)})
   bodyflow()
   if slots.bib_entries.len()>0{
     block(sticky:true,lineblock([参考文献],font:zh-kai,n:14pt,p:20pt,edge:center))

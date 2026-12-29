@@ -15,7 +15,7 @@
   let cover-meta=(("学　　号：",private("student_number")),("学科专业：",private("subject")),("年　　级：",private("cohort")),("姓　　名：",names),("指导教师：",private("advisor")))
   let date0=if private("report_date")=="" {"年　　月　　日"} else {private("report_date")}
   let cover-head={
-    place(top+left,dx:135.35pt,dy:15.6pt,image("assets/wordmark.jpg",width:180.6pt,height:35.3pt,fit:"stretch"))
+    place(top+left,dx:135.35pt,dy:15.6pt,image("assets/wordmark.jpg",alt:"中国石油大学校名",width:180.6pt,height:35.3pt,fit:"stretch"))
     place(top+left,dx:45.8pt,dy:146.1pt,text(font:latin-serif.slice(0,2)+zh-sans,size:24pt,weight:"bold",top-edge:24pt)[硕士学位论文开题报告与文献总结])
   }
   cover-head

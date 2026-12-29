@@ -48,7 +48,7 @@
       set par(justify:false,first-line-indent:0pt,leading:8pt,spacing:8pt)
       grid(columns:(210mm,210mm),[],
         block(width:210mm,height:297mm,inset:(x:26mm,top:36mm,bottom:25mm),{
-          align(center,image("cover-wordmark.png",width:90mm))
+          align(center,image("cover-wordmark.png",alt:"西安交通大学校徽及中英文校名",width:90mm))
           v(3mm)
           align(center,text(font:zh-sans,weight:"bold",size:22pt)[本科毕业设计（论文）])
           v(33mm)

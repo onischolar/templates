@@ -47,7 +47,7 @@
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:0pt,justify:true)
   if not blind{leaf({
     set par(first-line-indent:0pt,justify:false,leading:7pt)
-    v(16mm);align(center,image("school-mark.png",width:107mm))
+    v(16mm);align(center,image("school-mark.png",alt:"广西大学校徽及校名",width:107mm))
     v(18mm);cen([毕业设计（论文）],n:24pt)
     v(23mm);cen(underline(meta.title),n:26pt)
     v(1fr)
