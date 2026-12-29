@@ -42,7 +42,10 @@
   let notice(body)=block(width:100%,above:10pt,below:10pt,text(size:10pt,style:"italic",body))
   let title()=if has(meta.title){block(width:100%,below:15.6pt,sticky:true,align(center,strong(meta.title)))}
   let sect(t,k)=if available(k){heading(numbering:none,t);s(k);parbreak()}
-  let keys()=if meta.keywords_list.len()>0{block(width:100%,above:12pt,below:12pt,[#emph[Keywords:] #meta.keywords_list.join(", ")])}
+  let keys()=if meta.keywords_list.len()>0{
+    let kw=if g("alphabetical_keywords",d:false){meta.keywords_list.sorted(key:lower)}else{meta.keywords_list}
+    block(width:100%,above:12pt,below:12pt,[#emph[Keywords:] #kw.join(", ")])
+  }
   let author-block()=if named{
     for a in authors{
       block(strong(a.name))
@@ -65,19 +68,23 @@
       if available("ai-declaration"){sect("AI use disclosure","ai-declaration")}else{sect("AI use disclosure","anonymous-ai-declaration")}
     }
   }
-  let titlepage()={
-    title()
-    author-block()
-    
-    declarations()
-  }
   let abs()={
-    if available("abstract") or has(g("trial_registration")){
+    let structured=(("Purpose","abstract-purpose"),("Design/Approach/Method","abstract-methods"),("Findings","abstract-findings"),("Originality/Value","abstract-originality"))
+    if available("abstract") or structured.any(p=>available(p.at(1))) or has(g("trial_registration")){
       heading(numbering:none)[Abstract]
       if available("abstract"){s("abstract")}
+      for (label,k) in structured{
+        if available(k){block(width:100%,[ #strong[#label:] #s(k)]);parbreak()}
+      }
       if has(g("trial_registration")){block([#strong[Trial registration:] #g("trial_registration")])}
     }
     keys()
+  }
+  let titlepage()={
+    title()
+    author-block()
+    if mode=="title" and g("title_page_abstract",d:false){abs()}
+    declarations()
   }
   let refs()=if available("bibliography") or available("bib_manual"){
     pagebreak(weak:true)

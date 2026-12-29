@@ -1,0 +1,147 @@
+{
+  "id": "siggraph-art-papers-submission",
+  "name": {
+    "en": "SIGGRAPH Art Papers",
+    "zh": "SIGGRAPH 艺术论文"
+  },
+  "description": {
+    "en": "For SIGGRAPH Art Papers: single-column ACM author-year manuscripts, with separate supplementary artwork and complete reading copies.",
+    "zh": "适用于 SIGGRAPH 艺术论文的单栏 ACM 著者—年份稿、独立补充图表和完整核对稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/siggraph-art-papers-submission/references.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "SIGGRAPH Art Papers Submission Guidelines",
+    "url": "https://s2027.siggraph.org/program/art-papers/"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "en": "Subtitle",
+        "zh": "副标题"
+      },
+      "description": "Optional paper subtitle."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "页眉短标题"
+      },
+      "description": "Optional short paper title."
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "en": "Running authors",
+        "zh": "页眉作者简称"
+      },
+      "description": "Optional short author list for named copies."
+    },
+    "ccs_concepts": {
+      "type": "string",
+      "label": {
+        "en": "CCS concepts",
+        "zh": "CCS分类"
+      },
+      "description": "Enter ACM Computing Classification System terms."
+    },
+    "submission_id": {
+      "type": "string",
+      "label": {
+        "zh": "投稿编号",
+        "en": "Submission ID"
+      },
+      "description": {
+        "en": "The identifier assigned by the Art Papers submission system.",
+        "zh": "投稿系统分配的论文编号。"
+      }
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "en": "Review line numbers",
+        "zh": "审稿行号"
+      },
+      "default": "default",
+      "options": [
+        "default",
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "default": {
+          "en": "Anonymous review only",
+          "zh": "匿名审稿"
+        },
+        "on": {
+          "en": "Show",
+          "zh": "显示"
+        },
+        "off": {
+          "en": "Hide",
+          "zh": "隐藏"
+        }
+      }
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "en": "Document output",
+        "zh": "导出内容"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "supplement"
+      ],
+      "optionLabels": {
+        "complete": {
+          "en": "Complete reading copy",
+          "zh": "完整核对稿"
+        },
+        "main": {
+          "en": "Art Papers manuscript",
+          "zh": "艺术论文主稿"
+        },
+        "supplement": {
+          "en": "Supplementary figures and tables",
+          "zh": "补充图表"
+        }
+      },
+      "description": {
+        "en": "Choose main submission, separate artwork, or a complete reading copy. Use the anonymous switch for review.",
+        "zh": "匿名审查主稿不含图表，补充图表单独输出。软件匿名选项独立生效。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics-considerations",
+    "anonymous-ethics-considerations",
+    "data-availability",
+    "data-availability-blind",
+    "ai-use",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "data-availability",
+      "ethics-considerations"
+    ]
+  }
+}

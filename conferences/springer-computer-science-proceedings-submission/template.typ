@@ -220,12 +220,12 @@
   if not recomb and not pam and not (mode=="eswc") and not aied and not (mode in ("fm","icann") and output=="main") {general-appendix()}
   if aied and slots.at("appendix",default:none) not in (none,[],[ ]){local-notice("AIED does not accept appendices. Select Supplement for a checking copy, then include any essential content within the paper itself.","AIED 不接受附录。请选择补充材料核对附录，将必要内容写入论文正文。","AIED 不接受附錄。請選擇補充資料核對附錄，將必要內容寫入論文正文。")}
   if not pam and slots.at(if meta.is_blind{"ethics-considerations-blind"}else{"ethics-considerations"},default:[])!=[]{heading(numbering:none)[Ethics Considerations];slots.at(if meta.is_blind{"ethics-considerations-blind"}else{"ethics-considerations"})}
-  if etaps and slots.at(if meta.is_blind{"data-availability-blind"}else{"data-availability"},default:none) not in (none,[],[ ]) {
+  if etaps and (not anonymous or slots.at(if meta.is_blind{"data-availability-blind"}else{"data-availability"},default:none) not in (none,[],[ ])) {
     v(9pt)
     block(width:100%,{
       set text(size:10pt)
       set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
-      [*Data Availability Statement.* #slots.at(if meta.is_blind{"data-availability-blind"}else{"data-availability"})]
+      [*Data Availability Statement.* #slots.at(if meta.is_blind{"data-availability-blind"}else{"data-availability"},default:[])]
     })
   }
   if mode in ("dlt","icwe","fm","eswc") and slots.at("ai-disclosure",default:none) not in (none,[],[ ]) {

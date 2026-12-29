@@ -7,7 +7,7 @@
   let csf=fmt in ("csf-review","csf-final")
   let isit=fmt in ("isit-review","isit-final")
   let blind=meta.is_blind
-  let export-file=if infocom or csf or isit or fmt in ("fie-review","fie-final") {"complete"} else if meta.at("export_file",default:"complete") in ("complete","main","supplement"){meta.at("export_file",default:"complete")}else{"complete"}
+  let export-file=if infocom or csf or isit or fmt in ("fie-review","fie-final","itw") {"complete"} else if meta.at("export_file",default:"complete") in ("complete","main","supplement"){meta.at("export_file",default:"complete")}else{"complete"}
   let supplement=export-file=="supplement"
   let authors=if blind{()}else{meta.authors}
   let compsoc=fmt=="compsoc"
@@ -22,7 +22,7 @@
   let pes=fmt=="pes"
   let wptce=fmt=="wptce"
   let biocas=fmt=="biocas"
-  let a4=biocas or fmt in ("ddecs","fie-review","fie-final","icce-asia","tale") or (not (infocom or re or services or fmt in ("models","oceans") or haptics or edge or pes or fmt in ("dsaa","dyspan","cluster")) and meta.at("a4",default:false)==true)
+  let a4=biocas or fmt in ("ddecs","fie-review","fie-final","icce-asia","tale") or (not (infocom or re or services or fmt in ("models","oceans","itw") or haptics or edge or pes or fmt in ("dsaa","dyspan","cluster")) and meta.at("a4",default:false)==true)
   let anonymous-label=not (infocom or fmt=="fie-review") and meta.at("anonymous_label",default:"empty")=="anonymous"
   let funding-at-end=wptce or (not (haptics or pes) and meta.at("funding_location",default:"first-page")=="end")
   let sheet-width=if a4{210mm}else{8.5in}
@@ -175,8 +175,7 @@
   }
   if not supplement{
   context{
-    let measured=measure(front,width:width).height
-    if measured>height - 36pt{
+    if measure(front,width:width).height>height - 36pt{
       set page(..setup,columns:1)
       front
     }else{
@@ -223,11 +222,12 @@
     appendix-content()
   }
   if export-file=="main" and slots.at("appendix",default:none) not in (none,[],[ ]) { block(width:100%,above:6pt,text(style:"italic",if fmt=="pcs"{[PCS does not accept separate supplementary material. Select Complete manuscript to include permitted appendix content within the five-page limit, or Separate appendix for your own records only.]}else if whc{[Supplementary appendix is not included in this main paper. Select Separate appendix for the supplementary file.]}else{[Appendix not included in the main paper. Select Complete manuscript to inspect it, or Separate appendix if your conference accepts it.]})) }
-  if not saner and data not in (none,[],[ ]){heading(numbering:none,if re{[Data Availability Statement]}else{[Data Availability]});data}
+  if not saner and not re and data not in (none,[],[ ]){heading(numbering:none)[Data Availability];data}
   if slots.at(if blind {"anonymous-ethics-approval"} else {"ethics-approval"},default:none) not in (none,[],[ ]) {heading(numbering:none)[Ethics Approval];slots.at(if blind {"anonymous-ethics-approval"} else {"ethics-approval"})}
+  if re {heading(numbering:none)[Data Availability Statement];if data not in (none,[],[ ]){data}}
   let ai=slots.at("ai-use",default:none)
-  let ai-in-ack=(fmt in ("standard","oceans","fie-final","icce-asia","dsaa","vnc","dyspan","cluster","models","host","ddecs","pcs","vlsi-dat") or (fmt in ("ifip","secon") and not blind) or re or saner or services or whc or haptics or pes or wptce or csf or isit) and ai not in (none,[],[ ])
-  let anonymous-ack=if fmt in ("ifip","secon","vlsi-dat","ijcb","avss","rfid-review","fie-review") and blind{none}else{slots.at("anonymous-acknowledgements",default:none)}
+  let ai-in-ack=(fmt in ("standard","oceans","fie-final","icce-asia","tale","dsaa","vnc","dyspan","cluster","models","host","ddecs","pcs","vlsi-dat") or (fmt in ("ifip","secon") and not blind) or re or saner or services or whc or haptics or pes or wptce or csf or isit) and ai not in (none,[],[ ])
+  let anonymous-ack=if fmt in ("isc","ifip","secon","vlsi-dat","ijcb","avss","rfid-review","fie-review") and blind{none}else{slots.at("anonymous-acknowledgements",default:none)}
   if (not blind and ("acknowledgements" in slots or (funding-at-end and fund!=""))) or anonymous-ack not in (none,[],[ ]) or ai-in-ack{
     heading(numbering:none)[Acknowledgment]
     if not blind {
@@ -238,10 +238,10 @@
     if ai-in-ack{parbreak();ai}
   }
   if re and blind {v(24pt)}
-  if (infocom or fmt=="isc" or fmt in ("noms","rfid-review","fie-review") or (fmt in ("ifip","secon") and blind)) and ai not in (none,[],[ ]) {heading(numbering:none,if infocom or fmt=="noms"{[Use of AI Disclosure]}else{[AI Use]});ai}
+  if fmt=="itw" or ((infocom or fmt=="isc" or fmt in ("noms","rfid-review","fie-review") or (fmt in ("ifip","secon") and blind)) and ai not in (none,[],[ ])) {heading(numbering:none,if fmt=="itw"{[AI Statement]}else if infocom or fmt=="noms"{[Use of AI Disclosure]}else{[AI Use]});if ai not in (none,[],[ ]){ai}}
   if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:if wiopt or isit or fmt=="host"{10pt}else{8pt},leading:if biocas{1pt}else{2pt},entry-spacing:if compsoc{4.5pt}else{0pt})}
   else if slots.at("bib_manual",default:none)!=none{heading(numbering:none)[References];slots.at("bib_manual")}
-  if not (infocom or fmt=="isc" or fmt in ("noms","rfid-review","fie-review") or (fmt in ("ifip","secon") and blind)) and not ai-in-ack and ai not in (none,[],[ ]) {heading(numbering:none)[#if compsoc{[LLM Usage Statement]}else{[AI Use]}];ai}
+  if not (infocom or fmt=="isc" or fmt in ("noms","rfid-review","fie-review","itw") or (fmt in ("ifip","secon") and blind)) and not ai-in-ack and ai not in (none,[],[ ]) {heading(numbering:none)[#if compsoc{[LLM Usage Statement]}else{[AI Use]}];ai}
   if post-bib and export-file=="complete" and slots.at("appendix",default:none) not in (none,[],[ ]) {
     heading(numbering:none)[Appendix]
     counter(heading).update(0)

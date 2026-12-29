@@ -198,24 +198,27 @@
     sec("tables",[Tables])
     sec("figures",[Figures])
     sec(if meta.is_blind or not has(s("ai-declaration")){"ai-declaration-blind"}else{"ai-declaration"},[Declaration of generative AI and AI-assisted technologies])
-    if not meta.is_blind{sec("acknowledgements",[Acknowledgements])}
+    if not meta.is_blind{
+      if part=="preview" or not g("acknowledgements_title_page",d:false){sec("acknowledgements",[Acknowledgements])}
+      else if has(s("acknowledgements")){block(width:100%,[Acknowledgements are provided on the separate title page.])}
+    }
     bib([References],11pt,if compact{8pt}else if g("double_spacing",d:false){14.3pt}else{4pt})
     render-appendix()
     if part == "main" {
       if has(s("highlights")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights: use Document output → Highlights to export this file separately.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Highlights are supplied separately.]))
       }
       if has(s("graphical-abstract")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Graphical abstract: use Document output → Graphical abstract to export this file separately.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Graphical abstract is supplied separately.]))
       }
       if has(s("supplementary")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material: use Document output → Supplementary material to export this file separately.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Supplementary material is supplied separately.]))
       }
       if has(s("figure-legends")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Figure captions: use Document output → Separate figure captions to export this file separately.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Figure captions are supplied separately.]))
       }
       if not meta.is_blind and has(s("author-biographies")) {
-        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Author biographies: use Document output → Separate biographies to export this file separately.]))
+        block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", [Author biographies are supplied separately.]))
       }
     }
   }

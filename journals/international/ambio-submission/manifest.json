@@ -1,0 +1,175 @@
+{
+  "id": "ambio-submission",
+  "name": {
+    "zh": "《Ambio》环境与社会投稿稿",
+    "en": "Ambio Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Ambio 研究论文、综述、观点、短篇和评论，提供独立题页、投稿信及补充材料。",
+    "en": "Ambio research articles, reviews, perspectives, short communications and comments with separate author details, cover letter and supplement."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ambio-submission/citation.csl",
+  "reference": {
+    "label": "Ambio Instructions for Authors (May 2024)",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/13280_Ambio%20Instructions%20for%20authors_May%202024.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初投稿题页、致谢和简介另交；补充材料为单份PDF。",
+        "en": "Submit title page, acknowledgements and biographies separately. Supplement is one PDF."
+      },
+      "options": [
+        "main",
+        "title-page",
+        "cover-letter",
+        "supplement",
+        "complete"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "题页及作者资料",
+          "en": "Title page and author details"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "短篇3000词内；评论不设摘要。",
+        "en": "Short communications: up to 3000 words. Comments have no abstract."
+      },
+      "options": [
+        "Research Article",
+        "Review",
+        "Perspective",
+        "Short Communication",
+        "Comment"
+      ],
+      "default": "Research Article",
+      "optionLabels": {
+        "Research Article": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "Short Communication": {
+          "zh": "短篇",
+          "en": "Short Communication"
+        },
+        "Comment": {
+          "zh": "评论",
+          "en": "Comment"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "全文词数",
+        "en": "Total word count"
+      }
+    },
+    "author_positions": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者职务",
+        "en": "Author positions"
+      },
+      "description": {
+        "zh": "按作者顺序填写职称及完整机构邮寄地址。",
+        "en": "Positions and full postal addresses of authors, in author order."
+      }
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者电话",
+        "en": "Corresponding telephone"
+      },
+      "description": {
+        "zh": "电话（含国际区号）",
+        "en": "Telephone including country code"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "正式稿需要连续行号。",
+        "en": "Continuous line numbers are required for formal manuscript files."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "cover-letter",
+    "acknowledgements",
+    "author-biographies",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplementary",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_positions",
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-biographies",
+      "cover-letter"
+    ]
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "id": "eurointervention-original-research-submission",
+  "name": {
+    "zh": "《EuroIntervention》原创临床研究论文投稿稿",
+    "en": "EuroIntervention Original Research Submission"
+  },
+  "description": {
+    "zh": "适用于 EuroIntervention 原创临床研究论文投稿。",
+    "en": "For original clinical research submitted to EuroIntervention."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/eurointervention-original-research-submission/citation.csl",
+  "reference": {
+    "label": "EuroIntervention Manuscript Contents",
+    "url": "https://eurointervention.pcronline.com/author-centre/manuscript-contents"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "完整核对稿默认；正式主稿含文末图表，补材及投稿信可独立导出。",
+        "en": "Complete proof default. Submission manuscript has artwork and tables at the end; supplement and cover export separately."
+      },
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "legends",
+        "tables",
+        "supplement",
+        "cover-letter",
+        "central"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure file"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "central": {
+          "zh": "中心示意图",
+          "en": "Central illustration"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author’s email address."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address, including country."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Select None only if there are no competing interests.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Select None only if no external funding was received.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题",
+        "en": "Up to seven words or 50 characters."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "正文字数",
+        "en": "Main text word count."
+      },
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Qualifications"
+      },
+      "description": {
+        "zh": "作者学位",
+        "en": "Qualifications in author order, separated by semicolons."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯电话",
+        "en": "Corresponding author telephone."
+      },
+      "default": ""
+    },
+    "twitter": {
+      "type": "string",
+      "label": {
+        "zh": "社交账号",
+        "en": "Twitter handle"
+      },
+      "description": {
+        "zh": "社交账号",
+        "en": "Corresponding author Twitter or X handle."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "投稿行号",
+        "en": "Submission line numbers"
+      },
+      "description": {
+        "zh": "正式投稿稿须带连续行号。完整核对稿不加。",
+        "en": "Continuous line numbering for submission manuscript; complete proof has no line numbers."
+      },
+      "setup": true,
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abbreviations",
+    "body",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "impact-on-daily-practice",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "central-illustration",
+    "appendix",
+    "supplementary",
+    "supplementary-list",
+    "moving-images",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_email",
+      "correspondence_address",
+      "correspondence_phone",
+      "author_degrees",
+      "twitter"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "funding",
+      "competing-interests",
+      "acknowledgements",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

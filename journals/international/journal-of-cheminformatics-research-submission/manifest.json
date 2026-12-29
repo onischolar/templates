@@ -1,0 +1,158 @@
+{
+  "id": "journal-of-cheminformatics-research-submission",
+  "name": {
+    "zh": "化学信息学期刊投稿稿",
+    "en": "Journal of Cheminformatics Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Cheminformatics 研究论文投稿稿、科学贡献声明和独立图形摘要。",
+    "en": "Research manuscripts, scientific contribution statements and separate graphical abstracts for Journal of Cheminformatics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-cheminformatics-research-submission/citation.csl",
+  "reference": {
+    "label": "Research Article · Author Guidelines",
+    "url": "https://jcheminform.github.io/jcheminform-author-guidelines/guidelines/researchArticle.html"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degree for each author in author-list order, separated by semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": true,
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": {
+        "zh": "选择主稿、完整核对稿或独立附件；图形摘要原图为920×300像素。",
+        "en": "Choose manuscript, complete proof or separate attachment. Supply the original 920 × 300 pixel graphical abstract."
+      },
+      "setup": true,
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Separate graphical abstract"
+        }
+      }
+    },
+    "not_applicable_declarations": {
+      "type": "string",
+      "label": {
+        "zh": "不适用声明栏目",
+        "en": "Not applicable declarations"
+      },
+      "description": "List only inapplicable declaration headings, separated by semicolons. E.g. Consent for publication; Acknowledgements.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "scientific-contribution",
+    "trial-registration",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusions",
+    "abbreviations",
+    "ethics",
+    "anonymous-ethics",
+    "consent-publication",
+    "anonymous-consent-publication",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "authors-information",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

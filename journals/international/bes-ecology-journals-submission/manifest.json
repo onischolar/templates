@@ -50,7 +50,10 @@
         "title-page",
         "supplement",
         "figures-file",
-        "tables-file"
+        "tables-file",
+        "plain-language-summary",
+        "graphical-abstract",
+        "graphical-abstract-caption"
       ],
       "optionLabels": {
         "review-copy": {
@@ -76,6 +79,18 @@
         "tables-file": {
           "en": "Separate tables",
           "zh": "独立表格"
+        },
+        "plain-language-summary": {
+          "zh": "通俗摘要",
+          "en": "Plain-language summary"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "graphical-abstract-caption": {
+          "zh": "图摘说明",
+          "en": "Graphical abstract caption"
         }
       }
     },
@@ -89,7 +104,8 @@
         "standard",
         "ecology",
         "animal",
-        "methods"
+        "methods",
+        "people"
       ],
       "optionLabels": {
         "standard": {
@@ -107,11 +123,18 @@
         "methods": {
           "en": "Methods in Ecology and Evolution",
           "zh": "Methods in Ecology and Evolution"
+        },
+        "people": {
+          "zh": "People and Nature",
+          "en": "People and Nature"
         }
       },
       "default": "standard",
       "setup": true,
-      "description": "Journal of Ecology: final Synthesis point; Animal Ecology: sorted keywords; Methods: translated abstract on separate title page."
+      "description": {
+        "zh": "按期刊选择。People and Nature 用编号摘要、字母序关键词，并支持独立通俗摘要与图摘。",
+        "en": "Choose the journal. People and Nature uses numbered abstract, sorted keywords and separate plain-language summary and graphical abstract."
+      }
     },
     "no_competing_interests": {
       "type": "boolean",
@@ -124,6 +147,18 @@
         "en": "Enable only if all authors have no conflict of interest; otherwise enter a disclosure in the conflicts section."
       },
       "default": false
+    },
+    "plain_summary_title": {
+      "type": "string",
+      "label": {
+        "zh": "通俗摘要短题",
+        "en": "Plain-language summary title"
+      },
+      "description": {
+        "zh": "120字符以内的通俗标题；如“为什么城市绿地需要多种树木”。",
+        "en": "A reader-friendly headline under 120 characters."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -141,6 +176,8 @@
     "abstract-point-2",
     "abstract-point-3",
     "abstract-point-4",
+    "abstract-point-5",
+    "abstract-point-6",
     "abstract-translated",
     "abstract-zh",
     "data-code-review",
@@ -155,7 +192,10 @@
     "figures",
     "figure-legends",
     "appendix",
-    "supporting-information"
+    "supporting-information",
+    "plain-language-summary",
+    "graphical-abstract",
+    "graphical-abstract-caption"
   ],
   "requires": "0.18.4",
   "review": {

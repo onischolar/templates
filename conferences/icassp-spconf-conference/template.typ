@@ -88,6 +88,17 @@
         let emails=authors.map(a=>a.at("email",default:"")).filter(x=>x!="")
         if emails.len()>0{align(center,block(width:100%,below:3pt,text(size:10pt,emails.join(", "))))}
       }
+    }else if mode=="icassp" and authors.len()>2{
+      let named-units=units.filter(u=>u!="")
+      if authors.len()>0{
+        let byline=authors.map(a=>[#a.name#if unit(a)!=""{super(str(named-units.position(u=>u==unit(a))+1))}])
+        align(center,block(width:100%,below:12pt,text(size:12pt,style:"italic",byline.join(", "))))
+      }
+      for (i,u) in named-units.enumerate(){
+        align(center,block(width:100%,below:3pt,text(size:12pt)[#super(str(i+1)) #u]))
+      }
+      let emails=authors.map(a=>a.at("email",default:"")).filter(x=>x!="").dedup()
+      if emails.len()>0{align(center,block(width:100%,below:3pt,text(size:10pt,emails.map(e=>link("mailto:"+e,e)).join(", "))))}
     }else{
       for row in units.chunks(2){
         if row.len()==1{by-unit(row.at(0))}else{grid(columns:(1fr,1fr),column-gutter:1in,..row.map(by-unit))}

@@ -8,10 +8,10 @@
   let filled(v) = v not in (none, [], [ ], "")
   let has(k) = filled(slot(k))
   let mode = get("document_mode", default: "review-copy")
+  let separate-appendix = get("appendix_placement",default:"main")=="separate"
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
-  let affname(u) = if u.at("name_en",default:"")!=""{u.name_en}else{u.at("name",default:"")}
-  let units(a) = a.at("affiliation_list", default: ()).map(affname).filter(x => x != "").dedup()
+  let units(a) = a.at("affiliation_list", default: ()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.at("name",default:"")}).filter(x => x != "").dedup()
   let all-units = authors.map(units).flatten().dedup()
   let designated=authors.filter(a=>a.at("corresponding",default:false))
   let contacts=if designated.len()>0{designated}else{authors.filter(a=>filled(a.at("email",default:""))).slice(0,calc.min(1,authors.filter(a=>filled(a.at("email",default:""))).len()))}
@@ -35,7 +35,6 @@
   set heading(numbering: "1.1")
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set block(above: space + 6pt, below: lead, sticky: true)
-  show heading: set par(first-line-indent: 0pt)
   show heading.where(level: 3): set text(size: 12pt, style: "italic")
   show heading.where(level:4).or(heading.where(level:6)): set text(size:if spacing-style=="fixed-24pt"{12pt}else{11pt},weight:"regular",style:"italic")
   show heading.where(level:5): set text(size:if spacing-style=="fixed-24pt"{12pt}else{11pt},weight:"regular")
@@ -157,10 +156,11 @@
     title-line()
     if named and authors.len() > 0 {authors.map(a => a.name).join(", "); parbreak()}
     heading(numbering: none)[Supporting Information]
+    if separate-appendix and has("appendix"){appendix();counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
     set figure(numbering: "S1")
     set math.equation(numbering: "(S1)")
     slot("supporting-information")
-    if has("supporting-information"){refs-list()}
+    if has("supporting-information") or (separate-appendix and has("appendix")){refs-list()}
   } else if mode in ("figures-file","tables-file","legends-file") {
     set footnote.entry(separator:none)
     set par.line(numbering:none)
@@ -238,15 +238,15 @@
       }
     }
     if named{for (k,label) in (("funding","Funding"),("author-contributions","Author Contributions"),("competing-interests","Conflict of Interest")){part(k,label)}}
-    if mode!="title-page"{part("data-availability", "Data Availability Statement")}
-    if mode!="title-page"{part("ai-disclosure", "Disclosure of AI Use")}
+    if mode!="title-page"{for (k,label) in (("data-availability","Data Availability Statement"),("ai-disclosure","Disclosure of AI Use")){part(k,label)}}
     if named {part("acknowledgements", "Acknowledgments")}
     if mode!="title-page"{
       refs-list()
       part("tables", "Tables")
       part("figure-legends", "Figure Legends")
       part("figures", "Figures")
-      appendix()
+      if not separate-appendix or mode=="review-copy"{appendix()}
+      else if has("appendix"){block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("The appendices are supplied separately as supporting information.","附录作为补充材料另行提交。","附錄作為補充材料另行提交。")))}
       if named and (has("cover-letter") or has("cover-publications")){if mode=="review-copy"{pagebreak(weak:true);part("cover-letter","Cover letter");part("cover-publications","Recent relevant publications")}else{block(width:100%,[The cover letter and recent relevant publications are submitted separately.])}}
       if mode=="review-copy" and has("notation"){pagebreak(weak:true);part("notation","Nomenclature")}
       for (key,label,msg) in (("highlights","Highlights",locale-notice("Highlights are supplied separately.","研究亮点另行提交。","研究亮點另行提交。")),("graphical-abstract","Graphical abstract",locale-notice("Graphical abstract is supplied separately.","图形摘要另行提交。","圖形摘要另行提交。")),("supporting-information","Supporting Information",locale-notice("Supporting information is supplied separately.","补充材料另行提交。","補充材料另行提交。")),("author-biographies","Author biographies",locale-notice("Author biographies are supplied separately.","作者简介另行提交。","作者簡介另行提交。"))){

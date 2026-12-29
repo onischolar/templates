@@ -96,8 +96,7 @@
       heading(numbering:none)[Abstract]
       s("abstract")
       if has(s("abstract")){parbreak()}
-      for (k,label) in parts{if has(s(k)){[*#label:* #s(k)]}}
-      parbreak()
+      for (k,label) in parts{pair(label,s(k))}
       if meta.keywords_list.len()>0{pair([Keywords],meta.keywords_list.join("; "))}
       pagebreak(weak:true)
     }

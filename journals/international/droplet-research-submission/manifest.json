@@ -1,0 +1,105 @@
+{
+  "id": "droplet-research-submission",
+  "name": {
+    "zh": "Droplet 液滴科学期刊投稿稿",
+    "en": "Droplet Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Droplet 研究论文及综述，采用 AMA 上标数字引文；支持独立目录图和支持材料。",
+    "en": "For Droplet research articles and reviews with AMA superscript citations and separate TOC artwork and supporting information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Droplet — Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/27314375/homepage/author-guidelines"
+  },
+  "citationStyle": "american-medical-association",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "experimental-methods",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "supporting-note",
+    "author-contributions",
+    "acknowledgements",
+    "conflict-of-interest",
+    "data-availability",
+    "appendix",
+    "bibliography",
+    "toc-graphic",
+    "conflict-of-interest-blind",
+    "data-availability-blind",
+    "supporting-information",
+    "author-addresses"
+  ],
+  "params": {
+    "output_part": {
+      "type": "string",
+      "default": "article",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "article",
+        "supporting",
+        "complete",
+        "toc-graphic"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文主稿",
+          "en": "Research manuscript"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Separate supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "toc-graphic": {
+          "zh": "独立目录图",
+          "en": "Separate TOC graphic"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "目录图和支持材料应另交；完整核对稿含全部内容。",
+        "en": "Submit TOC artwork and supporting information separately; use the complete review copy to review all content."
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Funding organization and grant number."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "author-addresses",
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "declaration",
+      "publications",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics-statement",
+      "author-contributions"
+    ]
+  }
+}

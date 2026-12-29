@@ -41,13 +41,20 @@
   let ident()=if named{
     set par(first-line-indent:0pt)
     if has(g("short_title")){block([*Running title:* #g("short_title")])}
-    let units(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(has).dedup()
+    let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.name}).filter(has).dedup()
+    let affiliations=authors.map(units).flatten().dedup()
+    if authors.len()>0{
+      block(authors.map(a=>{
+        let tags=units(a).map(u=>numbering("a",affiliations.position(v=>v==u)+1)).join(",")
+        [#strong(a.name)#if has(tags){super(tags)}#if a.at("corresponding",default:false){super("*")}#if has(a.at("present_address",default:"")){footnote(numbering:"1",[Present address: #a.present_address])}]
+      }).join(", "))
+    }
+    for (i,u) in affiliations.enumerate(){block([#super(numbering("a",i+1)) #u])}
     for a in authors{
-      block([*#a.name*#if has(a.at("present_address",default:"")){footnote([Present address: #a.present_address])}])
-      for v in (units(a).join("; "),a.at("address",default:""),a.at("email",default:""),a.at("orcid",default:"")){
-        if has(v){block(v)}
+      let details=(a.at("address",default:""),a.at("email",default:""),a.at("orcid",default:"")).filter(has)
+      if details.len()>0 or a.at("corresponding",default:false){
+        block([#a.name#if a.at("corresponding",default:false){[ (Corresponding author)]}#if details.len()>0{[: #details.join("; ")]}])
       }
-      if a.at("corresponding",default:false){block([Corresponding author])}
     }
     section("contact-details",[Correspondence])
   }

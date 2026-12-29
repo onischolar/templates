@@ -37,11 +37,12 @@
     }
   }
 
-  set page(paper:"us-letter",margin:(x:54pt,top:54pt,bottom:54pt),columns:2,header:none,footer:none,numbering:none)
-  set columns(gutter:14.4pt)
+  let sii=mode=="ras-a4"
+  set page(paper:if sii{"a4"}else{"us-letter"},margin:if sii{(left:54.1pt,right:30.45pt,top:103.5pt,bottom:54pt)}else{(x:54pt,top:54pt,bottom:54pt)},columns:2,header:none,footer:none,numbering:none)
+  set columns(gutter:if sii{11.9pt}else{14.4pt})
 
   set text(font:latin-serif,size:10pt,lang:"en",top-edge:1em,bottom-edge:0pt,hyphenate:true)
-  set par(first-line-indent:(amount:10pt,all:true),leading:2pt,spacing:2pt,justify:true)
+  set par(first-line-indent:(amount:if sii{14.4pt}else{10pt},all:true),leading:if sii{1pt}else{2pt},spacing:if sii{6pt}else{2pt},justify:true)
   set heading(numbering:none)
   show heading:set text(weight:"bold",size:10pt)
   show heading.where(depth:2):set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
@@ -95,7 +96,7 @@
   let front=block(width:100%,{
     set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
     v(16pt)
-    if has(meta.title){block(width:100%,below:12pt,align(center,text(size:16pt,weight:"bold",meta.title)))}
+    if has(meta.title){block(width:100%,below:12pt,align(center,text(size:16pt,weight:"bold",hyphenate:not sii,meta.title)))}
     if mode=="ral" {v(23pt)}
     if authors.len()>0 {
       block(width:100%,below:12pt,align(center,text(size:11pt,authors.map(a=>[#a.name#if marks(a)!=""{super(marks(a))}]).join(", ",last:" and "))))
@@ -113,7 +114,12 @@
     })
     counter(footnote).update(0)
   }
-  if has(s("abstract")){block(above:3pt,below:5pt,text(size:9pt,weight:"bold",[#emph[Abstract]—#s("abstract")]))}
+  if has(s("abstract")){
+    if sii {block(above:3pt,below:5pt,{
+      set par(first-line-indent:(amount:10.1pt,all:true),leading:1.35pt)
+      text(size:9pt,weight:"bold",[#emph[Abstract]—#s("abstract")])
+    })}else{block(above:3pt,below:5pt,text(size:9pt,weight:"bold",[#emph[Abstract]—#s("abstract")]))}
+  }
   if mode!="ral" and meta.keywords_list.len()>0{block(below:7pt,text(size:9pt,weight:"bold",[#emph[Index Terms]—#meta.keywords_list.sorted(key:x=>lower(x)).join(", ")]))}
   oni-run-in-headings(slots.body,levels:(3,4))
   if has(s("appendix")){
@@ -132,5 +138,5 @@
   }
   if not blinded{sec("author-contributions",[Author Contributions]);sec("competing-interests",[Competing Interests])}
   sec("data-availability",[Data Availability])
-  bib(size:8pt,lead:2pt)
+  bib(size:8pt,lead:if sii{1.2pt}else{2pt})
 }

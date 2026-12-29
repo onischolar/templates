@@ -45,6 +45,10 @@
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
     }
     contact()
+    if has(g("figure_table_count")){
+      if has(g("word_count")){block(width:100%,text(size:10pt,[Word count: #g("word_count")]))}
+      block(width:100%,text(size:10pt,[Total figures and tables: #g("figure_table_count")]))
+    }
   }
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:center)
   set text(font:latin-serif,size:12pt,top-edge:.85em,bottom-edge:-.15em)
@@ -189,7 +193,7 @@
       if has(s("abstract")) {s("abstract")}
     } else {sec("abstract",[Abstract])}
     if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}
-    if has(g("word_count")){block(width:100%,text(size:10pt,[Word count: #g("word_count")]))}
+    if has(g("word_count")) and not has(g("figure_table_count")){block(width:100%,text(size:10pt,[Word count: #g("word_count")]))}
     sec("notation",[Nomenclature])
     s("body")
     if not meta.is_blind {sec("funding",[Funding]);sec("author-contributions",[CRediT authorship contribution statement])}

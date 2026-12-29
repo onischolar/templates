@@ -92,7 +92,7 @@
     }
     slots.body
     if mandatory or s("limitations") not in (none,[],[ ]) {
-      if s("limitations") not in (none,[],[ ]) {heading(numbering:none,[Limitations]);s("limitations")}
+      heading(numbering:none,[Limitations]);if s("limitations") not in (none,[],[ ]) {s("limitations")}
     }
     if s("ethics") not in (none,[]){heading(numbering:none,[Ethical Considerations]);s("ethics")}
     if s("ai-use") not in (none,[]) or (not blind and s("acknowledgements") not in (none,[])){

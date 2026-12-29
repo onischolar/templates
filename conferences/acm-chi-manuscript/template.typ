@@ -153,10 +153,10 @@
   if separate-appendix and cui-part=="main" and has(slot("appendix")) {
     let zh=meta.lang_code=="zh"
     let tw=g("lang") in ("zh-TW","zh-HK","zh-Hant")
-    let message=if cui {[Appendices are not included in this CUI main paper. Export Separate appendix and include it with your supplementary materials.]}
-      else if zh {if tw{[附錄另交。請選擇「獨立附錄」匯出並作為補充資料。]}else{[附录另交。请选择「独立附录」导出作为补充材料。]}}
-      else if poster {[CHI Posters require a separate appendix file. Choose Separate appendix to view and export it.]}
-      else {[The CHI Demo publication does not include appendices. Choose Separate appendix to export supplementary material.]}
+    let message=if cui {[Appendices are supplied separately with the supplementary materials.]}
+      else if zh {if tw{[附錄另作補充資料。]}else{[附录另作补充材料。]}}
+      else if poster {[CHI Posters require a separate appendix file.]}
+      else {[The CHI Demo publication does not include appendices. Appendices are supplied as supplementary material.]}
     block(width:100%,above:5pt,text(style:"italic",message))
   }
   let print-refs()={

@@ -99,10 +99,38 @@
         "zh": "如须知要求正文方法部分披露AI使用，选择Methods；匿名稿只印所填匿名声明。",
         "en": "Choose Methods if the journal requires disclosure there. Anonymous manuscripts use the anonymized disclosure only."
       }
+    },
+    "title_page_abstract": {
+      "type": "boolean",
+      "label": {
+        "zh": "题名页摘要",
+        "en": "Abstract on title page"
+      },
+      "default": false,
+      "description": {
+        "zh": "期刊要求独立题名页同时载摘要时开启。主稿仍保留摘要。",
+        "en": "Enable when the separate title page must include the abstract. The main manuscript retains its abstract."
+      }
+    },
+    "alphabetical_keywords": {
+      "type": "boolean",
+      "label": {
+        "zh": "关键词按字母排序",
+        "en": "Alphabetize keywords"
+      },
+      "default": false,
+      "description": {
+        "zh": "期刊规定关键词按字母排列时开启。",
+        "en": "Enable when the journal requires keywords in alphabetical order."
+      }
     }
   },
   "slotOrder": [
     "abstract",
+    "abstract-purpose",
+    "abstract-methods",
+    "abstract-findings",
+    "abstract-originality",
     "body",
     "appendix",
     "bibliography",

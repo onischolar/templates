@@ -1,0 +1,256 @@
+{
+  "id": "apa-structured-psychology-research-submission",
+  "name": {
+    "zh": "APA 心理学研究论文（结构式摘要）",
+    "en": "APA Structured-Abstract Psychology Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用APA第7版和结构式摘要的心理学研究论文投稿。",
+    "en": "For APA 7 psychology research submissions requiring a structured abstract."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Psychology of Addictive Behaviors Submission Guidelines",
+    "url": "https://www.apa.org/pubs/journals/adb/submit"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Complete named review copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": "Use the anonymous-review setting for masked review. Named manuscript and separate title page remain available.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "A running head up to 50 characters, e.g. VISUAL ATTENTION."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "description": {
+        "zh": "稿件提交日期，例如 2026年12月29日。",
+        "en": "Submission date, e.g. December 29, 2026."
+      }
+    },
+    "abstract_labels": {
+      "type": "string",
+      "label": {
+        "zh": "结构摘要标题",
+        "en": "Structured abstract labels"
+      },
+      "default": "objective-method",
+      "options": [
+        "objective-method",
+        "objective-hypotheses",
+        "objectives-methods"
+      ],
+      "optionLabels": {
+        "objective-method": {
+          "zh": "Objective / Method",
+          "en": "Objective / Method"
+        },
+        "objective-hypotheses": {
+          "zh": "Objective(s) / Hypotheses / Method",
+          "en": "Objective(s) / Hypotheses / Method"
+        },
+        "objectives-methods": {
+          "zh": "Objectives / Methods",
+          "en": "Objectives / Methods"
+        }
+      }
+    },
+    "significance_heading": {
+      "type": "string",
+      "label": {
+        "zh": "公众意义标题",
+        "en": "Public significance heading"
+      },
+      "default": "standard",
+      "options": [
+        "standard",
+        "health",
+        "clinical",
+        "question"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "公众意义",
+          "en": "Public Significance Statement"
+        },
+        "health": {
+          "zh": "公共卫生意义",
+          "en": "Public Health Significance Statement"
+        },
+        "clinical": {
+          "zh": "临床影响",
+          "en": "Clinical Impact Statement"
+        },
+        "question": {
+          "zh": "公众意义问题",
+          "en": "What is the public significance of this article?"
+        }
+      },
+      "description": {
+        "zh": "按须知选择标题；临床影响声明填写 Question、Findings、Meaning、Next Steps 四项。",
+        "en": "Choose the heading required by the journal. For a clinical impact statement, include Question, Findings, Meaning and Next Steps."
+      }
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通讯传真",
+        "en": "Correspondence fax"
+      },
+      "default": ""
+    },
+    "data_at_note_and_method": {
+      "type": "boolean",
+      "label": {
+        "zh": "数据声明放作者注及方法",
+        "en": "Data statement in author note and Method"
+      },
+      "default": false,
+      "description": {
+        "zh": "如须知要求作者注和方法末尾均有数据声明，开启。匿名稿只印匿名声明。",
+        "en": "Print the data statement in both the author note and Method. Anonymous manuscripts use only the anonymized statement."
+      }
+    },
+    "method_statement_placement": {
+      "type": "string",
+      "label": {
+        "zh": "方法章节声明位置",
+        "en": "Method statement placement"
+      },
+      "default": "end",
+      "options": [
+        "end",
+        "start",
+        "data-materials-start"
+      ],
+      "optionLabels": {
+        "end": {
+          "zh": "方法末尾",
+          "en": "End of Method"
+        },
+        "start": {
+          "zh": "方法开头（透明度）",
+          "en": "Beginning of Method: Transparency and Openness"
+        },
+        "data-materials-start": {
+          "zh": "方法开头（数据、材料及伦理）",
+          "en": "Beginning of Method: Data and Materials and Ethics"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-hypotheses",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "public-significance",
+    "constraints-on-generality",
+    "cover-letter",
+    "transparency-blind",
+    "ethics-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "general-scientific-summary",
+    "identifying-footnotes",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "cover-letter",
+      "contact-details",
+      "ai-declaration",
+      "identifying-footnotes"
+    ],
+    "privateFields": [
+      "correspondence_fax"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

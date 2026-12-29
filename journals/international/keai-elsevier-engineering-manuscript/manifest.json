@@ -25,8 +25,8 @@
         "en": "Document output"
       },
       "description": {
-        "zh": "双盲时关匿名导具名题页，开匿名导主稿；图摘另交（宽高比约13:5）。",
-        "en": "For double-anonymous review, export a named title page and an anonymous main manuscript. Graphical abstracts are separate (13:5)."
+        "zh": "主稿支持具名与匿名；双盲时另导具名题页。图摘单独导出。",
+        "en": "Choose main or title page. For double-blind review, export the named title separately. Artwork and graphical abstracts have separate modes."
       },
       "options": [
         "preview",
@@ -107,6 +107,44 @@
       "description": {
         "zh": "需要双倍审稿行距时启用。",
         "en": "Enable double line spacing if required for review."
+      }
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "zh": "图件编排",
+        "en": "Figure placement"
+      },
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "图件随文",
+          "en": "Inline figures"
+        },
+        "separate": {
+          "zh": "图件另交，图题留原处",
+          "en": "Separate figures, captions in main"
+        }
+      },
+      "description": {
+        "zh": "须知要求图件另交时选择独立图件，原图题留主稿。",
+        "en": "Use separate figures when required; captions remain in the main manuscript."
+      }
+    },
+    "acknowledgements_on_title": {
+      "type": "boolean",
+      "label": {
+        "zh": "题页列致谢",
+        "en": "Acknowledgments on title page"
+      },
+      "default": true,
+      "description": {
+        "zh": "单匿名且要求致谢仅在文末时关闭。",
+        "en": "Disable when acknowledgments must appear only before the references."
       }
     }
   },

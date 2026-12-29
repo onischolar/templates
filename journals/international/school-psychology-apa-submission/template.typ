@@ -84,6 +84,8 @@
     section("Contact details","contact-details")
     section("Author note","author-note")
   }
+  let data-note=g("data_statement_on_author_note",d:false)
+  let data-for-note()=if available("data-availability"){s("data-availability")}else{s("data-availability-blind")}
   let title-page() = {
     v(48pt)
     first-title()
@@ -95,10 +97,11 @@
         block(width:100%,align(center,[#if distinct{super(str(i+1))}#u]))
       }
     }
-    if available("author-note") or available("contact-details") or authors.any(a=>("email","orcid","phone","address").any(k=>has(a.at(k,default:"")))) {
+    if available("author-note") or available("contact-details") or (data-note and has(data-for-note())) or authors.any(a=>("email","orcid","phone","address").any(k=>has(a.at(k,default:"")))) {
         v(24pt)
         heading(numbering:none)[Author Note]
         s("author-note")
+        if data-note and has(data-for-note()){block([#strong[Data Availability Statement:] #data-for-note()]);parbreak()}
         s("contact-details")
         for a in authors {
           let fields=("orcid","address","email","phone").map(k=>a.at(k,default:"")).filter(has)
@@ -128,7 +131,7 @@
     section("Consent for publication","consent-publication")
     section("Declaration of conflicting interest","conflicts")
     section("Funding","funding")
-    section("Data availability","data-availability")
+    if not data-note or mode=="cover"{section("Data availability","data-availability")}
     section("AI use statement","ai-declaration")
   }
   let suppl() = {
@@ -187,7 +190,7 @@
     let statements()={
       section("Ethics approval","ethics-blind")
       section("Informed consent","consent-blind")
-      section("Data availability","data-availability-blind")
+      if not data-note or not named{section("Data availability","data-availability-blind")}
     }
     if pos!=none and (available("ethics-blind") or available("consent-blind") or available("data-availability-blind")){
       let next=range(pos+1,bits.len()).find(i=>bits.at(i).func()==heading and bits.at(i).depth==1)

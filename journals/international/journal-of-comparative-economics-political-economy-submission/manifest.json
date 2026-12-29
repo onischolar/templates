@@ -1,0 +1,171 @@
+{
+  "id": "journal-of-comparative-economics-political-economy-submission",
+  "name": {
+    "zh": "比较经济学杂志：政治经济学投稿",
+    "en": "Journal of Comparative Economics: Political Economy Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Comparative Economics: Political Economy 研究论文及独立题页、图件、补材。",
+    "en": "Research manuscript and separate title page, figures and supporting information for Journal of Comparative Economics: Political Economy."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "chicago-author-date-17th-edition",
+  "reference": {
+    "label": "Journal of Comparative Economics: Political Economy Author Guidelines",
+    "url": "https://academic.oup.com/jce/pages/author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "complete",
+        "figures",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supporting information"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "主稿图表随文；可另导题页、投稿信、图件、补材。",
+        "en": "Main manuscript includes figures and tables. Separate title page, cover letter, figures and supporting information can also be exported."
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类",
+        "en": "JEL codes"
+      },
+      "default": "",
+      "description": {
+        "zh": "一至六个JEL分类号，例如 E32; C22。",
+        "en": "One to six JEL codes, e.g. E32; C22."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "有声明或尚未填写",
+          "en": "Declaration provided or not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None declared"
+        }
+      },
+      "description": {
+        "zh": "确认没有时选择无，否则填写对应声明。",
+        "en": "Choose None declared only when confirmed; otherwise enter the declaration."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "研究资助",
+        "en": "Funding"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "有声明或尚未填写",
+          "en": "Declaration provided or not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None declared"
+        }
+      },
+      "description": {
+        "zh": "确认没有时选择无，否则填写对应声明。",
+        "en": "Choose None declared only when confirmed; otherwise enter the declaration."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "contact-details",
+    "ethics",
+    "trial-registration",
+    "permission",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflicts",
+    "conflicts-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figure-legends",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "ethics",
+      "trial-registration",
+      "permission",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

@@ -7,6 +7,7 @@
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",[],[ ],())
   let mode=g("document_part",d:"manuscript")
+  let summary_on_title=g("title_summary",d:"no")=="yes"
   let revised=g("submission_stage",d:"initial")=="revision"
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
@@ -44,6 +45,7 @@
       }
       if a.at("corresponding",default:false){block([Corresponding author])}
     }
+    if has(g("correspondence_phone")){block([*Telephone:* #g("correspondence_phone")])}
     section("contact-details",[Correspondence])
   }
   let private()=if named{
@@ -71,6 +73,7 @@
     section("abstract",[Abstract])
     if meta.keywords_list.len()>0{block(width:100%,above:8pt,below:lead,[*Keywords:* #meta.keywords_list.join("; ")])}
   }
+  let classification()=if has(g("jel_codes")){block(width:100%,below:lead,[*JEL classification:* #g("jel_codes")])}
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     pagebreak(weak:true)
     heading(numbering:none)[References]
@@ -128,7 +131,12 @@
     }
     section("figure-legends",[Additional figure legends])
   }
-  if mode=="title"{title();ident();private()}
+  if mode=="title"{
+    title();ident()
+    if summary_on_title{abstract();classification()}
+    if has(g("word_count")){block([*Word count:* #g("word_count")])}
+    private()
+  }
   else if mode=="cover"{title(t:[Cover letter]);title();ident();if named{s("cover-letter")}}
   else if mode=="figures" or mode=="legends"{
     set footnote.entry(separator:none)
@@ -142,6 +150,7 @@
     title()
     ident()
     abstract()
+    classification()
     if revised and mode!="complete"{collect(main-content())}else{main-content()}
     if not revised or mode=="complete"{appendix()}
     else if has(s("appendix")){block(width:100%,above:6pt,[Appendices are submitted as supporting information.])}

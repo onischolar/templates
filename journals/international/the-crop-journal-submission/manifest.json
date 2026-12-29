@@ -1,0 +1,261 @@
+{
+  "id": "the-crop-journal-submission",
+  "name": {
+    "zh": "作物学报（英文）投稿稿",
+    "en": "The Crop Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 The Crop Journal 研究论文及短篇通讯投稿稿和独立附件。",
+    "en": "Research papers, short communications and separate attachments for The Crop Journal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/the-crop-journal-submission/citation.csl",
+  "reference": {
+    "label": "Guide for Authors",
+    "url": "https://www.keaipublishing.com/en/journals/the-crop-journal/guide-for-authors/"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter the number of words according to the journal’s instructions."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择完整核对稿、投稿正文或独立附件。",
+        "en": "Choose complete proof, main manuscript or a separate attachment."
+      },
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "supplement",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "highlights",
+        "graphical-abstract",
+        "biographies-file",
+        "notation-file",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "figures-file": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends-file": {
+          "zh": "独立图说明",
+          "en": "Separate figure legends"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "biographies-file": {
+          "zh": "独立作者简介",
+          "en": "Separate author biographies"
+        },
+        "notation-file": {
+          "zh": "独立符号表",
+          "en": "Separate nomenclature"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "default": "review-copy"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "按所投期刊须知选择是否印连续行号。",
+        "en": "Enable continuous line numbers if required by the journal."
+      },
+      "default": false,
+      "setup": true
+    },
+    "spacing_style": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": {
+        "zh": "按须知选择常规、双倍、全文双倍，或12pt字号配24pt固定行距。",
+        "en": "Choose standard, double, double throughout, or exact 24pt baseline with 12pt text."
+      },
+      "options": [
+        "double",
+        "double-all",
+        "normal",
+        "fixed-24pt"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍行距",
+          "en": "Double"
+        },
+        "double-all": {
+          "zh": "全文双倍行距",
+          "en": "Double throughout"
+        },
+        "normal": {
+          "zh": "常规行距",
+          "en": "Standard spacing"
+        },
+        "fixed-24pt": {
+          "zh": "12pt 正文、24pt 行距",
+          "en": "12pt text, 24pt baseline"
+        }
+      },
+      "default": "double",
+      "setup": true
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表注标记",
+        "en": "Table note markers"
+      },
+      "description": {
+        "zh": "选择表注标记格式。",
+        "en": "Choose the format of table note markers."
+      },
+      "default": "number",
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Numbers"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者电话",
+        "en": "Corresponding author telephone"
+      },
+      "description": {
+        "zh": "填写含国家和地区代码的号码。",
+        "en": "Include the country and area code."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者传真",
+        "en": "Corresponding author fax"
+      },
+      "description": {
+        "zh": "填写含国家和地区代码的号码。",
+        "en": "Include the country and area code."
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "highlights",
+    "graphical-abstract",
+    "author-biographies",
+    "notation",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "author-biographies",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter"
+    ]
+  },
+  "requires": "0.18.4"
+}

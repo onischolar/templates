@@ -74,10 +74,10 @@
     supplement-body()
     refs()
   } else if part=="graphical-abstract" {
-    set page(width:13cm,height:5cm,margin:0pt,footer:none,header:none,numbering:none)
+    set page(width:13cm,height:5.2cm,margin:0pt,footer:none,header:none,numbering:none)
     show figure: f=>f.body
     set par(first-line-indent:0pt,leading:4pt,justify:false)
-    if has(s("graphical-abstract")) {toc-art(13cm,5cm)}
+    if has(s("graphical-abstract")) {toc-art(13cm,5.2cm)}
   } else {
   {
     set par(first-line-indent:0pt,justify:false,leading:4.5pt,spacing:3pt)
@@ -251,7 +251,7 @@
     block(width:100%,below:8pt,[Graphical abstract])
     show figure: it=>it.body
     set par(first-line-indent:0pt,leading:4pt,justify:false)
-    toc-art(13cm,5cm)
+    toc-art(13cm,5.2cm)
   }
   }
 }

@@ -1,0 +1,97 @@
+{
+  "id": "agricultural-economics-research-submission",
+  "name": {
+    "zh": "Agricultural Economics 农业经济学投稿",
+    "en": "Agricultural Economics Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Agricultural Economics 原创研究论文初投稿及独立题名页。",
+    "en": "Original research submissions and separate title pages for Agricultural Economics."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Agricultural Economics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15740862/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        }
+      },
+      "description": {
+        "zh": "匿名评审时开启匿名导出主稿；具名题名页独立导出。文字补材随主稿。",
+        "en": "Export the separate named title page and main manuscript; written supporting information remains in the main manuscript."
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类",
+        "en": "JEL codes"
+      },
+      "default": "",
+      "description": {
+        "zh": "最多三个JEL分类号，例如 Q12; Q18。",
+        "en": "Up to three JEL codes, e.g. Q12; Q18."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "highlights",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "data-availability",
+    "data-availability-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

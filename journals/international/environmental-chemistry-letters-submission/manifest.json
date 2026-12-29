@@ -1,0 +1,291 @@
+{
+  "id": "environmental-chemistry-letters-submission",
+  "name": {
+    "zh": "环境化学快报投稿稿",
+    "en": "Environmental Chemistry Letters Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Environmental Chemistry Letters 原创研究论文、综述投稿稿及独立附件。",
+    "en": "Original research and review manuscripts and separate files for Environmental Chemistry Letters."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environmental-chemistry-letters-submission/springer-basic-brackets-no-et-al.csl",
+  "reference": {
+    "label": "Environmental Chemistry Letters — Manuscript Preparation Guidelines",
+    "url": "https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/1608703_10311_ECLE%20MANUSCRIPT%20PREPARATION_v3_2021.pdf#page=1"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full postal address for correspondence."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter the number of words according to the journal’s instructions."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择投稿正文、完整核对稿或独立附件。投稿信及4名建议审稿人的资料另行导出。",
+        "en": "Choose the manuscript, complete proof or separate supplement. Export the cover letter and four suggested reviewers separately."
+      },
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "supplement",
+        "highlights",
+        "graphical-abstract",
+        "biographies-file",
+        "notation-file",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Separate supporting material"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "biographies-file": {
+          "zh": "独立作者简介",
+          "en": "Separate author biographies"
+        },
+        "notation-file": {
+          "zh": "独立符号表",
+          "en": "Separate nomenclature"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "default": "manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "按所投期刊须知选择是否印连续行号。",
+        "en": "Enable continuous line numbers if required by the journal."
+      },
+      "default": false,
+      "setup": true
+    },
+    "spacing_style": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": {
+        "zh": "按须知选择常规、双倍、全文双倍，或12pt字号配24pt固定行距。",
+        "en": "Choose standard, double, double throughout, or exact 24pt baseline with 12pt text."
+      },
+      "options": [
+        "double",
+        "double-all",
+        "normal",
+        "fixed-24pt"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍行距",
+          "en": "Double"
+        },
+        "double-all": {
+          "zh": "全文双倍行距",
+          "en": "Double throughout"
+        },
+        "normal": {
+          "zh": "常规行距",
+          "en": "Standard spacing"
+        },
+        "fixed-24pt": {
+          "zh": "12pt 正文、24pt 行距",
+          "en": "12pt text, 24pt baseline"
+        }
+      },
+      "default": "normal",
+      "setup": true
+    },
+    "table_note_style": {
+      "type": "string",
+      "label": {
+        "zh": "表注标记",
+        "en": "Table note markers"
+      },
+      "description": {
+        "zh": "选择表注标记格式。",
+        "en": "Choose the format of table note markers."
+      },
+      "default": "number",
+      "options": [
+        "number",
+        "letter"
+      ],
+      "optionLabels": {
+        "number": {
+          "zh": "数字",
+          "en": "Numbers"
+        },
+        "letter": {
+          "zh": "小写字母",
+          "en": "Lowercase letters"
+        }
+      }
+    },
+    "table_caption_position": {
+      "type": "string",
+      "label": {
+        "zh": "表题位置",
+        "en": "Table caption position"
+      },
+      "description": {
+        "zh": "按投稿须知选择表格标题位于表上方或下方。",
+        "en": "Place table captions above or below tables, as required by the journal."
+      },
+      "options": [
+        "above",
+        "below"
+      ],
+      "default": "above",
+      "optionLabels": {
+        "above": {
+          "zh": "表格上方",
+          "en": "Above table"
+        },
+        "below": {
+          "zh": "表格下方",
+          "en": "Below table"
+        }
+      }
+    },
+    "appendix_placement": {
+      "type": "string",
+      "label": {
+        "zh": "附录位置",
+        "en": "Appendix placement"
+      },
+      "description": {
+        "zh": "选择将附录置于主稿或独立补充材料。",
+        "en": "Place appendices within the manuscript or separate supporting material."
+      },
+      "options": [
+        "main",
+        "separate"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿内",
+          "en": "Within manuscript"
+        },
+        "separate": {
+          "zh": "独立补充材料",
+          "en": "Separate supporting information"
+        }
+      },
+      "default": "main"
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-introduction",
+    "abstract-experimental",
+    "abstract-results-conclusions",
+    "abbreviations",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-participation",
+    "consent-participation-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "code-availability",
+    "code-availability-blind",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "highlights",
+    "graphical-abstract",
+    "author-biographies",
+    "notation",
+    "cover-letter",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "author-biographies",
+      "data-availability",
+      "ai-disclosure",
+      "cover-letter",
+      "suggested-reviewers",
+      "ethics-approval",
+      "consent-participation",
+      "consent-publication",
+      "code-availability"
+    ]
+  },
+  "requires": "0.18.4"
+}

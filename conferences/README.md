@@ -1,6 +1,6 @@
 # Conferences · 会议论文
 
-392 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
+393 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
 
 | Template | 模板 | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -215,6 +215,7 @@
 | [IEEE EMBC One-Page Research Poster Paper](ieee-embc-conference) | IEEE EMBC 生物医学工程年会一页摘要 | `ieee` | [EMBC 2027 Call for Papers and linked Template_1-Page_abstract.doc (2023 revision)](https://embc.embs.org/2027/papers/) |
 | [IEEE EMC+SIPI Symposium Paper](ieee-emcsipi-symposium-paper) | IEEE 电磁兼容、信号与电源完整性研讨会论文 | `ieee` | [2027 EMC+SIPI Call for Submissions and Paper Templates](https://2027.emcsipi.org/programs/call-for-submissions/) |
 | [IEEE Frontiers in Education Extended Structured Abstract](fie-extended-structured-abstract) | IEEE FIE 工程教育会议结构式扩展摘要 | `ieee` | [FIE Full Paper & WIP Guidelines and Extended Structured Abstract Templates](https://fie-conference.org/full-wip-guidelines) |
+| [IEEE IAS Annual Meeting Review Digest](ieee-ias-annual-meeting-review-digest) | IEEE 工业应用学会年会初审文摘 | `ieee` | [IAS Annual Meeting Digest Template and Instructions for Authors](https://ias-am.ieee.org/2027/call-for-papers/) |
 | [IEEE ICASSP / ICIP / ISBI / IGARSS Conference Manuscript](icassp-spconf-conference) | IEEE ICASSP / ICIP / ISBI / IGARSS 会议论文 | `ieee` | [ICASSP 2027 Paper Kit (SPConf), ISBI and ICIP legacy samples](https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php) |
 | [IEEE ICRA / IROS / RA-L Robotics and Control Paper](ieee-icra-iros-submission) | IEEE ICRA / IROS / RA-L 控制与机器人论文 | `ieee` | [IEEE RAS Author Information and PaperCept Paper Format](https://ras.papercept.net/conferences/support/tex.php) |
 | [IEEE International Conference on Computational Photography Paper](ieee-iccp-computational-photography-paper) | IEEE 国际计算摄影会议（ICCP）论文 | `ieee` | [ICCP 2027 Call for Papers and author kit](https://iccp2027.iccp-conference.org/pages/callforpapers.html) |

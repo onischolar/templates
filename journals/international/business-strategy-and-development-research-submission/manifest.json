@@ -1,0 +1,128 @@
+{
+  "id": "business-strategy-and-development-research-submission",
+  "name": {
+    "zh": "商业战略与发展投稿稿",
+    "en": "Business Strategy & Development Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Business Strategy & Development 研究论文、两份题名页与独立图件和附录。",
+    "en": "Research submissions, two title pages, separate artwork and appendices for Business Strategy & Development."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/business-strategy-and-development-research-submission/references.csl",
+  "reference": {
+    "label": "Business Strategy & Development Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/25723170/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "first-title",
+        "title",
+        "complete",
+        "figures",
+        "appendix",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "第二份题名页",
+          "en": "Second title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supporting information"
+        },
+        "first-title": {
+          "zh": "首份题名页",
+          "en": "First title page"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendices"
+        }
+      },
+      "description": {
+        "zh": "主稿表格排文献后、图题随后；分别导出两份题名页、图件、附录及补材。",
+        "en": "Main manuscript: tables then legends after references. Export both title pages, figures, appendices and supplements separately."
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "少于40字符的短题名。",
+        "en": "Running title of fewer than 40 characters."
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "default": "",
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author’s telephone number."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "figure-legends",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration"
+    ]
+  }
+}

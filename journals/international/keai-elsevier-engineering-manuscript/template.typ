@@ -41,7 +41,7 @@
   let author-front()={
     if has(meta.title){block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
     if a.len()>0{
-      block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(marks(x))}#if x.at("corresponding",default:false){super("*")}#if x in author-notes{footnote(x.note)}]).join(", "))
+      block(width:100%,below:8pt,a.map(x=>[#x.name#if has(marks(x)){super(marks(x))}#if x.at("corresponding",default:false){super("*")}#if x in author-notes{footnote(x.note)}#if has(x.at("present_address",default:"")){footnote([Present address: #x.present_address])}]).join(", "))
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
     }
     contact()
@@ -166,13 +166,23 @@
   if part=="title-page"{
     author-front()
     if not meta.is_blind{
-      sec("acknowledgements",[Acknowledgements])
+      if g("acknowledgements_on_title",d:true){sec("acknowledgements",[Acknowledgements])}
       sec("funding",[Funding])
       sec("author-contributions",[CRediT authorship contribution statement])
       sec("competing-interests",[Declaration of competing interest])
     }
   }
   if part in ("preview","main"){
+    show figure.where(kind:image):f=>context{
+      if part=="main" and g("figure_placement",d:"inline")=="separate"{
+        let p=oni-parts(f)
+        block(width:100%,breakable:true,{
+          if p!=none{block(width:100%,sticky:true,p.captions);if p.note!=none{p.note};p.footnotes}
+          else if f.caption!=none{block(width:100%,sticky:true,f.caption)}
+          text(style:"italic",[Figure supplied as a separate artwork file.])
+        })
+      }else{f}
+    }
     author-front()
     sec("abstract",[Abstract])
     if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join("; ")])}

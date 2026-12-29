@@ -129,11 +129,11 @@
     })
     heading(level:1,numbering:none,title)
   }
-  let tail=(("acknowledgements",[Acknowledgments]),("ai-use-statement",[AI use statement]))
+  let tail=(("acknowledgements",[Acknowledgments]),("ai-use-statement",[AI Use Statement]))
   for (k,title) in tail{
-    if k in slots and (not blind or k=="ai-use-statement"){
+    if k=="ai-use-statement" or (k in slots and not blind){
       end-heading(title)
-      slots.at(k)
+      slots.at(k,default:none)
     }
   }
   if slots.bibliography not in (none,[]){
