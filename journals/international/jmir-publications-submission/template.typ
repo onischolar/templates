@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  let part = meta.at("document_part", default: "complete")
   let authors = if meta.is_blind { () } else { meta.authors }
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "us-letter", margin: (x: 1.25in, y: 1in), numbering: none)
@@ -35,8 +36,32 @@
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
   set footnote.entry(clearance: 14.4pt, gap: 4pt)
   let section(name, body) = {
-    heading(level: 3, numbering: none, name)
+    heading(level: 1, numbering: none, text(size: 12pt, name))
     body
+  }
+  let references() = {
+    if slots.at("bibliography", default: []) not in ([], none, "") or slots.at("bib_entries", default: ()).len() > 0 {
+      heading(level: 1, numbering: none)[References]
+      render-bib(slots.at("bibliography", default: []), size: 12pt, leading: 4.5pt, entry-spacing: 4.5pt)
+    }
+  }
+  let multimedia() = {
+    heading(level: 1, numbering: none)[Multimedia Appendix 1]
+    counter(figure.where(kind: image)).update(0)
+    counter(figure.where(kind: table)).update(0)
+    counter(math.equation).update(0)
+    {
+      set figure(numbering: "S1")
+      set math.equation(numbering: "(S1)")
+      slots.at("appendix", default: [])
+    }
+  }
+  if part == "supplement" {
+    if slots.at("appendix", default: []) not in ([], none, "") {
+      multimedia()
+      references()
+    } else { [No multimedia appendix has been supplied.] }
+    return
   }
   if meta.at("article_type", default: "") != "" {
     block(above: 10pt, below: 4.5pt, text(font: latin-sans, size: 13pt, weight: "bold", fill: rgb("#4F81BD"), meta.article_type))
@@ -76,16 +101,17 @@
   slots.at("body", default: [])
   if "acknowledgements" in slots and not meta.is_blind { section([Acknowledgments], slots.acknowledgements) }
   if "funding" in slots and not meta.is_blind { section([Funding], slots.funding) }
-  if "data-availability" in slots { section([Data Availability], slots.at("data-availability")) }
+  let coi = if meta.is_blind { "conflict-of-interest-blind" } else { "conflict-of-interest" }
+  if coi in slots { section([Conflicts of Interest], slots.at(coi)) }
+  let das = if meta.is_blind { "data-availability-blind" } else { "data-availability" }
+  if das in slots { section([Data Availability], slots.at(das)) }
   if "author-contributions" in slots and not meta.is_blind { section([Authors’ Contributions], slots.at("author-contributions")) }
-  if "conflict-of-interest" in slots and not meta.is_blind { section([Conflicts of Interest], slots.at("conflict-of-interest")) }
   if "abbreviations" in slots { section([Abbreviations], slots.abbreviations) }
-  if "appendix" in slots {
-    heading(level: 1, numbering: none)[Multimedia Appendix 1]
-    slots.appendix
+  if slots.at("appendix", default: []) not in ([], none, "") {
+    if part == "complete" { multimedia() } else {
+      heading(level: 1, numbering: none, text(size: 12pt)[Multimedia Appendix 1])
+      [Multimedia appendix provided separately.]
+    }
   }
-  if slots.at("bibliography", default: []) not in ([], none, "") or slots.at("bib_entries", default: ()).len() > 0 {
-    heading(level: 1, numbering: none)[References]
-    render-bib(slots.at("bibliography", default: []), size: 12pt, leading: 4.5pt, entry-spacing: 4.5pt)
-  }
+  references()
 }

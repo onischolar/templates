@@ -1,0 +1,90 @@
+{
+  "id": "journal-of-travel-research-submission",
+  "name": {
+    "zh": "《旅游研究杂志》投稿",
+    "en": "Journal of Travel Research Submission"
+  },
+  "description": {
+    "zh": "适用于《旅游研究杂志》的实证研究、理论论文与来信投稿。",
+    "en": "Empirical research, tourism foundation articles and letters for Journal of Travel Research."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal of Travel Research Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/jtr"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "主稿不含另交补充材料，可选独立补材或完整核对稿。匿名开关只控制私有信息。",
+        "en": "Supplemental material is submitted separately; select its export or the complete check copy. Anonymity controls personal information only."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplemental material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "correspondence"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "correspondence"
+    ]
+  }
+}

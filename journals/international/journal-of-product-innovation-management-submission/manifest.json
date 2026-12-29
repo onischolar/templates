@@ -1,0 +1,89 @@
+{
+  "id": "journal-of-product-innovation-management-submission",
+  "name": {
+    "zh": "《产品创新管理杂志》投稿",
+    "en": "Journal of Product Innovation Management Submission"
+  },
+  "description": {
+    "zh": "适用于《产品创新管理杂志》的原创研究、Catalyst 和综述稿。",
+    "en": "Original research, Catalyst and review submissions for Journal of Product Innovation Management."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-product-innovation-management-submission/references.csl",
+  "reference": {
+    "label": "Journal of Product Innovation Management Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15405885/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "AI使用说明在投稿信，AI资料附录另交。主稿不含二者，用对应导出或完整核对稿查看。",
+        "en": "Submit the AI disclosure in the cover letter and its supporting appendix separately. Use those exports or the complete check copy."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "ai-appendix",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "ai-appendix": {
+          "zh": "AI说明附录",
+          "en": "AI disclosure appendix"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "managerial-summary",
+    "body",
+    "acknowledgements",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "ai-appendix",
+    "ai-appendix-blind",
+    "ai-declaration",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "data-availability",
+      "ai-appendix",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

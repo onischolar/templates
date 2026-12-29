@@ -11,10 +11,10 @@
   "category": "journal",
   "class": "article",
   "lang": "zh-CN",
-  "citationStyle": "gb-t-7714-2025-numeric",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-dalian-maritime-university-cn-submission/references.csl",
   "reference": {
-    "label": "《大连海事大学学报》编辑部最终版论文模板",
-    "url": "https://xb.dlmu.edu.cn/CN/item/downloadFile.do?id=10"
+    "label": "大连海事大学学报 投稿须知",
+    "url": "https://xb.dlmu.edu.cn/CN/column/column3.shtml"
   },
   "slotOrder": [
     "abstract",
@@ -88,7 +88,10 @@
         "zh": "中文参考文献英译",
         "en": "English reference translations"
       },
-      "description": "中文文献英文著录，每行 引文键=英文著录"
+      "description": {
+        "zh": "文献库未填英译时补充完整英文著录；每行引文键=条目。",
+        "en": "For entries without a reference-library translation, add the complete English entry."
+      }
     },
     "wide_floats": {
       "type": "string",
@@ -107,5 +110,17 @@
       "description": "英文题名。",
       "default": ""
     }
+  },
+  "review": {
+    "privateFields": [
+      "received",
+      "revised",
+      "funding",
+      "author_profiles",
+      "corresponding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
   }
 }

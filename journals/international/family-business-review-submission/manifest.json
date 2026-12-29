@@ -1,0 +1,70 @@
+{
+  "id": "family-business-review-submission",
+  "name": {
+    "zh": "《家族企业评论》投稿",
+    "en": "Family Business Review Submission"
+  },
+  "description": {
+    "zh": "适用于《家族企业评论》的研究论文和匿名投稿。",
+    "en": "Research articles and double-anonymous submissions for Family Business Review."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Family Business Review Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/fbr"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "主稿含摘要和关键词，联系信息页另附相同摘要及关键词。",
+        "en": "Export the main document or the contact information document, both including the abstract and keywords."
+      },
+      "options": [
+        "manuscript",
+        "contact",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "contact": {
+          "zh": "联系信息页",
+          "en": "Contact information document"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "correspondence"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "correspondence"
+    ]
+  }
+}

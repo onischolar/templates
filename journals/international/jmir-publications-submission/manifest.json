@@ -34,6 +34,37 @@
         "en": "Article type"
       },
       "description": "Enter the article type, for example Original Paper, Review, or Research Letter."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "完整稿保留全部；投稿主稿提示单独上传多媒体附录。",
+        "en": "Complete includes all manuscript content; submission manuscript points to the separate multimedia appendix."
+      },
+      "options": [
+        "complete",
+        "main",
+        "supplement"
+      ],
+      "default": "complete",
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Submission manuscript"
+        },
+        "supplement": {
+          "zh": "多媒体附录",
+          "en": "Multimedia appendix"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -41,11 +72,22 @@
     "body",
     "acknowledgements",
     "funding",
-    "data-availability",
-    "author-contributions",
     "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
     "abbreviations",
     "appendix",
     "bibliography"
-  ]
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "data-availability"
+    ]
+  }
 }

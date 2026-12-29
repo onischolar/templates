@@ -2,12 +2,6 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:))={
-  let export-notice(en, cn, tw) = {
-    let lang = meta.at("lang", default: "en")
-    if lang in ("zh-TW", "zh-HK", "zh-Hant") { tw }
-    else if meta.at("lang_code", default: "en") == "zh" { cn }
-    else { en }
-  }
   let named=not meta.is_blind
   let mode=meta.at("export_part",default:"complete")
   let sub=meta.at("plos_submission",default:false) and mode!="supporting"
@@ -18,6 +12,8 @@
   let dates=meta.at("revision_date",default:"")
   let abr=meta.at("short_title",default:"")
   let cmr=latin-serif.at(4)
+  let compact=meta.at("spacing_style",default:"double")=="latex-single"
+  let lead=if compact{2pt}else{14pt}
   set document(title:meta.title,author:names)
   set page(paper:"us-letter",margin:(left:2.75in,right:.5in,top:.85in,bottom:100.8pt),
     foreground: context pdf.artifact({
@@ -27,9 +23,9 @@
         text(font:cmr,size:10pt,dates),text(font:cmr,size:10pt,[#n/#last]),
       )))
     }))
-  set text(font:cmr,size:10pt,lang:meta.lang_code,top-edge:.8em,bottom-edge:0pt,hyphenate:true,ligatures:false)
-  set par(first-line-indent:.5cm,justify:false,leading:12pt,spacing:12pt)
-  set par.line(numbering:if meta.at("line_numbers",default:true) {"1"} else {none},number-margin:right,number-align:left,number-clearance:7pt)
+  set text(font:cmr,size:10pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt,hyphenate:true,ligatures:false)
+  set par(first-line-indent:.5cm,justify:false,leading:lead,spacing:lead)
+  set par.line(numbering:if meta.at("line_numbers",default:true) {"1"} else {none},number-margin:right,number-align:left,number-clearance:7pt,numbering-scope:"document")
   show par.line: set text(font:cmr,size:9pt)
   show regex("\S{33,}"): t=>t.text.clusters().chunks(7).map(x=>x.join("")).join(sym.zws)
   set heading(numbering:none)
@@ -39,8 +35,7 @@
   show heading.where(level:1): set text(size:14.4pt)
   show heading.where(level:2): set block(above:16pt,below:8pt)
   show heading.where(level:3): set block(above:12pt,below:6pt)
-  show heading.where(level:4): it=>block(above:8pt,below:3pt,strong(it.body))
-  show heading.where(level:5): it=>block(above:8pt,below:3pt,strong(it.body))
+  show heading.where(level:4).or(heading.where(level:5),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):it=>block(width:100%,above:6pt,below:6pt,sticky:true,text(size:10pt,weight:"regular",style:"italic",it.body))
   set math.equation(numbering:"(1)",supplement:[Eq])
   show ref: it=>context {
     let e=it.element
@@ -109,7 +104,7 @@
     if "appendix" in slots {slots.appendix}
     if slots.bibliography!=none and slots.bibliography!=[] {
       heading(numbering:none)[References]
-      render-bib(slots.bibliography,size:10pt,leading:12pt,entry-spacing:5pt)
+      render-bib(slots.bibliography,size:10pt,leading:lead,entry-spacing:5pt)
     }
   } else {
   {
@@ -142,11 +137,11 @@
     }
     if "abstract" in slots {
       heading(numbering:none)[Abstract]
-      block({set par(leading:12pt,spacing:12pt); slots.abstract})
+      block({set par(leading:lead,spacing:lead); slots.abstract})
     }
     if "author-summary" in slots {
       heading(numbering:none)[Author summary]
-      block({set par(leading:12pt,spacing:12pt); slots.at("author-summary")})
+      block({set par(leading:lead,spacing:lead); slots.at("author-summary")})
     }
   }
   slots.body
@@ -154,17 +149,9 @@
   part([AI disclosure],"ai-declaration")
   if slots.bibliography!=none and slots.bibliography!=[] {
     heading(numbering:none)[References]
-    render-bib(slots.bibliography,size:10pt,leading:12pt,entry-spacing:5pt)
+    render-bib(slots.bibliography,size:10pt,leading:lead,entry-spacing:5pt)
   }
   part([Supporting information captions],"supporting-information-captions")
-  if mode == "main" {
-    if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Supporting information” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
-    }
-    if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately. Select “Supporting information” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))
-    }
-  }
   if mode=="complete" {
     part([Supporting information],"supporting-information")
     if "appendix" in slots {slots.appendix}

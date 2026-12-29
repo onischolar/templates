@@ -50,7 +50,10 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Complete includes supplements; Main retains captions; Supporting exports material, appendices and references separately.",
+      "description": {
+        "zh": "完整稿含全部；主稿保留图题，附录及补充材料选独立补充材料导出。",
+        "en": "Main retains captions; export appendices and supplements via Supporting information. Complete includes all."
+      },
       "setup": true,
       "default": "complete",
       "options": [
@@ -90,6 +93,33 @@
       },
       "description": "Name of collaborating consortium.",
       "default": ""
+    },
+    "spacing_style": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Manuscript spacing"
+      },
+      "description": {
+        "zh": "常规投稿请选择双倍；单倍为官方LaTeX样张。",
+        "en": "Double spacing follows the submission guide; single spacing matches the official LaTeX sample."
+      },
+      "options": [
+        "double",
+        "latex-single"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍投稿稿",
+          "en": "Double-spaced manuscript"
+        },
+        "latex-single": {
+          "zh": "LaTeX单倍核对稿",
+          "en": "Single-spaced LaTeX proof"
+        }
+      },
+      "default": "double",
+      "setup": true
     }
   },
   "slotOrder": [

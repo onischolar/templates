@@ -129,7 +129,7 @@
 | [大地测量与地球动力学 投稿稿](journal-of-geodesy-and-geodynamics-cn-submission) | Journal of Geodesy and Geodynamics Submission | Zotero 中文样式 | [《大地测量与地球动力学》官方投稿指南](https://www.jgg09.com/CN/column/column3.shtml) |
 | [《大地构造与成矿学》投稿稿](geotectonica-et-metallogenia-cn-submission) | Geotectonica et Metallogenia Submission | Zotero 中文样式 | [2025第3期征稿简则转载及2026-04-14真实网络首发稿](https://cup.edu.cn/geosci/docs/2026-06/403d21faf6bd44c1a24685f2b08d1b48.pdf) |
 | [《大豆科学》投稿稿](soybean-science-cn-submission) | Soybean Science Submission | Zotero 中文样式 | [编辑部征稿简则，2024年43卷第4期原刊](https://www.aeeisp.com/ddkx/cn/article/pdf/preview/3fc298e4-e973-40c6-bb2a-87210dc04efd.pdf) |
-| [大连海事大学学报](journal-of-dalian-maritime-university-cn-submission) | Journal of Dalian Maritime University | `gb-t-7714-2025-numeric` | [《大连海事大学学报》编辑部最终版论文模板](https://xb.dlmu.edu.cn/CN/item/downloadFile.do?id=10) |
+| [大连海事大学学报](journal-of-dalian-maritime-university-cn-submission) | Journal of Dalian Maritime University | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-dalian-maritime-university-cn-submission/references.csl) | [大连海事大学学报 投稿须知](https://xb.dlmu.edu.cn/CN/column/column3.shtml) |
 | [大连海洋大学学报 投稿稿](journal-of-dalian-ocean-university-cn-submission) | Journal of Dalian Ocean University Submission | Zotero 中文样式 | [《大连海洋大学学报》2025-04-14官方征稿简则及官网稿件修改基本要求](https://xuebao.dlou.edu.cn/CN/column/column6.shtml) |
 | [《大连理工大学学报（社会科学版）》投稿稿](dlut-social-sciences-journal-cn-submission) | Journal of Dalian University of Technology (Social Sciences) Submission | `gb-t-7714-2015-numeric` | [《大连理工大学学报（社会科学版）》论文格式](https://xbsk.dlut.edu.cn/info/1919/4141.htm) |
 | [《大气科学》普通研究论文投稿稿](chinese-journal-atmospheric-sciences-submission) | Chinese Journal of Atmospheric Sciences Research Submission | Zotero 中文样式 | [中国科学院大气科学期刊平台：《大气科学》征稿简则](https://www.iapjournals.ac.cn/dqkx/zgjz) |
@@ -1211,7 +1211,7 @@
 | [《塑料工业》投稿稿](china-plastics-industry-cn-submission) | China Plastics Industry Submission | Zotero 中文样式 | [《塑料工业》现行官网投稿须知](https://www.eshukan.com/sci/scidisplayj.aspx?jid=6245&jtype=0) |
 | [塑料科技投稿稿](plastics-science-and-technology-cn-submission) | Plastics Science and Technology Submission | Zotero 中文样式 | [《塑料科技》2026年正式刊载稿约（GB/T 7714—2015）](https://slkj.publish.founderss.cn) |
 | [《塑料》投稿稿](plastics-cn-submission) | Plastics Submission | `gb-t-7714-2015-numeric` | [《塑料》官方投稿指南（现行栏目）](https://www.plasticsci.com.cn/CN/column/item75.shtml) |
-| [《塑性工程学报》投稿稿](journal-of-plasticity-engineering-cn-submission) | Journal of Plasticity Engineering Submission | `gb-t-7714-2015-numeric` | [《塑性工程学报》编辑部《中文模板》及《论文写作要求》](https://sxgc.cbpt.cnki.net/portal) |
+| [《塑性工程学报》投稿稿](journal-of-plasticity-engineering-cn-submission) | Journal of Plasticity Engineering Submission | [references.csl](https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/journal-of-plasticity-engineering-cn-submission/references.csl) | [塑性工程学报 投稿须知](https://sxgc.cbpt.cnki.net/portal/journal/portal/client/news/sxgc_1c2ae34e-ac70-4d1b-ab2a-f952021a15da) |
 | [《隧道建设（中英文）》投稿稿](tunnel-construction-cn-submission) | Tunnel Construction Submission | Zotero 中文样式 | [《隧道建设（中英文）》排版模板（2026第24届两岸研讨会正式转载）](https://ctta.org/zh-TW/blogs/313) |
 | [台湾研究投稿论文](taiwan-studies-cn-submission) | Taiwan Studies Submission | Zotero 中文样式 | [编辑部2025年4月征稿启事及2026年12月新官方期刊平台](https://lsxb.ajcass.com/cn/sktwyj) |
 | [太平洋学报投稿论文](pacific-journal-cn-submission) | Pacific Journal Submission | Zotero 中文样式 | [《太平洋学报》官方原刊2024年第10期](https://www.pacificjournal.com.cn/CN/article/openArticlePDF.jsp?id=375#page=9) |

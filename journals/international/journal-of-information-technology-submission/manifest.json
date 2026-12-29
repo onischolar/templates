@@ -1,0 +1,122 @@
+{
+  "id": "journal-of-information-technology-submission",
+  "name": {
+    "zh": "《信息技术杂志》投稿",
+    "en": "Journal of Information Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《信息技术杂志》的研究论文、学术综述与观点稿。",
+    "en": "Research papers, scholarly reviews and perspectives for Journal of Information Technology."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "sage-harvard",
+  "reference": {
+    "label": "Journal of Information Technology Submission Guidelines",
+    "url": "https://journals.sagepub.com/author-instructions/JIN"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": {
+        "zh": "投稿信含创新贡献说明，补充材料另交；用相应导出或完整核对稿查看。",
+        "en": "The contribution statement belongs in the separate cover letter; supplement is also separate. Use these exports or the complete check copy."
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "supplement",
+        "complete",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplemental material"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript"
+        },
+        "cover": {
+          "zh": "投稿信和贡献说明",
+          "en": "Cover letter and contribution statement"
+        }
+      }
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "options": [
+        "times",
+        "arial"
+      ],
+      "default": "times",
+      "setup": true,
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "consent-participate",
+    "consent-publication",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "correspondence",
+    "cover-letter",
+    "contribution-statement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "correspondence",
+      "cover-letter",
+      "contribution-statement"
+    ]
+  }
+}

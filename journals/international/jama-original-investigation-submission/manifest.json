@@ -46,13 +46,17 @@
         "en": "Export file",
         "zh": "导出文件"
       },
-      "description": "Choose full, article or supplement. Create a separate supplement draft for its own consecutive reference numbering.",
+      "description": {
+        "zh": "投稿正文含文末表格、图题。图件与补充附录另交时选择对应文件；完整核对稿含全部。",
+        "en": "Main has end tables and legends. Select Separate figures or Separate supplementary appendix for those files."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
         "review-copy",
         "manuscript",
-        "supplement"
+        "supplement",
+        "figures"
       ],
       "optionLabels": {
         "review-copy": {
@@ -66,6 +70,10 @@
         "supplement": {
           "en": "Separate supplementary appendix",
           "zh": "独立补充附录"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
         }
       }
     }
@@ -116,6 +124,7 @@
     "bibliography",
     "figure-legends",
     "tables",
+    "figures",
     "appendix"
   ]
 }

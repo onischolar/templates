@@ -3,12 +3,13 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  show: oni-figures
   let get(k, default: none) = meta.at(k, default: default)
-  let slot(k) = slots.at(k, default: none)
+  let slot(k) = slots.at(if meta.is_blind and k in ("data-availability","ethics","competing-interests","funding"){k+"-blind"}else{k}, default: none)
   let has(k) = slot(k) not in (none, [], [ ])
 
   let mode = get("document_mode", default: "review-copy")
-  let is-title = false
+  let is-title = mode == "title-page"
   let is-main = mode == "manuscript"
   let named = not meta.is_blind
 
@@ -31,8 +32,9 @@
     if val not in ("",none,[]) { [#strong(title) #val]; parbreak() }
   }
   let sections = ()
-  let abs-parts = ()
+  let abs-parts = (("abstract-background",[]),("abstract-methods",[]),("abstract-results",[]),("abstract-conclusions",[]))
   let has-abstract = has("abstract") or abs-parts.any(x=>has(x.first()))
+  let lead=15.6pt
   let has-body = has("body") or ("introduction","methods","results","discussion","bibliography","tables","figures","appendix").any(has)
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper: "a4", margin: 1in, numbering: "1", number-align: bottom+right)
@@ -59,6 +61,69 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:18pt,gap:5pt)
+  let art-data(f)=context{
+    let p=oni-parts(f)
+    if p==none{return}
+    let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+    pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
+  }
+  let destination(k)=if k==table{[is presented before the reference list.]}else{[is supplied separately.]}
+  let capture(content,source-only:false)={
+    show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
+      art-data(f)
+      let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+      if not source-only{block(width:100%,above:6pt,below:6pt,[#f.supplement #n #destination(f.kind)])}
+    }
+    show table:t=>pdf.artifact([
+      #metadata((kind:table,n:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<art-item>
+      #if not source-only{block(width:100%,above:6pt,[[Unnumbered table] #destination(table)])}
+    ])
+    if source-only{
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<source-note>])}
+      pdf.artifact(content)
+    }else{content}
+  }
+  show footnote.entry:e=>context if not query(<table-note>).any(m=>m.value.loc==e.note.location()) and (mode not in ("tables","figures","legends") or not query(<source-note>).any(m=>m.value==e.note.location())){e}
+  let table-with-notes(body,i,note:none)={
+    counter("local-table-note").update(0)
+    context {
+      {show footnote:f=>{
+        counter("local-table-note").step()
+        context {
+          let index=counter("local-table-note").get().first()
+          let mark=numbering("a",index)
+          [#super(mark)#metadata((table:i,mark:mark,loc:f.location(),body:f.body))<table-note>]
+        }
+      };body}
+      if note!=none{block(note)}
+      context for item in query(<table-note>).filter(m=>m.value.table==i){block(width:100%,above:4pt,[#super(item.value.mark) #item.value.body])}
+    }
+  }
+  let replay(kind,legends:false,caption-only:false)=context{
+    set par(leading:lead,spacing:lead,first-line-indent:0pt)
+    for (i,p) in query(<art-item>).map(m=>m.value).filter(x=>x.kind==kind).enumerate(){
+      if i>0 and not legends{pagebreak(weak:true)}
+      let cap=if p.n!=none{block(width:100%,above:6pt,below:7pt,sticky:kind==table and not caption-only or p.translated!=none or p.note!=none,[*#p.supplement #p.n.* #p.title])}else{p.title}
+      if kind==table{
+        cap
+        if p.translated!=none{block(sticky:true,p.translated)}
+        if not caption-only{table-with-notes(p.body,i,note:p.note)}
+      }else{
+        if not legends{align(center,p.body)}
+        cap
+        if p.translated!=none{block(sticky:p.note!=none,p.translated)}
+        if p.note!=none{block(p.note)}
+        p.footnotes
+      }
+    }
+  }
+  let body-parts()={part("introduction","Introduction");part("methods","Methods");part("results","Results");if has("body"){slot("body");parbreak()};part("discussion","Discussion")}
+  let combined()={body-parts();slot("tables");slot("figures")}
+  if mode=="figures"{capture(combined(),source-only:true);replay(image)}
+  else if mode=="legends"{capture(combined(),source-only:true);replay(image,legends:true);part("figure-legends","Additional figure legends")}
+  else if mode=="supplement"{if has("appendix"){part("appendix","Supplementary material")};if has("bibliography"){heading(numbering:none,[References]);render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)}}
+  else {
   if not is-main or not false {
     {
       set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
@@ -92,6 +157,7 @@
         field("abstract_word_count",[Abstract word count:])
       }
       if named { for (k,title) in sections { part(k,title) } }
+      part("take-home-message","Take-home message")
     }
   } else {
     if meta.title!="" { block(below:12pt, text(size:14pt,weight:"bold",meta.title)) }
@@ -103,31 +169,28 @@
       heading(numbering:none)[Abstract]
       if has("abstract") { slot("abstract"); parbreak() }
       for (key,title) in abs-parts {
-        if has(key) { [#strong(title) #slot(key)]; parbreak() }
+        if has(key) { slot(key); parbreak() }
       }
     }
   }
   if meta.keywords_list.len()>0 { [*Keywords:* #meta.keywords_list.join(", ")]; parbreak() }
-  part("take-home-message","Take-home message")
-  part("introduction","Introduction")
-  part("methods","Methods")
-  part("results","Results")
-  if has("body") { slot("body"); parbreak() }
-  part("discussion","Discussion")
+  if is-main{capture(combined())}else{body-parts()}
   part("ethics","Ethics approval and consent to participate")
   part("acknowledgements","Acknowledgments",allow:named)
-  part("funding","Funding",allow:named)
-  part("competing-interests","Competing interests",allow:named)
+  part("funding","Funding")
+  part("competing-interests","Competing interests")
   part("author-contributions","Author contributions",allow:named)
   part("data-availability","Availability of data and materials")
+  if is-main {context if query(<art-item>).any(x=>x.value.kind==table){heading(numbering:none,[Tables]);replay(table)}}else{part("tables","Tables")}
   if has("bibliography") {
 
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
   }
-  part("tables","Tables")
-  part("figure-legends","Figure legends")
-  part("figures","Figures")
-  part("appendix","Supplementary material")
+  if is-main {
+    context if query(<art-item>).any(x=>x.value.kind==image) or has("figure-legends"){heading(numbering:none,[Figure legends]);replay(image,legends:true);if has("figure-legends"){slot("figure-legends");parbreak()}}
+    if has("appendix"){parbreak();[Supplementary material is supplied separately.];parbreak()}
+  }else{part("figure-legends","Figure legends");part("figures","Figures");part("appendix","Supplementary material")}
   }
+}
 }

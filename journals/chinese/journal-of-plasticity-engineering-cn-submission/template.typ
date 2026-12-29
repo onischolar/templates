@@ -156,16 +156,8 @@
   show figure.where(kind:image):it=>context {
     if it.placement!=none {set place(clearance:calc.max(pitch.to-absolute(),place.clearance.to-absolute()));it}else{it}
   }
-  set table(stroke:none,inset:(x:3.5pt,y:2.7pt),align:center+horizon)
-  show table:it=>{
-    let head=it.children.first(default:none)
-    if head!=none and head.func()==table.header and not it.children.any(c=>c.func() in (table.hline,table.vline)) {
-      let args=it.fields()
-      let body=args.remove("children")
-      table(..args,table.header(table.hline(stroke:.75pt),..head.children,table.hline(stroke:.45pt),
-        repeat:head.at("repeat",default:true)),..body.slice(1),table.hline(stroke:.75pt))
-    } else {it}
-  }
+  set table(stroke:(_,y)=>if y==0{(top:.75pt,bottom:.45pt)},inset:(x:3.5pt,y:2.7pt),align:center+horizon)
+  show table:it=>block(breakable:true,stroke:(bottom:.75pt),it)
   show table:set text(font:latin+serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
   let article()={
@@ -177,8 +169,13 @@
       set par(first-line-indent:0pt,hanging-indent:18pt,leading:7.55pt,spacing:7.55pt,justify:true)
       let counterparts=rows("references_en")
       {slots.at("bib_manual", default: none)}; for (i,e) in bib.enumerate() {
-        [#e.label#h(.55em)#e.body#if e.target!=none {label(e.target)}]
-        let translation=if not e.lang.starts-with("en") {row-value(counterparts,str(i+1))} else {""}
+        let translation=if e.lang=="zh" {row-value(counterparts,str(i+1))} else {""}
+        let entry=if has(translation) {
+          let parts=e.body.fields().at("children",default:(e.body,))
+          let split=parts.position(x=>x.func()==linebreak)
+          if split!=none {parts.slice(0,split).join()} else {e.body}
+        } else {e.body}
+        [#e.label#h(.55em)#entry#if e.target!=none {label(e.target)}]
         if has(translation) {linebreak();text(font:latin,translation)}
         parbreak()
       }

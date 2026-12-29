@@ -99,18 +99,12 @@
    if p(en){linebreak();tf([#if tab{[Tab.]}else{[Fig.]} #idx#h(.55em)#en],9pt,ft:l,w:"bold")}
   },9pt,a:6pt,b:6pt,g:4pt,ctr:true,sticky:tab)
  }
- set table(stroke:none,align:center,inset:(x:3pt,y:2.4pt))
+ set table(stroke:(_,y)=>if y==0{(top:.75pt,bottom:.4pt)},align:center,inset:(x:3pt,y:2.4pt))
  show table.cell:set text(font:song,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
  show table.cell:co=>{
   show regex("[A-Za-z0-9]+"):v=>tf(v,8pt,ft:l)
   co
- }
- show table:q=>{
-  let hd=q.children.at(0,default:none)
-  if hd!=none and hd.func()==table.header and not q.children.any(v=>v.func() in (table.hline,table.vline)){
-   table(columns:q.columns,align:q.align,inset:q.inset,table.header(table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.4pt)),..q.children.slice(1),table.hline(stroke:.75pt))
-  }else{q}
  }
  let private-matter()={
   let d=((([收稿日期：]),f("received")),(([修回日期：]),f("revised"))).filter(q=>p(q.last()))
@@ -157,7 +151,7 @@
   for e in slots.bib_entries{
    let e2=if e.lang=="zh"{bibt.at(e.key,default:none)}
    if e.target!=none{[#metadata(none)#label(e.target)]}
-   pad(left:18pt,par({h(-18pt);if e.label!=none{e.label;h(.45em)};e.body;if p(e2){linebreak();tf(e2,9pt,ft:l)}}))
+   pad(left:18pt,par({h(-18pt);if e.label!=none{e.label;h(.45em)};if p(e2){let parts=e.body.fields().at("children",default:(e.body,));let split=parts.position(x=>x.func()==linebreak);if split!=none{parts.slice(0,split).join()}else{e.body};linebreak();tf(e2,9pt,ft:l);if not e2.contains("(in Chinese)"){tf([ (in Chinese).],9pt,ft:l)}}else{e.body}}))
   }
  }
 }
