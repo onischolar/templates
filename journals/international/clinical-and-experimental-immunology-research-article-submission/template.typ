@@ -129,7 +129,7 @@
   }
   let image-legend(f) = context {
     let p = oni-parts(f)
-    if p == none { [Image supplied separately. Choose Export mode → Figure proof to export it automatically.] }
+    if p == none { [Image supplied separately.] }
     else {
       block(width: 100%, above: 8pt, below: 8pt, {
         set align(left)
@@ -139,16 +139,16 @@
         alt-line(meaningful-alt(p.body,p.title))
         if p.note != none { parbreak(); p.note }
         parbreak()
-        text(style: "italic", [Original image is supplied separately. Choose Export mode → Figure proof to export it automatically.])
+        text(style: "italic", [Original image is supplied separately.])
       })
     }
   }
   let mark-image(f) = context {
     let p = oni-parts(f)
-    if p == none { return [Image supplied separately. Choose Export mode → Figure proof to export it automatically.] }
+    if p == none { return [Image supplied separately.] }
     let n = f.counter.at(f.location()).first()
     [#metadata((number: numbering(f.numbering, n), title: p.title, note: p.note, translated: p.translated, alt: meaningful-alt(p.body,p.title)))<deferred-legend>]
-    block(width: 100%, above: 8pt, below: 8pt, align(left, [Figure #numbering(f.numbering, n) is supplied separately. Find its caption in Figure legends. Choose Export mode → Figure proof to export the original automatically.]))
+    block(width: 100%, above: 8pt, below: 8pt, align(left, [Figure #numbering(f.numbering, n) is supplied separately. Its caption appears in Figure legends.]))
   }
   let deferred-legends() = context {
     let items = query(<deferred-legend>).map(x => x.value)
@@ -242,18 +242,18 @@
         show figure.where(kind: image): f => image-legend(f)
         s("figures")
       }
-      if (has(s("graphical-abstract")) or has(s("graphical-abstract-text")) ) { block(width: 100%, above: 8pt, [Graphical abstract is submitted separately. Choose Export mode → Graphical abstract.]) }
-      if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For an independently numbered reference list, create a separate supplement manuscript.]) }
+      if (has(s("graphical-abstract")) or has(s("graphical-abstract-text")) ) { block(width: 100%, above: 8pt, [Graphical abstract is submitted separately.]) }
+      if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. For an independently numbered reference list, create a separate supplement manuscript.]) }
     } else {
       section("figure-legends", [Figure legends], fresh: true)
       section("figures", [Figures], fresh: true)
       if mode == "complete" and supplied { pagebreak(weak: true); supplement-content() }
-      else if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a separate supplement manuscript.]) }
+      else if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. For independently numbered references, create a separate supplement manuscript.]) }
       if mode == "complete" {
         show figure.where(kind: image): set figure(numbering: none)
         section("graphical-abstract", [Graphical abstract], fresh: true)
         section("graphical-abstract-text", [Graphical abstract text])
-      } else if (has(s("graphical-abstract")) or has(s("graphical-abstract-text")) ) { [Graphical abstract is submitted separately. Choose Export mode → Graphical abstract.] }
+      } else if (has(s("graphical-abstract")) or has(s("graphical-abstract-text")) ) { [Graphical abstract is submitted separately.] }
     }
   }
 }

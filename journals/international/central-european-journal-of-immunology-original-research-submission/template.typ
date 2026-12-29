@@ -126,7 +126,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(kind)=if mode=="complete"{[is included after the reference list.]}else if kind==table{[is submitted separately. Select Separate tables to review it.]}else{[is submitted separately. Select Separate figures to review it.]}
+  let destination(kind)=if mode=="complete"{[is included after the reference list.]}else if kind==table{[is submitted separately.]}else{[is submitted separately.]}
   let capture(content,source-only:false,notices:true)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -245,8 +245,8 @@
       field([Uncropped Western Blots],s("western-blots"))
       if named{field([Cover letter],s("cover-letter"));field([AI disclosure in cover letter],s("ai-cover"))}
     }
-    else if has(s("appendix")) or has(s("supplementary")){block(width:100%,above:lead,[Supplementary material is provided separately. Choose Supplementary material.])}
-    if mode!="complete" and has(s("graphical-abstract")){[Graphical abstract is supplied separately. Choose Graphical abstract.];parbreak()}
-    if mode!="complete" and has(s("western-blots")){[Uncropped Western Blots are supplied separately. Choose Uncropped Western Blots.];parbreak()}
+    else if has(s("appendix")) or has(s("supplementary")){block(width:100%,above:lead,[Supplementary material is provided separately.])}
+    if mode!="complete" and has(s("graphical-abstract")){[Graphical abstract is supplied separately.];parbreak()}
+    if mode!="complete" and has(s("western-blots")){[Uncropped Western Blots are supplied separately.];parbreak()}
   }
 }

@@ -232,8 +232,7 @@
     print-references()
   }else if mode=="title-page"{print-title()}
   else{
-    print-title(details:not is-main)
-    if is-main and named and author-list.len()>0{block(width:100%,author-list.map(a=>a.name).join(", "))}
+    print-title(details: not is-main or named)
     if not is-main and (meta.title!="" or author-list.len()>0) and (has-abstract or has-main){pagebreak(weak:true)}
     if is-main{capture(print-abstract())}else{print-abstract()}
     print-keywords()

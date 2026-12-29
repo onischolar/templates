@@ -118,7 +118,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(k)=if k==table{[is supplied separately. Choose Export file → Separate tables.]}else{[is supplied separately. Choose Export file → Separate figures.]}
+  let destination(k)=if k==table{[is supplied separately.]}else{[is supplied separately.]}
   let capture(content,source-only:false)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -230,8 +230,8 @@
       replay(image,legends:mode!="complete");field([Additional figure captions],s("figure-legends"))
     }
     if mode=="complete"{supplement(); if named{field([Cover letter],s("cover-letter"))}}else{
-      if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-caption")){[Appendices and supporting material are submitted separately. Choose Export file → Appendices and supporting information.];parbreak()}
-      if named and has(s("cover-letter")){[The cover letter is submitted separately. Choose Export file → Cover letter.];parbreak()}
+      if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-caption")){[Appendices and supporting material are submitted separately.];parbreak()}
+      if named and has(s("cover-letter")){[The cover letter is submitted separately.];parbreak()}
     }
     if mode=="complete"{context if query(<art-item>).any(x=>x.value.kind==image){pagebreak(weak:true)}}
     alt-list()

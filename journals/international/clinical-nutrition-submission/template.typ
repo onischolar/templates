@@ -253,7 +253,7 @@
       }
     }
     if not is-main { print-supplement() } else if ("appendix","supplementary","supplementary-references").any(has) {
-      oni-export-notice("Appendix material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")
+      oni-export-notice("Appendix material: Submit this separately.", "附录需另交。", "附錄須另行提交。")
     }
   }
 }

@@ -182,13 +182,13 @@
     appendix()
     if mode=="review-copy" {section("Supplementary material","supplement");section("Highlights","highlights");section("Graphical abstract","graphical-abstract")} else if mode == "manuscript" {
       if slots.at("supplement", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately. Select “Supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补材”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supplementary material: Submit this separately.", "补充材料需另交。", "補充材料須另行提交。")))
     }
       if slots.at("highlights", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Highlights: Submit this separately. Select “Highlights” under Export file to create it.", "研究亮点需另交。请在“导出文件”中选择“研究亮点”生成文件。", "研究亮點須另行提交。請在「匯出檔案」中選擇「研究亮點」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Highlights: Submit this separately.", "研究亮点需另交。", "研究亮點須另行提交。")))
     }
       if slots.at("graphical-abstract", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Graphical abstract: Submit this separately. Select “Graphical abstract” under Export file to create it.", "图文摘要需另交。请在“导出文件”中选择“图形摘要”生成文件。", "圖文摘要須另行提交。請在「匯出檔案」中選擇「圖形摘要」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Graphical abstract: Submit this separately.", "图文摘要需另交。", "圖文摘要須另行提交。")))
     }
     }
   }

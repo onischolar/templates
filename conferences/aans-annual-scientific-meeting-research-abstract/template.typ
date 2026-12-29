@@ -37,7 +37,7 @@
     let parts = oni-parts(it)
     let title = if parts != none { parts.title } else if it.caption != none { it.caption.body } else { none }
     block(width: 100%, above: 5pt, below: 5pt, [
-      Figures and tables are not accepted in the submitted abstract. Choose Full preview to review the original.
+      Figures and tables are not accepted in the submitted abstract.
       #if has(title) { parbreak(); title }
     ])
   } }
@@ -87,7 +87,7 @@
   }
   if preview { refs() }
   else if has(s("bib_manual")) or has(s("bibliography")) {
-    block(above:7pt)[The portal has no separate reference-list field. Choose Full preview to review the references.]
+    block(above:7pt)[The portal has no separate reference-list field.]
   }
   if preview {
     if meta.keywords_list.len() > 0 { [*Keywords:* #meta.keywords_list.join(", ")]; parbreak() }
@@ -95,10 +95,10 @@
       if has(s(k)) { s(k); parbreak() }
     }
   } else if ("figures", "tables").any(k => has(s(k))) {
-    block(above: 7pt)[Figures and tables are not accepted in the submitted abstract. Choose Full preview to review them.]
+    block(above: 7pt)[Figures and tables are not accepted in the submitted abstract.]
   }
   if mode == "abstract-body" and meta.keywords_list.len() > 0 {
-    block(above: 7pt)[Enter the keywords in their separate submission field. Choose Full preview to see the keyword list.]
+    block(above: 7pt)[Enter the keywords in their separate submission field.]
   }
   let extra = ("appendix", "supplementary").any(k => has(s(k)))
   if preview {
@@ -113,6 +113,6 @@
       s("acknowledgements")
     }
   } else if mode == "abstract-body" and extra {
-    block(above: 7pt)[Additional material is outside the submission abstract. Choose Export mode → Full preview to review it.]
+    block(above: 7pt)[Additional material is outside the submission abstract.]
   }
 }

@@ -174,6 +174,6 @@
     if has(s("appendix")){pagebreak(weak:true);supplementary(appendix-only:mode!="complete")}
     else if mode=="complete"{supplementary()}
     if mode!="complete" and (has(s("supplementary")) or has(s("supplementary-references"))){block(width:100%,above:6pt,below:6pt,[Supplementary material is supplied separately. Choose Supplementary material.])}
-    if named and has(s("cover-letter")){if mode=="complete"{field([Cover letter],s("cover-letter"))}else{block([Choose Cover letter to export the letter.])}}
+    if named and has(s("cover-letter")){if mode=="complete"{field([Cover letter],s("cover-letter"))}else{block([The cover letter is supplied separately.])}}
   }
 }

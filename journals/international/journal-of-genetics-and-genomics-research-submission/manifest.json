@@ -1,0 +1,210 @@
+{
+  "id": "journal-of-genetics-and-genomics-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "遗传学报（Journal of Genetics and Genomics）研究论文投稿稿",
+    "en": "Journal of Genetics and Genomics Research Article"
+  },
+  "description": {
+    "zh": "适用于 JGG 原创研究论文投稿。方法置于讨论之后，三线表列于参考文献之后，独立图件及补充材料。",
+    "en": "JGG original research articles, with Methods after Discussion, three-line tables after references, separate figures and supplementary material."
+  },
+  "reference": {
+    "label": "Journal of Genetics and Genomics Guide for Authors",
+    "url": "https://www.jgenetgenomics.cn/news/gfa.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-genetics-and-genomics-research-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "单匿名投稿关闭匿名，导出具名主稿；图件原文件与补充材料另交，表格排在文献之后。",
+        "en": "For single-anonymized review, export the named manuscript. Submit original art and supplement separately; tables follow references."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件字数。",
+        "en": "Manuscript word count."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "启用后使用双倍行距。",
+        "en": "Use double line spacing."
+      }
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "1.5倍行距",
+        "en": "1.5 line spacing"
+      },
+      "description": {
+        "zh": "启用1.5倍行距；保持双倍行距关闭。",
+        "en": "Use 1.5 line spacing; leave double spacing off."
+      },
+      "default": false,
+      "setup": true
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "co_first_authors": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first authors"
+      },
+      "description": {
+        "zh": "共同第一作者的全名，用英文分号分隔，应与作者名单完全相同。",
+        "en": "Exact full names of co-first authors, separated by semicolons as in the manuscript’s author list."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "methods",
+    "discussion",
+    "results",
+    "introduction",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "informed-consent",
+    "informed-consent-blind",
+    "code-availability",
+    "code-availability-blind",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "tables",
+    "figures",
+    "cover-letter",
+    "cover-related-work"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "co_first_authors"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-work",
+      "ethics-statement",
+      "informed-consent",
+      "code-availability"
+    ]
+  }
+}

@@ -228,6 +228,6 @@
     if complete{replay(kind:image)}
     if ("graphical-abstract","graphical-key-question","graphical-main-findings","graphical-conclusions","graphical-abbreviations","graphical-legend").any(k=>has(s(k))){if complete{pagebreak(weak:true);heading(numbering:none,[Graphical abstract]);for (title,k) in (([Key Question],"graphical-key-question"),([Main Findings],"graphical-main-findings"),([Conclusions / Take-home Message],"graphical-conclusions"),([Abbreviations],"graphical-abbreviations"),([Figure legend],"graphical-legend")){if k=="graphical-abbreviations"{s("graphical-abstract")};field(title,s(k))}}else{block([The graphical abstract is supplied separately. Choose Graphical abstract.])}}
     if supplied{if complete{pagebreak(weak:true);supplementary()}else{block(width:100%,above:6pt,below:6pt,[Supplementary material is supplied separately. Choose Supplementary material.])}}
-    if named and has(s("cover-letter")){if complete{field([Cover letter],s("cover-letter"))}else{block(width:100%,above:6pt,below:6pt,[Choose Cover letter to export the letter.])}}
+    if named and has(s("cover-letter")){if complete{field([Cover letter],s("cover-letter"))}else{block(width:100%,above:6pt,below:6pt,[The cover letter is supplied separately.])}}
   }
 }

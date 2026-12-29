@@ -1,0 +1,125 @@
+{
+  "id": "machine-intelligence-research-submission",
+  "name": {
+    "zh": "Machine Intelligence Research 投稿稿",
+    "en": "Machine Intelligence Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于《机器智能研究》研究论文与综述，提供本刊当前 Word 双栏和 LaTeX 单栏稿式、AIGC 声明及补充材料。",
+    "en": "Research articles and reviews in MIR’s current Word two-column and LaTeX single-column formats, including the AIGC disclosure."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "class": "article",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Machine Intelligence Research Guide for Authors",
+    "url": "https://www.mi-research.net/GuideforAuthors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/machine-intelligence-research-submission/references.csl",
+  "params": {
+    "layout": {
+      "type": "string",
+      "default": "word",
+      "options": [
+        "word",
+        "latex"
+      ],
+      "label": {
+        "zh": "排版式",
+        "en": "Manuscript layout"
+      },
+      "optionLabels": {
+        "word": {
+          "zh": "Word 双栏版式",
+          "en": "Word two-column"
+        },
+        "latex": {
+          "zh": "LaTeX 单栏版式",
+          "en": "LaTeX single-column"
+        }
+      },
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover-letter"
+      ],
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "摘要不引用文献，完整稿保留原内容。主稿需有 AIGC 声明、利益冲突及作者简介。",
+        "en": "No reference in the abstract; complete proof retains it. Include AIGC disclosure, competing interests and author biographies."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "appendix",
+    "bibliography",
+    "biography",
+    "author-biographies",
+    "author-note",
+    "contact-details",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "ai-declaration",
+      "competing-interests",
+      "ethics-approval",
+      "consent-publication",
+      "data-availability",
+      "author-contributions",
+      "biography",
+      "author-biographies",
+      "author-note",
+      "contact-details",
+      "cover-letter"
+    ]
+  }
+}

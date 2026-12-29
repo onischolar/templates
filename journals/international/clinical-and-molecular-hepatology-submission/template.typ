@@ -131,7 +131,7 @@
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:f.at("alt",default:none)))<submission-art>])
         if not source-only{
           if f.kind==table{block(width:100%,above:6pt,below:6pt,[Insert Table #n here.])}
-          else{block(width:100%,above:6pt,below:6pt,[Insert Figure #n here — select Separate figures to export the image.])}
+          else{block(width:100%,above:6pt,below:6pt,[Insert Figure #n here — supplied separately.])}
         }
       }else if not source-only{f}
     }
@@ -197,7 +197,7 @@
         {show figure.where(kind:image):f=>f.body;s("graphical-abstract")}
         counter(figure.where(kind:image)).update(0)
         parbreak()
-      }else{block(width:100%,oni-export-notice("Graphical abstract: Submit this separately. Select “Graphical abstract” under Export file to create it.", "图文摘要需另交。请在“导出文件”中选择“图形摘要”生成文件。", "圖文摘要須另行提交。請在「匯出檔案」中選擇「圖形摘要」產生檔案。"))}
+      }else{block(width:100%,oni-export-notice("Graphical abstract: Submit this separately.", "图文摘要需另交。", "圖文摘要須另行提交。"))}
     }
     if has(s("body")){
       if mode=="main"{capture(s("body"),tables:true)}else{capture(s("body"),tables:true,images:false)}
@@ -217,7 +217,7 @@
     if has(s("appendix")){pagebreak(weak:true);appendix()}
     if has(s("supporting-information")){
       if mode=="complete"{pagebreak(weak:true);section("supporting-information","Supplementary material")}
-      else{block(width:100%,oni-export-notice("Supplementary material: Submit this separately. Select “Supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。"))}
+      else{block(width:100%,oni-export-notice("Supplementary material: Submit this separately.", "补充材料需另交。", "補充材料須另行提交。"))}
     }
   }
   if mode in ("figures","tables"){

@@ -1,0 +1,154 @@
+{
+  "id": "annals-of-public-and-cooperative-economics-submission",
+  "name": {
+    "zh": "《公共与合作经济学年鉴》投稿稿",
+    "en": "Annals of Public and Cooperative Economics Submission"
+  },
+  "description": {
+    "zh": "适用于该刊法语或英语论文，著者年份引文、数学附录、具名及匿名稿。",
+    "en": "English or French research manuscript with author-date citations, mathematical appendices, and named or anonymous review copies."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-public-and-cooperative-economics-submission/citation.csl",
+  "reference": {
+    "label": "Annals of Public and Cooperative Economics Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14678292/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿内排图表及附录；题页、图件、表格、图题和补材可另导，匿名由软件控制。",
+        "en": "Main includes artwork and appendices. Export title page, figures, tables, legends and supplements separately. Use anonymous review."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "具名题页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supporting information"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics statement"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "bibliography",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "conflicts-blind",
+    "data-availability-blind",
+    "ethics-blind",
+    "contact-details",
+    "present-address"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "author-contributions",
+      "ai-declaration",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

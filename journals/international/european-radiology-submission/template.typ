@@ -163,7 +163,7 @@
   } else if mode == "title-page" {
     print-title()
   } else {
-    print-title(details: not is-main)
+    print-title(details: not is-main or named)
     print-abstract()
     print-keywords()
     if ("key-points", "clinical-relevance-statement").any(has) {

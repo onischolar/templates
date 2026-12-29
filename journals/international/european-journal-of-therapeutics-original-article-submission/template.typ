@@ -142,7 +142,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(kind)=if mode=="complete"{[is included after the reference list.]}else if kind==table{[is submitted separately. Select Separate tables to review it.]}else{[is submitted separately. Select Separate figures to review it.]}
+  let destination(kind)=if mode=="complete"{[is included after the reference list.]}else if kind==table{[is submitted separately.]}else{[is submitted separately.]}
   let capture(content,source-only:false,notices:true)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -236,12 +236,12 @@
     if named and mode!="complete" and ("acknowledgements","funding","author-contributions","preprint","author-contacts","presentation").any(k=>has(s(k))){[Title-page declarations are included in the separate Title page export.];parbreak()}
     refs()
     if mode=="complete"{replay(table)}
-    else{context if query(<art-item>).any(m=>m.value.kind==table){[Tables are supplied separately. Choose Separate tables.];parbreak()}}
+    else{context if query(<art-item>).any(m=>m.value.kind==table){[Tables are supplied separately.];parbreak()}}
     if mode!="complete"{context if query(<art-item>).any(m=>m.value.kind==image){heading(numbering:none,[Figure Legends])}}
     replay(image,legend:mode!="complete")
     field([Figure legends],s("figure-legends"))
     if mode=="complete"{field([Main Points],s("main-points"));supplement();if named{field([Cover letter],s("cover-letter"));field([AI disclosure in cover letter],s("ai-cover"))}}
-    else if has(s("main-points")){[Main points are supplied separately. Choose Main points.];parbreak()}
-    if mode!="complete" and (has(s("appendix")) or has(s("supplementary"))){block(width:100%,above:lead,[#[Supplementary material is provided separately. Choose Supplementary material.]])}
+    else if has(s("main-points")){[Main points are supplied separately.];parbreak()}
+    if mode!="complete" and (has(s("appendix")) or has(s("supplementary"))){block(width:100%,above:lead,[#[Supplementary material is provided separately.]])}
   }
 }

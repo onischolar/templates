@@ -159,7 +159,7 @@
   }
   let image-legend(f) = context {
     let p = oni-parts(f)
-    if p == none { [Image supplied separately. Choose Export mode → Full preview to view it.] }
+    if p == none { [Image supplied separately.] }
     else {
       block(width: 100%, above: 8pt, below: 8pt, {
         set align(left)
@@ -169,7 +169,7 @@
         alt-line(meaningful-alt(p.body,p.title))
         if p.note != none { parbreak(); p.note }
         parbreak()
-        text(style: "italic", [Original image is supplied separately. Choose Export mode → Full preview to view it.])
+        text(style: "italic", [Original image is supplied separately.])
       })
     }
   }
@@ -250,7 +250,7 @@
         show figure.where(kind: image): f => image-legend(f)
         section("figures", [Figure captions and alt text])
       }
-      if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For an independently numbered reference list, create a separate supplement manuscript.]) }
+      if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. For an independently numbered reference list, create a separate supplement manuscript.]) }
     } else {
       for (k,label) in (("tables",[Tables]),("figure-legends",[Figure legends]),("figures",[Figures])) {section(k,label,fresh:true)}
       if supplied { pagebreak(weak: true); supplement-content() }

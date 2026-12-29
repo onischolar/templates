@@ -180,13 +180,13 @@
         pdf.artifact([#metadata((kind: f.kind, body: if p==none {f.body}else{p.body}, title: if p==none {if f.caption==none {none}else{f.caption.body}}else{p.title}, translated: if p==none {none}else{p.translated}, note: if p==none {none}else{p.note}, alt: if p==none {none}else{p.body.at("alt",default:none)}, n: n, numbering: f.numbering, supplement: f.supplement))<oni-submission-art>])
         if not source-only {
           block(width: 100%, above: 6pt, below: 6pt)[
-            #if f.kind == table and table-end {[Table #n appears after References.]} else { [#if f.kind == table {[Table]} else {[Figure]} #n is submitted separately. Select Export mode → Separate #if f.kind==table {[tables]}else{[figures]}.] }
+            #if f.kind == table and table-end {[Table #n appears after References.]} else { [#if f.kind == table {[Table]} else {[Figure]} #n is submitted separately.] }
           ]
         }
       }
     }
     show table: t => if not tables and not source-only {t} else {
-      pdf.artifact([#metadata((kind: table, body: t, title: none, translated: none, note: none, alt: none, n: none, numbering: none, supplement: [Table]))<oni-submission-art>#if not source-only {block(above:6pt,below:6pt)[#if table-end {[Unnumbered table appears after References.]}else{[Unnumbered table is submitted separately. Select Export mode → Separate tables.]}]}])
+      pdf.artifact([#metadata((kind: table, body: t, title: none, translated: none, note: none, alt: none, n: none, numbering: none, supplement: [Table]))<oni-submission-art>#if not source-only {block(above:6pt,below:6pt)[#if table-end {[Unnumbered table appears after References.]}else{[Unnumbered table is submitted separately.]}]}])
     }
     if source-only {
       show selector(text).or(raw).or(quote):none
@@ -238,12 +238,12 @@
     }
     refs(fresh: true)
     if mode == "manuscript" {
-      if has(s("figures")) {[Figures are supplied separately. Select Export mode → Separate figures.]}
+      if has(s("figures")) {[Figures are supplied separately.]}
       if has(s("tables")) { capture-art(s("tables"),source-only:true); [Tables are submitted separately.] }
       capture-art(s("figures"),source-only:true)
       print-deferred(kind:image,legends:true)
       section("figure-legends",[Figure legends])
-      if supplied { [Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a separate supplement manuscript.] }
+      if supplied { [Supporting information is submitted separately. For independently numbered references, create a separate supplement manuscript.] }
     } else {
       section("tables", [Tables], fresh: true)
       section("figure-legends", [Figure legends], fresh: true)
@@ -252,5 +252,5 @@
       if named and has(s("cover-letter")) { section("cover-letter", [Cover letter], fresh: true) }
     }
   }
-  if mode=="manuscript" and keyword-values.len()>0 {keyword-notice("Keywords belong to the separate title page. Select “Title page” to export them.","关键词属于独立题名页，请选择“题名页”导出。","關鍵詞屬於獨立題名頁，請選擇「題名頁」匯出。")}
+  if mode=="manuscript" and keyword-values.len()>0 {keyword-notice("Keywords belong to the separate title page.","关键词属于独立题名页。","關鍵詞屬於獨立題名頁。")}
 }

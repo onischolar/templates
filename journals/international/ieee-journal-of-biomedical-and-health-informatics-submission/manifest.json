@@ -1,0 +1,155 @@
+{
+  "id": "ieee-journal-of-biomedical-and-health-informatics-submission",
+  "name": {
+    "zh": "IEEE 生物医学与健康信息学期刊投稿稿",
+    "en": "IEEE Journal of Biomedical and Health Informatics Manuscript"
+  },
+  "description": {
+    "zh": "IEEE Journal of Biomedical and Health Informatics 单盲主稿、录用稿及独立图表和稿件附件。",
+    "en": "IEEE Journal of Biomedical and Health Informatics single-anonymous submission, accepted manuscript and separate artwork."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "J-BHI Prepare and Submit Your Manuscript and General Information for Authors",
+    "url": "https://www.embs.org/jbhi/prepare-and-submit-your-manuscript/"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "final",
+        "preview",
+        "figures",
+        "tables",
+        "figure-legends",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter",
+        "response-to-reviewers"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response-to-reviewers": {
+          "zh": "独立审稿回复",
+          "en": "Response to Reviewers"
+        },
+        "final": {
+          "zh": "录用正文稿",
+          "en": "Accepted manuscript"
+        },
+        "figures": {
+          "zh": "独立插图",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "figure-legends": {
+          "zh": "独立图题",
+          "en": "Figure captions"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "初稿嵌图表；录用正文及独立图表图题另出。研究14页、综述16页（含补材）。",
+        "en": "Initial embeds artwork. Accepted text, figures, tables and captions are separate. Regular 14/review 16 pages including supplements."
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics-approval",
+    "ethics-approval-blind",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "cover-letter",
+    "response-to-reviewers",
+    "response-to-reviewers-blind",
+    "figure-legends"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter",
+      "response-to-reviewers",
+      "ai-declaration",
+      "ethics-approval"
+    ]
+  }
+}

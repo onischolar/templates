@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+  <info><title>Machine Intelligence Research</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/machine-intelligence-research-submission/references.csl</id><link href="https://www.mi-research.net/GuideforAuthors" rel="documentation"/><category citation-format="numeric"/><updated>2026-12-29T00:00:00+00:00</updated></info>
+  <macro name="author"><names variable="author"><name initialize-with=". " delimiter=", " et-al-min="7" et-al-use-first="6"/><et-al font-style="italic"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="pages"><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group></macro>
+  <macro name="publisher"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="editor"><names variable="editor"><name initialize-with=". " delimiter=", "/><label form="short" prefix=", " text-case="capitalize-first"/></names></macro>
+  <macro name="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></macro>
+  <macro name="online"><choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><group delimiter=", "><text value="[Online]"/><text variable="URL" prefix="Available: "/><date variable="accessed" form="text"/></group></else-if></choose></macro>
+  <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+  <bibliography second-field-align="flush" entry-spacing="0"><layout suffix=".">
+    <text variable="citation-number" prefix="[" suffix="]"/>
+    <group delimiter=". ">
+      <text macro="author"/>
+      <choose>
+        <if type="article-journal article-magazine article-newspaper" match="any"><group delimiter=". "><text variable="title"/><group delimiter=", "><text variable="container-title" font-style="italic"/><text variable="volume" prefix="vol. "/><text variable="issue" prefix="no. "/><text macro="pages"/><text macro="year"/></group></group></if>
+        <else-if type="chapter" match="any"><group delimiter=". "><text variable="title"/><group delimiter=", "><text variable="container-title" font-style="italic"/><text macro="edition"/><text macro="editor"/><text macro="publisher"/><text macro="pages"/><text macro="year"/></group></group></else-if>
+        <else-if type="paper-conference speech" match="any"><group delimiter=". "><text variable="title"/><group delimiter=", "><choose><if variable="container-title"><text variable="container-title" prefix="In " font-style="italic"/></if><else><text variable="event" prefix="In " font-style="italic"/></else></choose><text variable="publisher"/><text variable="event-place"/><text macro="pages"/><text macro="year"/></group></group></else-if>
+        <else-if type="book" match="any"><group delimiter=", "><text variable="title" font-style="italic"/><text macro="edition"/><text macro="publisher"/><text macro="pages"/><text macro="year"/></group></else-if>
+        <else><group delimiter=", "><text variable="title"/><text variable="container-title" font-style="italic"/><text variable="genre"/><text variable="number"/><text macro="publisher"/><text macro="pages"/><text macro="year"/></group></else>
+      </choose>
+      <text macro="online"/>
+    </group>
+  </layout></bibliography>
+</style>

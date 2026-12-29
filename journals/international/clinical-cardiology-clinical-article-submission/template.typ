@@ -235,19 +235,19 @@
       }
       refs(fresh:true)
       section("abbreviations", [Abbreviations and acronyms])
-      if (has(s("graphical-abstract")) or has(s("graphical-abstract-text")) ) { block(width: 100%, above: 8pt, [Graphical abstract is submitted separately. Choose Export mode → Graphical abstract.]) }
-      if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For an independently numbered reference list, create a separate supplement manuscript.]) }
+      if (has(s("graphical-abstract")) or has(s("graphical-abstract-text")) ) { block(width: 100%, above: 8pt, [Graphical abstract is submitted separately.]) }
+      if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. For an independently numbered reference list, create a separate supplement manuscript.]) }
     } else {
       refs(fresh:true)
       section("abbreviations", [Abbreviations and acronyms])
       for args in (("tables", [Tables]), ("figure-legends", [Figure legends]), ("figures", [Figures])) { section(..args, fresh: true) }
       if mode == "complete" and supplied { pagebreak(weak: true); supplement-content() }
-      else if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a separate supplement manuscript.]) }
+      else if supplied { block(width: 100%, above: 10pt, [Supporting information is submitted separately. For independently numbered references, create a separate supplement manuscript.]) }
       if mode == "complete" {
         show figure.where(kind: image): set figure(numbering: none)
         section("graphical-abstract", [Graphical abstract], fresh: true)
         section("graphical-abstract-text", [Graphical abstract text])
-      } else if (has(s("graphical-abstract")) or has(s("graphical-abstract-text")) ) { [Graphical abstract is submitted separately. Choose Export mode → Graphical abstract.] }
+      } else if (has(s("graphical-abstract")) or has(s("graphical-abstract-text")) ) { [Graphical abstract is submitted separately.] }
     }
   }
 }

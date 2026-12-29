@@ -1,0 +1,367 @@
+{
+  "id": "chinese-journal-of-aeronautics-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "中国航空学报（英文版）研究论文投稿稿",
+    "en": "Chinese Journal of Aeronautics Research Article"
+  },
+  "description": {
+    "zh": "适用于 Chinese Journal of Aeronautics 研究论文与综述投稿，支持双匿名、独立中英文题页信息表、原图和作者简介。",
+    "en": "CJA research and review manuscripts, with double-anonymous review, Chinese/English title information, separate figures and author biographies."
+  },
+  "reference": {
+    "label": "CJA Writing Template and Title Page",
+    "url": "https://hkxb.buaa.edu.cn/CN/column/column86.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chinese-journal-of-aeronautics-research-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "题页用于核对信息；签署官网原表后另交。匿名主稿开启匿名；原图、作者简介另交。",
+        "en": "Title page is for checking information; submit signed official forms as originals. Enable anonymity for review. Figures and bios separate."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "biographies",
+        "captions",
+        "title-page",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "题页信息／签署原件",
+          "en": "Title information / signed form"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Corresponding author and postal contact details. Enter each author’s current address in the author fields."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件字数。",
+        "en": "Manuscript word count."
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false,
+      "setup": true,
+      "description": {
+        "zh": "启用后使用双倍行距。",
+        "en": "Use double line spacing."
+      }
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "1.5倍行距",
+        "en": "1.5 line spacing"
+      },
+      "description": {
+        "zh": "启用1.5倍行距；保持双倍行距关闭。",
+        "en": "Use 1.5 line spacing; leave double spacing off."
+      },
+      "default": false,
+      "setup": true
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后显示作者资料中填写的 ORCID。",
+        "en": "Display the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "author_name_components": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓与名",
+        "en": "Author family and given names"
+      },
+      "description": {
+        "zh": "英文题页：按作者顺序填写“姓|名”，多位用分号分隔；未填写则保留全名。",
+        "en": "For English title form, enter Family|Given in author order, separated by semicolons. Otherwise the full names are retained."
+      }
+    },
+    "author_positions": {
+      "type": "string",
+      "label": {
+        "zh": "作者职称",
+        "en": "Author positions"
+      },
+      "description": {
+        "zh": "按作者名单顺序填写职称，多位用分号分隔。",
+        "en": "Author titles in their listed order, separated by semicolons."
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "座机",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "填写通信作者的座机。",
+        "en": "Corresponding author telephone."
+      }
+    },
+    "correspondence_mobile": {
+      "type": "string",
+      "label": {
+        "zh": "手机",
+        "en": "Mobile"
+      },
+      "description": {
+        "zh": "填写通信作者的手机。",
+        "en": "Corresponding author mobile."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "填写通信作者的通信地址。",
+        "en": "Corresponding author postal address."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "填写通信作者的传真。",
+        "en": "Corresponding author fax."
+      }
+    },
+    "title_language": {
+      "type": "string",
+      "label": {
+        "zh": "题页语种",
+        "en": "Title form language"
+      },
+      "options": [
+        "en",
+        "zh"
+      ],
+      "default": "en",
+      "optionLabels": {
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        },
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        }
+      },
+      "description": {
+        "zh": "中国单位作者使用中文，其他作者使用英文。",
+        "en": "Use Chinese for Chinese affiliations; English otherwise."
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "description": {
+        "zh": "选择研究论文或综述。",
+        "en": "Select research article or review."
+      }
+    },
+    "revised": {
+      "type": "boolean",
+      "label": {
+        "zh": "修订稿",
+        "en": "Revised manuscript"
+      },
+      "default": false,
+      "description": {
+        "zh": "修订稿在题名上方标注 revised manuscript。",
+        "en": "Mark a revised manuscript above the title."
+      }
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用情况",
+        "en": "AI use"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not entered"
+        },
+        "no": {
+          "zh": "未使用",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Yes"
+        }
+      },
+      "description": {
+        "zh": "按实际情况选择；使用时填写AI声明，并签署期刊官方表。",
+        "en": "Choose the actual status. If used, complete the AI declaration and sign the official form."
+      }
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "非标准缩写",
+        "en": "Abbreviations"
+      },
+      "description": {
+        "zh": "首次出现处定义；首页脚注列全称。",
+        "en": "Non-standard abbreviations with expansions for the first-page footnote."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "contact-details",
+    "submission-remarks",
+    "opposed-reviewers",
+    "recommended-reviewers",
+    "research-background",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "author_name_components",
+      "correspondence_mobile",
+      "correspondence_fax"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "cover-related-work",
+      "research-background",
+      "recommended-reviewers",
+      "opposed-reviewers",
+      "submission-remarks"
+    ]
+  }
+}

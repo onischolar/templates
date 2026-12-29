@@ -154,7 +154,6 @@
       section("AI use declaration","ai-declaration")
     }
   }
-  let separate(k,en,zh,tw)=if present(k){notice(en,zh,tw)}
   let notes-counter=counter("smx-endnote")
   show footnote.entry:e=>context{if not query(<smx-note>).any(x=>x.value.origin==e.note.location()){e}}
   let body-notes(x)={
@@ -188,7 +187,7 @@
   else{
     title()
     if named{identity();section("Abstract","abstract")}
-    else if present("abstract"){notice("Select Separate abstract to export the abstract for submission.","请选独立摘要导出投稿摘要。","請選獨立摘要匯出投稿摘要。")}
+    else if mode=="review-copy"{section("Abstract","abstract")}
     body-notes(capture({s("body");s("tables");s("figures")},tables:true))
     notes()
     if named{section("Acknowledgments","acknowledgements");section("Funding","funding")}
@@ -198,6 +197,6 @@
     deferred(image,artwork:true)
     appendix()
     if mode=="review-copy"{section("Supplementary material","supplement")}
-    else if present("supplement"){notice("Select Separate supplementary material to export supplemental files.","请选独立补充材料导出补材。","請選獨立補充資料匯出補材。")}
+    else if present("supplement"){notice("Supplementary material is supplied separately.","补充材料另交。","補充資料另交。")}
   }
 }

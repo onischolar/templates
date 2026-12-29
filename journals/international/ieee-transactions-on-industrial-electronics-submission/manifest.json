@@ -1,0 +1,200 @@
+{
+  "id": "ieee-transactions-on-industrial-electronics-submission",
+  "name": {
+    "zh": "IEEE 工业电子汇刊投稿稿",
+    "en": "IEEE Transactions on Industrial Electronics Manuscript"
+  },
+  "description": {
+    "zh": "IEEE Transactions on Industrial Electronics 单盲投稿稿及会后扩展论文，双栏版式。",
+    "en": "IEEE Transactions on Industrial Electronics single-anonymous manuscript and post-conference paper."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "TIE Initial Submission and TIE Article/Post-Conference Templates",
+    "url": "https://www.ieee-ies.org/pubs/transactions-on-industrial-electronics/initial-submission"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter",
+        "response-to-reviewers"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response-to-reviewers": {
+          "zh": "独立审稿回复",
+          "en": "Response to Reviewers"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "输出主稿、完整核对稿或投稿附件。",
+        "en": "Main manuscript, complete proof or separate submission materials."
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    },
+    "article_type": {
+      "type": "string",
+      "default": "regular",
+      "options": [
+        "regular",
+        "survey",
+        "letter"
+      ],
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "optionLabels": {
+        "regular": {
+          "en": "Regular research paper",
+          "zh": "研究论文"
+        },
+        "survey": {
+          "en": "Approved survey paper",
+          "zh": "获准综述"
+        },
+        "letter": {
+          "en": "Letter to the editor",
+          "zh": "通信短文"
+        }
+      },
+      "description": {
+        "zh": "研究初稿10页、获准综述12页、通信4页；终稿分别14、14、6页。",
+        "en": "Initial limits: regular 10, approved survey 12, letter 4 pages. Final limits: 14, 14 and 6. Letters omit biographies."
+      }
+    },
+    "post_conference": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "会后扩展论文",
+        "en": "Post-conference paper"
+      },
+      "description": {
+        "zh": "曾在会议发表主要内容的扩展稿使用。",
+        "en": "For work substantially extending a previously published conference paper."
+      },
+      "setup": true
+    },
+    "submission_stage": {
+      "type": "string",
+      "default": "review",
+      "options": [
+        "review",
+        "accepted"
+      ],
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Submission stage"
+      },
+      "setup": true,
+      "optionLabels": {
+        "review": {
+          "zh": "审稿",
+          "en": "Review"
+        },
+        "accepted": {
+          "zh": "录用终稿",
+          "en": "Accepted final manuscript"
+        }
+      },
+      "description": {
+        "zh": "会后扩展稿的标识保留到录用终稿时移除。",
+        "en": "The required post-conference paper marker is removed only from the accepted final manuscript."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "cover-letter",
+    "response-to-reviewers"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter",
+      "response-to-reviewers",
+      "ai-declaration"
+    ]
+  }
+}

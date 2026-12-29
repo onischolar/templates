@@ -240,7 +240,7 @@
       if mode in ("complete","initial-full"){render-displays(image)}else{
         context{
           let records=query(<eer-display>)
-          if records.any(x=>x.value.kind==image){notice([Figure artwork is not included in this manuscript. Select Separate figures to export it.])}
+          if records.any(x=>x.value.kind==image){notice([Figure artwork is not included in this manuscript.])}
         }
       }
     }
@@ -250,9 +250,9 @@
       if available("highlights"){pagebreak(weak:true);sect("Highlights","highlights")}
       if available("graphical-abstract"){pagebreak(weak:true);sect("Graphical abstract","graphical-abstract")}
     }else{
-      if available("supplement"){notice([Supporting information is not included in this manuscript. Select Separate supporting information to export it.])}
-      if available("highlights"){notice([Highlights are a separate file. Select Highlights to export them.])}
-      if available("graphical-abstract"){notice([Graphical abstract is a separate file. Select Graphical abstract to export it.])}
+      if available("supplement"){notice([Supporting information is not included in this manuscript.])}
+      if available("highlights"){notice([Highlights are a separate file.])}
+      if available("graphical-abstract"){notice([Graphical abstract is a separate file.])}
     }
   }
 }

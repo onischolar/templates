@@ -246,14 +246,14 @@
     }
     if has(s("figures")) {
       if complete { s("figures"); parbreak() }
-      else { block(above: 8pt)[Figure files are supplied separately. Select Export mode → Separate artwork.] }
+      else { block(above: 8pt)[Figure files are supplied separately.] }
     }
     if named and has(s("cover-letter")) {
-      block(above: 8pt)[Select Export mode → Cover letter to export the separate submission letter.]
+      block(above: 8pt)[The cover letter is supplied separately.]
     }
     if supplement-present {
       if complete { heading(numbering: none, outlined: false)[Supplementary material]; supplement-content() }
-      else { block(above: 8pt)[Additional material is supplied separately. Select Export mode → Supplementary material.] }
+      else { block(above: 8pt)[Additional material is supplied separately.] }
     }
   }
 }

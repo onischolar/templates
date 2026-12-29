@@ -158,7 +158,11 @@
     deferred(if mode=="tables-file"{table}else{image},images-only:mode=="figures-file")
   }else if mode=="highlights"{part("highlights","Highlights")}
   else if mode=="author-contributions"{contributions()}
-  else if mode=="supplement"{title();block([animal]);support();if has("bibliography"){heading(numbering:none)[References];render-bib(slot("bibliography"),size:11pt,leading:14.3pt,entry-spacing:6pt)}}
+  else if mode=="supplement"{
+    set par(leading:1.8pt,spacing:1.8pt)
+    title();block([animal]);support()
+    if has("bibliography"){heading(numbering:none)[References];render-bib(slot("bibliography"),size:11pt,leading:1.65pt,entry-spacing:2pt)}
+  }
   else{
     title()
     if mode=="review-copy"{

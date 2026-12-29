@@ -15,9 +15,10 @@
   let available(k)=has(s(k))
   let aff(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup().join("; ")
   let authors=if meta.is_blind{()}else{meta.authors}
+  let final-stage=g("submission_stage")=="final"
   let describe-a(a)={
     strong(a.name)
-    for field in (aff(a),a.at("address",default:""),a.at("email",default:"")){if has(field){linebreak();field}}
+    for field in (aff(a),a.at("address",default:""),a.at("email",default:""),a.at("orcid",default:"")){if has(field){linebreak();field}}
   }
   let section(c,k)={
     if available(k){heading(numbering:none,c);s(k);parbreak()}
@@ -72,7 +73,9 @@
     if named{
       if has(g("running_title")){[Running title: #g("running_title")];parbreak()}
       section([Acknowledgment],"acknowledgements")
-      section([Financial Conflict of Interest],"conflicts")
+      heading(numbering:none)[Financial Conflict of Interest]
+      if available("conflicts"){s("conflicts")}
+      else if g("coi_status")=="none"{[The authors have no conflicts of interest related to this research.]}
       section([Other Disclaimers],"author-note")
       section([Data Availability Statement],"data-availability")
       if has(g("jel")){[JEL Classifications: #g("jel")];parbreak()}
@@ -91,18 +94,50 @@
   show heading.where(level:4):h=>strong([#lower(h.body). ])
   show heading.where(level:5):h=>strong([#lower(h.body). ])
   show heading.where(level:6):h=>strong([#lower(h.body). ])
+  let graphic-alt(c, panel-caption:"")={
+    if c==none{return ()}
+    if c.func()==image{
+      let v=c.at("alt",default:none)
+      return (if v==panel-caption{none}else{v},)
+    }
+    let children=c.at("children",default:())
+    if c.has("body"){children.push(c.body)}
+    let local-caption=panel-caption
+    if c.func()==align and c.has("body"){
+      let values=c.body.at("children",default:())
+      if values.any(v=>v.func()==image){
+        let blocks=values.filter(v=>v.func()==block)
+        if blocks.len()>0{local-caption=number-text(blocks.first().body).replace(regex("^\([a-z]\)\s*"),"")}
+      }
+    }
+    children.map(x=>graphic-alt(x,panel-caption:local-caption)).flatten()
+  }
+  let alt-line(body,caption)=if final-stage{
+    let values=graphic-alt(body)
+    let cap=if caption==none{""}else{number-text(caption)}
+    let missing(x)=x==none or x=="" or x==cap
+    let supplied=values.filter(x=>not missing(x)).dedup()
+    if supplied.len()>0{block([\[Alt-Text\] #supplied.join("; ")])}
+    if values.len()==0 or values.any(missing){block([\[Alt-Text\] Add an accessibility description for each graphic.])}
+  }
   if part=="online"{
+    show figure.where(kind:image):f=>{f;alt-line(f.body,if f.caption==none{none}else{f.caption.body})}
     first-title([Online Appendix])
     first-title()
-    flow(s("body"),levels:(4,5,6))
-    if available("appendix"){s("appendix")}
+    if available("supplement"){flow(s("supplement"),levels:(4,5,6))}
+    else{flow(s("body"),levels:(4,5,6));if available("appendix"){s("appendix")}}
     refs()
     return
   }
   first-title()
   if named{for a in authors{describe-a(a);parbreak()}}
   if available("abstract"){[#strong[ABSTRACT:] #s("abstract")];parbreak()}
-  if available("ai-disclosure"){section([Declaration of Generative AI and AI-Assisted Technologies in the Writing Process],"ai-disclosure")}
+  heading(numbering:none)[Declaration of Generative AI and AI-Assisted Technologies in the Writing Process]
+  let ai-key=if meta.is_blind or not available("ai-disclosure"){"ai-disclosure-blind"}else{"ai-disclosure"}
+  if available(ai-key){s(ai-key)}
+  else if g("ai_status")=="none"{[The authors did not use generative AI or AI-assisted technologies in the writing process.]}
+
+  if g("abstract_layout")=="separate" and available("abstract") and available("body"){pagebreak(weak:true)}
   let markers=false
 
   let fnum(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
@@ -125,15 +160,16 @@
     [#metadata((origin:f.location(),kind:f.kind,n:n,lab:flabel(f),body:parts.body,title:parts.title,translated:parts.translated,note:parts.note,supplement:f.supplement))<deferred-display>]
   }
   let deferred(k)=context{
-    for item in query(<deferred-display>).map(x=>x.value).filter(x=>x.kind==k){
-      pagebreak(weak:true)
+    for (i,item) in query(<deferred-display>).map(x=>x.value).filter(x=>x.kind==k).enumerate(){
+      if not final-stage or k!=image or i==0{pagebreak(weak:true)}
       let content-caption=if item.title==none{none}else{[ #item.title ]}
       if content-caption!=none{
-        block(width:100%,above:0pt,below:7pt,sticky:true,align(center,strong([#item.supplement #item.lab])))
+        block(width:100%,above:if final-stage and k==image and i>0{9pt}else{0pt},below:7pt,sticky:true,align(center,strong([#item.supplement #item.lab])))
         block(width:100%,below:7pt,sticky:true,align(center,item.title))
       }
       [#metadata(none)#dest(k,item.n)]
-      item.body
+      if k!=image or not final-stage{item.body}
+      if k==image{alt-line(item.body,item.title)}
       if item.translated!=none{block(above:6pt,item.translated)}
       if item.note!=none{block(above:5pt,text(size:10pt,item.note))}
     }
@@ -149,8 +185,14 @@
   refs()
   deferred(image)
   deferred(table)
-  if available("appendix"){pagebreak(weak:true);heading(numbering:none)[APPENDIX];flow(s("appendix"),levels:(4,5,6))}
-  if part=="manuscript" and available("data-availability") {block(width:100%,oni-export-notice("Data availability statement: Select “Separate title page” to export this statement.","数据可用性声明：请选择“独立标题页”导出。","資料可用性聲明：請選擇「獨立標題頁」匯出。"))}
+  if available("appendix"){
+    pagebreak(weak:true)
+    heading(numbering:none)[APPENDIX]
+    show figure.where(kind:image):f=>{f;alt-line(f.body,if f.caption==none{none}else{f.caption.body})}
+    flow(s("appendix"),levels:(4,5,6))
+  }
+  if available("supplement"){block(width:100%,oni-export-notice("Online appendix supplied separately.","网络附录另交。","網路附錄另交。"))}
+  if part=="manuscript" and available("data-availability") {block(width:100%,oni-export-notice("Data availability statement is provided on the separate title page.","数据可用性声明另附于独立题名页。","資料可用性聲明：請選擇「獨立標題頁」匯出。"))}
 
-  if part=="manuscript" and keyword-values.len()>0 {keyword-notice("Keywords belong to the final title page. Select “Separate title page” to export them.","关键词属于录用稿题名页，请选择“独立标题页”导出。","關鍵詞屬於錄用稿題名頁，請選擇「獨立標題頁」匯出。")}
+  if part=="manuscript" and keyword-values.len()>0 {keyword-notice("Keywords are provided on the final title page.","关键词列于录用稿题名页。","關鍵詞屬於錄用稿題名頁，請選擇「獨立標題頁」匯出。")}
 }

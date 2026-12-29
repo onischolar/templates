@@ -107,9 +107,9 @@
       if p==none {if not only{f};return}
       let num=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
       pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,num:num,supplement:f.supplement))<submission-art>])
-      if not only {[#f.supplement #if num!=none {num} #if mode=="revision"{if f.kind==table{[is submitted separately. Select Export mode → Separate tables.]}else{[is submitted separately. Select Export mode → Separate figures.]}}else{[appears after References.]}]}
+      if not only {[#f.supplement #if num!=none {num} #if mode=="revision"{if f.kind==table{[is submitted separately.]}else{[is submitted separately.]}}else{[appears after References.]}]}
     }
-    show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,num:none,supplement:[Table]))<submission-art>#if not only {[#if mode=="revision"{[Unnumbered table is submitted separately. Select Export mode → Separate tables.]}else{[Unnumbered table appears after References.]}]}])
+    show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,num:none,supplement:[Table]))<submission-art>#if not only {[#if mode=="revision"{[Unnumbered table is submitted separately.]}else{[Unnumbered table appears after References.]}]}])
     if only {
       show text:none
       show heading:none
@@ -172,13 +172,13 @@
     }else{
       context{if query(<submission-art>).any(m=>m.value.kind==image){heading(numbering:none)[Figure legends]}}
       replay(image,legends:true)
-      if has(s("tables")){[Tables are submitted separately. Select Export mode → Separate tables.]}
-      if has(s("figures")){[Figures are submitted separately. Select Export mode → Separate figures.]}
+      if has(s("tables")){[Tables are submitted separately.]}
+      if has(s("figures")){[Figures are submitted separately.]}
     }
     field([Figure legends],s("figure-legends"))
     if has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-references")){
       if mode=="complete"{pagebreak(weak:true);supplement()}
-      else{[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}
+      else{[Supplementary material is submitted separately.]}
     }
     if mode=="complete" and named {field([Cover letter],s("cover-letter"))}
   }

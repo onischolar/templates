@@ -242,7 +242,7 @@
     declarations()
     refs()
     if mode=="complete"{{show footnote:collect-note;capture(appendices())}}
-    else if has(s("appendix")){[Appendices are submitted separately. Choose Export file → Appendix file.] ;parbreak()}
+    else if has(s("appendix")){[Appendices are submitted separately.] ;parbreak()}
     endnotes()
     context if query(<art-item>).any(x=>x.value.kind==table){heading(numbering:none,if mode=="complete"{[Tables]}else{[Table captions]});replay(table,legends:mode!="complete")}
     context if query(<art-item>).any(x=>x.value.kind==image) or has(s("figure-legends")){
@@ -251,7 +251,7 @@
       figure-legends()
     }
     if mode=="complete"{supplement();if has(s("graphical-toc-text")) or has(s("graphical-toc-image")){heading(numbering:none,[Graphical table of contents]);graphical-toc()}}
-    else if has(s("graphical-toc-text")) or has(s("graphical-toc-image")){[Graphical table of contents is submitted separately. Choose Export file → Graphical table of contents.];parbreak()}
-    if mode!="complete" and has(s("supplementary")){[Supplementary material is submitted separately. Choose Export file → Supplementary material.]}
+    else if has(s("graphical-toc-text")) or has(s("graphical-toc-image")){[Graphical table of contents is submitted separately.];parbreak()}
+    if mode!="complete" and has(s("supplementary")){[Supplementary material is submitted separately.]}
   }
 }

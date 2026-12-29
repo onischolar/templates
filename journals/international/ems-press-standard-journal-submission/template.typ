@@ -23,7 +23,6 @@
     set text(size:headsize)
     if p==1{
       [#journal (submitted)]
-      if g("journal_layout",d:"emss")=="focm"{place(top+right,box(width:14mm,height:14mm,stroke:.4pt,align(center+horizon)[FOCM #linebreak() LOGO]))}
     }else{
       let odd=calc.odd(p)
       grid(columns:(1fr,1fr),align:(left,right),if odd{short}else{str(p)},if odd{str(p)}else{shortnames})

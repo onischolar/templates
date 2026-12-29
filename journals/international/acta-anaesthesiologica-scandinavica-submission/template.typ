@@ -216,7 +216,7 @@
       if has(s("tables")) { s("tables"); parbreak() }
       if has(s("figure-legends")) { field([Figure legends], s("figure-legends")) }
       if has(s("figures")) { block(above: 8pt)[Figures are submitted separately. Select Export mode → Artwork.] }
-      if extra or has(s("supplementary-references")) { block(above: 8pt)[Additional material is submitted separately. Select Export mode → Supplementary material.] }
+      if extra or has(s("supplementary-references")) { block(above: 8pt)[Additional material is submitted separately.] }
     }
   }
 }

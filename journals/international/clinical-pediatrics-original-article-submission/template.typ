@@ -252,7 +252,7 @@
     else if has(s("figures")){block(above:8pt)[Figures are submitted separately. Select Figure proof under Export mode.]}
     if supplied {
       if mode == "complete" { pagebreak(weak: true); supplement-content() }
-      else { [Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a new supplement manuscript.] }
+      else { [Supporting information is submitted separately. For independently numbered references, create a new supplement manuscript.] }
     }
     if named and has(s("cover-letter")) { section("cover-letter", [Cover letter], fresh: true) }
   }

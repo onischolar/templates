@@ -166,7 +166,7 @@
   if has("figure-legends") { pagebreak(weak:true); part("figure-legends","Figure legends") }
   if has("figures") { pagebreak(weak:true); part("figures","Figures") }
   if not is-main { part("appendix","Supplementary material") } else if has("appendix") {
-      oni-export-notice("Appendix material: Submit this separately. Select “Supplementary materials (separate file)” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料（单独文件）”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料（單獨檔案）」產生檔案。")
+      oni-export-notice("Appendix material: Submit this separately.", "附录需另交。", "附錄須另行提交。")
     }
   }
   }

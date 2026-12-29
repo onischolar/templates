@@ -1,0 +1,247 @@
+{
+  "id": "chip-research-submission",
+  "name": {
+    "zh": "Chip 研究论文投稿稿",
+    "en": "Chip Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Chip 研究论文投稿，采用上标顺序编号引文，支持独立原图、图题和补充材料。",
+    "en": "Research manuscripts for Chip with superscript numbered references, separate artwork, captions and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/chip-research-submission/citation-locator.csl",
+  "reference": {
+    "label": "Chip Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/chip/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement",
+        "figures",
+        "captions"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        }
+      },
+      "description": {
+        "zh": "单匿名投稿关闭匿名导出具名主稿；原图和补充材料另交。",
+        "en": "For single-anonymized review, export the named manuscript. Submit original artwork and supplementary material separately."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Type a short running title when required."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者的完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declaration supplied"
+        }
+      },
+      "description": {
+        "zh": "无利益冲突时选择无，否则在声明栏目填写。",
+        "en": "Select none only if no conflicts exist; otherwise supply the declaration."
+      }
+    },
+    "figures_placement": {
+      "type": "string",
+      "label": {
+        "zh": "正文图件",
+        "en": "Artwork in main manuscript"
+      },
+      "options": [
+        "separate",
+        "embedded"
+      ],
+      "default": "separate",
+      "optionLabels": {
+        "separate": {
+          "zh": "原图另交（正文保留图题）",
+          "en": "Separate artwork (captions in text)"
+        },
+        "embedded": {
+          "zh": "图文同排（原图仍可另交）",
+          "en": "Embedded figures (originals separate if required)"
+        }
+      },
+      "description": {
+        "zh": "按目标期刊要求选择。",
+        "en": "Choose the layout requested by the target journal."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": false,
+      "description": {
+        "zh": "按期刊须知选择。",
+        "en": "Enable if required by the target journal."
+      }
+    },
+    "print_author_orcids": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者 ORCID",
+        "en": "Author ORCID identifiers"
+      },
+      "default": false,
+      "description": {
+        "zh": "在具名题名页显示每位作者填写的 ORCID。",
+        "en": "Print each author’s supplied ORCID on the named title page if the journal requires it."
+      }
+    },
+    "group_authorship": {
+      "type": "string",
+      "label": {
+        "zh": "协作研究组",
+        "en": "Collaborative author group"
+      },
+      "description": {
+        "zh": "团体署名的组名，成员名单可列在附录。",
+        "en": "Collaborative author group name, when applicable. List members in an appendix."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supplementary-caption",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "author-contributions",
+    "ethics",
+    "ethics-blind",
+    "consent-participate",
+    "consent-participate-blind",
+    "consent-publication",
+    "consent-publication-blind",
+    "conflicts",
+    "conflicts-blind",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "supplement",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "abbreviations"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "author-contributions",
+      "ethics",
+      "consent-participate",
+      "consent-publication",
+      "conflicts",
+      "funding",
+      "data-availability",
+      "biography",
+      "data-description",
+      "impact-statement",
+      "vitae",
+      "data-responsibility",
+      "data-origin",
+      "data-sharing-contact",
+      "proprietary-restrictions",
+      "cover-fit",
+      "cover-ai",
+      "apa-confirmation",
+      "ai-declaration"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "group_authorship"
+    ]
+  },
+  "requires": "0.18.4"
+}

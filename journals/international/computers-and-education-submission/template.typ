@@ -155,8 +155,8 @@
   if meta.at("document_part",default:"manuscript")=="manuscript" {
     let lang=meta.at("lang",default:"en-US")
     let localized(en,zh,tw)=if lang in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.lang_code=="zh"{zh}else{en}
-    if omitted-slot("supplement") {omission-notice(localized("Supplementary material is not included in this manuscript. Select Supplementary material to view or export it.","本稿件不包含补充材料。请选择“独立补材”查看或导出。","本稿件不包含補充資料。請選擇「獨立補充資料」查看或匯出。"))}
-    if omitted-slot("highlights") {omission-notice(localized("Highlights are submitted separately. Select Highlights to view or export them.","研究亮点需单独提交。请选择“研究亮点”查看或导出。","研究亮點需獨立提交。請選擇「研究亮點」查看或匯出。"))}
-    if omitted-slot("graphical-abstract") {omission-notice(localized("The graphical abstract is submitted separately. Select Graphical abstract to view or export it.","图形摘要需单独提交。请选择“图形摘要”查看或导出。","圖形摘要需獨立提交。請選擇「圖形摘要」查看或匯出。"))}
+    if omitted-slot("supplement") {omission-notice(localized("Supplementary material is not included in this manuscript.","本稿件不包含补充材料。","本稿件不包含補充資料。"))}
+    if omitted-slot("highlights") {omission-notice(localized("Highlights are submitted separately.","研究亮点需单独提交。","研究亮點需獨立提交。"))}
+    if omitted-slot("graphical-abstract") {omission-notice(localized("The graphical abstract is submitted separately.","图形摘要需单独提交。","圖形摘要需獨立提交。"))}
   }
 }

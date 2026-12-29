@@ -1,0 +1,275 @@
+{
+  "id": "protein-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Protein Science》投稿稿",
+    "en": "Protein Science Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Protein Science 的正式格式初投、返修、独立图表和补充材料。",
+    "en": "For Protein Science submissions, revised text, separate artwork and supplementary material."
+  },
+  "reference": {
+    "label": "Protein Science Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/1469896x/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/protein-science-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初投含文末图表；正式稿附文末表和图题，原图另交。",
+        "en": "Initial PDF includes all art at end; final text has tables and legends; original figures submitted separately."
+      },
+      "options": [
+        "initial",
+        "accepted",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投合稿",
+          "en": "Initial combined manuscript"
+        },
+        "accepted": {
+          "zh": "正式正文与文末图表题注",
+          "en": "Final manuscript text and legends"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "captions": {
+          "zh": "独立图题",
+          "en": "Separate figure legends"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "全部作者确无利益冲突时勾选；有需披露的事项请填写声明。",
+        "en": "Select only if confirmed by all authors; otherwise enter the disclosure."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "短题名少于80字符。",
+        "en": "Running title under 80 characters."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿需连续行号；无行号可用于无障碍核对。",
+        "en": "Continuous numbering for submission; switch off for accessibility proof."
+      },
+      "default": false,
+      "setup": true
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "联系号码",
+        "en": "Correspondence telephone"
+      },
+      "description": {
+        "zh": "联系号码",
+        "en": "Telephone number of corresponding author."
+      }
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "传真",
+        "en": "Fax number of corresponding author."
+      }
+    },
+    "manuscript_pages": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "主稿页数",
+        "en": "Manuscript pages"
+      },
+      "description": {
+        "zh": "主稿页数",
+        "en": "Total pages of the manuscript."
+      }
+    },
+    "supplement_pages": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "补材页数",
+        "en": "Supplement pages"
+      },
+      "description": {
+        "zh": "补材页数",
+        "en": "Total pages of supplementary material."
+      }
+    },
+    "table_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "表格数",
+        "en": "Table count"
+      },
+      "description": {
+        "zh": "表格数",
+        "en": "Number of tables."
+      }
+    },
+    "figure_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "插图数",
+        "en": "Figure count"
+      },
+      "description": {
+        "zh": "插图数",
+        "en": "Number of figures."
+      }
+    },
+    "supplement_filenames": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "补材文件名",
+        "en": "Supplement filenames"
+      },
+      "description": {
+        "zh": "补材文件名",
+        "en": "Names of supplementary material files."
+      }
+    },
+    "tool_url": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "工具网址",
+        "en": "Tool URL"
+      },
+      "description": {
+        "zh": "工具网址",
+        "en": "URL of the computational tool, if applicable."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "significance-statement",
+    "abbreviations",
+    "body",
+    "supplementary-description",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "permissions",
+    "cover-letter",
+    "suggested-reviewers",
+    "opposed-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "permissions",
+      "suggested-reviewers",
+      "opposed-reviewers"
+    ],
+    "privateFields": [
+      "correspondence",
+      "correspondence_phone",
+      "correspondence_fax"
+    ]
+  }
+}

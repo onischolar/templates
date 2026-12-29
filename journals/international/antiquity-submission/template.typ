@@ -114,7 +114,7 @@
       let number=numbering(f.numbering,n)
       [#metadata((kind:f.kind,n:number,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note))<display-record>]
       if not export {
-        block(width:100%,above:6pt,below:6pt,align(left,[INSERT #f.supplement #number#if p.title!=none{[: #p.title]} — #if f.kind==table{[see the tables after the references, or select Tables under Export file.]}else{[submit the illustration separately using Figures under Export file.]}]))
+        block(width:100%,above:6pt,below:6pt,align(left,[INSERT #f.supplement #number#if p.title!=none{[: #p.title]} — #if f.kind==table{[see the tables after the references, or select Tables under Export file.]}else{[submit the original illustration separately.]}]))
       }
     }
   }
@@ -230,7 +230,7 @@
     }
     if named{private()}
     if mode=="review-copy"{appendix()}
-    else{notice("appendix",[Appendices are submitted separately. Select Supplementary material under Export file.])}
+    else{notice("appendix",[Appendices are submitted separately.])}
     section("Data availability","data-availability")
     refs()
     if mode=="manuscript"{
@@ -249,9 +249,9 @@
         show table:_=>[]
         s("tables")
       }
-      notice("figures",[Figures are submitted separately. Select Figures under Export file.])
+      notice("figures",[Figures are submitted separately.])
     }else{section("Figure captions","figure-legends")}
     if mode=="review-copy"{section("Supplementary material","supplement")}
-    else{notice("supplement",[Submit supplementary material as a separate file. Select Supplementary material under Export file.])}
+    else{notice("supplement",[Submit supplementary material as a separate file.])}
   }
 }

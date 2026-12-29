@@ -194,7 +194,7 @@
     let data=if p==none {(body:f.body,title:if f.caption==none {none} else {f.caption.body},note:none,translated:none,footnotes:none)} else {p}
     let n = f.counter.at(f.location()).first()
     pdf.artifact([#metadata((number:if f.numbering==none {none} else {numbering(f.numbering,n)},title:data.title,note:data.note,translated:data.translated,alt:data.body.at("alt",default:none),body:data.body,footnotes:data.footnotes))<deferred-legend>])
-    if mode!="figures-file" {block(width:100%,above:8pt,below:8pt,[Figure #if f.numbering!=none {numbering(f.numbering,n)} is supplied separately. Choose Export mode → Separate figures to view the original.])}
+    if mode!="figures-file" {block(width:100%,above:8pt,below:8pt,[Figure #if f.numbering!=none {numbering(f.numbering,n)} is supplied separately.])}
   }
   let deferred-legends() = context {
     let items = query(<deferred-legend>).map(x => x.value)
@@ -243,15 +243,15 @@
     else { section("figure-legends", [Figure legends], fresh: true); section("figures", [Figures], fresh: true) }
     if supplied {
       if mode == "complete" { pagebreak(weak: true); supplement-content() }
-      else { [Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a new supplement manuscript.] }
+      else { [Supporting information is submitted separately. For independently numbered references, create a new supplement manuscript.] }
     }
     if has(s("translated-abstract")) {
       if mode == "complete" { section("translated-abstract", [Translated abstract], fresh: true) }
-      else { [Translated abstract is supplied after acceptance as a separate supplementary file. Choose Export mode → Translated abstract.] }
+      else { [Translated abstract is supplied after acceptance as a separate supplementary file.] }
     }
     if named and has(s("cover-letter")) {
       if mode == "complete" { section("cover-letter", [Cover letter], fresh: true) }
-      else { [Cover letter is submitted separately. Choose Export mode → Cover letter.] }
+      else { [Cover letter is submitted separately.] }
     }
   }
 }

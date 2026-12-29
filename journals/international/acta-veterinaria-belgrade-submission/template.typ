@@ -65,14 +65,14 @@
           translated:if p==none{none}else{p.translated},
           note:if p==none{none}else{p.note}))<va-object>])
         if prompt {
-          block(above:6pt,below:6pt, [#if f.kind == table { [Insert Table] } else { [Insert Figure] } #nr here — #if mode == "Complete" { [see end of manuscript.] } else { [select Export part → Tables and figures.] }])
+          block(above:6pt,below:6pt, [#if f.kind == table { [Insert Table] } else { [Insert Figure] } #nr here — #if mode == "Complete" { [see end of manuscript.] } else { [supplied separately.] }])
         }
       } else if prompt { f }
     }
     show table: t => pdf.artifact([
       #metadata((kind:table,nr:none,body:t,title:none,translated:none,note:none))<va-object>
       #if prompt {
-        block(above:6pt,below:6pt,[Unnumbered table — #if mode == "Complete" { [see end of manuscript.] } else { [select Export part → Tables and figures.] }])
+        block(above:6pt,below:6pt,[Unnumbered table — #if mode == "Complete" { [see end of manuscript.] } else { [supplied separately.] }])
       }
     ])
     if prompt { content } else {
@@ -168,7 +168,7 @@
       field("Declaration of competing interest",conflict())
       if named {
         field("Acknowledgments",s("acknowledgements"))
-        if has(s("cover-letter")) { block(above:6pt)[The cover letter is available from Export part → Cover letter.] }
+        if has(s("cover-letter")) { block(above:6pt)[The cover letter is supplied separately.] }
       }
       if has(s("bibliography")) or has(slots.at("bib_manual",default:none)) {
         pagebreak(weak:true)

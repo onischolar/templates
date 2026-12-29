@@ -240,9 +240,9 @@
     render-displays(image,legends:true)
     if mode!="revision"{render-displays(image)}else{
       context{
-        if query(<desc-display>).any(x=>x.value.kind==table){notice([Tables are not included in this revised manuscript. Select Separate tables to export them.])}
+        if query(<desc-display>).any(x=>x.value.kind==table){notice([Tables are not included in this revised manuscript.])}
         if query(<desc-display>).any(x=>x.value.kind==image){
-          notice([Figure artwork is not included in this manuscript. Select Separate figures to export it.])
+          notice([Figure artwork is not included in this manuscript.])
         }
       }
     }
@@ -251,9 +251,9 @@
       if available("graphical-abstract") or available("graphical-toc-text"){pagebreak(weak:true);graphical-toc()}
       if available("supplement"){pagebreak(weak:true);sect("Supporting information","supplement")}
     }else{
-      if available("graphical-abstract") or available("graphical-toc-text"){notice([The graphical table of contents is a separate file. Select Graphical table of contents to export it.])}
-      if available("appendix"){notice([Appendices are not included in this manuscript. Select Separate appendix to export them.])}
-      if available("supplement"){notice([Supporting information is not included in this manuscript. Select Separate supporting information to export it.])}
+      if available("graphical-abstract") or available("graphical-toc-text"){notice([The graphical table of contents is a separate file.])}
+      if available("appendix"){notice([Appendices are not included in this manuscript.])}
+      if available("supplement"){notice([Supporting information is not included in this manuscript.])}
     }
   }
 }

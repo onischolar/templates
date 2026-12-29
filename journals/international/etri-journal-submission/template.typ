@@ -206,11 +206,11 @@
     bib()
     if has(s("appendix")){
       if mode=="complete"{appendix()}
-      else{block(width:100%,oni-export-notice("Appendices: Submit this separately. Select “Appendix” under Export file to create it.", "附录需另交。请在“导出文件”中选择“独立附录”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「獨立附錄」產生檔案。"))}
+      else{block(width:100%,oni-export-notice("Appendices: Submit this separately.", "附录需另交。", "附錄須另行提交。"))}
     }
     if has(s("supporting-information")){
       if mode=="complete"{section("supporting-information","Supporting information")}
-      else{block(width:100%,oni-export-notice("Supporting information: Submit this separately. Select “Supporting information” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。"))}
+      else{block(width:100%,oni-export-notice("Supporting information: Submit this separately.", "支持材料需另交。", "支援材料須另行提交。"))}
     }
     if named{section("author-biographies","Author biographies")}
   }

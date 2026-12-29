@@ -44,7 +44,7 @@
     let zh = meta.at("lang_code",default:"en") == "zh"
     let tw = meta.at("lang",default:"en") in ("zh-TW","zh-HK","zh-Hant")
     block(width:100%,above:5pt,below:5pt,[
-      #labels(k,n:n): #if tw{[另行上傳，請選擇「獨立圖表 PDF」匯出。]}else if zh{[另行上传，请选择「独立图表 PDF」导出。]}else{[Upload separately. Select “Figures and tables PDF” to export it.]}
+      #labels(k,n:n): #if tw{[另行上傳。]}else if zh{[另行上传。]}else{[Upload separately.]}
       #if has(title){parbreak();title}
     ])
   }
@@ -146,7 +146,7 @@
     }
     if preview { refs() }
     else if has(s("bib_manual")) or has(s("bibliography")) {
-      block(above:7pt)[The portal has no separate reference-list field. Choose Full preview to review the references.]
+      block(above:7pt)[The portal has no separate reference-list field.]
     }
     if preview{
       if meta.keywords_list.len()>0{[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
@@ -157,7 +157,7 @@
     }
   }
   if mode == "abstract-body" and meta.keywords_list.len() > 0 {
-    block(above: 7pt)[Enter the keywords in their separate submission field. Choose Full preview to see the keyword list.]
+    block(above: 7pt)[Enter the keywords in their separate submission field.]
   }
   let extra = ("appendix", "supplementary").any(k => has(s(k)))
   if preview {
@@ -172,6 +172,6 @@
       s("acknowledgements")
     }
   } else if mode == "abstract-body" and extra {
-    block(above: 7pt)[Additional material is outside the submission abstract. Choose Export mode → Full preview to review it.]
+    block(above: 7pt)[Additional material is outside the submission abstract.]
   }
 }

@@ -245,7 +245,7 @@
     }
     if has(s("supplement")){
       if mode=="review-copy"{sec("Supplementary material","supplement")}
-      else{notice("Supplementary material is submitted separately. Select “Supplementary material” to export it.","补充材料须另交，请选择“补充材料”导出。","補充資料須另交，請選擇「補充資料」匯出。")}
+      else{notice("Supplementary material is submitted separately.","补充材料须另交。","補充資料須另交。")}
     }
     if has(s("highlights")){if mode=="review-copy"{sec("Highlights","highlights")}else{notice("Highlights are a separate file. Select “Highlights” to export them.","研究亮点需另交，请选择“研究亮点”导出。","研究亮點須另交，請選擇「研究亮點」匯出。")}}
     if has(s("cover-letter")) and named{if mode=="review-copy"{sec("Cover letter","cover-letter")}else{notice("Select “Cover letter” to export the separate cover letter.","请选择“投稿信”单独导出投稿信。","請選擇「投稿信」單獨匯出。")}}

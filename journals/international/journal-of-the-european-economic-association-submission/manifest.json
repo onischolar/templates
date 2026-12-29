@@ -1,0 +1,145 @@
+{
+  "id": "journal-of-the-european-economic-association-submission",
+  "name": {
+    "zh": "《欧洲经济协会杂志》投稿稿",
+    "en": "Journal of the European Economic Association Submission"
+  },
+  "description": {
+    "zh": "适用于该刊经济学论文，正文双倍行距窄版心，附录先于参考文献，在线附录另导。",
+    "en": "Economics manuscript with double spacing, narrow text width, numbered sections, appendices before references and separate online appendices."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-the-european-economic-association-submission/citation.csl",
+  "reference": {
+    "label": "Journal of the European Economic Association Instructions to Authors",
+    "url": "https://academic.oup.com/jeea/pages/author_guidelines"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文附录，在线附录和复现说明另导；完整核对稿含全部内容。",
+        "en": "Main includes printed appendices. Export online appendices separately; the checking copy includes supporting materials."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "supplement": {
+          "zh": "在线附录",
+          "en": "Online appendices"
+        }
+      }
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classification codes"
+      },
+      "description": {
+        "zh": "填写JEL分类号，如 O15; I21。",
+        "en": "JEL classifications, e.g. O15; I21."
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资金支持",
+        "en": "Financial support"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写声明",
+          "en": "Provide funding statement"
+        },
+        "none": {
+          "zh": "确认无支持",
+          "en": "Confirm no financial support"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益披露",
+        "en": "Financial disclosures"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "填写披露",
+          "en": "Provide disclosure"
+        },
+        "none": {
+          "zh": "确认无相关披露",
+          "en": "Confirm none"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "author-note",
+    "funding",
+    "acknowledgements",
+    "conflicts",
+    "data-availability",
+    "data-availability-blind",
+    "supplement",
+    "reproducibility-note",
+    "author-contributions",
+    "author-order",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "ethics",
+    "ethics-blind",
+    "conflicts-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "funding",
+      "acknowledgements",
+      "conflicts",
+      "data-availability",
+      "author-contributions",
+      "author-order",
+      "ai-declaration",
+      "ethics"
+    ]
+  }
+}

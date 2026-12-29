@@ -81,7 +81,7 @@
         slots.at("bib_manual",default:none)
       }
     } else {
-      block(width: 100%, above: 9pt, inset: 5pt, stroke: 0.5pt, [*Reference note (not part of submission text).* This meeting excludes references from the submitted abstract; remove citations before submission. Select Complete review copy under Export file to view the full list.])
+      block(width: 100%, above: 9pt, inset: 5pt, stroke: 0.5pt, [*Reference note (not part of submission text).* This meeting excludes references from the submitted abstract; remove citations before submission.])
     }
   }
 

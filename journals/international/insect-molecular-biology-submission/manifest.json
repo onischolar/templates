@@ -1,0 +1,204 @@
+{
+  "id": "insect-molecular-biology-submission",
+  "name": {
+    "zh": "《昆虫分子生物学》投稿稿",
+    "en": "Insect Molecular Biology Submission"
+  },
+  "description": {
+    "zh": "适用于该刊研究论文投稿，含双倍行距、连续行号、独立返修图表与图摘。",
+    "en": "Research submissions with double spacing, continuous line numbers, separate revision figures and tables, and graphical abstract."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/insect-molecular-biology-submission/citation.csl",
+  "reference": {
+    "label": "Insect Molecular Biology Author Guidelines",
+    "url": "https://resjournals.onlinelibrary.wiley.com/hub/journal/13652583/homepage/forauthors.html"
+  },
+  "requires": "0.19.0",
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初稿图表随文，返修独立图表；另导图题、补材及图摘文字。",
+        "en": "Initial artwork is inline; revision artwork is separate. Export captions, supplements and graphical abstract text independently."
+      },
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "revision",
+        "title",
+        "review-copy",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "graphical-text",
+        "graphical-image"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revision manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "review-copy": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate artwork"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "图题清单",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supporting information"
+        },
+        "graphical-text": {
+          "zh": "图摘文字",
+          "en": "Graphical abstract text"
+        },
+        "graphical-image": {
+          "zh": "图摘原图核对",
+          "en": "Graphical abstract image"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbering"
+      },
+      "default": true,
+      "description": {
+        "zh": "投稿稿须保留行号；核对无障碍稿时可关闭。",
+        "en": "Keep line numbers for submission; disable when checking an accessible copy."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "none": {
+          "zh": "确认无利益冲突",
+          "en": "Confirm no conflicts"
+        }
+      }
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics statement"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "not-applicable"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "另填声明",
+          "en": "Supply statement"
+        },
+        "not-applicable": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": {
+        "zh": "少于50个字符。",
+        "en": "Fewer than 50 characters."
+      }
+    },
+    "alternative_title": {
+      "type": "string",
+      "label": {
+        "zh": "其他语言题名",
+        "en": "Alternative-language title"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "alternative-abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "data-availability",
+    "ethics",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability-blind",
+    "conflicts-blind",
+    "ethics-blind",
+    "contact-details",
+    "present-address",
+    "graphical-abstract-text",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "author-contributions",
+      "ai-declaration",
+      "contact-details",
+      "present-address"
+    ]
+  }
+}

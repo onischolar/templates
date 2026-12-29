@@ -164,7 +164,7 @@
   } else if mode == "title-page" {
     print-title()
   } else {
-    print-title(details: not is-main)
+    print-title(details: not is-main or named)
     if ("already-known","new-findings","clinical-implications").any(has) {
       heading(numbering: none)[Study Importance]
       part("already-known", "What is already known about this subject?", level: 2)

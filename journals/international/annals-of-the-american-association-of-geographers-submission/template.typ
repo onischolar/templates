@@ -218,7 +218,7 @@
       show table:t=>if mode=="accepted"{record-bare(t)}else{t}
       s("body")
       if mode!="accepted"{section("Figures","figures");section("Tables","tables")}
-      else{notice("figures",[Figures are submitted separately. Select Figures under Export file.]);notice("tables",[Tables are submitted separately. Select Tables under Export file.])}
+      else{notice("figures",[Figures are submitted separately.]);notice("tables",[Tables are submitted separately. Select Tables under Export file.])}
     }
     if named {private()}
     public()
@@ -240,8 +240,8 @@
       if named {section("Cover letter","cover-letter")}
 
     } else {
-      notice("supplement",[Supplementary material is submitted separately. Select Supplementary material under Export file to export it.])
-      notice("cover-letter",[The cover letter is a separate file. Select Cover letter under Export file to export it.])
+      notice("supplement",[Supplementary material is submitted separately.])
+      notice("cover-letter",[The cover letter is a separate file.])
 
     }
   }

@@ -138,7 +138,7 @@
   let record(f)=context {
     art-data(f)
     let number=if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} else {[]}
-    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {[is supplied separately; see Figure Legends after the references. Choose Export mode → Separate figures to view the original.]}else{[follows the references in this manuscript.]}]))
+    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {[is supplied separately; see Figure Legends after the references.]}else{[follows the references in this manuscript.]}]))
   }
   let raw-record(t)=pdf.artifact({raw-data(t);block(above:6pt)[Unnumbered table follows the references.]})
   let body-art(kind,legend:false)=context {
@@ -235,18 +235,18 @@
     body-art(table)
     body-art(image,legend:not complete)
     if complete and has(s("graphical-abstract")) {pagebreak(weak:true);show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}
-    else if has(s("graphical-abstract")) {block(above:8pt)[Graphical abstract is supplied separately. Select Export mode → Graphical abstract.]}
+    else if has(s("graphical-abstract")) {block(above:8pt)[Graphical abstract is supplied separately.]}
     if has(s("highlights")) {
       if complete {pagebreak(weak:true);field([Highlights],s("highlights"))}
-      else {block(above:8pt)[Highlights are supplied separately. Select Export mode → Highlights.]}
+      else {block(above:8pt)[Highlights are supplied separately.]}
     }
     if has-supp {
       if complete {pagebreak(weak:true);supplements()}
-      else {block(above:8pt)[Supplementary material is submitted separately. Select Export mode → Supplementary material.]}
+      else {block(above:8pt)[Supplementary material is submitted separately.]}
     }
     if named and has(s("cover-letter")) {
       if complete {field([Cover letter],s("cover-letter"))}
-      else {block(above:8pt)[Cover letter is submitted separately. Select Export mode → Cover letter.]}
+      else {block(above:8pt)[Cover letter is submitted separately.]}
     }
   }
 }

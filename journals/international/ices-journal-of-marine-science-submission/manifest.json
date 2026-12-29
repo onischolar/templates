@@ -1,0 +1,163 @@
+{
+  "id": "ices-journal-of-marine-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《ICES Journal of Marine Science》投稿稿",
+    "en": "ICES Journal of Marine Science Manuscript"
+  },
+  "description": {
+    "zh": "适用于 ICES Journal of Marine Science 初投、终稿及独立图件、补材与投稿信。",
+    "en": "For ICES Journal of Marine Science initial and final manuscripts, with separate artwork, supplementary material and cover letter."
+  },
+  "reference": {
+    "label": "ICES Journal of Marine Science Instructions to Authors",
+    "url": "https://academic.oup.com/icesjms/pages/General_Instructions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ices-journal-of-marine-science-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初投图表随文；终稿表随文、图件另交，图题在文献后。补材含题名页。",
+        "en": "Initial inline art; final inline tables and separate figures with legends after refs. Supplement includes title page."
+      },
+      "options": [
+        "initial",
+        "final",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "accompanying"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "final": {
+          "zh": "终稿",
+          "en": "Final manuscript"
+        },
+        "accompanying": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "全部作者确无利益冲突时勾选；有需披露的事项请填写声明。",
+        "en": "Select only if confirmed by all authors; otherwise enter the disclosure."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿需连续行号；无行号可用于无障碍核对。",
+        "en": "Continuous numbering for submission; switch off for accessibility proof."
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "permissions",
+    "supplementary-legends",
+    "cover-letter",
+    "author-approval",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "permissions",
+      "author-approval",
+      "suggested-reviewers"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

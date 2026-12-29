@@ -221,14 +221,14 @@
     field([Figure legends],s("figure-legends"))
     if ("supplementary","supplementary-references").any(k=>has(s(k))) {
       if complete { heading[Supplementary material]; supp() }
-      else { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
+      else { block(above:8pt)[Submit supplementary material separately.] }
     }
     if has(s("graphical-abstract")) {
       if complete { field([Graphical abstract],s("graphical-abstract")) }
-      else { block(above:8pt)[Choose Export mode → Graphical abstract for this separate file.] }
+      else { block(above:8pt)[The graphical abstract is supplied separately.] }
     }
     if named and has(s("cover-letter")) {
-      block(above:8pt)[Choose Export mode → Cover letter for the separate submission letter.]
+      block(above:8pt)[The cover letter is supplied separately.]
     }
   }
 }

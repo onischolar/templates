@@ -226,7 +226,7 @@
       render-displays(image,legends:true)
       context{
         if query(<acp-display>).any(x=>x.value.kind==image){
-          notice([Figure artwork is not included in this revised manuscript. Select Separate figures to export it.])
+          notice([Figure artwork is not included in this revised manuscript.])
         }
       }
     }else if mode=="manuscript"{
@@ -250,8 +250,8 @@
       appendix()
       if available("supplement"){pagebreak(weak:true);sect("Supporting information","supplement")}
     }else{
-      if available("appendix"){notice([Appendices are not included in this manuscript. Select Separate appendix to export them.])}
-      if available("supplement"){notice([Supporting information is not included in this manuscript. Select Separate supporting information to export it.])}
+      if available("appendix"){notice([Appendices are not included in this manuscript.])}
+      if available("supplement"){notice([Supporting information is not included in this manuscript.])}
     }
   }
 }

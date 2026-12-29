@@ -115,7 +115,7 @@
       let title=block(width:100%,above:8pt,below:5pt,sticky:kind==table,[
         #strong[#item.supplement #numbering(item.numbering,item.n).] #if item.title!=none { item.title }
       ])
-      if kind==table { if mode=="complete" { title; item.body } else { block(above:8pt)[#item.supplement #numbering(item.numbering,item.n): Upload the editable table separately; choose Complete review copy to see it.] } } else { if mode=="complete" { align(center,item.body) }; title }
+      if kind==table { if mode=="complete" { title; item.body } else { block(above:8pt)[#item.supplement #numbering(item.numbering,item.n): Upload the editable table separately.] } } else { if mode=="complete" { align(center,item.body) }; title }
       if item.translated!=none { block(item.translated) }
       if item.note!=none { block(item.note) }
       item.footnotes
@@ -222,15 +222,15 @@
     if has(s("figure-legends")) { s("figure-legends"); parbreak() }
     if main { context {
       if query(<submission-art>).any(m=>m.value.kind==image) {
-        block(above:8pt)[Submit the original figure files separately. Choose Export mode → Separate artwork; all manuscript figures are included automatically.]
+        block(above:8pt)[Submit the original figure files separately.]
       }
     } }
     deferred-art(table)
     context for item in query(<submission-plain-table>) { if mode=="complete" { item.value } else { block(above:8pt)[Upload this uncaptioned table separately. Choose Export mode → Separate artwork; it is included automatically.] } }
-    if has(s("tables")) { if mode=="complete" { s("tables"); parbreak() } else { block(above:8pt)[Tables are separate files. Select Export mode → Separate artwork.] } }
+    if has(s("tables")) { if mode=="complete" { s("tables"); parbreak() } else { block(above:8pt)[Tables are separate files.] } }
     if has-supp {
       if mode=="complete" { heading[Supplementary material]; supplements() }
-      else { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
+      else { block(above:8pt)[Submit supplementary material separately.] }
     }
   }
 }

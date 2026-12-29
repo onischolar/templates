@@ -229,11 +229,11 @@
     if complete {context for item in query(<art-item>).map(m=>m.value).filter(v=>v.kind==image) {pagebreak(weak:true);align(center,item.body)}}
     if supplied {
       if complete {pagebreak(weak:true);supplementary()}
-      else {[Supplementary material is supplied separately. Choose Export mode → Supplementary material.]}
+      else {[Supplementary material is supplied separately.]}
     }
     if named and has(s("cover-letter")) {
       if complete {field([Cover letter],s("cover-letter"))}
-      else {[The cover letter is supplied separately. Choose Export mode → Cover letter.]}
+      else {[The cover letter is supplied separately.]}
     }
   }
 }

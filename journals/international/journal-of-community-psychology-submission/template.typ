@@ -241,7 +241,7 @@
     if mode=="complete"{render-displays(image)}else{
       context{
         if query(<jcop-display>).any(x=>x.value.kind==image){
-          notice([Figure artwork is not included in this manuscript. Select Separate figures to export it.])
+          notice([Figure artwork is not included in this manuscript.])
         }
       }
     }
@@ -250,9 +250,9 @@
       if available("highlights"){pagebreak(weak:true);sect("Research highlights","highlights")}
       if available("supplement"){pagebreak(weak:true);sect("Supporting information","supplement")}
     }else{
-      if available("highlights"){notice([Research highlights are not included in this manuscript. Select Separate research highlights to export them.])}
-      if available("appendix"){notice([Appendices are not included in this manuscript. Select Separate appendix to export them.])}
-      if available("supplement"){notice([Supporting information is not included in this manuscript. Select Separate supporting information to export it.])}
+      if available("highlights"){notice([Research highlights are not included in this manuscript.])}
+      if available("appendix"){notice([Appendices are not included in this manuscript.])}
+      if available("supplement"){notice([Supporting information is not included in this manuscript.])}
     }
   }
 }

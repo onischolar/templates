@@ -121,7 +121,7 @@
   let record-art(f)=context {
     art-data(f)
     let number=if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} else {[]}
-    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {oni-export-notice("is included automatically in Export file → Separate figures; the legend follows the references.","已自动纳入“导出文件 → 独立图件”；图题排在参考文献后。","已自動納入「匯出檔案 → 獨立圖件」；圖說排在參考文獻後。") } else {oni-export-notice("follows the references in this manuscript.","已自动排在本文参考文献之后。","已自動排在本文參考文獻之後。")}]))
+    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {oni-export-notice("is supplied separately; the legend follows the references.","另行提交；图题排在参考文献后。","另行提交；圖說排在參考文獻後。") } else {oni-export-notice("follows the references in this manuscript.","已自动排在本文参考文献之后。","已自動排在本文參考文獻之後。")}]))
   }
   let body-art(kind)=context {
     let items=query(<asian-art>).map(m=>m.value).filter(v=>v.kind==kind)
@@ -170,7 +170,7 @@
     section("data-availability","Data availability")
     if has(s("appendix")){
       if mode=="complete"{appendix()}
-      else{part-label([Appendix material is included automatically in Export file → Separate supplementary material.])}
+      else{part-label([Appendix material is supplied separately.])}
     }
     if mode!="complete" and has(s("figures")) {
       show figure.where(kind:image):art-data
@@ -187,11 +187,11 @@
     if has(s("figure-legends")){pagebreak(weak:true);section("figure-legends","Figure legends")}
     if has(s("figures")){
       if mode=="complete"{pagebreak(weak:true);section("figures","Figures")}
-      else{part-label(oni-export-notice("Figures: Submit this separately. Select “Separate figures” under Export file to create it.", "图件需另交。请在“导出文件”中选择“独立图件”生成文件。", "圖件須另行提交。請在「匯出檔案」中選擇「獨立圖件」產生檔案。"))}
+      else{part-label(oni-export-notice("Figures: Submit this separately.", "图件需另交。", "圖件須另行提交。"))}
     }
     if has(s("supporting-information")){
       if mode=="complete"{pagebreak(weak:true);section("supporting-information","Supplementary material")}
-      else{part-label(oni-export-notice("Supplementary material: Submit this separately. Select “Separate supplementary material” under Export file to create it.", "补充材料需另交。请在“导出文件”中选择“独立补充材料”生成文件。", "補充材料須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。"))}
+      else{part-label(oni-export-notice("Supplementary material: Submit this separately.", "补充材料需另交。", "補充材料須另行提交。"))}
     }
   }
   if mode=="supplement"{

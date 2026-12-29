@@ -124,7 +124,7 @@
       if p==none {if not only{f};return}
       let num=if f.numbering!=none{numbering(f.numbering,..f.counter.at(f.location()))}else{none}
       pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,num:num,supplement:f.supplement))<submission-art>])
-      if not only and notice {[#f.supplement #if num!=none {num} #if f.kind==table or mode=="complete"{[appears after References.]}else{[is supplied separately. Select Export mode → Separate figures.]}]}
+      if not only and notice {[#f.supplement #if num!=none {num} #if f.kind==table or mode=="complete"{[appears after References.]}else{[is supplied separately.]}]}
     }
     show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,num:none,supplement:[Table]))<submission-art>#if not only and notice {[Unnumbered table appears after References.]}])
     if only {
@@ -206,7 +206,7 @@
     if mode=="complete"{replay(image)}
     if has(s("supplementary")) or has(s("supplementary-references")){
       if mode=="complete"{pagebreak(weak:true);supplement()}
-      else{[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}
+      else{[Supplementary material is submitted separately.]}
     }
     if mode=="complete" and named {field([Cover letter],s("cover-letter"))}
   }

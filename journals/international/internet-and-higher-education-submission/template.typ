@@ -213,10 +213,10 @@
     ai-statement()
     refs()
     if has(s("highlights")){
-      if mode=="review-copy"{section("Highlights","highlights")}else{notice([Highlights must be submitted separately. Select Highlights under Export file.])}
+      if mode=="review-copy"{section("Highlights","highlights")}else{notice([Highlights must be submitted separately.])}
     }
     if has(s("supplement")){
-      if mode=="review-copy"{section("Supplementary material","supplement")}else{notice([Supplementary material is submitted separately. Select Supplementary material under Export file.])}
+      if mode=="review-copy"{section("Supplementary material","supplement")}else{notice([Supplementary material is submitted separately.])}
     }
   }
 }

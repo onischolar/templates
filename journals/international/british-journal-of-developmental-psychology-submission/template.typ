@@ -232,9 +232,9 @@
       refs()
       render-displays(image,legends:true)
       context{
-        if query(<bjdp-display>).any(x=>x.value.kind==table){notice([Tables are not included in this revised manuscript. Select Separate tables to export them.])}
+        if query(<bjdp-display>).any(x=>x.value.kind==table){notice([Tables are not included in this revised manuscript.])}
         if query(<bjdp-display>).any(x=>x.value.kind==image){
-          notice([Figure artwork is not included in this revised manuscript. Select Separate figures to export it.])
+          notice([Figure artwork is not included in this revised manuscript.])
         }
       }
     }else{
@@ -252,7 +252,7 @@
       if available("contribution-known") or available("contribution-adds"){notice([Statement of contribution is a separate file. Select Separate statement of contribution to export it.])}
       if available("graphical-abstract") or available("graphical-abstract-legend"){notice([Graphical abstract is a separate file. Select Separate graphical abstract to export it.])}
       appendix()
-      if available("supplement"){notice([Supporting information is not included in this manuscript. Select Separate supporting information to export it.])}
+      if available("supplement"){notice([Supporting information is not included in this manuscript.])}
     }
   }
 }

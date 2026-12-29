@@ -249,11 +249,11 @@
       field([Additional figure legends],s("figure-legends"))
     }
     if mode=="complete"{supplement();if has(s("graphical-abstract")) or has(s("graphical-abstract-text")){heading(numbering:none,[Graphical abstract]);graphic();s("graphical-abstract-text")};if named{field([Cover letter],s("cover-letter"))}}
-    if mode!="complete" and (has(s("graphical-abstract")) or has(s("graphical-abstract-text"))){[Graphical abstract is submitted separately. Choose Export file → Graphical abstract preview.];parbreak()}
+    if mode!="complete" and (has(s("graphical-abstract")) or has(s("graphical-abstract-text"))){[Graphical abstract is submitted separately.];parbreak()}
     if mode!="complete" and (has(s("appendix")) or has(s("supplementary")) or has(s("supplementary-caption"))){
       supplementary-source()
       field([Supplementary captions],s("supplementary-caption"))
-      [Supplementary material is submitted separately. Choose Export file → Supplementary material.]
+      [Supplementary material is submitted separately.]
     }
   }
 }

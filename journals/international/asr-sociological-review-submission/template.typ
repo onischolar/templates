@@ -190,7 +190,7 @@
   else {
     first-title()
     if named { ident(); abstract() }
-    if mode=="manuscript" and (available("abstract") or keyword-values.len()>0) {keyword-notice("Abstract and keywords: Select “Abstract” to export them separately.","摘要和关键词需另交。请选择“独立摘要”导出。","摘要與關鍵詞須另行提交。請選擇「獨立摘要」匯出。")}
+    if mode=="manuscript" and (available("abstract") or keyword-values.len()>0) {keyword-notice("Abstract and keywords are supplied separately.","摘要和关键词需另交。","摘要與關鍵詞須另行提交。")}
     {
       show figure.where(kind:image): mark
       show figure.where(kind:table): mark
@@ -211,6 +211,6 @@
   let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
   if meta.at("document_part",default:"manuscript")=="manuscript" {
-    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export.")}
   }
 }

@@ -9,7 +9,7 @@
   let complete = mode == "complete"
   let title-file = mode == "title-page"
   let main = mode == "manuscript"
-  let named = not meta.is_blind and (complete or title-file or (main and false))
+  let named = not meta.is_blind and (complete or title-file or main)
   let authors = if named { meta.authors } else { () }
   let units(a) = a.affiliation_list.map(u => if has(u.at("name_en", default: "")) { u.name_en } else { u.name }).filter(has).dedup()
   let orgs = authors.map(units).flatten().dedup()
@@ -230,7 +230,7 @@
       if has(s("tables")) { s("tables"); parbreak() }
       if has(s("figure-legends")) { field([Figure legends], s("figure-legends")) }
       if has(s("figures")) { s("figures"); parbreak() }
-      if extra or has(s("supplementary-references")) { block(above: 8pt)[Additional material is submitted separately. Select Export mode → Supplementary material.] }
+      if extra or has(s("supplementary-references")) { block(above: 8pt)[Additional material is submitted separately.] }
     }
   }
 }

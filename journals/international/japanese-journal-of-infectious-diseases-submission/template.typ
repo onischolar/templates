@@ -104,10 +104,10 @@
       let num=if f.numbering!=none {numbering(f.numbering,..f.counter.at(f.location()))}else{none}
       pdf.artifact([#metadata((kind:f.kind,body:p.body,title:p.title,translated:p.translated,note:p.note,num:num,supplement:f.supplement))<submission-art>])
       if not only {
-        [[#f.supplement#if num!=none { [ #num] }] #if f.kind==table {[is submitted separately. Select Export file → Separate tables.]}else{[is submitted separately. Select Export file → Separate figures.]}]
+        [[#f.supplement#if num!=none { [ #num] }] #if f.kind==table {[is submitted separately.]}else{[is submitted separately.]}]
       }
     }
-    show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,num:none,supplement:[Table]))<submission-art>#if not only {[Unnumbered table is submitted separately. Select Export file → Separate tables.]}])
+    show table:t=>pdf.artifact([#metadata((kind:table,body:t,title:none,translated:none,note:none,num:none,supplement:[Table]))<submission-art>#if not only {[Unnumbered table is submitted separately.]}])
     if only {
       show text:none
       show heading:none
@@ -180,11 +180,11 @@
     } else if has(s("figure-legends")) {pagebreak(weak:true);section("figure-legends","Figure legends")}
     if has(s("tables")){
       if mode=="complete"{pagebreak(weak:true);section("tables","Tables")}
-      else{part-label(oni-export-notice("Tables: Submit this separately. Select “Separate tables” under Export file to create it.", "表格需另交。请在“导出文件”中选择“独立表件”生成文件。", "表格須另行提交。請在「匯出檔案」中選擇「獨立表件」產生檔案。"))}
+      else{part-label(oni-export-notice("Tables: Submit this separately.", "表格需另交。", "表格須另行提交。"))}
     }
     if has(s("figures")){
       if mode=="complete"{pagebreak(weak:true);section("figures","Figures")}
-      else{part-label(oni-export-notice("Figures: Submit this separately. Select “Separate figures” under Export file to create it.", "图件需另交。请在“导出文件”中选择“独立图件”生成文件。", "圖件須另行提交。請在「匯出檔案」中選擇「獨立圖件」產生檔案。"))}
+      else{part-label(oni-export-notice("Figures: Submit this separately.", "图件需另交。", "圖件須另行提交。"))}
     }
   }
   if mode=="figures"{

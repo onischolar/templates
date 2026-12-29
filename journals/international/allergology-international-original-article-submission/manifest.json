@@ -1,0 +1,218 @@
+{
+  "id": "allergology-international-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Allergology International 原创研究论文投稿稿",
+    "en": "Allergology International Original Article"
+  },
+  "description": {
+    "zh": "适用于 Allergology International 原创研究，双倍行距、结构摘要、连续行号、题名页利益冲突及文末图表。",
+    "en": "Original articles for Allergology International, with double spacing, structured abstract, continuous line numbering and end artwork."
+  },
+  "reference": {
+    "label": "Allergology International Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/allergology-international/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/allergology-international-original-article-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "主稿含题名页、文末图说明和图表，原图、ICMJE披露表、投稿信和补充材料仍按须知另交。",
+        "en": "Main includes title page, legends and end artwork. Upload original figures, ICMJE disclosures, cover letter and supplement separately."
+      },
+      "options": [
+        "main",
+        "preview",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址及联系电话。",
+        "en": "Corresponding author’s full postal address and telephone."
+      }
+    },
+    "include_orcid": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": {
+        "zh": "启用后打印作者 ORCID。",
+        "en": "Show the ORCID supplied in each author record."
+      },
+      "default": false,
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "竞争利益",
+        "en": "Competing interests"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      },
+      "description": {
+        "zh": "选择无竞争利益，或在竞争利益栏目填写具体声明。",
+        "en": "Select none or provide the actual competing interests statement in its section."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "注册平台及注册号（如适用）。",
+        "en": "Registry name and registration number, if applicable."
+      }
+    },
+    "preprint_url": {
+      "type": "string",
+      "label": {
+        "zh": "预印本",
+        "en": "Preprint"
+      },
+      "description": {
+        "zh": "预印本平台及网址，写入投稿信。",
+        "en": "Preprint platform and URL, included in the cover letter."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿须知要求开启；关闭仅用于无行号核对稿。",
+        "en": "Required for submission; disable only for a review copy."
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-key-results",
+    "abstract-conclusions",
+    "notation",
+    "body",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "informed-consent",
+    "informed-consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supplementary",
+    "contact-details",
+    "cover-letter",
+    "in-press-confirmation"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "preprint_url"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "competing-interests",
+      "ethics-statement",
+      "informed-consent",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "in-press-confirmation"
+    ]
+  }
+}

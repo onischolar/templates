@@ -1,0 +1,191 @@
+{
+  "id": "journal-of-vegetation-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "《Journal of Vegetation Science》投稿稿",
+    "en": "Journal of Vegetation Science Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Vegetation Science 初投、返修及独立题页、图表和补材。",
+    "en": "For Journal of Vegetation Science initial and revised submissions, with separate title page, artwork and supplements."
+  },
+  "reference": {
+    "label": "Journal of Vegetation Science Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/16541103/homepage/forauthors.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-vegetation-science-submission/citation.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "初投图表随文；返修图表另交；双盲用独立具名题页和匿名主稿。",
+        "en": "Initial inline art; revision separate art. For double-anonymous review, separate title page and anonymized main."
+      },
+      "options": [
+        "initial",
+        "revision",
+        "complete",
+        "title-page",
+        "figures",
+        "tables",
+        "captions",
+        "supplement",
+        "cover-letter",
+        "graphical"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "revision": {
+          "zh": "返修主稿",
+          "en": "Revised manuscript"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "graphical": {
+          "zh": "图形目录",
+          "en": "Graphical TOC"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者通信地址、邮箱、电话或传真。",
+        "en": "Corresponding author’s postal address, email, telephone or fax."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "全部作者确无利益冲突时勾选；有需披露的事项请填写声明。",
+        "en": "Select only if confirmed by all authors; otherwise enter the disclosure."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿需连续行号；可关闭作无障碍核对。",
+        "en": "Continuous line numbers for submission; switch off for accessibility proof."
+      },
+      "default": true,
+      "setup": true
+    },
+    "appendix_in_main": {
+      "type": "boolean",
+      "label": {
+        "zh": "附录随主稿",
+        "en": "Appendix in main"
+      },
+      "description": {
+        "zh": "仅数学公式或新植被分类单位说明可随主稿，其余补材另交。",
+        "en": "Enable only for mathematical formulae or descriptions of new syntaxa; other appendices are separate."
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-questions",
+    "abstract-aim",
+    "abstract-location",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "contact-details",
+    "figure-legends",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent-statement",
+    "consent-statement-blind",
+    "permissions",
+    "supplementary-legends",
+    "graphical-text",
+    "graphical-abstract",
+    "boxes",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "contact-details",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "consent-statement",
+      "cover-letter",
+      "permissions"
+    ],
+    "privateFields": [
+      "correspondence"
+    ]
+  }
+}

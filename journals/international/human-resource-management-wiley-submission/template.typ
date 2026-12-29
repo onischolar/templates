@@ -144,10 +144,10 @@
   let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
   if meta.at("document_part",default:"manuscript")=="manuscript" {
-    if omitted-slot("appendix") {omission-notice("Appendix material is not included in this main export. Select Separate Appendix to view or export it.")}
-    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Supplementary material to view or export it.")}
-    if omitted-slot("figures") {omission-notice("The separate Figures section is not included in this main export. Select Separate Figures to view or export them.")}
-    if omitted-slot("tables") {omission-notice("The separate Tables section is not included in this main export. Select Separate Tables to view or export them.")}
+    if omitted-slot("appendix") {omission-notice("Appendix material is not included in this main export.")}
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export.")}
+    if omitted-slot("figures") {omission-notice("The separate Figures section is not included in this main export.")}
+    if omitted-slot("tables") {omission-notice("The separate Tables section is not included in this main export.")}
   }
   if meta.at("document_part",default:"manuscript")=="review-copy" {
     if omitted-slot("figures") {heading(numbering:none)[Figures];slots.at("figures",default:none)}
