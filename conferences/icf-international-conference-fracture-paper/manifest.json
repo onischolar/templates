@@ -1,0 +1,139 @@
+{
+  "id": "icf-international-conference-fracture-paper",
+  "name": {
+    "zh": "国际断裂大会（ICF）全文论文",
+    "en": "International Conference on Fracture (ICF) Full Paper"
+  },
+  "description": {
+    "zh": "适用于国际断裂大会（ICF）全文投稿稿件。",
+    "en": "Full research papers for the International Conference on Fracture."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-AU",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/icf-international-conference-fracture-paper/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ICF-16 Full Paper Template",
+    "url": "https://dems-icf-16-2027.eventsairsite.com/call-for-abstract"
+  },
+  "params": {
+    "edition_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Conference name"
+      },
+      "description": {
+        "zh": "填写会议名称。",
+        "en": "Conference heading in the first-page banner."
+      },
+      "default": "16th International Conference on Fracture",
+      "setup": true
+    },
+    "edition_date": {
+      "type": "string",
+      "label": {
+        "zh": "会议日期",
+        "en": "Conference dates"
+      },
+      "description": {
+        "zh": "例如 28 June – 2 July 2027。",
+        "en": "Dates, e.g. 28 June – 2 July 2027."
+      },
+      "default": "28 June – 2 July 2027",
+      "setup": true
+    },
+    "edition_short": {
+      "type": "string",
+      "label": {
+        "zh": "会议简称",
+        "en": "Conference abbreviation"
+      },
+      "description": {
+        "zh": "例如 ICF16。",
+        "en": "Short name in the running header, e.g. ICF16."
+      },
+      "default": "ICF16"
+    },
+    "paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper ID"
+      },
+      "description": {
+        "zh": "填写会议分配的编号。",
+        "en": "Paper identifier assigned by the conference."
+      }
+    },
+    "edition_logos": {
+      "type": "boolean",
+      "label": {
+        "zh": "会议标志",
+        "en": "Conference logos"
+      },
+      "description": {
+        "zh": "ICF16官方标志；其他届次关闭。",
+        "en": "Official ICF16 logos. Turn off for another edition."
+      },
+      "default": true
+    },
+    "running_author": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者姓",
+        "en": "Author surname in header"
+      },
+      "description": {
+        "zh": "填写第一作者姓，不填使用作者全名。",
+        "en": "First author surname for the running header; otherwise the full name is used."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "填写单位、街道、邮编、国家。",
+        "en": "Department, organisation, street address, postcode and country."
+      }
+    },
+    "corresponding_author": {
+      "type": "number",
+      "label": {
+        "zh": "通信作者序号",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "填写通信作者在名单中的序号。",
+        "en": "Position of the corresponding author in the author list."
+      },
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "running_author"
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "journal-of-plant-ecology-en-submission",
+  "name": {
+    "zh": "Journal of Plant Ecology 投稿论文",
+    "en": "Journal of Plant Ecology — Research manuscript"
+  },
+  "description": {
+    "zh": "适用于《Journal of Plant Ecology》研究论文及独立标题页、图件、补充材料。",
+    "en": "For Journal of Plant Ecology research manuscripts, title pages, figures and supplementary files."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-plant-ecology-en-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Plant Ecology — Author Guidelines",
+    "url": "https://academic.oup.com/jpe/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿、独立标题页、图件、补材、图文摘要或投稿信。",
+        "en": "Choose manuscript, title page, figures, supplement, graphical abstract or cover letter."
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "supplement",
+        "cover-letter",
+        "title-page",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "title-page": {
+          "zh": "独立标题页",
+          "en": "Title page"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "default": "manuscript"
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址，含邮政编码。",
+        "en": "Mailing address of the corresponding author, including the postal code."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿须连续行号；无障碍核对时可关闭。",
+        "en": "Continuous line numbers are required for submission. Turn off for accessible proofing."
+      },
+      "default": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "确认无竞争利益时选中。",
+        "en": "Select only if there are no competing interests."
+      },
+      "default": false
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过50字符，含空格。",
+        "en": "Up to 50 characters including spaces."
+      },
+      "default": ""
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者电话号码（含区号）。",
+        "en": "Corresponding author’s phone number, including area code."
+      },
+      "default": ""
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": {
+        "zh": "通信作者传真号码。",
+        "en": "Corresponding author’s fax number."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "body",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "supplement",
+    "graphical-abstract",
+    "teaser-text",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "telephone",
+      "fax"
+    ]
+  },
+  "requires": "0.19.0"
+}

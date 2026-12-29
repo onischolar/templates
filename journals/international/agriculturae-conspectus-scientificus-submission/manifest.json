@@ -1,0 +1,148 @@
+{
+  "id": "agriculturae-conspectus-scientificus-submission",
+  "name": {
+    "zh": "《农业综合科学》投稿论文",
+    "en": "Agriculturae Conspectus Scientificus — Research manuscript"
+  },
+  "description": {
+    "zh": "适用于克罗地亚萨格勒布大学农业学院《Agriculturae Conspectus Scientificus》研究论文及独立图件。",
+    "en": "For Agriculturae Conspectus Scientificus research papers from the University of Zagreb Faculty of Agriculture."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/agriculturae-conspectus-scientificus-submission/citation.csl",
+  "reference": {
+    "label": "Agriculturae Conspectus Scientificus — Instructions for Authors",
+    "url": "https://hrcak.srce.hr/upute/upute_autorima_Agriculturae_Conspectus_Scientificus.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿、完整核对稿、独立图件或补充材料。",
+        "en": "Choose manuscript, complete copy, figures, or supplement."
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "manuscript"
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址，含邮政编码。",
+        "en": "Mailing address of the corresponding author, including the postal code."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿须连续行号；无障碍核对时可关闭。",
+        "en": "Continuous line numbers are required for submission. Turn off for accessible proofing."
+      },
+      "default": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "确认无竞争利益时选中。",
+        "en": "Select only if there are no competing interests."
+      },
+      "default": false
+    },
+    "no_ai_use": {
+      "type": "boolean",
+      "label": {
+        "zh": "未使用人工智能",
+        "en": "No AI use"
+      },
+      "description": {
+        "zh": "确认未使用AI时选中。",
+        "en": "Select only if no AI tools were used."
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "data-availability",
+    "data-availability-blind",
+    "funding",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.19.0"
+}

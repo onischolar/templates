@@ -1,0 +1,209 @@
+{
+  "id": "psykhe-research-article-submission",
+  "name": {
+    "zh": "《心理学》（智利天主教大学）研究论文投稿",
+    "en": "Psykhe – Research Article"
+  },
+  "description": {
+    "zh": "适用于智利天主教大学《Psykhe》研究论文投稿。",
+    "en": "For research articles submitted to Psykhe (Pontificia Universidad Católica de Chile)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CL",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Psykhe — Normas Detalladas para la Preparación de Artículos (APA 7)",
+    "url": "https://servicios.bibliotecas.uc.cl/files_rev/psykhe/1%20NORMAS%20%20DETALLADAS%20PARA%20PUB.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "英文译题，最多15个词。",
+        "en": "English translation, up to 15 words."
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "西班牙语译题，最多15个词。",
+        "en": "Spanish translation, up to 15 words."
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": {
+        "zh": "3–5个，分号隔开。",
+        "en": "3–5 keywords, separated by semicolons."
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "zh": "3–5个，分号隔开。",
+        "en": "3–5 keywords, separated by semicolons."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "至多60个字符。",
+        "en": "Up to 60 characters."
+      },
+      "default": ""
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者姓名。",
+        "en": "Name of the corresponding author."
+      },
+      "default": ""
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "完整单位、地址、城市、地区、国家。",
+        "en": "Full affiliation and postal address, including city, region and country."
+      },
+      "default": ""
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": {
+        "zh": "通信作者邮箱。",
+        "en": "Email of the corresponding author."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文，匿名由软件开关控制；可另导具名题页。",
+        "en": "Choose manuscript or separate title page; the blind-review switch controls author information."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        }
+      },
+      "setup": true
+    },
+    "table_size": {
+      "type": "string",
+      "label": {
+        "zh": "表格字号",
+        "en": "Table font size"
+      },
+      "description": {
+        "zh": "按表格大小选：小表10、较大表9、大表8磅。",
+        "en": "Choose the official table text size: 10 pt for small, 9 pt for medium or 8 pt for large tables."
+      },
+      "options": [
+        "10",
+        "9",
+        "8"
+      ],
+      "default": "10",
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "9": {
+          "zh": "9 磅",
+          "en": "9 pt"
+        },
+        "8": {
+          "zh": "8 磅",
+          "en": "8 pt"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "conclusion",
+    "conclusions",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "notes",
+    "author-note",
+    "affiliation-change",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "affiliation-change",
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions"
+    ],
+    "privateFields": [
+      "corresponding_author",
+      "corresponding_address",
+      "corresponding_email"
+    ]
+  }
+}

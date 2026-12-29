@@ -1,0 +1,81 @@
+{
+  "id": "society-for-biomaterials-annual-meeting-abstract",
+  "name": {
+    "zh": "美国生物材料学会（SFB）年会研究摘要",
+    "en": "Society for Biomaterials Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国生物材料学会（SFB）年会研究摘要。",
+    "en": "One-page research abstracts for the Society for Biomaterials Annual Meeting."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/society-for-biomaterials-annual-meeting-abstract/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "2027 Abstract Template",
+    "url": "https://meetings.biomaterials.org/abstract-format"
+  },
+  "params": {
+    "presenting_author": {
+      "type": "number",
+      "label": {
+        "zh": "报告作者序号",
+        "en": "Presenting author number"
+      },
+      "description": {
+        "zh": "填写报告作者在作者列表的序号。",
+        "en": "The presenting author’s position in the author list."
+      },
+      "default": 1,
+      "setup": true
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "zh": "导出稿件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿摘要限一页；完整核对稿显示所有内容。",
+        "en": "Submission abstract: one page. Complete reading copy displays all content."
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿摘要",
+          "en": "Submission abstract"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ],
+    "privateFields": []
+  }
+}

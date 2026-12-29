@@ -1,0 +1,158 @@
+{
+  "id": "brazilian-journal-of-physical-therapy-submission",
+  "name": {
+    "zh": "《巴西物理治疗杂志》论文投稿",
+    "en": "Brazilian Journal of Physical Therapy (BJPT) Submission"
+  },
+  "description": {
+    "zh": "适用于《巴西物理治疗杂志》原创研究论文投稿。",
+    "en": "Original research manuscript template for Brazilian Journal of Physical Therapy (BJPT)."
+  },
+  "lang": "en-US",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/brazilian-journal-of-physical-therapy-submission/citation.csl",
+  "reference": {
+    "label": "Brazilian Journal of Physical Therapy (BJPT) — Author instructions",
+    "url": "https://www.sciencedirect.com/journal/brazilian-journal-of-physical-therapy/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "highlights"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete preview"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "highlights": {
+          "zh": "亮点",
+          "en": "Highlights"
+        }
+      },
+      "default": "main",
+      "setup": true,
+      "description": {
+        "zh": "题页、主稿等分别导出；匿名由软件开关控制。",
+        "en": "Choose the export part independently of the anonymized review switch."
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "临床试验登记号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "例如 NCT01234567。",
+        "en": "For example, NCT01234567."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      },
+      "default": "yes",
+      "description": {
+        "zh": "投稿稿显示行号，无障碍阅读版可关闭。",
+        "en": "Keep line numbers for peer review, or hide them for accessible reading."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "tables",
+    "figures",
+    "conclusions",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "author-contributions",
+    "author-information",
+    "highlights"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "trial_registration"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics",
+      "ai-declaration",
+      "data-availability",
+      "author-contributions",
+      "author-information"
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "name": {
+    "zh": "马来西亚营养学报原创论文投稿",
+    "en": "Malaysian Journal of Nutrition Original Article Submission"
+  },
+  "description": {
+    "zh": "适用于马来西亚营养学报的英语原创研究和综述、短篇通信稿件投稿。",
+    "en": "For English-language original research, review articles and short communications submitted to the Malaysian Journal of Nutrition."
+  },
+  "lang": "en-GB",
+  "reference": {
+    "label": "Malaysian Journal of Nutrition Submission Guidelines and July 2026 submission examples",
+    "url": "https://www.maljnutr.org.my/guidelines.php"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-introduction",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "methods",
+    "ethics",
+    "consent",
+    "ethics-blind",
+    "consent-blind",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "cover-letter",
+    "suggested-reviewers"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿、标题页、投稿信或完整稿。匿名开关独立。",
+        "en": "Select manuscript, title page, cover letter or complete manuscript; the blind-review switch is separate."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿从摘要页开始连续编号。长表无障碍核对可关闭。",
+        "en": "Continuous line numbering from the abstract page. Disable for accessibility checks of long tables."
+      },
+      "default": true,
+      "setup": true
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "前三名作者简写，四人以上可加 et al.。",
+        "en": "Abbreviated names of the first three authors, followed by et al. for additional authors."
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "简短题名，约50–60字符。",
+        "en": "Short title of about 50–60 characters."
+      }
+    },
+    "citation_names": {
+      "type": "string",
+      "label": {
+        "zh": "引文姓名",
+        "en": "Names for citation"
+      },
+      "description": {
+        "zh": "所有作者的刊载引文姓名格式。",
+        "en": "Names of all authors in the journal citation format."
+      }
+    },
+    "contact_details": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding contact"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址、电话、传真。",
+        "en": "Corresponding author postal address, telephone and fax."
+      }
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "填写适用的研究或临床试验注册号。",
+        "en": "Study or clinical trial registration number, if applicable."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "明确选择无冲突或填写声明；未填不推断。",
+        "en": "Select no conflict or supply a declaration; blank does not imply absence."
+      },
+      "default": "statement",
+      "options": [
+        "statement",
+        "none"
+      ],
+      "optionLabels": {
+        "statement": {
+          "zh": "填写声明",
+          "en": "Provide declaration"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No competing interests"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "running_authors",
+      "citation_names",
+      "contact_details"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "cover-letter",
+      "suggested-reviewers"
+    ]
+  },
+  "id": "malaysian-journal-of-nutrition-original-article-submission",
+  "requires": "0.19.0",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/malaysian-journal-of-nutrition-original-article-submission/references.csl"
+}

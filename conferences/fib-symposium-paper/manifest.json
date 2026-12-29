@@ -1,0 +1,85 @@
+{
+  "id": "fib-symposium-paper",
+  "name": {
+    "zh": "国际结构混凝土联合会（fib）研讨会全文及扩展摘要",
+    "en": "fib Symposium Full Paper and Extended Abstract"
+  },
+  "description": {
+    "zh": "适用于国际结构混凝土联合会（fib）研讨会全文论文和扩展摘要。",
+    "en": "Full papers and extended abstracts for the fib International Symposium."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/fib-symposium-paper/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "fib Symposium 2027 Paper Templates",
+    "url": "https://fib-2027.org/full-paper-submission/"
+  },
+  "params": {
+    "export_file": {
+      "type": "string",
+      "label": {
+        "zh": "导出稿件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "全文限8页，扩展摘要限3页；完整核对稿保留所有内容。",
+        "en": "Full paper: 8 pages; extended abstract: 3 pages. Reading copy preserves all content."
+      },
+      "default": "full",
+      "options": [
+        "full",
+        "extended",
+        "complete"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全文投稿稿",
+          "en": "Full paper"
+        },
+        "extended": {
+          "zh": "扩展摘要稿",
+          "en": "Extended abstract"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        }
+      },
+      "setup": true
+    },
+    "corresponding_author": {
+      "type": "number",
+      "label": {
+        "zh": "通信作者序号",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "填写通信作者在名单中的序号。",
+        "en": "Position of the corresponding author in the author list."
+      },
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ],
+    "privateFields": []
+  }
+}

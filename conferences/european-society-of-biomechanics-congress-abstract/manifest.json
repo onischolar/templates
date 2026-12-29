@@ -1,0 +1,92 @@
+{
+  "id": "european-society-of-biomechanics-congress-abstract",
+  "name": {
+    "zh": "欧洲生物力学学会（ESB）大会研究摘要",
+    "en": "European Society of Biomechanics Congress Research Abstract"
+  },
+  "description": {
+    "zh": "适用于欧洲生物力学学会（ESB）大会研究摘要。",
+    "en": "One-page research abstracts for the European Society of Biomechanics Congress."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/european-society-of-biomechanics-congress-abstract/references.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "2027 Abstract Template",
+    "url": "https://esbiomech2027.org/abstract-submission/"
+  },
+  "params": {
+    "edition_footer": {
+      "type": "string",
+      "label": {
+        "zh": "会议页脚",
+        "en": "Congress footer"
+      },
+      "description": {
+        "zh": "填写当届大会日期及地点。",
+        "en": "Congress dates and venue."
+      },
+      "default": "32nd Congress of the European Society of Biomechanics, 4 – 7 July 2027, Berlin, Germany"
+    },
+    "edition_logo": {
+      "type": "boolean",
+      "label": {
+        "zh": "会议标志",
+        "en": "Congress logo"
+      },
+      "description": {
+        "zh": "使用2027官方标志；其他届次关闭。",
+        "en": "Use the official 2027 logo. Turn off for another edition."
+      },
+      "default": true
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "zh": "导出稿件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿摘要限一页；完整核对稿显示所有内容。",
+        "en": "Submission abstract: one page. Complete reading copy displays all content."
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿摘要",
+          "en": "Submission abstract"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ],
+    "privateFields": []
+  }
+}

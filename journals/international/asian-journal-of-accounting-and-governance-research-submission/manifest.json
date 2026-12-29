@@ -1,0 +1,94 @@
+{
+  "name": {
+    "zh": "亚洲会计与治理学报投稿",
+    "en": "Asian Journal of Accounting & Governance Research Submission"
+  },
+  "description": {
+    "zh": "适用于亚洲会计与治理学报的英语或马来语会计、审计及治理研究论文投稿。",
+    "en": "For English- or Malay-language accounting, auditing and governance research articles submitted to the Asian Journal of Accounting & Governance."
+  },
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Asian Journal of Accounting & Governance Author Guidelines",
+    "url": "https://www.ukm.my/ajag/author-guidelines/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿、独立标题页或完整稿。匿名另由软件开关控制。",
+        "en": "Choose main manuscript, title page or complete manuscript; use the separate blind-review switch."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": {
+        "zh": "按需要填写另一语言题名。",
+        "en": "Title in the other manuscript language, if applicable."
+      }
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": {
+        "zh": "另一语言关键词，最多6组，分号分隔。",
+        "en": "Up to six keywords in the other language, separated by semicolons."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  },
+  "id": "asian-journal-of-accounting-and-governance-research-submission",
+  "requires": "0.19.0",
+  "category": "journal",
+  "class": "article"
+}

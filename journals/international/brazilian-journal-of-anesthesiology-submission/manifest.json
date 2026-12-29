@@ -1,0 +1,176 @@
+{
+  "id": "brazilian-journal-of-anesthesiology-submission",
+  "name": {
+    "zh": "《巴西麻醉学杂志》论文投稿",
+    "en": "Brazilian Journal of Anesthesiology (BJAN) Submission"
+  },
+  "description": {
+    "zh": "适用于《巴西麻醉学杂志》原创研究论文投稿。",
+    "en": "Original research manuscript template for Brazilian Journal of Anesthesiology (BJAN)."
+  },
+  "lang": "en-US",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/brazilian-journal-of-anesthesiology-submission/citation.csl",
+  "reference": {
+    "label": "Brazilian Journal of Anesthesiology (BJAN) — Author instructions",
+    "url": "https://bjan-sba.org/instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "supplement",
+        "abstract",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete preview"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "description": {
+        "zh": "分别导出投稿文件；匿名由软件开关单独控制。",
+        "en": "Choose the part to export independently of the anonymized review switch."
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址。",
+        "en": "Postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "文章短题名。",
+        "en": "Short article title."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验登记号",
+        "en": "Study registration"
+      },
+      "description": {
+        "zh": "登记机构及编号。",
+        "en": "Registry name and study identifier."
+      },
+      "default": ""
+    },
+    "registration_date": {
+      "type": "string",
+      "label": {
+        "zh": "登记日期",
+        "en": "Registration date"
+      },
+      "description": {
+        "zh": "例如 2026-01-15。",
+        "en": "For example, 2026-01-15."
+      },
+      "default": ""
+    },
+    "irb_link": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批链接",
+        "en": "IRB approval link"
+      },
+      "description": {
+        "zh": "伦理委员会审批文件链接或编号。",
+        "en": "Link or identifier of institutional approval."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "conclusions",
+    "acknowledgements",
+    "acknowledgements-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "funding",
+    "author-contributions",
+    "author-information",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "trial_registration",
+      "registration_date",
+      "irb_link"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics",
+      "ai-declaration",
+      "data-availability",
+      "author-contributions",
+      "author-information",
+      "cover-letter"
+    ]
+  }
+}

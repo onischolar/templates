@@ -1,0 +1,130 @@
+{
+  "id": "islamiyyat-international-journal-islamic-studies-submission",
+  "name": {
+    "zh": "国际伊斯兰研究学报投稿",
+    "en": "Islamiyyat: The International Journal of Islamic Studies Research Submission"
+  },
+  "description": {
+    "zh": "适用于英语、马来语或阿拉伯语伊斯兰研究论文投稿。",
+    "en": "For English-, Malay- or Arabic-language Islamic studies research articles."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/islamiyyat-international-journal-islamic-studies-submission/references.csl",
+  "reference": {
+    "label": "Islamiyyat: The International Journal of Islamic Studies Author Guidelines",
+    "url": "https://ejournal.ukm.my/islamiyyat/about/submissions"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "abstract-ar",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "ai-declaration",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿、单独标题页或完整核对稿；匿名由软件开关控制。",
+        "en": "Choose main, title page or complete manuscript. Use the separate blind-review switch."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立标题页",
+          "en": "Separate title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": {
+        "zh": "另一语言题名；马来语或阿拉伯语稿填写英语译题。",
+        "en": "Title in the other language; use English for Malay or Arabic manuscripts."
+      },
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": {
+        "zh": "另一语言关键词，最多五组，以分号分开。",
+        "en": "Up to five translated keywords, separated by semicolons."
+      },
+      "default": ""
+    },
+    "keywords_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语关键词",
+        "en": "Malay keywords"
+      },
+      "description": {
+        "zh": "附加马来语关键词，以分号分开。",
+        "en": "Additional Malay keywords separated by semicolons."
+      },
+      "default": ""
+    },
+    "keywords_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语关键词",
+        "en": "Arabic keywords"
+      },
+      "description": {
+        "zh": "附加阿拉伯语关键词，以分号分开。",
+        "en": "Additional Arabic keywords separated by semicolons."
+      },
+      "default": ""
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics"
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "jebat-history-politics-strategic-studies-submission",
+  "name": {
+    "zh": "马来西亚历史、政治与战略研究学报投稿",
+    "en": "Jebat: Malaysian Journal of History, Politics & Strategic Studies Research Submission"
+  },
+  "description": {
+    "zh": "适用于英语或马来语历史、政治与战略研究论文投稿。",
+    "en": "For English- or Malay-language history, politics and strategic studies research articles."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/jebat-history-politics-strategic-studies-submission/references.csl",
+  "reference": {
+    "label": "Jebat: Malaysian Journal of History, Politics & Strategic Studies Author Guidelines",
+    "url": "https://ejournal.ukm.my/jebat/about/submissions"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "notes",
+    "bibliography",
+    "appendix",
+    "contact-details"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿、单独标题页或完整核对稿；匿名由软件开关控制。",
+        "en": "Choose main, title page or complete manuscript. Use the separate blind-review switch."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立标题页",
+          "en": "Separate title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": {
+        "zh": "另一语言题名；马来语或阿拉伯语稿填写英语译题。",
+        "en": "Title in the other language; use English for Malay or Arabic manuscripts."
+      },
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": {
+        "zh": "另一语言关键词，最多五组，以分号分开。",
+        "en": "Up to five translated keywords, separated by semicolons."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件字数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "稿件准确总字数。",
+        "en": "Exact total manuscript word count."
+      },
+      "default": ""
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉署名",
+        "en": "Running authors"
+      },
+      "description": {
+        "zh": "较长署名可填写页眉简短作者名。",
+        "en": "Short author names for the running head, when needed."
+      },
+      "default": ""
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "contact-details"
+    ]
+  }
+}

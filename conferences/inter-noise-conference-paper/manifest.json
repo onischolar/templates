@@ -1,0 +1,133 @@
+{
+  "id": "inter-noise-conference-paper",
+  "name": {
+    "zh": "INTER-NOISE 国际噪声控制工程大会论文",
+    "en": "INTER-NOISE Congress Full Paper"
+  },
+  "description": {
+    "zh": "适用于INTER-NOISE国际噪声控制工程大会全文。",
+    "en": "Full papers for the International Congress and Exposition on Noise Control Engineering."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/inter-noise-conference-paper/numeric.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "INTER-NOISE 2026 Word and LaTeX Paper Templates",
+    "url": "https://internoise2026.org/templates-for-authors/"
+  },
+  "params": {
+    "edition_logo": {
+      "type": "boolean",
+      "label": {
+        "zh": "2026届标志",
+        "en": "2026 edition logo"
+      },
+      "description": {
+        "zh": "按2026官方原件显示该届标志；用于其他届次时关闭。",
+        "en": "Show the 2026 official edition logo. Disable for another congress edition."
+      },
+      "default": true,
+      "setup": true
+    },
+    "proceedings_line": {
+      "type": "string",
+      "label": {
+        "zh": "会议论文集名称",
+        "en": "Proceedings line"
+      },
+      "description": {
+        "zh": "填写本届官方论文集名称。",
+        "en": "Enter the official proceedings name for the current edition."
+      },
+      "default": "Proceedings of INTER-NOISE",
+      "setup": true
+    },
+    "presenting_author": {
+      "type": "number",
+      "label": {
+        "zh": "报告作者序号",
+        "en": "Presenting author"
+      },
+      "description": {
+        "zh": "填写报告作者在名单的位置。",
+        "en": "Position of the presenting author in the author list."
+      },
+      "default": 1
+    },
+    "corresponding_author": {
+      "type": "number",
+      "label": {
+        "zh": "通讯作者序号",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "填写通讯作者在名单的位置。",
+        "en": "Position of the corresponding author in the author list."
+      },
+      "default": 1
+    },
+    "permission_text": {
+      "type": "string",
+      "label": {
+        "zh": "转载许可文字",
+        "en": "Permission text"
+      },
+      "description": {
+        "zh": "填写本届官方首页许可文字。",
+        "en": "Enter the congress-approved first-page permission text."
+      },
+      "default": "Permission is granted for the reproduction of a fractional part of this paper published in the Proceedings of INTER-NOISE provided permission is obtained from the author(s) and credit is given to the author(s) and these proceedings."
+    },
+    "export_file": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "全文4–12页；投稿稿正文不收脚注（首页作者联系注除外）。",
+        "en": "Full papers 4–12 pages. Submission excludes footnotes except first-page author contacts."
+      },
+      "default": "submission",
+      "options": [
+        "complete",
+        "submission"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "submission": {
+          "zh": "投稿稿",
+          "en": "Submission"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ],
+    "privateFields": [
+      "presenting_author",
+      "corresponding_author"
+    ]
+  }
+}

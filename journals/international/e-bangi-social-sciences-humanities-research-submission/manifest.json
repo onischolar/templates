@@ -1,0 +1,150 @@
+{
+  "id": "e-bangi-social-sciences-humanities-research-submission",
+  "name": {
+    "zh": "马来西亚社会科学与人文学报投稿",
+    "en": "e-Bangi: Journal of Social Sciences & Humanities Research Submission"
+  },
+  "description": {
+    "zh": "适用于马来西亚《社会科学与人文学报》的马来语或英语研究论文投稿。",
+    "en": "English- or Malay-language research manuscript for e-Bangi: Journal of Social Sciences & Humanities."
+  },
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "e-Bangi: Journal of Social Sciences & Humanities Manuscript Preparation Guidelines",
+    "url": "https://ejournal.ukm.my/ebangi/pages/view/Manuscript%20Guidelines"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "notes",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "bibliography",
+    "appendix",
+    "supplementary-materials",
+    "contact-details",
+    "author-bio"
+  ],
+  "params": {
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": {
+        "zh": "另一语言的题名；马来语稿须有英语译题。",
+        "en": "Title in the other language; English title required for Malay manuscripts."
+      },
+      "default": ""
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": {
+        "zh": "另一语言的关键词，以分号分隔。",
+        "en": "Five keywords separated by semicolons."
+      },
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "选择稿件类别。",
+        "en": "Select the manuscript type."
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "systematic",
+        "meta",
+        "method"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "systematic": {
+          "zh": "系统综述",
+          "en": "Systematic review"
+        },
+        "meta": {
+          "zh": "Meta分析",
+          "en": "Meta-analysis"
+        },
+        "method": {
+          "zh": "方法学论文",
+          "en": "Methodological article"
+        }
+      }
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿、独立封面或完整核对稿；匿名由软件开关控制。",
+        "en": "Select main manuscript, separate cover page or complete checking copy; use the separate blind-review switch."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立封面",
+          "en": "Cover page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "contact-details",
+      "author-bio",
+      "consent"
+    ]
+  }
+}

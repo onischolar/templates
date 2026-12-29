@@ -1,0 +1,199 @@
+{
+  "id": "annals-of-botany-submission",
+  "name": {
+    "zh": "《植物学纪事》投稿论文",
+    "en": "Annals of Botany — Research manuscript"
+  },
+  "description": {
+    "zh": "适用于《Annals of Botany》植物科学研究论文，包括初投稿、修订稿及独立图件。",
+    "en": "For Annals of Botany research submissions, revised manuscripts and separate figures."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/annals-of-botany-submission/citation.csl",
+  "reference": {
+    "label": "Annals of Botany — Author Guidelines",
+    "url": "https://academic.oup.com/aob/pages/general_instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "初稿附图，修订稿仅附图题、表格，图件可单独导出。",
+        "en": "Initial copy includes figures. Revised copy includes legends and tables; export figures separately."
+      },
+      "options": [
+        "manuscript",
+        "revision",
+        "complete",
+        "figures",
+        "supplement",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初投稿",
+          "en": "Initial submission"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "revision": {
+          "zh": "修订主稿",
+          "en": "Revised manuscript"
+        }
+      },
+      "default": "manuscript"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿须连续行号；无障碍核对时可关闭。",
+        "en": "Continuous line numbers are required for submission. Turn off for accessible proofing."
+      },
+      "default": true
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "确认无竞争利益时选中。",
+        "en": "Select only if there are no competing interests."
+      },
+      "default": false
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过75字符，含空格。",
+        "en": "Up to 75 characters including spaces."
+      },
+      "default": ""
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": {
+        "zh": "1.5倍或双倍。",
+        "en": "Select 1.5 or double spacing."
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "1.5"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": {
+        "zh": "选择稿件类型。",
+        "en": "Choose the article category."
+      },
+      "options": [
+        "Original Article",
+        "Review",
+        "Viewpoint"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "zh": "研究论文",
+          "en": "Original Article"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Viewpoint": {
+          "zh": "观点",
+          "en": "Viewpoint"
+        }
+      },
+      "default": "Original Article"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "body",
+    "supplement-information",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "ai-declaration",
+    "data-availability",
+    "data-availability-blind",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "cover-letter"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

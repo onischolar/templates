@@ -1,0 +1,108 @@
+{
+  "id": "sefi-annual-conference-research-practice-paper",
+  "name": {
+    "zh": "欧洲工程教育学会年会（SEFI）研究与实践论文",
+    "en": "SEFI Annual Conference Research and Practice Paper"
+  },
+  "description": {
+    "zh": "适用于欧洲工程教育学会年会研究论文及实践论文。",
+    "en": "Research and practice papers for the European Society for Engineering Education Annual Conference."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "SEFI 2027 Research and Practice Paper Templates",
+    "url": "https://sefi2027.eu/for-authors.html"
+  },
+  "params": {
+    "conference_tracks": {
+      "type": "string",
+      "label": {
+        "zh": "会议主题",
+        "en": "Conference tracks"
+      },
+      "description": {
+        "zh": "填写最符合论文的两项大会主题。",
+        "en": "Enter the two conference tracks most relevant to the paper."
+      },
+      "setup": true
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用情况",
+        "en": "AI use"
+      },
+      "description": {
+        "zh": "按实际使用情况选择；所有稿件必须有声明。",
+        "en": "Select the actual use of AI. All submissions require a statement."
+      },
+      "default": "untold",
+      "options": [
+        "untold",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "untold": {
+          "zh": "未填写",
+          "en": "Not yet specified"
+        },
+        "no": {
+          "zh": "未使用AI",
+          "en": "AI not used"
+        },
+        "yes": {
+          "zh": "使用了AI",
+          "en": "AI used"
+        }
+      },
+      "setup": true
+    },
+    "ai_tool": {
+      "type": "string",
+      "label": {
+        "zh": "AI 工具名称",
+        "en": "AI tool name"
+      },
+      "description": {
+        "zh": "填写所用AI工具或服务名称。",
+        "en": "Name of the AI tool or service used."
+      }
+    },
+    "ai_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用目的",
+        "en": "AI purpose"
+      },
+      "description": {
+        "zh": "填写用途，如语言润色。",
+        "en": "Purpose of use, e.g. language editing."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "ai-use",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ],
+    "privateFields": []
+  }
+}

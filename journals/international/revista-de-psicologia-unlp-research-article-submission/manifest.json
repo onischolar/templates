@@ -1,0 +1,166 @@
+{
+  "id": "revista-de-psicologia-unlp-research-article-submission",
+  "name": {
+    "zh": "《心理学杂志》（阿根廷拉普拉塔国立大学）研究论文投稿",
+    "en": "Revista de Psicología (UNLP) – Research Article"
+  },
+  "description": {
+    "zh": "适用于阿根廷拉普拉塔国立大学《Revista de Psicología》研究论文投稿。",
+    "en": "For research papers submitted to Revista de Psicología, Universidad Nacional de La Plata."
+  },
+  "lang": "es-AR",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-psicologia-unlp-research-article-submission/references.csl",
+  "reference": {
+    "label": "Revista de Psicología UNLP — Manual para autores/as",
+    "url": "https://revpsi.gitbook.io/manual/preparacion/archivos"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "非该语言稿的译题。",
+        "en": "Translation of title for a manuscript in another language."
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": {
+        "zh": "最多4个，逗号隔开。",
+        "en": "Up to four lowercase keywords, separated by commas."
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "非该语言稿的译题。",
+        "en": "Translation of title for a manuscript in another language."
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "zh": "最多4个，逗号隔开。",
+        "en": "Up to four lowercase keywords, separated by commas."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "最多6个词。",
+        "en": "At most six words."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文、表格及图注，图件另导；完整核对稿保留原脚注。",
+        "en": "Manuscript includes tables and legends; export figures separately. Complete copy retains the original footnotes."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "作者信息文件",
+          "en": "Author information file"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "setup": true
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语题名",
+        "en": "Portuguese title"
+      },
+      "description": {
+        "zh": "葡语对应内容。",
+        "en": "Portuguese translation."
+      },
+      "default": ""
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": {
+        "zh": "最多4个，逗号隔开。",
+        "en": "Up to four lowercase keywords, separated by commas."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-pt",
+    "abstract-en",
+    "highlights",
+    "body",
+    "conclusion",
+    "conclusions",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "author-biographies",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-biographies",
+      "acknowledgements"
+    ]
+  },
+  "class": "article",
+  "category": "journal"
+}
