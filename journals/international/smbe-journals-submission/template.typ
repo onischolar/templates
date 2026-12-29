@@ -53,9 +53,11 @@
   let has-abstract = has("abstract") or abs-parts.any(x=>has(x.first()))
   let has-body = has("body") or ("introduction","methods","results","discussion","bibliography","tables","figures","appendix").any(has)
   set document(title:if meta.title=="" { "Untitled manuscript" } else { meta.title },author:authors.map(a=>a.name))
-  set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: bottom+right)
+  set page(paper: "us-letter", margin: 25mm, numbering: "1", number-align: bottom+right)
   set text(font: latin-serif,size:12pt,lang:"en",region: "US",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent: 0pt, justify:false,leading:15.6pt,spacing:18pt)
+  set par.line(numbering:n=>text(size:9pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:8pt) if get("line_numbers",default:true) and mode in ("review-copy","manuscript")
+  show selector(figure).or(raw,footnote.entry):set par.line(numbering:none)
   set heading(numbering:none)
   show heading: set text(size:12pt,weight:"bold")
   show heading: set block(above:22pt,below:15.6pt,sticky:true)
@@ -77,10 +79,76 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:18pt,gap:5pt)
-  if mode == "supplement" {
+  let support()={
+    counter(figure.where(kind:image)).update(0)
+    counter(figure.where(kind:table)).update(0)
+    counter(math.equation).update(0)
+    set figure(numbering:"S1")
+    set math.equation(numbering:"(S1)")
+    part("appendix","Supplementary appendix")
+    part("supporting-information","Supplementary material")
+  }
+  let cover()={
+    part("cover-letter","Cover letter",allow:named)
+    part("cover-significance","Significance and broader relevance",allow:named)
+    part("cover-author-approval","Author approval",allow:named)
+  }
+  let capture-art(content,source-only:false)={
+    show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context{
+      let p=oni-parts(f)
+      if p==none{if not source-only{f};return}
+      let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+      pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<smbe-art>])
+    }
+    show table:t=>pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,note:none,translated:none,footnotes:[]))<smbe-art>])
+    if source-only{
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<smbe-hidden-note>])}
+      pdf.artifact(content)
+    }else{content}
+  }
+  let deferred(k,legends:false,images-only:false)=context{
+    let items=query(<smbe-art>).map(m=>m.value).filter(x=>x.kind==k)
+    if legends and items.len()>0{heading(numbering:none)[Figure legends]}
+    for (i,x) in items.enumerate(){
+      let cap=if x.n!=none or x.title!=none{[#strong[#x.supplement #x.n.] #if x.title!=none{x.title}]}
+      if not legends and i>0{pagebreak(weak:true)}
+      if k==table{
+        if cap!=none{block(width:100%,sticky:true,below:5pt,cap)}
+        x.body
+      }else{
+        if not legends{align(center,x.body)}
+        if not images-only{if cap!=none{block(width:100%,cap)};alt-line(meaningful-alt(x.body,x.title))}
+      }
+      if not images-only{
+        if x.translated!=none{x.translated}
+        if x.note!=none{x.note}
+        x.footnotes
+      }
+    }
+  }
+  set footnote.entry(separator:none) if mode in ("figures-file","tables-file")
+  show footnote.entry:e=>context {if not query(<smbe-hidden-note>).any(m=>m.value==e.note.location()){e}}
+  if mode=="figures-file"{
+    capture-art({for k in ("abstract","significance-statement","introduction","methods","results","body","discussion","acknowledgements","author-contributions","funding","data-availability","competing-interests","tables","figure-legends","figures"){slot(k)}},source-only:true)
+    deferred(image,images-only:true)
+  }else if mode=="graphical-abstract"{
+    set page(numbering:none)
+    set figure(numbering:none)
+    show: oni-figures
+    show figure.caption:none
+    slot("graphical-abstract")
+  }else if mode=="cover-letter"{
+    if meta.title!=""{block(below:12pt,text(size:14pt,weight:"bold",meta.title))}
+    if named and authors.len()>0{
+      block(authors.map(a=>a.name).join(", "))
+      field("correspondence_address",[Correspondence address:])
+    }
+    cover()
+  }else if mode == "supplement" {
     if meta.title != "" { block(below:12pt,text(size:14pt,weight:"bold",meta.title)) }
-    part("appendix","Supplementary material")
-    if has("appendix") and has("bibliography") {
+    support()
+    if (has("appendix") or has("supporting-information")) and has("bibliography") {
       heading(numbering:none)[References]
       render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16pt)
     }
@@ -140,10 +208,10 @@
   part("results","Results")
   if has("body") { slot("body"); parbreak() }
   part("discussion","Discussion")
+  if has("data-availability"){part("data-availability","Data availability")}else if is-main{heading(numbering:none)[Data availability]}
   part("acknowledgements","Acknowledgments",allow:named)
-  part("author-contributions","Author contributions",allow:named)
   part("funding","Funding",allow:named)
-  part("data-availability","Availability of data and materials")
+  part("author-contributions","Author contributions",allow:named)
   part("competing-interests","Competing interests",allow:named)
   if has("bibliography") {
 
@@ -153,7 +221,11 @@
   part("tables","Tables")
   part("figure-legends","Figure legends")
   part("figures","Figures")
-  part("appendix","Supplementary material")
+  if not is-main{support();part("graphical-abstract","Graphical abstract");cover()}
+  else{
+    if has("appendix") or has("supporting-information"){block[Supplementary material is supplied separately.]}
+    if has("graphical-abstract"){block[Graphical abstract is supplied separately.]}
+  }
   }
   }
 }

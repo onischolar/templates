@@ -1,0 +1,188 @@
+{
+  "id": "ieee-transactions-on-quantum-engineering-submission",
+  "name": {
+    "zh": "IEEE 量子工程汇刊投稿稿",
+    "en": "IEEE Transactions on Quantum Engineering Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE Transactions on Quantum Engineering 的彩色双栏研究、综述和教程论文投稿。",
+    "en": "For colorized two-column research, review, and tutorial manuscripts of IEEE Transactions on Quantum Engineering."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ieee-transactions-on-quantum-engineering-submission/references.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "IEEE TQE official Word template",
+    "url": "https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/TQE_Template_v4.pdf"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "投稿主稿、完整核对稿、图形摘要、补充材料及投稿信。",
+        "en": "Main manuscript, complete proof, graphical abstract, supplement or cover letter."
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    },
+    "article_type": {
+      "type": "string",
+      "default": "regular",
+      "options": [
+        "regular",
+        "survey",
+        "tutorial"
+      ],
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "optionLabels": {
+        "regular": {
+          "en": "Regular paper",
+          "zh": "研究论文"
+        },
+        "survey": {
+          "en": "Survey paper",
+          "zh": "综述论文"
+        },
+        "tutorial": {
+          "zh": "教程论文",
+          "en": "Tutorial paper"
+        }
+      },
+      "description": "Regular, review, or tutorial article."
+    },
+    "publication_history": {
+      "type": "string",
+      "label": {
+        "zh": "出版历程",
+        "en": "Publication history"
+      },
+      "description": "Publication information assigned by the journal; leave blank before assignment.",
+      "default": ""
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Publication information assigned by the journal; leave blank before assignment.",
+      "default": ""
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Publication information assigned by the journal; leave blank before assignment.",
+      "default": ""
+    },
+    "volume_year": {
+      "type": "string",
+      "label": {
+        "zh": "卷年",
+        "en": "Publication year"
+      },
+      "description": "Publication information assigned by the journal; leave blank before assignment.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note",
+      "publication_history",
+      "doi",
+      "volume",
+      "volume_year"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

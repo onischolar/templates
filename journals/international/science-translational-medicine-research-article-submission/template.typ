@@ -54,6 +54,7 @@
         pair([Email],a.at("email",default:""))
       }
       pair([Postal address],m("correspondence_address"));pair([Telephone],m("correspondence_phone"))
+      if has(s("contact-details")){s("contact-details");parbreak()}
     }
     pair([Word count],m("word_count"))
   }
@@ -134,7 +135,7 @@
     field([Declaration of competing interest],conflict)
     field([Patient consent for publication],priv("patient-consent"))
     field([Data availability statement],priv("data-availability"))
-    field([Declaration of generative AI and AI-assisted technologies in the writing process],s("ai-declaration"))
+    field([Declaration of generative AI and AI-assisted technologies in the writing process],priv("ai-declaration"))
   }
   let art-data(f)=context{
     let p=oni-parts(f)

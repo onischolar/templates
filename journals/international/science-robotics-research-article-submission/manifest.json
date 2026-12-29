@@ -1,0 +1,254 @@
+{
+  "id": "science-robotics-research-article-submission",
+  "name": {
+    "zh": "《科学·机器人》研究论文投稿稿",
+    "en": "Science Robotics Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Science Robotics 研究论文初次投稿，支持合并稿、主稿与独立补充材料。",
+    "en": "For initial Research Article submissions to Science Robotics, including a combined PDF, main manuscript and separate supplement."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "science",
+  "reference": {
+    "label": "Science Robotics Information for Authors",
+    "url": "https://www.science.org/content/page/science-robotics-information-authors"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "合并稿含主文、图表及补材。投稿信另交，也可单独生成主稿和补材。",
+        "en": "Combined PDF contains article, figures, tables and supplement. Export cover letter or separate main and supplement files as needed."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "合并投稿稿",
+          "en": "Combined submission PDF"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author telephone."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址，每人用分号隔开。",
+        "en": "Author full name | current address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "研究论文最多 8000 词，不含参考文献。",
+        "en": "Research Articles may contain up to 8,000 words excluding references."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": {
+        "zh": "无专项资助时选择无；如有请填写资助声明。",
+        "en": "Select none only if no specific funding was received; otherwise fill the funding statement."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无专项资助",
+          "en": "No specific funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "确认没有利益冲突时选择无；如有请填写声明。",
+        "en": "Select none only when no competing interests exist; otherwise fill the declaration."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No competing interests"
+        }
+      }
+    },
+    "equal_contributors": {
+      "type": "string",
+      "label": {
+        "zh": "同等贡献作者",
+        "en": "Equal contributors"
+      },
+      "description": {
+        "zh": "作者姓名，以分号隔开。",
+        "en": "Author full names, separated by semicolons."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "简洁的短题名。",
+        "en": "A concise short title."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "one-sentence-summary",
+    "equal-contribution",
+    "abstract",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "body",
+    "results",
+    "discussion",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "credit",
+    "patient-consent",
+    "patient-consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplement-list",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "present_address",
+      "correspondence_phone",
+      "correspondence_address",
+      "equal_contributors"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "acknowledgements",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "funding",
+      "competing-interests",
+      "patient-consent",
+      "data-availability",
+      "equal-contribution"
+    ]
+  }
+}

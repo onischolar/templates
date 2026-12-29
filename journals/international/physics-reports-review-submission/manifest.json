@@ -1,0 +1,171 @@
+{
+  "id": "physics-reports-review-submission",
+  "name": {
+    "zh": "《物理学报告》综述投稿稿",
+    "en": "Physics Reports — Review manuscript"
+  },
+  "description": {
+    "zh": "适用于 Physics Reports 特邀综述及快速综述投稿，含独立图件、亮点与补充材料。",
+    "en": "For invited Physics Reports reviews and Rapid Reviews, with separate figures, highlights and supplementary material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/physics-reports-review-submission/citation.csl",
+  "reference": {
+    "label": "Physics Reports Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/physics-reports/publish/guide-for-authors"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含文末表格及图题；原图、亮点和补充材料独立另交。",
+        "en": "Main manuscript includes tables and captions; submit original figures, highlights and supplements separately."
+      },
+      "options": [
+        "complete",
+        "main",
+        "title",
+        "supplement",
+        "figures",
+        "highlights"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整审阅稿",
+          "en": "Complete review copy"
+        },
+        "main": {
+          "zh": "正式主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Separate highlights"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮寄地址。",
+        "en": "Full postal address of the designated corresponding author."
+      }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无竞争利益",
+        "en": "No competing interests"
+      },
+      "description": {
+        "zh": "仅在作者确认无竞争利益时选择。",
+        "en": "Select only when all authors confirm that there are no competing interests."
+      },
+      "default": false
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "en": "Present-address author",
+        "zh": "现地址作者"
+      },
+      "description": {
+        "en": "Name of the author whose address has changed.",
+        "zh": "需要列现地址的作者全名。"
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "en": "Present address",
+        "zh": "现地址"
+      },
+      "description": {
+        "en": "Current institution and full postal address.",
+        "zh": "当前单位和完整邮寄地址。"
+      },
+      "default": ""
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "en": "Collaborative author group",
+        "zh": "合作作者组"
+      },
+      "description": {
+        "en": "Full name of the consortium or collaborative group.",
+        "zh": "合作组或研究联盟全名。"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "supporting-information",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics-statement",
+    "declaration",
+    "data-availability",
+    "data-availability-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "competing-interests-blind",
+    "highlights",
+    "group-members"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "present_address",
+      "present_address_author",
+      "group_name"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "declaration",
+      "ethics-statement",
+      "consent",
+      "data-availability",
+      "group-members"
+    ]
+  }
+}

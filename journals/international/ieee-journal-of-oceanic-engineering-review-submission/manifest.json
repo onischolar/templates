@@ -1,0 +1,121 @@
+{
+  "id": "ieee-journal-of-oceanic-engineering-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "IEEE《海洋工程杂志》审稿初稿",
+    "en": "IEEE Journal of Oceanic Engineering Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE Journal of Oceanic Engineering 首次或修回审稿稿件；可分别导出投稿信、图形摘要与补充材料。",
+    "en": "Initial or revised review manuscripts for IEEE Journal of Oceanic Engineering, with separate cover letter, graphical abstract and supplement."
+  },
+  "reference": {
+    "label": "IEEE Journal of Oceanic Engineering Guide for Authors",
+    "url": "https://ieeeoes.org/publication/ieee-joe/guide-for-authors-ieee-joe/"
+  },
+  "requires": "0.19.0",
+  "citationStyle": "ieee",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Document output"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "supplement",
+        "cover-letter",
+        "graphical-abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "初投稿",
+          "en": "Review manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "独立补材",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        }
+      },
+      "description": {
+        "zh": "主稿12pt单栏双倍行距、连续行号与页码；摘要150–250词、关键词3–5个。终稿须使用IEEE双栏格式。",
+        "en": "12 pt, single-column, double-spaced; continuous line and page numbers. Abstract 150–250 words; 3–5 keywords. Final: IEEE two-column."
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short running title"
+      },
+      "description": "Short version of the manuscript title."
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "default": true,
+      "setup": true,
+      "description": "Required for the review manuscript."
+    }
+  },
+  "slotOrder": [
+    "author-note",
+    "contact-details",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "biography",
+    "author-biographies",
+    "supplementary",
+    "cover-letter",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "biography",
+      "author-biographies",
+      "cover-letter"
+    ]
+  }
+}

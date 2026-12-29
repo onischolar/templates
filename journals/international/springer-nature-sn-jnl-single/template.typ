@@ -47,6 +47,7 @@
   set text(font: latin-serif.slice(4), lang: meta.lang_code, size: 10pt, top-edge: 0.8em, bottom-edge: 0pt)
   set par(leading: lead, spacing: lead, justify: true, first-line-indent: (amount: 15pt, all: false))
   set heading(numbering: "1.1")
+  show heading.where(level:4).or(heading.where(level:5),heading.where(level:6)): set heading(numbering:none) if meta.at("heading_number_depth",default:"all")=="three"
   show heading: set par(first-line-indent: 0pt, justify: false)
   show heading: set block(above: 12pt, below: 6pt, sticky: true)
   show heading.where(level: 1): set text(size: 14pt, weight: "bold")
@@ -204,14 +205,15 @@
   if named and not ack-front and "acknowledgements" in slots { run([Acknowledgements], slots.acknowledgements) }
   let identity = ("funding", "author-contribution")
   let explicit-na = declarations.filter(k => meta.at("na_"+k.replace("-","_"),default:false))
-  let relevant = declarations.filter(k => (k in slots or k in explicit-na) and (named or k not in identity))
+  let statements-heading = meta.at("declaration_heading",default:"declarations")=="statements-and-declarations"
+  let relevant = declarations.filter(k => (k in slots or k in explicit-na or (statements-heading and k=="competing-interests")) and (named or k not in identity))
   if relevant.len() > 0 or (named and "declarations" in slots) {
-    heading(numbering: none)[Declarations]
+    heading(numbering: none, if statements-heading {[Statements and Declarations]}else{[Declarations]})
     if named and "declarations" in slots { slots.at("declarations") }
     for (i,k) in declarations.enumerate() {
       if k in relevant {
         let value=slots.at(k,default:none)
-        if value not in (none,[],[ ]){small-section(lab.at(i),value)}else if k in explicit-na{small-section(lab.at(i),[Not applicable])}
+        if value not in (none,[],[ ]){small-section(lab.at(i),value)}else if k in explicit-na{small-section(lab.at(i),[Not applicable])}else if statements-heading and k=="competing-interests"{small-section(lab.at(i),[])}
       }
     }
   }

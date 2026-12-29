@@ -4,7 +4,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let slots = if meta.is_blind {
     let review-slots = slots
-    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),) {
+    for (original, anonymous) in (("data-availability", "anonymous-data-availability"),("open-research","anonymous-open-research")) {
       let _ = review-slots.remove(original, default: none)
       if anonymous in slots { review-slots.insert(original, slots.at(anonymous)) }
     }
@@ -24,18 +24,19 @@
   let is-title = mode == "title-page"
   let is-main = mode == "manuscript"
   let named = not meta.is_blind
+  let monograph=lower(str(get("journal_name")))=="ecological monographs" and lower(str(get("article_type")))=="monograph"
   let authors = if named { meta.authors } else { () }
   let affname(u) = if u.at("name_en",default:"") != "" { u.name_en } else { u.at("name",default:"") }
   let units(a) = a.at("affiliation_list",default:()).map(affname).filter(x=>x!="").dedup()
   let all-units = authors.map(units).flatten().dedup()
-  let part(k,title) = {
+  let part(k,title,required:false) = {
     if has(k) {
       let content=slot(k)
       let cs=content.fields().at("children",default:(content,))
       if not cs.any(el=>el.func()==heading and el.fields().at("depth",default:0)==1) { heading(numbering:none,title) }
       content
       parbreak()
-    }
+    } else if required {heading(numbering:none,title)}
   }
   let field(k,title) = {
     let v=get(k)
@@ -53,7 +54,7 @@
   show heading.where(level:4): set text(weight:"regular",style:"italic")
   show heading.where(level:5): set text(weight:"regular")
   show heading.where(level:6): set text(weight:"regular",style:"italic")
-  set par.line(numbering:n=>text(size:9pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if get("line_numbers",default:true)
+  set par.line(numbering:n=>text(size:9pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if get("line_numbers",default:true) and mode=="review-copy"
   show raw: set par.line(numbering:none)
   show figure: set par.line(numbering:none)
   show footnote.entry: set par.line(numbering:none)
@@ -70,63 +71,78 @@
   show footnote.entry: set text(size:12pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
   set footnote.entry(clearance:14pt,gap:15.6pt)
-  show figure.where(kind:image): set figure(alt:"Legend for separately supplied figure; image omitted in this export.") if is-main
-  show figure.where(kind:image): it => context {
-    if not is-main { it } else {
-      let p=oni-parts(it)
-      if p == none { if it.caption!=none { it.caption } }
-      else {
-        block(width:100%,above:8pt,below:8pt,sticky:p.body.func()==grid or p.note!=none or p.translated!=none,align(left,{
-          if p.number!=none {p.number}
-          if p.title!=none {if p.number!=none {[. ]};p.title}
-        }))
-        if p.body.func()==grid {
-          show image: none
-          show figure.where(kind:"oni-subfigure"): set figure(alt:"Legend for separately supplied panel; image omitted.")
-          p.body
-        }
-        if p.translated!=none {block(width:100%,sticky:p.note!=none,above:4pt,p.translated)}
-        if p.note!=none {block(width:100%,above:4pt,text(size:12pt,p.note))}
-        p.footnotes
+  let capture-art(content,source-only:false)={
+    show selector(figure.where(kind:image)).or(figure.where(kind:table)): f=>context{
+      let p=oni-parts(f)
+      if p==none{if not source-only{f};return}
+      let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
+      pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes))<esa-art>])
+    }
+    show table:t=>pdf.artifact([#metadata((kind:table,n:none,supplement:[Table],body:t,title:none,note:none,translated:none,footnotes:[]))<esa-art>])
+    if source-only{
+      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):none
+      show footnote:f=>context{pdf.artifact([#metadata(f.location())<fig-export-hidden-note>])}
+      pdf.artifact(content)
+    }else{content}
+  }
+  let deferred(k,legends:false,images-only:false)=context{
+    let items=query(<esa-art>).map(m=>m.value).filter(x=>x.kind==k)
+    if legends and items.len()>0{pagebreak(weak:true);heading(numbering:none)[Figure captions]}
+    for (i,x) in items.enumerate(){
+      let cap=if x.n!=none or x.title!=none{[#strong[#x.supplement #x.n.] #if x.title!=none{x.title}]}
+      if not legends and (i>0 or is-main){pagebreak(weak:true)}
+      if k==table{
+        if cap!=none{block(width:100%,sticky:true,below:6pt,cap)}
+        x.body
+      }else{
+        if not legends{align(center,x.body)}
+        if images-only{if x.n!=none{block(width:100%,align(center,[Figure #x.n]))}}
+        else if cap!=none{block(width:100%,above:15.6pt,cap)}
+      }
+      if not images-only{
+        if x.translated!=none{x.translated}
+        if x.note!=none{x.note}
+        x.footnotes
       }
     }
   }
-  let figures-file()={
-    set par.line(numbering:none)
-    show:oni-figures
-    {
-      show selector(text).or(heading,math.equation,raw,ref,list,enum,parbreak,quote,line,rect):_=>[]
-      show footnote:f=>context {pdf.artifact([#metadata(f.location())<fig-export-hidden-note>])}
-      show table:_=>pdf.artifact([#metadata(none)])
-      show figure:f=>context {
-        if f.kind!=image{return pdf.artifact([#metadata(none)])}
-        let p=oni-parts(f)
-        let item=if p==none{(body:f.body,n:f.counter.at(f.location()).first(),title:if f.caption==none{none}else{f.caption.body},note:none,translated:none,footnotes:[])}else{(body:p.body,n:f.counter.at(f.location()).first(),title:p.title,note:p.note,translated:p.translated,footnotes:p.footnotes)}
-        pdf.artifact([#metadata(item)<fig-export-item>])
-      }
-      for k in ("abstract","introduction","methods","results","body","discussion","conclusion","figures","figure-legends","tables",) {slot(k)}
+  let support()={
+    counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+    if has("author-biosketch") and named{
+      heading(numbering:none)[Appendix S1: Author biosketch]
+      slot("author-biosketch")
+      if has("appendix") or has("supporting-information"){pagebreak(weak:true)}
     }
-    context {
-      let items=query(<fig-export-item>).map(m=>m.value)
-      if items.len()>0{heading(numbering:none)[Figures]}
-      for (i,p) in items.enumerate(){
-        if i>0{pagebreak(weak:true)}
-        align(center,p.body)
-        if p.title!=none{block(width:100%,above:5pt,below:5pt)[Figure #p.n. #p.title]}
-        if p.translated!=none{p.translated}
-        if p.note!=none{p.note}
-        p.footnotes
-      }
+    if has("appendix"){
+      let body=slot("appendix")
+      let nodes=body.fields().at("children",default:(body,))
+      counter(heading).update(if named and has("author-biosketch"){1}else{0})
+      counter(figure.where(kind: table)).update(0)
+      counter(figure.where(kind: image)).update(0)
+      counter(math.equation).update(0)
+      set heading(numbering:(..ns)=>{let v=ns.pos();if v.len()==1{[Appendix S#v.first().]}else{[Section S#v.last().]}},supplement:[Appendix])
+      set figure(numbering:"S1")
+      set math.equation(numbering:"(S1)")
+      show heading.where(level:1):h=>{counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);h}
+      if not nodes.any(n=>n.func()==heading and n.fields().at("depth",default:0)==1){heading[Supplementary details]}
+      body
+      parbreak()
+    }
+    if has("supporting-information"){
+      set figure(numbering:"S1")
+      set math.equation(numbering:"(S1)")
+      part("supporting-information","Supporting information")
     }
   }
-  set footnote.entry(separator:none) if mode=="figures-file"
+  set footnote.entry(separator:none) if mode in ("figures-file","tables-file")
   show footnote.entry:e=>context {
     if not query(<fig-export-hidden-note>).any(m=>m.value==e.note.location()){e}
   }
   if mode == "supplement" {
     if meta.title!="" {block(below:12pt,text(size:14pt,weight:"bold",meta.title))}
-    part("supporting-information","Supporting information")
-    part("appendix","Appendix")
+    field("journal_name","Journal:")
+    if named and authors.len()>0{block(authors.map(a=>a.name).join(", "))}
+    support()
     if (has("supporting-information") or has("appendix")) and has("bibliography") {
       heading(numbering:none)[References]
       render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16.6pt)
@@ -134,16 +150,15 @@
       heading(numbering:none)[References]
       slot("bib_manual")
     }
-  } else if mode == "figures-file" {
-    figures-file()
-  } else if mode == "tables-file" {
-    part("tables","Tables")
+  } else if mode in ("figures-file","tables-file") {
+    capture-art({for k in ("abstract","abstract-translated","introduction","methods","results","body","discussion","conclusion","acknowledgements","author-contributions","competing-interests","funding","data-availability","boxes","tables","figure-legends","figures"){slot(k)}},source-only:true)
+    deferred(if mode=="tables-file"{table}else{image},images-only:mode=="figures-file")
   } else {
   field("journal_name","Journal:")
   field("article_type","Article type:")
   field("subject_track","Subject track:")
   if meta.title!="" {
-    block(width:100%,below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold",meta.title))
+    block(width:100%,below:12pt,sticky:authors.len()>0,text(size:14pt,weight:"bold")[#meta.title#if named and monograph and has("author-biosketch"){footnote[An author biosketch is provided in Appendix S1.]}])
   }
   if authors.len()>0 {
     {
@@ -173,15 +188,18 @@
       if has("correspondence") {slot("correspondence");parbreak()}
     }
   }
-  part("open-research", "Open Research statement")
+  part("open-research", "Open Research statement",required:is-main)
   if meta.keywords_list.len()>0 {[#strong("Keywords:") #meta.keywords_list.join(", ")];parbreak()}
   if has("abstract") or has("body") {pagebreak(weak:true)}
   if not is-title {
+  let manuscript-content()={
+  set par.line(numbering:n=>text(size:9pt,str(n)),numbering-scope:"document",number-margin:left,number-align:right,number-clearance:10pt) if is-main and get("line_numbers",default:true)
   if has("abstract") {
     heading(numbering:none)[Abstract]
     if has("abstract") {slot("abstract");parbreak()}
   }
 
+  part("abstract-translated","Translated abstract")
   part("introduction","Introduction")
   part("methods","Materials and Methods")
   part("results","Results")
@@ -191,31 +209,38 @@
   }
   part("discussion","Discussion")
   part("conclusion","Conclusions")
-  if named {part("acknowledgements", "Acknowledgements")}
+  if named {part("acknowledgements", "Acknowledgements",required:is-main)}
+  if named and is-main{part("funding","Funding")}
   if named {part("author-contributions", "Author contributions")}
-  if named {part("competing-interests", "Conflicts of interest")}
-  if named {part("funding", "Funding")}
+  if named {
+    if has("competing-interests"){part("competing-interests","Conflicts of interest")}
+    else if is-main or get("no_competing_interests",default:false){heading(numbering:none)[Conflicts of interest];if get("no_competing_interests",default:false){[The authors declare no conflicts of interest.]}}
+  }
+  if named and not is-main {part("funding", "Funding")}
   part("data-availability", "Data availability statement")
   if has("bibliography") {
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:12pt,leading:15.6pt,entry-spacing:16.6pt)
   }
 
+  set par.line(numbering:none) if is-main
   part("boxes", "Boxes")
-  if has("tables") {pagebreak(weak:true);show figure.where(kind:table):it=>{pagebreak(weak:true);it};slot("tables")}
+  if has("tables") {if is-main{slot("tables")}else{pagebreak(weak:true);show figure.where(kind:table):it=>{pagebreak(weak:true);it};slot("tables")}}
   part("figure-legends", "Figure legends")
   if has("figures") {
-    pagebreak(weak:true)
+    if not is-main{pagebreak(weak:true)}
     if is-main {slot("figures")}else{show figure.where(kind:image):it=>{pagebreak(weak:true);it};slot("figures")}
   }
-  if has("appendix") and not is-main {part("appendix","Appendix")} else if mode == "manuscript" {
+  }
+  if is-main{capture-art(manuscript-content());deferred(table);deferred(image,legends:true)}else{manuscript-content()}
+  if not is-main {support()} else if mode == "manuscript" {
     if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supporting material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix is supplied as separate supporting information.", "附录作为独立补充材料提交。", "附錄另作獨立補充材料提交。")))
     }
   }
-  if not is-main {part("supporting-information","Supporting information")} else if mode == "manuscript" {
+  if mode == "manuscript" {
     if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information is supplied separately.", "支持材料另行提交。", "支援材料另行提交。")))
     }
   }
   }

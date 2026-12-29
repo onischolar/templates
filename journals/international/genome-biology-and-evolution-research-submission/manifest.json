@@ -1,0 +1,216 @@
+{
+  "id": "genome-biology-and-evolution-research-submission",
+  "name": {
+    "zh": "《基因组生物学与进化》研究论文投稿稿",
+    "en": "Genome Biology and Evolution — Research manuscript"
+  },
+  "description": {
+    "zh": "适用于 Genome Biology and Evolution 研究论文、修订稿、独立图表与补充材料。",
+    "en": "For Genome Biology and Evolution research manuscripts, revisions, separate figures, tables and supporting material."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/genome-biology-and-evolution-research-submission/citation.csl",
+  "reference": {
+    "label": "Genome Biology and Evolution General Instructions",
+    "url": "https://academic.oup.com/gbe/pages/general_instructions"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degree for each author in author-list order, separated by semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "supplement",
+        "figures-file",
+        "graphical-abstract",
+        "cover-letter",
+        "revision",
+        "tables-file"
+      ],
+      "default": "manuscript",
+      "setup": true,
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": {
+        "zh": "初稿含随文图表；修订主稿仅含图题及替代文字，另交图表；附录及补材始终独立。",
+        "en": "Initial manuscript includes inline figures and tables. Revision includes figure legends; submit separate figures, tables and supplements."
+      },
+      "optionLabels": {
+        "review-copy": {
+          "zh": "完整核查稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "figures-file": {
+          "zh": "独立图件核对稿",
+          "en": "Separate figure checking copy"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "revision": {
+          "zh": "修订主稿",
+          "en": "Revised main manuscript"
+        },
+        "tables-file": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "初投稿须使用连续行号。",
+        "en": "Continuous line numbering required for initial submission."
+      },
+      "default": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "methods",
+        "letter",
+        "review",
+        "perspective",
+        "genome-resource"
+      ],
+      "default": "article",
+      "optionLabels": {
+        "article": {
+          "en": "Article",
+          "zh": "研究论文"
+        },
+        "methods": {
+          "en": "Methods",
+          "zh": "方法"
+        },
+        "letter": {
+          "en": "Letter",
+          "zh": "简讯"
+        },
+        "review": {
+          "en": "Review",
+          "zh": "综述"
+        },
+        "perspective": {
+          "en": "Perspective",
+          "zh": "观点"
+        },
+        "genome-resource": {
+          "en": "Genome Resource",
+          "zh": "基因组资源"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "significance-statement",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "data-availability",
+    "anonymous-data-availability",
+    "competing-interests",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supporting-information",
+    "graphical-abstract",
+    "cover-letter",
+    "cover-significance",
+    "cover-author-approval"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "data-availability",
+      "author-contributions",
+      "competing-interests",
+      "funding",
+      "cover-letter",
+      "cover-significance",
+      "cover-author-approval",
+      "acknowledgements",
+      "correspondence"
+    ]
+  },
+  "requires": "0.18.4"
+}

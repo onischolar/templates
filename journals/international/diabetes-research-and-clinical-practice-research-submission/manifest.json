@@ -5,8 +5,8 @@
     "en": "Diabetes Research and Clinical Practice Research Manuscript"
   },
   "description": {
-    "zh": "适用于《糖尿病研究与临床实践》研究论文投稿及独立文件。",
-    "en": "Research manuscript and associated submission files for Diabetes Research and Clinical Practice."
+    "zh": "适用于 Diabetes Research and Clinical Practice 与 Diabetes & Metabolism 原创研究论文投稿及独立文件。",
+    "en": "Research manuscripts and separate submission files for Diabetes Research and Clinical Practice and Diabetes & Metabolism."
   },
   "category": "journal",
   "lang": "en-US",
@@ -24,7 +24,7 @@
         "en": "Export mode"
       },
       "description": {
-        "zh": "匿名由软件的匿名审稿开关控制。投稿前填写核实的伦理、资金及利益冲突声明。",
+        "zh": "匿名由软件的匿名审稿开关控制。投稿前填写核实的伦理、资金及利益冲突声明。需另交的内容从导出选项选择对应文件查看。",
         "en": "The anonymous review switch controls names. Complete ethics, funding and conflict statements before submission."
       },
       "default": "submission",
@@ -139,8 +139,8 @@
         "en": "Research category"
       },
       "description": {
-        "zh": "如临床研究。",
-        "en": "Basic Research, Clinical Research, or Epidemiology."
+        "zh": "仅用于 Diabetes Research and Clinical Practice。",
+        "en": "For Diabetes Research and Clinical Practice only."
       },
       "default": "Clinical Research",
       "options": [
@@ -162,6 +162,45 @@
           "en": "Epidemiology"
         }
       }
+    },
+    "submission_journal": {
+      "type": "string",
+      "label": {
+        "zh": "投稿期刊",
+        "en": "Target journal"
+      },
+      "description": {
+        "zh": "前者摘要最多200词；后者250词，研究亮点需另交。",
+        "en": "DRCP abstract ≤200 words; Diabetes & Metabolism ≤250 words and separate highlights required."
+      },
+      "default": "drp",
+      "options": [
+        "drp",
+        "dm"
+      ],
+      "optionLabels": {
+        "drp": {
+          "zh": "Diabetes Research and Clinical Practice",
+          "en": "Diabetes Research and Clinical Practice"
+        },
+        "dm": {
+          "zh": "Diabetes & Metabolism",
+          "en": "Diabetes & Metabolism"
+        }
+      },
+      "setup": true
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "zh": "现址作者",
+        "en": "Present-address author"
+      },
+      "description": {
+        "zh": "填写对应作者姓名。",
+        "en": "Full name of the author with the present address."
+      },
+      "default": ""
     }
   },
   "slotOrder": [
@@ -216,7 +255,15 @@
       "data-availability",
       "ethics",
       "consent",
-      "consent-publication"
+      "consent-publication",
+      "cover-letter",
+      "group-authorship"
+    ],
+    "privateFields": [
+      "present_address_author",
+      "present_address",
+      "correspondence_address",
+      "correspondence_phone"
     ]
   },
   "class": "article"

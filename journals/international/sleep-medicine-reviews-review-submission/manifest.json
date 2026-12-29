@@ -1,0 +1,225 @@
+{
+  "id": "sleep-medicine-reviews-review-submission",
+  "name": {
+    "en": "Sleep Medicine Reviews Review Article",
+    "zh": "《睡眠医学评论》综述投稿稿"
+  },
+  "description": {
+    "en": "Review manuscripts and submission files for Sleep Medicine Reviews.",
+    "zh": "适用于《睡眠医学评论》综述论文投稿。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "elsevier-vancouver",
+  "reference": {
+    "label": "Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/sleep-medicine-reviews/publish/guide-for-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "en": "Review includes Practice Points and Research Agenda; artwork and supplements are separate files.",
+        "zh": "综述需含实践要点与研究议程。原图与补材分别另交。"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "legends",
+        "tables",
+        "supplement",
+        "conflict",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure file"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table file"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "conflict": {
+          "zh": "利益冲突声明",
+          "en": "Competing interests"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author’s email address."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address, including country."
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "zh": "协作组名称",
+        "en": "Collaborative group"
+      },
+      "description": "Name of the research consortium, if applicable."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现地址",
+        "en": "Present address"
+      },
+      "description": "Current postal address, if different from the research affiliation."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Select None only if there are no competing interests.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Select None only if no external funding was received.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "zh": "现地址对应作者",
+        "en": "Author with present address"
+      },
+      "description": "Author name exactly as shown in the author list."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "glossary",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "research-agenda",
+    "practice-points",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "supplementary-caption"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_email",
+      "correspondence_address",
+      "group_name",
+      "present_address",
+      "present_address_author"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter"
+    ]
+  },
+  "class": "article"
+}

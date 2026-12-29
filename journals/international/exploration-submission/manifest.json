@@ -1,0 +1,169 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "present_address",
+      "phone_fax"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "ethics-statement",
+      "cover-letter"
+    ]
+  },
+  "id": "exploration-submission",
+  "name": {
+    "zh": "Exploration 期刊投稿稿",
+    "en": "Exploration Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Exploration 研究论文、综述及短篇稿件，含具名信息页、独立投稿信、统计分析、顺序上标引文及独立支持材料。",
+    "en": "For Exploration research articles, reviews and short submissions, with a named information page, cover letter, statistical analysis, numeric superscript citations, and separate supporting information."
+  },
+  "reference": {
+    "label": "Exploration Author Guidelines",
+    "url": "https://onlinelibrary.wiley.com/page/journal/27662098/homepage/author-guidelines"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/exploration-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "具名信息页含致谢与作者简介；匿名主稿，支持材料和投稿信另交。摘要≤250词，关键词4–6个。",
+        "en": "Named Information Page includes acknowledgments and biographies; main and supporting information may be anonymized. Cover letter separate."
+      },
+      "options": [
+        "preview",
+        "main",
+        "supplement",
+        "captions",
+        "title-page",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立支持材料",
+          "en": "Supporting information"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "title-page": {
+          "zh": "具名信息页",
+          "en": "Named information page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author and full postal contact details."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "当前地址",
+        "en": "Present address"
+      },
+      "description": "Current postal address if different from the research affiliation."
+    },
+    "phone_fax": {
+      "type": "string",
+      "label": {
+        "zh": "电话及传真",
+        "en": "Phone and fax"
+      },
+      "description": "Corresponding author phone and fax with country and area codes."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "少于50字符的短题，印在信息页。",
+        "en": "Short running title, fewer than 50 characters, on the Information Page."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-declaration",
+    "appendix",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supplementary",
+    "contact-details",
+    "anonymous-competing-interests",
+    "anonymous-ai-declaration",
+    "ethics-statement",
+    "anonymous-ethics-statement",
+    "experimental-methods",
+    "statistical-analysis",
+    "cover-letter",
+    "author-biographies"
+  ]
+}

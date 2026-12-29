@@ -5,8 +5,8 @@
     "en": "The Lancet, The Lancet Digital Health and eClinicalMedicine Research Manuscript"
   },
   "description": {
-    "zh": "适用于《柳叶刀》（The Lancet）、The Lancet Digital Health 和 eClinicalMedicine 原创研究论文共用投稿稿。另适用于The Lancet Public Health、The Lancet Global Health 的相同类型稿件。",
-    "en": "Original research submission manuscript for The Lancet, The Lancet Digital Health and eClinicalMedicine. Also applicable to The Lancet Public Health, The Lancet Global Health."
+    "zh": "适用于《柳叶刀》及其已核证共版期刊的原创研究论文投稿。",
+    "en": "Original research submission format for The Lancet and verified journals in the Lancet family."
   },
   "class": "article",
   "category": "journal",
@@ -46,13 +46,18 @@
         "en": "Export file",
         "zh": "导出文件"
       },
-      "description": "Choose full, article or supplement. Create a separate supplementary appendix draft for its own reference numbering.",
+      "description": {
+        "en": "Main text includes tables and figure legends; original artwork, covering letter and supplements are separate.",
+        "zh": "主稿含表格和图题，原图、投稿信和补材分别另交。"
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
         "review-copy",
         "manuscript",
-        "supplement"
+        "supplement",
+        "figures-file",
+        "cover-letter"
       ],
       "optionLabels": {
         "review-copy": {
@@ -66,6 +71,14 @@
         "supplement": {
           "en": "Separate supplementary PDF",
           "zh": "独立补充材料PDF"
+        },
+        "figures-file": {
+          "zh": "图件核对稿",
+          "en": "Figures proof"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Covering letter"
         }
       }
     }
@@ -84,7 +97,9 @@
       "funding",
       "role-of-funding",
       "summary-funding",
-      "data-availability"
+      "data-availability",
+      "cover-letter",
+      "ai-declaration"
     ]
   },
   "slotOrder": [
@@ -111,9 +126,12 @@
     "anonymous-data-availability",
     "acknowledgements",
     "funding",
+    "ai-declaration",
     "bibliography",
+    "figures",
     "figure-legends",
     "tables",
+    "cover-letter",
     "appendix"
   ]
 }

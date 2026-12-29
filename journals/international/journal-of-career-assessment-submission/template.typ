@@ -99,7 +99,10 @@
   }
   let disclosures()={
     sec("Acknowledgments","acknowledgements")
-    sec("Author contributions","author-contributions")
+    sec("AI use statement","ai-declaration")
+    heading(numbering:none)[Author Contributions]
+    s("author-contributions")
+    parbreak()
 
     heading(numbering:none)[Statements and Declarations]
     for (label,k) in (("Ethical considerations", "ethics"), ("Consent to participate", "consent-participate"), ("Consent for publication", "consent-publication"), ("Declaration of conflicting interest", "conflicts"), ("Funding statement", "funding"), ("Data availability", "data-availability"),){
@@ -115,6 +118,7 @@
 
   let titlepage()={title-block();if named{ident();disclosures()}}
   if mode=="title"{titlepage()}
+  else if mode=="supplement"{title-block(t:[Supplementary material]);title-block();s("supplement");refs()}
   else if mode=="cover"{title-block(t:[Cover letter]);title-block();if named{ident();s("cover-letter")}}
   else{
     let full=mode=="review-copy"
@@ -124,20 +128,21 @@
     s("tables")
     s("figures")
     if not named{sec("Ethical considerations","ethics-blind");sec("Data availability","data-availability-blind")}
-    sec("AI use statement","ai-declaration")
-    if named and not full and ("acknowledgements","author-contributions","ethics","consent-participate","consent-publication","conflicts","funding","data-availability").any(k=>has(s(k))){
-      notice("Author declarations and acknowledgments are in the separate title page. Select “Separate title page” to export them.","致谢与作者声明在独立题名页，请选择“独立题名页”导出。","致謝與作者聲明在獨立題名頁，請選擇「獨立題名頁」匯出。")
+    if not named{sec("AI use statement","ai-declaration-blind")}
+    if named and not full and ("acknowledgements","author-contributions","ethics","consent-participate","consent-publication","conflicts","funding","data-availability","ai-declaration").any(k=>has(s(k))){
+      notice("Author declarations and acknowledgments accompany the separate title page.","致谢与作者声明随独立题名页提交。","致謝與作者聲明隨獨立題名頁提交。")
     }
     sec("Availability of supplementary material",if named{"supplement-contact"}else{"supplement-contact-blind"})
     refs()
     appendix()
     if has(s("supplement")){
       if full{sec("Supplementary material (checking copy)","supplement")}
+      else if g("supplement_policy",d:"checking")=="separate"{notice("Supplementary material is submitted separately.","补充材料另行提交。","補充資料另行提交。")}
       else{notice("This journal does not publish online supplements. Your supplementary material remains in the complete checking copy.","本刊不发布在线补充材料；所写补充材料保存在完整核对稿。","本刊不發布線上補充資料；所寫補充資料保存在完整核對稿。")}
     }
     if named and has(s("cover-letter")){
       if full{sec("Cover letter","cover-letter")}
-      else{notice("Select “Cover letter” to export the separate cover letter.","请选择“投稿信”单独导出投稿信。","請選擇「投稿信」單獨匯出。")}
+      else{notice("The cover letter is submitted separately.","投稿信另行提交。","投稿信另行提交。")}
     }
   }
 }

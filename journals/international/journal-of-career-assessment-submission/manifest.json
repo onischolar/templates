@@ -29,7 +29,8 @@
         "manuscript",
         "title",
         "review-copy",
-        "cover"
+        "cover",
+        "supplement"
       ],
       "optionLabels": {
         "manuscript": {
@@ -47,11 +48,15 @@
         "cover": {
           "zh": "投稿信",
           "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
         }
       },
       "description": {
-        "zh": "选择文件部分。是否匿名由匿名审稿开关独立控制。",
-        "en": "Choose the export file independently of the anonymous-review switch."
+        "zh": "分别导出主稿、题名页、投稿信和补材。匿名开关仅控制身份信息。",
+        "en": "Export manuscript, title page, cover letter or supplement separately; the anonymity switch controls identity information."
       },
       "setup": true
     },
@@ -123,6 +128,32 @@
         }
       },
       "description": "Select none if ethical approval was not required."
+    },
+    "supplement_policy": {
+      "type": "string",
+      "default": "checking",
+      "label": {
+        "zh": "补材提交",
+        "en": "Supplement submission"
+      },
+      "options": [
+        "checking",
+        "separate"
+      ],
+      "optionLabels": {
+        "checking": {
+          "zh": "仅核对稿",
+          "en": "Checking copy only (JCA)"
+        },
+        "separate": {
+          "zh": "另行提交",
+          "en": "Separate submission (JLOS/JSSI)"
+        }
+      },
+      "description": {
+        "zh": "JCA不收在线补材；JLOS、JSSI允许独立提交补材。",
+        "en": "JCA does not publish online supplements. JLOS and JSSI allow separate supplements."
+      }
     }
   },
   "slotOrder": [
@@ -147,7 +178,8 @@
     "cover-letter",
     "trial-registration",
     "supplement-contact",
-    "supplement-contact-blind"
+    "supplement-contact-blind",
+    "ai-declaration-blind"
   ],
   "review": {
     "privateSlots": [
@@ -160,7 +192,8 @@
       "consent-publication",
       "data-availability",
       "cover-letter",
-      "supplement-contact"
+      "supplement-contact",
+      "ai-declaration"
     ]
   }
 }

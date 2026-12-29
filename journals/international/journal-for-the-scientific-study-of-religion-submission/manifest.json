@@ -1,0 +1,130 @@
+{
+  "id": "journal-for-the-scientific-study-of-religion-submission",
+  "name": {
+    "zh": "《宗教科学研究杂志》投稿稿",
+    "en": "Journal for the Scientific Study of Religion Manuscript"
+  },
+  "description": {
+    "zh": "适用于《宗教科学研究杂志》英文研究论文投稿。",
+    "en": "For research manuscripts submitted to the Journal for the Scientific Study of Religion."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Journal for the Scientific Study of Religion Author Guidelines (27 July 2026)",
+    "url": "https://onlinelibrary.wiley.com/page/journal/14685906/homepage/forauthors.html"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "abstract",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supporting information"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "description": {
+        "zh": "投稿主稿不含摘要；题页、摘要和补材分别导出。匿名开关独立控制身份。",
+        "en": "The submission manuscript excludes the abstract. Export title page, abstract and supplement separately; anonymization controls identity."
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "default": "",
+      "description": {
+        "zh": "填写正文、参考文献、表格及图题合计词数。",
+        "en": "Total words in the main text, references, tables and figure captions."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      },
+      "description": {
+        "zh": "逐位作者声明利益冲突；只有所有作者均无冲突时选无。",
+        "en": "Disclose each author’s conflicts; choose None only when all agree no conflict exists."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "trial-registration",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "appendix",
+    "supplement",
+    "ai-methods",
+    "ai-methods-blind",
+    "funding",
+    "conflicts",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateSlots": [
+      "ai-methods",
+      "funding",
+      "conflicts",
+      "acknowledgements"
+    ]
+  }
+}

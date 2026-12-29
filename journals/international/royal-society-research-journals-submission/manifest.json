@@ -97,6 +97,53 @@
         "en": "Ethics statement"
       },
       "description": "Enter ethics approval or permit details, including the approving body and project number."
+    },
+    "data_availability_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名数据声明",
+        "en": "Anonymised data accessibility"
+      },
+      "description": {
+        "zh": "匿名审稿使用的声明，不包含作者、机构及可辨认的链接。",
+        "en": "Statement for anonymised review, without author names, affiliations or identifying links."
+      }
+    },
+    "code_availability_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名代码声明",
+        "en": "Anonymised code availability"
+      },
+      "description": {
+        "zh": "匿名审稿使用的声明，不包含作者、机构及可辨认的链接。",
+        "en": "Statement for anonymised review, without author names, affiliations or identifying links."
+      }
+    },
+    "ethics_statement_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理声明",
+        "en": "Anonymised ethics statement"
+      },
+      "description": {
+        "zh": "匿名审稿使用的声明，不包含作者、机构及可辨认的链接。",
+        "en": "Statement for anonymised review, without author names, affiliations or identifying links."
+      }
     }
+  },
+  "review": {
+    "privateFields": [
+      "data_availability",
+      "code_availability",
+      "ethics_statement",
+      "independent_author_note",
+      "author_contributions",
+      "competing_interests",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
   }
 }

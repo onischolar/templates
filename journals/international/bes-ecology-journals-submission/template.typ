@@ -21,14 +21,14 @@
   let affname(u) = if u.at("name_en",default:"") != "" { u.name_en } else { u.at("name",default:"") }
   let units(a) = a.at("affiliation_list",default:()).map(affname).filter(x=>x!="").dedup()
   let all-units = authors.map(units).flatten().dedup()
-  let part(k,title) = {
+  let part(k,title,required:false) = {
     if has(k) {
       let content=slot(k)
       let cs=content.fields().at("children",default:(content,))
       if not cs.any(el=>el.func()==heading and el.fields().at("depth",default:0)==1) { heading(numbering:none,title) }
       content
       parbreak()
-    }
+    } else if required {heading(numbering:none,title)}
   }
   let field(k,title) = {
     let v=get(k)
@@ -146,10 +146,13 @@
     }
   }
   if named {part("acknowledgements", "Acknowledgements")}
-  if named {part("author-contributions", "Author contributions");part("inclusion-statement", "Statement on inclusion")}
-  if named {part("data-availability", "Data availability statement")}
+  if named {part("author-contributions", "Author contributions",required:authors.len()>1);part("inclusion-statement", "Statement on inclusion",required:true)}
+  if named {part("data-availability", "Data availability statement",required:true)}
   if named {part("data-sources", "Data sources")}
-  if named {part("competing-interests", "Conflicts of interest")}
+  if named {
+    if has("competing-interests"){part("competing-interests","Conflicts of interest")}
+    else {heading(numbering:none)[Conflicts of interest];if get("no_competing_interests",default:false){[The authors declare no conflicts of interest.]}}
+  }
   if named {part("funding", "Funding")}
   if journal=="methods" and not is-main {
     part("abstract-translated", "Translated abstract")
@@ -179,11 +182,12 @@
   } else if is-main and (has("abstract-translated") or has("abstract-zh")) {
     block(width:100%,above:6pt,below:6pt,text(style:"italic")[Translated abstract: Submit with the separate title page.])
   }
+  if journal=="methods"{part("data-code-review", "Data/Code for peer review",required:true)}
   if meta.keywords_list.len()>0 {
     let keywords=if journal=="animal"{meta.keywords_list.sorted(key:x=>lower(x))}else{meta.keywords_list}
     [#strong("Keywords:") #keywords.join(", ")];parbreak()
   }
-  part("data-code-review", "Data/Code for peer review")
+  if journal!="methods"{part("data-code-review", "Data/Code for peer review",required:journal=="ecology")}
   part("introduction","Introduction")
   part("methods","Materials and Methods")
   part("results","Results")
@@ -204,12 +208,12 @@
   part("figure-legends", "Figure legends")
   if has("appendix") and not is-main {part("appendix","Appendix")} else if mode == "manuscript" {
     if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supporting material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix is supplied as separate supporting material.", "附录作为独立补充材料提交。", "附錄另作獨立補充材料提交。")))
     }
   }
   if not is-main {part("supporting-information","Supporting information")} else if mode == "manuscript" {
     if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information is supplied separately.", "支持材料另行提交。", "支援材料另行提交。")))
     }
   }
   }

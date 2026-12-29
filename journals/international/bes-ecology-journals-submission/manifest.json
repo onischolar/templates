@@ -112,6 +112,18 @@
       "default": "standard",
       "setup": true,
       "description": "Journal of Ecology: final Synthesis point; Animal Ecology: sorted keywords; Methods: translated abstract on separate title page."
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "description": {
+        "zh": "仅在全部作者确无利益冲突时开启；有披露事项请填写声明。",
+        "en": "Enable only if all authors have no conflict of interest; otherwise enter a disclosure in the conflicts section."
+      },
+      "default": false
     }
   },
   "slotOrder": [
@@ -148,7 +160,8 @@
   "requires": "0.18.4",
   "review": {
     "privateFields": [
-      "short_title"
+      "short_title",
+      "no_competing_interests"
     ],
     "privateSlots": [
       "acknowledgements",

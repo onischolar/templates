@@ -1,0 +1,174 @@
+{
+  "id": "environmental-science-and-ecotechnology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "name": {
+    "zh": "Environmental Science and Ecotechnology 投稿稿",
+    "en": "Environmental Science and Ecotechnology Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Environmental Science and Ecotechnology 研究论文与综述投稿，正文连续行号、图表题在下方，支持投稿信、亮点、图形摘要及补材独立导出。",
+    "en": "For Environmental Science and Ecotechnology research and review submissions, with continuous review line numbering, inline figures and tables with captions below, and separate cover letter, highlights, graphical abstract and supplement."
+  },
+  "reference": {
+    "label": "Environmental Science and Ecotechnology Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/environmental-science-and-ecotechnology/publish/guide-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/environmental-science-and-ecotechnology-submission/citation-locator.csl",
+  "requires": "0.19.0",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "投稿用主稿须保留连续行号；投稿信、亮点、图形摘要和补材分别导出，完整稿用于核对。",
+        "en": "Keep continuous line numbering for review. Submit cover letter, highlights, graphical abstract and supplementary material separately."
+      },
+      "options": [
+        "preview",
+        "main",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "biographies",
+        "captions",
+        "figures",
+        "tables",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "main": {
+          "zh": "论文主稿",
+          "en": "Main manuscript"
+        },
+        "highlights": {
+          "zh": "独立亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "biographies": {
+          "zh": "独立作者简介",
+          "en": "Separate biographies"
+        },
+        "captions": {
+          "zh": "独立图说明",
+          "en": "Separate figure captions"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "cover-letter": {
+          "zh": "独立投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通信作者邮政地址与联系方式。",
+        "en": "Full postal address and contact information of the corresponding author."
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "审稿行号",
+        "en": "Review line numbering"
+      },
+      "default": true,
+      "description": {
+        "zh": "投稿审稿稿须保留全文连续行号。仅制作无需行号的阅读稿时关闭。",
+        "en": "Keep consecutive line numbers for peer review. Disable only for a reading copy."
+      },
+      "setup": true
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "首页缩写说明",
+        "en": "First-page abbreviations"
+      },
+      "description": {
+        "zh": "填写需要在首页脚注解释的非通用缩写及全称。",
+        "en": "List non-standard abbreviations and their expansions for the first-page footnote."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "notation",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "appendix",
+    "bibliography",
+    "cover-letter",
+    "highlights",
+    "graphical-abstract",
+    "supplementary",
+    "contact-details",
+    "author-biographies",
+    "figure-legends",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

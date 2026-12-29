@@ -1,0 +1,169 @@
+{
+  "id": "acm-acmsmall-journals-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "ACM 小开本单栏期刊论文",
+    "en": "ACM Small Single-Column Journal Article"
+  },
+  "description": {
+    "zh": "适用于 ACM 指定使用 manuscript 初审稿和 acmsmall 小开本终稿版式的期刊论文。",
+    "en": "For ACM journals using the manuscript review and acmsmall author-final layouts."
+  },
+  "citationStyle": "association-for-computing-machinery",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "ACM Small Standard Format Template",
+    "url": "https://www.overleaf.com/latex/templates/association-for-computing-machinery-acm-small-standard-format-template/sksvmbxyfhnw"
+  },
+  "slotOrder": [
+    "abstract",
+    "author-note",
+    "contact-details",
+    "body",
+    "acknowledgements",
+    "ai-use",
+    "bibliography",
+    "appendix",
+    "author-contributions"
+  ],
+  "params": {
+    "format": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版式",
+        "en": "Manuscript format"
+      },
+      "description": "Initial review manuscript or acmsmall author-final proof.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "acmsmall"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "初审稿",
+          "en": "Review manuscript"
+        },
+        "acmsmall": {
+          "zh": "小开本终稿",
+          "en": "Small-trim author version"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Enter the optional subtitle."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Enter a short title for later-page headers."
+    },
+    "ccs_concepts": {
+      "type": "string",
+      "label": {
+        "zh": "CCS 概念",
+        "en": "CCS Concepts"
+      },
+      "description": "Enter the selected ACM CCS concepts, separated by semicolons."
+    },
+    "reference_format": {
+      "type": "string",
+      "label": {
+        "zh": "ACM 著录",
+        "en": "ACM Reference Format"
+      },
+      "description": "Enter the ACM reference-format statement supplied for your accepted paper."
+    },
+    "rights_notice": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Rights notice"
+      },
+      "description": "Enter the rights confirmation text supplied by ACM; leave blank if not yet assigned."
+    },
+    "publication_line": {
+      "type": "string",
+      "label": {
+        "zh": "出版信息",
+        "en": "Publication line"
+      },
+      "description": "Enter the journal, volume, issue, article number and publication date, if assigned."
+    },
+    "submission_id": {
+      "type": "string",
+      "label": {
+        "zh": "稿件编号",
+        "en": "Submission ID"
+      },
+      "description": "Enter the identifier assigned by the submission system, if any."
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Review line numbers are automatic. Off is useful for an accessible proof with a long table.",
+      "options": [
+        "auto",
+        "off"
+      ],
+      "default": "auto",
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Automatic"
+        },
+        "off": {
+          "zh": "关闭",
+          "en": "Off"
+        }
+      }
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "ACM article number assigned by the publisher; leave blank until assigned.",
+      "default": ""
+    },
+    "received_dates": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Editorial history"
+      },
+      "description": "Received, revised and accepted dates assigned to the paper.",
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "rights_notice",
+      "publication_line",
+      "reference_format",
+      "article_number",
+      "received_dates"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "author-note",
+      "contact-details"
+    ]
+  }
+}

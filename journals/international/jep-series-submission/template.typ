@@ -170,7 +170,10 @@
   else if mode=="supplement"{suppl();if available("supplement") or available("appendix"){refs(lead:15.6pt,gap:15.6pt)}}
   else if mode=="cover"{first-title([Cover letter]);if named{ident();s("cover-letter")}}
   else {
-    if named{title-page()}else{first-title()}
+    if named{title-page()}else{
+      first-title()
+      if has(g("word_count")){block([Word count: #g("word_count")])}
+    }
     if not named and has(g("submission_date")){align(center,g("submission_date"))}
     if available("abstract") or available("public-significance"){pagebreak(weak:true)}
     abstract()

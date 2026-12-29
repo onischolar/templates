@@ -1,0 +1,149 @@
+{
+  "id": "ieee-transactions-on-reliability-submission",
+  "name": {
+    "zh": "IEEE 可靠性汇刊投稿稿",
+    "en": "IEEE Transactions on Reliability Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IEEE Transactions on Reliability 的常规论文投稿及包含逐条审稿回复的返修稿。",
+    "en": "For research manuscripts and revisions with point-by-point responses to reviewers for IEEE Transactions on Reliability."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "IEEE Transactions on Reliability — Editorial Review Policy and Author Guidelines",
+    "url": "https://wne.edu/engineering/ieee-transactions-reliability/review-policy"
+  },
+  "class": "article",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "options": [
+        "main",
+        "revision",
+        "preview",
+        "graphical-abstract",
+        "supplement",
+        "cover-letter"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "preview": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        },
+        "graphical-abstract": {
+          "zh": "独立图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Supplementary material"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "revision": {
+          "zh": "返修主稿（回复在最前）",
+          "en": "Revised manuscript (responses first)"
+        }
+      },
+      "setup": true,
+      "description": {
+        "zh": "返修主稿将回复逐条放在修订稿之前，合为同一PDF。",
+        "en": "The revised manuscript contains point-by-point responses followed by the paper in the same PDF."
+      }
+    },
+    "member_grade": {
+      "type": "string",
+      "label": {
+        "zh": "IEEE 会员称号",
+        "en": "IEEE membership grades"
+      },
+      "description": "Optional membership grades as they should appear in the author line, e.g. Fellow, IEEE."
+    },
+    "paper_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页论文说明",
+        "en": "First-page paper note"
+      },
+      "description": "Optional editorial history or author note. Funding is supplied in the Funding section."
+    },
+    "article_type": {
+      "type": "string",
+      "default": "regular",
+      "options": [
+        "regular",
+        "survey"
+      ],
+      "setup": true,
+      "label": {
+        "en": "Article type",
+        "zh": "稿件类型"
+      },
+      "optionLabels": {
+        "regular": {
+          "en": "Regular paper",
+          "zh": "研究论文"
+        },
+        "survey": {
+          "en": "Survey paper",
+          "zh": "综述论文"
+        }
+      },
+      "description": "Regular or survey paper."
+    }
+  },
+  "slotOrder": [
+    "reviewer-response",
+    "abstract",
+    "nomenclature",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "graphical-abstract",
+    "supplementary",
+    "author-note",
+    "contact-details",
+    "biography",
+    "author-biographies",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "member_grade",
+      "paper_note"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "competing-interests",
+      "biography",
+      "author-note",
+      "contact-details",
+      "author-biographies",
+      "data-availability",
+      "cover-letter"
+    ]
+  }
+}

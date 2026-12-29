@@ -1,19 +1,19 @@
 {
   "id": "smbe-journals-submission",
   "name": {
-    "zh": "Molecular Biology and Evolution and Genome Biology and Evolution 投稿稿",
-    "en": "Molecular Biology and Evolution and Genome Biology and Evolution Submission Manuscript"
+    "zh": "《分子生物学与进化》研究论文投稿稿",
+    "en": "Molecular Biology and Evolution — Research manuscript"
   },
   "description": {
-    "zh": "适用于 Molecular Biology and Evolution and Genome Biology and Evolution 的研究论文投稿稿件。",
-    "en": "Research submission manuscript for Molecular Biology and Evolution and Genome Biology and Evolution."
+    "zh": "适用于 Molecular Biology and Evolution 研究论文投稿、独立补材、图件、图文摘要与投稿信。",
+    "en": "For Molecular Biology and Evolution research manuscripts, separate supplements, figures, graphical abstracts and cover letters."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "molecular-biology-and-evolution",
   "reference": {
-    "label": "Molecular Biology and Evolution and Genome Biology and Evolution – official author instructions",
+    "label": "Molecular Biology and Evolution Author Guidelines",
     "url": "https://academic.oup.com/mbe/pages/author-guidelines"
   },
   "params": {
@@ -62,15 +62,21 @@
       "options": [
         "review-copy",
         "manuscript",
-        "supplement"
+        "supplement",
+        "figures-file",
+        "graphical-abstract",
+        "cover-letter"
       ],
-      "default": "review-copy",
+      "default": "manuscript",
       "setup": true,
       "label": {
         "zh": "稿件模式",
         "en": "Manuscript mode"
       },
-      "description": "Select the submission manuscript, a complete checking copy, or a separate attachment as available.",
+      "description": {
+        "zh": "正式稿含正文、图表和图题，补材、投稿信与图文摘要另交；完整核对稿保留全部。",
+        "en": "Main includes text, figures and tables; supplement, cover letter and graphical abstract are separate. Complete copy retains everything."
+      },
       "optionLabels": {
         "review-copy": {
           "zh": "完整核查稿",
@@ -83,8 +89,32 @@
         "supplement": {
           "zh": "独立补充材料",
           "en": "Separate supplementary material"
+        },
+        "figures-file": {
+          "zh": "独立图件核对稿",
+          "en": "Separate figure checking copy"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
         }
       }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "审稿建议使用连续行号。",
+        "en": "Continuous line numbers recommended for review."
+      },
+      "default": true
     }
   },
   "slotOrder": [
@@ -106,7 +136,12 @@
     "tables",
     "figure-legends",
     "figures",
-    "appendix"
+    "appendix",
+    "supporting-information",
+    "graphical-abstract",
+    "cover-letter",
+    "cover-significance",
+    "cover-author-approval"
   ],
   "review": {
     "privateFields": [
@@ -117,7 +152,12 @@
       "data-availability",
       "author-contributions",
       "competing-interests",
-      "funding"
+      "funding",
+      "cover-letter",
+      "cover-significance",
+      "cover-author-approval",
+      "acknowledgements",
+      "correspondence"
     ]
   },
   "requires": "0.18.4"

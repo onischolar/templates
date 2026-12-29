@@ -3,7 +3,6 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let slots = if meta.is_blind { (("ethics", meta.at("anonymous_ethics", default: "")), ("data-availability", meta.at("anonymous_data_availability", default: "")), ("competing-interests", meta.at("anonymous_competing_interests", default: "")), ("consent", meta.at("anonymous_consent", default: ""))).filter(x => x.last() != "").fold(slots, (acc, pair) => acc + ((pair.first()): text(pair.last()))) } else { slots }
   show: oni-academic-defaults
-  show: oni-figures
   let s(k) = slots.at(k, default: none)
   let g(k, d: "") = meta.at(k, default: d)
   let has(c) = c not in (none, "", [], [ ], ())
@@ -12,7 +11,6 @@
   let authors = if named { meta.authors } else { () }
   let units(a) = a.at("affiliation_list", default: ()).map(u => if has(u.at("name_en", default: "")) { u.name_en } else { u.name }).filter(has).dedup()
   let orgs = authors.map(units).flatten().dedup()
-  let mark(n) = str(n + 1)
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 1in, numbering: "1", number-align: bottom + right)
   set text(font: latin-serif, size: 12pt, lang: "en", region: "GB", top-edge: 0.85em, bottom-edge: 0.15em)
@@ -36,6 +34,23 @@
   show figure: set block(above: 12pt, below: 12pt)
   set table(align: left + top, inset: (x: 5pt, y: 5pt))
   show table.cell: set par(first-line-indent: 0pt, leading: 6pt, spacing: 6pt)
+  let table-mark(n)=("†","‡","§","¶").at(calc.rem(n - 1,4)) * (calc.floor((n - 1)/4)+1)
+  let table-notes(body) = context {
+    let owner=here()
+    counter("coir-table-note").update(0)
+    {
+      show footnote:f=>{
+        counter("coir-table-note").step()
+        context {
+          let mark=table-mark(counter("coir-table-note").get().first())
+          [#super(mark)#metadata((owner:owner,loc:f.location(),mark:mark,body:f.body))<coir-table-note>]
+        }
+      }
+      body
+    }
+    context for m in query(<coir-table-note>).filter(m=>m.value.owner==owner){block(width:100%,above:4pt,[#super(m.value.mark) #m.value.body])}
+  }
+  show:oni-figures.with(layout:p=>if p.kind==table{oni-figure-layout((..p,body:table-notes(p.body)))}else{oni-figure-layout(p)})
   set math.equation(numbering: "(1)")
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 5pt, spacing: 5pt)
@@ -55,11 +70,11 @@
         for (i, a) in authors.enumerate() {
           if i > 0 { [, ] }
           a.name
-          let marks = units(a).map(u => mark(orgs.position(x => x == u)))
+          let marks = units(a).map(u => str(orgs.position(x => x == u)+1))
           if marks.len() > 0 { super(marks.join(",")) }
         }
       })
-      for (i, u) in orgs.enumerate() { block(width: 100%, [#super(mark(i)) #u]) }
+      for (i, u) in orgs.enumerate() { block(width: 100%, [#super(str(i + 1)) #u]) }
       for a in authors.filter(a => a.at("corresponding", default: false)) {
         [*Corresponding author:* #a.name]
         if has(a.at("email", default: "")) { [, #link("mailto:" + a.email, a.email)] }
@@ -90,35 +105,35 @@
     if has(g("word_count")) { [*Word count:* #g("word_count")]; parbreak() }
   }
   let print-body() = {
-    section("introduction", [Introduction])
-    let method-notes(level: 2) = {
-      for args in (("ethics", [Ethics approval]), ("consent", [Consent statement]), ("trial-registration", [Clinical trial registration])) { section(..args, level: level) }
+    let method-notes()=for args in (("ethics",[Ethics approval]),("consent",[Consent statement]),("trial-registration",[Clinical trial registration])){section(..args,level:2)}
+    let body=s("body")
+    let nodes=if has(body){body.at("children",default:(body,))}else{()}
+    let keys=("introduction","methods","results","discussion","conclusions")
+    let labels=([Introduction],[Material and Methods],[Results],[Discussion],[Conclusions])
+    let matches(l,e)=e.func()==heading and e.depth==1 and (e.body==l or (l==[Material and Methods] and e.body in ([Methods],[METHODS],[Material and methods],[Materials and Methods],[Materials and methods],[Patients and Methods])) or (l in ([Results],[Discussion]) and e.body in ([Results and Discussion],[Results and discussion])) or (l==[Conclusions] and e.body==[Conclusion]))
+    let idx=labels.map(l=>nodes.position(e=>matches(l,e)))
+    let done=()
+    let emit(i)=if has(s(keys.at(i))) or (i==1 and ("ethics","consent","trial-registration").any(k=>has(s(k)))){
+      heading(numbering:none,labels.at(i))
+      s(keys.at(i));parbreak()
+      if i==1{method-notes()}
     }
-    let body = s("body")
-    let method-titles = ([Methods], [METHODS], [Material and Methods], [Material and methods], [Materials and Methods], [Materials and methods], [Patients and Methods], [Patients and methods])
-    let is-method(el) = el.func() == heading and el.at("body", default: none) in method-titles
-    let in-body = has(body) and body.at("children", default: (body,)).any(is-method)
-    section("methods", [Material and Methods])
-    if has(s("methods")) { method-notes() }
-    section("results", [Results])
-    if has(body) {
-      if in-body and not has(s("methods")) {
-        let method-level = none
-        let inserted = false
-        for el in body.at("children", default: (body,)) {
-          if method-level != none and el.func() == heading and el.depth <= method-level and not inserted {
-            method-notes(level: method-level + 1)
-            inserted = true
+    for (n,e) in nodes.enumerate(){
+      if n in idx{
+        let group=range(keys.len()).filter(i=>idx.at(i)==n and i not in done)
+        if group.len()>0{
+          for j in range(group.first()){if idx.at(j)==none and j not in done{emit(j);done.push(j)}}
+          e
+          for i in group{
+            s(keys.at(i));parbreak()
+            if i==1{method-notes()}
+            done.push(i)
           }
-          el
-          if is-method(el) and method-level == none { method-level = el.depth }
-        }
-        if method-level != none and not inserted { method-notes(level: method-level + 1) }
-      } else { body }
-      parbreak()
+        }else{e}
+      }else{e}
     }
-    if not has(s("methods")) and not in-body { method-notes(level: 1) }
-    for args in (("discussion", [Discussion]), ("conclusions", [Conclusions]), ("data-availability", [Data availability]), ("permissions", [Permissions]), ("ai-disclosure", [Declaration of AI use])) { section(..args) }
+    for i in range(keys.len()){if i not in done{emit(i)}}
+    for args in (("data-availability",[Data availability]),("permissions",[Permissions]),("ai-disclosure",[Declaration of AI use])){section(..args)}
   }
   let refs(fresh: false, header: true) = if has(s("bibliography")) or has(s("bib_manual")) {
     if fresh { pagebreak(weak: true) }
@@ -134,26 +149,12 @@
     show figure.where(kind: image).or(figure.where(kind: table)): set figure(numbering: "S1")
     for args in (("appendix", [Supplementary material]), ("supplementary", [Supporting information]), ("supplementary-references", [Supplementary references])) { section(..args) }
   }
-  let image-legend(f) = context {
+  let mark-image(f, source-only:false) = context {
     let p = oni-parts(f)
-    if p == none { [Image supplied separately. Choose Export mode → Figure proof to export it automatically.] }
-    else {
-      block(width: 100%, above: 8pt, below: 8pt, {
-        set align(left)
-        if p.number != none { p.number; [. ] }
-        if p.title != none { p.title } else { [Image supplied separately] }
-        if p.note != none { parbreak(); p.note }
-        parbreak()
-        text(style: "italic", [Original image is supplied separately. Choose Export mode → Figure proof to export it automatically.])
-      })
-    }
-  }
-  let mark-image(f) = context {
-    let p = oni-parts(f)
-    if p == none { return [Image supplied separately. Choose Export mode → Figure proof to export it automatically.] }
+    if p == none { return [Image supplied separately.] }
     let n = f.counter.at(f.location()).first()
     [#metadata((number: numbering(f.numbering, n), title: p.title, note: p.note, translated: p.translated))<deferred-legend>]
-    block(width: 100%, above: 8pt, below: 8pt, align(left, [Figure #numbering(f.numbering, n) is supplied separately. Find its caption in Figure legends. Choose Export mode → Figure proof to export the original automatically.]))
+    if not source-only{block(width: 100%, above: 8pt, below: 8pt, align(left, [Figure #numbering(f.numbering, n) is supplied separately. Find its caption in Figure legends.]))}
   }
   let deferred-legends() = context {
     let items = query(<deferred-legend>).map(x => x.value)
@@ -188,7 +189,7 @@
         if index>0 {pagebreak(weak:true)}
         let caption=if item.n!=none and item.numbering!=none {block(width:100%,above:6pt,below:5pt,sticky:item.kind==table,[#strong[#item.supplement #numbering(item.numbering,item.n).] #if item.title!=none {item.title}])} else {item.title}
         if item.kind==table {caption}
-        if item.kind==table {item.body} else {align(center,item.body)}
+        if item.kind==table {table-notes(item.body)} else {align(center,item.body)}
         if item.kind!=table {caption}
         if item.translated!=none {block(item.translated)}
         if item.note!=none {block(item.note)}
@@ -196,7 +197,7 @@
     }
     if kind!=table and s("figure-legends") not in (none,"",[],[ ],()) {block(above:8pt,s("figure-legends"))}
   }
-  show footnote.entry:e=>context if mode not in ("artwork","figures-file","tables-file","legend-file","figures","tables") or not query(<separate-artwork-note>).any(m=>m.value==e.note.location()) {e}
+  show footnote.entry:e=>context if not query(<coir-table-note>).any(m=>m.value.loc==e.note.location()) and (mode not in ("artwork","figures-file","tables-file","legend-file","figures","tables") or not query(<separate-artwork-note>).any(m=>m.value==e.note.location())) {e}
   if mode == "supplement" {
     title-line()
     if has(s("supplementary")) {
@@ -230,28 +231,28 @@
       if mode == "manuscript" {
         show figure.where(kind: image): set figure(alt: "Caption for image supplied separately.")
         show figure.where(kind: image): f => mark-image(f)
-        show table: t => pdf.artifact([#metadata("body")<omitted-bare-table>#block(above:6pt)[Unnumbered table is in Export mode → Tables file.]])
-        show figure.where(kind: table): t => context [Table #numbering(t.numbering,t.counter.at(t.location()).first()) is supplied separately. Choose Export mode → Tables file; it is included automatically.]
+        show table: t => pdf.artifact([#metadata("body")<omitted-bare-table>#block(above:6pt)[Unnumbered table is supplied separately.]])
+        show figure.where(kind: table): t => context [Table #numbering(t.numbering,t.counter.at(t.location()).first()) is supplied separately.]
         print-body()
       } else { print-body() }
     }
     refs(fresh: true)
     if mode == "manuscript" {
-      if has(s("tables")) { block(width: 100%, above: 8pt, [Tables are submitted in a separate file. Choose Export mode → Tables file.]) }
-      deferred-legends()
+      if has(s("tables")) { block(width: 100%, above: 8pt, [Tables are submitted in a separate file.]) }
       if has(s("figures")) {
         show figure.where(kind: image): set figure(alt: "Caption for image supplied separately.")
-        show figure.where(kind: image): f => image-legend(f)
+        show figure.where(kind: image): f => mark-image(f,source-only:true)
         s("figures")
       }
-      if has(s("appendix")) { block(width: 100%, above: 10pt, [Appendices are submitted separately. Choose Export mode → Appendix file.]) }
-      if ("supplementary", "supplementary-references").any(k => has(s(k))) { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a separate supplement manuscript.]) }
+      deferred-legends()
+      if has(s("appendix")) { block(width: 100%, above: 10pt, [Appendices are submitted separately.]) }
+      if ("supplementary", "supplementary-references").any(k => has(s(k))) { block(width: 100%, above: 10pt, [Supporting information is submitted separately.]) }
     } else {
       for args in (("tables", [Tables]), ("figure-legends", [Figure legends]), ("figures", [Figures])) { section(..args, fresh: true) }
       if mode == "complete" and supplied { pagebreak(weak: true); supplement-content() }
       else {
-        if has(s("appendix")) { block(width: 100%, above: 10pt, [Appendices are submitted separately. Choose Export mode → Appendix file.]) }
-        if ("supplementary", "supplementary-references").any(k => has(s(k))) { block(width: 100%, above: 10pt, [Supporting information is submitted separately. Choose Export mode → Supplementary material. For independently numbered references, create a separate supplement manuscript.]) }
+        if has(s("appendix")) { block(width: 100%, above: 10pt, [Appendices are submitted separately.]) }
+        if ("supplementary", "supplementary-references").any(k => has(s(k))) { block(width: 100%, above: 10pt, [Supporting information is submitted separately.]) }
       }
     }
   }

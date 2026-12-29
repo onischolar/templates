@@ -3,7 +3,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   let locale-notice(en,zh,tw)=if meta.at("lang",default:"en") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.at("lang_code",default:"en")=="zh"{zh}else{en}
   show: oni-academic-defaults
-  let slot(k) = slots.at(if meta.is_blind and k in ("data-availability",) {k+"-blind"} else {k}, default: none)
+  let slot(k) = slots.at(if meta.is_blind and k in ("data-availability","ai-disclosure") {k+"-blind"} else {k}, default: none)
   let get(k, default: "") = meta.at(k, default: default)
   let filled(v) = v not in (none, [], [ ], "")
   let has(k) = filled(slot(k))
@@ -62,7 +62,7 @@
         let markers = units(a).map(u => numbering("a", all-units.position(x => x == u)+1))
         if markers.len() > 0 {super(markers.join(","))}
         if a in contacts {super("*")}
-        if filled(a.at("note",default:"")) or (mode=="title-page" and filled(a.at("present_address",default:""))){footnote([#a.at("note",default:"")#if mode=="title-page" and filled(a.at("present_address",default:"")){[ Present address: #a.present_address]}])}
+        if filled(a.at("note",default:"")) or filled(a.at("present_address",default:"")){footnote([#a.at("note",default:"")#if filled(a.at("present_address",default:"")){[ Present address: #a.present_address]}])}
       }
     })
     for (i,u) in all-units.enumerate(){block(width:100%,[#super(numbering("a",i+1)) #u])}
@@ -247,13 +247,12 @@
       part("figures", "Figures")
       appendix()
       if mode=="review-copy" and has("notation"){pagebreak(weak:true);part("notation","Nomenclature")}
-      for (key,label,msg) in (("highlights","Highlights",locale-notice("Highlights are supplied separately.","研究亮点另行提交。","研究亮點另行提交。")),("graphical-abstract","Graphical abstract",locale-notice("Graphical abstract is supplied separately.","图形摘要另行提交。","圖形摘要另行提交。")),("supporting-information","Supporting Information",locale-notice("Supporting information is supplied separately.","补充材料另行提交。","補充材料另行提交。"))){
-        if mode=="review-copy"{part(key,label)}
-        else if mode=="manuscript" and has(key){
+      for (key,label,msg) in (("highlights","Highlights",locale-notice("Highlights are supplied separately.","研究亮点另行提交。","研究亮點另行提交。")),("graphical-abstract","Graphical abstract",locale-notice("Graphical abstract is supplied separately.","图形摘要另行提交。","圖形摘要另行提交。")),("supporting-information","Supporting Information",locale-notice("Supporting information is supplied separately.","补充材料另行提交。","補充材料另行提交。")),("author-biographies","Author biographies",locale-notice("Author biographies are supplied separately.","作者简介另行提交。","作者簡介另行提交。"))){
+        if mode=="review-copy" and (named or key!="author-biographies"){part(key,label)}
+        else if mode=="manuscript" and has(key) and (named or key!="author-biographies"){
           block(width:100%,above:6pt,below:6pt,text(style:"italic",msg))
         }
       }
-      if named and mode == "review-copy" {part("author-biographies", "Author biographies")}
     }
   }
 }

@@ -23,7 +23,10 @@
         "zh": "短题",
         "en": "Short title"
       },
-      "description": "Enter the short title or running head requested for this article."
+      "description": {
+        "zh": "短标题，至多50个字符。",
+        "en": "Short running title, up to 50 characters."
+      }
     },
     "author_degrees": {
       "type": "string",
@@ -63,7 +66,9 @@
         "review-copy",
         "manuscript",
         "supplement",
-        "tables-file"
+        "tables-file",
+        "figures-file",
+        "graphical-abstract"
       ],
       "default": "review-copy",
       "setup": true,
@@ -71,7 +76,10 @@
         "zh": "稿件模式",
         "en": "Manuscript mode"
       },
-      "description": "Select the submission manuscript, a complete checking copy, or a separate attachment as available.",
+      "description": {
+        "zh": "完整核对稿可初投；正式稿自动表格文末、图题含替代文字。原图、图文摘要与补材另交。",
+        "en": "Initial checking copy, or main with end tables and legends. Submit original figures, graphical abstract and supplements separately."
+      },
       "optionLabels": {
         "review-copy": {
           "zh": "完整核查稿",
@@ -88,8 +96,28 @@
         "tables-file": {
           "zh": "独立表格",
           "en": "Separate tables"
+        },
+        "figures-file": {
+          "zh": "独立图件核对稿",
+          "en": "Separate figure checking copy"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
         }
       }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "G3 初投稿须使用行号。",
+        "en": "Continuous line numbering for G3 initial submission."
+      },
+      "default": true
     }
   },
   "slotOrder": [
@@ -111,7 +139,9 @@
     "tables",
     "figure-legends",
     "figures",
-    "appendix"
+    "appendix",
+    "supporting-information",
+    "graphical-abstract"
   ],
   "review": {
     "privateFields": [

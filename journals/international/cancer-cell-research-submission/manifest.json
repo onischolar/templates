@@ -1,0 +1,163 @@
+{
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "author_roles",
+      "correspondence",
+      "correspondence_address",
+      "correspondence_email",
+      "author_positions",
+      "received",
+      "accepted",
+      "revised",
+      "present_address",
+      "phone_fax"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-details",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "contact-details",
+      "author-note",
+      "competing-interests",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter",
+      "lead-contact",
+      "resource-availability"
+    ]
+  },
+  "id": "cancer-cell-research-submission",
+  "name": {
+    "zh": "Cancer Cell（癌细胞）研究论文",
+    "en": "Cancer Cell Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Cancer Cell 研究论文初稿和作者终稿，含 STAR Methods、资源可用性声明、独立补充材料及亮点。",
+    "en": "For Cancer Cell research submissions, including initial and final manuscript layouts, STAR Methods, resource availability, and separate supporting files."
+  },
+  "reference": {
+    "label": "Cancer Cell Information for Authors and Final File Requirements",
+    "url": "https://www.cell.com/cancer-cell/information-for-authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/cancer-cell-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出文件",
+        "en": "Document output"
+      },
+      "description": {
+        "zh": "摘要≤150词。终稿图题和表格在STAR Methods前，原图、资源表、支持材料另交。",
+        "en": "Summary ≤150 words. Final figure legends and tables precede STAR Methods; artwork, resource table and supporting files are separate."
+      },
+      "options": [
+        "initial",
+        "final",
+        "complete",
+        "supplement",
+        "krt",
+        "highlights",
+        "graphical-abstract",
+        "cover",
+        "figures"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial manuscript"
+        },
+        "final": {
+          "zh": "作者终稿",
+          "en": "Final manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplemental information"
+        },
+        "krt": {
+          "zh": "资源表",
+          "en": "Key Resources Table"
+        },
+        "highlights": {
+          "zh": "亮点及简述",
+          "en": "Highlights and eTOC blurb"
+        },
+        "graphical-abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "原图核对",
+          "en": "Figure proof"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author and full postal contact details."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "当前地址",
+        "en": "Present address"
+      },
+      "description": "Current postal address if different from the research affiliation."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "resource-availability",
+    "lead-contact",
+    "materials-availability",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "ai-declaration",
+    "anonymous-ai-declaration",
+    "figures",
+    "figure-legends",
+    "tables",
+    "star-methods",
+    "model-details",
+    "method-details",
+    "statistics",
+    "additional-resources",
+    "supplementary-caption",
+    "bibliography",
+    "appendix",
+    "supplementary",
+    "key-resources-table",
+    "highlights",
+    "etoc-blurb",
+    "graphical-abstract",
+    "cover-letter",
+    "contact-details"
+  ]
+}

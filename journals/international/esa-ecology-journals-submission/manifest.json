@@ -13,8 +13,8 @@
   "lang": "en-US",
   "citationStyle": "ecology",
   "reference": {
-    "label": "ESA Manuscript Preparation Guide, 19 March 2025",
-    "url": "https://www.esa.org/wp-content/uploads/2022/05/ESA-Manuscript-Preparation-Guide.pdf"
+    "label": "ESA Ecological Monographs Author Guidelines (September 2026)",
+    "url": "https://esajournals.onlinelibrary.wiley.com/hub/journal/15577015/author-guidelines"
   },
   "params": {
     "journal_name": {
@@ -31,7 +31,10 @@
         "zh": "稿件类型",
         "en": "Article type"
       },
-      "description": "Enter the article type specified by the journal."
+      "description": {
+        "zh": "稿件类型，如 Article；Ecological Monographs 的 Monograph 稿型需填写作者简介。",
+        "en": "Manuscript type, e.g. Article. For Ecological Monographs Monograph articles, include an author biosketch."
+      }
     },
     "subject_track": {
       "type": "string",
@@ -57,14 +60,18 @@
         "zh": "导出文件",
         "en": "Export file"
       },
-      "description": "Place figures in the Figures section. Main manuscript retains figure legends; export separate figure proof or supporting material as needed.",
+      "description": {
+        "zh": "正式稿自动归集文末表格与图题，原图及附录补材独立提交；核对稿保留全文。",
+        "en": "Main manuscript collects tables and captions at the end; figures and supporting information are separate. Complete copy retains all content."
+      },
       "setup": true,
       "default": "review-copy",
       "options": [
         "review-copy",
         "manuscript",
         "supplement",
-        "figures-file"
+        "figures-file",
+        "tables-file"
       ],
       "optionLabels": {
         "review-copy": {
@@ -82,8 +89,24 @@
         "figures-file": {
           "zh": "独立图件",
           "en": "Separate figure proof"
+        },
+        "tables-file": {
+          "zh": "独立表格核对稿",
+          "en": "Separate table checking copy"
         }
       }
+    },
+    "no_competing_interests": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts of interest"
+      },
+      "description": {
+        "zh": "仅在全部作者确无利益冲突时开启。",
+        "en": "Enable only if all authors have no conflicts of interest."
+      },
+      "default": false
     }
   },
   "slotOrder": [
@@ -108,18 +131,25 @@
     "figure-legends",
     "figures",
     "appendix",
-    "supporting-information"
+    "supporting-information",
+    "anonymous-open-research",
+    "author-biosketch",
+    "abstract-translated"
   ],
   "requires": "0.18.4",
   "review": {
-    "privateFields": [],
+    "privateFields": [
+      "no_competing_interests"
+    ],
     "privateSlots": [
       "acknowledgements",
       "author-contributions",
       "funding",
       "correspondence",
       "data-availability",
-      "competing-interests"
+      "competing-interests",
+      "open-research",
+      "author-biosketch"
     ]
   }
 }

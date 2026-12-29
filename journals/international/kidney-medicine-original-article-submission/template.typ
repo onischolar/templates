@@ -102,7 +102,7 @@
   }
   let declarations()={
     if has(s("supplementary-caption")){field([Supplementary Material],s("supplementary-caption"))}
-    if has(s("supplementary")) and mode!="complete"{[Supplementary material is submitted separately. Choose Export file → Supplementary material.];parbreak()}
+    if has(s("supplementary")) and mode!="complete"{[Supplementary material is submitted separately.];parbreak()}
     if has(s("body")) or has(s("methods")) or named and has(s("author-contributions")) or has(fund) or has(conflict-value) or has(priv("data-availability")) or named and has(s("acknowledgements")){
       heading(numbering:none,[Article Information])
       if named{if has(s("author-contributions")){pair([Authors' Contributions],s("author-contributions"))}else{[*Authors' Contributions:*];parbreak()}}
@@ -242,7 +242,7 @@
     if not named or main-content{title()}
     abstract-page()
     if mode=="complete"{graphical()}
-    else if has(s("graphical-abstract")){[Graphical abstract is submitted separately. Choose Export file → Graphical abstract.];parbreak()}
+    else if has(s("graphical-abstract")){[Graphical abstract is submitted separately.];parbreak()}
     capture(combined())
     declarations()
     refs()

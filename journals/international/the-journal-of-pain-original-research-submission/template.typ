@@ -243,7 +243,7 @@
     if mode=="complete"{combined()}else{capture(combined())}
     declarations()
     if mode=="complete"{appendices()}
-    if mode!="complete" and has(s("appendix")){[Appendices are submitted as supplementary material. Choose Export file → Supplementary material.];parbreak()}
+    if mode!="complete" and has(s("appendix")){[Appendices are submitted as supplementary material.];parbreak()}
     context if mode!="complete" and (query(<art-item>).any(x=>x.value.kind==image) or has(s("figure-legends"))){
       pagebreak(weak:true)
       heading(numbering:none,[Figure legends])
@@ -253,7 +253,7 @@
     if mode=="complete"{field([Additional figure captions],s("figure-legends"))}
     refs()
     if mode=="complete"{field([Highlights],s("highlights"));graphical();supplement()}
-    else {if has(s("highlights")){[Highlights are uploaded separately. Choose Export file → Highlights.];parbreak()};if has(s("graphical-abstract")){[The graphical abstract is uploaded separately. Choose Export file → Graphical abstract.];parbreak()}}
-    if mode!="complete" and (has(s("supplementary")) or has(s("supplementary-caption"))){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately. Choose Export file → Supplementary material.]}
+    else {if has(s("highlights")){[Highlights are uploaded separately.];parbreak()};if has(s("graphical-abstract")){[The graphical abstract is uploaded separately.];parbreak()}}
+    if mode!="complete" and (has(s("supplementary")) or has(s("supplementary-caption"))){field([Supplementary captions],s("supplementary-caption"));[Supplementary material is submitted separately.]}
   }
 }

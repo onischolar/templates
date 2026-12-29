@@ -1,0 +1,263 @@
+{
+  "id": "science-signaling-research-submission",
+  "name": {
+    "zh": "Science Signaling（科学信号）研究论文",
+    "en": "Science Signaling Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Science Signaling 研究论文与研究资源稿件，支持含主图及补材的完整审稿PDF、独立主文、补充材料和投稿信。",
+    "en": "For Science Signaling research articles and resources, with a combined review PDF, separate main text, supplemental material, and cover letter."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/science-signaling-research-submission/citation.csl",
+  "reference": {
+    "label": "Science Signaling Instructions for Authors of Research Articles (Initial Submission)",
+    "url": "https://www.science.org/content/page/signaling-instructions-research-articles-initial-submission"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "默认审稿PDF含主图及补材；投稿信另交。主稿可独立导出。",
+        "en": "Default combined PDF includes main figures and supplement. Export cover letter separately; choose main manuscript for text and legends."
+      },
+      "default": "combined",
+      "options": [
+        "combined",
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "combined": {
+          "zh": "合并审稿PDF",
+          "en": "Combined review PDF"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author telephone."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址，每人用分号隔开。",
+        "en": "Author full name | current address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "按文章类型填写全文词数。",
+        "en": "Enter manuscript word count for the selected article type."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验注册编号。",
+        "en": "Clinical trial registration identifier."
+      },
+      "default": ""
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "zh": "研究协作组",
+        "en": "Collaborating group"
+      },
+      "description": {
+        "zh": "研究协作组名称。",
+        "en": "Study group or consortium name."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": {
+        "zh": "无专项资助时选择无；如有请填写资助声明。",
+        "en": "Select none only if no specific funding was received; otherwise fill the funding statement."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无专项资助",
+          "en": "No specific funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "确认没有利益冲突时选择无；如有请填写声明。",
+        "en": "Select none only when no competing interests exist; otherwise fill the declaration."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No competing interests"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "contact-details",
+    "one-sentence-summary",
+    "abstract",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "experimental-design",
+    "statistical-analysis",
+    "body",
+    "results",
+    "discussion",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "credit",
+    "patient-consent",
+    "patient-consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "supplement-list",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "present_address",
+      "correspondence_phone",
+      "correspondence_address",
+      "group_author"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "acknowledgements",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "funding",
+      "competing-interests",
+      "patient-consent",
+      "data-availability",
+      "ai-declaration",
+      "contact-details"
+    ]
+  }
+}

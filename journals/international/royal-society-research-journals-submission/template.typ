@@ -71,9 +71,10 @@
       block(width: 100%, below: 6pt)[#strong[Keywords:] #meta.keywords_list.join(", ")]
     }
     s("body")
-    section([Ethics], g("ethics_statement"))
-    section([Data accessibility], g("data_availability"))
-    section([Code availability], g("code_availability"))
+    if has(s("appendix")) {block(width:100%,above:6pt,below:6pt,[The appendix is supplied separately as supplementary information.])}
+    section([Ethics], g(if meta.at("is_blind",default:false) {"ethics_statement_blind"} else {"ethics_statement"}))
+    section([Data accessibility], g(if meta.at("is_blind",default:false) {"data_availability_blind"} else {"data_availability"}))
+    section([Code availability], g(if meta.at("is_blind",default:false) {"code_availability_blind"} else {"code_availability"}))
     if not meta.at("is_blind", default: false) {
       section([Authors’ contributions], g("author_contributions"))
       section([Competing interests], g("competing_interests"))

@@ -168,8 +168,8 @@
         "en": "Acknowledgements placement"
       },
       "description": {
-        "zh": "Biochar 要求题名页致谢，其余按投稿要求选择。",
-        "en": "Biochar requires acknowledgements on the title page."
+        "zh": "按期刊规定选择致谢所在位置。",
+        "en": "Place acknowledgements on the title page if required by the target journal."
       },
       "default": "end",
       "options": [
@@ -194,8 +194,8 @@
         "en": "Table note markers"
       },
       "description": {
-        "zh": "Biochar 表注使用小写字母。",
-        "en": "Biochar uses lowercase letters for table notes."
+        "zh": "按期刊规定选择数字或小写字母表注。",
+        "en": "Choose numerical or lowercase table-note markers as required."
       },
       "default": "number",
       "options": [
@@ -238,6 +238,58 @@
           "en": "Continuous numbers"
         }
       }
+    },
+    "declaration_heading": {
+      "type": "string",
+      "label": {
+        "zh": "声明标题",
+        "en": "Declarations heading"
+      },
+      "description": {
+        "zh": "按期刊规定选择声明标题。",
+        "en": "Heading required by the target journal for declarations."
+      },
+      "options": [
+        "declarations",
+        "statements-and-declarations"
+      ],
+      "optionLabels": {
+        "declarations": {
+          "zh": "Declarations",
+          "en": "Declarations"
+        },
+        "statements-and-declarations": {
+          "zh": "Statements and Declarations",
+          "en": "Statements and Declarations"
+        }
+      },
+      "default": "declarations"
+    },
+    "heading_number_depth": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号层级",
+        "en": "Heading numbering depth"
+      },
+      "description": {
+        "zh": "仅编号前三层时，保留更深标题但不编号。",
+        "en": "Number the first three heading levels and retain deeper headings without numbers."
+      },
+      "options": [
+        "all",
+        "three"
+      ],
+      "optionLabels": {
+        "all": {
+          "zh": "所有层级",
+          "en": "All levels"
+        },
+        "three": {
+          "zh": "仅前三层",
+          "en": "First three levels"
+        }
+      },
+      "default": "all"
     }
   }
 }
