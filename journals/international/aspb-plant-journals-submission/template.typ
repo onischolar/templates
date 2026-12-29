@@ -68,7 +68,7 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:14pt,gap:5pt)
-  let display-destination(kind)=if kind==table {[is included after the figure legends at the end of this manuscript.]} else {[is supplied separately. Choose Export file → Separate figure proof.]}
+  let display-destination(kind)=if kind==table {[is included after the figure legends at the end of this manuscript.]} else {[is supplied separately.]}
   let art-data(f,source-only:false)=context {
     let p=oni-parts(f)
     if p==none {if not source-only {f};return}
@@ -221,12 +221,12 @@
   }else{art-slots()}
   if has("appendix") and not is-main {part("appendix","Appendix")} else if mode == "manuscript" {
     if slots.at("appendix", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately. Select “Separate supporting material” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Appendix: Submit this separately.", "附录需另交。", "附錄須另行提交。")))
     }
   }
   if not is-main {part("supporting-information","Supporting information")} else if mode == "manuscript" {
     if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“补充材料”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「補充材料」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting information: Submit this separately.", "支持材料需另交。", "支援材料須另行提交。")))
     }
   }
   }

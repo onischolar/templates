@@ -1,0 +1,143 @@
+{
+  "id": "government-information-quarterly-submission",
+  "name": {
+    "zh": "政府信息季刊投稿稿",
+    "en": "Government Information Quarterly Manuscript"
+  },
+  "description": {
+    "zh": "适用于《政府信息季刊》英文研究论文投稿。",
+    "en": "For English research article submissions to Government Information Quarterly."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Government Information Quarterly Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/government-information-quarterly/publish/guide-for-authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "题名页、必交亮点、作者简介及可选图形摘要、补充材料分别导出；完整稿用于核对。",
+        "en": "Separate title page, required highlights, author biographies, optional graphical abstract and supplement. Complete copy is for checking."
+      },
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title",
+        "complete",
+        "highlights",
+        "graphical-abstract",
+        "supplement",
+        "vitae"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "graphical-abstract": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "vitae": {
+          "zh": "作者简介",
+          "en": "Author biographies"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "没有利益冲突时选择无；有冲突时填写声明栏目。",
+        "en": "Choose None if no competing interests; otherwise provide a declaration."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "另有声明",
+          "en": "Declaration provided"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts",
+    "conflicts-blind",
+    "ethics",
+    "ethics-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "highlights",
+    "graphical-abstract",
+    "supplement",
+    "vitae"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts",
+      "data-availability",
+      "ai-declaration",
+      "ethics",
+      "vitae"
+    ]
+  }
+}

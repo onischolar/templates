@@ -87,7 +87,28 @@
     if s("abstract-en")!=[]{v(6pt);paragraph([#strong[Abstract ]#s("abstract-en")],en:true,ins:0pt)}
     if meta.keywords_en_list.len()>0{paragraph([#strong[Keywords ]#meta.keywords_en_list.join("; ")],en:true,ins:0pt)}
   }
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(table-align:left,continued:(page,last)=>context {
+    if page>0 {
+      let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+      if f!=none and f.caption!=none and f.numbering!=none {
+        block(width:100%,inset:(bottom:5pt),middle([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) (续)],font:face,weight:"bold"))
+      }
+    }
+  })
+  show:oni-figures.with(layout:p=>{
+    let titles={
+      p.words
+      if p.caption!=none{p.caption}
+      if p.translated!=none{
+        let cap=if p.caption==none{none}else{p.caption.at("child",default:p.caption)}
+        let label=if p.kind==table{[Tab.]}else{[Fig.]}
+        middle([#label #if cap!=none and cap.func()==figure.caption and cap.numbering!=none{cap.counter.display(cap.numbering)} #p.translated],font:serif,fs:7.5pt,lead:5pt)
+      }
+    }
+    if p.above { block(sticky:true,breakable:false,titles); p.body } else { p.body; titles }
+    if p.note!=none{block(above:.35em,align(left,text(size:.85em,p.note)))}
+    p.footnotes
+  })
   set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",columns:1,margin:(x:63.78pt,top:93.6pt,bottom:55pt),header:header,header-ascent:21pt,numbering:none)
   set text(font:face,size:10.5pt,top-edge:1em,bottom-edge:0pt)
@@ -111,40 +132,10 @@
   show figure.caption:set align(center)
   show figure.caption:set text(font:face,size:9pt,weight:"bold")
   show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
-  show figure.where(kind:image):f=>{
-    show figure.caption.where(position:bottom):c=>{
-      show block.where(above:.35em):t=>if t.body.func()==align{t}else{
-        context align(center,text(font:serif,size:7.5pt)[Fig. #if c.numbering!=none{c.counter.display(c.numbering)} #t.body]);parbreak()
-      }
-      c
-    }
-    f
-  }
   set table(stroke:none,align:center+horizon,inset:(x:2pt,y:2.5pt))
   show table:set text(font:face,size:7.5pt)
   show table:set par(first-line-indent:0pt,leading:6.5pt,justify:false)
-  show figure.where(kind:table):f=>{
-    let parts=if f.body.func()==[].func(){f.body.children}else{()}
-    let bil=f.caption!=none and parts.len()==2 and parts.first().func()==table
-    show block.where(above:.35em):it=>if not bil or it.body.func()==align{it}
-    show table:t=>{
-
-      let hd=t.children.at(0,default:none)
-      if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let cont=table.cell(colspan:hd.children.len(),inset:0pt,context if f.caption!=none and here().page()>f.location().page(){block(width:100%,inset:(bottom:5pt),{
-          middle([表 #f.caption.counter.display(f.caption.numbering) (续)],font:face,weight:"bold")
-        })})
-        let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()==f.location().page(){
-          show block.where(above:.35em):it=>if it.body.func()!=align{
-            context middle([Tab. #f.caption.counter.display(f.caption.numbering) #it.body],font:serif,fs:7.5pt,lead:5pt)
-          }
-          parts.last()
-        })}else{table.cell(colspan:hd.children.len(),inset:0pt,[])}
-        table(columns:t.columns,table.header(trans,cont,table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-      }else{t}
-    }
-    f
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.75pt,bottom:.5pt)})
   set math.equation(numbering:"(1)",supplement:[式],number-align:right)
   show footnote.entry:set text(size:7.5pt,font:face)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
@@ -155,7 +146,7 @@
   }
   align(center,block(width:wide,front()))
   if g("received")!="" or (not blind and (s("biography")!=[] or p("funding")!="" or p("funding_en")!="" or p("cite_cn")!="" or p("cite_en")!="")){
-    box(width:0pt,hide(footnote(numbering:_=>[],foot())))
+    footnote(numbering:_=>[],foot())
   }
   slots.body
   if not blind and s("acknowledgements")!=[]{middle([致谢],font:hei,fs:14pt,weight:"bold");s("acknowledgements")}

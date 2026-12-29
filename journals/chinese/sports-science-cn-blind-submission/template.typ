@@ -44,12 +44,7 @@
   set table(inset:(x:4pt,y:3pt),stroke:none)
   show table:set text(size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  show table:t=>{
-    let header=t.children.first(default:none)
-    if header!=none and header.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      block(breakable:true,table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.85pt),..header.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.85pt)))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.85pt,bottom:.45pt)})
   let units=authors.map(a=>au(a,"affiliation")).flatten().dedup()
   let affiliation-numbers(a)=if units.len() < 2{""}else{au(a,"affiliation").dedup().map(u=>str(units.position(x=>x==u)+1)).join(",")}
   let people(english:false)={

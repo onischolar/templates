@@ -108,7 +108,7 @@
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:if descriptions.len()>0{descriptions.join("; ")}else{f.at("alt",default:none)}))<submission-art>])
         if not source-only{
           if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — the table follows References.\]]))}
-          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — select Separate artwork to export the original image.]))}
+          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here.]))}
         }
       }else if not source-only{f}
     }
@@ -161,7 +161,7 @@
     set footnote.entry(separator:none)
     show footnote.entry:e=>context{if not query(<submission-source-footnote>).any(m=>m.value==e.note.location()){e}}
     if mode!="legends"{title(t:if mode=="tables"{[Separate tables]}else{[Separate artwork]})}
-    capture(main-text(),source-only:true,tables:mode=="tables",images:mode!="tables")
+    capture({s("abstract");main-text()},source-only:true,tables:mode=="tables",images:mode!="tables")
     if mode=="tables"{deferred(table)}else{deferred(image,artwork:mode=="figures");section("Figure legends","figure-legends")}
   }
   else if mode=="supplement"{
@@ -173,7 +173,7 @@
   else{
     title()
     if named{identity();section("Group authorship","group-authorship")}
-    section("Abstract","abstract")
+    if mode=="review-copy"{section("Abstract","abstract")}else{capture(section("Abstract","abstract"),tables:mode=="manuscript-end-tables")}
     keywords()
     if mode=="review-copy"{main-text()}
     else{capture(main-text(),tables:mode=="manuscript-end-tables")}
@@ -189,9 +189,9 @@
       section("Highlights","highlights")
       if present("graphical-abstract"){heading(numbering:none)[Graphical abstract];set figure(numbering:none);s("graphical-abstract")}
     }else{
-      if present("highlights"){notice("Highlights are submitted separately — choose Highlights.","研究亮点另交，请选择研究亮点导出。","研究亮點另交，請選擇研究亮點匯出。")}
-      if present("graphical-abstract"){notice("The graphical abstract is submitted separately — choose Graphical abstract.","图形摘要另交，请选择图形摘要导出。","圖形摘要另交，請選擇圖形摘要匯出。")}
-      if present("supplement"){notice("Supplementary material is submitted separately — choose Separate supporting information.","补充材料另交，请选择独立补充材料导出。","補充資料另交，請選擇獨立補充資料匯出。")}
+      if present("highlights"){notice("Highlights are submitted separately","研究亮点另交。","研究亮點另交。")}
+      if present("graphical-abstract"){notice("The graphical abstract is submitted separately","图形摘要另交。","圖形摘要另交。")}
+      if present("supplement"){notice("Supplementary material is submitted separately","补充材料另交。","補充資料另交。")}
     }
   }
 }

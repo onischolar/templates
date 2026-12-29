@@ -86,7 +86,7 @@
     if f.kind==image and mode in ("main","revision"){
       notice([Figure #shownum(f): submit the source artwork as a separate image file. Its caption follows the references.])
     }else if f.kind==table and mode=="revision"{
-      notice([Table #shownum(f): submit the editable table separately. Select the separate Tables output.])
+      notice([Table #shownum(f): submit the editable table separately.])
     }
   }
   let record-table(t) = context {
@@ -175,30 +175,30 @@
     if mode=="supplement"{supplement();refs();return}
   if mode=="tables"{
     counter(figure.where(kind:table)).update(calc.max(0,g("tables_start_number",d:1) - 1))
-    source({s("body");s("tables");s("figures");appendix()},table)
+    source({s("abstract");for k in ("abstract-background","abstract-methods","abstract-key-results","abstract-conclusions"){s(k)};s("body");s("tables");s("figures");appendix()},table)
     deferred(table);return
   }
   if mode=="figures"{
     counter(figure.where(kind:image)).update(calc.max(0,g("figures_start_number",d:1) - 1))
-    source({s("body");s("tables");s("figures");appendix()},image)
+    source({s("abstract");for k in ("abstract-background","abstract-methods","abstract-key-results","abstract-conclusions"){s(k)};s("body");s("tables");s("figures");appendix()},image)
     deferred(image);return
   }
   title()
   if named{title-details()}
-  let abstract-parts=(("abstract-background",[Introduction]), ("abstract-methods",[Methods]), ("abstract-key-results",[Results]), ("abstract-conclusions",[Conclusion]))
-  if has(s("abstract")) or abstract-parts.any(p=>has(s(p.first()))){
-    heading(numbering:none)[Abstract]
-    s("abstract")
-    for (k,h) in abstract-parts{
-      if has(s(k)){parbreak();[#strong(h): #s(k)]}
-    }
-  }
-  let keywords=meta.keywords_list
-  if keywords.len()>0{block(width:100%,above:4pt,below:8pt,[*Keywords:* #keywords.join(", ")])}
   {
     show figure.where(kind:image):record
     show figure.where(kind:table):record
     show table:record-table
+    let abstract-parts=(("abstract-background",[Introduction]), ("abstract-methods",[Methods]), ("abstract-key-results",[Results]), ("abstract-conclusions",[Conclusion]))
+    if has(s("abstract")) or abstract-parts.any(p=>has(s(p.first()))){
+      heading(numbering:none)[Abstract]
+      s("abstract")
+      for (k,h) in abstract-parts{
+        if has(s(k)){parbreak();[#strong(h): #s(k)]}
+      }
+    }
+    let keywords=meta.keywords_list
+    if keywords.len()>0{block(width:100%,above:4pt,below:8pt,[*Keywords:* #keywords.join(", ")])}
     s("body")
   }
   if named{
@@ -211,7 +211,7 @@
   }
   section("ai-declaration",[Declaration of AI use])
   section("supporting-note",[Supporting information])
-  if mode in ("main","revision") and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode in ("main","revision") and has-si{notice([Supporting information: Supplied separately.])}
   refs()
   if mode=="revision"{
     if has(s("tables")){show figure.where(kind:table):record;show table:record-table;s("tables")}

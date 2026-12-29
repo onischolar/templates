@@ -24,14 +24,13 @@
   let revised=meta.at("revised_date",default:"")
   let highlight=rgb("#0000c0")
   set document(title:meta.title,author:aa.map(a=>a.name))
-  let mode=meta.at("document_mode",default:"review-copy")
+  let mode=meta.at("document_mode",default:"main")
   let main-size=if mode=="main"{12pt}else{10pt}
   let front-size=if mode=="main"{12pt}else{8pt}
   let bib-size=if mode=="main"{12pt}else{9pt}
   let supplementary=slots.at("supplementary-data",default:none)
   let has-supplement=supplementary not in (none,[],[ ],"")
   if mode=="supplement" {
-    set document(author:())
     set page(paper:"a4",margin:25mm,numbering:"1")
     set text(font:serif,size:11pt,lang:meta.lang_code)
     set par(leading:4pt,spacing:5pt,first-line-indent:0pt)
@@ -189,7 +188,7 @@
     }
     if h3!=none {finish(h3,para)}
   }
-  flow(slots.body)
+  if "body" in slots {flow(slots.body)}
   let sec(title,b,masked:false)={
     if not masked or named {
       heading(numbering:none,title)
@@ -201,12 +200,16 @@
   }
   let contributions=("author-contributions","author-contribution").filter(k=>k in slots).map(k=>slots.at(k)).dedup()
   if contributions.len()>0 {sec([Author contributions],contributions.join(parbreak()),masked:true)}
-  if "data-availability" in slots {sec([Data availability],slots.at("data-availability"))}
-  if "competing-interests" in slots {sec([Conflict of interest],slots.at("competing-interests"),masked:true)}
+  let data-key=if named {"data-availability"}else{"data-availability-blind"}
+  let code-key=if named {"code-availability"}else{"code-availability-blind"}
+  let conflict-key=if named {"competing-interests"}else{"competing-interests-blind"}
+  sec([Data availability],slots.at(data-key,default:none))
+  if code-key in slots {sec([Code availability],slots.at(code-key))}
+  if conflict-key in slots {sec([Conflict of interest],slots.at(conflict-key))}
   if "ai-declaration" in slots {sec([AI use disclosure],slots.at("ai-declaration"))}
   if has-supplement {
     if mode=="main" {
-      block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary material: Not included in this submission — export Document output → Supplementary material.]))
+      block(width:100%,above:6pt,below:6pt,text(style:"italic",[Supplementary material is supplied separately.]))
     } else {sec([Supplementary data],supplementary)}
   }
   if "appendix" in slots {
@@ -232,7 +235,7 @@
       }
     }
   }
-  if slots.bibliography!=none {
+  if slots.at("bibliography",default:none)!=none {
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:bib-size,leading:if mode=="main"{4pt}else{3.6pt},entry-spacing:if mode=="main"{4pt}else{3pt})
   }else if slots.at("bib_manual",default:none)!=none{

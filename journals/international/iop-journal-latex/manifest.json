@@ -23,16 +23,19 @@
         "zh": "导出文件",
         "en": "Document output"
       },
-      "description": "Main manuscript: readable 12 pt text, affiliations and references. Complete copy follows publisher sample. Export supplements separately.",
+      "description": {
+        "en": "Main manuscript: 12 pt body text. Complete proof uses the publisher layout and retains supplements. Supplement is a separate file.",
+        "zh": "投稿主稿正文为12磅供审稿阅读；完整排版核对稿采用出版社样式并保留补充材料；补充材料独立成稿。"
+      },
       "options": [
-        "review-copy",
         "main",
+        "review-copy",
         "supplement"
       ],
       "optionLabels": {
         "review-copy": {
-          "zh": "完整核对稿",
-          "en": "Complete review copy"
+          "en": "Complete typeset proof",
+          "zh": "完整排版核对稿"
         },
         "main": {
           "zh": "投稿主稿",
@@ -43,7 +46,7 @@
           "en": "Supplementary material"
         }
       },
-      "default": "review-copy",
+      "default": "main",
       "setup": true
     },
     "supplement_title": {
@@ -151,7 +154,11 @@
     "funding",
     "author-contributions",
     "data-availability",
+    "data-availability-blind",
+    "code-availability",
+    "code-availability-blind",
     "competing-interests",
+    "competing-interests-blind",
     "ai-declaration",
     "supplementary-data",
     "appendix",
@@ -162,6 +169,15 @@
     "privateFields": [
       "running_head",
       "crossmark_url"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-contribution",
+      "data-availability",
+      "code-availability",
+      "competing-interests"
     ]
   }
 }

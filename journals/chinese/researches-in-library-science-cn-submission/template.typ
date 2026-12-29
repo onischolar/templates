@@ -64,8 +64,8 @@
   show footnote:it=>{
    [#metadata(it.body)#nt]
    context {
-    let p=query(nt).map(n=>n.value).dedup().position(n=>n==it.body)
-    if p!=none{super([#if (slots.at("bibliography",default:none) not in (none,[],[ ])){[注]}#(p+1)])}
+    let p=query(selector(nt).before(here())).len()
+    if p>0{super([#if (slots.at("bibliography",default:none) not in (none,[],[ ])){[注]}#p])}
    }
   }
   slots.body
@@ -102,7 +102,7 @@
  {
   set par(leading:5pt,spacing:5pt,justify:false,first-line-indent:0pt)
   context {
-   let notes=query(nt).map(n=>n.value).dedup()
+   let notes=query(nt).map(n=>n.value)
    if notes.len()>0 or (slots.at("bibliography",default:none) not in (none,[],[ ])){
     section[注释]
     for (i,n) in notes.enumerate(){

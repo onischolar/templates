@@ -5,7 +5,7 @@
   let review-anonymous = meta.is_blind
   let slots = if review-anonymous {
     let result = slots
-    for (original, safe) in (("data-availability", "data-availability-blind"),) {
+    for (original, safe) in (("data-availability", "data-availability-blind"), ("code-availability", "code-availability-blind"), ("competing-interests", "competing-interests-blind")) {
       if original in result { let _ = result.remove(original) }
       if safe in result { result.insert(original, result.at(safe)) }
     }
@@ -45,7 +45,7 @@
   let prose(x) = {
     if part != "main" or not has(x) { x }
     else if x.func() == footnote {
-      text(style: "italic", [ (Footnotes are not accepted — move this note into the text. Use Document output → Complete draft to review its contents.)])
+      text(style: "italic", [ (Text footnotes are not accepted in the submission.)])
     } else if x.func() in (figure, table) {x}
     else if x.func() in (emph, strong, underline, strike) {x.func()(prose(x.body))}
     else if x.func() == quote {
@@ -74,8 +74,8 @@
     }
     prose(c)
   }
-  let notice(title, output) = block(width: 100%, above: 6pt, below: 6pt,
-    text(style: "italic", [#title: Not included in this submission — export Document output → #output.]))
+  let notice(title) = block(width: 100%, above: 6pt, below: 6pt,
+    text(style: "italic", [#title is supplied separately.]))
   let front() = {
     if has(meta.title) {block(width: 100%, below: 12pt, sticky: authors.len() > 0, text(font: latin-sans, size: 18pt, weight: "bold", meta.title))}
     if authors.len() > 0 {
@@ -125,21 +125,26 @@
       prose(s("body"))
       section("methods", [Methods])
       section("code-availability", [Code availability], level: 2)
-      section("data-availability", [Data availability])
+      if has(s("data-availability")) {section("data-availability", [Data availability])}
+      else {heading(numbering:none)[Data availability]}
       if named and (has(s("acknowledgements")) or has(s("funding"))) {
         heading(numbering: none)[Acknowledgments]
         prose(s("acknowledgements"))
         if has(s("acknowledgements")) and has(s("funding")) {parbreak()}
         prose(s("funding"))
       }
-      if named {section("author-contributions", [Author contributions])}
-      section("competing-interests", [Competing interests])
+      if named {
+        if has(s("author-contributions")) {section("author-contributions", [Author contributions])}
+        else {heading(numbering:none)[Author contributions]}
+      }
+      if has(s("competing-interests")) {section("competing-interests", [Competing interests])}
+      else {heading(numbering:none)[Competing interests]}
       refs()
       section("figure-legends", [Figure legends])
     }
     if part == "main" {
-      if has(s("appendix")) or has(s("supplementary-information")) {notice("Supplementary Information", "Supplementary Information")}
-      if named and has(s("cover-letter")) {notice("Cover letter", "Cover letter")}
+      if has(s("appendix")) or has(s("supplementary-information")) {notice("Supplementary Information")}
+      if named and has(s("cover-letter")) {notice("Cover letter")}
     }
   }
   if part == "supplement" or (part == "preview" and (has(s("appendix")) or has(s("supplementary-information")))) {

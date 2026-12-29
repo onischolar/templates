@@ -101,7 +101,7 @@
   }
   let images-file()={
     set footnote.entry(separator:none)
-    source-art(("introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
+    source-art(("abstract","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","native-language-abstract","introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
     context {for (i,x) in query(<visible-art>).filter(m=>m.value.kind==image).enumerate(){if i>0{pagebreak(weak:true)};align(center,x.value.body)}}
   }
   if mode == "supplement" {
@@ -119,7 +119,7 @@
     images-file()
   } else if mode == "tables-file" {
     set footnote.entry(separator:none)
-    source-art(("introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
+    source-art(("abstract","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","native-language-abstract","introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
     context {
       for (i,x) in query(<visible-art>).map(m=>m.value).filter(x=>x.kind==table).enumerate(){
         if i>0{pagebreak(weak:true)}
@@ -131,7 +131,7 @@
     }
   } else if mode == "legends-file" {
     set footnote.entry(separator:none)
-    source-art(("introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
+    source-art(("abstract","abstract-objective","abstract-methods","abstract-results","abstract-conclusion","native-language-abstract","introduction","methods","results","body","discussion","conclusion","tables","figures").map(k=>slots.at(k,default:[])).filter(x=>x!=none).join())
     context {
       for x in query(<visible-art>).map(m=>m.value).filter(m=>m.kind==image) {
         x.captions

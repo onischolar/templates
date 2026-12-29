@@ -78,12 +78,7 @@
   set table(stroke:none,inset:(x:4pt,y:3.5pt))
   show table:set text(size:10pt)
   show table:set par(first-line-indent:0pt,leading:4pt)
-  show table:t=>{
-    let head=t.children.at(0,default:none)
-    if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:1pt),..head.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.5pt)})
   align(center,plain(text(font:zh-sans,size:17pt,weight:"bold",meta.title)))
   if get("subtitle")!="" {align(center,plain(text(font:zh-sans,size:13pt,weight:"bold",get("subtitle"))))}
   people()

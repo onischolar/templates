@@ -94,12 +94,7 @@
  set table(stroke:none,align:center,inset:(x:3pt,y:2.75pt))
  show table.cell:set text(font:song,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
- show table:t=>{
-  let h=t.children.at(0,default:none)
-  if h!=none and h.func()==table.header and not t.children.any(x=>x.func() in (table.hline,table.vline)){
-   table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.8pt),..h.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.8pt))
-  }else{t}
- }
+ set table(stroke: (_,y)=>if y==0{(top:.8pt,bottom:.45pt)})
  let abstract(enmode:false)={
   let v=if enmode{s("abstract-en")}else{s("abstract")}
   if p(v){v}else{

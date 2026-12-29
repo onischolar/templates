@@ -72,7 +72,7 @@
           parts.title
         } else { [ (image supplied separately)] }
       }))
-      block(width:100%,above:6pt,below:6pt,text(style:"italic",if it.kind==table{locale-notice("Table grid: Submit the editable table separately. Select Separate tables under Export file to review.", "表格需另交。请从独立表格导出核对。", "表格須另行提交。請從獨立表格匯出核對。")}else{locale-notice("Upload original images separately. Select “Figures proof (source uploads separately)” under Export file to review the figures.","原图需另行上传。请在“导出文件”中选择“图件核对稿（原图另传）”核对图件。","原始圖檔須另行上傳。請在「匯出檔案」中選擇「圖件核對稿（原圖另傳）」核對圖件。")}))
+      block(width:100%,above:6pt,below:6pt,text(style:"italic",if it.kind==table{locale-notice("Table grid: Submit the editable table separately.", "表格需另交。", "表格須另行提交。")}else{locale-notice("Upload original images separately.","原图需另行上传。","原始圖檔須另行上傳。")}))
       if it.kind==image and parts.body.func() == grid {
         show image: none
         show figure.where(kind: "oni-subfigure"): set figure(alt: "Legend for a separately supplied panel; the source image is omitted.")
@@ -232,8 +232,8 @@
       parbreak()
   }
     if not is-main { print-context(); part("highlights","Highlights") } else {
-      if ("systematic-review","interpretation","future-directions").any(k=>has(k)) {block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Research in context: Submit this separately. Select “Research in context” under Export file to create it.","研究背景说明需另交。请在“导出文件”中选择“研究背景说明”生成文件。","研究背景說明須另行提交。請在「匯出檔案」中選擇「研究背景說明」產生檔案。")))}
-      if has("highlights") {block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Highlights: Submit this separately. Select “Highlights” under Export file to create it.","研究亮点需另交。请在“导出文件”中选择“独立亮点”生成文件。","研究亮點須另行提交。請在「匯出檔案」中選擇「獨立亮點」產生檔案。")))}
+      if ("systematic-review","interpretation","future-directions").any(k=>has(k)) {block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Research in context: Submit this separately.","研究背景说明需另交。","研究背景說明須另行提交。")))}
+      if has("highlights") {block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Highlights: Submit this separately.","研究亮点需另交。","研究亮點須另行提交。")))}
     }
     part("abbreviations", "Abbreviations")
     if has-abstract and has-main { pagebreak(weak: true) }
@@ -254,6 +254,6 @@
     part("tables", if is-main { "Captions for separate tables" } else { "Tables" }, fresh: not is-main)
     part("figure-legends", "Figure legends", fresh: true)
     part("figures", if is-main { "Figure legends for separately uploaded files" } else { "Figures" }, fresh: true)
-    if not is-main { print-supplement() } else if has("appendix") {block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Appendix: Submit this separately. Select “Separate supplementary material” under Export file to create it.","附录需另交。请在“导出文件”中选择“独立补充材料”生成文件。","附錄須另行提交。請在「匯出檔案」中選擇「獨立補充材料」產生檔案。")))}
+    if not is-main { print-supplement() } else if has("appendix") {block(width:100%,above:6pt,below:6pt,text(style:"italic",locale-notice("Appendix: Submit this separately.","附录需另交。","附錄須另行提交。")))}
   }
 }

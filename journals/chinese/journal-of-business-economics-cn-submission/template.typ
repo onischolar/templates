@@ -36,18 +36,19 @@
   show raw:set text(font:mono-stack,size:.9em)
   show raw.where(block:true):oni-raw-block
   show link:set text(fill:black)
-  let notes()={
-    if not blind{
-      if (g("funding"),g("author_bio")).any(ok){line(length:26%,stroke:.5pt)}
-      if ok(g("funding")){row([#super("①") #strong[基金项目：]#g("funding")],fs:9pt,p:15.6pt)}
-      if ok(g("author_bio")){row([#if not ok(g("funding")){super("①")}#strong[作者简介：]#g("author_bio")],fs:9pt,p:15.6pt)}
-    }
-  }
+  set footnote(numbering:page-footnotes("①"))
+  set footnote.entry(separator:line(length:26%,stroke:.5pt))
+  show footnote.entry:set text(font:zh-serif,size:9pt)
+  show footnote.entry:set par(first-line-indent:(amount:18pt,all:true),leading:6.6pt,spacing:6.6pt)
+  let title-note()=footnote({
+    if ok(g("funding")){[#strong[基金项目：]#g("funding")]}
+    if ok(g("funding")) and ok(g("author_bio")){linebreak()}
+    if ok(g("author_bio")){[#strong[作者简介：]#g("author_bio")]}
+  })
   row([专投],fs:10.5pt,p:15.6pt)
-  row([#meta.title#if not blind and (g("funding"),g("author_bio")).any(ok){super("①")}],fs:18pt,p:23.4pt,font:zh-strong,weight:"bold",at:center,above:12pt,below:12pt)
+  row([#meta.title#if not blind and (g("funding"),g("author_bio")).any(ok){title-note()}],fs:18pt,p:23.4pt,font:zh-strong,weight:"bold",at:center,above:12pt,below:12pt)
   row(names(),fs:10.5pt,p:15.6pt,at:center)
   row(addresses(),fs:10.5pt,p:15.6pt,at:center,below:10pt)
-  if ok(notes()){place(bottom,float:true,clearance:10pt,notes())}
   if ok(sl("abstract")){row([#strong[摘 要：]#sl("abstract")],fs:10.5pt,p:pitch)}
   if meta.keywords_list.len()>0{row([#strong[关键词：]#meta.keywords_list.join("；")],fs:10.5pt,p:pitch)}
   row(g("title_en"),fs:14pt,p:23.4pt,font:latin-serif,weight:"bold",at:center,above:16pt,below:12pt)
@@ -72,20 +73,6 @@
   show heading:set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt,justify:false)
   show heading:set block(sticky:true,above:10pt,below:5.1pt)
   set math.equation(numbering:"(1)",number-align:right)
-  let foot=counter(footnote)
-  let circ(n)=if n<=20{numbering("①",n)}else{str(n)}
-  let mark(n,p)=context{
-    let first=query(footnote).find(x=>x.location().page()==p)
-    let idx=if first==none{n}else{calc.max(1,n - foot.at(first.location()).first()+1)}
-    circ(idx+if p==1 and not blind and (g("funding"),g("author_bio")).any(ok){1}else{0})
-  }
-  set footnote(numbering:n=>context mark(n,here().page()))
-  show footnote.entry:e=>context{
-    let loc=e.note.location()
-    set text(font:zh-serif,size:9pt)
-    set par(first-line-indent:(amount:18pt,all:true),leading:6.6pt,spacing:6.6pt)
-    block(width:100%,[#link(loc,mark(foot.at(loc).first(),loc.page()))#h(.7em)#e.note.body])
-  }
   show figure.where(kind:image):set figure(supplement:[图],gap:4pt)
   show figure.where(kind:table):set figure(supplement:[表],gap:4pt)
   show figure.where(kind:table):set figure.caption(position:top)
@@ -97,14 +84,8 @@
   set table(stroke:none,align:center+top,inset:(x:3pt,y:3pt))
   show table.cell:set text(font:zh-kai,size:9pt)
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not h.children.any(x=>x.func()==table.hline or x.func()==table.vline) and not t.children.any(x=>x.func()==table.hline or x.func()==table.vline){
-      table(columns:t.columns,align:t.at("align",default:center+top),inset:t.at("inset",default:(x:3pt,y:3pt)),stroke:none,
-        table.header(table.hline(stroke:.75pt),..h.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:.75pt))
-    }else{t}
-  }
+  set table(stroke:(_,y)=>if y==0{(top:.75pt,bottom:.5pt)})
+  show table:it=>block(breakable:true,stroke:(bottom:.75pt),it)
   show figure.where(kind:table):f=>{
     let bits=f.body.fields().at("children",default:(f.body,))
     let t=bits.first()

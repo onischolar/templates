@@ -63,12 +63,7 @@
   set table(stroke:none,inset:(x:4pt,y:3pt))
   show table:set text(size:8.2pt)
   show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline or x.func()==table.vline) {
-      table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.7pt),..h.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.7pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.7pt,bottom:.45pt)})
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure(supplement:[图])

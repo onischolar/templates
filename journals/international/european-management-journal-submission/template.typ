@@ -92,7 +92,7 @@
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:f.at("alt",default:none)))<submission-art>])
         if not source-only{
           if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here\]]))}
-          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — select Separate artwork to export the original image.]))}
+          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here.]))}
         }
       }else if not source-only{f}
     }
@@ -163,7 +163,7 @@
     set footnote.entry(separator:none)
     show footnote.entry:e=>context{if not query(<submission-source-footnote>).any(m=>m.value==e.note.location()){e}}
     title(t:[Separate artwork])
-    capture({s("body");s("figures");s("tables");appendix()},source-only:true)
+    capture({s("abstract");s("body");s("figures");s("tables");appendix()},source-only:true)
     deferred(image,artwork:true)
   }
   else if mode=="supplement"{
@@ -179,7 +179,7 @@
     title()
     if named{identity()}
     if has(g("word_count")){block([*Word count:* #g("word_count")])}
-    section("Abstract","abstract")
+    if mode=="manuscript"{capture(section("Abstract","abstract"))}else{section("Abstract","abstract")}
     if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join("; ")])}
     if mode=="manuscript"{capture({s("body");s("tables");s("figures");appendix()})}
     else{s("body");s("tables");s("figures");appendix()}
@@ -204,10 +204,10 @@
       section("Highlights","highlights")
       section("Graphical abstract","graphical-abstract")
     }else{
-      if named and present("vitae"){notice("Author biographies are submitted separately. Select Author biographies to export them.","作者简介另交，请选择独立作者简介导出。","作者簡介另交，請選擇獨立作者簡介匯出。")}
-      separate("supplement","Select Separate supplementary material to export the supplemental file.","补充材料需单独提交，请选择独立补充材料导出。","補充資料須另交，請選擇獨立補充資料匯出。")
-      separate("highlights","Select Highlights to export the separate highlights file.","研究亮点需另交，请选择研究亮点导出。","研究亮點須另交，請選擇研究亮點匯出。")
-      separate("graphical-abstract","Select Graphical abstract to export the separate graphical abstract.","图形摘要需另交，请选择图形摘要导出。","圖形摘要須另交，請選擇圖形摘要匯出。")
+      if named and present("vitae"){notice("Author biographies are submitted separately.","作者简介另交。","作者簡介另交。")}
+      separate("supplement","Supplementary material is supplied separately.","补充材料需单独提交。","補充資料須另交。")
+      separate("highlights","Highlights are supplied separately.","研究亮点需另交。","研究亮點須另交。")
+      separate("graphical-abstract","The graphical abstract is supplied separately.","图形摘要需另交。","圖形摘要須另交。")
     }
   }
 }

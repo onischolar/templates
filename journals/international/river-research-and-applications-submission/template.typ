@@ -176,19 +176,19 @@
     if mode=="supplement"{supplement();refs();return}
   if mode=="figures"{
     counter(figure.where(kind:image)).update(calc.max(0,g("figures_start_number",d:1) - 1))
-    source({s("body");s("tables");s("figures")},image)
+    source({s("abstract");s("body");s("tables");s("figures")},image)
     deferred(image);return
   }
   if mode=="appendix"{appendix();refs();return}
   title()
   if named{title-details()}
-  section("abstract",[Abstract])
-  let keywords=meta.keywords_list
-  if keywords.len()>0{block(width:100%,above:4pt,below:8pt,[*Keywords:* #keywords.join(", ")])}
   {
     show figure.where(kind:image):record
     show figure.where(kind:table):record
     show table:record-table
+    section("abstract",[Abstract])
+    let keywords=meta.keywords_list
+    if keywords.len()>0{block(width:100%,above:4pt,below:8pt,[*Keywords:* #keywords.join(", ")])}
     s("body")
   }
   if named{
@@ -200,9 +200,9 @@
     section("ethics-statement",[Ethics statement])
   }
   section("ai-declaration",[Declaration of AI use])
-  if mode=="main" and has(s("appendix")){notice([Appendix: Export separately using Document output → Separate appendix.])}
+  if mode=="main" and has(s("appendix")){notice([Appendix: Supplied separately.])}
   section("supporting-note",[Supporting information])
-  if mode=="main" and has-si{notice([Supporting information: Export separately using Document output → Supporting material.])}
+  if mode=="main" and has-si{notice([Supporting information: Supplied separately.])}
   refs()
   deferred(table)
   section("tables",[Tables])

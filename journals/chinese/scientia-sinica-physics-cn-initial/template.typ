@@ -120,13 +120,7 @@
   set table(stroke:none,inset:(x:5pt,y:4pt))
   show table:set text(size:9pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
-  show table:t=>{
-    let tr=t.children.first(default:none)
-    if tr!=none and tr.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:1pt),..tr.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:1pt,bottom:.5pt)})
   textline([#strong[论文]#if get("topic")!=""{h(2em);get("topic")}],s:11pt,font:sans)
   v(31pt)
   textline(meta.title,s:22pt,font:sans,gap:8pt,weight:"bold")

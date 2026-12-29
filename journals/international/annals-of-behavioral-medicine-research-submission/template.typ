@@ -194,11 +194,11 @@
       if mode=="complete"{pagebreak(weak:true);supplement()}
       else{
         if has(s("appendix")){pagebreak(weak:true);supplement(include-extra:false)}
-        if has(s("supplementary")) or has(s("supplementary-references")){[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}
+        if has(s("supplementary")) or has(s("supplementary-references")){[Supplementary material is submitted separately.]}
       }
     }
-    if has(s("lay-summary")){if mode=="complete"{field([Lay Summary],s("lay-summary"))}else{[Lay summary is a revision file. Select Export mode → Lay summary.]}}
-    if has(s("graphical-abstract")){if mode=="complete"{{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}else{[Graphical abstract is submitted separately. Select Export mode → Graphical abstract.]}}
+    if has(s("lay-summary")){if mode=="complete"{field([Lay Summary],s("lay-summary"))}else{[Lay summary is a revision file.]}}
+    if has(s("graphical-abstract")){if mode=="complete"{{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}else{[Graphical abstract is submitted separately.]}}
     if mode=="complete" and named {field([Adherence to ethical standards],s("coi-ethical-adherence"));field([Cover letter],s("cover-letter"))}
   }
 }

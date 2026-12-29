@@ -1,0 +1,294 @@
+{
+  "id": "drug-resistance-updates-research-article-submission",
+  "name": {
+    "zh": "《耐药研究进展》研究论文投稿稿",
+    "en": "Drug Resistance Updates Research Article Submission"
+  },
+  "description": {
+    "zh": "适用于 Drug Resistance Updates 基础研究、临床研究及流行病学研究论文。",
+    "en": "For basic, clinical and epidemiologic research articles in Drug Resistance Updates."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-GB",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "Drug Resistance Updates Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/drug-resistance-updates/publish/guide-for-authors"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿图表置于文末，独立图件及研究亮点、补充材料可分别导出。",
+        "en": "Main file places tables and figure legends after references. Separate figures, highlights and supplements have their own export."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "title",
+        "figures",
+        "tables",
+        "legends",
+        "highlights",
+        "supplement",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通讯作者的完整邮政地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话。",
+        "en": "Corresponding author telephone."
+      },
+      "default": ""
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现址",
+        "en": "Present address"
+      },
+      "description": {
+        "zh": "作者全名 | 现址，每人用分号隔开。",
+        "en": "Author full name | current address; separate authors with semicolons."
+      },
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": {
+        "zh": "正文最多10000词（不含参考文献和摘要）。",
+        "en": "Up to 10,000 words, excluding references and abstract."
+      },
+      "default": ""
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": {
+        "zh": "临床试验注册编号。",
+        "en": "Clinical trial registration identifier."
+      },
+      "default": ""
+    },
+    "group_author": {
+      "type": "string",
+      "label": {
+        "zh": "研究协作组",
+        "en": "Collaborating group"
+      },
+      "description": {
+        "zh": "研究协作组名称。",
+        "en": "Study group or consortium name."
+      },
+      "default": ""
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": {
+        "zh": "无专项资助时选择无；如有请填写资助声明。",
+        "en": "Select none only if no specific funding was received; otherwise fill the funding statement."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无专项资助",
+          "en": "No specific funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "确认没有利益冲突时选择无；如有请填写声明。",
+        "en": "Select none only when no competing interests exist; otherwise fill the declaration."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No competing interests"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "研究类型",
+        "en": "Research type"
+      },
+      "description": {
+        "zh": "基础研究、临床研究或流行病学。",
+        "en": "Basic research, clinical research or epidemiology."
+      },
+      "options": [
+        "basic",
+        "clinical",
+        "epidemiology"
+      ],
+      "optionLabels": {
+        "basic": {
+          "zh": "基础研究",
+          "en": "Basic Research"
+        },
+        "clinical": {
+          "zh": "临床研究",
+          "en": "Clinical Research"
+        },
+        "epidemiology": {
+          "zh": "流行病学",
+          "en": "Epidemiology"
+        }
+      },
+      "default": "basic"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objectives",
+    "abstract-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "highlights",
+    "introduction",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "body",
+    "results",
+    "discussion",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "credit",
+    "patient-consent",
+    "patient-consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "supplement",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "present_address",
+      "correspondence_phone",
+      "correspondence_address",
+      "group_author"
+    ],
+    "privateSlots": [
+      "cover-letter",
+      "acknowledgements",
+      "author-contributions",
+      "credit",
+      "ethics",
+      "funding",
+      "competing-interests",
+      "patient-consent",
+      "data-availability"
+    ]
+  }
+}

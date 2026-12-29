@@ -153,13 +153,7 @@
   set table(stroke:none,inset:(x:2pt,y:3pt),align:center+horizon)
   show table:set text(font:face,size:8pt)
   show table:set par(first-line-indent:0pt,leading:2pt)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.9pt),..h.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:.9pt))
-    }else{t}
-  }
+  set table(stroke: (_,y)=>if y==0{(top:.9pt,bottom:.5pt)})
   show raw:set text(font:mono-stack,size:8pt)
   let kinds=(theorem:"定理",lemma:"引理",definition:"定义",proof:"证明",example:"例",proposition:"命题",algorithm:"算法",remark:"注")
   show figure:f=>{

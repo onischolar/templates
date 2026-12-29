@@ -45,7 +45,7 @@
       if titled and not nodes.any(h => h.func() == heading and (h.fields().at("level", default: auto) == 1 or (h.fields().at("level", default: auto) == auto and h.fields().at("depth", default: 1) == 1))) {
         heading(numbering: none, title)
       }
-      content
+      if k == "appendix" {oni-run-in-headings(content,levels:(3,))} else {content}
       parbreak()
     }
   }
@@ -59,11 +59,11 @@
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: bottom + right)
   set text(font: latin-serif, size: 12pt, lang: "en", top-edge: 1em, bottom-edge: 0pt, hyphenate: false)
-  set par(first-line-indent: 0.5in, leading: 15.6pt, spacing: 18.6pt, justify: false)
+  set par(first-line-indent: (amount: 0.5in, all: true), leading: 15.6pt, spacing: 18.6pt, justify: false)
   set heading(numbering: none)
   show heading: set text(size: 12pt, weight: "bold")
   show heading: set block(above: 24.6pt, below: 15.6pt, sticky: true)
-  show heading: set par(first-line-indent: 0pt)
+  show heading.where(level:1).or(heading.where(level:2).or(heading.where(level:4).or(heading.where(level:5).or(heading.where(level:6).or(heading.where(level:7).or(heading.where(level:8).or(heading.where(level:9)))))))): set par(first-line-indent: 0pt)
   show heading.where(level: 2): set text(size: 12pt, weight: "bold")
   show heading.where(level: 3): set text(size: 12pt, style: "italic")
   show heading.where(level: 4): set text(size: 11pt, weight: "regular", style: "italic")
@@ -220,7 +220,7 @@
       part("figures", "Figures")
       if mode == "review-copy" {part("supporting-information", "Supporting Information")} else if mode == "manuscript" {
         if slots.at("supporting-information", default: none) not in (none, [], [ ], "") {
-      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting Information: Submit this separately. Select “Separate supporting material” under Export file to create it.", "支持材料需另交。请在“导出文件”中选择“独立补材”生成文件。", "支援材料須另行提交。請在「匯出檔案」中選擇「獨立補材」產生檔案。")))
+      block(width: 100%, above: 6pt, below: 6pt, text(style: "italic", export-notice("Supporting Information: Submit this separately.", "支持材料需另交。", "支援材料須另行提交。")))
     }
       }
     }

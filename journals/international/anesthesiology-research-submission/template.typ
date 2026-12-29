@@ -83,7 +83,7 @@
       })
       if parts.translated != none { parts.translated }
       if parts.note != none { parts.note }
-      if it.kind==table { oni-export-notice("The editable table is supplied separately. Select Separate tables to review it.", "可编辑表格需另交，请从独立表格导出核对。", "可編輯表格須另行提交，請從獨立表格匯出核對。") } else { oni-export-notice("Source artwork is not included in the main manuscript. Select “Complete review copy (includes figures)” under Export file to view it. Upload the original image separately.", "正文不包含原始图片。请在“导出文件”中选择“完整核对稿（含图）”查看，并另行上传原图。", "正文不包含原始圖片。請在「匯出檔案」中選擇「完整核對稿（含圖）」檢視，並另行上傳原圖。") }
+      if it.kind==table { oni-export-notice("The editable table is supplied separately.", "可编辑表格需另交。", "可編輯表格須另行提交。") } else { oni-export-notice("Source artwork is not included in the main manuscript. Upload the original image separately.", "正文不包含原始图片。原图须另行上传。", "正文不包含原始圖片。原圖須另行上傳。") }
       parts.footnotes
     }
   }
@@ -252,7 +252,7 @@
   part("tables",if is-main { "Captions for separate tables" } else { "Tables" })
   part("figures",if is-main { "Figure legends for separate images" } else { "Figures" })
   if not is-main { part("appendix","Supplementary material") } else if has("appendix") {
-      oni-export-notice("Appendix material: Submit this separately. Select “Supplementary materials (separate file)” under Export file to create it.", "附录需另交。请在“导出文件”中选择“补充材料（单独文件）”生成文件。", "附錄須另行提交。請在「匯出檔案」中選擇「補充材料（單獨檔案）」產生檔案。")
+      oni-export-notice("Appendix material: Submit this separately.", "附录需另交。", "附錄須另行提交。")
     }
   }
   }

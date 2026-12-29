@@ -217,8 +217,8 @@
       if has(s("graphical-abstract")) or has(s("graphical-abstract-text")){heading(numbering:none,[Graphical abstract]);graphic();s("graphical-abstract-text")}
       field([Postable Summary],s("postable-summary"))
     }
-    if mode!="complete" and (has(s("graphical-abstract")) or has(s("graphical-abstract-text"))){[Graphical abstract is submitted separately. Choose Export file → Graphical abstract preview.];parbreak()}
-    if mode!="complete" and has(s("postable-summary")){[Postable summary is entered in the submission system. Choose Export file → Postable summary.];parbreak()}
-    if mode!="complete" and has(s("supplementary")){[Supplementary material is submitted separately. Choose Export file → Supplementary material.]}
+    if mode!="complete" and (has(s("graphical-abstract")) or has(s("graphical-abstract-text"))){[Graphical abstract is submitted separately.];parbreak()}
+    if mode!="complete" and has(s("postable-summary")){[Postable summary is entered in the submission system.];parbreak()}
+    if mode!="complete" and has(s("supplementary")){[Supplementary material is submitted separately.]}
   }
 }

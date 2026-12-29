@@ -20,10 +20,10 @@
   par(q([#k#if p(k){h(.45em)}#value],9pt,font:font))
  })}
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(paper:"a4",margin:(x:90pt,y:72pt),header:counter(footnote).update(0),footer:none,numbering:none)
+ set page(paper:"a4",margin:(x:90pt,y:72pt),header:none,footer:none,numbering:none)
  set text(font:cf,size:z,top-edge:z,bottom-edge:0pt,lang:"zh")
  set par(first-line-indent:(amount:21pt,all:true),leading:g,spacing:g,justify:true)
- set footnote(numbering:"①")
+ set footnote(numbering:page-footnotes("①"))
  set footnote.entry(separator:line(length:30%,stroke:.4pt),clearance:7pt,gap:7.6pt,indent:0pt)
  show footnote.entry:set text(font:cf,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:7.6pt,spacing:7.6pt)

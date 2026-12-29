@@ -99,7 +99,9 @@
    if ok(s("acknowledgements")){s("acknowledgements")}
    if ok(p("funding")){B(p("funding"))}
  }
- if ok(s("declaration")){back([Declaration of Conflicting Interest]);s("declaration")}
+ back([Declaration of Conflicting Interest])
+ let statement=if named{s("declaration")}else{s("declaration-blind")}
+ if ok(statement){statement}
  let bib=slots.at("bib_entries",default:())
  if ok(s("bibliography")){
    back([References])

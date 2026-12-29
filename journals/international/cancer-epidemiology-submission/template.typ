@@ -224,7 +224,7 @@
     title-page()
     abstract-block()
     if complete { field([Highlights], s("highlights")) }
-    else if has(s("highlights")) { block(above: 8pt)[Use Export mode → Highlights to export the highlights separately.] }
+    else if has(s("highlights")) { block(above: 8pt)[Highlights are supplied separately.] }
     print-body()
     field([AI disclosure], s("ai-disclosure"))
     if named { declarations() }
@@ -244,8 +244,8 @@
     } else {
       if has(s("tables")) { s("tables"); parbreak() }
       if has(s("figure-legends")) { field([Figure legends], s("figure-legends")) }
-      if has(s("figures")) { block(above: 8pt)[Figures are submitted separately. Select Export mode → Artwork.] }
-      if extra or has(s("supplementary-references")) { block(above: 8pt)[Additional material is submitted separately. Select Export mode → Supplementary material.] }
+      if has(s("figures")) { block(above: 8pt)[Figures are submitted separately.] }
+      if extra or has(s("supplementary-references")) { block(above: 8pt)[Additional material is submitted separately.] }
     }
   }
 }

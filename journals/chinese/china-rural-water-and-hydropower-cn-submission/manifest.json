@@ -10,10 +10,10 @@
   },
   "category": "journal",
   "lang": "zh-CN",
-  "citationStyle": "gb-t-7714-2015-numeric",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/chinese/china-rural-water-and-hydropower-cn-submission/china-rural-water-and-hydropower.csl",
   "reference": {
-    "label": "《中国农村水利水电》现行投稿指南",
-    "url": "https://irrigate.whu.edu.cn/CN/column/column11.shtml"
+    "label": "《中国农村水利水电》稿件要求（2026）",
+    "url": "https://irrigate.whu.edu.cn/CN/column/column3.shtml"
   },
   "params": {
     "first_bio": {
@@ -92,14 +92,14 @@
         "zh": "文献英文题录",
         "en": "Translated references"
       },
-      "description": "中文期刊、学位论文、会议论文英译；每行一条引用键=英文题录，不另编号"
+      "description": "旧稿已填写的英译题录；每行引用键=英文题录。文献库已有英文译名的条目不重复填写。"
     },
     "captions_en": {
       "type": "string",
       "label": {
         "zh": "英文图表题"
       },
-      "description": "英文图表题：每行图1=英文图题或表1=英文表题，按图表号对应"
+      "description": "旧稿英文图表题，每行图1=英文图题或表1=英文表题；优先采用图表的英文题名。"
     },
     "received": {
       "type": "string",
@@ -115,6 +115,30 @@
         "en": "English title"
       },
       "description": "English translation of the manuscript title.",
+      "default": ""
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": {
+        "zh": "例如 S27；TV93",
+        "en": "For example, S27; TV93."
+      },
+      "default": ""
+    },
+    "document_mark": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": {
+        "zh": "例如 A（学术论文）",
+        "en": "For example, A (research article)."
+      },
       "default": ""
     }
   },

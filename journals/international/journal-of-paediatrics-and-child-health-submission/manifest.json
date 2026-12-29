@@ -24,8 +24,8 @@
         "en": "Export mode"
       },
       "description": {
-        "zh": "主稿按须知输出；题名页、补充材料和图件分别导出；完整稿用于本地核对。",
-        "en": "Export the manuscript, title page, supplementary material, artwork or a complete review copy."
+        "zh": "初稿可含图表；返修稿自动安排图表与图注。独立表格、图件和补充材料另行导出。",
+        "en": "Initial manuscripts may include artwork. Revision arranges figures and tables. Separate artwork and supplementary files are available."
       },
       "default": "manuscript",
       "setup": true,
@@ -35,7 +35,9 @@
         "complete",
         "title-page",
         "supplement",
-        "artwork"
+        "artwork",
+        "tables",
+        "figures"
       ],
       "optionLabels": {
         "manuscript": {
@@ -61,6 +63,14 @@
         "revision": {
           "zh": "返修稿",
           "en": "Revised manuscript"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
         }
       }
     },
@@ -119,7 +129,9 @@
     "conclusions",
     "body",
     "ethics",
+    "ethics-blind",
     "consent",
+    "consent-blind",
     "consent-for-publication",
     "ai-disclosure",
     "acknowledgements",
@@ -147,7 +159,9 @@
       "credit",
       "correspondence",
       "cover-letter",
-      "author-bio"
+      "author-bio",
+      "ethics",
+      "consent"
     ]
   },
   "requires": "0.18.4"

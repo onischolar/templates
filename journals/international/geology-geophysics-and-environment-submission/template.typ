@@ -71,11 +71,11 @@
       let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
       pdf.artifact([#metadata((kind:f.kind,num:[#f.supplement #n],body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<gge-art>])
       if not source-only{
-        block(width:100%,if f.kind==table{[\[#f.supplement #n is included in the separate Tables export.\]]}else{[\[Place #f.supplement #n near here — see separate Figures export\]]})
+        block(width:100%,if f.kind==table{[\[#f.supplement #n is supplied separately.\]]}else{[\[#f.supplement #n is supplied separately.\]]})
       }
     }
     show table:t=>{
-      pdf.artifact([#metadata((kind:table,num:none,body:t,title:none,translated:none,note:none,footnotes:none))<gge-art>#if not source-only{block(width:100%,[\[Place the following table near here — see the separate Tables export\]])}])
+      pdf.artifact([#metadata((kind:table,num:none,body:t,title:none,translated:none,note:none,footnotes:none))<gge-art>#if not source-only{block(width:100%,[\[The following table is supplied separately.\]])}])
     }
     if source-only{
       show figure.where(kind:"algorithm").or(figure.where(kind:"theorem"),figure.where(kind:"lemma"),figure.where(kind:"proposition"),figure.where(kind:"corollary"),figure.where(kind:"definition"),figure.where(kind:"example"),figure.where(kind:"remark"),figure.where(kind:"proof")):none

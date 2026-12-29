@@ -71,10 +71,25 @@
 
   set text(font:latin-serif,size:9pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:9pt,all:false),leading:2pt,spacing:3pt,justify:true)
+  let runs(x) = {
+    let prepared = oni-run-in-headings(x,levels:(3,))
+    let parts = prepared.at("children",default:(prepared,))
+    let i = 0
+    while i < parts.len() {
+      let p = parts.at(i)
+      if p.func()==heading and p.at("depth",default:1)==3 {
+        let end = i+1
+        while end < parts.len() and parts.at(end).func() not in (parbreak,heading) {end+=1}
+        v(12pt)
+        {set par(first-line-indent:0pt);parts.slice(i,end).join()}
+        i=end
+      }else{p;i+=1}
+    }
+  }
   set heading(numbering:"1.1")
   show heading:set text(weight:"bold",size:9pt)
   show heading:set block(above:10pt,below:4pt,sticky:true)
-  show heading:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
+  show heading.where(level:1).or(heading.where(level:2).or(heading.where(level:4).or(heading.where(level:5).or(heading.where(level:6).or(heading.where(level:7).or(heading.where(level:8).or(heading.where(level:9)))))))):set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   set figure(gap:6pt)
   set figure.caption(separator:[. ])
   show figure.where(kind:image):set figure(supplement:[Figure])
@@ -96,7 +111,8 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   set math.equation(numbering:"(1)",number-align:right)
   show heading.where(level:2):set text(weight:"bold")
-  show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)):set text(weight:"regular",style:"italic")
+  show heading.where(level:3):h=>context { strong[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()))} #h.body. ] }
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):set text(weight:"regular",style:"italic")
 
   let front=block(width:100%,{
     set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
@@ -130,7 +146,7 @@
     if measure(front,width:497pt).height>480pt{set page(columns:1);front;set page(columns:2)}
     else{place(top,scope:"parent",float:true,clearance:9pt,front)}
   }
-  slots.body
+  runs(slots.body)
   if eurovis{
     let ack=if not meta.is_blind{s("acknowledgements")}else{[]}
     let ai=s("ai-use")
@@ -147,7 +163,7 @@
     counter(heading).update(0)
     set heading(numbering:"A.1")
     show heading.where(level:1):set heading(supplement:[Appendix])
-    s("appendix")
+    runs(s("appendix"))
   }
 
   bib(size:9pt,leading:2pt)

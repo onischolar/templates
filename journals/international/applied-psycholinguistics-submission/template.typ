@@ -217,11 +217,11 @@
     endnotes()
     displays()
     if has(s("replication-package")){
-      if mode=="review-copy"{section("Replication Package","replication-package")}else{block(above:leading,emph[Replication package statement is entered separately in ScholarOne. Select Replication package statement under Export file.])}
+      if mode=="review-copy"{section("Replication Package","replication-package")}else{block(above:leading,emph[Replication package statement is entered separately in ScholarOne.])}
     }
     if has(s("supplement")){
       if mode=="review-copy"{section("Supplementary material","supplement")}
-      else{block(above:leading,emph("Supplementary material is supplied separately. Select Supplementary material under Export file."))}
+      else{block(above:leading,emph("Supplementary material is supplied separately."))}
     }
   }
 }

@@ -87,15 +87,15 @@
         let n=if f.numbering==none{none}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
         pdf.artifact([#metadata((kind:f.kind,n:n,body:if p==none{f.body}else{p.body},title:if p==none{if f.caption==none{none}else{f.caption.body}}else{p.title},translated:if p==none{none}else{p.translated},note:if p==none{none}else{p.note},footnotes:if p==none{none}else{p.footnotes},supplement:f.supplement,alt:f.at("alt",default:none)))<submission-art>])
         if not source-only{
-          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — select Separate figures and tables to export it\]]))}
-          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — select Separate figures and tables to export the original image.]))}
+          if f.kind==table{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert Table #n here — supplied separately\]]))}
+          else{block(width:100%,above:6pt,below:6pt,align(center,[Insert Figure #n here — supplied separately.]))}
         }
       }else if not source-only{f}
     }
     if tables or source-only{
       show table:t=>pdf.artifact([
         #if tables{[#metadata((kind:table,n:none,body:t,title:none,translated:none,note:none,footnotes:none,supplement:[Table],alt:none))<submission-art>]}
-        #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert table here — select Separate figures and tables to export it\]]))}
+        #if tables and not source-only{block(width:100%,above:6pt,below:6pt,align(center,[\[Insert table here — supplied separately\]]))}
       ])
       if source-only{
         show text:none
@@ -117,7 +117,7 @@
   let deferred(kind, artwork:false)=context{
     let rows=query(<submission-art>).map(m=>m.value).filter(r=>r.kind==kind)
     
-    if not artwork and rows.len()>0 {pagebreak(weak:true);heading(numbering:none,if kind==table{[Table legends]}else{[Figure legends]})}
+    if not artwork and rows.len()>0 and (kind!=table or rows.any(r=>r.n!=none or r.translated!=none)) {pagebreak(weak:true);heading(numbering:none,if kind==table{[Table legends]}else{[Figure legends]})}
     for (i,r) in rows.enumerate(){
       if artwork and (kind==table or i>0){pagebreak(weak:true)}
       let caption=if r.n!=none{block(width:100%,above:6pt,below:5pt,sticky:kind==table,[#strong[#r.supplement #r.n.] #if r.title!=none{r.title}])}
@@ -160,7 +160,7 @@
     set footnote.entry(separator:none)
     show footnote.entry:e=>context{if not query(<submission-source-footnote>).any(m=>m.value==e.note.location()){e}}
     title(t:[Separate artwork])
-    capture({s("body");s("figures");s("tables");appendix()},source-only:true,tables:true)
+    capture({s("abstract");s("body");s("figures");s("tables");appendix()},source-only:true,tables:true)
     deferred(image,artwork:true)
     deferred(table,artwork:true)
   }
@@ -181,7 +181,7 @@
     if named{identity()}
     if has(g("word_count")){block([*Word count:* #g("word_count")])}
     if named{section("Acknowledgments","acknowledgements")}else{section("Acknowledgments (anonymised)","anonymous-acknowledgements")}
-    section("Abstract","abstract")
+    if mode=="revised"{capture(section("Abstract","abstract"),tables:true)}else{section("Abstract","abstract")}
     if meta.keywords_list.len()>0{block([*Keywords:* #meta.keywords_list.join("; ")])}
     if has(g("jel_codes")){block([*JEL codes:* #g("jel_codes")])}
     section("Practitioner Points","practitioner-points")
@@ -209,7 +209,7 @@
     if mode=="review-copy"{
       section("Supplementary material","supplement")
     }else{
-      separate("supplement","Select Separate supplementary material to export the supplemental file.","补充材料需单独提交，请选择独立补充材料导出。","補充資料須另交，請選擇獨立補充資料匯出。")
+      separate("supplement","Supplementary material is supplied separately.","补充材料需单独提交。","補充資料須另交。")
     }
   }
 }

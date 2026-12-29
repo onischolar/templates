@@ -88,7 +88,7 @@
   }
   let record-bare(t,export:false)=context {
     pdf.artifact([#metadata((kind:table,n:t.location(),supplement:[Table],body:t,title:none,translated:none,note:none,raw:true))<display-record>])
-    if not export{pdf.artifact(block(width:100%,[Uncaptioned table — select Tables under Export file for the original.]))}
+    if not export{pdf.artifact(block(width:100%,[Uncaptioned table — supplied separately.]))}
   }
   let record(f,k,export:false) = context {
     let p=oni-parts(f)
@@ -97,7 +97,7 @@
       let number=numbering(f.numbering,n)
       [#metadata((kind:f.kind,n:number,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note))<display-record>]
       if not export {
-        block(width:100%,above:6pt,below:6pt,align(left,[INSERT #f.supplement #number#if p.title!=none{[: #p.title]} — #if f.kind==table{[submit the table separately using Tables under Export file.]}else{[submit the illustration separately using Figures under Export file.]}]))
+        block(width:100%,above:6pt,below:6pt,align(left,[INSERT #f.supplement #number#if p.title!=none{[: #p.title]} — #if f.kind==table{[submit the table separately using Tables under Export file.]}else{[submit the original illustration separately.]}]))
       }
     }
   }
@@ -232,7 +232,7 @@
     refs()
     if mode=="revision"{legends()}
     if has(s("supplement")){
-      if mode=="review-copy"{section("Supplementary material","supplement")}else{notice([Supplementary material is submitted separately. Select Supplementary material under Export file to export it.])}
+      if mode=="review-copy"{section("Supplementary material","supplement")}else{notice([Supplementary material is submitted separately.])}
     }
   }
 }

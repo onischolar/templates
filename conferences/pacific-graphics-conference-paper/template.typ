@@ -53,11 +53,26 @@
   set columns(gutter:8mm)
   set text(font:("Times New Roman",)+latin-serif,size:9pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(justify:true,first-line-indent:(amount:1em,all:false),leading:2pt,spacing:2pt)
+  let runs(x) = {
+    let prepared = oni-run-in-headings(x,levels:(3,))
+    let parts = prepared.at("children",default:(prepared,))
+    let i = 0
+    while i < parts.len() {
+      let p = parts.at(i)
+      if p.func()==heading and p.at("depth",default:1)==3 {
+        let end = i+1
+        while end < parts.len() and parts.at(end).func() not in (parbreak,heading) {end+=1}
+        v(11pt)
+        {set par(first-line-indent:0pt);parts.slice(i,end).join()}
+        i=end
+      }else{p;i+=1}
+    }
+  }
   set heading(numbering:"1.1.")
   show heading:set text(size:9pt,weight:"bold")
-  show heading:set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
+  show heading.where(level:1).or(heading.where(level:2).or(heading.where(level:4).or(heading.where(level:5).or(heading.where(level:6).or(heading.where(level:7).or(heading.where(level:8).or(heading.where(level:9)))))))):set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
   show heading:set block(width:100%,above:10pt,below:8pt,sticky:true)
-  show heading.where(level:3):h=>strong(h + [. ])
+  show heading.where(level:3):h=>context { strong[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()))} #h.body. ] }
   show heading.where(level:4):set text(size:9pt,style:"italic",weight:"regular")
   set figure(gap:4pt)
   show figure:set block(above:6pt,below:6pt)
@@ -106,11 +121,11 @@
     centered(meta.title,size:12pt,weight:"bold",gap:8pt)
     if has(s("supplement")){
       set heading(numbering:none)
-      oni-run-in-headings(s("supplement"),levels:(3,))
+      runs(s("supplement"))
     }
   }else{
   place(top,scope:"parent",float:true,clearance:10pt,front)
-  if has(s("body")){oni-run-in-headings(s("body"),levels:(3,))}
+  if has(s("body")){runs(s("body"))}
 
   if not blind and has(s("acknowledgements")){
     heading(numbering:none)[Acknowledgements]
@@ -139,11 +154,11 @@
         if cuts.len()==0{heading(numbering:none)[Appendix A]}
         let from=if i==0{0}else{cuts.at(i)}
         let to=if cuts.len()>0{cuts.at(i+1,default:pieces.len())}else{pieces.len()}
-        pieces.slice(from,to).join()
+        runs(pieces.slice(from,to).join())
       }
     }
   }
-  if has(s("supplement")){block(width:100%,above:5pt,below:5pt,[Supplementary material is exported separately. Choose Supplementary material under Export file.])}
+  if has(s("supplement")){block(width:100%,above:5pt,below:5pt,[Supplementary material is supplied separately.])}
   }
   let bibliography=s("bibliography")
   let manual=s("bib_manual")

@@ -33,7 +33,7 @@
   set page(paper:"us-letter",margin:1in,numbering:none)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:1).or(heading.where(level:2).or(heading.where(level:7).or(heading.where(level:8).or(heading.where(level:9))))):set par(first-line-indent:0pt,justify:false,leading:6pt)
   show heading:set block(width:100%,above:18pt,below:6pt,sticky:true)
   show heading:set text(size:12pt,weight:"bold")
   set math.equation(numbering:"(1)",number-align:right)
@@ -55,13 +55,17 @@
   show heading.where(level:5):h=>strong(emph([#h.body. ]))
   show heading.where(level:6):h=>strong(emph([#h.body. ]))
 
-  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:())
+  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:authors.map(a=>a.name))
   let submission=g("submission_id")
   set page(paper:if g("paper_size",d:"letter")=="a4"{"a4"}else{"us-letter"},margin:1in,header:context{
     if counter(page).get().first()==1 and has(submission){align(right,submission)}
   },footer:context{if counter(page).get().first()>1{align(center,counter(page).display("1"))}})
   let markers=true
   first-title()
+  if authors.len()>0{
+    align(center,authors.map(describe-a).join(parbreak()))
+    v(12pt)
+  }
   if available("abstract"){
     align(center,strong[ABSTRACT])
     s("abstract")
@@ -108,6 +112,7 @@
     show figure.where(kind:table):mark
     flow(s("body"),levels:(3,4,5,6))
   }
+  if not meta.is_blind{section([Acknowledgements],"acknowledgements")}
   refs(lead:if g("reference_spacing",d:"single")=="single"{1.8pt}else{15.6pt},gap:if g("reference_spacing",d:"single")=="single"{1.8pt}else{15.6pt})
   deferred(table)
   deferred(image)

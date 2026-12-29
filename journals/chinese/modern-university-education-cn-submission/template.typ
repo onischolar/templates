@@ -95,8 +95,8 @@
  show footnote:it=>{
      [#metadata((it.body,it.location()))#nt]
      context{
-      let p=query(nt).map(n=>n.value.first()).dedup().position(n=>n==it.body)
-      if p!=none{super(nota(p+1))}
+      let p=query(selector(nt).before(here())).len()
+      if p>0{super(nota(p))}
      }
     }
     slots.body
@@ -149,9 +149,8 @@
     context{
      let notes=query(nt)
      let floats=query(<mue-float-note>).map(n=>n.value)
-     let items=notes.map(n=>n.value.first()).dedup()
-     let ordinary=notes.filter(n=>n.value.last() not in floats).map(n=>n.value.first()).dedup()
-     if ordinary.len()>0{sec[注释];for n in ordinary{block(above:4.5pt,below:4.5pt,[#nota(items.position(x=>x==n)+1) #n])}}
+     let ordinary=notes.filter(n=>n.value.last() not in floats)
+     if ordinary.len()>0{sec[注释];for n in ordinary{block(above:4.5pt,below:4.5pt,[#nota(notes.position(x=>x.location()==n.location())+1) #n.value.first()])}}
     }
     if slots.at("bibliography",default:none) not in (none,[]){sec[参考文献];render-bib(slots.bibliography)}
    }

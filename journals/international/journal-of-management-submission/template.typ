@@ -15,7 +15,7 @@
     for field in (aff(a),a.at("address",default:""),a.at("email",default:"")){if has(field){linebreak();field}}
   }
   let section(c,k)={
-    if available(k){heading(numbering:none,c);s(k);parbreak()}
+    if available(k){heading(numbering:none,c);if k in ("appendix","supplement"){oni-run-in-headings(s(k),levels:(3,))}else{s(k)};parbreak()}
   }
   let refs(lead:12pt,gap:12pt)={
     if available("bibliography"){
@@ -35,7 +35,7 @@
   set page(paper:"us-letter",margin:1in,numbering:none)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:4),heading.where(level:5),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set par(first-line-indent:0pt,justify:false,leading:6pt)
   show heading:set block(width:100%,above:24pt,below:15.6pt,sticky:true)
   show heading:set text(size:12pt,weight:"bold")
   set math.equation(numbering:"(1)",number-align:right)
@@ -97,7 +97,7 @@
     first-title([Supplementary material])
     if named {for a in authors{block(a.name)}}
     first-title()
-    if available("supplement") {s("supplement");parbreak()}
+    if available("supplement") {oni-run-in-headings(s("supplement"),levels:(3,));parbreak()}
     if available("appendix"){section("Appendix","appendix")}
   }
 
@@ -166,7 +166,7 @@
     first-title()
     if named{ident()}
     if mode=="review-copy"{abstract()}
-    if mode=="manuscript" and (available("abstract") or keyword-values.len()>0) {keyword-notice("Abstract and keywords: Select “Separate abstract and word count” to export them separately.","摘要和关键词需另交。请选择“摘要文件”导出。","摘要與關鍵詞須另行提交。請選擇「摘要檔案」匯出。")}
+    if mode=="manuscript" and (available("abstract") or keyword-values.len()>0) {keyword-notice("The abstract and keywords are supplied as a separate file.","摘要和关键词另行提交。","摘要與關鍵詞另行提交。")}
     {
       show figure.where(kind:image):mark
       show figure.where(kind:table):mark
@@ -188,6 +188,6 @@
   let omitted-slot(k)=slots.at(k,default:none) not in (none,"",[],[ ])
   let omission-notice(c)=block(width:100%,above:6pt,below:6pt,text(size:.85em,style:"italic",c))
   if meta.at("document_part",default:"manuscript")=="manuscript" {
-    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export. Select Separate supplementary material to view or export it.")}
+    if omitted-slot("supplement") {omission-notice("Supplementary material is not included in this main export.")}
   }
 }

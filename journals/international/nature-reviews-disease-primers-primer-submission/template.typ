@@ -58,32 +58,61 @@
   let abstract-page()=field([Abstract],s("abstract"))
   let sections()={
     let ordered=(("introduction",[Introduction]),("epidemiology",[Epidemiology]),("mechanisms",[Mechanisms/pathophysiology]),("diagnosis",[Diagnosis, screening and prevention]),("management",[Management]),("quality-of-life",[Quality of life]),("outlook",[Outlook]))
-    let titles=ordered.map(x=>x.at(1).text)
-    let keys=ordered.map(x=>x.at(0))
-    let body=s("body")
-    let nodes=if has(body){body.at("children",default:(body,))}else{()}
-    let current=keys.first()
-    let heads=(:)
-    let contents=(:)
-    for n in nodes{
-      let k=if n.func()==heading and n.depth==1{
-        let i=titles.position(x=>lower(x)==lower(n.body.at("text",default:"")))
-        if i!=none{keys.at(i)}
-      }
-      if k!=none{
-        current=k
-        if k not in heads{heads.insert(k,n)}
-        else{contents.insert(k,contents.at(k,default:())+(n,))}
-      }else{contents.insert(current,contents.at(current,default:())+(n,))}
+    let keys=ordered.map(x=>x.first())
+    let match-head(h)={
+      if h==none{return ()}
+      let label=lower(h.body.at("text",default:""))
+      let aliases=(introduction:"introduction",background:"introduction",methods:"methods","materials and methods":"methods","patients and methods":"methods",conclusion:"conclusions",conclusions:"conclusions")
+      if label in ("results and discussion","results & discussion","results/discussion"){return ("results","discussion").filter(k=>k in keys)}
+      let k=aliases.at(label,default:none)
+      if k!=none and k in keys{return (k,)}
+      ordered.filter(x=>lower(x.at(1).text)==label).map(x=>x.first())
     }
-    if has(body) or keys.any(k=>has(s(k))){
-      for (k,title) in ordered{
-        if k in heads{heads.at(k)}
-        else{heading(numbering:none,title)}
-        if has(s(k)){s(k);parbreak()}
-        contents.at(k,default:()).join()
-        parbreak()
+    let split(nodes,level:1)={
+      let groups=()
+      let g=(head:none,items:())
+      for n in nodes{
+        if n.func()==heading and n.depth==level{
+          if g.head!=none or g.items.len()>0{groups.push(g)}
+          g=(head:n,items:())
+        }else{g.items.push(n)}
       }
+      if g.head!=none or g.items.len()>0{groups.push(g)}
+      groups
+    }
+    let body=s("body")
+    let groups=split(if has(body){body.at("children",default:(body,))}else{()})
+    // Primer format specifies the sequence of its supplied major sections.
+    let known=groups.filter(g=>match-head(g.head).len()>0).sorted(key:g=>calc.min(..match-head(g.head).map(k=>keys.position(x=>x==k))))
+    let at=0
+    let sorted=()
+    for g in groups{
+      if match-head(g.head).len()==0{sorted.push(g)}
+      else{sorted.push(known.at(at));at+=1}
+    }
+    groups=sorted
+    let represented=groups.map(g=>match-head(g.head)).flatten()
+    let filled(k)=has(s(k))
+    let print-slot(k,l)={heading(numbering:none,l);s(k);parbreak()}
+    let emitted=()
+    for g in groups{
+      let matched=match-head(g.head)
+      if matched.len()>0{
+        let at=calc.min(..matched.map(k=>keys.position(x=>x==k)))
+        for (k,l) in ordered.slice(0,at){
+          if k not in represented and k not in emitted and filled(k){print-slot(k,l);emitted.push(k)}
+        }
+      }
+      if g.head!=none{g.head}
+      for k in matched{
+        if k not in emitted and has(s(k)){s(k);parbreak()}
+      }
+      g.items.join()
+      emitted+=matched
+      parbreak()
+    }
+    for (k,l) in ordered{
+      if k not in emitted and filled(k){print-slot(k,l);emitted.push(k)}
     }
   }
   let combined()={sections();s("tables");s("figures")}
@@ -93,7 +122,7 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(k)=if k==table{[is presented after the reference list.]}else{[is supplied separately. Choose Export file → Separate figures.]}
+  let destination(k)=if k==table{[is presented after the reference list.]}else{[is supplied separately.]}
   let capture(content,source-only:false)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
@@ -174,7 +203,7 @@
     }
     field([Boxes],s("boxes"))
     if mode=="complete"{supplement();field([Supplementary appendix],s("appendix"))}else{
-      if has(s("supplementary")) or has(s("supplementary-caption")) or has(s("appendix")){[Supplementary information is submitted separately. Choose Export file → Supplementary material.];parbreak()}
+      if has(s("supplementary")) or has(s("supplementary-caption")) or has(s("appendix")){[Supplementary information is submitted separately.];parbreak()}
     }
   }
 }

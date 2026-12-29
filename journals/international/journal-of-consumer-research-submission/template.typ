@@ -40,7 +40,7 @@
   set page(paper:"us-letter",margin:1in,numbering:none)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:4),heading.where(level:5),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set par(first-line-indent:0pt,justify:false,leading:6pt)
   show heading:set block(width:100%,above:18pt,below:6pt,sticky:true)
   show heading:set text(size:12pt,weight:"bold")
   set math.equation(numbering:"(1)",number-align:right)
@@ -63,7 +63,7 @@
   set page(numbering:if accepted{"1"}else{none},number-align:top+right)
   show heading.where(level:1):h=>block(width:100%,above:27.6pt,below:27.6pt,sticky:true,align(center,strong(upper(h.body))))
   show heading.where(level:2):set block(above:27.6pt,below:27.6pt)
-  show heading.where(level:3):h=>emph([#h.body. ])
+  show heading.where(level:3):h=>text(weight:"regular",style:"italic")[#h.body. ]
   show heading.where(level:4):h=>emph([#h.body. ])
   show heading.where(level:5):h=>emph([#h.body. ])
   show heading.where(level:6):h=>emph([#h.body. ])
@@ -76,7 +76,7 @@
     first-title()
     if available("supplement-summary"){s("supplement-summary")}else if available("body"){outline(title:none,depth:2)}
     if available("body"){pagebreak(weak:true)}
-    flow(s("body"),levels:(3,4,5,6))
+    flow(s("body"),levels:(3,))
   }else{
     first-title()
     if accepted and named{
@@ -102,7 +102,7 @@
       if available("body"){pagebreak(weak:true)}
     }
     [#metadata(none)<jcr-main-start>]
-    flow(s("body"),levels:(3,4,5,6))
+    flow(s("body"),levels:(3,))
     [#metadata(none)<jcr-main-end>]
     if available("body") or available("data-availability") or available("data-availability-blind"){
       heading(numbering:none)[DATA AND MATERIALS AVAILABILITY STATEMENT]
@@ -149,6 +149,6 @@
       }
     }
   }
-  if part in ("new","revision") and available("data-collection") {block(width:100%,oni-export-notice("Data collection statement belongs to the accepted manuscript. Select “Accepted manuscript” to export it.","数据收集声明用于录用稿，请选择“录用稿”导出。","資料蒐集聲明用於錄用稿，請選擇「錄用稿」匯出。"))}
-  if part!="web" and available("supplement-summary") {block(width:100%,oni-export-notice("Web Appendix summary: Select “Separate Web Appendix” to export it.","网络附录摘要：请选择“独立网络附录”导出。","網路附錄摘要：請選擇「獨立網路附錄」匯出。"))}
+  if part in ("new","revision") and available("data-collection") {block(width:100%,oni-export-notice("The data collection statement is included in the accepted manuscript.","数据收集声明列入录用稿。","資料蒐集聲明列入錄用稿。"))}
+  if part!="web" and available("supplement-summary") {block(width:100%,oni-export-notice("The Web Appendix summary is included in the separate Web Appendix.","网络附录摘要列入独立网络附录。","網路附錄摘要列入獨立網路附錄。"))}
 }

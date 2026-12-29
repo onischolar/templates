@@ -18,7 +18,14 @@
     if contains-note(c){slots.insert(k,abstract-note(c,en:k=="abstract-en"))}
   }
 
- show: oni-academic-defaults
+ show: oni-academic-defaults.with(continued:(page,last)=>context {
+  if page>0 {
+   let f=query(selector(figure.where(kind:table)).before(here())).last(default:none)
+   if f!=none and f.caption!=none and f.numbering!=none {
+    block(width:100%,inset:(bottom:5pt),align(center,text(size:10.5pt,[续表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))])))
+   }
+  }
+ })
  set footnote.entry(separator:none,clearance:0pt,gap:0pt)
  show footnote.entry:it=>none
  let named=not meta.is_blind
@@ -111,8 +118,8 @@
   show footnote:it=>{
    [#metadata(it.body)#nt]
    context{
-    let p=query(nt).map(n=>n.value).dedup().position(n=>n==it.body)
-    if p!=none{super(nota(p+1))}
+    let p=query(selector(nt).before(here())).len()
+    if p>0{super(nota(p))}
    }
   }
   show figure.where(kind:table): t=>{
@@ -159,7 +166,7 @@
  {
   set par(leading:4pt,spacing:4pt,first-line-indent:0pt,hanging-indent:1em)
   context {
-   let n=query(nt).map(x=>x.value).dedup()
+   let n=query(nt).map(x=>x.value)
    if n.len()>0{H[注释];for (j,v) in n.enumerate(){block(above:4pt,below:4pt,[#nota(j+1) #v])}}
   }
   if slots.at("bibliography",default:none) not in (none,[]){

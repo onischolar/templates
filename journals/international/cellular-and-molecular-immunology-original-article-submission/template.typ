@@ -18,7 +18,7 @@
   set heading(numbering:none)
   show heading:set text(size:12pt)
   show heading:set par(first-line-indent:0pt)
-  show heading:h=>context block(width:100%,above:lead+6pt,below:lead+6pt,sticky:true,align(left,[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()));[ ]} #if h.level==1{let key=lower(h.body.at("text",default:""));strong(upper((introduction:[Introduction],methods:[Materials and Methods],conclusions:[Conclusion]).at(key,default:h.body)))}else if h.level==2{strong(h.body)}else if h.level==3{emph(h.body)}else{underline(h.body)}]))
+  show heading:h=>context block(width:100%,above:lead+6pt,below:lead+6pt,sticky:true,align(left,[#if h.numbering!=none{numbering(h.numbering,..counter(heading).at(h.location()));[ ]} #if h.level==1{let key=lower(h.body.at("text",default:""));strong(upper((introduction:[Introduction],methods:[Materials and Methods]).at(key,default:h.body)))}else if h.level==2{strong(h.body)}else if h.level==3{emph(h.body)}else{underline(h.body)}]))
   set table(align:(x,y)=>if y==0 or x>0{center+top}else{left+top},inset:(x:5pt,y:5pt),stroke:(x,y)=>if y==0{(top:1pt,bottom:1pt)}else{none})
   show figure.where(kind:image):set figure(supplement:[Figure])
   show figure: set block(above:12pt,below:12pt)
@@ -66,36 +66,57 @@
   }
   let sections()={
     set par(first-line-indent:0pt)
-    let ordered=(("introduction",[Introduction]),("methods",[Materials and Methods]),("results",[Results]),("discussion",[Discussion]),("conclusions",[Conclusion]))
-    let titles=ordered.map(x=>x.at(1).text)
-    let keys=ordered.map(x=>x.at(0))
+    let ordered=(("introduction",[Introduction]),("methods",[Materials and Methods]),("results",[Results]),("discussion",[Discussion]))
+    let keys=ordered.map(x=>x.first())
+    let match-head(h)={
+      if h==none{return ()}
+      let label=lower(h.body.at("text",default:""))
+      let aliases=(introduction:"introduction",background:"introduction",methods:"methods","materials and methods":"methods","patients and methods":"methods",conclusion:"conclusions",conclusions:"conclusions")
+      if label in ("results and discussion","results & discussion","results/discussion"){return ("results","discussion").filter(k=>k in keys)}
+      let k=aliases.at(label,default:none)
+      if k!=none and k in keys{return (k,)}
+      ordered.filter(x=>lower(x.at(1).text)==label).map(x=>x.first())
+    }
+    let split(nodes,level:1)={
+      let groups=()
+      let g=(head:none,items:())
+      for n in nodes{
+        if n.func()==heading and n.depth==level{
+          if g.head!=none or g.items.len()>0{groups.push(g)}
+          g=(head:n,items:())
+        }else{g.items.push(n)}
+      }
+      if g.head!=none or g.items.len()>0{groups.push(g)}
+      groups
+    }
     let body=s("body")
-    let nodes=if has(body){body.at("children",default:(body,))}else{()}
-    let current=keys.first()
-    let heads=(:)
-    let contents=(:)
-    for n in nodes{
-      let k=if n.func()==heading and n.depth==1{
-        let label=lower(n.body.at("text",default:""))
-        let i=if label=="introduction"{0}else if label in ("methods","materials and methods","patients and methods"){1}else if label=="conclusions"{4}else{titles.position(x=>lower(x)==label)}
-        if i!=none{keys.at(i)}
+    let groups=split(if has(body){body.at("children",default:(body,))}else{()})
+    let represented=groups.map(g=>match-head(g.head)).flatten()
+    let ai=priv("ai-disclosure")
+    let filled(k)=has(s(k)) or (k=="methods" and has(ai))
+    let print-slot(k,l)={heading(numbering:none,l);if has(s(k)){s(k);parbreak()};if k=="methods"{field([AI disclosure],ai,level:2)}}
+    let emitted=()
+    for g in groups{
+      let matched=match-head(g.head)
+      if matched.len()>0{
+        let at=calc.min(..matched.map(k=>keys.position(x=>x==k)))
+        for (k,l) in ordered.slice(0,at){
+          if k not in represented and k not in emitted and filled(k){print-slot(k,l);emitted.push(k)}
+        }
       }
-      if k!=none{
-        current=k
-        if k not in heads{heads.insert(k,n)}
-        else{contents.insert(k,contents.at(k,default:())+(n,))}
-      }else{contents.insert(current,contents.at(current,default:())+(n,))}
-    }
-    if has(body) or keys.any(k=>has(s(k))) or has(priv("ai-disclosure")) {
-      for (k,title) in ordered{
-        if k in heads{heads.at(k)}
-        else{heading(numbering:none,title)}
-        if has(s(k)){s(k);parbreak()}
-        contents.at(k,default:()).join()
-        if k=="methods"{field([AI disclosure],priv("ai-disclosure"))}
-        parbreak()
+      if g.head!=none{g.head}
+      for k in matched{
+        if k not in emitted and has(s(k)){s(k);parbreak()}
       }
+      g.items.join()
+      if "methods" in matched and "methods" not in emitted{field([AI disclosure],ai,level:2)}
+      emitted+=matched
+      parbreak()
     }
+    for (k,l) in ordered{
+      if k not in emitted and filled(k){print-slot(k,l);emitted.push(k)}
+    }
+    if has(s("conclusions")){s("conclusions");parbreak()}
   }
   let combined()={sections();s("tables");s("figures")}
   let art-data(f)=context{

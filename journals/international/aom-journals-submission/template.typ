@@ -33,7 +33,7 @@
   set page(paper:"us-letter",margin:1in,numbering:none)
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
-  show heading:set par(first-line-indent:0pt,justify:false,leading:8.7pt)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:4),heading.where(level:5),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set par(first-line-indent:0pt,justify:false,leading:8.7pt)
   show heading:set block(width:100%,above:18pt,below:6pt,sticky:true)
   show heading:set text(size:12pt,weight:"bold")
   set math.equation(numbering:"(1)",number-align:right)
@@ -50,7 +50,7 @@
 
   show heading.where(level:1):h=>block(width:100%,above:18pt,below:6pt,sticky:true,align(center,strong(upper(h.body))))
   show heading.where(level:2):set text(weight:"bold")
-  show heading.where(level:3):h=>strong(emph([#h.body. ]))
+  show heading.where(level:3):h=>text(weight:"regular",style:"italic")[#h.body. ]
   show heading.where(level:4):h=>strong(emph([#h.body. ]))
   show heading.where(level:5):h=>strong(emph([#h.body. ]))
   show heading.where(level:6):h=>strong(emph([#h.body. ]))
@@ -111,7 +111,7 @@
   {
     show figure.where(kind:image):mark
     show figure.where(kind:table):mark
-    flow(s("body"),levels:(3,4,5,6))
+    flow(s("body"),levels:(3,))
   }
   refs(lead:15.6pt,gap:15.6pt)
   deferred(table)
@@ -124,6 +124,6 @@
     counter(figure.where(kind:table)).update(0)
     counter(figure.where(kind:image)).update(0)
     counter(math.equation).update(0)
-    flow(s("appendix"),levels:(3,4,5,6))
+    flow(s("appendix"),levels:(3,))
   }
 }

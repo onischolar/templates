@@ -90,14 +90,8 @@
   set table(stroke:none,align:center+top,inset:(x:3pt,y:2pt))
   show table.cell:set text(font:zh-serif,size:7.3pt)
   show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not h.children.any(x=>x.func()==table.hline or x.func()==table.vline) and not t.children.any(x=>x.func()==table.hline or x.func()==table.vline){
-      table(columns:t.columns,align:t.at("align",default:center+top),inset:t.at("inset",default:(x:3pt,y:2pt)),stroke:none,
-        table.header(table.hline(stroke:.8pt),..h.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:.8pt))
-    }else{t}
-  }
+  set table(stroke:(_,y)=>if y==0{(top:.8pt,bottom:.5pt)})
+  show table:it=>block(breakable:true,stroke:(bottom:.8pt),it)
   let main={
     sl("body")
     if not blind and ok(g("ethics")){row([#strong[伦理审批：]#g("ethics")],fs:9.7pt,pitch:15pt)}

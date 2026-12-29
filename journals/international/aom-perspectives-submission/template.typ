@@ -15,11 +15,11 @@
   set par(first-line-indent:(amount:.5in,all:true),leading:15.6pt,spacing:15.6pt,justify:false)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
-  show heading:set par(first-line-indent:0pt,leading:8.7pt)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:4),heading.where(level:5),heading.where(level:6),heading.where(level:7),heading.where(level:8),heading.where(level:9)):set par(first-line-indent:0pt,leading:8.7pt)
   show heading:set block(width:100%,sticky:true,above:18pt,below:8.7pt)
   show heading.where(level:1):h=>block(width:100%,above:18pt,below:8.7pt,sticky:true,align(center,strong(upper(h.body))))
   show heading.where(level:2):set align(left)
-  show heading.where(level:3):h=>strong(emph([#h.body. ]))
+  show heading.where(level:3):h=>text(weight:"regular",style:"italic")[#h.body. ]
   show heading.where(level:4):h=>strong(emph([#h.body. ]))
   show heading.where(level:5):h=>strong(emph([#h.body. ]))
   show heading.where(level:6):h=>strong(emph([#h.body. ]))
@@ -82,7 +82,7 @@
   }
   if mode=="supplement"{
     title(t:[Additional Materials]);title()
-    s("supplement")
+    oni-run-in-headings(s("supplement"),levels:(3,))
     if present("appendix"){
       let body=s("appendix")
       let nodes=body.at("children",default:(body,))
@@ -101,7 +101,7 @@
           set figure(numbering:n=>letter+str(n))
           set math.equation(numbering:n=>[(#letter#n)])
           if cuts.len()==0{heading(level:1)[Appendix]}
-          nodes.slice(from,to).join()
+          oni-run-in-headings(nodes.slice(from,to).join(),levels:(3,))
         }
       }
     }
@@ -111,9 +111,9 @@
   title()
   if present("abstract"){s("abstract");parbreak()}
   if meta.keywords_list.len()>0{block([Keywords: #meta.keywords_list.join("; ")])}
-  if present("body"){pagebreak(weak:true);oni-run-in-headings(s("body"),levels:(3,4,5,6))}
+  if present("body"){pagebreak(weak:true);oni-run-in-headings(s("body"),levels:(3,))}
   notes()
   if present("supplement") or present("appendix"){
-    notice("Additional materials and appendices are submitted separately. Select Additional Materials to view or export them.","附录及补充材料须另交。请选择“补充材料”查看或导出。","附錄及補充資料須另交。請選擇「補充資料」查看或匯出。")
+    notice("Additional materials and appendices are submitted separately.","附录及补充材料另行提交。","附錄及補充資料另行提交。")
   }
 }

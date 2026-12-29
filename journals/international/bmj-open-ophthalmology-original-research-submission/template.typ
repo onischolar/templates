@@ -121,7 +121,7 @@
   let record(f)=context {
     art-data(f)
     let number=if f.numbering!=none {numbering(f.numbering,f.counter.at(f.location()).first())} else {[]}
-    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {if mode=="initial" {[is included after the figure legends.]} else {[is included automatically in Export mode → Separate figures; the legend follows the references.]}} else {[follows the references in this manuscript.]}]))
+    block(width:100%,above:6pt,below:6pt,align(left,[#f.supplement #number #if f.kind==image {if mode=="initial" {[is included after the figure legends.]} else {[is supplied separately; the legend follows the references.]}} else {[follows the references in this manuscript.]}]))
   }
   let figure-legends()=context {
     let items=query(<art-item>).map(m=>m.value).filter(v=>v.kind==image)
@@ -248,11 +248,11 @@
     if complete {field([Figures],s("figures"))}
     if has-supp {
       if complete {supplements()}
-      else {block(above:8pt)[Supplementary content is included automatically in Export mode → Supplementary material.]}
+      else {block(above:8pt)[Supplementary material is supplied separately.]}
     }
     if named and has(s("cover-letter")) {
       if complete {field([Cover letter],s("cover-letter"))}
-      else {block(above:8pt)[Cover letter is included automatically in Export mode → Cover letter.]}
+      else {block(above:8pt)[The cover letter is supplied separately.]}
     }
   }
 }
