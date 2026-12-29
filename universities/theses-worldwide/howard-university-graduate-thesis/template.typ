@@ -139,7 +139,7 @@
     counter(page).update(1)
   }
   set page(numbering:if full{"1"}else{none},footer:if full{folio("1")}else{none},footer-descent:24pt)
-  show:oni-academic-defaults.with(continued:(page,last)=>pad(bottom:4pt,[continued]),repeat-caption:false)
+  show:oni-academic-defaults.with(quote-inset: (left:.5in,right:.5in),continued:(page,last)=>pad(bottom:4pt,[continued]),repeat-caption:false)
   set text(font:font,size:12pt,lang:"en",top-edge:12pt,bottom-edge:0pt)
   set par(leading:double,spacing:double,first-line-indent:(amount:.5in,all:true),justify:false)
   set heading(numbering:"1.",supplement:[Chapter],outlined:true)
@@ -167,7 +167,7 @@
   show heading.where(level:2):set align(if decimal{left}else{center})
   show heading.where(level:3): hd=>{if decimal{context counter(heading).display(hd.numbering);h(.5em)};underline(hd.body)}
   show heading.where(level:4): h=>align(left,if decimal{h}else{pad(left:.5in,underline(h.body))})
-  show quote.where(block:true):set block(inset:(left:.5in,right:.5in))
+  
   show quote.where(block:true):set par(leading:single,spacing:single,first-line-indent:0pt)
   show footnote.entry:set text(size:12pt)
   show footnote.entry:set par(leading:single,spacing:single,first-line-indent:0pt)

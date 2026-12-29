@@ -96,7 +96,16 @@
       ([Author contribution],if meta.is_blind{"anonymous_contribution"}else{"author_contribution"}),
       ([Competing interests],if meta.is_blind{"anonymous_disclosures"}else{"disclosures"})){
     let body=get(key)
-    if body!=""{note(title,body)}
+    let conflict=key in ("anonymous_disclosures","disclosures")
+    let required=conflict or key in ("anonymous_data_availability","data_availability","anonymous_contribution","author_contribution")
+    if conflict and body=="" and meta.at("no_competing_interests",default:false){
+      note(title,[The authors declare that they have no conflict of interest.])
+    }else if required or body!=""{note(title,body)}
+  }
+  for (title,key) in (([Statement on inclusion in global research],if meta.is_blind{"inclusion-statement-blind"}else{"inclusion-statement"}),
+      ([Disclaimer],if meta.is_blind{"disclaimer-blind"}else{"disclaimer"})){
+    let body=slots.at(key,default:none)
+    if body!=none and body!=[]{note(title,body)}
   }
   if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){
     note([Acknowledgements],{

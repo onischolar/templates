@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-GB">
+ <info><title>Malaysian Journal of Microbiology</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/malaysian-journal-of-microbiology-research-submission/references.csl</id><link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/malaysian-journal-of-microbiology-research-submission/references.csl" rel="self"/><link href="https://mjm.usm.my/index.php?id=64&amp;r=cms%2Fentry%2Fview&amp;slug=Preparation-of-manuscript" rel="documentation"/><category citation-format="author-date"/><updated>2026-12-29T00:00:00+00:00</updated></info>
+ <locale xml:lang="en-GB"><terms><term name="edition" form="short">ed.</term><term name="editor" form="short"><single>ed.</single><multiple>eds.</multiple></term></terms></locale><macro name="author"><names variable="author"><name initialize-with=". " name-as-sort-order="all" sort-separator=", " and="text" delimiter-precedes-last="never"/><et-al font-style="italic"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+ <macro name="short"><names variable="author"><name form="short" and="text" delimiter-precedes-last="never"/><et-al font-style="italic"/><substitute><names variable="editor"/><text variable="title"/></substitute></names></macro>
+ <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+ <macro name="editor"><names variable="editor"><name initialize-with=". " name-as-sort-order="all" sort-separator=", " and="text" delimiter-precedes-last="never"/><label form="short" prefix=" (" suffix=")"/></names></macro>
+ <macro name="pub"><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/></group></macro>
+ <macro name="pages"><text variable="page" prefix="pp. "/></macro>
+ <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true"><sort><key macro="author"/><key macro="year"/></sort><layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><text macro="short"/><text macro="year"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+ <bibliography et-al-min="7" et-al-use-first="6" hanging-indent="true" line-spacing="2" entry-spacing="0"><sort><key macro="author"/><key macro="year"/></sort><layout suffix=".">
+  <group delimiter=". "><group delimiter=" "><text macro="author"/><text macro="year" prefix="(" suffix=")"/></group><choose>
+   <if type="article-journal article-magazine article-newspaper" match="any"><text variable="title"/><group delimiter=" "><text variable="container-title" font-style="italic"/><group delimiter=", "><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group></group></if>
+   <else-if type="paper-conference"><text variable="title"/><group prefix="In: " delimiter=". "><text macro="editor"/><text variable="container-title" font-style="italic"/><text macro="pub"/><text variable="event-place"/><text macro="pages"/></group></else-if>
+   <else-if type="chapter"><text variable="title"/><group prefix="In: " delimiter=". "><text variable="container-title" font-style="italic"/><text macro="editor"/><text macro="pub"/><text variable="event-place"/><text macro="pages"/></group></else-if>
+   <else-if type="thesis"><text variable="title"/><text variable="genre"/><text macro="pub"/></else-if>
+   <else-if type="book"><text variable="title" font-style="italic"/><group delimiter=" "><number variable="edition" form="ordinal"/><label variable="edition" form="short"/></group><text macro="pub"/><text macro="pages"/></else-if>
+   <else><text variable="title"/><text macro="pub"/><text variable="URL"/></else>
+  </choose></group>
+ </layout></bibliography>
+</style>

@@ -11,7 +11,7 @@
   let mode = g("document_part", d: "main")
   let lead = 11pt * .725
   let single = 1.65pt
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset: (left: 4cm))
   show: oni-figures
   set document(title: meta.title, author: authors.map(a => a.name), keywords: meta.keywords_list)
   set page(paper: "a4", margin: 2cm, numbering: none)
@@ -26,7 +26,7 @@
   show heading.where(level: 3): set text(style: "italic")
   show heading.where(level: 4): h => strong([#h.body. ])
   show heading.where(level: 5): h => strong(emph([#h.body. ]))
-  show quote.where(block: true): set block(inset: (left: 4cm), above: 5pt, below: 5pt)
+  show quote.where(block: true): set block(above: 5pt, below: 5pt)
   show quote.where(block: true): set par(first-line-indent: 0pt, leading: single, spacing: single)
   set footnote(numbering: "1")
   show footnote.entry: set text(size: 10pt)

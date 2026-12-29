@@ -12,7 +12,7 @@
  let uu=aa.map(a=>a.affiliation_list.map(unit)).flatten().filter(ok).dedup()
  let nums(a)=a.affiliation_list.map(unit).filter(u=>u in uu).dedup().map(u=>str(uu.position(x=>x==u)+1)).join(",")
  let cor(a)=a.at("corresponding",default:false) or (ok(g("corresponding_author")) and a.name==g("corresponding_author"))
- let title=if ok(g("title_en")){g("title_en")}else{meta.title}
+ let title=meta.title
  set document(title:title,author:aa.map(a=>a.name))
  set text(font:latin-serif,lang:"en",size:10pt,top-edge:1em,bottom-edge:0pt)
  set par(justify:true,leading:2pt,spacing:6pt,first-line-indent:0pt)

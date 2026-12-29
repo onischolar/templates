@@ -1,0 +1,118 @@
+{
+  "id": "iir-international-congress-of-refrigeration-paper",
+  "name": {
+    "zh": "国际制冷大会（IIR ICR）论文与摘要",
+    "en": "IIR International Congress of Refrigeration Full Paper and Abstract"
+  },
+  "description": {
+    "zh": "适用于国际制冷学会国际制冷大会全文与摘要。",
+    "en": "For full papers and abstract submissions at the IIR International Congress of Refrigeration."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/iir-international-congress-of-refrigeration-paper/author-date.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "url": "https://www.icr2027.org/2027/pages/call_for_papers.vm",
+    "label": "IIR ICR 2027 Abstract and Full Paper Templates"
+  },
+  "params": {
+    "export_file": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "普通全文正文限4000词，最多12页；摘要150词、5–6关键词。",
+        "en": "Full paper: 4,000 words excluding references, max 12 pages; abstract 150 words, 5–6 keywords."
+      },
+      "default": "full",
+      "options": [
+        "full",
+        "abstract"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全文",
+          "en": "Full paper"
+        },
+        "abstract": {
+          "zh": "摘要",
+          "en": "Abstract submission"
+        }
+      },
+      "setup": true
+    },
+    "paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper ID"
+      },
+      "description": {
+        "zh": "填写大会分配的稿件号，如 ICR2027-123。",
+        "en": "Assigned paper identifier, e.g. ICR2027-123."
+      }
+    },
+    "meeting_line": {
+      "type": "string",
+      "label": {
+        "zh": "会议信息",
+        "en": "Conference footer"
+      },
+      "description": {
+        "zh": "填写本届官方要求的会议信息。",
+        "en": "Enter the official meeting information for the footer."
+      }
+    },
+    "corresponding_author": {
+      "type": "number",
+      "label": {
+        "zh": "通讯作者序号",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "通讯作者在作者名单中的位置。",
+        "en": "Position of correspondence author in the author list."
+      },
+      "default": 1
+    },
+    "author_contacts": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系电话",
+        "en": "Author contact details"
+      },
+      "description": {
+        "zh": "按作者单位列电话、传真，例：1 +82 123 4567。",
+        "en": "Phone/fax details by affiliation; e.g. 1 +82 123 4567."
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "nomenclature",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ],
+    "privateFields": [
+      "author_contacts",
+      "corresponding_author"
+    ]
+  }
+}

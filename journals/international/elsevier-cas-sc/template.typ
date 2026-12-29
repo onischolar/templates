@@ -14,6 +14,10 @@
   let rw = if two-column { 173.8mm } else { 164.6mm }
   let left-margin = if two-column { 18.1mm } else { 13.7mm }
   let codes = meta.at("classification_codes", default: (:))
+  for (k,field) in (("MSC","msc_codes"),("JEL","jel_codes"),("PACS","pacs_codes")) {
+    let value=meta.at(field,default:"")
+    if value!="" {codes.insert(k,value)}
+  }
   let panel-present = "abstract" in slots or meta.keywords_list.len() > 0 or codes.len() > 0
   let secs = ("graphical-abstract", "highlights").filter(s => s in slots)
   let ids = authors.filter(a => a.at("orcid", default: "") != "")
@@ -23,8 +27,8 @@
     let cc = s.clusters()
     if cc.len() > max { cc.slice(0, max - 1).join("") + "…" } else { s }
   }
-  let run-author = if named and authors.len() > 0 { short(meta.at("short_authors", default: authors.first().name + if authors.len() > 1 { " et al." } else { "" }), 65) } else { "" }
-  let run-title = short(meta.at("running_head", default: meta.title), 90)
+  let run-author = if named and authors.len() > 0 { short((if meta.at("short_authors",default:"") not in (none,""){meta.short_authors}else{authors.first().name + if authors.len() > 1 { " et al." } else { "" }}), 65) } else { "" }
+  let run-title = short((if meta.at("running_head",default:"") not in (none,""){meta.running_head}else{meta.title}), 90)
   set columns(gutter: 18pt)
   set document(title: meta.title, author: names)
   set page(width: if two-column {210mm} else {192mm}, height: if two-column {280mm} else {262mm},

@@ -1,0 +1,68 @@
+{
+  "id": "apsce-icce-computers-in-education-conference-paper",
+  "name": {
+    "zh": "亚太计算机教育国际大会（ICCE）全文",
+    "en": "APSCE International Conference on Computers in Education (ICCE) Paper"
+  },
+  "description": {
+    "zh": "适用于亚太计算机教育学会国际计算机教育大会全文、短文及海报论文。",
+    "en": "For full, short and poster papers at the Asia-Pacific Society for Computers in Education International Conference on Computers in Education."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ICCE 2025 Publications Format",
+    "url": "https://icce2025.study.iitm.ac.in/call-for-papers"
+  },
+  "params": {
+    "proceedings_header": {
+      "type": "string",
+      "label": {
+        "zh": "论文集页首题注",
+        "en": "Proceedings imprint"
+      },
+      "description": {
+        "zh": "填写大会本届官方公布的论文集题注（编辑、年份、会议名称）。",
+        "en": "Enter the current official proceedings imprint (editors, year, conference name)."
+      },
+      "default": "Proceedings of the International Conference on Computers in Education. Asia-Pacific Society for Computers in Education",
+      "setup": true
+    },
+    "corresponding_author": {
+      "type": "number",
+      "label": {
+        "zh": "通讯作者序号",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "填写通讯作者序号；署名按名字在前、姓全大写填写。",
+        "en": "Corresponding author’s position in the author list; enter names with given name first and surname uppercase."
+      },
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "funding",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "corresponding_author"
+    ]
+  }
+}

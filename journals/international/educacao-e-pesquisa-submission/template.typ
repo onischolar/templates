@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset: (left: 4cm))
   show: oni-figures.with(layout:p=>{
     oni-figure-layout(p)
     if p.kind in (table,image) and p.note==none{
@@ -27,7 +27,7 @@
   show heading.where(level:2):set text(style:"italic")
   show heading.where(level:3):set text(weight:"regular",style:"italic")
   show quote.where(block:true):set text(size:11pt)
-  show quote.where(block:true):set block(inset:(left:4cm,right:0pt))
+
   set figure.caption(position:top)
   show figure.where(kind:table):set figure(supplement:tr([Tabela],[Table],[Tabla]))
   show figure.where(kind:image):set figure(supplement:tr([Figura],[Figure],[Figura]))

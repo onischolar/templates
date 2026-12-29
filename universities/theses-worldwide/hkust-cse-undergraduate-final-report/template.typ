@@ -61,7 +61,7 @@
     br()
   }
   let pg(l)=l.page() - query(bstart).first().location().page() + 1
-  if m("toc",d:true)!=false and has(s("body")){
+  if has(s("body")){
     short([Table of Contents],below:32pt)
     {
       let row(c,l,indent:0pt)=block(width:100%,above:0pt,below:6pt,plain(link(l,[

@@ -48,7 +48,7 @@
     if named and has(p("supervisor")){v(10pt);[Orientador(a): #p("supervisor")]}
     if named and has(p("co_supervisor")){parbreak();[Coorientador(a): #p("co_supervisor")]}
   })
-  show: oni-academic-defaults.with(continued:tr(("(continua)","(continuação)","(conclusão)"),("(continues)","(continued)","(conclusion)")),repeat-caption:true)
+  show: oni-academic-defaults.with(quote-inset: (left: 4cm), continued:tr(("(continua)","(continuação)","(conclusão)"),("(continues)","(continued)","(conclusion)")),repeat-caption:true)
   show: oni-figures.with(layout:q=>{
     q.captions
     q.words
@@ -265,7 +265,7 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:0pt,spacing:0pt)
   set footnote.entry(separator:line(length:50mm,stroke:.5pt))
   show quote.where(block:true):set text(size:10pt)
-  show quote.where(block:true):set block(inset:(left:40mm))
+
   show quote.where(block:true):set par(first-line-indent:0pt,leading:0pt)
   set math.equation(numbering:"(1)",supplement:tr([Equação],[Equation]))
   set heading(numbering:"1.1")

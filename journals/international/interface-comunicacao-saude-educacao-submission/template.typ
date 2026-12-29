@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset: (left: 4cm))
   show: oni-figures
   let has(v) = v not in (none, "", [], [ ], ())
   let s(k) = slots.at(k, default: none)
@@ -24,7 +24,7 @@
   set footnote(numbering: "(a)")
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 1.5pt, spacing: 1.5pt)
-  show quote.where(block: true): set block(inset: (left: 4cm), above: 12pt, below: 12pt)
+  show quote.where(block: true): set block(above: 12pt, below: 12pt)
   show quote.where(block: true): set text(size: 10pt)
   show quote.where(block: true): set par(leading: 1.5pt, spacing: 1.5pt)
   set figure(numbering: "1", gap: 5pt)

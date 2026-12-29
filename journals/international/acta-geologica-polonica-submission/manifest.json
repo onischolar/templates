@@ -1,0 +1,89 @@
+{
+  "id": "acta-geologica-polonica-submission",
+  "name": {
+    "zh": "《波兰地质学报》投稿论文",
+    "en": "Acta Geologica Polonica — Research manuscript"
+  },
+  "description": {
+    "zh": "适用于《Acta Geologica Polonica》研究论文及独立插图、图版。",
+    "en": "For Acta Geologica Polonica research manuscripts, with separate text figures and plates."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-geologica-polonica-submission/citation.csl",
+  "reference": {
+    "label": "Acta Geologica Polonica — Author Guidelines",
+    "url": "https://wydawnictwo.pan.pl/index.php/agp/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿、完整核对稿或独立插图、图版。",
+        "en": "Choose manuscript, complete copy, separate text figures, or separate plates."
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "plates"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Text figures"
+        },
+        "plates": {
+          "zh": "独立图版",
+          "en": "Plates"
+        }
+      },
+      "default": "manuscript"
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址，含邮政编码。",
+        "en": "Mailing address of the corresponding author, including the postal code."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "repositories",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "plates"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.19.0"
+}

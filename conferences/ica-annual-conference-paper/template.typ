@@ -39,7 +39,7 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show:oni-figures
   set math.equation(numbering:"(1)")
-  let body-format(c)=if has(c){if apa-layout{oni-run-in-headings(c,levels:(4,5))}else{c}}
+  let body-format(c)=if apa-layout{oni-run-in-headings(c,levels:(4,5))}else{c}
   let section(t,k)=if present(k){heading(numbering:none,t);s(k);parbreak()}
   let title(t:meta.title)=if has(t){block(width:100%,below:15.6pt,sticky:true,align(center,strong(t)))}
   let notice(en,zh,tw)=block(width:100%,above:6pt,below:6pt,text(style:"italic",if g("lang") in ("zh-TW","zh-HK","zh-Hant"){tw}else if meta.lang_code=="zh"{zh}else{en}))

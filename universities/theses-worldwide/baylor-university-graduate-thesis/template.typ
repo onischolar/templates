@@ -26,7 +26,7 @@
   }
   let appendix-mode=state("baylor-appendix",false)
   let number(n)=if appendix-mode.get(){[#numbering("A",calc.max(1,counter(heading).get().first())).#n]}else{[#calc.max(1,counter(heading).get().first()).#n]}
-  show: oni-academic-defaults.with(table-align:center,continued:(page,last)=>if page>0{
+  show: oni-academic-defaults.with(quote-inset: (left:.5in,right:.5in),table-align:center,continued:(page,last)=>if page>0{
     block(width:100%,inset:(bottom:4pt),align(center,[Table #number(counter(figure.where(kind:table)).get().first()) (continued)]))
   })
   set document(title:meta.title,author:names,keywords:meta.at("keywords",default:()))
@@ -137,7 +137,7 @@
       set footnote.entry(indent:36pt,gap:db,clearance:db,separator:line(length:1.5in,stroke:.5pt))
       show footnote.entry:set text(size:10pt)
       show footnote.entry:set par(leading:1.5pt,spacing:1.5pt,first-line-indent:0pt)
-      show quote.where(block:true):set block(inset:(left:.5in,right:.5in),above:db,below:db)
+      show quote.where(block:true):set block(above:db,below:db)
       show quote.where(block:true):set par(leading:sb,spacing:sb,first-line-indent:0pt)
       let start()={next();counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);counter(footnote).update(0);v(.5in)}
       let body(c)=for x in seq(oni-run-in-headings(c)){if major(x){start()};x}

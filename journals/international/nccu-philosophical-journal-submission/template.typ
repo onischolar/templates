@@ -3,7 +3,7 @@
 
 #let oni-template(meta: (:),slots: (:))={
   let en=meta.lang_code=="en"
-  show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({if en{[(Continued)]}else{[（續）]};v(4pt)})},repeat-caption:true)
+  show: oni-academic-defaults.with(quote-inset:(left:3em,right:2em),continued:(i,last)=>if i>0{block({if en{[(Continued)]}else{[（續）]};v(4pt)})},repeat-caption:true)
   show: body => if en{body}else{oni-caption-en-above(body)}
   let m(k)=meta.at(k,default:"")
   let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
@@ -67,7 +67,7 @@
   show heading.where(level:1):set text(size:14pt)
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(width:100%,above:9pt,below:9pt,sticky:true)
-  show quote.where(block:true):set block(inset:(left:3em,right:2em),above:8pt,below:8pt)
+  show quote.where(block:true):set block(above:8pt,below:8pt)
   set figure(numbering:if en{"1"}else{"一"},gap:4pt)
   show figure:set block(above:6pt,below:6pt)
   show figure.where(kind:image):set figure(supplement:label([圖],[Figure]))

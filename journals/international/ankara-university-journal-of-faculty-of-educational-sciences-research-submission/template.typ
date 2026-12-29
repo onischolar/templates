@@ -17,9 +17,15 @@
   let section(t,c)=if has(c){heading(numbering:none,t);c;parbreak()}
   let note-counter=counter("ils-endnote")
   let combine(a,b)=if has(a) and has(b){a;parbreak();b}else if has(a){a}else{b}
+  let appendix=s("appendix")
+  let appendix-count=if has(appendix){appendix.at("children",default:(appendix,)).filter(x=>x.func()==heading and x.depth==1).len()}else{0}
+  let one-appendix=appendix-count==1
   set document(title:meta.title,author:authors.map(a=>a.name))
   show:oni-academic-defaults
   show:oni-figures
+  show ref:r=>context if one-appendix and r.element!=none and r.element.func()==heading and r.element.level==1 and r.element.numbering=="A.1"{
+    link(r.target,local([Appendix],[Ek]))
+  }else{r}
   set page(width:160mm,height:235mm,margin:(x:20mm,top:30mm,bottom:20mm),numbering:"1",number-align:bottom+center)
   set text(font:("Times New Roman",)+latin-serif,size:10pt,top-edge:1em,bottom-edge:0pt,lang:if tr{"tr"}else{"en"},region:if tr{"TR"}else{"GB"})
   set par(justify:true,first-line-indent:(amount:7.5mm,all:true),leading:1.5pt,spacing:7.5pt)
@@ -98,16 +104,39 @@
     titlepart()
     let native=if tr{combine(s("abstract"),s("abstract-tr"))}else{combine(s("abstract"),s("abstract-en"))}
     let translated=if tr{s("abstract-en")}else{s("abstract-tr")}
-    let keys=meta.keywords_list.join("; ")
-    let keys2=if tr{meta.keywords_en_list.join("; ")}else{g("keywords_tr")}
+    let keys=meta.keywords_list.join(", ")
+    let keys2=if tr{meta.keywords_en_list.join(", ")}else{g("keywords_tr").replace(";",",")}
     abst(native,keys,turkish:tr)
     let translated-title=if tr{g("title_en")}else{g("title_tr")}
     if has(translated-title){title(translated-title,size:20pt)}
     abst(translated,keys2,turkish:not tr)
-    if has(s("body")){oni-run-in-headings(s("body"))}
+    let ethics=fin("ethics-statement")
+    let methods-h(h)={
+      let c=h.body
+      c.has("text") and lower(c.text) in ("yöntem","yontem","method","methods","methodology","materials and methods","material and method","araştırma yöntemi")
+    }
+    if has(s("body")){
+      let b=s("body")
+      let nodes=b.at("children",default:(b,))
+      let match=nodes.any(x=>x.func()==heading and methods-h(x))
+      {
+        show heading.where(level:1):it=>{
+          it
+          if has(ethics) and methods-h(it){
+            block(width:100%,above:7.5pt,below:7.5pt,{
+              set par(first-line-indent:(amount:7.5mm,all:true),justify:true)
+              set text(weight:"regular")
+              set align(left)
+              ethics
+            })
+          }
+        }
+        oni-run-in-headings(b)
+      }
+      if has(ethics) and not match{section(local([Method: Ethics Committee Decision],[Yöntem: Etik Kurul Kararı]),ethics)}
+    }
     s("tables")
     s("figures")
-    section(local([Compliance with Ethical Standards],[Etik Kurul Onayı]),fin("ethics-statement"))
     section(local([Informed Consent],[Bilgilendirilmiş Onam]),fin("consent"))
     if named{section(local([Acknowledgements],[Teşekkür]),s("acknowledgements"));section(local([Funding],[Finansman]),s("funding"))}
     if has(s("body")){required(local([Conflict of Interest],[Çıkar Çatışması]),fin("competing-interests"))}else{section(local([Conflict of Interest],[Çıkar Çatışması]),fin("competing-interests"))}
@@ -116,17 +145,20 @@
     section(local([Declaration of Generative AI Use],[Yapay Zekâ Kullanımı]),fin("ai-disclosure"))
     endnotes()
     if has(s("bibliography")) or has(s("bib_manual")){
+      pagebreak(weak:true)
       heading(numbering:none,local([References],[Kaynakça]))
       if has(s("bibliography")){render-bib(s("bibliography"),size:10pt,leading:1.5pt,entry-spacing:1.5pt,hanging-indent:.5in)}else{s("bib_manual")}
     }
+    section(local([Ethics Committee Decision],[Etik Kurul Kararı]),ethics)
     if has(s("appendix")){
       counter(heading).update(0)
       set heading(numbering:"A.1",supplement:local([Appendix],[Ek]))
       set figure(numbering:n=>numbering("A1",calc.max(1,counter(heading).get().first()),n))
       set math.equation(numbering:n=>[(#numbering("A1",calc.max(1,counter(heading).get().first()),n))])
       show heading.where(level:1):h=>{
+        pagebreak(weak:true)
         for c in (counter(figure.where(kind:image)),counter(figure.where(kind:table)),counter(math.equation)){c.update(0)}
-        block(width:100%,sticky:true,above:18pt,below:7.5pt,context align(center,strong([#local([Appendix],[Ek]) #counter(heading).display("A") #h.body])))
+        block(width:100%,sticky:true,above:18pt,below:7.5pt,context align(center,strong([#local([Appendix],[Ek])#if not one-appendix{[ #counter(heading).display("A")]} #h.body])))
       }
       oni-run-in-headings(s("appendix"))
     }

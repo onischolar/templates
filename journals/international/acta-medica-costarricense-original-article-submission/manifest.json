@@ -1,0 +1,212 @@
+{
+  "id": "acta-medica-costarricense-original-article-submission",
+  "name": {
+    "en": "Acta Médica Costarricense – Original Article",
+    "zh": "《哥斯达黎加医学学报》原创研究论文投稿"
+  },
+  "description": {
+    "en": "For original research manuscripts submitted to Acta Médica Costarricense.",
+    "zh": "适用于Acta Médica Costarricense原创研究论文投稿。"
+  },
+  "category": "journal",
+  "lang": "es-CR",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-medica-costarricense-original-article-submission/references.csl",
+  "reference": {
+    "label": "Acta Médica Costarricense — Instrucciones para las personas autoras",
+    "url": "https://www.scielo.sa.cr/revistas/amc/normas.pdf#page=1"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "按投稿需要选择部分；双盲投稿请开启软件的匿名开关。",
+        "en": "Choose a component; enable the software anonymity switch for double-blind submission."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "tables",
+        "figures",
+        "legends",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure legends"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "西语稿的英文译题。",
+        "en": "English translation of the Spanish manuscript title."
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "英语稿的西语译题。",
+        "en": "Spanish translation of the English manuscript title."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过45个字符。",
+        "en": "Running title, no more than 45 characters."
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "zh": "英语稿的西语关键词，分号分隔。",
+        "en": "Spanish keywords for an English manuscript, separated by semicolons."
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": {
+        "zh": "西语稿的英文关键词，分号分隔。",
+        "en": "English keywords for a Spanish manuscript, separated by semicolons."
+      },
+      "default": ""
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通信作者电子邮件及联系信息。",
+        "en": "Corresponding author email and contact information."
+      },
+      "default": ""
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "缩略语",
+        "en": "Abbreviations"
+      },
+      "description": {
+        "zh": "按字母顺序列出缩略语及全称。",
+        "en": "List abbreviation and full term in alphabetical order."
+      },
+      "default": ""
+    },
+    "manuscript_counts": {
+      "type": "string",
+      "label": {
+        "zh": "全文页数与图表数",
+        "en": "Manuscript counts"
+      },
+      "description": {
+        "zh": "独立标题页填写全文稿的页数、表数、图数，例如 8；2；3。",
+        "en": "For standalone title page: pages, tables and figures in the main manuscript, e.g. 8; 2; 3."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-es-aim",
+    "abstract-es-methods",
+    "abstract-es-results",
+    "abstract-es-conclusion",
+    "abstract-en-aim",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusion",
+    "body",
+    "introduction",
+    "methods",
+    "statistics",
+    "results",
+    "discussion",
+    "conclusion",
+    "conclusions",
+    "ethical-approval",
+    "anonymous-ethical-approval",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflict-of-interest",
+    "anonymous-conflict-of-interest",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflict-of-interest",
+      "ethical-approval"
+    ]
+  },
+  "class": "article"
+}

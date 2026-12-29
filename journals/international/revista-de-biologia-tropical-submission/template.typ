@@ -9,7 +9,7 @@
   let blind=m("is_blind",default:false)
   let people=if blind{()}else{m("authors",default:())}
   let units=people.map(a=>a.at("affiliation_list",default:()).map(u=>u.at("name",default:""))).flatten().filter(u=>has(u)).dedup()
-  let spanish=m("lang",default:"es")!="en"
+  let spanish=meta.lang_code!="en"
   let lang=if spanish{"es"}else{"en"}
   let tr(es,en)=if spanish{es}else{en}
   let mode=m("document_mode",default:"manuscript")

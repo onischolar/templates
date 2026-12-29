@@ -1,0 +1,82 @@
+{
+  "id": "ecpa-european-conference-precision-agriculture-paper",
+  "name": {
+    "zh": "欧洲精准农业大会（ECPA）全文与海报摘要",
+    "en": "European Conference on Precision Agriculture (ECPA) Full Paper and Poster Document"
+  },
+  "description": {
+    "zh": "适用于欧洲精准农业大会全文及海报论文集的两页扩展摘要。",
+    "en": "For European Conference on Precision Agriculture full papers and two-page extended abstracts for the poster book."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/ecpa-european-conference-precision-agriculture-paper/ecpa-author-date.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "16th ECPA Author Instructions for Paper Preparation",
+    "url": "https://www.ispag.org/Events/ECPA/Abstract/Author_Instructions"
+  },
+  "params": {
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Paper type"
+      },
+      "description": {
+        "zh": "全文7–8页；海报文稿2页。摘要及结论不引文献。作者姓名使用首字母与姓。",
+        "en": "Full paper 7–8 pages; poster document 2 pages. No citations in abstract or conclusions. Use initials and surname."
+      },
+      "default": "full",
+      "options": [
+        "full",
+        "poster"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全文",
+          "en": "Full paper"
+        },
+        "poster": {
+          "zh": "海报扩展摘要",
+          "en": "Poster extended abstract"
+        }
+      },
+      "setup": true
+    },
+    "corresponding_author": {
+      "type": "number",
+      "label": {
+        "zh": "通讯作者序号",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "按署名顺序填写通讯作者序号。",
+        "en": "Position of the corresponding author in the author list."
+      },
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "funding",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "corresponding_author"
+    ]
+  }
+}

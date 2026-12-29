@@ -61,12 +61,13 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt)
   let sec(t,k)=if has(s(k)){heading(level:1,t);s(k)}
   if au.len()>0{
-    v(42pt)
+    v(54pt)
     block(width:100%,below:24pt,{
-      set par(first-line-indent:0pt)
+      set text(size:10pt)
+      set par(first-line-indent:0pt,justify:true)
       for (i,a) in au.enumerate(){
         if i>0{[, ]}
-        [#a.name#if has(a.at("affiliation",default:"")){super(str(i+1))}#if a.at("corresponding",default:false){super([\*])}]
+        [#upper(a.name)#if has(a.at("affiliation",default:"")){super(str(i+1))}#if a.at("corresponding",default:false){super([\*])}]
       }
     })
   }

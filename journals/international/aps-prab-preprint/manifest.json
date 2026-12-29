@@ -16,6 +16,49 @@
     "label": "APS Physical Review Accelerators and Beams author instructions and REVTeX 4.2f class",
     "url": "https://journals.aps.org/prab/authors"
   },
-  "params": {},
-  "requires": "0.18.4"
+  "params": {
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作组",
+        "en": "Collaboration"
+      },
+      "description": "Name of the collaboration, if any.",
+      "default": ""
+    },
+    "superscript_address": {
+      "type": "boolean",
+      "label": {
+        "zh": "单位上标",
+        "en": "Superscript affiliations"
+      },
+      "description": "Use superscript affiliation markers.",
+      "default": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Date shown on the manuscript.",
+      "default": ""
+    },
+    "preprint_number": {
+      "type": "string",
+      "label": {
+        "zh": "预印本编号",
+        "en": "Preprint number"
+      },
+      "description": "Preprint or report identifier.",
+      "default": ""
+    }
+  },
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "collaboration",
+      "preprint_number"
+    ]
+  }
 }

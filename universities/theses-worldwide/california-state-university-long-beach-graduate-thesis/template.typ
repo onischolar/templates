@@ -139,7 +139,7 @@
     pagebreak(weak:true)
     set page(numbering:"1",margin:(top:1in,bottom:78pt,left:1in,right:1in),footer:folio("1"),footer-descent:6pt)
     counter(page).update(1)
-    show: oni-academic-defaults.with(continued:(p,last)=>if p==0{none}else{
+    show: oni-academic-defaults.with(quote-inset: (left:.5in),continued:(p,last)=>if p==0{none}else{
       context layout(size => {
         let offset = calc.min(0pt,(size.width - 6.5in)/2)
         pad(bottom:4pt,align(left,move(dx:offset,text(size:12pt,weight:"bold")[TABLE #counter(figure.where(kind:table)).display("1"). Continued])))
@@ -189,7 +189,7 @@
     set footnote.entry(separator:line(length:2in,stroke:.5pt))
     show footnote.entry:set text(size:12pt)
     show footnote.entry:set par(first-line-indent:(amount:.5in,all:true),leading:single,spacing:14pt)
-    show quote.where(block:true):set block(inset:(left:.5in))
+    
     show link:set text(fill:black)
     counter(heading).update(0)
     if has(at("body")){

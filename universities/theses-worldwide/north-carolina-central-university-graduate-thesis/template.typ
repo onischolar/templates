@@ -16,7 +16,7 @@
   let app=if has(at("appendix")){seq(at("appendix"))}else{()}
   let foot()=context align(center,counter(page).display("1"))
   set document(title:meta.title,author:if has(name){(name,)}else{()})
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(quote-inset: (left:.5in))
   set page(paper:"us-letter",margin:margins,header:none,footer:none)
   set text(font:font,size:sz,top-edge:sz,bottom-edge:0pt,lang:meta.lang_code)
   set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -150,8 +150,7 @@
     show figure.where(kind:image):set figure.caption(position:bottom)
     set table(inset:(x:4pt,y:4pt),align:left+top)
     show table:set par(first-line-indent:0pt,leading:single,spacing:single)
-    show quote.where(block:true):set block(inset:(left:.5in,right:.5in))
-    show quote.where(block:true):set par(first-line-indent:0pt,leading:single,spacing:single)
+        show quote.where(block:true):set par(first-line-indent:0pt,leading:single,spacing:single)
     show footnote.entry:set par(first-line-indent:.5in,leading:single,spacing:lead)
     set footnote.entry(gap:lead)
     counter(heading).update(0)

@@ -49,7 +49,130 @@
       },
       "description": "Show line numbers for review.",
       "default": false
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊名",
+        "en": "Journal"
+      },
+      "description": "Target journal full name.",
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": "Short title for the running head.",
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Manuscript category, e.g. Research article.",
+      "default": ""
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Digital object identifier, e.g. 10.1000/182.",
+      "default": ""
+    },
+    "publication_year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年",
+        "en": "Publication year"
+      },
+      "description": "Year of publication.",
+      "default": ""
+    },
+    "journal_volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Journal volume"
+      },
+      "description": "Volume number.",
+      "default": ""
+    },
+    "journal_issue": {
+      "type": "string",
+      "label": {
+        "zh": "期号",
+        "en": "Journal issue"
+      },
+      "description": "Issue number.",
+      "default": ""
+    },
+    "public_status": {
+      "type": "string",
+      "label": {
+        "zh": "出版状态",
+        "en": "Publication status"
+      },
+      "description": "Publication status, e.g. advance access.",
+      "default": ""
+    },
+    "number_sections": {
+      "type": "boolean",
+      "label": {
+        "zh": "节编号",
+        "en": "Section numbering"
+      },
+      "description": "Number manuscript headings.",
+      "default": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Subtitle of the manuscript, if any.",
+      "default": ""
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Date received by the journal.",
+      "default": ""
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "Revision date.",
+      "default": ""
+    },
+    "accepted_date": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": "Date accepted by the journal.",
+      "default": ""
     }
   },
-  "requires": "0.18.4"
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "public_status",
+      "doi"
+    ]
+  }
 }

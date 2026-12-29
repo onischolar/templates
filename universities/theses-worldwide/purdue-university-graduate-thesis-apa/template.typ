@@ -131,7 +131,7 @@
         }
       })
     }
-    show: oni-academic-defaults.with(continued: (p,last) => if p==0 { none } else {
+    show: oni-academic-defaults.with(quote-inset: (left:.5in),continued: (p,last) => if p==0 { none } else {
       context {
         let app = query(<purdue-appendix-start>).any(loc=>loc.location().page() <= here().page())
         let prefix = if app {numbering("A",counter(heading).get().first())}else{""}
@@ -175,8 +175,7 @@
     set table(inset: (x: 3pt, y: 3pt), align: left + top)
     show footnote.entry: set text(size: 10pt)
     show footnote.entry: set par(first-line-indent: 0pt, justify: true, leading: single, spacing: 3pt)
-    show quote.where(block: true): set block(inset: (left: .5in))
-    show link: set text(fill: black)
+        show link: set text(fill: black)
     counter(heading).update(0)
     let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}
     let top(c)=c.func()==heading and { let l=c.fields().at("level", default:auto); if l==auto{c.fields().at("depth", default:1)==1}else{l==1} }

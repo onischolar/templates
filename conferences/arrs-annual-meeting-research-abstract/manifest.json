@@ -1,0 +1,116 @@
+{
+  "id": "arrs-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国伦琴射线学会（ARRS）年会研究摘要",
+    "en": "ARRS Annual Meeting Research and Educational Abstract"
+  },
+  "description": {
+    "zh": "适用于美国伦琴射线学会年会口头研究报告、科学及教育在线海报摘要和网站文字稿核对。",
+    "en": "For American Roentgen Ray Society Annual Meeting oral research, scientific online poster and educational online poster abstracts, with an online text-field checking copy."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ARRS 2027 — Call for Abstracts",
+    "url": "https://www2.arrs.org/am27/call-for-abstracts-arrs-2027/"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy or online text fields; this is not an uploaded PDF.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "abstract": {
+          "en": "Online text fields",
+          "zh": "网站文字稿"
+        }
+      },
+      "setup": true
+    },
+    "category": {
+      "type": "string",
+      "label": {
+        "zh": "投稿类别",
+        "en": "Presentation category"
+      },
+      "description": "Choose oral research, scientific poster, or educational poster.",
+      "default": "oral",
+      "options": [
+        "oral",
+        "scientific",
+        "educational"
+      ],
+      "optionLabels": {
+        "oral": {
+          "en": "Oral presentation",
+          "zh": "口头报告"
+        },
+        "scientific": {
+          "en": "Scientific online poster",
+          "zh": "科学研究在线海报"
+        },
+        "educational": {
+          "en": "Educational online poster",
+          "zh": "教学在线海报"
+        }
+      },
+      "setup": true
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Name of the author presenting the work.",
+      "default": ""
+    },
+    "subject_category": {
+      "type": "string",
+      "label": {
+        "zh": "学科主题",
+        "en": "Subject category"
+      },
+      "description": "Topic or subspecialty selected in the portal.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "funding",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

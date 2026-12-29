@@ -1,0 +1,137 @@
+{
+  "id": "revista-de-matematica-teoria-y-aplicaciones-submission",
+  "name": {
+    "en": "Revista de Matemática: Teoría y Aplicaciones – Research Article",
+    "zh": "《数学：理论与应用》研究论文投稿"
+  },
+  "description": {
+    "zh": "适用于Revista de Matemática: Teoría y Aplicaciones研究论文投稿。",
+    "en": "For research manuscripts submitted to Revista de Matemática: Teoría y Aplicaciones."
+  },
+  "lang": "es-CR",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-matematica-teoria-y-aplicaciones-submission/references.csl",
+  "reference": {
+    "label": "Revista de Matemática: Teoría y Aplicaciones — Directrices para autores/as",
+    "url": "https://revistas.ucr.ac.cr/index.php/rmatematica/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿或独立文件。",
+        "en": "Choose the manuscript or an independent submission file."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "非英文稿的英文译题。",
+        "en": "English translation of the manuscript title."
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "非西语稿的西语译题。",
+        "en": "Spanish translation of the manuscript title."
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": {
+        "zh": "非英文稿的英文关键词，分号分隔。",
+        "en": "English keywords for a non-English manuscript, separated by semicolons."
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "zh": "非西语稿的西语关键词，分号分隔。",
+        "en": "Spanish keywords for a non-Spanish manuscript, separated by semicolons."
+      },
+      "default": ""
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC分类",
+        "en": "MSC 2020"
+      },
+      "description": {
+        "zh": "数学学科分类，例如 60G15；62J05。",
+        "en": "Math Subject Classification, e.g. 60G15; 62J05."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "anonymous-conflict-of-interest",
+    "bibliography",
+    "figures",
+    "tables",
+    "cover-letter"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "cover-letter"
+    ]
+  },
+  "class": "article",
+  "category": "journal"
+}

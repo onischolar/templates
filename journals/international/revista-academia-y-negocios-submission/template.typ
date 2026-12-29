@@ -16,7 +16,7 @@
   show: oni-academic-defaults
   set page(paper:"us-letter",margin:(left:79pt,right:62pt,top:67pt,bottom:60pt),numbering:"1",number-align:bottom+right)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:code)
-  set par(justify:true,first-line-indent:0pt,leading:3.87pt,spacing:3.87pt)
+  set par(justify:true,first-line-indent:0pt,leading:3.87pt,spacing:13.87pt)
   set heading(numbering:none)
   show heading:set text(size:12pt,weight:"bold")
   show heading:set block(width:100%,sticky:true,above:20pt,below:10pt)

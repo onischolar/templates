@@ -2,7 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:),slots: (:)) = {
-  show: oni-academic-defaults.with(continued:if meta.lang_code=="en" {("(continues)","(continued)","(conclusion)")}else{("(continua)","(continuação)","(conclusão)")},repeat-caption:true)
+  show: oni-academic-defaults.with(quote-inset: (left: 4cm), continued:if meta.lang_code=="en" {("(continues)","(continued)","(conclusion)")}else{("(continua)","(continuação)","(conclusão)")},repeat-caption:true)
   let g(k,default:"")=meta.at(k,default:default)
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[])
@@ -222,7 +222,7 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt)
   show quote.where(block:true):set text(size:10pt)
   show quote.where(block:true):set par(first-line-indent:0pt,leading:2pt)
-  show quote.where(block:true):set block(inset:(left:4cm))
+
   counter(heading).update(0)
   {
     show heading.where(level:1):set align(left)

@@ -31,7 +31,7 @@
   let names=if not meta.is_blind {meta.authors.map(a=>a.name).filter(a=>a not in (none,""))}else{()}
   let title=meta.title
   let work=("abstract","abstract-en","abstract-fi","acknowledgements","body","bibliography","appendix").any(has)
-  show:oni-academic-defaults.with(table-align:left)
+  show:oni-academic-defaults.with(quote-inset:(left:10mm,right:10mm),table-align:left)
   set document(title:if title in (none,[],"") {degree-label()}else{title},author:names)
   let side=if fi {25mm}else{20mm}
   set page(paper:"a4",margin:(top:13mm,bottom:25mm,left:side,right:side),numbering:none)
@@ -124,7 +124,7 @@
     show footnote.entry:set text(size:10pt)
     show footnote.entry:set par(leading:4.5pt,spacing:3pt)
     set math.equation(numbering:"(1)",number-align:right)
-    show quote.where(block:true):set block(inset:(left:10mm,right:10mm),above:8pt,below:8pt)
+    show quote.where(block:true):set block(above:8pt,below:8pt)
     if has("acknowledgements") and not meta.is_blind {
       heading(level:1,numbering:none,outlined:false,tr([Kiitokset],[Acknowledgements]))
       s("acknowledgements")

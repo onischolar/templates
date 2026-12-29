@@ -1,0 +1,134 @@
+{
+  "id": "eccm-european-composite-materials-conference-paper",
+  "name": {
+    "zh": "欧洲复合材料会议（ECCM）全文",
+    "en": "European Conference on Composite Materials (ECCM) Full Paper"
+  },
+  "description": {
+    "zh": "适用于欧洲复合材料会议全文，按现行官方模板的4—8页规范。",
+    "en": "For full papers at the European Conference on Composite Materials, following the official four-to-eight-page manuscript format."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/eccm-european-composite-materials-conference-paper/eccm-vancouver.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ECCM22 Call for Abstracts and Papers — Full Paper Template",
+    "url": "https://www.ntnu.edu/eccm22/call-for-abstracts"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": {
+        "zh": "投稿稿不排脚注；完整核对稿保留脚注。",
+        "en": "Submission omits footnotes; Complete checking copy retains them."
+      },
+      "default": "submission",
+      "options": [
+        "submission",
+        "complete"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "投稿稿",
+          "en": "Submission"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "setup": true
+    },
+    "conference_heading": {
+      "type": "string",
+      "label": {
+        "zh": "会议页眉",
+        "en": "Conference header"
+      },
+      "description": {
+        "zh": "会议届次、全名、日期及地点。",
+        "en": "Conference edition, full name, dates and location."
+      },
+      "default": "Proceedings of the 22nd European Conference on Composite Materials • ECCM22 • 21–25 June 2026 • Oslo, Norway",
+      "setup": true
+    },
+    "paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper ID"
+      },
+      "description": {
+        "zh": "会议系统分配的稿号。",
+        "en": "Paper identifier assigned by the conference."
+      },
+      "default": ""
+    },
+    "corresponding_author": {
+      "type": "number",
+      "label": {
+        "zh": "通讯作者序号",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "按署名顺序填写通讯作者的序号。",
+        "en": "Position of the corresponding author in the author list."
+      },
+      "default": 1
+    },
+    "publication_doi": {
+      "type": "string",
+      "label": {
+        "zh": "出版 DOI",
+        "en": "Publication DOI"
+      },
+      "description": {
+        "zh": "已分配的DOI；投稿时留空。",
+        "en": "Assigned publication DOI; leave blank for submission."
+      },
+      "default": ""
+    },
+    "copyright_author": {
+      "type": "string",
+      "label": {
+        "zh": "版权署名",
+        "en": "Copyright credit"
+      },
+      "description": {
+        "zh": "出版方提供的版权年份与署名。",
+        "en": "Publisher-provided copyright year and credit."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "funding",
+    "acknowledgements",
+    "appendix",
+    "nomenclature",
+    "bibliography",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "corresponding_author",
+      "publication_doi",
+      "copyright_author"
+    ]
+  }
+}

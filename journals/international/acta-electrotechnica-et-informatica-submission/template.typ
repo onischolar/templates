@@ -94,12 +94,10 @@
       block(width:100%,above:8pt,below:12pt,text(size:10pt,style:"italic",[*Keywords:* #meta.keywords_list.join(", ")]))
     }
   })
-  // The current guide forbids ordinary hyphenation. Only a solid token
-  // wider than a complete column gains invisible wrap opportunities.
-  show regex("[A-Za-z0-9]{30,}"): token => context {
-    if measure(token).width > 85.5mm {
-      token.text.clusters().chunks(10).map(c=>c.join()).join(sym.zws)
-    } else {token}
+  // Unbroken technical strings may be wider than a column or an indented list.
+  // Allow wrapping only in long solid tokens; do not hyphenate ordinary words.
+  show regex("[A-Za-z0-9]{30,}"): token => {
+    token.text.clusters().chunks(8).map(c=>c.join()).join(sym.zws)
   }
   if has(s("introduction")){heading([Introduction]);s("introduction")}
   s("body")

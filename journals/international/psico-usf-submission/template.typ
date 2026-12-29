@@ -10,7 +10,7 @@
   let authors = if named { meta.authors } else { () }
   let mode = g("document_part", d: "main")
   let lead = 15.6pt
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset: (left: 1.27cm))
   show: oni-figures
   set document(title: meta.title, author: authors.map(a => a.name), keywords: meta.keywords_list)
   set page(paper: "a4", margin: (x: 3cm, y: 2.5cm), numbering: none, header: context {
@@ -41,7 +41,7 @@
     c
   }
   show table.cell: set par(first-line-indent: 0pt, leading: lead, spacing: lead, justify: false)
-  show quote.where(block: true): set block(inset: (left: 1.27cm), above: lead, below: lead)
+  show quote.where(block: true): set block(above: lead, below: lead)
   show quote.where(block: true): set par(first-line-indent: 0pt)
   set footnote(numbering: "1")
   show footnote.entry: set text(size: 12pt)

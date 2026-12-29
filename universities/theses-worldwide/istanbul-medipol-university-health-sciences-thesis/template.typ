@@ -20,7 +20,7 @@
   let margin=(left:40mm,right:25mm,y:30mm)
   set document(title:meta.title,author:if has(person){(person,)}else{()})
   set footnote(numbering:page-footnotes("1"))
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset: (left:2cm))
   show: oni-figures
   set page(paper:"a4",margin:margin,numbering:none)
   set text(font:("Times New Roman",)+latin-serif,size:12pt,top-edge:1em,bottom-edge:0pt,lang:l("tr","en"),hyphenate:false)
@@ -189,7 +189,6 @@
   show footnote.entry:set par(leading:1.5pt,spacing:1.5pt,first-line-indent:0pt)
   show quote.where(block:true):set text(size:10pt)
   show quote.where(block:true):set par(leading:1.5pt,spacing:1.5pt,first-line-indent:0pt)
-  show quote.where(block:true):set block(inset:(left:2cm))
   s("body")
   if has(s("bibliography")) or has(s("bib_manual")){
     next()

@@ -138,8 +138,9 @@
           block(text(size: 8pt)[#strong[Keywords:] #meta.keywords_list.join(", ")])
         }
         for k in ("MSC", "PACS", "JEL") {
-          let codes = meta.at("classification_codes", default: (:))
-          if k in codes { block(text(size: 8pt)[#strong[#k:] #codes.at(k)]) }
+          let custom = meta.at(lower(k)+"_codes", default: "")
+          let code = if custom!="" {custom} else {meta.at("classification_codes",default:(:)).at(k,default:"")}
+          if code != "" { block(text(size: 8pt)[#strong[#k:] #code]) }
         }
       })
     }

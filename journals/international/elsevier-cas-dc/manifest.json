@@ -4,7 +4,10 @@
     "zh": "Elsevier CAS（双栏）",
     "en": "Elsevier CAS (double column)"
   },
-  "description": {"zh": "适用于采用 CAS 双栏格式的 Elsevier 期刊投稿。","en": "For submissions to Elsevier journals that use the two-column CAS format."},
+  "description": {
+    "zh": "适用于采用 CAS 双栏格式的 Elsevier 期刊投稿。",
+    "en": "For submissions to Elsevier journals that use the two-column CAS format."
+  },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
@@ -13,5 +16,66 @@
     "label": "Elsevier CAS official samples (CTAN)",
     "url": "https://ctan.org/pkg/els-cas-templates"
   },
-  "params": {}
+  "params": {
+    "classification_msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC分类号",
+        "en": "MSC classification"
+      },
+      "description": "MSC classification codes, if applicable.",
+      "default": ""
+    },
+    "classification_jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classification"
+      },
+      "description": "JEL classification codes, if applicable.",
+      "default": ""
+    },
+    "classification_pacs": {
+      "type": "string",
+      "label": {
+        "zh": "PACS分类号",
+        "en": "PACS classification"
+      },
+      "description": "PACS classification codes, if applicable.",
+      "default": ""
+    },
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Short author list"
+      },
+      "description": "Short author names for the running head.",
+      "default": ""
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题名",
+        "en": "Running head"
+      },
+      "description": "Short running title.",
+      "default": ""
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "审稿行距",
+        "en": "Review spacing"
+      },
+      "description": "Use expanded review line spacing.",
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "short_authors",
+      "running_head"
+    ]
+  }
 }

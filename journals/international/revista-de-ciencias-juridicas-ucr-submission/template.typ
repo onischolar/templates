@@ -20,7 +20,7 @@
   show heading.where(level:2):set text(size:12pt,weight:"bold")
   show heading.where(level:3):set text(size:12pt,weight:"regular",style:"italic")
   show heading.where(level:4):set text(size:12pt,weight:"regular",style:"italic")
-  set footnote(numbering:"*")
+  set footnote(numbering:"1")
   show footnote.entry:set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:1.5pt,spacing:1.5pt)
   set table(align:left+top,inset:(x:4pt,y:4pt))
@@ -51,7 +51,7 @@
           if i==0 and has(m("telephone")){[#tr([Teléfono:],[Telephone:],c:[Telefono:]) #m("telephone")]},
           if i==0 and has(s("author-bio")){s("author-bio")}
         ).filter(has).join([; ])
-        block(width:100%,align(right,[#a.name#if has(info){footnote(info)}]))
+        block(width:100%,align(right,[#a.name#if has(info){footnote(numbering:n=>"*"*(i+1),info)}]))
       }
       if people.len()==0{
         if has(m("telephone")){block(width:100%,m("telephone"))}
@@ -111,6 +111,7 @@
     s("appendix")
   }
   cover()
+  counter(footnote).update(0)
   if has(s("body")) or has(s("introduction")) or has(s("abstract")) or has(s("abstract-es")) or has(s("abstract-en")) or has(s("abstract-it")){
     pagebreak(weak:true)
   }

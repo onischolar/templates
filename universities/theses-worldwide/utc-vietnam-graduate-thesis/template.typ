@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset: (left:2cm))
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[])
   let get(k)=if meta.at(k,default:none)==none{""}else{str(meta.at(k))}
@@ -177,7 +177,7 @@
   show table.cell:set text(size:body-size)
   show table.cell:set par(first-line-indent:0pt,leading:single,spacing:single,justify:false)
   set math.equation(numbering:n=>[(#counter(heading).get().first().#n)],supplement:[Công thức])
-  show quote.where(block:true):set block(inset:(left:2cm))
+  
   show footnote.entry:set text(size:11pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:single,spacing:single)
   {

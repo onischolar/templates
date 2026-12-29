@@ -1,0 +1,162 @@
+{
+  "id": "jurnal-komunikasi-malaysian-journal-of-communication-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "马来西亚传播学报投稿",
+    "en": "Jurnal Komunikasi: Malaysian Journal of Communication Research Submission"
+  },
+  "description": {
+    "zh": "适用于马来西亚传播学报的英语、马来语研究论文投稿。",
+    "en": "For English- and Malay-language research articles submitted to Jurnal Komunikasi: Malaysian Journal of Communication."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Jurnal Komunikasi: Malaysian Journal of Communication – Author guidelines and manuscript template",
+    "url": "https://ejournal.ukm.my/mjc/pages/view/guide"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "body",
+    "methods",
+    "ethics",
+    "ethics-blind",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "author-biographies",
+    "author-contacts",
+    "reviewers"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿时使用匿名开关，按须知选择独立文件。",
+        "en": "Use the blind-review switch and select the required separate file."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "biodata",
+        "reviewers"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "biodata": {
+          "zh": "作者简介与致谢",
+          "en": "Biodata and acknowledgement"
+        },
+        "reviewers": {
+          "zh": "推荐审稿人",
+          "en": "Suggested reviewers"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "马来语主稿的英文译题。",
+        "en": "English title of a Malay-language manuscript."
+      }
+    },
+    "title_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语题名",
+        "en": "Malay title"
+      },
+      "description": {
+        "zh": "英文主稿的马来语译题。",
+        "en": "Malay translation of the English title."
+      }
+    },
+    "keywords_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语关键词",
+        "en": "Malay keywords"
+      },
+      "description": {
+        "zh": "用分号分隔，例如：教育；传播。",
+        "en": "Semicolon-separated Malay keywords, e.g. pendidikan; komunikasi."
+      }
+    },
+    "author_phone": {
+      "type": "string",
+      "label": {
+        "zh": "作者电话",
+        "en": "Author telephone"
+      },
+      "description": {
+        "zh": "封面各作者联系方式。",
+        "en": "Telephone contact details for the cover page."
+      }
+    },
+    "ethics_statement": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "description": {
+        "zh": "人类参与者或数据研究的伦理审批机构与编号。",
+        "en": "Ethics approval body and number for research on human participants or data."
+      }
+    },
+    "ethics_statement_blind": {
+      "type": "string",
+      "label": {
+        "zh": "匿名伦理审批",
+        "en": "Blinded ethics approval"
+      },
+      "description": {
+        "zh": "匿名审稿可公开的审批说明，不含可识别作者信息。",
+        "en": "Ethics approval statement suitable for blind review, without identifying details."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_phone",
+      "ethics_statement"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-contacts",
+      "reviewers",
+      "acknowledgements",
+      "funding",
+      "ethics"
+    ]
+  }
+}

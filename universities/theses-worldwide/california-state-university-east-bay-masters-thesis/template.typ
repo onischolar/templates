@@ -30,7 +30,7 @@
     if start!=none {align(right,numbering("1",here().page()-start.location().page()+1))}
   }
   set document(title:meta.title,author:if has(name){(name,)}else{()})
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(quote-inset: (left:.5in,right:.5in))
   set page(paper:"us-letter",margin:margin-spec,header:none,footer:none)
   set text(font:family,size:sz,top-edge:sz,bottom-edge:0pt,lang:"en")
   set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -153,7 +153,7 @@
     show heading.where(level:4):set text(style:"italic")
     show heading.where(level:5):set text(weight:"regular",style:"italic")
     show heading.where(level:6):set text(weight:"regular")
-    show quote.where(block:true):set block(inset:(left:.5in,right:.5in),above:lead,below:lead)
+    show quote.where(block:true):set block(above:lead,below:lead)
     show quote.where(block:true):set par(first-line-indent:0pt,leading:single,spacing:lead)
     set figure(numbering:"1",gap:6pt)
     show figure:set block(above:lead,below:lead)

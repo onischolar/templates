@@ -43,7 +43,9 @@
   let get(k) = meta.at(k, default: "")
   let slot(k) = slots.at(k, default: none)
   // The editorial submission itself must contain neither authors nor funding.
-  set document(title: meta.title, author: ())
+  let named = not meta.is_blind
+  let people = if named {meta.authors} else {()}
+  set document(title: meta.title, author: people.map(a=>a.name))
   let lead = 5.25pt
   set page(paper: "a4", margin: 25.4mm, numbering: "1", number-align: center + bottom)
   set text(font: zh-serif, size: 10.5pt, lang: "zh", fill: black, top-edge: 1em, bottom-edge: 0pt)
@@ -60,6 +62,14 @@
   }
   title(meta.title)
   title(meta.at("title_en", default: ""), font: latin-serif, lang: "en")
+  if people.len()>0 {
+    block(width:100%,above:4pt,below:6pt,people.map(a=>a.name).join("、"))
+    for a in people {
+      let units=a.at("affiliation_list",default:()).map(x=>x.name).filter(has)
+      if units.len()>0 {block(width:100%,[#a.name：#units.join("；")])}
+      if has(a.at("email",default:"")) {block(width:100%,a.email)}
+    }
+  }
   let field(label, body, size: 10.5pt, font: zh-kai, lang: "zh") = if has(body) {
     block(width: 100%, {
       set text(font: font, size: size, lang: lang)
@@ -114,7 +124,13 @@
   if has(slot("appendix")) {
     render-appendix(slot("appendix"))
   }
-  field([致谢：], get("anonymous_ack_text"), font: zh-serif)
+  if named {
+    field([基金项目：],slot("funding"),font:zh-serif)
+    field([致谢：],if has(slot("acknowledgements")){slot("acknowledgements")}else{get("anonymous_ack_text")},font:zh-serif)
+  }else{
+    field([致谢：],get("anonymous_ack_text"),font:zh-serif)
+
+  }
   let refs = slots.at("bib_entries", default: ())
   let manual = slot("bib_manual")
   if refs.len() > 0 or has(manual) {

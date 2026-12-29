@@ -111,7 +111,10 @@
         "zh": "现地址",
         "en": "Present address"
       },
-      "description": "Author name and current postal address, if different from the research affiliation."
+      "description": {
+        "zh": "填写现址。地址与研究时单位不同时填写。",
+        "en": "Current postal address if different from the research affiliation."
+      }
     },
     "conflict_status": {
       "type": "string",
@@ -158,6 +161,17 @@
           "en": "None"
         }
       }
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "zh": "现址作者姓名",
+        "en": "Present-address author"
+      },
+      "description": {
+        "zh": "填写作者列表中完全一致的姓名，以便脚注对应作者。",
+        "en": "Name exactly as listed among authors, to attach the address footnote correctly."
+      }
     }
   },
   "slotOrder": [
@@ -202,7 +216,8 @@
       "correspondence_email",
       "correspondence_address",
       "group_name",
-      "present_address"
+      "present_address",
+      "present_address_author"
     ],
     "privateSlots": [
       "ethics",

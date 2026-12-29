@@ -61,6 +61,87 @@
         "en": "Supplement description"
       },
       "description": "Brief description of the supplementary file, up to 30 words."
+    },
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊名",
+        "en": "Journal"
+      },
+      "description": "Target journal full name.",
+      "default": ""
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Manuscript category, e.g. Research article.",
+      "default": ""
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题名",
+        "en": "Running head"
+      },
+      "description": "Short running title.",
+      "default": ""
+    },
+    "volume_label": {
+      "type": "string",
+      "label": {
+        "zh": "卷期",
+        "en": "Volume label"
+      },
+      "description": "Journal volume and issue, e.g. 42(1).",
+      "default": ""
+    },
+    "volume_year": {
+      "type": "string",
+      "label": {
+        "zh": "卷年",
+        "en": "Volume year"
+      },
+      "description": "Publication year, e.g. 2026.",
+      "default": ""
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "Assigned article identifier.",
+      "default": ""
+    },
+    "crossmark_url": {
+      "type": "string",
+      "label": {
+        "zh": "Crossmark链接",
+        "en": "Crossmark URL"
+      },
+      "description": "Crossmark link, if supplied by the journal.",
+      "default": ""
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Date received by the journal.",
+      "default": ""
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "Revision date.",
+      "default": ""
     }
   },
   "slotOrder": [
@@ -76,5 +157,11 @@
     "appendix",
     "bibliography"
   ],
-  "requires": "0.19.0"
+  "requires": "0.19.0",
+  "review": {
+    "privateFields": [
+      "running_head",
+      "crossmark_url"
+    ]
+  }
 }

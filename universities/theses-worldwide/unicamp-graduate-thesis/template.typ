@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset: (left: 4cm))
   let val(k, default: "") = {
     let v = meta.at(k, default: default)
     if v in ("", none) { default } else { v }
@@ -187,7 +187,7 @@
   show heading.where(level: 3): h => heading-block(h, italic: true)
   show heading.where(level: 4): h => heading-block(h)
   show heading.where(level: 5): h => heading-block(h, italic: true)
-  show quote.where(block: true): set block(inset: (left: 4cm))
+
   show quote.where(block: true): set par(first-line-indent: 0pt, leading: size * .15)
   show footnote.entry: set par(first-line-indent: 0pt, leading: size * .15, justify: false)
   set figure(numbering: "1", gap: 5pt)

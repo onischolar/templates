@@ -43,7 +43,7 @@
   show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)):set text(size:11pt,weight:"regular",style:"italic")
   show quote.where(block:true):q=>block(width:100%,inset:(left:.5in,right:.58in),above:25.3pt,below:25.3pt,{
     set par(first-line-indent:0pt,leading:14.3pt,spacing:14.3pt,justify:true)
-    text(size:10pt,q.body)
+    text(size:11pt,q.body)
     if q.attribution!=none{parbreak();align(right,[— #q.attribution])}
   })
   set figure(numbering:"1",gap:6pt)
@@ -52,7 +52,7 @@
   set figure.caption(separator:[: ])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
-  show figure.caption:set text(size:10pt)
+  show figure.caption:set text(size:11pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:14.3pt,spacing:14.3pt)
   show figure.caption:set block(width:100%,sticky:true,below:6pt)
   show figure.caption:set align(left)
@@ -156,7 +156,7 @@
   }
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none,local([References],[Rujukan]))
-    if has(s("bibliography")){render-bib(s("bibliography"),size:10pt,leading:13pt,entry-spacing:13pt,hanging-indent:.5in)}else{s("bib_manual")}
+    if has(s("bibliography")){render-bib(s("bibliography"),size:11pt,leading:14.3pt,entry-spacing:14.3pt,hanging-indent:.5in)}else{s("bib_manual")}
   }
   let tail()={
     if named{

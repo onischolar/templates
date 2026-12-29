@@ -226,6 +226,24 @@
       },
       "description": "填写对应上传 PDF 的总页数，例如 2。",
       "default": 1
+    },
+    "heading_translations": {
+      "type": "string",
+      "label": {
+        "zh": "英文目录译文",
+        "en": "English contents titles"
+      },
+      "description": "每行填写中文标题|英文标题。也可用分号分隔各条。",
+      "default": ""
+    },
+    "statement_page_count": {
+      "type": "number",
+      "label": {
+        "zh": "声明PDF页数",
+        "en": "Statement PDF pages"
+      },
+      "description": "已签声明PDF的页数，例如 2。",
+      "default": 1
     }
   },
   "review": {
@@ -245,7 +263,25 @@
       "publications",
       "biography",
       "declaration",
-      "acknowledgements"
+      "acknowledgements",
+      "research-outcomes",
+      "defence-committee"
     ]
-  }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "research-outcomes",
+    "research-outcomes-blind",
+    "defence-committee",
+    "declaration",
+    "index",
+    "acknowledgements",
+    "biography"
+  ]
 }

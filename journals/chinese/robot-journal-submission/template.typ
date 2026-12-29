@@ -153,7 +153,9 @@
     heading(numbering:none)[附录]
     {counter(heading).update(0);set heading(numbering:"A.1");slots.appendix}
   }
-  let submitted(it,title,heads,fields) = {
+  let submitted(it,title,heads,fields,slot) = {
+    let supplied=slot in slots
+    if supplied {heading(numbering:none,title);slots.at(slot)}
     if it.len()>0 {
       let cols=fields.len()
       let content=it.enumerate().map(((k,x))=>{
@@ -162,30 +164,31 @@
           if v!="" and field in ("url","product_url"){link(v)}else{v}
         }))
       }).flatten()
-      place(bottom,scope:"parent",float:true,clearance:10pt,block(width:100%,breakable:false,{
+      let rows = {
         set text(size:8.5pt)
         set par(first-line-indent:0pt,leading:2pt)
+        table(columns:(1fr,) * cols,table.header(..heads.map(x=>strong(x))),..content)
+      }
+      if supplied {rows}
+      else {place(bottom,scope:"parent",float:true,clearance:10pt,block(width:100%,breakable:false,{
         align(center,strong(title))
-        table(columns:(1fr,) * cols,
-          table.header(..heads.map(x=>strong(x))),..content)
-      }))
+        rows
+      }))}
     }
   }
   if named {
     submitted(meta.at("funding_items",default:()),[表 A.1　本文基金项目信息表],
       ([基金序号],[基金全称],[项目课题名],[项目号],[项目负责人],[起止时间]),
-      ("index","funding_name","project","grant","person","period"))
+      ("index","funding_name","project","grant","person","period"),"funding-information")
     submitted(meta.at("preprints",default:()),[本文手稿的预印本发布情况],
       ([序号],[预印本平台],[本文预印本平台链接],[发布语种],[发布日期],[已向本刊投稿的声明]),
-      ("index","platform","url","language","date","declared"))
+      ("index","platform","url","language","date","declared"),"preprint-information")
   }
-  if "product-information" in slots {
+  let products=meta.at("product_items",default:())
+  if "product-information" in slots or products.len()>0 {
     heading(numbering:none)[表 B.1　本文产品及型号信息表]
-    slots.at("product-information")
-  } else {
-    let products=meta.at("product_items",default:())
+    if "product-information" in slots {slots.at("product-information")}
     if products.len()>0 {
-      heading(numbering:none)[表 B.1　本文产品及型号信息表]
       let rows=products.map(x=>{
         let url=x.at("url",default:"")
         let model=x.at("model",default:"")

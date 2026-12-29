@@ -62,15 +62,17 @@
 
   set table(stroke:(x:none,y:.45pt),inset:(x:4pt,y:4pt))
   let part=g("document_part",d:"preview")
+  let address-owner=g("present_address_author")
+  let address-linked=has(s("present-address")) and has(address-owner) and a.filter(x=>x.name==address-owner).len()==1
   let main-content() = {
     if has(meta.title) {block(width:100%,below:10pt,text(weight:"bold",size:16pt,meta.title))}
     if a.len()>0 {
       block(width:100%,below:8pt,[
-        #a.map(x=>[#x.name#if has(marks(x)){super(units(x).map(u=>numbering("a",orgs.position(v=>v.name==u.name)+1)).join(","))}#if x.at("corresponding",default:false){super("*")}#if has(s("present-address")) and x.name==g("present_address_author"){footnote(s("present-address"))}]).join(", ")
-        #if has(s("present-address")) and not a.any(x=>x.name==g("present_address_author")){footnote([Present address: #s("present-address")])}
+        #a.map(x=>[#x.name#if has(marks(x)){super(units(x).map(u=>numbering("a",orgs.position(v=>v.name==u.name)+1)).join(","))}#if x.at("corresponding",default:false){super("*")}#if address-linked and x.name==address-owner{footnote(s("present-address"))}]).join(", ")
       ])
       for (i,u) in orgs.enumerate(){block(width:100%,text(size:11pt,[#super(numbering("a",i+1)) #u.name]))}
     }
+    if not meta.is_blind and not address-linked and has(s("present-address")){block(width:100%)[Present address: #if has(address-owner){[#address-owner — ]}#s("present-address")]}
     if not meta.is_blind{
       contact()
       if a.len()==0 and has(s("present-address")){sec("present-address",[Present address])}

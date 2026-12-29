@@ -5,7 +5,7 @@
     else if meta.lang_code == "es" { ("(continúa)", "(continuación)", "(conclusión)") }
     else if meta.lang_code == "fr" { ("(suite)", "(suite)", "(fin)") }
     else { ("(continua)", "(continuação)", "(conclusão)") }
-  show: oni-academic-defaults.with(continued: marks, repeat-caption: true)
+  show: oni-academic-defaults.with(continued: marks, repeat-caption: true, quote-inset: (left: 3cm))
   show: oni-figures
   let has(v) = v not in (none, "", [], [ ], ())
   let s(k) = slots.at(k, default: none)
@@ -50,7 +50,7 @@
   show table.cell: set text(size: 10pt)
   show table.cell: set par(first-line-indent: 0pt, leading: 3.8pt, spacing: 3.8pt)
   show quote.where(block: true): set text(size: 11pt)
-  show quote.where(block: true): set block(inset: (left: 3cm), above: 8pt, below: 8pt)
+  show quote.where(block: true): set block(above: 8pt, below: 8pt)
   show quote.where(block: true): set par(first-line-indent: 0pt, leading: 1.65pt)
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 2pt)

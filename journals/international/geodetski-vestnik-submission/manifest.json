@@ -1,0 +1,119 @@
+{
+  "id": "geodetski-vestnik-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《测绘学报》（斯洛文尼亚）投稿论文",
+    "en": "Geodetski vestnik — Research article"
+  },
+  "description": {
+    "zh": "适用于斯洛文尼亚测绘学会期刊 Geodetski vestnik 的学术论文、专业论文及作者登记表。",
+    "en": "For research and professional manuscripts and article registration submitted to Geodetski vestnik."
+  },
+  "reference": {
+    "label": "Geodetski vestnik — Instructions for authors and manuscript template",
+    "url": "https://www.geodetski-vestnik.com/en/navodila"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geodetski-vestnik-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Export the main manuscript or the separate registration form.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "registration"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "registration": {
+          "zh": "作者登记表",
+          "en": "Registration form"
+        }
+      }
+    },
+    "title_sl": {
+      "type": "string",
+      "label": {
+        "zh": "斯洛文尼亚语题名",
+        "en": "Slovenian title"
+      },
+      "description": "Slovenian translation of the English title, if available.",
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation of the Slovenian title.",
+      "default": ""
+    },
+    "keywords_sl": {
+      "type": "string",
+      "label": {
+        "zh": "斯洛文尼亚语关键词",
+        "en": "Slovenian keywords"
+      },
+      "description": "Up to eight Slovenian keywords, separated by commas.",
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位或职称",
+        "en": "Academic titles"
+      },
+      "description": "Academic titles in author order, separated by semicolons.",
+      "default": ""
+    },
+    "place_date": {
+      "type": "string",
+      "label": {
+        "zh": "地点与日期",
+        "en": "Place and date"
+      },
+      "description": "Place and date of the registration, e.g. Ljubljana, 12 December 2026.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-sl",
+    "abstract-en",
+    "body",
+    "conclusion",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "conflict-of-interest",
+    "cover-letter"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "place_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "conflict-of-interest",
+      "cover-letter"
+    ]
+  }
+}

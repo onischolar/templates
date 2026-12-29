@@ -8,9 +8,8 @@
   let mode=g("document_part",d:"review")
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
-  let short=g("article_type",d:"regular")=="communication"
   let accepted=mode=="final" or mode=="preview"
-  let body-size=if short{9pt}else{10pt}
+  let body-size=10pt
   let units(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup()
   let details(a)=(
     ..units(a),a.at("address",default:""),a.at("phone",default:""),a.at("fax",default:"")

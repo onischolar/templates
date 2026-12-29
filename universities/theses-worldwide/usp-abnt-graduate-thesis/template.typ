@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults.with(continued: ("(continua)", "(continuação)", "(conclusão)"), repeat-caption: true)
+  show: oni-academic-defaults.with(quote-inset: (left: 4cm), continued: ("(continua)", "(continuação)", "(conclusão)"), repeat-caption: true)
   let val(k, fallback: "") = {
     let v = meta.at(k, default: fallback)
     if v in (none, "") { fallback } else { v }
@@ -237,7 +237,7 @@
     set par(first-line-indent: 0pt, justify: false)
     [#num(h) #emph(h.body)]
   })
-  show quote.where(block: true): set block(inset: (left: 4cm))
+
   show quote.where(block: true): set text(size: 10pt)
   show quote.where(block: true): set par(first-line-indent: 0pt, leading: 1.5pt, spacing: 1.5pt)
   set figure(numbering: "1", gap: 5pt)

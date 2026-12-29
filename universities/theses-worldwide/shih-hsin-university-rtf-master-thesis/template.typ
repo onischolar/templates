@@ -118,7 +118,7 @@
   if zh-abs not in (none, []) {
     h0(zh([中文摘要]))
     { set par(first-line-indent: 0pt); zh(zh-abs) }
-    let kw = g("keywords_zh", default: if en { "" } else { meta.keywords })
+    let kw = (if g("keywords_zh") not in (none,""){g("keywords_zh")}else if en{""}else{meta.keywords})
     if kw != "" { parbreak(); zh([#emph([關鍵詞：]) #kw]) }
     next()
   }

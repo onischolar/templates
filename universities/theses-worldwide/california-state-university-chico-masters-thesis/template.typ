@@ -36,7 +36,7 @@
     for (i,r) in rows.enumerate(){if i>0{linebreak()};r}
   }
   set document(title:meta.title,author:if has(name){(name,)}else{()})
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(quote-inset: (left:.5in))
   set page(paper:"us-letter",margin:(top:1in,left:1in,right:1in,bottom:1.25in),header:none,footer:none)
   set text(font:font,size:sz,top-edge:sz,bottom-edge:0pt,lang:"en",hyphenate:false)
   set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -159,7 +159,7 @@
     show heading.where(level:4):it=>[#underline(it.body). ]
     show heading.where(level:5):it=>[#h(.5in)#underline(it.body). ]
     show heading.where(level:6):it=>block(width:100%,above:lead,below:lead,sticky:true,underline(it.body))
-    show quote.where(block:true):set block(inset:(left:.5in))
+    
     show quote.where(block:true):set par(first-line-indent:0pt,leading:single,spacing:single)
     set figure(numbering:"1",gap:6pt)
     set figure.caption(separator:[. ])

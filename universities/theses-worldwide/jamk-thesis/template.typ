@@ -18,7 +18,7 @@
   let navy=rgb("#171044")
   let work=("abstract","abstract-fi","abstract-en","declaration","glossary","body","bibliography","appendix").any(has)
   let main=("body","bibliography","appendix","glossary").any(has)
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(quote-inset:(left:0.5in))
   set document(title:if title in ("",none,[]) {degree()}else{title},author:names)
   set text(font:("Aptos",)+latin-sans,lang:if fi {"fi"}else{"en"},size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(justify:false,leading:8.7pt,spacing:20.7pt,first-line-indent:0pt)
@@ -171,7 +171,6 @@
       set math.equation(numbering:"(1)")
       show quote.where(block:true):set text(style:"italic")
       show quote.where(block:true):set par(leading:3.2pt,spacing:3.2pt)
-      show quote.where(block:true):set block(inset:(left:10mm))
       if has("body"){s("body")}
       if has("bibliography") {
         pagebreak(weak:true)

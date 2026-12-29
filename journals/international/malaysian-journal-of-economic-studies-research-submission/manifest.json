@@ -1,0 +1,108 @@
+{
+  "name": {
+    "zh": "马来西亚经济研究学报投稿",
+    "en": "Malaysian Journal of Economic Studies Research Submission"
+  },
+  "description": {
+    "zh": "适用于马来西亚经济研究学报的英语研究论文和政策研究稿件。",
+    "en": "For English-language economic research and applied policy articles submitted to the Malaysian Journal of Economic Studies."
+  },
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Malaysian Journal of Economic Studies Author Guidelines",
+    "url": "https://mjes.um.edu.my/index.php/MJES/about/submissions"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "cover-letter",
+    "derivation"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择投稿主稿、独立题页、投稿信、完整稿或另附推导。",
+        "en": "Select the manuscript, title page, cover letter, complete manuscript or separate derivation."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "cover-letter",
+        "complete",
+        "derivation"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "derivation": {
+          "zh": "独立公式推导",
+          "en": "Separate derivation"
+        }
+      },
+      "setup": true
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类",
+        "en": "JEL classification"
+      },
+      "description": {
+        "zh": "例如 C22、F21、F23。",
+        "en": "For example, C22; F21; F23."
+      }
+    },
+    "contact_details": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Corresponding author contact"
+      },
+      "description": {
+        "zh": "通信作者当前邮寄地址、电话等。",
+        "en": "Current postal address and telephone for the corresponding author."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "contact_details"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "cover-letter"
+    ]
+  },
+  "id": "malaysian-journal-of-economic-studies-research-submission",
+  "requires": "0.19.0",
+  "category": "journal",
+  "class": "article"
+}

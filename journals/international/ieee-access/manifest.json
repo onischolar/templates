@@ -16,6 +16,59 @@
     "label": "IEEE Access Guide and official Word template",
     "url": "https://ieeeaccess.ieee.org/authors/preparing-your-article/"
   },
-  "params": {},
-  "requires": "0.18.4"
+  "params": {
+    "publication_history": {
+      "type": "string",
+      "label": {
+        "zh": "出版历程",
+        "en": "Publication history"
+      },
+      "description": "Publication history, e.g. received and accepted dates.",
+      "default": ""
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Digital object identifier, e.g. 10.1000/182.",
+      "default": ""
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Journal volume number.",
+      "default": ""
+    },
+    "volume_year": {
+      "type": "string",
+      "label": {
+        "zh": "卷年",
+        "en": "Volume year"
+      },
+      "description": "Publication year, e.g. 2026.",
+      "default": ""
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题名",
+        "en": "Running head"
+      },
+      "description": "Short running title.",
+      "default": ""
+    }
+  },
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "publication_history",
+      "running_head",
+      "doi"
+    ]
+  }
 }

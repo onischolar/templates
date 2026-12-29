@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset:(left:15mm))
   let get(k, default: "") = meta.at(k, default: default)
   let slot(k) = slots.at(k, default: none)
   let has(k) = slot(k) not in (none, [])
@@ -132,7 +132,6 @@
   set footnote.entry(clearance:12pt)
   show quote.where(block:true):set text(size:11pt)
   show quote.where(block:true):set par(leading:1.5pt,spacing:1.5pt)
-  show quote.where(block:true):set block(inset:(left:15mm))
   {
     set par(spacing: 12pt)
     slot("body")

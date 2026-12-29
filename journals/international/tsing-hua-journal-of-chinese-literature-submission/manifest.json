@@ -30,8 +30,8 @@
       ],
       "optionLabels": {
         "manuscript": {
-          "zh": "匿名稿",
-          "en": "Anonymous manuscript"
+          "zh": "主稿",
+          "en": "Manuscript"
         },
         "author-info": {
           "zh": "作者資料附件",
@@ -40,7 +40,10 @@
       },
       "default": "manuscript",
       "setup": true,
-      "description": "主稿不印作者資料，另輸出作者資料頁。語言學稿引用設定選著者年，英文稿選MLA。"
+      "description": {
+        "zh": "投稿主稿須啟用匿名審查；另輸出作者資料附件。語言學稿選著者年，英文稿選MLA。",
+        "en": "Enable anonymous review for submission; export author information separately. Use author-date for linguistics, MLA for English."
+      }
     },
     "author_bio": {
       "type": "string",
@@ -56,7 +59,7 @@
         "zh": "聯絡資料",
         "en": "Contact details"
       },
-      "description": "填通訊作者實際聯絡電郵。"
+      "description": "填通訊作者聯絡電郵。"
     },
     "funding": {
       "type": "string",
@@ -64,7 +67,7 @@
         "zh": "資助項目",
         "en": "Funding"
       },
-      "description": "填實際項目名稱及批准號，僅作者資料附件顯示。"
+      "description": "項目名稱與批准號；具名核對稿及作者資料附件顯示。"
     },
     "traditional_keys": {
       "type": "string",
@@ -97,6 +100,15 @@
         "en": "Chinese keywords"
       },
       "description": "英文主稿時填3到6個中文關鍵詞，以頓號分隔。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "English title"
+      },
+      "description": "English title of the manuscript.",
+      "default": ""
     }
   },
   "slotOrder": [

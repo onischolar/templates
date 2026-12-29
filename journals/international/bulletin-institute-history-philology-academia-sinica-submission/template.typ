@@ -7,8 +7,8 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[])
-  let attachment=m("document_kind")=="author-info" and not meta.is_blind
-  let authors=if attachment{meta.authors}else{()}
+  let attachment=m("document_kind")=="author-info"
+  let authors=if not meta.is_blind{meta.authors}else{()}
   let tokens(x)=if has(x){str(x).split().filter(has)}else{()}
   let traditional=tokens(m("traditional_keys"))
   let wanted=tokens(m("order_keys"))
@@ -29,7 +29,7 @@
   }
   row(meta.title,size:18pt,weight:"bold",pos:center,above:14pt,below:14pt,sticky:true)
   if attachment{
-    if authors.len()>0{row([作者資料],weight:"bold",size:14pt,pos:center)}
+    row([作者資料],weight:"bold",size:14pt,pos:center)
     for a in authors{
       row(a.name,size:12pt,weight:"bold",sticky:true)
       if has(a.at("name_en",default:"")){row(a.name_en,face:latin-serif)}
@@ -40,11 +40,14 @@
       }
       if has(a.at("email",default:"")){row(a.email,face:latin-serif)}
     }
-    if has(m("author_bio")){row([職稱：#m("author_bio")])}
-    if has(m("contact")){row([聯絡資料：#m("contact")])}
-    if has(m("funding")){row([資助項目：#m("funding")])}
-    if has(s("acknowledgements")){row(s("acknowledgements"))}
+    if not meta.is_blind{
+      if has(m("author_bio")){row([職稱：#m("author_bio")])}
+      if has(m("contact")){row([聯絡資料：#m("contact")])}
+      if has(m("funding")){row([資助項目：#m("funding")])}
+      if has(s("acknowledgements")){row(s("acknowledgements"))}
+    }
   }else{
+    if authors.len()>0{row(authors.map(a=>a.name).join([、]),size:12pt,pos:center,above:0pt,below:8pt)}
     if has(s("abstract")){row(s("abstract"),indent:2em,above:8pt,below:8pt)}
     if meta.keywords_list.len()>0{row([#strong[關鍵詞：]#meta.keywords_list.join("　")],below:12pt)}
     set heading(numbering:(..v)=>{
@@ -151,5 +154,6 @@
     if has(m("title_en")){row(m("title_en"),face:latin-serif,size:14pt,weight:"bold",pos:center,above:12pt,sticky:true)}
     if has(s("abstract-en")){row(s("abstract-en"),face:latin-serif,indent:2em)}
     if meta.keywords_en_list.len()>0{row([#strong[Keywords: ]#meta.keywords_en_list.join(", ")],face:latin-serif)}
+    if not meta.is_blind and has(s("acknowledgements")){row([致謝另列於「作者資料附件」，請選擇該文件匯出。],size:10pt)}
   }
 }

@@ -2,11 +2,11 @@
 #import "/__oni__/bib.typ": render-bib,oni-bib-default
 
 #let oni-template(meta:(:),slots:(:))={
-  show: oni-academic-defaults
   let m(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ])
   let ar=m("language")!="english"
+  show: oni-academic-defaults.with(quote-inset:if ar{(right:20mm)}else{(left:20mm)})
   let phd=m("degree")=="doctor"
   let named=not meta.is_blind
   let person=if named{meta.authors.map(a=>a.name).first(default:"")}else{""}
@@ -278,7 +278,6 @@
   show footnote.entry:set text(size:if ar{14pt}else{12pt})
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
   show quote.where(block:true):set par(leading:4pt,spacing:4pt)
-  show quote.where(block:true):set block(inset:if ar{(right:20mm)}else{(left:20mm)})
   {
     show heading.where(level:1):chapter-render
     slots.body

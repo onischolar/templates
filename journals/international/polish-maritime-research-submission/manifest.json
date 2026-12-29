@@ -1,0 +1,76 @@
+{
+  "id": "polish-maritime-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "name": {
+    "zh": "《波兰海事研究》投稿论文",
+    "en": "Polish Maritime Research — Submission"
+  },
+  "description": {
+    "zh": "适用于《波兰海事研究》的海事工程研究论文投稿及补充材料。",
+    "en": "For research papers and supplementary files submitted to Polish Maritime Research."
+  },
+  "reference": {
+    "label": "Polish Maritime Research — Instructions for Authors (2026)",
+    "url": "https://journal.mostwiedzy.pl/pmr/instructions-authors"
+  },
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/polish-maritime-research-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The manuscript includes figures and tables; export the cover letter and supplementary material separately.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title-page",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "cover-letter",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "cover-letter"
+    ]
+  }
+}

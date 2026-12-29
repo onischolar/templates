@@ -164,7 +164,7 @@
     }
     { show heading.where(level: 1): set text(size: 14pt, weight: "regular"); h0(zh([中文摘要])) }
     zh(zh-abs)
-    let kw = g("keywords_zh", default: if en { "" } else { meta.keywords })
+    let kw = (if g("keywords_zh") not in (none,""){g("keywords_zh")}else if en{""}else{meta.keywords})
     if kw != "" { parbreak(); zh([#strong([關鍵字：]) #kw]) }
     next()
   }

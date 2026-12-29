@@ -30,7 +30,10 @@
         "zh": "现地址",
         "en": "Present address"
       },
-      "description": "If an author moved after completing the research, identify that author and give their current address."
+      "description": {
+        "zh": "填写现址。地址与研究时单位不同时填写。",
+        "en": "Current postal address if different from the research affiliation."
+      }
     },
     "document_type": {
       "type": "string",
@@ -64,6 +67,17 @@
         "en": "Appendix number"
       },
       "description": "For the separate supplemental file; number simple appendices 1, 2, and so on."
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "zh": "现址作者姓名",
+        "en": "Present-address author"
+      },
+      "description": {
+        "zh": "填写作者列表中完全一致的姓名，以便脚注对应作者。",
+        "en": "Name exactly as listed among authors, to attach the address footnote correctly."
+      }
     }
   },
   "slotOrder": [
@@ -78,7 +92,8 @@
   "review": {
     "privateFields": [
       "correspondence",
-      "present_address"
+      "present_address",
+      "present_address_author"
     ],
     "privateSlots": [
       "acknowledgements",

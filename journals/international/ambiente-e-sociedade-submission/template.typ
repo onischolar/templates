@@ -14,7 +14,7 @@
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:1in,numbering:"1",number-align:bottom+right)
   set text(font:("Georgia",)+latin-serif,size:12pt,lang:lang,top-edge:1em,bottom-edge:0pt)
-  let lead=12.5pt
+  let lead=8.4pt
   set par(first-line-indent:(amount:12.5mm,all:true),leading:lead,spacing:lead,justify:true)
   
   set heading(numbering:none)

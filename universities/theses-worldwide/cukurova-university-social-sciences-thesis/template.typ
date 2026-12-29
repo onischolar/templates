@@ -24,7 +24,7 @@
   let hdr(n)=context align(right,counter(page).display(n))
   let substantive=has(author) or ("body","approval","ethics","abstract","abstract-tr","abstract-en","preface","acknowledgements","symbols","abbreviations","bibliography","bib_manual","appendix","cv","vita").any(k=>has(s(k)))
   set document(title:meta.title,author:if has(author){(author,)}else{()})
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(quote-inset: (left:13mm))
   show:oni-figures
   let app-label=l([Ek],[Appendix])
   let app-select=heading.where(level:1,supplement:app-label)
@@ -203,7 +203,7 @@
   show table.cell:set par(first-line-indent:0pt,leading:single,spacing:single)
   set table(align:left+top,inset:5pt)
   set math.equation(numbering:"(1)",number-align:right)
-  show quote.where(block:true):set block(inset:(left:13mm))
+  
   show quote.where(block:true):set par(leading:single,first-line-indent:0pt)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:1.5pt,spacing:1.5pt)

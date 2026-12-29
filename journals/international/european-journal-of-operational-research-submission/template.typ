@@ -43,7 +43,7 @@
         if has(x.at("email", default:"")) {
           block(width:100%,x.email)
         }
-        if g("include_orcid",d:false) and has(x.at("orcid",default:"")) {
+        if has(x.at("orcid",default:"")) {
           block(width:100%,text(size:11pt,[#x.name: #x.orcid]))
         }
       }

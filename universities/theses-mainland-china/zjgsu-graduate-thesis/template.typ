@@ -39,7 +39,7 @@
   let title=meta.title
   let subtitle=g("subtitle")
   let compact=(str(title).clusters().len()>36 or subtitle.clusters().len()>30 or g("title_en").clusters().len()>130 or
-    hide("advisor").clusters().len()>23 or hide("field").clusters().len()>26)
+    hide("advisor").clusters().len()>23 or hide("research").clusters().len()>26)
   let course=if g("attendance")=="parttime"{[□全日制　☑非全日制]}else if g("attendance")=="fulltime"{[☑全日制　□非全日制]}else{[□全日制　□非全日制]}
   if blind{
     leaf({

@@ -15,7 +15,7 @@
    set par(first-line-indent:0pt,justify:j,leading:lead,spacing:lead)
    align(a,text(size:n,v))
  })
- let title=if ok(meta.at("title_en",default:"")){meta.title_en}else{meta.title}
+ let title=meta.title
  set document(title:title,author:authors.map(a=>a.name))
  set text(font:latin-serif,size:12pt,lang:"en",region:"GB",top-edge:1em,bottom-edge:0pt)
  set page(paper:"a4",margin:2.5cm,header-ascent:8pt,footer-descent:16pt,

@@ -1,0 +1,73 @@
+{
+  "id": "geosynthetics-conference-paper-and-extended-abstract",
+  "name": {
+    "zh": "Geosynthetics Conference 土工合成材料大会全文与扩展摘要",
+    "en": "Geosynthetics Conference Full Paper and Extended Abstract"
+  },
+  "description": {
+    "zh": "适用于北美Geosynthetics Conference大会全文和一页扩展摘要。",
+    "en": "For full papers and one-page extended abstracts at Geosynthetics Conference."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/geosynthetics-conference-paper-and-extended-abstract/author-date.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "Geosynthetics 2027 Technical Paper and Extended Abstract Template",
+    "url": "https://geosyntheticsconference.com/technical-papers/"
+  },
+  "params": {
+    "export_file": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "全文4–12页，摘要≤200词，不收图表、列表、脚注和引文；扩展摘要约400词、1页。",
+        "en": "Full paper 4–12 pages; abstract ≤200 words, no figures, lists, footnotes or citations. Extended abstract about 400 words, 1 page."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "full",
+        "extended"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete reading copy"
+        },
+        "full": {
+          "zh": "全文投稿稿",
+          "en": "Full paper submission"
+        },
+        "extended": {
+          "zh": "扩展摘要投稿稿",
+          "en": "Extended abstract submission"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "nomenclature",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

@@ -43,9 +43,9 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[])
-  let attachment=m("document_kind")=="author-info" and not meta.is_blind
-  let signed=m("document_kind")=="accepted" and not meta.is_blind
-  let authors=if attachment or signed {meta.authors}else{()}
+  let attachment=m("document_kind")=="author-info"
+  let signed=not meta.is_blind
+  let authors=if signed {meta.authors}else{()}
   let wanted=if has(m("order_keys")){str(m("order_keys")).split().filter(has)}else{()}
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:27mm,numbering:"1",number-align:bottom+center)
@@ -62,13 +62,14 @@
       align(pos,c)
     })
   }
-  let star=if signed and (has(m("funding")) or has(s("acknowledgements"))){
+  let star=if signed and not attachment and (has(m("funding")) or has(s("acknowledgements"))){
     footnote({if has(m("funding")){m("funding");parbreak()};s("acknowledgements")},numbering:_=>[\*])
   }
   row([#meta.title#if not has(m("subtitle")){star}],face:zh-strong,size:20pt,weight:"bold",pos:center,above:12pt,below:14pt,sticky:true)
   if has(m("subtitle")){row([——#m("subtitle")#star],face:zh-kai,size:16pt,pos:center,sticky:true)}
   if star!=none{counter(footnote).update(0)}
   if attachment{
+    if has(m("title_en")){row(m("title_en"),face:latin-serif,size:16pt,weight:"bold",pos:center,sticky:true)}
     row([作者資料],weight:"bold",size:14pt,pos:center,sticky:true)
     for a in authors{
       row(a.name,weight:"bold",sticky:true)
@@ -126,8 +127,10 @@
     if has(s("notes")){s("notes")}
     if signed {
       let units=authors.map(a=>a.at("affiliation_list",default:()).map(u=>u.name).filter(has)).flatten().dedup()
-      if has(m("author_bio")){row([（作者：#m("author_bio")）],size:11pt,pos:right)}
-      else if units.len()>0{row([（作者：#units.join("；")）],size:11pt,pos:right)}
+      if has(m("author_bio")) or units.len()>0{
+        let details=units + (if has(m("author_bio")){(m("author_bio"),)}else{()})
+        row([（作者：#details.dedup().join("；")）],size:11pt,pos:right)
+      }
       if has(m("contact")){row([聯絡資料：#m("contact")],size:10pt)}
     }
     let entries=slots.at("bib_entries",default:()).map(e=>{let copy=e;copy.insert("label",none);copy})

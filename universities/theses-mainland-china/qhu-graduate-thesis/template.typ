@@ -59,7 +59,7 @@
   leaf({
     if not blind{cen([Qinghai University],n:22pt,f:english)}else{v(22pt)}
     v(14pt);cen(endeg,n:22pt,f:english)
-    v(36mm);cen(g("title_en",d:meta.title),n:22pt,f:english)
+    v(36mm);cen((if g("title_en") not in (none,""){g("title_en")}else{meta.title}),n:22pt,f:english)
     v(1fr)
     set text(font:english,size:14pt)
     set par(first-line-indent:0pt,leading:8pt)

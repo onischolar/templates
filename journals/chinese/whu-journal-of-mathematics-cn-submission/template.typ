@@ -57,7 +57,7 @@
       let lab(x)=text(x,font:hei,weight:"bold")
       if "abstract" in slots{row([#lab([摘　要:])#h(.55em)#slots.abstract],indent:22.2pt,just:true)}
       if meta.keywords_list.len()>0{row([#lab([关 键 词:])#h(.55em)#meta.keywords_list.join("; ")],indent:22.2pt)}
-      let cl=if g("clc")!=""{g("clc")}else{g("classification")}
+      let cl=g("clc")
       if g("msc")!="" or cl!=""{
         row([#if g("msc")!=""{[#lab([MR(2010) 主题分类号:]) #g("msc")]}#if g("msc")!="" and cl!=""{h(2em)}#if cl!=""{[#lab([中 图 分 类 号:]) #cl]}],indent:22.2pt)
       }

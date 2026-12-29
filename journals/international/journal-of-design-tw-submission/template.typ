@@ -45,7 +45,7 @@
   let both-zh=meta.lang_code!="en" and slots.at("abstract",default:none) not in (none,[],[ ],"") and slots.at("abstract-zh",default:none) not in (none,[],[ ],"")
   let s(k)=if k=="abstract" and meta.lang_code!="en" and slots.at(k,default:none) in (none,[],[ ],""){slots.at("abstract-zh",default:none)}else{slots.at(k,default:none)}
   let has(c)=c not in (none,"",[])
-  let signed=m("document_kind")=="accepted" and not meta.is_blind
+  let signed=not meta.is_blind
   let authors=if signed {meta.authors}else{()}
   let face=if en{latin-serif}else{zh-serif}
   let wanted=if has(m("order_keys")){str(m("order_keys")).split().filter(has)}else{()}

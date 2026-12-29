@@ -101,6 +101,40 @@
       "description": "Turkish-language keywords, separated by commas.",
       "default": "",
       "setup": false
+    },
+    "similarity_rate": {
+      "type": "string",
+      "label": {
+        "zh": "相似率",
+        "en": "Similarity rate"
+      },
+      "description": "iThenticate percentage excluding references, e.g. 10.",
+      "default": "",
+      "setup": false
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI使用",
+        "en": "Generative AI use"
+      },
+      "description": "Select whether AI tools were used; if used, enter the declaration in the AI disclosure section.",
+      "default": "not-used",
+      "setup": false,
+      "options": [
+        "not-used",
+        "used"
+      ],
+      "optionLabels": {
+        "not-used": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "used": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      }
     }
   }
 }

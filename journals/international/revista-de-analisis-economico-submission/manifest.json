@@ -35,7 +35,10 @@
         "zh": "文件类型",
         "en": "File type"
       },
-      "description": "Export the anonymized manuscript and identifying title page as separate files.",
+      "description": {
+        "zh": "选择主稿或独立题名页。送审主稿时开启匿名开关；平时关掉可核对作者。",
+        "en": "Choose manuscript or title page. Enable anonymity for the review manuscript; turn it off to check author details."
+      },
       "setup": true,
       "options": [
         "manuscript",
@@ -44,8 +47,8 @@
       "default": "manuscript",
       "optionLabels": {
         "manuscript": {
-          "zh": "匿名稿",
-          "en": "Anonymous manuscript"
+          "zh": "主稿",
+          "en": "Manuscript"
         },
         "title-page": {
           "zh": "题名页",
@@ -142,6 +145,15 @@
       },
       "description": "Identify preprints or earlier versions with DOI or URL, or None.",
       "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title of the manuscript.",
+      "default": ""
     }
   },
   "review": {

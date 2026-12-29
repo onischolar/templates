@@ -157,6 +157,14 @@
   set figure(numbering:"1",gap:6pt)
   show figure.where(kind:image):set figure(supplement:if education{[图]}else{[Fig.]})
   show figure.where(kind:table):set figure(supplement:if education{[表]}else{[Table]})
+  // The journal requires English captions; references in Chinese prose retain Chinese labels.
+  show ref: r => context {
+    let e = r.element
+    if r.form == "normal" and r.supplement == auto and e != none and e.func() == figure and e.kind in (image, table) and e.numbering != none {
+      let n = numbering(e.numbering, ..e.counter.at(e.location()))
+      link(r.target, if e.kind == table { [表~#n] } else { [图~#n] })
+    } else { r }
+  }
   show figure.where(kind:image):set figure.caption(position:bottom)
   show figure.where(kind:table):set figure.caption(position:top)
   set figure.caption(separator:h(.5em))

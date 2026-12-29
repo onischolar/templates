@@ -22,6 +22,9 @@ catalog gives each template the ones of its own, for the search; the packages do
 updates no template. `schools` and `phrases` are looked for in the template's Chinese name, the longest school first
 (岘港大学 is not 港大), and `templates` go by id.
 
+checks/pdfua.json lists the templates whose sample manuscript exports as PDF/UA-1 (the check before each release
+writes it); the catalog marks them "pdfua": true.
+
 journals.json lists the journals checked against their own author guidelines to use a template they share with
 others: one row each, with the template id, the journal's full name, its ISSN where known and the guideline that
 was checked. Each name joins its template's aliases, so an author finds the template by the journal they submit to.
@@ -313,6 +316,8 @@ journals = json.loads((root / "journals.json").read_text(encoding="utf-8"))
 assert not (unknown := {j["template"] for j in journals} - ids), f"journals.json names templates that do not exist: {unknown}"
 for journal in journals:
     names["templates"].setdefault(journal["template"], []).append(journal["name"])
+pdfua_file = root / "checks" / "pdfua.json"
+pdfua = set(json.loads(pdfua_file.read_text(encoding="utf-8"))) if pdfua_file.is_file() else set()
 
 
 def aliases(row):
@@ -343,6 +348,8 @@ for manifest in manifests:
         row["requires"] = needed
     if known := aliases(row):
         row["aliases"] = known
+    if row["id"] in pdfua:
+        row["pdfua"] = True
     row["packageUrl"] = f"{published}/{package.name}"
     row["sha256"] = hashlib.sha256(package.read_bytes()).hexdigest()
     catalog.append(row)

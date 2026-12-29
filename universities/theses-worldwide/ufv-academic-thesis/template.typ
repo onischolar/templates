@@ -8,7 +8,7 @@
     slots.insert("abstract",if main in (none,[],[ ]){portuguese}else{[#main#parbreak()#portuguese]})
   }
   let tr(pt,en-text)=if en{en-text}else{pt}
-  show: oni-academic-defaults.with(continued:tr(("(continua)","(continuação)","(conclusão)"),("(continues)","(continued)","(conclusion)")),repeat-caption:true)
+  show: oni-academic-defaults.with(quote-inset: (left: 4cm), continued:tr(("(continua)","(continuação)","(conclusão)"),("(continues)","(continued)","(conclusion)")),repeat-caption:true)
   show: oni-figures.with(layout:q=>{
     q.captions
     q.words
@@ -217,7 +217,7 @@
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:2pt)
   show quote.where(block:true):set text(size:10pt)
   show quote.where(block:true):set par(leading:0pt,first-line-indent:0pt)
-  show quote.where(block:true):set block(inset:(left:40mm))
+
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:0pt,first-line-indent:0pt)
   show footnote.entry:set align(left)

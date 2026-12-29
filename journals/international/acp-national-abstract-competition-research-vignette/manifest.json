@@ -1,0 +1,156 @@
+{
+  "id": "acp-national-abstract-competition-research-vignette",
+  "name": {
+    "zh": "美国内科医师学会（ACP）全国学术摘要竞赛",
+    "en": "ACP National Abstract Competition Research and Clinical Vignette"
+  },
+  "description": {
+    "zh": "适用于美国内科医师学会内科学年会全国学术摘要竞赛的研究和病例摘要及在线文字稿核对。",
+    "en": "For the American College of Physicians (ACP) Internal Medicine Meeting National Abstract Competition research abstracts and clinical vignettes, including a text-only online submission checking copy."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ACP National Abstract Competition FAQs — 2027",
+    "url": "https://www.acponline.org/membership/residents/competitions-awards/acp-national-abstract-competitions/acp-national-abstract-competition-faqs"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy or text-only online abstract.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "abstract": {
+          "zh": "网站文字摘要",
+          "en": "Online text abstract"
+        }
+      },
+      "setup": true
+    },
+    "category": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类别",
+        "en": "Abstract category"
+      },
+      "description": "Choose the competition category.",
+      "default": "clinical",
+      "options": [
+        "basic",
+        "clinical",
+        "quality",
+        "value",
+        "wellbeing",
+        "vignette"
+      ],
+      "optionLabels": {
+        "basic": {
+          "zh": "基础研究",
+          "en": "Basic Research"
+        },
+        "clinical": {
+          "zh": "临床研究",
+          "en": "Clinical Research"
+        },
+        "quality": {
+          "zh": "医疗质量与安全",
+          "en": "Quality Improvement–Patient Safety"
+        },
+        "value": {
+          "zh": "高价值医疗",
+          "en": "High Value Care"
+        },
+        "wellbeing": {
+          "zh": "医师职业福祉",
+          "en": "Physician Well-being and Professional Fulfillment"
+        },
+        "vignette": {
+          "zh": "临床病例",
+          "en": "Clinical Vignette"
+        }
+      },
+      "setup": true
+    },
+    "competition_group": {
+      "type": "string",
+      "label": {
+        "zh": "参赛组别",
+        "en": "Competition group"
+      },
+      "description": "The submitting author’s eligibility group.",
+      "default": "resident",
+      "options": [
+        "student",
+        "resident",
+        "early"
+      ],
+      "optionLabels": {
+        "student": {
+          "zh": "医学生",
+          "en": "Medical student"
+        },
+        "resident": {
+          "zh": "住院医师",
+          "en": "Resident"
+        },
+        "early": {
+          "zh": "早期职业医师",
+          "en": "Early career physician / fellow-in-training"
+        }
+      },
+      "setup": true
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "提交及报告人",
+        "en": "Submitting and presenting author"
+      },
+      "description": "Name of the eligible first author."
+    }
+  },
+  "slotOrder": [
+    "introduction",
+    "methods",
+    "results",
+    "conclusions",
+    "case-report",
+    "discussion",
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "funding",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

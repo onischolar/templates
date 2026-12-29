@@ -45,36 +45,34 @@
   let title-page()={
     title()
     pair([Running head],g("running_head"))
-    for (k,l) in (("word_count",[Text words]),("abstract_word_count",[Abstract words]),("figure_count",[Figures]),("table_count",[Tables])){pair(l,g(k))}
     pair([Keywords],meta.keywords_list.join("; "))
     if named{
       if authors.len()>0{
-        authors.map(a=>[#a.name#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}]).join([, ])
+        authors.map(a=>[#a.name#if has(a.at("orcid",default:"")){[ (#a.orcid)]}#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}]).join([, ])
         parbreak()
       }
       for (i,u) in orgs.enumerate(){[#super(numbering("a",i+1)) #u];parbreak()}
+      for a in authors{if has(a.at("email",default:"")){pair(a.name,a.email)}}
       let corresponding=authors.filter(a=>a.at("corresponding",default:false))
       pair([Corresponding author],corresponding.map(a=>a.name).join(", "))
       let mail=if has(g("correspondence_email")){g("correspondence_email")}else{corresponding.at(0,default:(:)).at("email",default:"")}
       pair([Email],mail)
       pair([Postal address],g("correspondence_address"))
     }
+    pair([Data Availability Statement],priv("data-availability"))
+    pair([Funding],fund)
+    pair([Conflict of interest disclosure],conflict-value)
+    pair([Ethics approval],priv("ethics"))
+    pair([Patient consent],priv("consent"))
+    pair([Permission to reproduce material],priv("permission"))
+    pair([Clinical trial registration],priv("trial-registration"))
+    for (k,l) in (("word_count",[Text words]),("abstract_word_count",[Abstract words]),("figure_count",[Figures]),("table_count",[Tables])){pair(l,g(k))}
   }
   let abstract-page()=field([Abstract],s("abstract"))
   let declarations()={
-    field([Data Availability Statement],priv("data-availability"))
-    field([Funding],fund)
-    if named{field([Author Contributions],s("author-contributions"))}
-    if mode=="complete"{field([Confidential disclosure],conflict-value)}
-    else if has(conflict-value){[Confidential disclosure is submitted to the editor separately. Choose Export file → Confidential disclosure.];parbreak()}
-    if named{field([Acknowledgments],s("acknowledgements"))}
+    if named{field([Author Contributions],s("author-contributions"));field([Acknowledgments],s("acknowledgements"))}
   }
-  let method-extra()={
-    field([Ethics approval],priv("ethics"),level:2)
-    field([Informed consent],priv("consent"),level:2)
-    field([Trial registration],priv("trial-registration"),level:2)
-    field([AI disclosure],priv("ai-declaration"),level:2)
-  }
+  let method-extra()=field([AI disclosure],priv("ai-declaration"),level:2)
   let sections()={
     let body=s("body")
     let nodes=if has(body){body.at("children",default:(body,))}else{()}
@@ -82,7 +80,7 @@
     let labels=([Introduction],[Methods],[Results],[Discussion])
     let idx=labels.map(l=>nodes.position(e=>e.func()==heading and e.depth==1 and (e.body==l or (l==[Methods] and e.body in ([Materials and Methods],[Materials and methods])) or (l==[Conclusions] and e.body==[Conclusion]))))
     let done=()
-    let emit(i)=if has(s(keys.at(i))) or (i==1 and ("ethics","consent","trial-registration","ai-declaration").any(k=>has(priv(k)))){
+    let emit(i)=if has(s(keys.at(i))) or (i==1 and has(priv("ai-declaration"))){
       heading(numbering:none,labels.at(i))
       if i==1{method-extra()}
       s(keys.at(i))
@@ -109,12 +107,12 @@
     let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
     pdf.artifact([#metadata((kind:f.kind,n:n,supplement:f.supplement,body:p.body,title:p.title,translated:p.translated,note:p.note,footnotes:p.footnotes))<art-item>])
   }
-  let destination(k)=if k==table{[here — see the separate table file.]}else{[here — see Figure captions and the separate figure file.]}
+  let destination(k)=if k==table{[here — see Tables after References.]}else{[here — see Figure captions and the separate figure file.]}
   let capture(content,source-only:false)={
     show figure.where(kind:image).or(figure.where(kind:table)):f=>context{
       art-data(f)
       let n=if f.numbering==none{none}else{numbering(f.numbering,..f.counter.at(f.location()))}
-      if not source-only{block(width:100%,above:6pt,below:6pt,[#f.supplement #n #destination(f.kind)#if mode=="main" and f.kind==table{[ #oni-parts(f).title]}])}
+      if not source-only{block(width:100%,above:6pt,below:6pt,[#f.supplement #n #destination(f.kind)])}
     }
     show table:t=>pdf.artifact([
       #metadata((kind:table,n:none,supplement:[Table],body:t,title:none,translated:none,note:none,footnotes:none))<art-item>
@@ -208,7 +206,7 @@
     capture(appendices())
     declarations()
     refs()
-    context if mode=="complete" and query(<art-item>).any(x=>x.value.kind==table){pagebreak(weak:true);heading(numbering:none,[Tables]);replay(table)}
+    context if query(<art-item>).any(x=>x.value.kind==table){pagebreak(weak:true);heading(numbering:none,[Tables]);replay(table)}
     context if query(<art-item>).any(x=>x.value.kind==image) or has(s("figure-legends")){
       heading(numbering:none,if mode=="complete"{[Figures]}else{[Legends to figures]})
       replay(image,legends:mode!="complete")

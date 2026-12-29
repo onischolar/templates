@@ -34,7 +34,6 @@
   let conflict=priv("competing-interests")
   let conflict-value=if has(conflict){conflict}else if g("conflict_status")=="none"{[The authors declare no competing interests.]}
   let f=priv("funding")
-  let fund=if has(f){f}else if g("funding_status")=="none"{[This research received no external funding.]}
   let refs()=if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none,[References])
     if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead)}else{s("bib_manual")}
@@ -84,28 +83,29 @@
     pair([Trial registration],priv("trial-registration"))
     pair([Keywords],meta.keywords_list.join("; "))
     field([Abbreviations],s("abbreviations"))
-
   }
   let declarations()={
     declaration-items()
     field([Permission],priv("permission"))
   }
-  let method-extra()={
+  let method-extra()=field([Use of AI],priv("ai-declaration"),level:2)
+  let ethical-details()={
+    priv("ethical-disclosure");parbreak()
     field([Ethics approval],priv("ethics"),level:2)
-    field([Use of AI],priv("ai-declaration"),level:2)
     field([Informed consent],priv("consent"),level:2)
   }
   let sections()={
     let body=s("body")
     let nodes=if has(body){body.at("children",default:(body,))}else{()}
-    let keys=("introduction","methods","results","discussion","conclusion")
-    let labels=([Introduction],[Methods],[Results],[Discussion],[Conclusions])
-    let idx=labels.map(l=>nodes.position(e=>e.func()==heading and e.depth==1 and (e.body==l or (l==[Methods] and e.body in ([Materials and Methods],[Methods])) or (l==[Conclusions] and e.body==[Conclusion]))))
+    let keys=("introduction","methods","results","discussion","conclusion","ethical-disclosure")
+    let labels=([Introduction],[Methods],[Results],[Discussion],[Conclusions],[Ethical disclosure])
+    let idx=labels.map(l=>nodes.position(e=>e.func()==heading and e.depth==1 and (e.body==l or (l==[Methods] and e.body in ([Materials and Methods],[Methods])) or (l==[Conclusions] and e.body==[Conclusion]) or (l==[Ethical disclosure] and e.body in ([Ethical Disclosure],[Ethical Disclosures])))))
     let done=()
-    let emit(i)=if has(s(keys.at(i))) or (i==1 and ("ethics","consent","trial-registration","ai-declaration").any(k=>has(priv(k)))){
+    let work=has(body) or keys.slice(0,5).any(k=>has(s(k)))
+    let emit(i)=if (i!=5 and has(s(keys.at(i)))) or (i==1 and has(priv("ai-declaration"))) or (i==5 and (work or ("ethical-disclosure","ethics","consent").any(k=>has(priv(k))))){
       heading(numbering:none,labels.at(i))
       if i==1{method-extra()}
-      s(keys.at(i))
+      if i==5{ethical-details()}else{s(keys.at(i))}
       parbreak()
     }
     for (n,e) in nodes.enumerate(){
@@ -114,7 +114,7 @@
         for j in range(i){if idx.at(j)==none and j not in done{emit(j);done.push(j)}}
         e
         if i==1{method-extra()}
-        s(keys.at(i))
+        if i==5{ethical-details()}else{s(keys.at(i))}
         parbreak()
         done.push(i)
       }else{e}

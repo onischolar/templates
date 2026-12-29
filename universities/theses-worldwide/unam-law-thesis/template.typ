@@ -2,7 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:)) = {
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset:(left:10mm,right:10mm))
   let val(k,fallback:"") = {
     let x=meta.at(k,default:fallback)
     if x in (none,""){fallback}else{x}
@@ -204,7 +204,7 @@
     }
   }
   show heading:set par(justify:false,first-line-indent:0pt,leading:lead)
-  show quote.where(block:true):set block(inset:(left:10mm,right:10mm),above:lead,below:lead)
+  show quote.where(block:true):set block(above:lead,below:lead)
   show quote.where(block:true):set par(justify:true,leading:2pt,spacing:2pt,first-line-indent:0pt)
   set table(align:left+top)
   show table.cell:set text(size:9pt)

@@ -1,0 +1,139 @@
+{
+  "name": {
+    "zh": "马来西亚微生物学报投稿",
+    "en": "Malaysian Journal of Microbiology Research Submission"
+  },
+  "description": {
+    "zh": "适用于马来西亚微生物学会期刊的英语研究论文、短篇通信和邀约综述投稿。",
+    "en": "For English-language research articles, short communications and invited reviews submitted to the Malaysian Journal of Microbiology."
+  },
+  "lang": "en-GB",
+  "reference": {
+    "label": "MJM Preparation of manuscript",
+    "url": "https://mjm.usm.my/index.php?id=64&r=cms%2Fentry%2Fview&slug=Preparation-of-manuscript"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "cover-letter",
+    "suggested-reviewers"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿或另交投稿信。",
+        "en": "Select the manuscript or the separate cover letter."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿稿",
+          "en": "Submission manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": {
+        "zh": "投稿稿必须连续编号。核对无障碍长表时可关闭。",
+        "en": "Continuous line numbering for submission. Disable for an accessibility check of a long table."
+      },
+      "default": true,
+      "setup": true
+    },
+    "font_face": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Manuscript font"
+      },
+      "description": {
+        "zh": "按须知选 Arial 或 Times New Roman。",
+        "en": "Select Arial or Times New Roman as allowed by the author guidelines."
+      },
+      "default": "Arial",
+      "options": [
+        "Arial",
+        "Times New Roman"
+      ],
+      "optionLabels": {
+        "Arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "Times New Roman": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        }
+      },
+      "setup": true
+    },
+    "author_surnames": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓氏",
+        "en": "Author surnames"
+      },
+      "description": {
+        "zh": "按作者顺序用分号列出需要下划线的姓氏。",
+        "en": "List the surnames to underline, in author order, separated by semicolons."
+      }
+    },
+    "author_contacts": {
+      "type": "string",
+      "label": {
+        "zh": "作者通信信息",
+        "en": "Author contact details"
+      },
+      "description": {
+        "zh": "按作者顺序填写完整邮寄地址、电话和传真。",
+        "en": "Full postal addresses, telephone and fax numbers, in author order."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_surnames",
+      "author_contacts"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "cover-letter",
+      "suggested-reviewers"
+    ]
+  },
+  "id": "malaysian-journal-of-microbiology-research-submission",
+  "requires": "0.19.0",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/malaysian-journal-of-microbiology-research-submission/references.csl"
+}

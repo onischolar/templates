@@ -1,0 +1,215 @@
+{
+  "id": "revista-mexicana-de-anestesiologia-original-article-submission",
+  "name": {
+    "en": "Revista Mexicana de Anestesiología – Original Article",
+    "zh": "《墨西哥麻醉学杂志》原创研究论文投稿"
+  },
+  "description": {
+    "en": "For original research manuscripts submitted to Revista Mexicana de Anestesiología.",
+    "zh": "适用于Revista Mexicana de Anestesiología原创研究论文投稿。"
+  },
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-mexicana-de-anestesiologia-original-article-submission/references.csl",
+  "reference": {
+    "label": "Revista Mexicana de Anestesiología — Instrucciones para los autores y lista de verificación (2024)",
+    "url": "https://www.medigraphic.com/pdfs/COMPLETOS/rma/2024/cma241.pdf#page=61"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "按投稿需要选择部分；双盲投稿请开启软件的匿名开关。",
+        "en": "Choose a component; enable the software anonymity switch for double-blind submission."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "tables",
+        "figures",
+        "legends",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure legends"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "西语稿的英文译题。",
+        "en": "English translation of the Spanish manuscript title."
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "英语稿的西语译题。",
+        "en": "Spanish translation of the English manuscript title."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过40个字符。",
+        "en": "Running title, no more than 40 characters."
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "zh": "英语稿的西语关键词，分号分隔。",
+        "en": "Spanish keywords for an English manuscript, separated by semicolons."
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": {
+        "zh": "西语稿的英文关键词，分号分隔。",
+        "en": "English keywords for a Spanish manuscript, separated by semicolons."
+      },
+      "default": ""
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence"
+      },
+      "description": {
+        "zh": "通信作者电子邮件及联系信息。",
+        "en": "Corresponding author email and contact information."
+      },
+      "default": ""
+    },
+    "author_credits": {
+      "type": "string",
+      "label": {
+        "zh": "作者职称",
+        "en": "Author credentials"
+      },
+      "description": {
+        "zh": "按署名顺序列出作者职称。",
+        "en": "Academic and professional credentials in author order."
+      },
+      "default": ""
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通讯作者电话及传真。",
+        "en": "Corresponding author telephone and fax."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-introduction",
+    "abstract-aim",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-es-introduction",
+    "abstract-es-aim",
+    "abstract-es-methods",
+    "abstract-es-results",
+    "abstract-es-conclusion",
+    "abstract-en-introduction",
+    "abstract-en-aim",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusion",
+    "body",
+    "introduction",
+    "methods",
+    "statistics",
+    "results",
+    "discussion",
+    "conclusion",
+    "conclusions",
+    "ethical-approval",
+    "anonymous-ethical-approval",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "conflict-of-interest",
+    "anonymous-conflict-of-interest",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "conflict-of-interest",
+      "ethical-approval"
+    ]
+  },
+  "class": "article"
+}

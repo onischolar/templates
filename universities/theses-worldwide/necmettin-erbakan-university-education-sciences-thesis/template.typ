@@ -98,10 +98,14 @@
     if has(s("ethics")){parbreak();s("ethics")}
     new()
   }
-  if has(s("symbols")) or has(s("abbreviations")){
-    front(l([SİMGELER VE KISALTMALAR],[SYMBOLS AND ABBREVIATIONS]))
-    if has(s("symbols")){strong(l([Simgeler],[Symbols]));parbreak();s("symbols")}
-    if has(s("abbreviations")){parbreak();strong(l([Kısaltmalar],[Abbreviations]));parbreak();s("abbreviations")}
+  if has(s("symbols")){
+    front(l([SİMGELER],[SYMBOLS]))
+    s("symbols")
+    new()
+  }
+  if has(s("abbreviations")){
+    front(l([KISALTMALAR],[ABBREVIATIONS]))
+    s("abbreviations")
     new()
   }
   let abstract(c,title,keys,is-tr)={
@@ -167,10 +171,16 @@
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:1.5pt,spacing:1.5pt)
   s("body")
-  if has(ext) or (not tr and (has(turk-title) or tk.len()>0)){
+  if tr and has(ext){
+    parbreak()
+    [Türkçe tezlerde genişletilmiş Türkçe özet yer almaz. Bu metni ayrı almak için Dışa Aktar → Genişletilmiş Türkçe Özet seçeneğini kullanın.]
+  }
+  if not tr and (has(ext) or has(turk-title) or tk.len()>0){
     new()
-    if tr{front([GENİŞLETİLMİŞ TÜRKÇE ÖZET]);[Türkçe tezlerde bu bölüm basılmaz. Metni ayrı dışa aktarmak için genişletilmiş Türkçe özet seçeneğini kullanın.]}
-    else{front([GENİŞLETİLMİŞ TÜRKÇE ÖZET]);if has(turk-title){strong(turk-title);parbreak()};ext;if tk.len()>0{parbreak();[#strong[Anahtar Kelimeler:] #tk.join(", ")]}}
+    front([GENİŞLETİLMİŞ TÜRKÇE ÖZET])
+    if has(turk-title){strong(turk-title);parbreak()}
+    ext
+    if tk.len()>0{parbreak();[#strong[Anahtar Kelimeler:] #tk.join(", ")]}
   }
   if has(s("bibliography")) or has(s("bib_manual")){
     new();front(l([KAYNAKLAR],[REFERENCES]))

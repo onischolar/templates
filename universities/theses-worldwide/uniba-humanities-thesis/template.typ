@@ -2,7 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset:(x:10mm))
   let p(k,d:"")=meta.at(k,default:d)
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ])
@@ -101,7 +101,7 @@
   show heading:set block(above:pitch,below:lead,sticky:true)
   show heading.where(level:1):set block(above:0pt,below:pitch,sticky:true)
   show quote.where(block:true):set text(size:11pt)
-  show quote.where(block:true):set block(inset:(x:10mm),above:pitch,below:pitch)
+  show quote.where(block:true):set block(above:pitch,below:pitch)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:3pt,spacing:3pt,first-line-indent:0pt,justify:true)
   let part(t,body,listed:false,owned-heading:false)={

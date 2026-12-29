@@ -155,7 +155,7 @@
     v(12pt);slots.at("abstract-en");keywords(g("program_keyword_label",default:[Keywords:]),meta.keywords_en_list,"; ")
   }) }
   let body-items=if slots.body.func()==[].func(){slots.body.children}else{(slots.body,)}
-  let toc-needed=body-items.any(x=>x.func()==heading and x.at("outlined",default:true)) or ("abstract","abstract-en","conclusions","appendix","figures-list","symbols","acknowledgements","publications","anonymous-results").any(k=>slots.at(k,default:none) not in (none,[])) or slots.bib_entries.len()>0
+  let toc-needed=body-items.any(x=>x.func()==heading and x.at("outlined",default:true)) or ("abstract","abstract-en","conclusions","appendix","figures-list","symbols","acknowledgements","publications","anonymous-results","research-outcomes","research-outcomes-blind").any(k=>slots.at(k,default:none) not in (none,[])) or slots.bib_entries.len()>0
   if toc-needed{section([目　录],outline(depth:3,title:none,indent:1em),listed:false)}
   if g("automatic_lists")==true {
     context if query(figure.where(kind:image)).len()>0{section([插图清单],outline(target:figure.where(kind:image),title:none))}
@@ -295,7 +295,8 @@
   if "appendix" in slots {pagebreak(weak:true);layout(slots.appendix,app:true)}
   let outcomes = g(if blind {"blind_outcome_rows"}else{"named_outcome_rows"},default:())
   let extra = if blind {"anonymous-results"}else{"publications"}
-  if outcomes.len()>0 or extra in slots {
+  let papers = if blind {"research-outcomes-blind"}else{"research-outcomes"}
+  if outcomes.len()>0 or papers in slots or extra in slots {
     body-section([攻读硕士学位期间取得的研究成果],{
       [一、与学位论文相关的论文发表、录用、投稿或拟投稿情况]
       v(7pt)
@@ -305,6 +306,7 @@
         let labels=if blind {([期刊／会议],[作者位次],[年份],[相关章节],[索引])}else{([全体作者],[题目],[刊物及级别],[卷期、年月、页码],[相关章节],[索引])}
         table(columns:columns,stroke:.45pt,table.header([序号],..labels),..outcomes.enumerate().map(((i,r))=>(str(i+1),..keys.map(k=>r.at(k,default:"")))).flatten())
       }
+      if papers in slots {slots.at(papers)}
       if extra in slots {v(12pt);[二、与学位内容相关的其他成果];v(5pt);slots.at(extra)}
     })
   }

@@ -1,0 +1,247 @@
+{
+  "id": "hospital-pediatrics-original-research-submission",
+  "name": {
+    "en": "Hospital Pediatrics Original Research",
+    "zh": "《医院儿科学》原创研究论文"
+  },
+  "description": {
+    "en": "Original research manuscript and separate submission documents for Hospital Pediatrics.",
+    "zh": "适用于《医院儿科学》原创研究论文及独立投稿文件。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Author Instructions",
+    "url": "https://publications.aap.org/hospitalpediatrics/pages/author-instructions"
+  },
+  "params": {
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Short title for the submission portal."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Name and full postal address for correspondence."
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Email address for the corresponding author."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": "Degrees in the same order as authors, separated by semicolons, e.g. MD; PhD."
+    },
+    "equal_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first authors"
+      },
+      "description": "Enter Yes for the first two authors only, if they contributed equally.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "default": true,
+      "description": "Continuous line numbers for review; turn off for a clean reading copy."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose the manuscript or a separate submission document. Anonymity follows the anonymous-review switch.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "title-page",
+        "figures",
+        "legends",
+        "supplement",
+        "cover-letter",
+        "tables"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete check copy"
+        },
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "独立题名页",
+          "en": "Separate title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "legends": {
+          "zh": "独立图题",
+          "en": "Figure legends"
+        },
+        "supplement": {
+          "zh": "附录和补充材料",
+          "en": "Appendices and supporting information"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Separate tables"
+        }
+      },
+      "setup": true
+    },
+    "conflict_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "Choose None only if confirmed by all authors; otherwise use the relevant statement field.",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "资金支持",
+        "en": "Funding support"
+      },
+      "description": "Choose None only if confirmed by all authors; otherwise use the relevant statement field.",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "确认无",
+          "en": "None (confirmed)"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "conclusion",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "data-availability-blind",
+    "abbreviations",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "supplementary-caption",
+    "cover-letter",
+    "funder-role",
+    "financial-disclosure"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_email",
+      "author_degrees",
+      "equal_contribution"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "ai-declaration",
+      "trial-registration",
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "data-availability",
+      "cover-letter",
+      "funder-role",
+      "financial-disclosure"
+    ]
+  }
+}

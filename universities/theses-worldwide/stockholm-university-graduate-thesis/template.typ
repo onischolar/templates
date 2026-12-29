@@ -19,7 +19,7 @@
   let work=("abstract","summary-en","summary-sv","acknowledgements","preface","papers","contributions","abbreviations","body","bibliography","appendix","vita","publications").any(has)
   let body-font=("Times New Roman",)+latin-serif
   let contents-font=("Arial",)+latin-sans
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(quote-inset:(left:12.75pt,right:12.75pt,top:0pt,bottom:0pt))
   show:oni-figures
   set document(title:if meta.title in (none,"",[]) {[Stockholm University Thesis]} else {meta.title},author:names)
   set text(font:body-font,size:11pt,lang:tr("sv","en"),top-edge:1em,bottom-edge:0pt)
@@ -95,7 +95,7 @@
       show heading.where(level:1): h=>{pagebreak(weak:true);h}
       show heading:set par(first-line-indent:0pt,justify:false)
       show quote:set text(size:10pt)
-      show quote.where(block:true):set block(inset:(left:12.75pt,right:12.75pt,top:0pt,bottom:0pt),above:13pt,below:13pt)
+      show quote.where(block:true):set block(above:13pt,below:13pt)
       show figure:set block(above:13pt,below:10pt)
       set figure(numbering:"1",gap:7pt)
       show figure.where(kind:image):set figure(supplement:tr([Figur],[Figure]))

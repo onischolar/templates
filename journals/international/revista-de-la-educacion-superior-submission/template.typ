@@ -2,7 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset:(left:0.5in))
   show: oni-figures
   let m(k,default:"")=meta.at(k,default:default)
   let s(k)=slots.at(k,default:none)
@@ -22,7 +22,6 @@
   show heading.where(level:3):set text(style:"italic")
   show heading.where(level:4):set text(style:"italic",weight:"regular")
   show heading.where(level:5):set text(style:"italic",weight:"regular")
-  show quote.where(block:true):set block(inset:(left:0.5in))
   show quote.where(block:true):set par(first-line-indent:0pt)
   show figure.where(kind:image):set figure(supplement:tr([Figura],[Figure],[Figure],[Figura]),numbering:"1")
   show figure.where(kind:table):set figure(supplement:tr([Cuadro],[Table],[Tableau],[Quadro]),numbering:"1")

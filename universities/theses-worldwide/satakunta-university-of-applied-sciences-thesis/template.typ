@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults.with(table-align:left)
+  show: oni-academic-defaults.with(quote-inset: (left:1cm),table-align:left)
   let get(k,d:"")=meta.at(k,default:d)
   let at(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ],())
@@ -34,8 +34,7 @@
   show heading.where(level:4):set text(style:"italic")
   show heading.where(level:5):set text(style:"italic",weight:"regular")
   show quote.where(block:true):set par(leading:1.8pt,spacing:13.8pt,first-line-indent:0pt)
-  show quote.where(block:true):set block(inset:(left:10mm))
-  show raw:set text(font:("Courier New",)+mono-stack,size:12pt)
+    show raw:set text(font:("Courier New",)+mono-stack,size:12pt)
   show raw.where(block:true):set par(leading:1.8pt,spacing:1.8pt)
   set figure(numbering:"1",gap:5.5pt)
   show figure.where(kind:table):set figure(supplement:tr([Taulukko],[Table]))

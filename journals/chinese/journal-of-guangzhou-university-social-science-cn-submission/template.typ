@@ -7,7 +7,9 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[])
-  set document(title:meta.title,author:())
+  let named=not meta.is_blind
+  let people=if named{meta.authors}else{()}
+  set document(title:meta.title,author:people.map(a=>a.name))
   set page(paper:"a4",margin:(left:26mm,right:26mm,top:25mm,bottom:25mm),columns:2,numbering:"1",number-align:bottom+center)
   set columns(gutter:8mm)
   set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt)
@@ -26,6 +28,11 @@
   }
   let front={
     row(meta.title,face:zh-sans,size:21pt,weight:"regular",pos:center,space:12pt,sticky:true)
+    if people.len()>0{
+      row(people.map(a=>a.name).join("　"),size:12pt,pos:center,space:5pt)
+      let units=people.map(a=>a.at("affiliation_list",default:()).map(u=>u.name)).flatten().dedup().filter(has)
+      if units.len()>0{row(units.join("；"),size:10pt,pos:center,space:5pt)}
+    }
     if has(s("abstract")){row([#text(font:zh-strong)[摘　要：]#s("abstract")],face:zh-kai)}
     if meta.keywords_list.len()>0{row([#strong[关键词：]#meta.keywords_list.join("；")],face:zh-kai)}
     if has(m("clc")) or has(m("document_code")){
@@ -133,6 +140,8 @@
   if has(m("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0{
     let end={
       row(m("title_en"),face:latin-serif,size:14pt,weight:"bold",pos:center,space:8pt,sticky:true)
+      let names-en=people.map(a=>a.at("name_en",default:"")).filter(has)
+      if names-en.len()>0{row(names-en.join(", "),face:latin-serif,size:10.5pt,pos:center,space:5pt)}
       if has(s("abstract-en")){row([#strong[Abstract:] #s("abstract-en")],face:latin-serif)}
       if meta.keywords_en_list.len()>0{row([#strong[Key words:] #meta.keywords_en_list.join("; ")],face:latin-serif)}
     }

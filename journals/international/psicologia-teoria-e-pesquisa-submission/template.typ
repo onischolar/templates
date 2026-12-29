@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset: (left:1.27cm))
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",[],[ ],())
@@ -28,8 +28,7 @@
   show heading.where(level:5):it=>[#strong[#emph[#it.body.]]#h(.3em)]
   set table(align:left+top,inset:4pt)
   show table.cell:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt)
-  show quote.where(block:true):set block(inset:(left:1.27cm,right:0pt))
-  set footnote.entry(separator:[])
+    set footnote.entry(separator:[])
   show footnote.entry:e=>context{
     if not query(<art-note-origin>).any(q=>q.value==e.note.location()) and not query(<source-note-origin>).any(q=>q.value==e.note.location()){e}
   }

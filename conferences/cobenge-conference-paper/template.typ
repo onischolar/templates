@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show:oni-academic-defaults
+  show:oni-academic-defaults.with(quote-inset: (left: 4cm))
   let local-note=counter("local-table-note")
   set footnote.entry(separator:[])
   show footnote.entry:e=>context{if not query(<local-note-origin>).any(m=>m.value==e.note.location()){e}}
@@ -64,7 +64,7 @@
   }
   show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set heading(numbering:none)
   show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):h=>block(width:100%,above:8pt,below:2pt,sticky:true,inset:(left:1.25cm),emph(strong(h.body)))
-  show quote.where(block:true):set block(inset:(left:4cm,right:0pt))
+
   show quote.where(block:true):set text(size:11pt)
   show quote.where(block:true):set par(first-line-indent:0pt,leading:1.65pt)
   set figure(gap:6pt)

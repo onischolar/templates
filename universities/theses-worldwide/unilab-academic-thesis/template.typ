@@ -3,7 +3,7 @@
 #let oni-template(meta:(:),slots:(:))={
   let en=meta.lang_code=="en"
   let tr(pt,en-text)=if en{en-text}else{pt}
-  show: oni-academic-defaults.with(continued:tr(("(continua)","(continuação)","(conclusão)"),("(continues)","(continued)","(conclusion)")),repeat-caption:true)
+  show: oni-academic-defaults.with(quote-inset: (left: 4cm), continued:tr(("(continua)","(continuação)","(conclusão)"),("(continues)","(continued)","(conclusion)")),repeat-caption:true)
   show: oni-figures.with(layout:q=>{
     q.captions
     q.words
@@ -207,7 +207,7 @@
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:0pt)
   show quote.where(block:true):set text(size:10pt)
-  show quote.where(block:true):set block(inset:(left:40mm))
+
   show quote.where(block:true):set par(first-line-indent:0pt,leading:0pt)
   set math.equation(numbering:"(1)",supplement:tr([Equação],[Equation]))
   set heading(numbering:"1.1")

@@ -2,7 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:)) = {
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset:(x:2em))
   set footnote(numbering: page-footnotes("①"))
   show: oni-figures
   let m(k)=meta.at(k,default:"")
@@ -74,7 +74,6 @@
   show heading.where(level:4):set block(inset:(left:2em))
   show heading.where(level:4):set text(font:zh-serif,weight:"regular")
   show quote.where(block:true):set text(font:zh-kai)
-  show quote.where(block:true):set block(inset:(x:2em))
   set figure(numbering:"1",gap:4pt)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])

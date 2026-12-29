@@ -44,7 +44,7 @@
     v(9mm)
   },fill:if not meta.is_blind and g("print_cover")==true{rgb("#e1edd9")}else{none})
   if not meta.is_blind{leaf({
-    v(19mm);cen(g("title_en",d:meta.title),n:18pt,f:english)
+    v(19mm);cen((if g("title_en") not in (none,""){g("title_en")}else{meta.title}),n:18pt,f:english)
     v(23mm);cen([A Dissertation Submitted to],n:18pt,f:english);v(5mm);cen([Changzhou University],n:18pt,f:english)
     v(9mm);cen([By],n:16pt,f:english)
     v(9mm);cen(p("author_en"),n:16pt,f:english);if g("major_en")!=""{v(6pt);cen([(#g("major_en"))],n:14pt,f:english)}

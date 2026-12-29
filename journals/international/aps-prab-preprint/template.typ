@@ -21,7 +21,7 @@
   let bynote(a)=a.at("email",default:"")!="" or a.at("present_address",default:"")!="" or a.at("homepage",default:"")!="" or a.at("author_note",default:"")!=""
   let notes=aa.enumerate().filter(((i,a))=>bynote(a)).map(((i,a))=>i)
   let mark(i)=symbols.at(calc.rem(i,symbols.len()))*(1+calc.floor(i / symbols.len()))
-  let org=meta.at("collaboration",default:"")
+  let org=if named {meta.at("collaboration",default:"")} else {""}
   let supaddr=meta.at("superscript_address",default:false) or aa.len()>5 or org!=""
   let date=meta.at("date",default:"")
   let stamp=if named {meta.at("preprint_number",default:"")} else {""}

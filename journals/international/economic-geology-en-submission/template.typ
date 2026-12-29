@@ -37,7 +37,11 @@
   let enunit(u) = if u.at("name_en",default:"") in (none,"") {u.name} else {u.name_en}
   let units = authors.map(a => a.affiliation_list.map(enunit)).flatten().filter(x=>x!="").dedup()
   if val("document_type") == "supplement" {
-    align(center, block(sticky: true, below: 12pt, text(size: 14pt, weight: "bold")[Appendix #meta.at("appendix_number", default: 1)]))
+    {
+      show heading: set block(width:100%,sticky:true,above:0pt,below:12pt)
+      show heading: it=>align(center,text(size:14pt,weight:"bold",it.body))
+      heading(level:1,numbering:none,outlined:false)[Appendix #meta.at("appendix_number", default: 1)]
+    }
     align(center, block(below: 12pt, text(size: 12pt, weight: "bold", meta.title)))
     if authors.len() > 0 { align(center, authors.map(a => a.name).join(", ")) }
     show figure.where(kind: table): set figure(numbering: n => "A" + str(n), supplement: [Appendix Table])
@@ -48,17 +52,21 @@
     return
   }
   align(center, text(size: 16pt, weight: "bold", meta.title))
+  let address-owner=val("present_address_author")
+  let address-linked=val("present_address")!="" and address-owner!="" and authors.filter(a=>a.name==address-owner).len()==1
   if authors.len() > 0 {
     set footnote(numbering: n => "*")
     align(center, authors.map(a => [
       #a.name#super(a.affiliation_list.map(enunit).filter(x=>x!="").dedup().map(nm => str(units.position(x => x == nm) + 1)).join(","))
-    ]).join([, ]) + if val("present_address") != "" { footnote([#val("present_address")]) } else { [] })
+      #if address-linked and a.name==address-owner{footnote([#val("present_address")])}
+    ]).join([, ]))
     for (i, unit) in units.enumerate() { align(center, [#super(str(i + 1))#unit]) }
     if val("correspondence") != "" { align(center, [Corresponding author: #val("correspondence")]) }
   }
   else if not blind and val("correspondence") != "" {
     align(center, [Corresponding author: #val("correspondence")])
   }
+  if not blind and not address-linked and val("present_address")!="" { align(center,[Present address: #if address-owner!=""{[#address-owner — ]}#val("present_address")]) }
   pagebreak(weak: true)
   if has("abstract") { heading(level: 1)[Abstract]; slot("abstract") }
   if meta.keywords_list.len() > 0 { parbreak(); [*Keywords:* #meta.keywords_list.join("; ")]; parbreak() }

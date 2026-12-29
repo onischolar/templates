@@ -1,0 +1,215 @@
+{
+  "id": "sgim-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国普通内科学会（SGIM）年会研究摘要",
+    "en": "SGIM Annual Meeting Scientific Abstracts and Innovations"
+  },
+  "description": {
+    "zh": "适用于美国普通内科学会年会科学研究、临床病例、医学教育创新和医疗服务创新摘要及在线文字稿核对。",
+    "en": "For the Society of General Internal Medicine Annual Meeting scientific abstracts, clinical vignettes and innovation abstracts, including online text-field checking copies."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "SGIM Annual Meeting 2027 — Scientific Abstracts",
+    "url": "https://annualmeeting.sgim.org/present/scientific-abstracts/"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy or online text fields; this is not an uploaded PDF.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "en": "Complete checking copy",
+          "zh": "完整核对稿"
+        },
+        "abstract": {
+          "en": "Online text fields",
+          "zh": "网站文字稿"
+        }
+      },
+      "setup": true
+    },
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类别",
+        "en": "Abstract type"
+      },
+      "description": "Choose the SGIM submission category.",
+      "default": "research",
+      "options": [
+        "research",
+        "vignette",
+        "ime",
+        "ihd"
+      ],
+      "optionLabels": {
+        "research": {
+          "en": "Scientific abstract",
+          "zh": "科学研究"
+        },
+        "vignette": {
+          "en": "Clinical vignette",
+          "zh": "临床病例"
+        },
+        "ime": {
+          "en": "Innovations in Medical Education",
+          "zh": "医学教育创新"
+        },
+        "ihd": {
+          "en": "Innovations in Healthcare Delivery",
+          "zh": "医疗服务创新"
+        }
+      },
+      "setup": true
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "展示形式",
+        "en": "Presentation format"
+      },
+      "description": "Oral, poster, or no preference.",
+      "default": "none",
+      "options": [
+        "none",
+        "oral",
+        "poster"
+      ],
+      "optionLabels": {
+        "none": {
+          "en": "No preference",
+          "zh": "不限"
+        },
+        "oral": {
+          "en": "Oral only",
+          "zh": "仅口头"
+        },
+        "poster": {
+          "en": "Poster only",
+          "zh": "仅海报"
+        }
+      },
+      "setup": true
+    },
+    "primary_category": {
+      "type": "string",
+      "label": {
+        "zh": "主要主题",
+        "en": "Primary category"
+      },
+      "description": "Enter the primary topic selected in the submission portal.",
+      "default": ""
+    },
+    "secondary_category": {
+      "type": "string",
+      "label": {
+        "zh": "次要主题",
+        "en": "Secondary category"
+      },
+      "description": "Enter the secondary topic, where the track requests one.",
+      "default": ""
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Name of the presenting author.",
+      "default": ""
+    },
+    "funding_source": {
+      "type": "string",
+      "label": {
+        "zh": "资金来源",
+        "en": "Non-commercial funding"
+      },
+      "description": "Non-commercial funding source, if applicable.",
+      "default": ""
+    },
+    "award_eligibility": {
+      "type": "string",
+      "label": {
+        "zh": "奖项资格",
+        "en": "Award eligibility"
+      },
+      "description": "Award selections or eligibility information.",
+      "default": ""
+    },
+    "scheduling": {
+      "type": "string",
+      "label": {
+        "zh": "时间限制",
+        "en": "Scheduling restrictions"
+      },
+      "description": "Scheduling restrictions for the presenting author.",
+      "default": ""
+    },
+    "resource_url": {
+      "type": "string",
+      "label": {
+        "zh": "资源网址",
+        "en": "Online resource URL"
+      },
+      "description": "Publicly accessible educational resource URL for the IME track.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "introduction",
+    "methods",
+    "results",
+    "conclusions",
+    "learning-objective",
+    "learning-objective-2",
+    "case-report",
+    "discussion",
+    "innovation-purpose",
+    "setting-participants",
+    "innovation-description",
+    "evaluation",
+    "problem-question",
+    "intervention",
+    "success-measures",
+    "findings",
+    "lessons",
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "funding",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "presenter",
+      "funding_source",
+      "scheduling",
+      "award_eligibility"
+    ]
+  }
+}

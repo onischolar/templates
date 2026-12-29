@@ -8,8 +8,9 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[])
-  let attachment=m("document_kind")=="author-info" and not meta.is_blind
-  let authors=if attachment{meta.authors}else{()}
+  let attachment=m("document_kind")=="author-info"
+  let named=not meta.is_blind
+  let authors=if named{meta.authors}else{()}
   let face=if en{latin-serif}else{zh-serif}
   let body-size=if en{12pt}else{11pt}
   let body-gap=if en{12pt}else{8pt}
@@ -32,7 +33,7 @@
     })
   }
   row(meta.title,size:if en{12pt}else{16pt},weight:if en{"regular"}else{"bold"},pos:center,above:12pt,below:14pt,sticky:true)
-  if attachment{
+  let author-info()=if named{
     if authors.len()>0{row([作者資料 / Contributor information],weight:"bold",size:14pt,pos:center)}
     for a in authors{
       row(a.name,size:12pt,weight:"bold",sticky:true)
@@ -47,7 +48,8 @@
     if has(m("contact")){row([聯絡資料：#m("contact")])}
     if has(m("funding")){row([資助項目：#m("funding")])}
     if has(s("acknowledgements")){row(s("acknowledgements"))}
-  }else{
+  }
+  if attachment{author-info()}else{
     let first-abstract=if en and has(s("abstract-en")){s("abstract-en")}else{s("abstract")}
     let first-keys=if en and meta.keywords_en_list.len()>0{meta.keywords_en_list}else{meta.keywords_list}
     if has(first-abstract){
@@ -184,6 +186,10 @@
       if has(m("title_zh")){row(m("title_zh"),face:zh-serif,size:16pt,weight:"bold",pos:center,sticky:true)}
       if has(s("abstract")) and has(s("abstract-en")){row([摘要],face:zh-kai,size:14pt,weight:"bold",pos:center,sticky:true);row(s("abstract"),face:zh-kai,size:11pt,indent:2em)}
       if has(m("keywords_zh")){row([#strong[關鍵詞：]#m("keywords_zh")],face:zh-kai,size:11pt)}
+    }
+    if named and (authors.len()>0 or has(m("author_bio")) or has(m("contact")) or has(m("funding")) or has(s("acknowledgements"))){
+      row(if en{[Identifying details are retained here for the named draft. For submission, enable anonymous review for the manuscript and export the author information attachment separately.]}else{[具名核對稿保留下列作者資料。投稿時請啟用匿名審查，再另外輸出作者資料附件。]},size:if en{10pt}else{9pt},above:12pt)
+      author-info()
     }
   }
 }

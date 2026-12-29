@@ -1,0 +1,149 @@
+{
+  "name": {
+    "zh": "马来西亚国立大学管理学报投稿",
+    "en": "Jurnal Pengurusan (UKM Journal of Management) Research Submission"
+  },
+  "description": {
+    "zh": "适用于管理学报的英语或马来语实证研究、综述及综合研究投稿。",
+    "en": "For English- or Malay-language empirical, review and synthesis research articles submitted to Jurnal Pengurusan (UKM Journal of Management)."
+  },
+  "lang": "en-GB",
+  "reference": {
+    "label": "Jurnal Pengurusan Author Guidelines and 2025 manuscript templates",
+    "url": "https://www.ukm.my/jurnalpengurusan/author-guidelines-2/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "body",
+    "figures",
+    "tables",
+    "notes",
+    "acknowledgements",
+    "funding",
+    "author-notes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿、完整投稿稿或独立标题页；匿名开关另设。",
+        "en": "Choose main manuscript, complete submission or title page; anonymity is controlled separately."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "title-page"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整投稿稿",
+          "en": "Complete manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        }
+      },
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": {
+        "zh": "填写另一语言题名。",
+        "en": "Title translated into the other manuscript language."
+      }
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": {
+        "zh": "另一语言关键词，最多5组，以分号分隔。",
+        "en": "Up to five keywords in the other language, separated by semicolons."
+      }
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类",
+        "en": "JEL codes"
+      },
+      "description": {
+        "zh": "例如 M10、G30。",
+        "en": "For example, M10; G30."
+      }
+    },
+    "author_contacts": {
+      "type": "string",
+      "label": {
+        "zh": "作者通信信息",
+        "en": "Author contact details"
+      },
+      "description": {
+        "zh": "按作者顺序填写通信地址、电话与传真。",
+        "en": "Postal addresses, phone and fax numbers, in author order."
+      }
+    },
+    "table_layout": {
+      "type": "string",
+      "label": {
+        "zh": "表格位置",
+        "en": "Table layout"
+      },
+      "description": {
+        "zh": "须知逐表另页；2025 Word 模板允许正文内排。",
+        "en": "Separate pages per author guidelines, or inline as illustrated in the 2025 Word template."
+      },
+      "default": "separate",
+      "options": [
+        "separate",
+        "inline"
+      ],
+      "optionLabels": {
+        "separate": {
+          "zh": "逐表另页",
+          "en": "Separate pages"
+        },
+        "inline": {
+          "zh": "正文内",
+          "en": "Inline in text"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_contacts"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-notes"
+    ]
+  },
+  "id": "jurnal-pengurusan-research-submission",
+  "requires": "0.19.0",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/jurnal-pengurusan-research-submission/references.csl"
+}

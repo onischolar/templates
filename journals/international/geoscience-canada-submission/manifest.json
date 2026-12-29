@@ -1,0 +1,91 @@
+{
+  "id": "geoscience-canada-submission",
+  "name": {
+    "zh": "《加拿大地球科学》投稿论文",
+    "en": "Geoscience Canada — Research manuscript"
+  },
+  "description": {
+    "zh": "适用于加拿大地质学会《Geoscience Canada》综述与研究投稿及独立图表。",
+    "en": "For Geoscience Canada research and review manuscripts, with separate figures and tables."
+  },
+  "lang": "en-CA",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/geoscience-canada-submission/citation.csl",
+  "reference": {
+    "label": "Geoscience Canada — Instructions to Authors",
+    "url": "https://journals.lib.unb.ca/GC/en/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择投稿主稿、完整核对稿或独立图表。",
+        "en": "Choose manuscript, complete copy, separate figures, or separate tables."
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        }
+      },
+      "default": "manuscript"
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址，含邮政编码。",
+        "en": "Mailing address of the corresponding author, including the postal code."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fr",
+    "abstract-en",
+    "author-note",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.19.0"
+}

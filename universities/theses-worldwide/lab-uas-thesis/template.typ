@@ -19,7 +19,7 @@
   let kind(l:fi)=if l {if master {[Opinnäytetyö YAMK]}else{[Opinnäytetyö AMK]}} else if master {[Master's Thesis, UAS]}else{[Thesis, UAS]}
   let body=has("body") or has("bibliography")
   let work=("ai-statement","abstract","abstract-en","abstract-fi","glossary","body","bibliography","appendix").any(has)
-  show:oni-academic-defaults.with(table-align:left)
+  show:oni-academic-defaults.with(quote-inset:(left:10mm),table-align:left)
   set document(title:if title in (none,"",[]) {kind()}else{title},author:names)
   set page(paper:"a4",margin:(left:30mm,right:25mm,top:25mm,bottom:25mm),numbering:none)
   set text(font:("Arial",)+latin-sans,size:11pt,lang:if fi {"fi"}else{"en"},top-edge:1em,bottom-edge:0pt)
@@ -153,7 +153,6 @@
       })
       set math.equation(numbering:"(1)")
       show quote.where(block:true):set text(style:"italic")
-      show quote.where(block:true):set block(inset:(left:10mm))
       if has("body") {s("body")}
       if has("bibliography") {
         pagebreak(weak:true)

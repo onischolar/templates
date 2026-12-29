@@ -133,7 +133,7 @@
     {
       set par(first-line-indent:0pt)
       set text(font:latin-serif,lang:"en")
-      show heading: _=>say(strong(meta.at("title_en",default:meta.title)),f:latin-serif)
+      show heading: _=>say(strong((if meta.at("title_en",default:"") not in (none,""){meta.title_en}else{meta.title})),f:latin-serif)
       heading(outlined:true,numbering:none)[Abstract]
       v(16.65pt)
       [#strong[Abstract: ]#slots.at("abstract-en")]

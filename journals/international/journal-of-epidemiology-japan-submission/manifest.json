@@ -104,7 +104,10 @@
         "zh": "现工作地址",
         "en": "Present address"
       },
-      "description": "Enter the author name and present or permanent address, if applicable."
+      "description": {
+        "zh": "填写现址。地址与研究时单位不同时填写。",
+        "en": "Current postal address if different from the research affiliation."
+      }
     },
     "trial_registration": {
       "type": "string",
@@ -121,6 +124,23 @@
         "en": "Supplementary count"
       },
       "description": "Enter the total number of supplementary files."
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "zh": "现址作者姓名",
+        "en": "Present-address author"
+      },
+      "description": {
+        "zh": "填写作者列表中完全一致的姓名，以便脚注对应作者。",
+        "en": "Name exactly as listed among authors, to attach the address footnote correctly."
+      }
     }
+  },
+  "review": {
+    "privateFields": [
+      "present_address",
+      "present_address_author"
+    ]
   }
 }

@@ -19,10 +19,10 @@
   let place-of(a)=a.at("affiliation_list",default:()).map(u=>{let n=u.at("name",default:"");let x=au.map(a=>a.at("affiliation_list",default:())).flatten().find(v=>v.at("name",default:"")==n and v.at("name_en",default:"") not in ("",none));if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
   let addresses=au.map(place-of).flatten().dedup()
   let mail=au.filter(a=>a.at("corresponding",default:false) and a.at("email",default:"")!="")
-  let journal=meta.at("journal",default:""); let short=if named {meta.at("short_title",default:meta.title)} else {meta.title}
+  let journal=meta.at("journal",default:""); let short=if named {(if meta.at("short_title",default:"") not in (none,""){meta.short_title}else{meta.title})} else {meta.title}
   let role=meta.at("article_type",default:""); let repo=if named {meta.at("doi",default:"")} else {""}
   let pub=meta.at("publication_year",default:""); let vol=meta.at("journal_volume",default:""); let iss=meta.at("journal_issue",default:"")
-  let history=if named {meta.at("public_status",default:"")} else {""}; let date-fields=("received_date","revised_date","accepted_date").filter(x=>named and x in meta)
+  let history=if named {meta.at("public_status",default:"")} else {""}; let date-fields=("received_date","revised_date","accepted_date").filter(x=>named and meta.at(x,default:"") not in (none,""))
   let copyright=if named {slots.at("copyright",default:[])} else {[]}
   let public=if journal=="" {[]} else {[#journal#if pub!="" {[, #pub]}#if vol!="" {[, Volume #vol]}#if iss!="" {[, Issue #iss]}]}
   set document(title:meta.title,author:au.map(a=>a.name))

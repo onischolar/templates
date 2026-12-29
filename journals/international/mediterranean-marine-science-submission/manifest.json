@@ -1,0 +1,29 @@
+{
+  "id":"mediterranean-marine-science-submission",
+  "class":"article",
+  "category":"journal",
+  "lang":"en-GB",
+  "name":{"zh":"《地中海海洋科学》投稿论文","en":"Mediterranean Marine Science — Submission"},
+  "description":{"zh":"适用于《地中海海洋科学》的研究论文、短篇通信和综述；含初稿及图表、补充材料分件版式。","en":"For research articles, short communications and reviews in Mediterranean Marine Science, with initial-submission and supplementary-file layouts."},
+  "reference":{"label":"Mediterranean Marine Science — Author Guidelines","url":"https://ejournals.epublishing.ekt.gr/index.php/hcmr-med-mar-sc/about/submissions"},
+  "requires":"0.19.0",
+  "citationStyle":"https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/mediterranean-marine-science-submission/citation.csl",
+  "params":{
+    "document_part":{
+      "type":"string",
+      "label":{"zh":"导出文件","en":"Export file"},
+      "description":{"zh":"初稿含文末图表；接受后可导出图件、表格与补充材料。","en":"The initial manuscript includes artwork at the end; individual export choices support accepted manuscripts and supplements."},
+      "default":"initial",
+      "options":["initial","final","figures","tables","supplement"],
+      "optionLabels":{
+        "initial":{"zh":"初投稿","en":"Initial manuscript"},
+        "final":{"zh":"接受后正文","en":"Accepted manuscript"},
+        "figures":{"zh":"图件","en":"Figures"},
+        "tables":{"zh":"表格","en":"Tables"},
+        "supplement":{"zh":"补充材料","en":"Supplementary material"}
+      }
+    }
+  },
+  "slotOrder":["abstract","abbreviations","body","conclusion","acknowledgements","funding","bibliography","appendix","figures","tables","supplementary"],
+  "review":{"privateSlots":["acknowledgements","funding"]}
+}

@@ -1,13 +1,14 @@
 #import "/__oni__/prelude.typ": *
-
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults.with(table-align: left)
   show: oni-figures
   let legacy-part = meta.at("document_part", default: "")
-  let part = if legacy-part == "part-b1" { "b1" } else if legacy-part == "part-b2" { "b2" } else if legacy-part == "draft" { "draft" } else { meta.at("part", default: "b1") }
+  let part = meta.at("part", default: "")
+  if part == "" { part = if legacy-part == "part-b1" { "b1" } else if legacy-part == "part-b2" { "b2" } else if legacy-part == "draft" { "draft" } else { "b1" } }
   let mode = meta.at("mode", default: "DN")
   let imported-call = meta.at("call_id", default: "")
-  let call = if imported-call != "" { imported-call } else { meta.at("call", default: "HORIZON-MSCA-2026-DN-01-01") }
+  let call = meta.at("call", default: "")
+  if call == "" { call = if imported-call != "" { imported-call } else { "HORIZON-MSCA-2026-DN-01-01" } }
   let acronym = meta.at("acronym", default: "")
   let title = meta.at("title", default: "")
   let proposal = if acronym != "" { acronym } else { title }

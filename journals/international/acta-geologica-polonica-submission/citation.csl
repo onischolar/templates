@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-GB">
+  <info>
+    <title>Acta Geologica Polonica</title>
+    <id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-geologica-polonica-submission/citation.csl</id>
+    <link href="https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/acta-geologica-polonica-submission/citation.csl" rel="self"/>
+    <link href="https://wydawnictwo.pan.pl/index.php/agp/about/submissions" rel="documentation"/>
+    <category citation-format="author-date"/>
+    <category field="geology"/>
+    <updated>2026-12-28T00:00:00+00:00</updated>
+  </info>
+  <macro name="names">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=", " initialize-with="." and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", "/>
+      <substitute><names variable="editor"/><text variable="title" form="short"/></substitute>
+    </names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="publisher"><group delimiter="; "><text variable="publisher"/><text variable="publisher-place"/></group></macro>
+  <macro name="editor">
+    <names variable="editor"><name name-as-sort-order="all" sort-separator=", " initialize-with="." and="text" delimiter=", " delimiter-precedes-last="never"/><label form="short" text-case="capitalize-first" prefix=" (" suffix=")"/></names>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
+    <sort><key macro="year"/><key macro="short"/></sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", "><group delimiter=" "><text macro="short"/><text macro="year"/></group><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true">
+    <sort><key macro="names"/><key macro="year"/><key variable="title"/></sort>
+    <layout delimiter=" " suffix=".">
+      <group delimiter=". ">
+        <group delimiter=" "><text macro="names"/><text macro="year"/></group>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
+            <text variable="title"/>
+            <group delimiter=", "><text variable="container-title" font-style="italic"/><text variable="volume" font-weight="bold"/><text variable="page"/></group>
+          </if>
+          <else-if type="chapter paper-conference" match="any">
+            <text variable="title"/>
+            <group delimiter=", "><text macro="editor" prefix="In: "/><text variable="event"/><text variable="event-place"/><text variable="container-title" font-style="italic"/><text variable="page"/></group>
+            <text macro="publisher"/>
+          </else-if>
+          <else-if type="book">
+            <group delimiter=", "><text variable="title" font-style="italic"/><text variable="number-of-pages" suffix=" pp."/></group>
+            <text macro="publisher"/>
+          </else-if>
+          <else-if type="thesis">
+            <text variable="title"/>
+            <group delimiter=", "><text variable="genre"/><text variable="number-of-pages" suffix=" pp."/></group>
+            <group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/></group>
+          </else-if>
+          <else>
+            <text variable="title"/>
+            <text variable="publisher"/>
+          </else>
+        </choose>
+        <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL" prefix="Available at: "/></else-if></choose>
+      </group>
+      <text variable="note" prefix=" "/>
+    </layout>
+  </bibliography>
+</style>

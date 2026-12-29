@@ -114,6 +114,9 @@
   let section(t,x)={heading(t,numbering:none);x}
   if not supplement and not b and "acknowledgements" in slots{section([Acknowledgments],slots.acknowledgements)}
   if not supplement and (slots.at("bibliography",default:none) not in (none,[],[ ])){section([References],render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
+  if "appendix" in slots and g("output_part")=="main" {
+    [The appendix is in the Supplement export.]
+  }
   if "appendix" in slots and g("output_part")!="main"{
     if r and not supplement{pagebreak(weak:true)}
     section(if r{[Supplementary Material]}else{[Appendix]},oni-run-in-headings(slots.appendix,levels:(3,4,5,6)))

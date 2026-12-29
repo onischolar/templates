@@ -109,15 +109,22 @@
   show list:set list(marker:[•],indent:0pt,body-indent:7.5mm)
   s("body");s("tables");s("figures")
   let full=has(s("body"))
+  field(l([Onam],[Consent]),branch("consent"))
+  field(l([Veri erişilebilirliği],[Data availability]),branch("data-availability"))
+  field(l([Notlar],[Notes]),s("notes"))
   field(l([CRediT yazar katkı beyanı],[CRediT authorship contribution statement]),branch("author-contributions"),required:full)
   if named{field(l([Teşekkür],[Acknowledgement]),s("acknowledgements"))}
   field(l([Finansman],[Funding]),branch("funding"))
   field(l([Çıkar çatışması],[Conflict of interest]),branch("competing-interests"),required:full)
-  field(l([Etik kurul onayı],[Ethics approval]),branch("ethics-statement"))
-  field(l([Onam],[Consent]),branch("consent"))
-  field(l([Veri erişilebilirliği],[Data availability]),branch("data-availability"))
-  field(l([Yapay zekâ kullanımı],[AI disclosure]),branch("ai-disclosure"))
-  field(l([Notlar],[Notes]),s("notes"))
+  field(l([Etik beyan],[Ethical statement]),branch("ethics-statement"))
+  if full or has(g("similarity_rate")){
+    block(width:100%,sticky:true,above:7.5pt,below:3pt,[#strong(l([Benzerlik oranı (iThenticate):],[Similarity rate (iThenticate):])) #if has(g("similarity_rate")){g("similarity_rate");if not g("similarity_rate").ends-with("%"){[%]}}])
+  }
+  let ai=branch("ai-disclosure")
+  let ai-title=l([Yazım sürecinde üretken yapay zekâ ve yapay zekâ destekli teknolojilerin kullanımına ilişkin beyan],[Declaration of generative artificial intelligence (AI) and AI-assisted technologies in the writing process])
+  if has(ai){field(ai-title,ai)}else if full{
+    field(ai-title,if g("ai_use",d:"not-used")=="not-used"{l([Yazarlar bu çalışmanın hazırlanmasında herhangi bir yapay zekâ aracı kullanmamıştır.],[The authors did not use any artificial intelligence tools in the preparation of this work.])},required:true)
+  }
   if has(s("bibliography")) or has(s("bib_manual")){
     heading(numbering:none,l([Kaynaklar],[References]))
     if has(s("bibliography")){render-bib(s("bibliography"),size:10pt,leading:1.5pt,entry-spacing:1.5pt,hanging-indent:5mm)}else{s("bib_manual")}

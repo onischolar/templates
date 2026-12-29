@@ -278,15 +278,16 @@
   layout(slots.body)
   if "conclusions" in slots {body-section([结论],slots.conclusions)}
   if is-end { endnote-section }
-  if not review and ((slots.bibliography != none and slots.bibliography != []) or "appendix" in slots or "publications" in slots or "acknowledgements" in slots) {
+  if not review and ((slots.bibliography != none and slots.bibliography != []) or "appendix" in slots or "publications" in slots or "research-outcomes" in slots or "acknowledgements" in slots) {
     pagebreak(weak:true)
     [#metadata(none) <scut-no-header>]
   }
   if slots.bibliography != none and slots.bibliography != [] {body-section([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5.25pt,entry-spacing:5.25pt))}
   if "appendix" in slots {pagebreak(weak:true);layout(slots.appendix,app:true)}
   let outcomes = g(if blind {"blind_outcome_rows"}else{"named_outcome_rows"},default:())
+  let primary = if blind {"research-outcomes-blind"} else {"research-outcomes"}
   let extra = if blind {"anonymous-results"}else{"publications"}
-  if outcomes.len()>0 or extra in slots {
+  if outcomes.len()>0 or primary in slots or extra in slots {
     body-section([攻读博士学位期间取得的研究成果],{
       [一、与学位论文相关的论文发表、录用、投稿或拟投稿情况]
       v(7pt)
@@ -296,6 +297,7 @@
         let labels=if blind {([期刊／会议],[作者位次],[年份],[相关章节],[索引])}else{([全体作者],[题目],[刊物及级别],[卷期、年月、页码],[相关章节],[索引])}
         table(columns:columns,stroke:.45pt,table.header([序号],..labels),..outcomes.enumerate().map(((i,r))=>(str(i+1),..keys.map(k=>r.at(k,default:"")))).flatten())
       }
+      if primary in slots { slots.at(primary) }
       if extra in slots {v(12pt);[二、与学位内容相关的其他成果];v(5pt);slots.at(extra)}
     })
   }

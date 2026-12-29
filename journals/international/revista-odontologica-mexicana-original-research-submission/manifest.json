@@ -1,0 +1,191 @@
+{
+  "id": "revista-odontologica-mexicana-original-research-submission",
+  "name": {
+    "zh": "《墨西哥牙科学杂志》原创研究投稿",
+    "en": "Revista Odontológica Mexicana – Original Research"
+  },
+  "description": {
+    "zh": "适用于Revista Odontológica Mexicana原创研究论文投稿。",
+    "en": "For original research submitted to Revista Odontológica Mexicana."
+  },
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-odontologica-mexicana-original-research-submission/references.csl",
+  "reference": {
+    "label": "Revista Odontológica Mexicana — Directrices para autores",
+    "url": "https://revistas.unam.mx/index.php/rom/about/submissions"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "非该语言稿的译题。",
+        "en": "Translation of title for a manuscript in another language."
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": {
+        "zh": "关键词用分号分隔。",
+        "en": "Separate keywords using semicolons."
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "非该语言稿的译题。",
+        "en": "Translation of title for a manuscript in another language."
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "zh": "关键词用分号分隔。",
+        "en": "Separate keywords using semicolons."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "简短题名。",
+        "en": "Short manuscript title."
+      },
+      "default": ""
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "姓名。",
+        "en": "Name of corresponding author."
+      },
+      "default": ""
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Corresponding email"
+      },
+      "description": {
+        "zh": "通信作者机构邮箱。",
+        "en": "Corresponding author institutional email."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿保留正文，匿名由软件开关控制。",
+        "en": "The main manuscript retains the text. Use the software blind-review switch to anonymize authors."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "cover-letter",
+        "figures",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "conclusion",
+    "conclusions",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary-material",
+    "acknowledgements",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-disclosure",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "funding",
+    "conflict-of-interest",
+    "anonymous-conflict-of-interest",
+    "bibliography",
+    "cover-letter",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-es-background",
+    "abstract-es-objective",
+    "abstract-es-methods",
+    "abstract-es-results",
+    "abstract-es-conclusions",
+    "abstract-en-background",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "class": "article",
+  "category": "journal"
+}

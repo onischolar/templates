@@ -1,0 +1,210 @@
+{
+  "id": "journal-of-applied-geodesy-submission",
+  "name": {
+    "zh": "《应用大地测量学杂志》投稿论文",
+    "en": "Journal of Applied Geodesy — Research manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Applied Geodesy 学术论文主稿、独立图表、补充材料及伦理法律声明。",
+    "en": "For Journal of Applied Geodesy manuscripts, separate figures and tables, supplementary material, and ethical and legal declarations."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-applied-geodesy-submission/citation.csl",
+  "reference": {
+    "label": "Journal of Applied Geodesy — Instructions for Authors (February 2024)",
+    "url": "https://www.degruyterbrill.com/publication/journal_key/JAG/downloadAsset/JAG_Instructions%20for%20Authors.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿、完整稿、独立图表、声明表或补充材料。",
+        "en": "Select the manuscript, complete copy, separate figures or tables, declaration form or supplementary material."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables",
+        "declarations",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        },
+        "declarations": {
+          "zh": "伦理与法律声明",
+          "en": "Ethical and legal declarations"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "不超过75个字符（含空格）的题名缩写。",
+        "en": "Short title, up to 75 characters including spaces."
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": {
+        "zh": "通信作者完整邮政地址。",
+        "en": "Full postal address of the corresponding author."
+      },
+      "default": ""
+    },
+    "ethics_not_applicable": {
+      "type": "boolean",
+      "label": {
+        "zh": "伦理不适用",
+        "en": "Ethics not applicable"
+      },
+      "description": {
+        "zh": "研究不需要伦理审批时选中。",
+        "en": "Select only if ethics approval is not applicable."
+      },
+      "default": false
+    },
+    "consent_not_applicable": {
+      "type": "boolean",
+      "label": {
+        "zh": "知情同意不适用",
+        "en": "Consent not applicable"
+      },
+      "description": {
+        "zh": "研究不需要知情同意时选中。",
+        "en": "Select only if informed consent is not applicable."
+      },
+      "default": false
+    },
+    "no_ai": {
+      "type": "boolean",
+      "label": {
+        "zh": "未使用AI工具",
+        "en": "No AI tools used"
+      },
+      "description": {
+        "zh": "未使用所列大模型、AI或机器学习工具时选中。",
+        "en": "Select only if no LLM, AI or machine-learning tools were used."
+      },
+      "default": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflict of interest"
+      },
+      "description": {
+        "zh": "作者确认无利益冲突时选中。",
+        "en": "Select if the authors confirm there are no conflicts of interest."
+      },
+      "default": false
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无研究资助",
+        "en": "No research funding"
+      },
+      "description": {
+        "zh": "未获得研究资助时选中。",
+        "en": "Select only if no research funding was received."
+      },
+      "default": false
+    },
+    "no_raw_data": {
+      "type": "boolean",
+      "label": {
+        "zh": "无原始数据",
+        "en": "No raw data"
+      },
+      "description": {
+        "zh": "研究不包含原始数据时选中。",
+        "en": "Select only if the study did not include raw data."
+      },
+      "default": false
+    },
+    "confirm_authorship": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者确认",
+        "en": "Author responsibility"
+      },
+      "description": {
+        "zh": "作者已确认文稿全部内容并同意投稿时选中。",
+        "en": "Select only if all authors accept responsibility and approve submission."
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "abbreviations",
+    "acknowledgements",
+    "research-ethics",
+    "informed-consent",
+    "author-contributions",
+    "ai-declaration",
+    "competing-interests",
+    "funding",
+    "data-availability",
+    "other-declarations",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "funding",
+      "competing-interests",
+      "research-ethics",
+      "informed-consent",
+      "data-availability",
+      "other-declarations"
+    ]
+  },
+  "requires": "0.19.0"
+}

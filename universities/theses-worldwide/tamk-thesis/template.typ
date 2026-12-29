@@ -18,7 +18,7 @@
   let work=("abstract","abstract-en","abstract-fi","ai-disclosure","abbreviations","acknowledgements","body","bibliography","appendix").any(has)
   let margin=(top:20mm,right:20mm,bottom:20mm,left:40mm)
   let purple=rgb("#4e148c")
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset:(left:23mm))
   set document(title:if title in (none,"",[]){deg()} else {title},author:names)
   set page(paper:"a4",margin:(top:20mm,right:20mm,bottom:if fi {44mm} else {32mm},left:30mm),numbering:none)
   set text(font:("Arial",)+latin-sans,size:12pt,lang:if fi {"fi"} else {"en"},top-edge:1em,bottom-edge:0pt,fill:black)
@@ -145,7 +145,7 @@
     set table(align:left+top,inset:4pt)
     show table.cell:set text(size:12pt)
     show footnote.entry:set text(size:10pt)
-    show quote.where(block:true):set block(inset:(left:23mm),above:20.7pt,below:20.7pt)
+    show quote.where(block:true):set block(above:20.7pt,below:20.7pt)
     show quote.where(block:true):set par(leading:1.8pt)
     set math.equation(numbering:"(1)",number-align:right)
     if has("body") {

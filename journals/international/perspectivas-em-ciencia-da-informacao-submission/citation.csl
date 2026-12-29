@@ -53,7 +53,8 @@
     <summary>The Brazilian Standard Style in accordance with ABNT-NBR 10520.2023 and ABNT-NBR 6023.2002</summary>
     <updated>2026-12-16T00:00:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
-  <link href="https://periodicos.ufmg.br/index.php/pci/libraryFiles/downloadPublic/749" rel="documentation"/></info>
+    <link href="https://periodicos.ufmg.br/index.php/pci/libraryFiles/downloadPublic/749" rel="documentation"/>
+  </info>
   <locale xml:lang="pt">
     <terms>
       <!--Os termos abaixo serao utilizados quando houverem nomes de editores. Apos a citacao dos nomes, eles irao aparecer entre parenteses.-->
@@ -153,6 +154,7 @@ aparecera a expess o 'et. al.'. Na regra da ABNT 2023 essa expressao deve aparec
         <name-part name="family" text-case="capitalize-first"/>
         <name-part name="given"/>
       </name>
+      <et-al font-style="italic"/>
       <substitute>
         <names variable="editor"/>
         <names variable="translator"/>
@@ -509,21 +511,47 @@ em caixa alta. Utiliza-se antes do nome da conferencia a expressao "In". Segundo
             <!--Titulo do artigo-->
             <group delimiter=", ">
               <text macro="container-title"/>
-              <text variable="publisher-place"/><!--Titulo da publicacao-->
+              <text variable="publisher-place"/>
+              <!--Titulo da publicacao-->
               <text variable="collection-title"/>
               <!--Titulo da serie-->
               <text macro="edition"/>
               <!--Edicao-->
               <text macro="locators"/>
               <!--Dados complementares "pagina, volume"-->
-              <date variable="issued"><date-part name="year"/></date><!--Data-->
+              <date variable="issued">
+                <date-part name="year"/>
+              </date>
+              <!--Data-->
             </group>
             <!--Documento online (NBR 6023:2018, 7.7.2): DOI, endereco e data de acesso-->
-            <choose><if variable="DOI"><text variable="DOI" prefix="DOI: https://doi.org/"/></if><else><text macro="access"/></else></choose></group>
+            <choose>
+              <if variable="DOI">
+                <text variable="DOI" prefix="DOI: https://doi.org/"/>
+              </if>
+              <else>
+                <text macro="access"/>
+              </else>
+            </choose>
+          </group>
         </else-if>
         <!--Tese-->
         <else-if type="thesis">
-          <group delimiter=". " suffix="."><text macro="author"/><text macro="title"/><text macro="issued"/><text variable="number-of-pages" suffix=" f."/><group delimiter=" – "><text macro="genre"/><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/><text macro="issued"/></group></group></group></else-if>
+          <group delimiter=". " suffix=".">
+            <text macro="author"/>
+            <text macro="title"/>
+            <text macro="issued"/>
+            <text variable="number-of-pages" suffix=" f."/>
+            <group delimiter=" – ">
+              <text macro="genre"/>
+              <group delimiter=", ">
+                <text variable="publisher"/>
+                <text variable="publisher-place"/>
+                <text macro="issued"/>
+              </group>
+            </group>
+          </group>
+        </else-if>
         <!-- Nao ha norma ABNT para manuscritos -->
         <else-if type="manuscript">
           <group delimiter=". ">
@@ -629,7 +657,54 @@ em caixa alta. Utiliza-se antes do nome da conferencia a expressao "In". Segundo
         </else-if>
         <!--Trabalho em anais de evento-->
         <else-if type="paper-conference">
-          <group delimiter=". " suffix="."><text macro="author"/><text macro="title"/><choose><if variable="event"><group delimiter=": "><text term="in" text-case="capitalize-first"/><group delimiter=", "><text variable="event" text-case="uppercase"/><date variable="issued"><date-part name="year"/></date><text variable="event-place"/></group></group></if><else-if variable="container-title"><text variable="container-title" prefix="In: " font-style="italic"/></else-if></choose><choose><if variable="event"><text variable="container-title" font-style="italic"/></if></choose><group delimiter=", "><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group><date variable="issued"><date-part name="year"/></date></group><group delimiter=", "><text variable="volume" prefix="v. "/><text variable="page" prefix="p. "/></group><choose><if variable="DOI"><text variable="DOI" prefix="DOI: https://doi.org/"/></if><else><text macro="access"/></else></choose></group></else-if>
+          <group delimiter=". " suffix=".">
+            <text macro="author"/>
+            <text macro="title"/>
+            <choose>
+              <if variable="event">
+                <group delimiter=": ">
+                  <text term="in" text-case="capitalize-first"/>
+                  <group delimiter=", ">
+                    <text variable="event" text-case="uppercase"/>
+                    <date variable="issued">
+                      <date-part name="year"/>
+                    </date>
+                    <text variable="event-place"/>
+                  </group>
+                </group>
+              </if>
+              <else-if variable="container-title">
+                <text variable="container-title" prefix="In: " font-style="italic"/>
+              </else-if>
+            </choose>
+            <choose>
+              <if variable="event">
+                <text variable="container-title" font-style="italic"/>
+              </if>
+            </choose>
+            <group delimiter=", ">
+              <group delimiter=": ">
+                <text variable="publisher-place"/>
+                <text variable="publisher"/>
+              </group>
+              <date variable="issued">
+                <date-part name="year"/>
+              </date>
+            </group>
+            <group delimiter=", ">
+              <text variable="volume" prefix="v. "/>
+              <text variable="page" prefix="p. "/>
+            </group>
+            <choose>
+              <if variable="DOI">
+                <text variable="DOI" prefix="DOI: https://doi.org/"/>
+              </if>
+              <else>
+                <text macro="access"/>
+              </else>
+            </choose>
+          </group>
+        </else-if>
         <else>
           <group delimiter=". ">
             <text macro="author"/>

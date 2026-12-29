@@ -1,0 +1,177 @@
+{
+  "id": "revista-medica-imss-original-article-submission",
+  "name": {
+    "en": "Revista Médica del Instituto Mexicano del Seguro Social – Original Article",
+    "zh": "《墨西哥社会保障研究所医学杂志》原创研究投稿"
+  },
+  "description": {
+    "zh": "适用于Revista Médica del Instituto Mexicano del Seguro Social研究论文投稿。",
+    "en": "For research manuscripts submitted to Revista Médica del Instituto Mexicano del Seguro Social."
+  },
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-medica-imss-original-article-submission/references.csl",
+  "reference": {
+    "label": "Revista Médica del Instituto Mexicano del Seguro Social — Instrucciones para autores",
+    "url": "https://revistamedica.imss.gob.mx/index.php/revista_medica/about/submissions"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "非该语言稿的译题。",
+        "en": "Translation of the title for a manuscript in another language."
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": {
+        "zh": "关键词用分号分隔。",
+        "en": "Separate keywords using semicolons."
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "非该语言稿的译题。",
+        "en": "Translation of the title for a manuscript in another language."
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "zh": "关键词用分号分隔。",
+        "en": "Separate keywords using semicolons."
+      },
+      "default": ""
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "姓名。",
+        "en": "Name of the corresponding author."
+      },
+      "default": ""
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Corresponding email"
+      },
+      "description": {
+        "zh": "通信作者邮箱。",
+        "en": "Corresponding author email."
+      },
+      "default": ""
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Corresponding telephone"
+      },
+      "description": {
+        "zh": "含国家和地区区号。",
+        "en": "Telephone with country/area code."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿含正文；正式投稿时按需开启匿名并单独导出题名页。",
+        "en": "The manuscript includes the text. Export the title page separately and enable blind review for anonymized submission."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "conclusion",
+    "conclusions",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "anonymous-conflict-of-interest",
+    "ai-disclosure",
+    "bibliography",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-es-background",
+    "abstract-es-objective",
+    "abstract-es-methods",
+    "abstract-es-results",
+    "abstract-es-conclusions",
+    "abstract-en-background",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest"
+    ]
+  },
+  "class": "article",
+  "category": "journal"
+}

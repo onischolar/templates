@@ -114,6 +114,14 @@
     line-title(field("title_en"), size: 12pt, en: true, space: 6pt)
     if has(field("subtitle_en")) { line-title(field("subtitle_en"), size: 10.5pt, en: true) }
   }
+  if has(s("abstract-en")) or meta.keywords_en_list.len() > 0 {
+    block(width: 100%, below: lead, {
+      set text(font: latin-serif, size: 10.5pt, lang: "en")
+      set par(first-line-indent: 0pt, leading: lead, spacing: lead, justify: true)
+      if has(s("abstract-en")) { [#strong[Abstract: ]#s("abstract-en")]; parbreak() }
+      if meta.keywords_en_list.len() > 0 { [#strong[Keywords: ]#meta.keywords_en_list.join("; ")] }
+    })
+  }
   if named {
     let rows = authors.map(a => {
       let u = a.at("affiliation_list", default: ()).map(x => x.at("name", default: "")).filter(has)

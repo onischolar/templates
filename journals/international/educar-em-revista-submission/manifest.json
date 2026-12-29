@@ -1,0 +1,370 @@
+{
+  "id": "educar-em-revista-submission",
+  "name": {
+    "zh": "《教育杂志》（巴拉那联邦大学）论文投稿",
+    "en": "Educar em Revista (UFPR) Research Article"
+  },
+  "description": {
+    "zh": "适用于巴西巴拉那联邦大学主办的《教育杂志》研究论文投稿。",
+    "en": "Research article template for Educar em Revista (UFPR)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "reference": {
+    "label": "Template Educar em Revista — 02/06/2025 e diretrizes",
+    "url": "https://revistas.ufpr.br/educar/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/educar-em-revista-submission/citation.csl",
+  "params": {
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语题名",
+        "en": "Portuguese title"
+      },
+      "description": {
+        "zh": "稿件主语言不是葡语时填写该译题。",
+        "en": "Title in Portuguese when the manuscript is in another language."
+      },
+      "default": ""
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡语关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": {
+        "zh": "葡语关键词，用分号分隔。",
+        "en": "Portuguese keywords, separated by semicolons."
+      },
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "稿件主语言不是英语时填写该译题。",
+        "en": "Title in English when the manuscript is in another language."
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "稿件主语言不是西语时填写该译题。",
+        "en": "Title in Spanish when the manuscript is in another language."
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "zh": "西语关键词，用分号分隔。",
+        "en": "Spanish keywords, separated by semicolons."
+      },
+      "default": ""
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语题名",
+        "en": "French title"
+      },
+      "description": {
+        "zh": "稿件主语言不是法语时填写该译题。",
+        "en": "Title in French when the manuscript is in another language."
+      },
+      "default": ""
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语关键词",
+        "en": "French keywords"
+      },
+      "description": {
+        "zh": "法语关键词，用分号分隔。",
+        "en": "French keywords, separated by semicolons."
+      },
+      "default": ""
+    },
+    "title_de": {
+      "type": "string",
+      "label": {
+        "zh": "德语题名",
+        "en": "German title"
+      },
+      "description": {
+        "zh": "稿件主语言不是德语时填写该译题。",
+        "en": "Title in German when the manuscript is in another language."
+      },
+      "default": ""
+    },
+    "keywords_de": {
+      "type": "string",
+      "label": {
+        "zh": "德语关键词",
+        "en": "German keywords"
+      },
+      "description": {
+        "zh": "德语关键词，用分号分隔。",
+        "en": "German keywords, separated by semicolons."
+      },
+      "default": ""
+    },
+    "title_it": {
+      "type": "string",
+      "label": {
+        "zh": "意语题名",
+        "en": "Italian title"
+      },
+      "description": {
+        "zh": "稿件主语言不是意语时填写该译题。",
+        "en": "Title in Italian when the manuscript is in another language."
+      },
+      "default": ""
+    },
+    "keywords_it": {
+      "type": "string",
+      "label": {
+        "zh": "意语关键词",
+        "en": "Italian keywords"
+      },
+      "description": {
+        "zh": "意语关键词，用分号分隔。",
+        "en": "Italian keywords, separated by semicolons."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "常规论文、完整核对稿，或单独导出需上传/填写的声明和作者信息。",
+        "en": "Export the article, complete preview, or separate declarations and author information."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "support"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete preview"
+        },
+        "support": {
+          "zh": "补充声明",
+          "en": "Supporting declarations"
+        }
+      },
+      "setup": true
+    },
+    "dossier": {
+      "type": "string",
+      "label": {
+        "zh": "专题名",
+        "en": "Dossier title"
+      },
+      "description": {
+        "zh": "专题论文的专题名称。",
+        "en": "Dossier title, if applicable."
+      },
+      "default": ""
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": {
+        "zh": "仅在期刊正式提供该信息后填写。",
+        "en": "Enter only when assigned by the journal."
+      },
+      "default": ""
+    },
+    "publication_year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年份",
+        "en": "Publication year"
+      },
+      "description": {
+        "zh": "仅在期刊正式提供该信息后填写。",
+        "en": "Enter only when assigned by the journal."
+      },
+      "default": ""
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷",
+        "en": "Volume"
+      },
+      "description": {
+        "zh": "仅在期刊正式提供该信息后填写。",
+        "en": "Enter only when assigned by the journal."
+      },
+      "default": ""
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": {
+        "zh": "仅在期刊正式提供该信息后填写。",
+        "en": "Enter only when assigned by the journal."
+      },
+      "default": ""
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": {
+        "zh": "仅在期刊正式提供该信息后填写。",
+        "en": "Enter only when assigned by the journal."
+      },
+      "default": ""
+    },
+    "accepted_date": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": {
+        "zh": "仅在期刊正式提供该信息后填写。",
+        "en": "Enter only when assigned by the journal."
+      },
+      "default": ""
+    },
+    "editor": {
+      "type": "string",
+      "label": {
+        "zh": "责任编辑",
+        "en": "Section editor"
+      },
+      "description": {
+        "zh": "仅在期刊正式提供该信息后填写。",
+        "en": "Enter only when assigned by the journal."
+      },
+      "default": ""
+    },
+    "reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "审稿人",
+        "en": "Reviewer"
+      },
+      "description": {
+        "zh": "仅在期刊正式提供该信息后填写。",
+        "en": "Enter only when assigned by the journal."
+      },
+      "default": ""
+    },
+    "translator": {
+      "type": "string",
+      "label": {
+        "zh": "译者",
+        "en": "Translator"
+      },
+      "description": {
+        "zh": "仅在期刊正式提供该信息后填写。",
+        "en": "Enter only when assigned by the journal."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "过长题名的页眉短题。",
+        "en": "Short running title for a long article title."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-es",
+    "abstract-fr",
+    "abstract-de",
+    "abstract-it",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "data-availability",
+    "data-availability-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics",
+    "ethics-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "author-information",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "doi",
+      "publication_year",
+      "volume",
+      "article_number",
+      "received_date",
+      "accepted_date",
+      "editor",
+      "preprint_date",
+      "reviewer",
+      "translator",
+      "short_title"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "author-information",
+      "data-availability",
+      "competing-interests",
+      "ethics",
+      "ai-declaration"
+    ]
+  }
+}

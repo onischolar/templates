@@ -1,0 +1,68 @@
+{
+  "id": "iabmas-bridge-maintenance-safety-conference-paper",
+  "name": {
+    "zh": "国际桥梁养护与安全大会（IABMAS）全文",
+    "en": "IABMAS Bridge Maintenance and Safety Full Paper"
+  },
+  "description": {
+    "zh": "适用于国际桥梁养护与安全大会全文。",
+    "en": "Full papers for the International Association for Bridge Maintenance and Safety conference."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/conferences/iabmas-bridge-maintenance-safety-conference-paper/author-date.csl",
+  "requires": "0.19.0",
+  "reference": {
+    "url": "https://iabmas-chile.org/en/congress-2027/full-paper-guidelines",
+    "label": "IABMAS Chile 2027 Full Paper Template"
+  },
+  "params": {
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": {
+        "zh": "A4或Letter；全文含参考文献最多8页。",
+        "en": "A4 or Letter; full paper max eight pages including references."
+      },
+      "default": "a4",
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "us-letter": {
+          "zh": "Letter",
+          "en": "US Letter"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ],
+    "privateFields": []
+  }
+}

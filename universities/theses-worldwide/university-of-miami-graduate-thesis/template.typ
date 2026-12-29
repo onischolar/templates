@@ -2,7 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
-  show: oni-academic-defaults.with(table-align:left,continued:(page,last)=>if page>0{
+  show: oni-academic-defaults.with(quote-inset:(left:.5in,right:.5in),table-align:left,continued:(page,last)=>if page>0{
     block(width:100%,inset:(bottom:5pt),align(left,[Table #counter(figure.where(kind:table)).display() (continued)]))
   })
   let filled(x)=x not in (none,"",[],[ ])
@@ -189,7 +189,7 @@
       show figure:set block(above:body-line,below:body-line)
       show footnote.entry:set text(size:10pt)
       show footnote.entry:set par(leading:1.5pt,spacing:1.5pt,first-line-indent:0pt)
-      show quote.where(block:true):set block(inset:(left:30pt,right:30pt))
+
       show quote.where(block:true):set par(leading:single,spacing:single,first-line-indent:0pt)
       let chapters(c)=for x in parts(c){if is-chapter(x){next()};x}
       if has("introduction"){

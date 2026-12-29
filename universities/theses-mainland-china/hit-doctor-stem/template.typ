@@ -9,12 +9,18 @@
     else if item.func() == [].func() { item.children.map(strings).join() }
     else { "" }
   }
-  let captions-en = meta.at("captions_en", default: (:));   let headings-en = (
+  let captions-en = meta.at("captions_en", default: (:))
+  let translated-headings = (:)
+  for line in get("heading_translations").split(regex("[;；\n]+")) {
+    let kv = line.split("|")
+    if kv.len() == 2 and kv.first() != "" { translated-headings.insert(kv.first(), kv.last()) }
+  }
+  let headings-en = (
     "摘　要": "Abstract in Chinese", "Abstract": "Abstract", "物理量名称及符号表": "Symbols and Notation",
     "结　论": "Conclusions", "结论": "Conclusions", "结论与讨论": "Conclusions and Discussion", "参考文献": "References", "攻读博士学位期间发表的成果": "Publications During Doctoral Study",
     "原创性声明": "Declaration of Originality", "使用授权说明": "Authorization",
     "致　谢": "Acknowledgements", "个人简历": "Curriculum Vitae", "索引": "Index",
-  ) + meta.at("headings_en", default: (:))
+  ) + meta.at("headings_en", default: (:)) + translated-headings
   let degree = "博士"
   let phd = true
   let margins = (x: 30mm, top: 39mm, bottom: 31mm)
@@ -258,16 +264,20 @@
     pagebreak(weak: true); counter(heading).update(0)
     content(slots.appendix, appendix: true)
   }
-  let print-index() = if "index_entries" in meta { section([索引], columns(2, gutter: 9mm, {
+  let print-index() = if "index_entries" in meta or "index" in slots { section([索引], columns(2, gutter: 9mm, {
     set par(first-line-indent: 0pt); let last = ""
-    for e in meta.index_entries.sorted(key: e => lower(e.sort)) {
+    for e in meta.at("index_entries", default: ()).sorted(key: e => lower(e.sort)) {
       let initial = upper(e.sort.first()); if initial != last { block(sticky: true, align(center, strong(initial))); last = initial }
       [#e.term#h(0.8em)#e.pages.map(str).join("，")]; parbreak()
     }
+    if "index" in slots { slots.at("index") }
   })) }
   if not meta.is_blind {
-    if "publications" in slots { section([攻读#degree#[]学位期间发表的成果], slots.publications) }
-    let committee = get("defence_committee"); if committee != "" {
+    if "publications" in slots or "research-outcomes" in slots {
+      section([攻读#degree#[]学位期间发表的成果], [#slots.at("publications", default: [])#parbreak()#slots.at("research-outcomes",default:[])])
+    }
+    let committee = get("defence_committee")
+    if committee != "" or "defence-committee" in slots {
       section([学位论文评阅人、答辩委员会名单及答辩决议], {
         let cols = (1fr, 1fr, 1.8fr)
         for key in ("reviewers", "members") {
@@ -277,10 +287,11 @@
           }
         }
         if "decision" in committee { strong[答辩决议]; parbreak(); committee.decision }
+        if "defence-committee" in slots { slots.at("defence-committee") }
       }, listed: false)
     }
     if get("statement_pdf") != "" {
-      let pages = meta.at("statement_pages", default: (1,))
+      let pages = meta.at("statement_pages", default: range(1,calc.max(1,calc.floor(meta.at("statement_page_count",default:1))) + 1))
       for (i, n) in pages.enumerate() {
         page(margin: 0pt, header: none, footer: none, {
           if i == 0 { mark([原创性声明], listed: true) }
@@ -295,6 +306,11 @@
     print-index(); if "acknowledgements" in slots { section([致　谢], slots.acknowledgements) }
     if "biography" in slots { section([个人简历], slots.biography) }
   }
-  if meta.is_blind and "blind_publications" in meta { section([攻读博士学位期间发表的成果], { for e in meta.blind_publications { par([#e.title　作者排序：#e.rank]) } }) }
+  if meta.is_blind and ("blind_publications" in meta or "research-outcomes-blind" in slots) {
+    section([攻读博士学位期间发表的成果], {
+      for e in meta.at("blind_publications",default:()) { par([#e.title　作者排序：#e.rank]) }
+      if "research-outcomes-blind" in slots { slots.at("research-outcomes-blind") }
+    })
+  }
   if meta.is_blind { print-index() }
 }

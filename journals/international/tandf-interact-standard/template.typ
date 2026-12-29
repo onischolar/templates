@@ -130,9 +130,12 @@
     if "abbreviations" in slots {field([Abbreviations],slots.at("abbreviations"))}
     if meta.keywords_list.len()>0 {field([KEYWORDS],meta.keywords_list.join("; "))}
     if meta.keywords_en_list.len()>0 and meta.keywords_en_list!=meta.keywords_list {field([KEYWORDS (ENGLISH)],meta.keywords_en_list.join("; "))}
-    if "classification_codes" in meta {
-      for (tag,c) in meta.classification_codes {field([#if upper(tag)=="MSC" {[AMS]} else {upper(tag)} CLASSIFICATION],c)}
+    let codes=meta.at("classification_codes",default:(:))
+    for k in ("MSC","JEL","PACS") {
+      let v=meta.at("classification_"+lower(k),default:"")
+      if v!=""{codes.insert(k,v)}
     }
+    for (tag,c) in codes {field([#if upper(tag)=="MSC" {[AMS]} else {upper(tag)} CLASSIFICATION],c)}
     v(13pt)
   })
   let corr=authors.filter(a=>a.at("corresponding",default:false))

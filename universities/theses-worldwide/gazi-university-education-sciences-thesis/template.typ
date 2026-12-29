@@ -166,7 +166,15 @@
   new()
   context{
     for (t,k) in ((l([TABLOLAR LİSTESİ],[LIST OF TABLES]),table),(l([ŞEKİLLER LİSTESİ],[LIST OF FIGURES]),image)){
-      if query(figure.where(kind:k)).any(f=>f.caption!=none){front(t);outline(title:none,target:figure.where(kind:k));new()}
+      if query(figure.where(kind:k)).any(f=>f.caption!=none){
+        front(t)
+        show outline.entry:e=>link(e.element.location(),e.indented([],{
+          set text(weight:"regular")
+          [#e.prefix()#if k==image{[.]} #e.element.caption.body #box(width:1fr,e.fill) #e.page()]
+        }))
+        outline(title:none,target:figure.where(kind:k))
+        new()
+      }
     }
   }
   if has(s("symbols")) or has(s("abbreviations")){front(l([SİMGELER VE KISALTMALAR LİSTESİ],[SYMBOLS AND ABBREVIATIONS]));s("symbols");parbreak();s("abbreviations");new()}
@@ -204,17 +212,19 @@
   set figure(numbering:"1",gap:6pt)
   show figure.where(kind:table):set figure(supplement:l([Tablo],[Table]))
   show figure.where(kind:image):set figure(supplement:l([Şekil],[Figure]))
-  show figure.where(kind:table):set figure.caption(position:top)
+  show figure:set figure.caption(position:top)
   show figure.caption:set par(first-line-indent:0pt,leading:single,spacing:single)
   show figure.caption:set block(width:100%,sticky:true)
   show figure.caption:set align(left)
   show figure.caption.where(kind:table):c=>context block(width:100%,sticky:true,{
     set par(first-line-indent:0pt,leading:single,spacing:single)
-    [#c.supplement #if c.numbering!=none{c.counter.display(c.numbering)}]
+    strong([#c.supplement #if c.numbering!=none{c.counter.display(c.numbering)}])
     linebreak();emph(c.body)
   })
-  show figure.caption.where(kind:image):c=>context block(width:100%,{
-    [#emph[#c.supplement #if c.numbering!=none{c.counter.display(c.numbering)}.] #c.body]
+  show figure.caption.where(kind:image):c=>context block(width:100%,sticky:true,{
+    set par(first-line-indent:0pt,leading:single,spacing:single)
+    strong([#c.supplement #if c.numbering!=none{c.counter.display(c.numbering)}])
+    linebreak();emph(c.body)
   })
   show table.cell:set par(first-line-indent:0pt,leading:single,spacing:single)
   set table(align:left+top,inset:4pt)
@@ -248,7 +258,7 @@
     align(center+horizon,{
       image("assets/rectorate.jpg",width:160mm,alt:"Gazi Üniversitesi rektörlük binası")
       v(12mm)
-      text(font:("Monotype Corsiva",)+latin-serif,size:20pt,style:"italic",[GAZİ GELECEKTİR…])
+      text(font:("Monotype Corsiva",)+latin-serif,size:20pt,weight:"bold",[GAZİLİ OLMAK AYRICALIKTIR…])
     })
   }
 }

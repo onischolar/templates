@@ -93,6 +93,11 @@
   }
   let section(k,t)=if has(s(k)){heading(numbering:none,t);s(k)}
   let title(t)=if has(t){block(width:100%,above:8pt,below:10pt,sticky:true,align(center,strong(t)))}
+  let titles()={
+    let primary=meta.at("title",default:"")
+    title(if en{g("title_pt")}else{primary})
+    title(if en{primary}else{g("title_en")})
+  }
   let people(mandatory:false)=if named{
     set par(first-line-indent:0pt,justify:false)
     for (i,a) in authors.enumerate(){
@@ -111,7 +116,7 @@
   }
   let title-page(include-ack:true)={
     title(tr([Title Page],[Folha de rosto]))
-    title(meta.title)
+    titles()
     if named{
       people(mandatory:true)
       declaration("conflicts",tr([Conflicts of interest],[Conflitos de interesses]),"conflict_status",tr([The authors declare no conflict of interest.],[Os autores declaram não haver conflito de interesses.]))
@@ -175,7 +180,27 @@
   }
   if mode=="title"{title-page();return}
   if mode=="cover"{cover();return}
-  title(meta.title)
+  let note-counter=counter("bbr-note")
+  let collect-note(it)=context{
+    note-counter.step()
+    context{
+      let i=note-counter.get().first()
+      [#pdf.artifact([#metadata((index:i,body:it.body,origin:it.location()))<bbr-note>])#link(label("bbr-note-"+str(i)),super(str(i)))]
+    }
+  }
+  set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
+  show footnote.entry:e=>context{if not query(<bbr-note>).any(x=>x.value.origin==e.note.location()){e}}
+  show footnote:collect-note
+  let endnotes()=context{
+    let entries=query(<bbr-note>).map(e=>e.value)
+    if entries.len()>0{
+      heading(numbering:none,tr([Notes],[Notas]))
+      for e in entries{
+        block(width:100%)[#metadata(none)#label("bbr-note-"+str(e.index))#super(str(e.index)) #e.body]
+      }
+    }
+  }
+  titles()
   if named{people()}
   if has(s("abstract")){
     heading(numbering:none,tr([Abstract],[Resumo]))
@@ -214,6 +239,7 @@
     if title-filled{block(text(style:"italic",tr([The author information and declarations are in the Title Page export.],[Os dados de autoria e declarações estão na exportação Folha de rosto.])))}
     if cover-filled{block(text(style:"italic",tr([The cover letter and AI declaration are in the Cover Letter export.],[A carta e a declaração de IA estão na exportação Carta de apresentação.])))}
   }
+  endnotes()
   refs()
   if mode=="complete"{
     pagebreak(weak:true);title-page(include-ack:false)

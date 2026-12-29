@@ -20,7 +20,7 @@
   let paragraph-no()=calc.max(1,counter(heading).get().at(1,default:1))
   let chapter-no()=calc.max(1,counter("wcu-chapter").get().first())
   let fnum(n)=[#chapter-no().#paragraph-no().#n]
-  show: oni-academic-defaults.with(continued:(page,last)=>if page==0{none}else{
+  show: oni-academic-defaults.with(quote-inset:(left:10mm,right:10mm),continued:(page,last)=>if page==0{none}else{
     context{
       if query(figure.where(kind:table)).len()>1{
         let number=fnum(counter(figure.where(kind:table)).get().first())
@@ -224,7 +224,6 @@
     show math.equation:set block(above:21pt,below:21pt)
     show quote.where(block:true):set text(size:12pt,style:"italic")
     show quote.where(block:true):set par(first-line-indent:0pt,leading:6pt)
-    show quote.where(block:true):set block(inset:(left:10mm,right:10mm))
     show footnote.entry:set text(size:10pt)
     show footnote.entry:set par(first-line-indent:0pt,leading:0pt)
     let reset()={

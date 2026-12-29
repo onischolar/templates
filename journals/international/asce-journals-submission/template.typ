@@ -114,7 +114,10 @@
     slots.appendix
   }
   let data=if meta.is_blind{get("anonymous_data_availability")}else{get("data_availability")}
-  if data!=""{heading[Data Availability Statement];data;parbreak()}
+  let data-slot=slots.at(if meta.is_blind{"anonymous-data-availability"}else{"data-availability"},default:none)
+  heading[Data Availability Statement]
+  if data!=""{data;parbreak()}
+  if data-slot not in (none,[],[ ]) {data-slot;parbreak()}
   if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){
     heading[Acknowledgments]
     if "acknowledgements" in slots{slots.acknowledgements}

@@ -20,7 +20,7 @@
   let leading=if fi {8.7pt}else{7.95pt}
   let work=("abstract","abstract-fi","abstract-en","body","bibliography","appendix").any(has)
   let main=("body","bibliography","appendix").any(has)
-  show:oni-academic-defaults.with(table-align:left)
+  show:oni-academic-defaults.with(quote-inset:(left:23mm),table-align:left)
   set document(title:if title in (none,"",[]) {kind}else{title},author:names)
   set page(paper:"a4",margin:(left:40mm,right:20mm,top:20mm,bottom:30mm),numbering:none)
   set text(font:("Arial",)+latin-sans,size:size,lang:if fi {"fi"}else{"en"},top-edge:1em,bottom-edge:0pt)
@@ -170,7 +170,6 @@
       set math.equation(numbering:"(1)")
       show quote.where(block:true):set text(size:12pt)
       show quote.where(block:true):set par(leading:3pt,spacing:3pt)
-      show quote.where(block:true):set block(inset:(left:10mm))
       if has("body"){s("body")}
       if has("bibliography") {
         pagebreak(weak:true)

@@ -10,15 +10,15 @@
   set page(paper:"a4",margin:(top:50mm,bottom:35mm,left:35mm,right:35mm),header-ascent:10mm,header:context{
     let p=counter(page).get().first()
     set text(font:font,size:10pt)
-    if p==1{
-      align(left,[Bulletin of the Transilvania University of Brașov\ Series I: Engineering Sciences])
-    }else{
+    if p>1{
+      set par(first-line-indent:0pt,justify:false)
+      
       let ttl=if has(meta.at("running_title",default:"")){meta.running_title}else{meta.title}
       let words=ttl.split(" ")
       let n=words.len()
       while n > 1 and measure(text(size:10pt,words.slice(0,n).join(" "))).width > 115mm {n -= 1}
       let head-title=words.slice(0,n).join(" ") + (if n < words.len() {"…"} else {""})
-      if calc.even(p){grid(columns:(auto,1fr),str(p),align(right,[Bulletin • Series I]))}else{grid(columns:(1fr,auto),head-title,str(p))}
+      if calc.even(p){grid(columns:(1fr,auto),align(left,[Bulletin of the Transilvania University of Brașov • Series I]),str(p))}else{grid(columns:(auto,1fr),str(p),align(right,head-title))}
       line(length:100%,stroke:.1mm)
     }
   })

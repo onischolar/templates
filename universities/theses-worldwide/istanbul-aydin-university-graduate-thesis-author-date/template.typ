@@ -10,7 +10,7 @@
   let deg=if g("degree",d:"master")=="doctor"{[DOKTORA TEZİ]}else if g("degree")=="art"{[SANATTA YETERLİK TEZİ]}else{[YÜKSEK LİSANS TEZİ]}
   let jury=pv("jury").split(";").map(str.trim).filter(has)
   let up(v)=upper(v.replace("i","İ").replace("ı","I"))
-  let printing=g("print_mode",d:"print")=="print"
+  let printing=g("print_mode",d:"electronic")=="print"
   let lead=8.7pt
   let single=1.8pt
   let next()=pagebreak(weak:true)

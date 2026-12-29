@@ -8,9 +8,11 @@
   let english=meta.lang_code.starts-with("en")
   let main-font=if english{latin-serif}else{zh-serif}
   let continuation=if english{[(continued)]}else{[（續）]}
-  show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block(width:100%,{align(left,continuation);v(4pt)})},repeat-caption:true,table-align:left)
+  show: oni-academic-defaults.with(quote-inset:(x:2em),continued:(i,last)=>if i>0{block(width:100%,{align(left,continuation);v(4pt)})},repeat-caption:true,table-align:left)
   show: oni-figures
-  set document(title:meta.title)
+  let named=not meta.is_blind
+  let authors=if named{meta.authors}else{()}
+  set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:(top:25.4mm,bottom:25.4mm,left:25.4mm,right:25.4mm),numbering:"1",number-align:bottom+center)
   set text(font:main-font,lang:if english{"en"}else{"zh"},region:if english{"US"}else{"TW"},size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
@@ -26,9 +28,16 @@
       align(pos,body)
     })
   }
-  let title-page(title,abstract,keys,en:false)={
+  let title-page(title,abstract,keys,en:false,primary:false)={
     let face=if en{latin-serif}else{none}
     if has(title){row(title,face:face,size:18pt,weight:"bold",pos:center,above:18pt,below:18pt,sticky:true)}
+    if primary and named{
+      for a in authors{
+        row(a.name,face:face,pos:center,above:3pt,below:3pt,sticky:true)
+        let units=a.affiliation_list.map(u=>if en and has(u.at("name_en",default:"")){u.name_en}else{u.name}).filter(has).dedup()
+        if units.len()>0{row(units.join(if en{", "}else{"、"}),face:face,pos:center,above:3pt,below:3pt)}
+      }
+    }
     if has(abstract){row(abstract,face:face)}
     if has(keys){
       row([#text(weight:"bold")[#if en{[Keywords: ]}else{[關鍵詞：]}]#keys],face:face,above:12pt)
@@ -52,10 +61,10 @@
   let en-keys=if english{meta.keywords_list.join(", ")}else{meta.keywords_en_list.join(", ")}
   let zh-present=has(zh-title) or has(zh-abstract) or has(zh-keys)
   let en-present=has(en-title) or has(en-abstract) or has(en-keys)
-  if zh-present{oni-passage("zh-TW",title-page(zh-title,zh-abstract,zh-keys))}
+  if zh-present{oni-passage("zh-TW",title-page(zh-title,zh-abstract,zh-keys,primary:not english or not en-present))}
   if en-present{
     if zh-present{pagebreak(weak:true)}
-    title-page(en-title,en-abstract,en-keys,en:true)
+    title-page(en-title,en-abstract,en-keys,en:true,primary:english or not zh-present)
   }
   if has(s("body")) or has(s("bibliography")) or has(s("appendix")){
     if zh-present or en-present{pagebreak(weak:true)}
@@ -84,7 +93,7 @@
   show heading.where(level:4):it=>if english{strong[#counter(heading).display(it.numbering) #it.body. ]}else{block(width:100%,above:9pt,below:9pt,sticky:true,it)}
   show heading.where(level:5):it=>if english{strong(emph([#counter(heading).display(it.numbering) #it.body. ]))}else{strong[#counter(heading).display(it.numbering)#it.body。 ]}
   show quote.where(block:true):set text(font:if english{latin-serif}else{zh-kai},style:if english{"italic"}else{"normal"},size:12pt)
-  show quote.where(block:true):set block(inset:(left:2em,right:2em),above:12pt,below:12pt)
+  show quote.where(block:true):set block(above:12pt,below:12pt)
   set figure(numbering:"1",gap:4pt)
   set figure.caption(position:top)
   show figure:set block(above:12pt,below:12pt)
@@ -160,5 +169,9 @@
       counter(figure.where(kind:table)).update(table-before)
       counter(math.equation).update(equation-before)
     }
+  }
+  if named and has(s("acknowledgements")){
+    heading(numbering:none)[#if english{[Acknowledgments]}else{[誌謝]}]
+    s("acknowledgements")
   }
 }

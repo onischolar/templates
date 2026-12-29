@@ -1,0 +1,95 @@
+{
+  "name": {
+    "zh": "马来西亚教育学报投稿",
+    "en": "Jurnal Pendidikan Malaysia (Malaysian Journal of Education) Research Submission"
+  },
+  "description": {
+    "zh": "适用于马来西亚教育学报的英语或马来语研究论文与综述。",
+    "en": "For English or Malay research and review articles submitted to Jurnal Pendidikan Malaysia (Malaysian Journal of Education)."
+  },
+  "lang": "en-GB",
+  "reference": {
+    "label": "Jurnal Pendidikan Malaysia Submission Guidelines and Word template",
+    "url": "https://ejournals.ukm.my/jpend/about/submissions"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "notes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择完整投稿稿、主稿或标题页；匿名另由软件开关控制。",
+        "en": "Select the complete manuscript, main manuscript or title page. Use the separate blind-review switch."
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "main",
+        "title-page"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整投稿稿",
+          "en": "Complete manuscript"
+        },
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        }
+      },
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": {
+        "zh": "英文稿填马来文题名；马来文稿填英文题名。",
+        "en": "Malay title for an English paper; English title for a Malay paper."
+      }
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "译文关键词",
+        "en": "Translated keywords"
+      },
+      "description": {
+        "zh": "另一语言的关键词，分号分隔，最多5组。",
+        "en": "Keywords in the other language, separated by semicolons (up to five)."
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  },
+  "id": "jurnal-pendidikan-malaysia-research-submission",
+  "requires": "0.19.0",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/jurnal-pendidikan-malaysia-research-submission/references.csl"
+}

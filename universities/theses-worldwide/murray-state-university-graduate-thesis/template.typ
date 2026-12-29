@@ -7,7 +7,7 @@
   let name=if not meta.is_blind and meta.authors.len()>0{meta.authors.first().name}else{""}
   let sz=12pt
   let font=latin-serif
-  let lead=if get("line_spacing",d:"double")=="single"{sz*.15}else if get("line_spacing")=="one-half"{sz*.725}else{sz*1.3}
+  let lead=if get("line_spacing",d:"double")=="single"{sz*.15}else if get("line_spacing")=="triple"{sz*2.45}else{sz*1.3}
   let single=sz*.15
   let entry-gap=if get("line_spacing")=="single"{sz*1.3}else{lead}
   let margins=(left:1.5in,right:1in,top:1in,bottom:1in)

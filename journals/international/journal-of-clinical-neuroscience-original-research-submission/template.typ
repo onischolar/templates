@@ -42,12 +42,13 @@
     heading(numbering:none,[References])
     if has(s("bibliography")){render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead)}else{s("bib_manual")}
   }
+  let address-owner=g("present_address_author")
+  let address-linked=has(g("present_address")) and has(address-owner) and authors.filter(a=>a.name==address-owner).len()==1
   let title-page()={
     title()
     if named{
       if authors.len()>0{
-        authors.map(a=>[#a.name#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}]).join([, ])
-        if has(g("present_address")){footnote(g("present_address"))}
+        authors.map(a=>[#a.name#if units(a).len()>0{super(units(a).map(u=>numbering("a",orgs.position(x=>x==u)+1)).join(","))}#if address-linked and a.name==address-owner{footnote(g("present_address"))}]).join([, ])
         parbreak()
       }
       for (i,u) in orgs.enumerate(){[#super(numbering("a",i+1)) #u];parbreak()}
@@ -57,7 +58,7 @@
       let mail=if has(g("correspondence_email")){g("correspondence_email")}else{corresponding.at(0,default:(:)).at("email",default:"")}
       pair([Email],mail)
       pair([Postal address],g("correspondence_address"))
-      if authors.len()==0{pair([Present address],g("present_address"))}
+      if not address-linked and has(g("present_address")){pair([Present address],if has(address-owner){[#address-owner — #g("present_address")]}else{g("present_address")})}
     }
   }
   let abstract-page()={

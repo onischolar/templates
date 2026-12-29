@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset: (left: 1.27cm))
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",[],[ ],())
@@ -33,7 +33,7 @@
   show figure.caption:c=>block(width:100%,sticky:true,align(left,[#strong[#c.supplement #c.counter.display(c.numbering)]#linebreak()#emph(c.body)]))
   show figure:set block(above:10pt,below:10pt)
   show table.cell:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt)
-  show quote.where(block:true):set block(inset:(left:1.27cm,right:0pt))
+
   show quote.where(block:true):set par(leading:1.8pt,spacing:10pt)
   let notice(x)=block(width:100%,text(style:"italic",x))
   let title(x)=if has(x){block(width:100%,sticky:true,align(left,strong(x)))}

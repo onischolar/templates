@@ -2,7 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:)) = {
-  show: oni-academic-defaults.with(table-align:center,continued:(p,last)=>if p>0{
+  show: oni-academic-defaults.with(quote-inset: (left:.5in,right:.5in),table-align:center,continued:(p,last)=>if p>0{
     block(width:100%,inset:(bottom:5pt),align(center,[Table #counter(figure.where(kind:table)).display() (continued)]))
   })
   let has(x)=x not in (none,"",[],[ ])
@@ -184,8 +184,7 @@
         set par(leading:single,spacing:single,first-line-indent:0pt)
         it
       }))
-      show quote.where(block:true):set block(inset:(left:36pt,right:36pt))
-      show quote.where(block:true):set par(leading:single,spacing:single,first-line-indent:0pt)
+            show quote.where(block:true):set par(leading:single,spacing:single,first-line-indent:0pt)
       show footnote.entry:it=>block(above:leading,{
         set text(size:12pt)
         set par(leading:single,spacing:single,first-line-indent:(amount:36pt,all:true))

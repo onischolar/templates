@@ -1,0 +1,216 @@
+{
+  "id": "planning-malaysia-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "马来西亚规划学报投稿",
+    "en": "Planning Malaysia Research Submission"
+  },
+  "description": {
+    "zh": "适用于马来西亚规划师学会 Planning Malaysia 的英语研究论文、案例与政策分析稿件。",
+    "en": "For English-language research articles, case studies and policy analyses submitted to Planning Malaysia."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Planning Malaysia Instructions to Authors and Word template",
+    "url": "https://www.planningmalaysia.org/index.php/pmj/instructiontoauthors"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "ethics",
+    "consent",
+    "data-availability",
+    "ai-declaration",
+    "cover-letter",
+    "funding-blind",
+    "competing-interests-blind",
+    "ethics-blind",
+    "consent-blind",
+    "data-availability-blind",
+    "ai-declaration-blind",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "按须知选择所需文件，匿名由匿名开关控制。",
+        "en": "Select the required file; use the separate blind-review switch."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "cover-letter",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      },
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "供页眉及标题页使用。",
+        "en": "Short title for the running header and title page."
+      }
+    },
+    "sdg_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "可持续发展目标",
+        "en": "SDG keywords"
+      },
+      "description": {
+        "zh": "填相关目标编号与官方名称，例如：SDG 11: Sustainable Cities and Communities。",
+        "en": "Relevant SDG number and official title, e.g. SDG 11: Sustainable Cities and Communities."
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": {
+        "zh": "选择无冲突或填写利益冲突声明。",
+        "en": "Select none or supply a competing interests statement."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "statement"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "statement": {
+          "zh": "有声明",
+          "en": "Statement provided"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "经费情况",
+        "en": "Funding status"
+      },
+      "description": {
+        "zh": "选择无经费或填写经费及资助方角色。",
+        "en": "Select none or supply funding and the funder’s role."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "statement"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "statement": {
+          "zh": "有声明",
+          "en": "Statement provided"
+        }
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "AI use"
+      },
+      "description": {
+        "zh": "选择未使用或填写工具、用途与人工核查。",
+        "en": "Select none or describe tool, purpose and human verification."
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "statement"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "statement": {
+          "zh": "有声明",
+          "en": "Statement provided"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "competing-interests",
+      "ethics",
+      "consent",
+      "data-availability",
+      "ai-declaration",
+      "cover-letter"
+    ]
+  }
+}

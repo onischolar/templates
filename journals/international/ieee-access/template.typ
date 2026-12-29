@@ -17,7 +17,7 @@
   let volume=meta.at("volume", default: "")
   let year=meta.at("volume_year", default: "")
   let author-head=if names.len()>0 { names.first() + if names.len()>1 {" et al."} else {""} } else {""}
-  let head=if named { meta.at("running_head", default: meta.title) } else { meta.title }
+  let head=if named { (if meta.at("running_head",default:"") not in (none,""){meta.running_head}else{meta.title}) } else { meta.title }
   let compact(t)={
     let cs=t.clusters().slice(0,calc.min(t.clusters().len(),110))
     let n=cs.len()

@@ -1,0 +1,140 @@
+{
+  "id": "silva-fennica-submission",
+  "name": {
+    "zh": "《芬兰林业科学》投稿论文",
+    "en": "Silva Fennica — Research manuscript"
+  },
+  "description": {
+    "zh": "适用于芬兰林业科学会《Silva Fennica》林业研究及综述投稿。",
+    "en": "For Silva Fennica research and review manuscripts of the Finnish Society of Forest Science."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/silva-fennica-submission/citation.csl",
+  "reference": {
+    "label": "Silva Fennica — Author instructions",
+    "url": "https://www.silvafennica.fi/page/authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿主稿含文末表格和图题；可独立导出图件、要点和补充材料。",
+        "en": "The manuscript includes tables and figure captions at the end. Export figures, highlights or supplements separately."
+      },
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "highlights",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "highlights": {
+          "zh": "研究要点",
+          "en": "Highlights"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        }
+      },
+      "default": "manuscript"
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "通信作者邮寄地址，含邮政编码。",
+        "en": "Mailing address of the corresponding author, including the postal code."
+      },
+      "default": ""
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "连续行号",
+        "en": "Continuous line numbers"
+      },
+      "description": {
+        "zh": "投稿主稿需连续行号；无障碍核对时可关闭。",
+        "en": "Continuous line numbering is required for submission; turn off for accessible proofing."
+      },
+      "default": true
+    },
+    "species_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "物种关键词",
+        "en": "Species keywords"
+      },
+      "description": {
+        "zh": "先列物种名，用分号分隔；其他关键词在稿件关键词栏填写。",
+        "en": "Enter species names separated by semicolons. Use the main keywords for other terms."
+      },
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": {
+        "zh": "通信作者的联系电话，含国际区号。",
+        "en": "Corresponding author’s telephone number, with country code."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "highlights",
+    "abstract",
+    "body",
+    "supplement-list",
+    "data-availability",
+    "ethics",
+    "traditional-knowledge",
+    "author-contributions",
+    "ai-declaration",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone"
+    ]
+  },
+  "requires": "0.19.0"
+}

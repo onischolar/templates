@@ -69,15 +69,21 @@
     if not has(email) and authors.len()==1{email=authors.first().at("email",default:"")}
     if has(email){block([#if has(name){[#name: ]}#email])}
   }
+  let ai-abstract=if has(s("ai-use-abstract")){s("ai-use-abstract")}else{s("ai-use")}
+  let ai-method=if has(s("ai-use")){s("ai-use")}else{s("ai-use-abstract")}
   let abstract(code,main:false,with-title:true)={
     let t=if main{meta.title}else{g("title_"+code)}
     let ab=if main{combine(s("abstract"),s("abstract-"+code))}else{s("abstract-"+code)}
     let keys=if main{meta.keywords_list.join("; ")}else if code=="en"{meta.keywords_en_list.join("; ")}else{g("keywords_"+code)}
-    if has(t)or has(ab)or has(keys){
+    if has(t)or has(ab)or has(keys)or (main and has(ai-abstract)){
       set text(lang:code)
       if with-title{title(t,main:main)}
       set par(first-line-indent:0pt,leading:1.8pt,spacing:4pt,justify:true)
-      if has(ab){block(width:100%,above:5pt,below:3pt,sticky:true,strong(if code=="pt"{[Resumo]}else if code=="es"{[Resumen]}else{[Abstract]}));ab}
+      if has(ab)or (main and has(ai-abstract)){
+        block(width:100%,above:5pt,below:3pt,sticky:true,strong(if code=="pt"{[Resumo]}else if code=="es"{[Resumen]}else{[Abstract]}))
+        if has(ab){ab}
+        if main and has(ai-abstract){if has(ab){[ ]};ai-abstract}
+      }
       if has(keys){block(width:100%,above:5pt,below:7pt)[#strong(if code=="pt"{[Palavras-chave:]}else if code=="es"{[Palabras clave:]}else{[Keywords:]}) #keys]}
     }
   }
@@ -183,10 +189,28 @@
     declarations()
     if named and include-funding{section("funding",tr([Financiamento],[Funding],[Financiación]))}
   }
+  let method-label=tr([Métodos],[Methods],[Métodos])
+  let method-extra()=if has(ai-method){block(width:100%)[#strong(tr([Uso de IA:],[AI use:],[Uso de IA:])) #ai-method]}
+  let with-method-add(c,extra,enabled)={
+    if not enabled{return c}
+    let plain(v)=if v.func()==text{v.text}else if v.has("children"){v.children.map(plain).join("")}else if v.has("body"){plain(v.body)}else{""}
+    let match-methods(v)=lower(plain(v)) in ("methods","method","methodology","materials and methods","material and methods","methodological procedures","metodologia","método","métodos","materiais e métodos","material e métodos","procedimentos metodológicos","metodología","materiales y métodos","procedimientos metodológicos")
+    let done=false
+    let out=[]
+    for it in c.at("children",default:(c,)){
+      out+=it
+      if not done and it.func()==heading and match-methods(it.body){
+        out+=parbreak()+extra()+parbreak()
+        done=true
+      }
+    }
+    if not done{out+=heading(numbering:none,method-label)+parbreak()+extra()+parbreak()}
+    out
+  }
   if mode=="title"{title-sheet();return}
   if mode=="cover"{cover();return}
   fronts()
-  inline-artwork(s("body"))
+  inline-artwork(with-method-add(s("body"),method-extra,has(ai-method)))
   appendices()
   if named and (has(s("acknowledgements")) or has(s("funding"))){
     heading(tr([Agradecimentos],[Acknowledgments],[Agradecimientos]))
@@ -198,7 +222,7 @@
     pagebreak(weak:true)
     cover(include-funding:false)
   }else{
-    if (named and ("author-contributions","author-responsibility","cover-letter","ethics","data-availability","conflicts").any(k=>has(s(k)))) or ("anonymous-ethics","anonymous-data-availability","anonymous-conflicts","open-science","ai-use").any(k=>has(s(k))){
+    if (named and ("author-contributions","author-responsibility","cover-letter","ethics","data-availability","conflicts").any(k=>has(s(k)))) or ("anonymous-ethics","anonymous-data-availability","anonymous-conflicts","open-science").any(k=>has(s(k))){
       block(emph(tr([As declarações de submissão estão na exportação Carta de apresentação.],[Submission declarations are in the Cover letter export.],[Las declaraciones de envío están en la exportación Carta de presentación.])))
     }
     refs()

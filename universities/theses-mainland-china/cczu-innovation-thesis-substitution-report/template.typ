@@ -102,7 +102,7 @@
   if has(s("abstract-en")){
     [#metadata(none)<cczu-abstract-en>]
     [#set text(font:latin-serif,lang:"en")
-      #block(width:100%,sticky:true,below:24pt,mid(tx(m("title_en",d:title),z:16pt,f:latin-serif,b:true)))
+      #block(width:100%,sticky:true,below:24pt,mid(tx(if m("title_en")!="" {m("title_en")}else{title},z:16pt,f:latin-serif,b:true)))
       #tx([Abstract: ],f:latin-serif,b:true)#s("abstract-en")
       #if has(m("keywords_en")){parbreak();v(18pt);flat([#tx([Key words: ],f:latin-serif,b:true)#m("keywords_en")])}
     ]

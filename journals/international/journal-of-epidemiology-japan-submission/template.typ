@@ -41,17 +41,21 @@
   if authors.len()>0{
     {
       set footnote(numbering:"1")
+      let address-owner=m("present_address_author")
+      let address-linked=has(m("present_address")) and has(address-owner) and authors.filter(a=>a.at("name",default:"")==address-owner).len()==1
       let byline=authors.enumerate().map(((i,a))=>{
         let marks=units.at(i).map(u=>numbering("a",orgs.position(x=>x==u)+1))
-        [#a.at("name",default:"")#if marks.len()>0{super(marks.join(","))}#if a.at("corresponding",default:false){super("*")}]
+        [#a.at("name",default:"")#if marks.len()>0{super(marks.join(","))}#if a.at("corresponding",default:false){super("*")}#if address-linked and a.at("name",default:"")==address-owner{footnote(m("present_address"))}]
       }).join([, ])
-      block(width:100%)[#byline#if has(m("present_address")){footnote(m("present_address"))}]
+      block(width:100%)[#byline]
+      if not address-linked and has(m("present_address")){block(width:100%)[Present address: #if has(address-owner){[#address-owner — ]}#m("present_address")]}
     }
     for (i,u) in orgs.enumerate(){block(width:100%,[#super(numbering("a",i+1)) #u])}
     for a in authors{
       if has(a.at("email",default:"")){block([#a.at("name",default:""): #a.email])}
     }
   }
+  if not blind and authors.len()==0 and has(m("present_address")){block(width:100%)[Present address: #m("present_address")]}
   if not blind and (contacts.len()>0 or has(m("correspondence_address"))){
     block(sticky:true,strong([Corresponding author]))
     for a in contacts{

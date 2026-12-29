@@ -4,7 +4,10 @@
     "zh": "Elsevier CAS（单栏）",
     "en": "Elsevier CAS (single column)"
   },
-  "description": {"zh": "适用于采用 CAS 单栏格式的 Elsevier 期刊投稿。","en": "For submissions to Elsevier journals that use the single-column CAS format."},
+  "description": {
+    "zh": "适用于采用 CAS 单栏格式的 Elsevier 期刊投稿。",
+    "en": "For submissions to Elsevier journals that use the single-column CAS format."
+  },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
@@ -13,5 +16,66 @@
     "label": "Elsevier CAS official samples (CTAN)",
     "url": "https://ctan.org/pkg/els-cas-templates"
   },
-  "params": {}
+  "params": {
+    "short_authors": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running authors"
+      },
+      "description": "Short form of author names for the running head.",
+      "default": ""
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "description": "Short manuscript title for the running head.",
+      "default": ""
+    },
+    "review_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "评审行距",
+        "en": "Review spacing"
+      },
+      "description": "Use expanded spacing for review.",
+      "default": false
+    },
+    "msc_codes": {
+      "type": "string",
+      "label": {
+        "zh": "MSC分类号",
+        "en": "MSC codes"
+      },
+      "description": "Enter MSC classification codes, when applicable.",
+      "default": ""
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL codes"
+      },
+      "description": "Enter JEL classification codes, when applicable.",
+      "default": ""
+    },
+    "pacs_codes": {
+      "type": "string",
+      "label": {
+        "zh": "PACS分类号",
+        "en": "PACS codes"
+      },
+      "description": "Enter PACS classification codes, when applicable.",
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "short_authors"
+    ],
+    "privateSlots": []
+  }
 }

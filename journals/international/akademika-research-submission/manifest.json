@@ -1,0 +1,130 @@
+{
+  "id": "akademika-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "Akademika 社会科学与人文期刊投稿",
+    "en": "Akademika Research Submission"
+  },
+  "description": {
+    "zh": "适用于马来西亚国民大学出版社 Akademika 的英语、马来语研究论文和概念性论文。",
+    "en": "For English- and Malay-language research and conceptual articles submitted to Akademika."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Akademika – Author guidelines and manuscript template",
+    "url": "https://ejournal.ukm.my/akademika/pages/view/template"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "author-biographies",
+    "author-contacts",
+    "cover-letter"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "投稿时使用匿名开关，按须知选择独立文件。",
+        "en": "Use the blind-review switch and select the required separate file."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "cover",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "cover": {
+          "zh": "独立封面",
+          "en": "Separate cover page"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "马来语主稿的英文译题。",
+        "en": "English title of a Malay-language manuscript."
+      }
+    },
+    "title_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语题名",
+        "en": "Malay title"
+      },
+      "description": {
+        "zh": "英文主稿的马来语译题。",
+        "en": "Malay translation of the English title."
+      }
+    },
+    "keywords_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语关键词",
+        "en": "Malay keywords"
+      },
+      "description": {
+        "zh": "用分号分隔，例如：教育；传播。",
+        "en": "Semicolon-separated Malay keywords, e.g. pendidikan; komunikasi."
+      }
+    },
+    "author_phone": {
+      "type": "string",
+      "label": {
+        "zh": "作者电话",
+        "en": "Author telephone"
+      },
+      "description": {
+        "zh": "封面各作者联系方式。",
+        "en": "Telephone contact details for the cover page."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_phone"
+    ],
+    "privateSlots": [
+      "author-biographies",
+      "author-contacts",
+      "cover-letter",
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

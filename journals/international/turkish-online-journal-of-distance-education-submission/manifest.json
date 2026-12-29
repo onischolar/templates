@@ -1,0 +1,68 @@
+{
+  "id": "turkish-online-journal-of-distance-education-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "土耳其远程教育在线学报投稿",
+    "en": "Turkish Online Journal of Distance Education (TOJDE) Submission"
+  },
+  "description": {
+    "zh": "适用于土耳其远程教育在线学报的英语研究论文及理论论文投稿。",
+    "en": "For English-language research and theoretical articles submitted to the Turkish Online Journal of Distance Education (TOJDE)."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "TOJDE Author Guidelines and manuscript template",
+    "url": "https://dergipark.org.tr/en/pub/tojde/writing-rules"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "author-biographies",
+    "author-contacts",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "author_phone": {
+      "type": "string",
+      "label": {
+        "zh": "作者电话",
+        "en": "Author telephone"
+      },
+      "description": {
+        "zh": "录用后作者联系号码。",
+        "en": "Author telephone numbers for the accepted manuscript."
+      }
+    },
+    "author_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "录用后作者通信地址。",
+        "en": "Postal contact address for the accepted manuscript."
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_phone",
+      "author_address"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-biographies",
+      "author-contacts"
+    ]
+  }
+}

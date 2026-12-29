@@ -38,7 +38,10 @@
         "zh": "数据可用性",
         "en": "Data availability"
       },
-      "description": "Data availability statement for the named manuscript, with links if applicable"
+      "description": {
+        "zh": "按ASCE规定填写实际数据、模型或代码的可用性声明。",
+        "en": "Enter the applicable ASCE Data Availability Statement and identify the data, models or code."
+      }
     },
     "anonymous_data_availability": {
       "type": "string",
@@ -46,7 +49,10 @@
         "zh": "匿名数据可用性",
         "en": "Data availability statement for blind review, with identifying details removed"
       },
-      "description": "Enter Data availability statement for blind review, with identifying details removed."
+      "description": {
+        "zh": "填写匿名审稿用的数据可用性声明，不含可识别作者的信息。",
+        "en": "Enter the applicable statement for blind review, without identifying information."
+      }
     },
     "practical_applications": {
       "type": "string",
@@ -123,13 +129,16 @@
       "author-note",
       "author-contact",
       "declaration",
-      "publications"
+      "publications",
+      "data-availability"
     ]
   },
   "slotOrder": [
     "abstract",
     "body",
     "appendix",
+    "data-availability",
+    "anonymous-data-availability",
     "acknowledgements",
     "bibliography"
   ],

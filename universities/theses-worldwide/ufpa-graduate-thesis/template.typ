@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
-  show: oni-academic-defaults.with(continued: ("(continua)", "(continuação)", "(conclusão)"), repeat-caption: true)
+  show: oni-academic-defaults.with(quote-inset: (left: 4cm), continued: ("(continua)", "(continuação)", "(conclusão)"), repeat-caption: true)
   let val(k, default: "") = {
     let v = meta.at(k, default: default)
     if v in (none, "") { default } else { v }
@@ -224,7 +224,7 @@
   show heading.where(level:4):lower-head
   show heading.where(level:5):lower-head
   show quote.where(block:true):set text(size:10pt)
-  show quote.where(block:true):set block(inset:(left:4cm),above:lead,below:lead)
+  show quote.where(block:true):set block(above:lead,below:lead)
   show quote.where(block:true):set par(first-line-indent:0pt,leading:1.5pt,spacing:1.5pt)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:1.5pt,spacing:1.5pt)

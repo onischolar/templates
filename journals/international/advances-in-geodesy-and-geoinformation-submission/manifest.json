@@ -1,0 +1,120 @@
+{
+  "id": "advances-in-geodesy-and-geoinformation-submission",
+  "name": {
+    "zh": "《大地测量与地理信息进展》投稿论文",
+    "en": "Advances in Geodesy and Geoinformation — Research manuscript"
+  },
+  "description": {
+    "zh": "适用于波兰科学院《Advances in Geodesy and Geoinformation》投稿正文与独立图表。",
+    "en": "For Advances in Geodesy and Geoinformation research manuscripts and separate figures and tables."
+  },
+  "lang": "en-GB",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/advances-in-geodesy-and-geoinformation-submission/citation.csl",
+  "reference": {
+    "label": "Advances in Geodesy and Geoinformation — Instructions for Authors",
+    "url": "https://www.journals.pan.pl/agg/139521"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择投稿主稿、完整核对稿或独立图表。",
+        "en": "Select the manuscript, complete copy, separate figures or separate tables."
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "complete",
+        "figures",
+        "tables"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete copy"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figures"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Tables"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": {
+        "zh": "最多60个字符的短题名。",
+        "en": "A short title of up to 60 characters."
+      },
+      "default": ""
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "zh": "无资助",
+        "en": "No funding"
+      },
+      "description": {
+        "zh": "没有研究资助时选中。",
+        "en": "Select only if no research funding was received."
+      },
+      "default": false
+    },
+    "no_conflict": {
+      "type": "boolean",
+      "label": {
+        "zh": "无利益冲突",
+        "en": "No conflicts"
+      },
+      "description": {
+        "zh": "作者确认无利益冲突时选中。",
+        "en": "Select if the authors declare no conflicts."
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "data-availability",
+      "competing-interests"
+    ],
+    "privateFields": []
+  },
+  "requires": "0.19.0"
+}

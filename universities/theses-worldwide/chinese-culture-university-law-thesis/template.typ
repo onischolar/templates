@@ -126,7 +126,7 @@
   if zh-abs not in (none, []) {
     h0(zh([中文摘要]))
     zh(zh-abs)
-    let kw = g("keywords_zh", default: if en { "" } else { meta.keywords })
+    let kw = (if g("keywords_zh") not in (none,""){g("keywords_zh")}else if en{""}else{meta.keywords})
     if kw != "" { parbreak(); zh([#strong([關鍵詞：]) #kw]) }
     next()
   }

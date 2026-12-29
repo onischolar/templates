@@ -14,7 +14,7 @@
   let faculty=val("faculty")
   let uni=[SRM INSTITUTE OF SCIENCE AND TECHNOLOGY]
   let have=filled(slot("body")) or filled(slot("appendix")) or filled(slot("abstract")) or filled(slot("bibliography"))
-  show: oni-academic-defaults.with(continued:(i,last)=>if i>0{
+  show: oni-academic-defaults.with(quote-inset: (left:15mm,right:15mm),continued:(i,last)=>if i>0{
     context{
       let h=query(heading.where(level:1).before(here())).filter(h=>h.numbering!=none)
       let appendix=h.len()>0 and h.last().supplement==[Appendix]
@@ -171,7 +171,7 @@
   }
   set page(numbering:if have{"1"}else{none},header:if have{folio("1")}else{none})
   set par(first-line-indent:20mm,justify:true,leading:8.7pt,spacing:24pt)
-  show quote.where(block:true):set block(inset:(left:15mm,right:15mm))
+  
   show quote.where(block:true):set par(leading:0pt,spacing:0pt)
   set figure(numbering:n=>[#counter(heading).get().first().#n],gap:8pt)
   show figure:set block(above:24pt,below:24pt)

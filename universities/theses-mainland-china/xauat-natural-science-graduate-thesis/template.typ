@@ -69,7 +69,7 @@
     }else{leaf(cover(true))}
     verso();leaf(cover(false));verso()
     leaf({
-      cen(g("title_en",d:meta.title),n:22pt,f:latin-serif);v(1fr)
+      cen((if g("title_en") not in (none,""){g("title_en")}else{meta.title}),n:22pt,f:latin-serif);v(1fr)
       cen([A dissertation submitted to\ #en\ in partial fulfillment of the requirements\ for the degree of\ #de],n:14pt,f:latin-serif,w:"regular")
       v(1fr)
       cen([By\ #g("author_en")\ Supervisor: #g("supervisor_en")\ #g("major_en")\ #g("defense_date_en")],n:14pt,f:latin-serif,w:"regular")
@@ -176,7 +176,7 @@
     new(odd:true)
   }
   if "abstract-en" in slots{
-    set text(font:latin-serif,lang:"en");cen(g("title_en",d:meta.title),n:18pt,f:latin-serif)
+    set text(font:latin-serif,lang:"en");cen((if g("title_en") not in (none,""){g("title_en")}else{meta.title}),n:18pt,f:latin-serif)
     align(center,[Type of Degree: #tyen\ Specialty: #g("major_en")])
     title([ABSTRACT]);slots.at("abstract-en");kws([Keywords: ],meta.keywords_en_list.map(cap),"; ")
     if g("thesis_type_en")!=""{v(14pt);blockline([#text([Type of Thesis: ],weight:"bold")#g("thesis_type_en")])}

@@ -22,7 +22,7 @@
   let seq(x)=x.at("children",default:(x,))
   let major(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
   let next()=pagebreak(weak:true)
-  show: oni-academic-defaults.with(continued:(none,none,none))
+  show: oni-academic-defaults.with(quote-inset:(left:.5in),continued:(none,none,none))
   set document(title:meta.title,author:names)
   set text(font:face,size:sz,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
   set par(leading:dbl,spacing:dbl,first-line-indent:(amount:36pt,all:true),justify:false)
@@ -188,7 +188,7 @@
       show heading.where(level:4):set text(weight:"bold")
       show heading.where(level:5):set align(left)
       show heading.where(level:6):it=>text(weight:"bold")[#it.body. #h(.25em)]
-      show quote.where(block:true):set block(inset:(left:.5in),above:dbl,below:dbl)
+      show quote.where(block:true):set block(above:dbl,below:dbl)
       show quote.where(block:true):set par(leading:single,spacing:single,first-line-indent:0pt)
       show footnote.entry:set text(size:sz)
       set footnote.entry(indent:0pt,clearance:12pt,gap:3pt)

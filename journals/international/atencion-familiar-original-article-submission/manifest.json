@@ -1,0 +1,183 @@
+{
+  "id": "atencion-familiar-original-article-submission",
+  "name": {
+    "zh": "《家庭医疗》原创研究投稿（墨西哥国立自治大学）",
+    "en": "Atención Familiar – Original Research"
+  },
+  "description": {
+    "zh": "适用于Atención Familiar原创研究论文投稿。",
+    "en": "For original research submitted to Atención Familiar."
+  },
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/atencion-familiar-original-article-submission/references.csl",
+  "reference": {
+    "label": "Atención Familiar — Plantilla de Artículo original",
+    "url": "https://www.revistas.unam.mx/index.php/atencion_familiar/libraryFiles/downloadPublic/306"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "非该语言稿的译题。",
+        "en": "Translation of title for a manuscript in another language."
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": {
+        "zh": "关键词用分号分隔。",
+        "en": "Separate keywords using semicolons."
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "非该语言稿的译题。",
+        "en": "Translation of title for a manuscript in another language."
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "zh": "关键词用分号分隔。",
+        "en": "Separate keywords using semicolons."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "不超过6个词。",
+        "en": "Up to 6 words."
+      },
+      "default": ""
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "姓名。",
+        "en": "Name of corresponding author."
+      },
+      "default": ""
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Corresponding email"
+      },
+      "description": {
+        "zh": "通信作者机构邮箱。",
+        "en": "Corresponding author institutional email."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "主稿保留正文，匿名由软件开关控制。",
+        "en": "The main manuscript retains the text. Use the software blind-review switch to anonymize authors."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "cover-letter",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "conclusion",
+    "conclusions",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary-material",
+    "acknowledgements",
+    "data-availability",
+    "anonymous-data-availability",
+    "ai-disclosure",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "funding",
+    "conflict-of-interest",
+    "anonymous-conflict-of-interest",
+    "bibliography",
+    "cover-letter",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-es-objective",
+    "abstract-es-methods",
+    "abstract-es-results",
+    "abstract-es-conclusions",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "cover-letter"
+    ]
+  },
+  "class": "article",
+  "category": "journal"
+}

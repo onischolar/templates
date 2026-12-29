@@ -200,19 +200,39 @@
     if named{section("open-science",[Open science compliance])}
     section("ai-use",[AI use])
   }
+  let method-label=[Materials and Methods]
+  let ethics-content=s(if named{"ethics"}else{"anonymous-ethics"})
+  let method-extra()={
+    if has(ethics-content){block(width:100%)[#strong[Ethics approval:] #ethics-content]}
+    if has(s("ai-use")){block(width:100%)[#strong[Declaration of AI use:] #s("ai-use")]}
+  }
+  let with-method-add(c,extra,enabled)={
+    if not enabled{return c}
+    let plain(v)=if v.func()==text{v.text}else if v.has("children"){v.children.map(plain).join("")}else if v.has("body"){plain(v.body)}else{""}
+    let match-methods(v)=lower(plain(v)) in ("methods","method","methodology","materials and methods","material and methods","methodological procedures","metodologia","método","métodos","materiais e métodos","material e métodos","procedimentos metodológicos","metodología","materiales y métodos","procedimientos metodológicos")
+    let done=false
+    let out=[]
+    for it in c.at("children",default:(c,)){
+      out+=it
+      if not done and it.func()==heading and match-methods(it.body){
+        out+=parbreak()+extra()+parbreak()
+        done=true
+      }
+    }
+    if not done{out+=heading(numbering:none,method-label)+parbreak()+extra()+parbreak()}
+    out
+  }
   let supplementary()={
     section("supplementary-material",[Supplementary material])
   }
   if mode=="authorship"{authorship();return}
   if mode=="supplement"{supplementary();return}
   fronts()
-  inline-artwork(s("body"))
+  inline-artwork(with-method-add(s("body"),method-extra,has(ethics-content) or has(s("ai-use"))))
   section("conclusions",[Conclusions])
   if named{section("acknowledgements",[Acknowledgments]);funding()}
   declaration("data-availability",[Data availability])
   conflict()
-  declaration("ethics",[Ethics])
-  section("ai-use",[AI use])
   if named and has(s("open-science")){block(emph([The open science compliance information is in the Authorship export.]))}
   refs()
   if named{section("author-contributions",[Authors’ contributions])}

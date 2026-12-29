@@ -16,6 +16,75 @@
     "label": "Taylor & Francis official Interact APA kit and author instructions",
     "url": "https://files.taylorandfrancis.com/InteractAPALaTeX.zip"
   },
-  "params": {},
-  "requires": "0.18.4"
+  "params": {
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double spacing"
+      },
+      "description": "Use double-spaced manuscript text.",
+      "default": false
+    },
+    "supplementary_manuscript": {
+      "type": "boolean",
+      "label": {
+        "zh": "补充材料稿",
+        "en": "Supplementary manuscript"
+      },
+      "description": "Format as a supplementary manuscript.",
+      "default": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Manuscript category, e.g. Research article.",
+      "default": ""
+    },
+    "article_history": {
+      "type": "string",
+      "label": {
+        "zh": "文章历程",
+        "en": "Article history"
+      },
+      "description": "Received, revised and accepted dates.",
+      "default": ""
+    },
+    "classification_msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC分类号",
+        "en": "MSC classification"
+      },
+      "description": "MSC classification codes, if applicable.",
+      "default": ""
+    },
+    "classification_jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classification"
+      },
+      "description": "JEL classification codes, if applicable.",
+      "default": ""
+    },
+    "classification_pacs": {
+      "type": "string",
+      "label": {
+        "zh": "PACS分类号",
+        "en": "PACS classification"
+      },
+      "description": "PACS classification codes, if applicable.",
+      "default": ""
+    }
+  },
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "article_history"
+    ]
+  }
 }

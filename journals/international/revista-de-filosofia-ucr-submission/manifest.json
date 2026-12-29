@@ -1,0 +1,175 @@
+{
+  "id": "revista-de-filosofia-ucr-submission",
+  "name": {
+    "en": "Revista de Filosofía de la Universidad de Costa Rica – Research Article",
+    "zh": "《哥斯达黎加大学哲学杂志》研究论文投稿"
+  },
+  "description": {
+    "zh": "适用于Revista de Filosofía de la Universidad de Costa Rica研究论文投稿。",
+    "en": "For research manuscripts submitted to Revista de Filosofía de la Universidad de Costa Rica."
+  },
+  "lang": "es-CR",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-filosofia-ucr-submission/references.csl",
+  "reference": {
+    "label": "Revista de Filosofía de la Universidad de Costa Rica — Directrices para autores/as",
+    "url": "https://revistas.ucr.ac.cr/index.php/rfilosofia/about/submissions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "选择主稿或独立文件。",
+        "en": "Choose the manuscript or an independent submission file."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "authorization",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "authorization": {
+          "zh": "原创与出版授权书",
+          "en": "Originality and publication authorization"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "非英文稿的英文译题。",
+        "en": "English translation of the manuscript title."
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "非西语稿的西语译题。",
+        "en": "Spanish translation of the manuscript title."
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": {
+        "zh": "非英文稿的英文关键词，分号分隔。",
+        "en": "English keywords for a non-English manuscript, separated by semicolons."
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "zh": "非西语稿的西语关键词，分号分隔。",
+        "en": "Spanish keywords for a non-Spanish manuscript, separated by semicolons."
+      },
+      "default": ""
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "邮寄地址",
+        "en": "Postal address"
+      },
+      "description": {
+        "zh": "作者联系地址及邮编。",
+        "en": "Author postal address and postal code."
+      },
+      "default": ""
+    },
+    "academic_degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Academic degree"
+      },
+      "description": {
+        "zh": "作者最高学位，按署名顺序分号分隔。",
+        "en": "Highest academic degree, separated by semicolons in author order."
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "anonymous-conflict-of-interest",
+    "bibliography",
+    "figures",
+    "tables",
+    "abstract-pt",
+    "notes",
+    "author-bio",
+    "authorization",
+    "conclusion",
+    "conclusions",
+    "abstract-objective",
+    "abstract-problem",
+    "abstract-methodology",
+    "abstract-development",
+    "abstract-conclusions",
+    "abstract-es-objective",
+    "abstract-es-problem",
+    "abstract-es-methodology",
+    "abstract-es-development",
+    "abstract-es-conclusions",
+    "abstract-en-objective",
+    "abstract-en-problem",
+    "abstract-en-methodology",
+    "abstract-en-development",
+    "abstract-en-conclusions",
+    "abstract-pt-objective",
+    "abstract-pt-problem",
+    "abstract-pt-methodology",
+    "abstract-pt-development",
+    "abstract-pt-conclusions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-bio",
+      "authorization"
+    ]
+  },
+  "class": "article",
+  "category": "journal"
+}

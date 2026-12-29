@@ -72,6 +72,24 @@
           "en": "Supporting information"
         }
       }
+    },
+    "revision_date": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revision date"
+      },
+      "description": "Manuscript revision date.",
+      "default": ""
+    },
+    "consortium": {
+      "type": "string",
+      "label": {
+        "zh": "协作组",
+        "en": "Consortium"
+      },
+      "description": "Name of collaborating consortium.",
+      "default": ""
     }
   },
   "slotOrder": [
@@ -87,5 +105,10 @@
     "supporting-information",
     "appendix"
   ],
-  "requires": "0.18.4"
+  "requires": "0.18.4",
+  "review": {
+    "privateFields": [
+      "consortium"
+    ]
+  }
 }

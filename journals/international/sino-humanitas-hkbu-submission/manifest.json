@@ -26,26 +26,24 @@
       },
       "options": [
         "manuscript",
-        "author-info",
-        "accepted"
+        "author-info"
       ],
       "optionLabels": {
         "manuscript": {
-          "zh": "匿名稿",
-          "en": "Anonymous manuscript"
+          "zh": "主稿",
+          "en": "Main manuscript"
         },
         "author-info": {
           "zh": "作者資料附件",
           "en": "Author information attachment"
-        },
-        "accepted": {
-          "zh": "具名錄用定稿",
-          "en": "Accepted named manuscript"
         }
       },
       "default": "manuscript",
       "setup": true,
-      "description": "初投選匿名稿；作者資料另頁輸出；錄用後可選具名定稿。"
+      "description": {
+        "zh": "選擇主稿或作者資料附件；匿名初投請開啟匿名審稿。",
+        "en": "Select the main manuscript or author-information attachment; enable blind review for anonymous submissions."
+      }
     },
     "author_bio": {
       "type": "string",
@@ -86,6 +84,18 @@
         "en": "Subtitle"
       },
       "description": "如有副標題，填寫文字，不重複破折號。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "英文論文題名。",
+        "en": "English title of the manuscript."
+      },
+      "default": ""
     }
   },
   "slotOrder": [

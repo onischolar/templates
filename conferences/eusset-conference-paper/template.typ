@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
-  show: oni-academic-defaults
+  show: oni-academic-defaults.with(quote-inset: (left:10mm,right:10mm))
   let s(k)=slots.at(k,default:none)
   let g(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in (none,[],[ ],"",())
@@ -51,7 +51,8 @@
   set table(inset:4pt)
   show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show quote.where(block:true):set text(size:10pt)
-  show quote.where(block:true):set block(inset:(left:5mm),above:2mm,below:2mm)
+  show quote.where(block:true):set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
+  show quote.where(block:true):set block(above:2mm,below:2mm)
   show footnote.entry:set text(size:9pt)
   show footnote.entry:set par(leading:1pt)
   block(width:100%,text(font:sans,size:22pt,weight:"bold",meta.title))

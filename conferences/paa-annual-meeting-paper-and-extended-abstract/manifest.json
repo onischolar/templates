@@ -1,0 +1,120 @@
+{
+  "id": "paa-annual-meeting-paper-and-extended-abstract",
+  "name": {
+    "zh": "美国人口学会（PAA）年会论文与扩展摘要",
+    "en": "PAA Annual Meeting Paper and Extended Abstract"
+  },
+  "description": {
+    "zh": "适用于美国人口学会年会人口学研究论文、2–4页扩展摘要及网站短摘要。",
+    "en": "For Population Association of America (PAA) Annual Meeting research papers, 2–4-page extended abstracts and separate online short abstracts."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "PAA 2027 Call for Papers",
+    "url": "https://www.populationassociation.org/paa2027/call-for-papers"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Choose the extended abstract, completed paper, online short abstract, or full checking copy.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "extended",
+        "paper",
+        "abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "extended": {
+          "zh": "扩展摘要",
+          "en": "Extended abstract"
+        },
+        "paper": {
+          "zh": "完整论文",
+          "en": "Completed paper"
+        },
+        "abstract": {
+          "zh": "网站短摘要",
+          "en": "Online short abstract"
+        }
+      },
+      "setup": true
+    },
+    "session_first": {
+      "type": "string",
+      "label": {
+        "zh": "第一专题",
+        "en": "First session"
+      },
+      "description": "First preferred session number and title."
+    },
+    "session_second": {
+      "type": "string",
+      "label": {
+        "zh": "第二专题",
+        "en": "Second session"
+      },
+      "description": "Optional second preferred session number and title."
+    },
+    "poster_preference": {
+      "type": "string",
+      "label": {
+        "zh": "海报意向",
+        "en": "Poster consideration"
+      },
+      "description": "For example, consider for poster if not selected for oral."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Name of the designated presenter."
+    },
+    "author_countries": {
+      "type": "string",
+      "label": {
+        "zh": "作者国家",
+        "en": "Author countries"
+      },
+      "description": "Countries for each co-author, in author order."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "supplementary",
+    "funding",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "presenter",
+      "author_countries"
+    ]
+  }
+}

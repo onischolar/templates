@@ -7,10 +7,13 @@
   let named=not meta.is_blind
   let au=if named{meta.authors}else{()}
   set document(title:meta.title,author:au.map(a=>a.name))
-  set page(paper:"a4",margin:(left:25mm,right:25mm,top:25mm,bottom:35mm),columns:2)
+  set page(paper:"a4",margin:(left:25mm,right:25mm,top:25mm,bottom:35mm),columns:2,
+    numbering:if named{none}else{"1"},number-align:center+bottom)
   set columns(gutter:8mm)
   set text(font:("Times New Roman",)+latin-serif,size:10pt,lang:"en",region:"GB",top-edge:1em,bottom-edge:0pt)
   set par(justify:true,leading:1.75pt,spacing:4pt,first-line-indent:0pt)
+  set par.line(numbering:if named{none}else{n=>text(size:7pt,str(n))},
+    numbering-scope:"document",number-margin:left,number-align:right,number-clearance:4pt)
   set heading(numbering:"1.1.")
   show heading:set par(justify:false,first-line-indent:0pt)
   show heading:set block(width:100%,sticky:true,above:6pt,below:4pt)
@@ -25,6 +28,7 @@
   show figure.caption:set par(justify:false,first-line-indent:0pt,leading:1.75pt)
   show figure.caption:c=>block(width:100%,above:6pt,below:6pt,sticky:c.position==top,align(center,c))
   set table(align:left+top)
+  show table:set par.line(numbering:none)
   show table:set text(size:10pt)
   show table:set par(justify:false,first-line-indent:0pt,leading:1.75pt)
   set footnote(numbering:"1")

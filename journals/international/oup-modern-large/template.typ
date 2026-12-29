@@ -31,10 +31,10 @@
   let place-of(a)=a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")
   let addresses=au.map(place-of).flatten().dedup()
   let mail=au.filter(a=>a.at("corresponding",default:false) and a.at("email",default:"")!="")
-  let journal=if bio{if bio-format=="bioinformatics"{ "Bioinformatics" }else{"Bioinformatics Advances"}}else{meta.at("journal",default:"")}; let short=if named {meta.at("short_title",default:meta.title)} else {meta.title}
+  let journal=if bio{if bio-format=="bioinformatics"{ "Bioinformatics" }else{"Bioinformatics Advances"}}else{meta.at("journal",default:"")}; let short=if named {if meta.at("short_title",default:"")!=""{meta.at("short_title")}else{meta.title}} else {meta.title}
   let role=meta.at("article_type",default:""); let repo=if named and not bio {meta.at("doi",default:"")} else {""}
   let pub=if bio{""}else{meta.at("publication_year",default:"")}; let vol=if bio{""}else{meta.at("journal_volume",default:"")}; let iss=if bio{""}else{meta.at("journal_issue",default:"")}
-  let history=if named and not bio {meta.at("public_status",default:"")} else {""}; let date-fields=("received_date","revised_date","accepted_date").filter(x=>named and not bio and x in meta)
+  let history=if named and not bio {meta.at("public_status",default:"")} else {""}; let date-fields=("received_date","revised_date","accepted_date").filter(x=>named and not bio and meta.at(x,default:"")!="")
   let copyright=if named and not bio {slots.at("copyright",default:[])} else {[]}
   let public=if journal=="" {[]} else {[#journal#if pub!="" {[, #pub]}#if vol!="" {[, Volume #vol]}#if iss!="" {[, Issue #iss]}]}
   set document(title:meta.title,author:au.map(a=>a.name))

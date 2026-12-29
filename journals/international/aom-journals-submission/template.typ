@@ -55,10 +55,10 @@
   show heading.where(level:5):h=>strong(emph([#h.body. ]))
   show heading.where(level:6):h=>strong(emph([#h.body. ]))
 
-  let accepted=g("stage",d:"review")=="accepted" and not meta.is_blind
-  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if accepted{authors.map(a=>a.name)}else{()})
+  let named=not meta.is_blind
+  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named{authors.map(a=>a.name)}else{()})
   let markers=true
-  if accepted and (authors.len()>0 or ("author-note","acknowledgements","funding").any(available)){
+  if named and (authors.len()>0 or ("author-note","acknowledgements","funding").any(available)){
     first-title(upper(meta.title))
     align(center,{
       set par(first-line-indent:0pt,leading:6pt)

@@ -97,6 +97,7 @@
       s("bibliography")
     }
   }
+  sec(if pl {"Oświadczenie dotyczące wykorzystania AI"} else {"Declaration of AI use"},s("ai-use"))
   if has(s("appendix")){
     counter(heading).update(0)
     let ap-head(..ns)=[#(if pl {"Załącznik"} else {"Appendix"}) #numbering("A.1",..ns.pos())]

@@ -141,7 +141,9 @@ if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
         }
         for k in ("MSC", "PACS", "JEL") {
           let codes = meta.at("classification_codes", default: (:))
-          if k in codes { block(text(size: 8pt)[#strong[#k:] #codes.at(k)]) }
+          let entered = meta.at(lower(k) + "_codes", default: "")
+          let value = if entered != "" { entered } else { codes.at(k, default: "") }
+          if value != "" { block(text(size: 8pt)[#strong[#k:] #value]) }
         }
       })
     }

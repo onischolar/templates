@@ -34,7 +34,7 @@
   }
   let table-name=[Tabla]
   let figure-name=[Figura]
-  show: oni-academic-defaults.with(table-align:left,continued:(i,last)=>if i==0{none}else{
+  show: oni-academic-defaults.with(quote-inset:(left:1.27cm),table-align:left,continued:(i,last)=>if i==0{none}else{
     context align(left,[Continuación de la tabla #counter(figure.where(kind:table)).display("1").])
   })
   show: oni-figures.with(layout:q=>{
@@ -199,7 +199,6 @@
   show math.equation:set block(above:lead,below:lead)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
-  show quote.where(block:true):set block(inset:(left:1.27cm))
   show quote.where(block:true):set par(first-line-indent:0pt,leading:lead,spacing:lead)
   show ref:it=>{
     let e=it.element

@@ -1,16 +1,94 @@
 {
-  "id":"revista-de-estudios-y-experiencias-en-educacion-submission",
-  "class":"article",
-  "category":"journal",
-  "lang":"es-CL",
-  "requires":"0.19.0",
-  "name":{"en":"Revista de Estudios y Experiencias en Educación (REXE) – Research Article","zh":"《教育研究与实践杂志》（REXE）研究论文投稿"},
-  "description":{"en":"Spanish research article for Revista de Estudios y Experiencias en Educación (REXE), with translated English abstract and separate author documentation.","zh":"适用于智利《教育研究与实践杂志》（REXE）西班牙语研究论文投稿，支持英文译题摘要及独立作者材料。"},
-  "citationStyle":"https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-estudios-y-experiencias-en-educacion-submission/citation.csl",
-  "reference":{"label":"REXE – Directrices para autores","url":"https://rexe.cl/index.php/rexe/about/submissions"},
-  "params":{
-    "document_mode":{"type":"string","label":{"en":"Exportación","zh":"导出文件"},"default":"main","options":["main","authors","declarations","complete"],"optionLabels":{"main":{"en":"Manuscrito","zh":"主稿"},"authors":{"en":"Currículum de autores","zh":"作者材料"},"declarations":{"en":"Declaraciones","zh":"声明材料"},"complete":{"en":"Documento completo","zh":"完整稿"}},"setup":true}
+  "id": "revista-de-estudios-y-experiencias-en-educacion-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CL",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista de Estudios y Experiencias en Educación (REXE) – Research Article",
+    "zh": "《教育研究与实践杂志》（REXE）研究论文投稿"
   },
-  "slotOrder":["abstract","abstract-en","body","acknowledgements","funding","bibliography","appendix","tables","figures","author-bio","contributions","conflict-of-interest","data-availability","ethics","ai-disclosure"],
-  "review":{"privateSlots":["acknowledgements","funding","author-bio","contributions","conflict-of-interest","data-availability","ethics","ai-disclosure"]}
+  "description": {
+    "en": "Spanish research article for Revista de Estudios y Experiencias en Educación (REXE), with translated English abstract and separate author documentation.",
+    "zh": "适用于智利《教育研究与实践杂志》（REXE）西班牙语研究论文投稿，支持英文译题摘要及独立作者材料。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-de-estudios-y-experiencias-en-educacion-submission/citation.csl",
+  "reference": {
+    "label": "REXE – Directrices para autores",
+    "url": "https://rexe.cl/index.php/rexe/about/submissions"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Exportación",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "authors",
+        "declarations",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscrito",
+          "zh": "主稿"
+        },
+        "authors": {
+          "en": "Currículum de autores",
+          "zh": "作者材料"
+        },
+        "declarations": {
+          "en": "Declaraciones",
+          "zh": "声明材料"
+        },
+        "complete": {
+          "en": "Documento completo",
+          "zh": "完整稿"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation of the title.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "author-bio",
+    "contributions",
+    "conflict-of-interest",
+    "data-availability",
+    "ethics",
+    "ai-disclosure"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-bio",
+      "contributions",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics",
+      "ai-disclosure"
+    ]
+  }
 }

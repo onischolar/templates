@@ -151,8 +151,14 @@
     fields("Editor","editor",who:named); fields("Funding","funding",who:named)
     if "dedication" in slots and named {block(emph(slots.at("dedication")))}
     if meta.keywords_list.len()>0 {field("Keywords",meta.keywords_list.join(" | "))}
-    if "classification_codes" in meta {
-      for (tag,v) in meta.classification_codes {field(tag,v)}
+    let legacy = meta.at("classification_codes",default:(:))
+    for (tag,v) in legacy {
+      if tag not in ("MSC","PACS","JEL") {field(tag,v)}
+    }
+    for k in ("MSC","PACS","JEL") {
+      let custom = meta.at(lower(k)+"_codes",default:"")
+      let v = if custom!="" {custom} else {legacy.at(k,default:"")}
+      if v != "" {field(k,v)}
     }
     if "abstract" in slots {
       block(width:100%,breakable:true,fill:gray,inset:3.5mm,{

@@ -6,7 +6,7 @@
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[])
   let english=meta.lang_code.starts-with("en")
-  let signed=m("manuscript_stage")=="accepted" and not meta.is_blind
+  let signed=not meta.is_blind
   let authors=if signed{meta.authors}else{()}
   let face=if english{latin-serif}else{zh-serif}
   show: oni-academic-defaults.with(continued:(i,last)=>if i>0{block({align(center,if english{[(Continued)]}else{[（續）]});v(4pt)})},repeat-caption:true)

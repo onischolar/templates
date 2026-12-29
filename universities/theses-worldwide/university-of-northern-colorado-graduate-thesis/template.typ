@@ -41,7 +41,7 @@
   let folio(n) = context align.with(center)(counter(page).display(n))
   set document(title:if has(meta.title) {meta.title} else {"Untitled thesis"},author:if has(name) {(name,)} else {()},keywords:keys)
   let keyword-note = if keys.len() > 0 { block(width: 100%, above: 6pt, below: 6pt, { set par(first-line-indent: 0pt); text(size: 10pt)[Keywords are saved in the PDF document properties; this template does not print a separate keyword list.] }) }
-  show: oni-academic-defaults.with(continued: (p,last) => if p>0 {
+  show: oni-academic-defaults.with(quote-inset:(left:.5in),continued: (p,last) => if p>0 {
     context {
       let f=query(figure.where(kind:table).before(here())).last(default:none)
       let n=if f==none {counter(figure.where(kind:table)).display("1")} else {numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))}
@@ -145,7 +145,7 @@
     
     set table(inset:(x:4pt,y:4pt),align:left+top)
     show table:set par(first-line-indent:0pt,leading:single,spacing:single)
-    show quote.where(block:true):set block(inset:(left:.5in,right:.5in))
+
     show quote.where(block:true):set par(first-line-indent:0pt,leading:single,spacing:single)
     show footnote.entry:set par(first-line-indent:0pt,leading:single,spacing:single)
     counter(heading).update(0)

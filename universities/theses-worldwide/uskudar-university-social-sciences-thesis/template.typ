@@ -17,7 +17,7 @@
   let footer(n)=context align(center,text(size:12pt,counter(page).display(n)))
   let margin=(left:if doctor{40mm}else{35mm},right:25mm,y:25mm)
   set document(title:meta.title,author:if has(author){(author,)}else{()})
-  show: oni-academic-defaults.with(continued:(none,[(devam)],[(devam)]),repeat-caption:true)
+  show: oni-academic-defaults.with(quote-inset: (left:12.5mm,right:0pt),continued:(none,[(devam)],[(devam)]),repeat-caption:true)
   show figure:set align(left)
   show: oni-figures.with(layout:p=>{
     p.words
@@ -185,7 +185,7 @@
     next()
     if h.numbering!=none{show regex("[iı]"):t=>up(t.text);show text:upper;h}else{h}
   }
-  show quote.where(block:true):set block(inset:(left:12.5mm,right:0pt),above:lead+6pt,below:lead+6pt)
+  show quote.where(block:true):set block(above:lead+6pt,below:lead+6pt)
   show quote.where(block:true):set par(first-line-indent:0pt,leading:lead,spacing:lead)
   set figure(gap:5pt,placement:none)
   set figure.caption(position:top,separator:[ ])

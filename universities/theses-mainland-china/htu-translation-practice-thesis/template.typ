@@ -10,7 +10,7 @@
   let zh=zh-serif+latin-serif
   let en=latin-serif+zh-serif
   let centered(t,sz:16pt,face:zh-sans)=align(center,text(font:face,size:sz,weight:"bold",t))
-  let cover-en-title=meta.at("title_en",default:meta.title)
+  let cover-en-title=(if meta.at("title_en",default:"") not in (none,""){meta.title_en}else{meta.title})
   let foot(fmt)=context align(center,text(size:10.5pt,font:en,numbering(fmt,counter(page).get().first())))
   let unit=[河南师范大学本科毕业论文（翻译实践报告）]
   let hband=align(center,{text(size:9pt,font:zh,unit);v(3pt);line(length:100%,stroke:.5pt)})

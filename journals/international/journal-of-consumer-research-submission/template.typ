@@ -56,9 +56,10 @@
   show raw.where(block:true):oni-raw-block
 
   let part=g("output_part",d:"new")
-  let accepted=part=="accepted" and not meta.is_blind
+  let accepted=part=="accepted"
+  let named=not meta.is_blind
   let web=part=="web"
-  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if accepted{authors.map(a=>a.name)}else{()})
+  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:if named and not web{authors.map(a=>a.name)}else{()})
   set page(numbering:if accepted{"1"}else{none},number-align:top+right)
   show heading.where(level:1):h=>block(width:100%,above:27.6pt,below:27.6pt,sticky:true,align(center,strong(upper(h.body))))
   show heading.where(level:2):set block(above:27.6pt,below:27.6pt)
@@ -78,7 +79,7 @@
     flow(s("body"),levels:(3,4,5,6))
   }else{
     first-title()
-    if accepted{
+    if accepted and named{
       if authors.len()>0{align(center,{strong[Authors];parbreak();for a in authors{a.name;parbreak()}})}
       if authors.len()>0 or available("author-note") or available("acknowledgements") or available("funding"){
         pagebreak(weak:true)
@@ -88,6 +89,11 @@
         if available("funding"){s("funding")}
       }
       if available("abstract") or available("body"){pagebreak(weak:true)}
+    } else if named {
+      if authors.len()>0 {
+        for a in authors {describe-a(a);parbreak()}
+      }
+      for k in ("author-note","acknowledgements","funding"){if available(k){s(k);parbreak()}}
     }
     if part=="new" and available("consumer-contribution"){section([CONSUMER RELEVANCE AND CONTRIBUTION STATEMENT],"consumer-contribution");pagebreak(weak:true)}
     if available("abstract"){
@@ -98,7 +104,10 @@
     [#metadata(none)<jcr-main-start>]
     flow(s("body"),levels:(3,4,5,6))
     [#metadata(none)<jcr-main-end>]
-    if available("data-availability"){section([DATA AND MATERIALS AVAILABILITY STATEMENT],"data-availability")}
+    if available("body") or available("data-availability") or available("data-availability-blind"){
+      heading(numbering:none)[DATA AND MATERIALS AVAILABILITY STATEMENT]
+      if named and available("data-availability"){s("data-availability")}else{s("data-availability-blind")}
+    }
     if accepted and available("data-collection"){section([DATA COLLECTION STATEMENT],"data-collection")}
   }
   if available("appendix"){
@@ -140,6 +149,6 @@
       }
     }
   }
-  if part in ("new","revision") and available("data-collection") {block(width:100%,oni-export-notice("Data collection statement belongs to the accepted manuscript. Select “Named accepted manuscript” to export it.","数据收集声明用于录用稿，请选择“具名录用稿”导出。","資料蒐集聲明用於錄用稿，請選擇「具名錄用稿」匯出。"))}
+  if part in ("new","revision") and available("data-collection") {block(width:100%,oni-export-notice("Data collection statement belongs to the accepted manuscript. Select “Accepted manuscript” to export it.","数据收集声明用于录用稿，请选择“录用稿”导出。","資料蒐集聲明用於錄用稿，請選擇「錄用稿」匯出。"))}
   if part!="web" and available("supplement-summary") {block(width:100%,oni-export-notice("Web Appendix summary: Select “Separate Web Appendix” to export it.","网络附录摘要：请选择“独立网络附录”导出。","網路附錄摘要：請選擇「獨立網路附錄」匯出。"))}
 }

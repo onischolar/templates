@@ -57,7 +57,8 @@
     set par(first-line-indent:0pt,leading:1.8pt,spacing:3pt,justify:false)
     let units(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(has).dedup()
     let list=authors.map(units).flatten().dedup()
-    let corr=g("corresponding_author")
+    let ca=authors.find(a=>a.at("corresponding",default:false))
+    let corr=if ca==none{""}else{ca.name}
     for a in authors{
       let ids=units(a).map(u=>str(list.position(x=>x==u)+1)).join(",")
       let star=(has(corr) and a.name==corr) or (authors.len()==1)
@@ -66,7 +67,7 @@
     for (idx,u) in list.enumerate(){block(width:100%)[#super(str(idx+1)) #u]}
     if has(s("correspondence")){section("correspondence",tr([Correspondência],[Correspondence]))}
     {
-      let email=g("corresponding_email")
+      let email=""
       if not has(email) and has(corr){
         let a=authors.find(a=>a.name==corr)
         if a!=none{email=a.at("email",default:"")}

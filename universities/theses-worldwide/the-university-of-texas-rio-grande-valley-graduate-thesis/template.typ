@@ -213,7 +213,7 @@
     counter(page).update(1)
   }
   set page(numbering:if full{"1"}else{none},footer:if full{folio("1")}else{none},footer-descent:24pt)
-  show:oni-academic-defaults.with(continued:(p,last)=>if p==0{none}else{pad(bottom:4pt,block(width:100%,align(left,[Table #context counter(figure.where(kind:table)).display("1") (cont.)])))},table-align:left)
+  show:oni-academic-defaults.with(quote-inset:(left:1in,right:1in),continued:(p,last)=>if p==0{none}else{pad(bottom:4pt,block(width:100%,align(left,[Table #context counter(figure.where(kind:table)).display("1") (cont.)])))},table-align:left)
   set text(font:latin-serif,size:12pt,lang:"en",top-edge:12pt,bottom-edge:0pt)
   set par(leading:double,spacing:double,first-line-indent:(amount:.5in,all:true),justify:get("justification",d:"left")=="full")
   set heading(numbering:n=>[CHAPTER #numbering("I",n)],supplement:[Chapter],outlined:true)
@@ -245,7 +245,7 @@
   show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set heading(numbering:none,supplement:[Section])
   show heading.where(level:4):h=>strong[#h.body. ]
   show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):h=>strong(emph[#h.body. ])
-  show quote.where(block:true):set block(inset:(left:1in,right:1in))
+
   show quote.where(block:true):set par(leading:double,spacing:double,first-line-indent:0pt,justify:true)
   set figure(numbering:"1",gap:8pt)
   show figure:set block(above:double,below:double)

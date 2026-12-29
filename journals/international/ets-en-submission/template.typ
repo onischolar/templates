@@ -6,17 +6,18 @@
   let s(k)=slots.at(k,default:none)
   let present(x)=x not in (none,"",[])
   let mode=g("output")
-  let print-title=not meta.is_blind and mode in ("preview","title-page","manuscript")
-  let print-paper=mode!="title-page" or meta.is_blind
-  let final=mode=="accepted" and not meta.is_blind
-  let people=if print-title or final{meta.authors}else{()}
+  let print-title=mode in ("preview","title-page")
+  let print-paper=mode!="title-page"
+  let final=mode=="accepted"
+  let named=not meta.is_blind
+  let people=if named{meta.authors}else{()}
   let cor=g("corresponding_author")
   let value(k,n,default:"")={
     let p=g(k).split("\n").map(l=>l.split("|").map(x=>x.replace(regex("^\\s+|\\s+$"),""))).find(p=>p.len()==2 and p.first()==n)
     if p==none{default}else{p.last()}
   }
   let units(a)=a.affiliation_list.map(u=>if present(u.at("name_en",default:"")){u.name_en}else{u.name}).filter(present).dedup()
-  set document(title:meta.title,author:if mode=="title-page" or final{people.map(a=>a.name)}else{()})
+  set document(title:meta.title,author:people.map(a=>a.name))
   set text(font:latin-serif,lang:"en",size:10pt,top-edge:1em,bottom-edge:0pt,fill:black)
   set par(first-line-indent:0pt,leading:1.55pt,spacing:13.1pt,justify:true)
   let row(c,size:10pt,a:left,above:0pt,below:0pt,keep:false,lead:1.55pt)=block(width:100%,above:above,below:below,sticky:keep,{
@@ -97,7 +98,7 @@
   if print-paper{
     page-for({
       wordmark(meta.title)
-      if final{
+      if named{
         v(11.55pt)
         for p in people{author-block(p)}
         v(12pt)
@@ -112,7 +113,7 @@
         if k.depth < 3{head([#n #k.body],k.depth)}else{text(size:10pt,weight:"bold",style:"italic")[#n #k.body.] + h(.35em)}
       }
       if present(s("body")){objects(oni-run-in-headings(s("body"),levels:range(3,11)))}
-      if final and present(s("acknowledgements")){head([Acknowledgments],1);s("acknowledgements")}
+      if named and mode!="preview" and present(s("acknowledgements")){head([Acknowledgments],1);s("acknowledgements")}
       if present(g("ai_disclosure")){head([Declaration on Generative Artificial Intelligence],1);g("ai_disclosure");parbreak()}
       if slots.at("bib_entries",default:()).len()>0 or present(s("bibliography")){
         head([References],1)

@@ -1,16 +1,122 @@
 {
-  "id":"revista-invi-submission","class":"article","category":"journal","lang":"es-CL","requires":"0.19.0",
-  "name":{"en":"Revista INVI – Research article","zh":"《住房与城市研究杂志（Revista INVI）》投稿"},
-  "description":{"en":"Research manuscripts for Revista INVI, with Spanish, English and Portuguese manuscript support and separate cover-letter export.","zh":"适用于智利大学《住房与城市研究杂志（Revista INVI）》科研论文投稿，支持西语、英语和葡语稿件及独立投稿信。"},
-  "citationStyle":"https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-invi-submission/citation.csl",
-  "reference":{"label":"Revista INVI – Instrucciones a los autores","url":"https://www.scielo.cl/revistas/invi/einstruc.htm"},
-  "params":{
-    "document_mode":{"type":"string","label":{"en":"Export file","zh":"导出文件"},"default":"main","options":["main","complete","cover-letter"],"optionLabels":{"main":{"en":"Manuscript","zh":"主稿"},"complete":{"en":"Complete manuscript","zh":"完整稿"},"cover-letter":{"en":"Cover letter","zh":"投稿信"}},"setup":true},
-    "title_es":{"type":"string","label":{"en":"Spanish title","zh":"西语题名"}},
-    "title_pt":{"type":"string","label":{"en":"Portuguese title","zh":"葡语题名"}},
-    "keywords_es":{"type":"string","label":{"en":"Spanish keywords","zh":"西语关键词"},"description":{"en":"Three to five keywords separated by commas.","zh":"3至5个关键词，用逗号分隔。"}},
-    "keywords_pt":{"type":"string","label":{"en":"Portuguese keywords","zh":"葡语关键词"},"description":{"en":"Three to five keywords separated by commas.","zh":"3至5个关键词，用逗号分隔。"}}
+  "id": "revista-invi-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CL",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista INVI – Research article",
+    "zh": "《住房与城市研究杂志（Revista INVI）》投稿"
   },
-  "slotOrder":["abstract","abstract-en","abstract-es","abstract-pt","research-origin","body","conclusions","funding","acknowledgements","bibliography","appendix","figures","tables","cover-letter","author-contributions"],
-  "review":{"privateSlots":["research-origin","funding","acknowledgements","cover-letter","author-contributions"]}
+  "description": {
+    "en": "Research manuscripts for Revista INVI, with Spanish, English and Portuguese manuscript support and separate cover-letter export.",
+    "zh": "适用于智利大学《住房与城市研究杂志（Revista INVI）》科研论文投稿，支持西语、英语和葡语稿件及独立投稿信。"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-invi-submission/citation.csl",
+  "reference": {
+    "label": "Revista INVI – Instrucciones a los autores",
+    "url": "https://www.scielo.cl/revistas/invi/einstruc.htm"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "complete",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "cover-letter": {
+          "en": "Cover letter",
+          "zh": "投稿信"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese title",
+        "zh": "葡语题名"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Three to five keywords separated by commas.",
+        "zh": "3至5个关键词，用逗号分隔。"
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡语关键词"
+      },
+      "description": {
+        "en": "Three to five keywords separated by commas.",
+        "zh": "3至5个关键词，用逗号分隔。"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation of the title.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-pt",
+    "research-origin",
+    "body",
+    "conclusions",
+    "funding",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "cover-letter",
+    "author-contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "research-origin",
+      "funding",
+      "acknowledgements",
+      "cover-letter",
+      "author-contributions"
+    ]
+  }
 }

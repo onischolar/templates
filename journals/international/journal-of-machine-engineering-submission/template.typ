@@ -41,16 +41,31 @@
     }))
   }
   if au.len()>0{
+    let surname-list=meta.at("author_surnames",default:"").split(regex("\\s*;\\s*"))
+    let aff(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(has).dedup()
+    let orgs=au.map(aff).flatten().dedup()
     block(width:100%,above:16pt,below:16pt,{
-      set text(size:10pt)
-      set par(first-line-indent:0pt,leading:2pt)
-      for a in au{
-        a.name
-        if has(a.at("affiliation",default:"")){[, #a.affiliation]}
-        if has(a.at("email",default:"")){[, #a.email]}
+      set text(size:13pt)
+      set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
+      for (i,a) in au.enumerate(){
+        let n=a.name
+        let explicit=surname-list.at(i,default:"")
+        let family=if explicit!="" and lower(n).ends-with(lower(explicit)){explicit}else{n.split(" ").last()}
+        let given=n.slice(0,n.len()-family.len())
+        [#given#upper(n.slice(n.len()-family.len()))]
+        for u in aff(a){
+          let k=orgs.position(x=>x==u)
+          let lab=label("jme-aff-"+str(k))
+          if au.slice(0,i).any(b=>aff(b).contains(u)){footnote(lab)}
+          else{[#footnote(numbering:n=>str(k+1),u)#lab]}
+        }
+        if a.at("corresponding",default:false) and has(a.at("email",default:"")){
+          footnote(numbering:n=>"*")[E-mail: #a.email (Corresponding author)]
+        }
         parbreak()
       }
     })
+    counter(footnote).update(orgs.len())
   }
   block(width:100%,above:22pt,below:26pt,align(center,text(size:13pt,weight:"bold",upper(meta.title))))
   block(width:100%,inset:(left:10mm),below:14pt,{

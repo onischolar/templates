@@ -1,0 +1,205 @@
+{
+  "id": "austral-journal-of-imaging-original-article-submission",
+  "name": {
+    "zh": "《南方影像学杂志（智利放射学杂志）》原创研究投稿",
+    "en": "Austral Journal of Imaging (Revista Chilena de Radiología) – Original Article"
+  },
+  "description": {
+    "zh": "适用于Austral Journal of Imaging (Revista Chilena de Radiología)原创研究论文投稿。",
+    "en": "For original research submitted to Austral Journal of Imaging (Revista Chilena de Radiología)."
+  },
+  "lang": "es-CL",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/austral-journal-of-imaging-original-article-submission/references.csl",
+  "reference": {
+    "label": "Austral Journal of Imaging (Revista Chilena de Radiología) — Instrucciones para autores",
+    "url": "https://www.scielo.cl/revistas/austjimg/einstruc.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": {
+        "zh": "非该语言稿的译题。",
+        "en": "Translation of title for a manuscript in another language."
+      },
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": {
+        "zh": "关键词用分号分隔。",
+        "en": "Separate keywords using semicolons."
+      },
+      "default": ""
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Spanish title"
+      },
+      "description": {
+        "zh": "非该语言稿的译题。",
+        "en": "Translation of title for a manuscript in another language."
+      },
+      "default": ""
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": {
+        "zh": "关键词用分号分隔。",
+        "en": "Separate keywords using semicolons."
+      },
+      "default": ""
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": {
+        "zh": "姓名。",
+        "en": "Name of corresponding author."
+      },
+      "default": ""
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Corresponding email"
+      },
+      "description": {
+        "zh": "通信作者邮箱。",
+        "en": "Corresponding author email."
+      },
+      "default": ""
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": {
+        "zh": "不超过40个字符。",
+        "en": "Up to 40 characters."
+      },
+      "default": ""
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Corresponding address"
+      },
+      "description": {
+        "zh": "通信作者联系地址。",
+        "en": "Correspondence address."
+      },
+      "default": ""
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": {
+        "zh": "匿名开关独立控制署名，主稿包含正文。",
+        "en": "The manuscript includes the text. Authorship is controlled by the software blind-review switch."
+      },
+      "default": "main",
+      "options": [
+        "main",
+        "title-page",
+        "figures",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Separate figures"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "conclusion",
+    "conclusions",
+    "figures",
+    "tables",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "anonymous-conflict-of-interest",
+    "author-contributions",
+    "anonymous-author-contributions",
+    "data-availability",
+    "anonymous-data-availability",
+    "ethical-approval",
+    "anonymous-ethical-approval",
+    "ai-disclosure",
+    "bibliography",
+    "figure-legends",
+    "anonymous-funding",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-es-background",
+    "abstract-es-objective",
+    "abstract-es-methods",
+    "abstract-es-results",
+    "abstract-es-conclusions",
+    "abstract-en-background",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "conflict-of-interest",
+      "author-contributions",
+      "data-availability",
+      "ethical-approval"
+    ]
+  },
+  "class": "article",
+  "category": "journal"
+}

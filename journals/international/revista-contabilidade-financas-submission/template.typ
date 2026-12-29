@@ -174,12 +174,13 @@
     }
   }
   if named{section("acknowledgements",tr([Agradecimentos],[Acknowledgments]))}
+  section("ai-use",tr([Declaração sobre o uso de IA generativa e tecnologias assistidas por IA no processo de redação],[Declaration of generative AI and AI-assisted technologies in the writing process]))
   refs()
   if mode=="complete"{
     pagebreak(weak:true);metadata(include-code:false,include-ack:false)
     if extended-filled{pagebreak(weak:true);extended()}
   }else{
-    if (named and ("correspondence","funding","author-contributions","conflicts","data-availability","ethics").any(k=>has(s(k)))) or ("anonymous-conflicts","anonymous-data-availability","anonymous-ethics","open-science","ai-use").any(k=>has(s(k))){
+    if (named and ("correspondence","funding","author-contributions","conflicts","data-availability","ethics").any(k=>has(s(k)))) or ("anonymous-conflicts","anonymous-data-availability","anonymous-ethics","open-science").any(k=>has(s(k))){
       block(text(style:"italic",tr([As declarações estão na exportação Informações de submissão.],[Declarations are in the Submission information export.])))
     }
     if extended-filled{block(text(style:"italic",tr([O resumo expandido está na exportação Resumo expandido.],[The Portuguese extended abstract is in the Extended abstract export.])))}
