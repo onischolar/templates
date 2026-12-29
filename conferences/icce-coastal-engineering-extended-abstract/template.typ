@@ -34,6 +34,7 @@
   set table(align:left+top,inset:3pt)
   show table:set align(center)
   show table.cell:set par(leading:1.2pt,spacing:1.2pt)
+  set footnote.entry(separator:none,clearance:0pt,gap:0pt) if not complete
   show footnote.entry:it=>if complete{it}else{none}
   show footnote:it=>if complete{it}else{context{
     counter(footnote).update(n=>calc.max(0,n - 1))

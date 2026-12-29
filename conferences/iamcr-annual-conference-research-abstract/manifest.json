@@ -1,0 +1,130 @@
+{
+  "id": "iamcr-annual-conference-research-abstract",
+  "name": {
+    "zh": "国际媒介与传播研究学会（IAMCR）年会研究摘要",
+    "en": "IAMCR Annual Conference Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 IAMCR 年会研究摘要和线上投稿核对，支持大会总则及 INC、CPT、ETH 分组要求。其他分组按其征稿细则。",
+    "en": "Research abstract drafting and online submission checking for IAMCR, including the general call and INC, CPT and ETH section requirements. Other sections follow their individual calls."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "IAMCR 2027 — Call for Proposals",
+    "url": "https://www.iamcr.org/saopaulo2027/cfp"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy or abstract text for copying to the conference system.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "abstract": {
+          "zh": "网站摘要文本",
+          "en": "Online abstract text"
+        }
+      },
+      "setup": true
+    },
+    "section_rules": {
+      "type": "string",
+      "label": {
+        "zh": "分组规范",
+        "en": "Section rules"
+      },
+      "description": "General call or verified INC, CPT and ETH requirements. Other sections have their own call.",
+      "default": "general",
+      "options": [
+        "general",
+        "inc",
+        "cpt",
+        "eth"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "总则/其他分组",
+          "en": "General / other section"
+        },
+        "inc": {
+          "zh": "国际传播 INC",
+          "en": "International Communication (INC)"
+        },
+        "cpt": {
+          "zh": "传播政策技术 CPT",
+          "en": "Communication Policy and Technology (CPT)"
+        },
+        "eth": {
+          "zh": "传播伦理 ETH",
+          "en": "Ethics of Society and Communication (ETH)"
+        }
+      },
+      "setup": true
+    },
+    "section_name": {
+      "type": "string",
+      "label": {
+        "zh": "分组名称",
+        "en": "Section name"
+      },
+      "description": "Section or working group selected in Ex Ordo."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "The author designated to present."
+    },
+    "student_level": {
+      "type": "string",
+      "label": {
+        "zh": "在读层次",
+        "en": "Student level"
+      },
+      "description": "If this is a student submission, for example doctoral student or master’s student."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "supplementary",
+    "ai-disclosure"
+  ],
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "funding",
+      "acknowledgements",
+      "ai-disclosure"
+    ],
+    "privateFields": [
+      "presenter",
+      "student_level"
+    ]
+  }
+}

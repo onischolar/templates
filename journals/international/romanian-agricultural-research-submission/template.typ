@@ -61,11 +61,11 @@
   }
   if mode=="cover-letter"{
     align(center,text(weight:"bold",[Cover letter]))
-    text(weight:"bold",meta.title)
+    par(justify: false, first-line-indent: 0pt, text(weight:"bold",meta.title))
     author-info()
     if has(s("cover-letter")){s("cover-letter")}
   }else{
-    align(center,text(weight:"bold",size:14pt,upper(meta.title)))
+    align(center,par(justify: false, first-line-indent: 0pt, text(weight:"bold",size:14pt,upper(meta.title))))
     align(center,author-info())
     if has(s("abstract")){block(width:100%,sticky:true,[*ABSTRACT*]);s("abstract")}
     if meta.keywords_list.len()>0{parbreak();[*KEYWORDS:* #meta.keywords_list.join(", ")]}

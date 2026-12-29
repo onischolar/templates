@@ -167,7 +167,7 @@
   }
   if mode=="title-page"{titlepage()}
   else if mode=="highlights"{field([Highlights],s("highlights"))}
-  else if mode=="graphical"{s("graphical-abstract")}
+  else if mode=="graphical"{{show figure.where(kind:image):set figure(numbering:none);s("graphical-abstract")}}
   else if mode=="cover"{if has(meta.title){strong(meta.title)};field([Cover letter],s("cover-letter"))}
   else if mode=="supplement"{if has(meta.title){strong(meta.title)};supplement()}
   else if mode in ("figures","tables"){
@@ -197,7 +197,7 @@
       if mode=="complete"{pagebreak(weak:true);supplement()}
       else{[Supplementary material is submitted separately. Select Export mode → Separate supplement.]}
     }
-    if has(s("graphical-abstract")){if mode=="complete"{field([Graphical abstract],s("graphical-abstract"))}else{[Graphical abstract is submitted separately. Select Export mode → Graphical abstract.]}}
+    if has(s("graphical-abstract")){if mode=="complete"{{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}else{[Graphical abstract is submitted separately. Select Export mode → Graphical abstract.]}}
     if mode=="complete" and named {field([Cover letter],s("cover-letter"))}
   }
 }

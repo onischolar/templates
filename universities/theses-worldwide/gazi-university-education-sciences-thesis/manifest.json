@@ -1,0 +1,307 @@
+{
+  "id": "gazi-university-education-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "加齐大学教育科学硕博学位论文",
+    "en": "Gazi University Graduate School of Educational Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于加齐大学教育科学研究所硕士、博士及艺术专业学位论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral and proficiency-in-art theses at Gazi University Graduate School of Educational Sciences. A community template by OniScholar."
+  },
+  "lang": "tr-TR",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Eğitim Bilimleri Enstitüsü Tez Yazım Kılavuzu (2016) ve Tez Şablonu (2026)",
+    "url": "https://egtbil.gazi.edu.tr/view/page/241898/tez-konusu-ve-tez-hazirlanmasina-iliskin-mevzuat"
+  },
+  "slotOrder": [
+    "copyright",
+    "ethics",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "cv",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Tez türü / Degree.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor",
+        "art"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        },
+        "art": {
+          "zh": "艺术专业学位",
+          "en": "Proficiency in Art"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Anabilim dalı / Department.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialization"
+      },
+      "description": "Bilim dalı / Specialization.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Unvan ve ad soyad / Title and name.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合指导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "Unvan ve ad soyad / Title and name.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Ör. 2026 / For example, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Ör. Aralık 2026 / For example, December 2026.",
+      "default": "",
+      "setup": false
+    },
+    "month_year_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文日期",
+        "en": "Date in English"
+      },
+      "description": "For example, December 2026.",
+      "default": "",
+      "setup": false
+    },
+    "title_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语题名",
+        "en": "Turkish title"
+      },
+      "description": "Tezin Türkçe başlığı.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English thesis title.",
+      "default": "",
+      "setup": true
+    },
+    "keywords_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语关键词",
+        "en": "Turkish keywords"
+      },
+      "description": "Virgülle ayırın / Separate with commas.",
+      "default": "",
+      "setup": false
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee"
+      },
+      "description": "Ünvan, ad, bölüm ve üniversite; üyeleri noktalı virgülle ayırın / Name, department and institution; separate members with semicolons.",
+      "default": "",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Director"
+      },
+      "description": "Enstitü müdürünün adı / Institute director.",
+      "default": "",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Tarih / Date.",
+      "default": "",
+      "setup": false
+    },
+    "deposit_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Deposit date"
+      },
+      "description": "Tarih / Date.",
+      "default": "",
+      "setup": false
+    },
+    "embargo_months": {
+      "type": "string",
+      "label": {
+        "zh": "复印开放月数",
+        "en": "Photocopy release months"
+      },
+      "description": "Teslimden sonra kaç ay / Months after deposit.",
+      "default": "",
+      "setup": false
+    },
+    "pages": {
+      "type": "string",
+      "label": {
+        "zh": "页数",
+        "en": "Page count"
+      },
+      "description": "Ör. 123 / For example, 123.",
+      "default": "",
+      "setup": false
+    },
+    "decision": {
+      "type": "string",
+      "label": {
+        "zh": "答辩表决",
+        "en": "Committee vote"
+      },
+      "description": "Jüri kararı / Committee vote.",
+      "default": "none",
+      "setup": false,
+      "options": [
+        "unanimous",
+        "majority",
+        "none"
+      ],
+      "optionLabels": {
+        "unanimous": {
+          "zh": "全票",
+          "en": "Unanimous"
+        },
+        "majority": {
+          "zh": "多数",
+          "en": "Majority"
+        },
+        "none": {
+          "zh": "未填写",
+          "en": "Not specified"
+        }
+      }
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Print mode"
+      },
+      "description": "Elektronik ya da ciltli tez / Electronic or bound copy.",
+      "default": "electronic",
+      "setup": true,
+      "options": [
+        "electronic",
+        "bound-single",
+        "bound-duplex"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子",
+          "en": "Electronic"
+        },
+        "bound-single": {
+          "zh": "单面印刷",
+          "en": "Bound, single-sided"
+        },
+        "bound-duplex": {
+          "zh": "正文双面印刷",
+          "en": "Bound, main text double-sided"
+        }
+      }
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor affiliation"
+      },
+      "description": "Ana bilim dalı, üniversite / Department, university.",
+      "default": "",
+      "setup": false
+    },
+    "coadvisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师单位",
+        "en": "Co-supervisor affiliation"
+      },
+      "description": "Ana bilim dalı, üniversite / Department, university.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

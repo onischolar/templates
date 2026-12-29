@@ -5,6 +5,7 @@
   let named=not meta.is_blind
   let ns=if named {meta.authors.map(a=>a.name)} else {()}
   let ge(k)=meta.at(k,default:"")
+  let english-title=if ge("title_en")!="" {ge("title_en")} else {ge("title-en")}
   let pr(k)=if named {ge(k)} else {""}
   let f=latin-serif+zh-serif
   let next()=pagebreak(weak:true)
@@ -33,7 +34,7 @@
   show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.caption:set text(font:f,size:10.5pt)
   {
-    set par(first-line-indent:0pt)
+    set par(justify: false, first-line-indent:0pt)
     grid(columns:(1fr,1fr),align:(left,right),text(font:zh-sans,size:10.5pt,[#ge("cohort") 届普通本科毕业论文（设计）]),
       text(size:10.5pt,[存档编号：#pr("record_id")]))
     v(64pt)
@@ -57,9 +58,9 @@
   }
   next()
   {
-    set par(first-line-indent:0pt)
+    set par(justify: false, first-line-indent:0pt)
     v(17pt)
-    ht(if ge("title-en")=="" {meta.title} else {ge("title-en")},size:26pt)
+    ht(if english-title=="" {meta.title} else {english-title},size:26pt)
     if named {
       v(60pt)
       align(center,text(size:14pt,[By]))

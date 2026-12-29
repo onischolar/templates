@@ -46,7 +46,7 @@
   let translated-title(code) = {
     let title = if code == lang { meta.title } else { g("title_" + code) }
     if has(title) {
-      block(width: 100%, below: 10pt, align(center, text(lang: code, size: 16pt, weight: "bold", style: if code == lang { "normal" } else { "italic" }, title)))
+      block(width: 100%, below: 10pt, align(center, par(justify: false, first-line-indent: 0pt, text(lang: code, size: 16pt, weight: "bold", style: if code == lang { "normal" } else { "italic" }, title))))
     }
   }
   let abstract-block(code, alabel, klabel) = {

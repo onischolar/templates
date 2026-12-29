@@ -45,6 +45,7 @@
   set table(align:left+top,inset:3pt)
   show table:set par(first-line-indent:0pt)
   show footnote:f=>[ (Note: #f.body; move to Notes before References for submission.)]
+  set footnote.entry(separator: none, clearance: 0pt, gap: 0pt)
   show footnote.entry:_=>[]
   if has(meta.title){block(width:100%,below:9pt,align(center,text(size:24pt,weight:"bold",meta.title)))}
   if people.len()>0{

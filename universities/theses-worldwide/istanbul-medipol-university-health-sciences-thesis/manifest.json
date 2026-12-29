@@ -1,0 +1,231 @@
+{
+  "id": "istanbul-medipol-university-health-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "伊斯坦布尔梅迪波尔大学健康科学硕博学位论文",
+    "en": "Istanbul Medipol University Health Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于伊斯坦布尔梅迪波尔大学健康科学研究所土耳其语和英语硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses in Turkish or English at Istanbul Medipol University’s Institute of Health Sciences. A community template by OniScholar."
+  },
+  "lang": "tr-TR",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/istanbul-medipol-university-health-sciences-thesis/references.csl",
+  "reference": {
+    "label": "Sağlık Bilimleri Enstitüsü Tez Yazım Kılavuzu (2021)",
+    "url": "https://www.medipol.edu.tr/sites/default/files/2022-08/Saglik_Bilimleri_Enstitusu_Tez_Yazim_Kilavuzu.pdf"
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "dedication",
+    "preface",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "ethics-decision",
+    "cv"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Tez türü.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Anabilim dalının tam adı.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Unvan, ad ve soyad.",
+      "default": "",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Month and year"
+      },
+      "description": "Tez tarihi / Thesis year or date.",
+      "default": "",
+      "setup": true
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评委",
+        "en": "Jury members"
+      },
+      "description": "Jüri üyelerinin unvan, ad ve soyadları; noktalı virgülle ayırın.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Tezin savunma tarihi.",
+      "default": ""
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出版本",
+        "en": "Output"
+      },
+      "description": "Basılı ciltte dış ve iç kapak / Print copy includes outer and inner cover.",
+      "default": "electronic",
+      "setup": true,
+      "options": [
+        "print",
+        "electronic"
+      ],
+      "optionLabels": {
+        "print": {
+          "zh": "印刷完整稿",
+          "en": "Print copy"
+        },
+        "electronic": {
+          "zh": "电子稿",
+          "en": "Electronic copy"
+        }
+      }
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "研究所主任",
+        "en": "Institute director"
+      },
+      "default": "",
+      "description": "Enstitü müdürünün unvanı, adı ve soyadı."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      },
+      "default": "",
+      "description": "Destek kuruluşu ve proje numarası."
+    },
+    "approval_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签字审批页",
+        "en": "Signed approval page"
+      },
+      "default": "",
+      "description": "İmzalı tez onayı / Signed thesis approval form (PDF).",
+      "kind": "asset-pdf"
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Second supervisor"
+      },
+      "default": "",
+      "description": "İkinci danışmanın unvanı, adı ve soyadı."
+    },
+    "title_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土耳其语题名",
+        "en": "Turkish title"
+      },
+      "default": "",
+      "description": "İngilizce tezlerde Türkçe başlık / Turkish title for an English thesis."
+    },
+    "keywords_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土耳其语关键词",
+        "en": "Turkish keywords"
+      },
+      "default": "",
+      "description": "Türkçe kelimeler, virgülle ayırın / Turkish keywords, comma separated."
+    },
+    "defense_place": {
+      "type": "string",
+      "label": {
+        "zh": "答辩地点",
+        "en": "Examination place"
+      },
+      "default": "",
+      "description": "Tez savunma sınavının yeri / Defence location."
+    },
+    "board_decision": {
+      "type": "string",
+      "label": {
+        "zh": "审批编号及日期",
+        "en": "Board decision"
+      },
+      "default": "",
+      "description": "Enstitü Yönetim Kurulu karar numarası ve tarihi."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "jury",
+      "defense_date",
+      "defense_place",
+      "board_decision",
+      "director",
+      "funding",
+      "approval_pdf"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "dedication",
+      "preface",
+      "acknowledgements",
+      "ethics-decision",
+      "cv"
+    ]
+  }
+}

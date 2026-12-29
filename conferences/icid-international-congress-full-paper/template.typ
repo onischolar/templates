@@ -38,7 +38,7 @@
   set footnote.entry(separator:line(length:4cm,stroke:.5pt),clearance:8pt,gap:3pt)
   show footnote.entry:set text(font:sans,size:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:1.2pt,spacing:1.2pt)
-  if has(meta.title){block(width:100%,below:9pt,sticky:true,align(center,text(size:12pt,weight:"bold",upper(meta.title))))}
+  if has(meta.title){block(width:100%,below:9pt,sticky:true,align(center,par(justify: false, first-line-indent: 0pt, text(size:12pt,weight:"bold",upper(meta.title)))))}
   if has(g("title_fr")){block(width:100%,below:9pt,sticky:true,align(center,text(size:12pt,lang:"fr",upper(g("title_fr")))))}
   if authors.len()>0{
     block(width:100%,below:36pt,{

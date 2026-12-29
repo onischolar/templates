@@ -1,0 +1,179 @@
+{
+  "id": "brazilian-business-review-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "《巴西商业评论》（BBR）投稿",
+    "en": "Brazilian Business Review (BBR) Submission"
+  },
+  "description": {
+    "zh": "适用于 Brazilian Business Review 商业与管理学论文，含独立标题页、投稿信及匿名主稿。",
+    "en": "For Brazilian Business Review business and management submissions, with a separate title page and cover letter."
+  },
+  "reference": {
+    "label": "BBR — Authors Guidelines (2026)",
+    "url": "https://bbronline.com.br/index.php/bbr/guidelines"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, title page, cover letter or complete checking copy.",
+      "options": [
+        "main",
+        "title",
+        "cover",
+        "complete"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title Page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover Letter"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        }
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Name of the submitted article type, e.g. Research Article."
+    },
+    "editor": {
+      "type": "string",
+      "label": {
+        "zh": "收信编辑",
+        "en": "Addressee"
+      },
+      "description": "Editor-in-Chief or handling editor."
+    },
+    "ethics_code": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批号",
+        "en": "Ethics approval"
+      },
+      "description": "Ethics committee approval code; omitted in anonymous exports."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "description": "Choose None if there was no conflict of interest. Otherwise fill the corresponding statement.",
+      "options": [
+        "unspecified",
+        "none",
+        "provided"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "provided": {
+          "zh": "已填",
+          "en": "Provided"
+        }
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "人工智能使用",
+        "en": "AI use"
+      },
+      "description": "Choose None if there was no AI use. Otherwise fill the corresponding statement.",
+      "options": [
+        "unspecified",
+        "none",
+        "provided"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "provided": {
+          "zh": "已填",
+          "en": "Provided"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "ethics",
+    "anonymous-ethics",
+    "conflicts",
+    "anonymous-conflicts",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "correspondence",
+    "data-availability",
+    "anonymous-data-availability",
+    "cover-letter",
+    "cover-research-problem",
+    "cover-findings",
+    "cover-implications",
+    "cover-fit",
+    "ai-use",
+    "open-science"
+  ],
+  "review": {
+    "privateFields": [
+      "ethics_code"
+    ],
+    "privateSlots": [
+      "ethics",
+      "conflicts",
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "correspondence",
+      "data-availability",
+      "cover-letter",
+      "cover-research-problem",
+      "cover-findings",
+      "cover-implications",
+      "cover-fit"
+    ]
+  }
+}

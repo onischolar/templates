@@ -111,7 +111,7 @@
     v(11pt);center-line([摘 要],w:"bold");v(3pt)
     block(width:100%,{set par(leading:7.5pt,spacing:7.5pt);slots.abstract})
   }
-  if "graphical-abstract" in slots{v(4pt);slots.at("graphical-abstract")}
+  if "graphical-abstract" in slots{v(4pt);set figure(numbering:none);slots.at("graphical-abstract")}
   if meta.keywords_list.len()>0{
     v(6pt);block(width:100%,{set par(first-line-indent:0pt,leading:6pt);[#text(font:zh-sans,weight:"bold")[关键词：]#meta.keywords_list.join("，")]})
   }

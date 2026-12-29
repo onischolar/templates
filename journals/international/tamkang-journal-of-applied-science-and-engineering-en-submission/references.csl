@@ -119,10 +119,33 @@
                 <text variable="page"/>
               </group>
             </if>
+            <else-if type="chapter">
+              <group delimiter=", ">
+                <text variable="title" quotes="true"/>
+                <group delimiter=" ">
+                  <text variable="container-title" prefix="in "/>
+                  <names variable="editor" prefix="(" suffix=")">
+                    <name initialize-with=". " and="text" delimiter=", "/>
+                    <label form="short" prefix=", "/>
+                  </names>
+                </group>
+                <text macro="edition"/>
+                <text variable="publisher"/>
+                <text variable="publisher-place"/>
+                <text variable="page"/>
+              </group>
+            </else-if>
             <else-if type="paper-conference">
               <group delimiter=", ">
                 <text variable="title"/>
-                <text variable="container-title"/>
+                <choose>
+                  <if variable="container-title">
+                    <text variable="container-title"/>
+                  </if>
+                  <else>
+                    <text variable="event"/>
+                  </else>
+                </choose>
                 <text variable="event-place"/>
                 <text variable="page"/>
               </group>
@@ -130,7 +153,7 @@
             <else>
               <group delimiter=", ">
                 <text variable="title"/>
-                <text variable="edition" suffix=" ed."/>
+                <text macro="edition"/>
                 <text variable="publisher"/>
                 <text variable="publisher-place"/>
                 <text variable="page"/>

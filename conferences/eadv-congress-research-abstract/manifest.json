@@ -1,0 +1,115 @@
+{
+  "id": "eadv-congress-research-abstract",
+  "name": {
+    "zh": "欧洲皮肤病与性病学会（EADV）大会研究摘要",
+    "en": "EADV Congress Research and Clinical Case Abstract"
+  },
+  "description": {
+    "zh": "适用于 EADV 大会在线研究及病例报告摘要的撰写与核对。",
+    "en": "Complete drafting copy for EADV research and case report meeting abstracts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "EADV Congress 2027 Abstract Submission Guidelines",
+    "url": "https://eadv.org/congress/scientific-programme/abstracts/"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "主题",
+        "en": "Topic"
+      },
+      "description": "Scientific topic selected in the online form."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation type"
+      },
+      "description": "Preferred presentation type."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Name of the designated presenting author."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类型",
+        "en": "Abstract type"
+      },
+      "description": "Choose the research or case-report structure.",
+      "default": "research",
+      "options": [
+        "research",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究摘要",
+          "en": "Research abstract"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Clinical case"
+        }
+      },
+      "setup": true
+    },
+    "encore": {
+      "type": "string",
+      "label": {
+        "zh": "既往发表",
+        "en": "Encore status"
+      },
+      "description": "Whether the abstract was previously presented or published."
+    },
+    "industry": {
+      "type": "string",
+      "label": {
+        "zh": "产业合作",
+        "en": "Industry collaboration"
+      },
+      "description": "Whether the work involved industry collaboration."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "case-report",
+    "results",
+    "conclusion",
+    "competing-interests",
+    "competing-interests-blind",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "presenter",
+      "industry"
+    ]
+  }
+}

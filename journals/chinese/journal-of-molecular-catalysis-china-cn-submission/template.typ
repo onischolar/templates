@@ -59,7 +59,7 @@
   set math.equation(numbering:"(1)")
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  if has(slot("graphical-abstract")){slot("graphical-abstract")}
+  if has(slot("graphical-abstract")){set figure(numbering:none);slot("graphical-abstract")}
   slot("body")
   if has(slot("appendix")){
     let app-label = [附录]

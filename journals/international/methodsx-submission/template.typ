@@ -75,7 +75,7 @@
   if meta.keywords_list.len()>0 {block(above:7pt,below:5pt,[*Keywords:* #meta.keywords_list.join("; ")])}
   sec("abstract",[Abstract])
 
-  sec("graphical-abstract",[Graphical abstract])
+  {set figure(numbering:none);sec("graphical-abstract",[Graphical abstract])}
 
   let rows = (("Subject area", "subject_area"), ("More specific subject area", "specific_area"), ("Name of your method", "method_name"), ("Name and reference of original method", "original_method"), ("Resource availability", "resources"))
   heading(numbering:none,outlined:false)[Specifications table]

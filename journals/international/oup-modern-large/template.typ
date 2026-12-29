@@ -194,7 +194,7 @@
     if meta.keywords_list.len()>0 {v(6pt);block(text(size:8pt)[#strong[Keywords:] #meta.keywords_list.join(", ")])}
     if "abbreviations" in slots {block(text(size:8pt)[#strong[Abbreviations:] #slots.abbreviations])}
     for (s,t) in (("lay-summary",[Lay summary]),("abstract-en",[Translated abstract]),("graphical-abstract",[Graphical abstract])) {
-      if s in slots {v(if contemporary {14pt} else {12pt});brief(t,slots.at(s))}
+      if s in slots {v(if contemporary {14pt} else {12pt});brief(t,if s=="graphical-abstract" {{set figure(numbering:none);slots.at(s)}} else {slots.at(s)})}
     }
     if "key-messages" in slots {if not small {v(11pt)};block(width:100%,stroke:.55pt,inset:7pt,[#strong[Key Messages]#parbreak()#slots.at("key-messages")])}
     v(if small {if modern {10pt} else {12pt}} else {25pt})

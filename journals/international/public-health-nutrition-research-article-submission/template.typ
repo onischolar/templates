@@ -41,6 +41,8 @@
   show math.equation.where(block: true): set block(above: 10pt, below: 10pt)
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 3.5pt, spacing: 4pt)
+  set footnote.entry(separator: none, clearance: 0pt, gap: 0pt) if mode == "figures-file"
+  show footnote.entry: e => if mode != "figures-file" { e }
   let para(x) = if has(x) {
     x
     parbreak()
@@ -50,8 +52,7 @@
   }
   let section(k, title) = if has(s(k)) {
     let item = s(k)
-    let pieces = item.at("children", default: (item,))
-    if not pieces.any(el => el.func() == heading and el.at("depth", default: 1) == 1) {
+    if not item.at("children", default: (item,)).any(el => el.func() == heading and el.at("depth", default: 1) == 1) {
       heading(numbering: none, title)
     }
     para(item)
@@ -204,7 +205,6 @@
     if hidden {
       show selector(text).or(heading, math.equation, raw, ref, list, enum, parbreak, quote, line, rect): none
       show footnote: _ => []
-      show footnote.entry: none
       pdf.artifact(artwork-source())
     } else { artwork-source() }
   }
@@ -228,6 +228,7 @@
     refs(header: not has(s("supplementary-references")))
   } else if mode == "figures-file" {
     capture()
+    show footnote: f => [ (Note: #f.body)]
     replay(image)
     section("figure-legends", [Figure legends])
   } else {

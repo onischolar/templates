@@ -46,7 +46,7 @@
   }
   block(width:100%,align(center,text(size:8pt,weight:"bold",font:latin-sans,[ARCHIVES OF ELECTRICAL ENGINEERING])))
   if has(doi) {block(width:100%,align(center,text(size:9pt,[DOI #doi])))}
-  block(above:20pt,below:20pt,width:100%,align(center,text(size:16pt,weight:"bold",hyphenate:false,meta.title)))
+  block(above:20pt,below:20pt,width:100%,align(center,par(justify: false, first-line-indent: 0pt, text(size:16pt,weight:"bold",hyphenate:false,meta.title))))
   if mode=="Title page" or mode=="Complete" {authors()}
   if mode=="Title page" {
     if has(short) {block([*Short title:* #short])}

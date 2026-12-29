@@ -45,7 +45,7 @@
   show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   set math.equation(numbering:"(1)")
   show footnote.entry:set text(size:9pt)
-  align(center,block(width:100%,below:24pt,text(size:16pt,weight:"bold",upper(meta.title))))
+  align(center,block(width:100%,below:24pt,par(justify: false, first-line-indent: 0pt, text(size:16pt,weight:"bold",upper(meta.title)))))
   align(center,text(style:"italic",g("paper_type",d:"Completed Research Paper")))
   v(12pt)
   if named{

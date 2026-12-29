@@ -40,7 +40,7 @@
   set math.equation(numbering:"(1)")
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
-  if has(meta.title){block(width:100%,below:4pt,sticky:true,align(center,text(size:18pt,weight:"bold",meta.title)))}
+  if has(meta.title){block(width:100%,below:4pt,sticky:true,align(center,par(justify: false, first-line-indent: 0pt, text(size:18pt,weight:"bold",meta.title))))}
   if authors.len()>0{
     block(width:100%,below:5pt,sticky:true,align(center,text(size:13pt,authors.map(a=>[
       #a.name#if units(a).len()>0{super(units(a).map(u=>mark(orgs.position(v=>v==u))).join(","))}

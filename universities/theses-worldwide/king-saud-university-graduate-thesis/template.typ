@@ -140,7 +140,7 @@
       get("acknowledgements")
       pagebreak(weak:true)
     }
-    let abs(k,now-ar)=if has(k) {
+    let abs(ks,now-ar)=if ks.any(has) {
       {
         set text(lang:if now-ar {"ar"} else {"en"},dir:if now-ar {rtl} else {ltr})
         set align(if now-ar {right} else {left})
@@ -153,7 +153,7 @@
           if au!="" {block(au)}
           if val("year_g")!="" or val("year_h")!="" {block(year())}
         })
-        get(k)
+        ks.filter(has).map(get).join(parbreak())
       }
       pagebreak(weak:true)
     }
@@ -177,8 +177,8 @@
       {set par(first-line-indent:0pt);outline(title:none,target:figure.where(kind:table,outlined:true))}
       pagebreak(weak:true)
     }
-    abs(if ar and not has("abstract"){"abstract-ar"}else{"abstract"},ar)
-    if ar {abs("abstract-en",false)}
+    abs(("abstract",if ar {"abstract-ar"} else {"abstract-en"}),ar)
+    if ar {abs(("abstract-en",),false)}
     counter(page).update(1)
     set page(numbering:"1",header:context align(right,counter(page).display()),footer:none)
     show heading.where(level:2):set text(size:12pt)
@@ -210,7 +210,7 @@
       render-bib(get("bibliography"),size:12pt,leading:0pt,entry-spacing:12pt,hanging-indent:18pt)
     }
     if not ar {
-      if has("abstract-ar") {pagebreak(weak:true);abs("abstract-ar",true)}
+      if has("abstract-ar") {pagebreak(weak:true);abs(("abstract-ar",),true)}
       else {pagebreak(weak:true)}
       cover(true,reverse:true)
     }

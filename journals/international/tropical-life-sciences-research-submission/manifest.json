@@ -1,0 +1,129 @@
+{
+  "id": "tropical-life-sciences-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "热带生命科学研究投稿",
+    "en": "Tropical Life Sciences Research Submission"
+  },
+  "description": {
+    "zh": "适用于《热带生命科学研究》的英文研究稿件。",
+    "en": "English research manuscripts for Tropical Life Sciences Research."
+  },
+  "lang": "en",
+  "category": "journal",
+  "class": "article",
+  "reference": {
+    "label": "Guidelines for Authors",
+    "url": "https://ejournal.usm.my/tlsr/libraryFiles/downloadPublic/11"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/tropical-life-sciences-research-submission/tlsr-author-date.csl",
+  "slotOrder": [
+    "correspondence",
+    "author-note",
+    "author-contributions",
+    "abstract",
+    "abstract-ms",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "cover-letter"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Use the complete manuscript for checking. Submit the main manuscript and separate tables and figures.",
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "tables-file",
+        "figures-file",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript for checking"
+        },
+        "tables-file": {
+          "zh": "表格",
+          "en": "Separate tables"
+        },
+        "figures-file": {
+          "zh": "图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短页眉",
+        "en": "Running head"
+      },
+      "description": "Short running title, within 50 characters.",
+      "default": "",
+      "setup": false
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Full institutional mailing address.",
+      "default": "",
+      "setup": false
+    },
+    "keywords_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语关键词",
+        "en": "Malay keywords"
+      },
+      "description": "Three to five Malay-language keywords, separated by commas.",
+      "default": "",
+      "setup": false
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现工作地址",
+        "en": "Present address"
+      },
+      "description": "Current address, if different from the affiliation.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

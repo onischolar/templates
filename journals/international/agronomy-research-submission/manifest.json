@@ -1,0 +1,63 @@
+{
+  "id": "agronomy-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/agronomy-research-submission/journal.csl",
+  "name": {
+    "zh": "《农学研究》（爱沙尼亚）投稿论文",
+    "en": "Agronomy Research — Submission"
+  },
+  "description": {
+    "zh": "适用于爱沙尼亚《农学研究》的研究与综述论文投稿。",
+    "en": "For research and review manuscripts submitted to Agronomy Research."
+  },
+  "reference": {
+    "label": "Agronomy Research — Full Paper Template 2026",
+    "url": "https://agronomy.emu.ee/submit-manuscript/"
+  },
+  "params": {
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "en": "Line numbering",
+        "zh": "行号"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "default": "yes",
+      "optionLabels": {
+        "yes": {
+          "en": "Continuous",
+          "zh": "连续"
+        },
+        "no": {
+          "en": "Off",
+          "zh": "关闭"
+        }
+      },
+      "setup": true,
+      "description": "Continuous numbering follows the 2026 full-paper template."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

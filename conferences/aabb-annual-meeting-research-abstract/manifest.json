@@ -1,0 +1,97 @@
+{
+  "id": "aabb-annual-meeting-research-abstract",
+  "name": {
+    "zh": "血液与生物治疗促进协会（AABB）年会研究摘要",
+    "en": "AABB Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 AABB 年会口头及海报研究、病例摘要的撰写与完整核对。",
+    "en": "Research and case abstract drafting and checking copy for the Association for the Advancement of Blood & Biotherapies (AABB) Annual Meeting."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "2026 AABB Annual Meeting Abstract Preparation and Submission Guidelines",
+    "url": "https://www.aabb.org/docs/default-source/default-document-library/annual-meeting/aabb-abstract-preparation-and-submission-guidelines.pdf"
+  },
+  "params": {
+    "category": {
+      "type": "string",
+      "label": {
+        "zh": "主要类别",
+        "en": "Primary category"
+      },
+      "description": "Primary category selected in the online portal."
+    },
+    "lmic": {
+      "type": "string",
+      "label": {
+        "zh": "中低收入经济体",
+        "en": "LMIC verification"
+      },
+      "description": "Indicate whether the research was conducted in a World Bank low- or middle-income country.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "One author designated to present the abstract."
+    }
+  },
+  "slotOrder": [
+    "background",
+    "study-design",
+    "results",
+    "conclusion",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "importance-summary",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "funding",
+    "acknowledgements",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "competing-interests",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

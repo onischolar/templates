@@ -1,0 +1,188 @@
+{
+  "id": "gestao-e-producao-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "name": {
+    "zh": "《管理与生产》（Gestão & Produção）投稿稿",
+    "en": "Gestão & Produção Submission"
+  },
+  "description": {
+    "zh": "适用于《管理与生产》（Gestão & Produção）的研究论文及综述投稿。",
+    "en": "For submissions to Gestão & Produção, including research and review articles."
+  },
+  "reference": {
+    "label": "Gestão & Produção — Instruções aos autores",
+    "url": "https://www.scielo.br/journal/gp/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/gestao-e-producao-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the main manuscript, submission document, or complete checking copy.",
+      "default": "main",
+      "options": [
+        "main",
+        "authorship",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "authorship": {
+          "zh": "作者信息",
+          "en": "Authorship"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        }
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Enter the title in Portuguese when the manuscript is in another language."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the title in English when the manuscript is in another language."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Exactly three keywords in Portuguese, separated by semicolons, for another manuscript language."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "Full name of the corresponding author."
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Corresponding email"
+      },
+      "description": "Email of the corresponding author."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": "Choose whether the research received funding; add details in Funding if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "funded",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "funded": {
+          "zh": "获资助",
+          "en": "Funded"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "Choose whether conflicts exist; provide the declaration in the manuscript setting.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "declared",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "declared": {
+          "zh": "有冲突",
+          "en": "Declared"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "No conflict"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "annexes",
+    "bibliography",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "correspondence",
+    "conflicts",
+    "anonymous-conflicts",
+    "data-availability",
+    "anonymous-data-availability",
+    "originality-declaration",
+    "author-responsibility",
+    "open-science",
+    "ai-use",
+    "ethics",
+    "anonymous-ethics"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "correspondence",
+      "conflicts",
+      "data-availability",
+      "originality-declaration",
+      "author-responsibility",
+      "ethics"
+    ],
+    "privateFields": [
+      "corresponding_author",
+      "corresponding_email"
+    ]
+  }
+}

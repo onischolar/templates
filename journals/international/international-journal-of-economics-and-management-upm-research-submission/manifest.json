@@ -1,0 +1,90 @@
+{
+  "id": "international-journal-of-economics-and-management-upm-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "国际经济与管理杂志投稿",
+    "en": "International Journal of Economics and Management Submission"
+  },
+  "description": {
+    "zh": "适用于《国际经济与管理杂志》的英文研究稿件。",
+    "en": "Research manuscripts for International Journal of Economics and Management."
+  },
+  "lang": "en",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/international-journal-of-economics-and-management-upm-research-submission/ijem-harvard.csl",
+  "reference": {
+    "label": "Submission Guidelines",
+    "url": "https://spejournal.upm.edu.my/ijem/submission-guideline.html"
+  },
+  "slotOrder": [
+    "correspondence",
+    "author-note",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the part to export; the anonymity switch is independent.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript for checking"
+        }
+      }
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": "",
+      "setup": false
+    },
+    "fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Corresponding author fax number.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

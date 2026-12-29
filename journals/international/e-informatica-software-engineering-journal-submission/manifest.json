@@ -1,0 +1,116 @@
+{
+  "id": "e-informatica-software-engineering-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/e-informatica-software-engineering-journal-submission/journal.csl",
+  "name": {
+    "en": "e-Informatica Software Engineering Journal — Submission",
+    "zh": "《电子信息与软件工程杂志》投稿论文"
+  },
+  "description": {
+    "en": "For research-article submissions to e-Informatica Software Engineering Journal.",
+    "zh": "适用于《电子信息与软件工程杂志》研究论文投稿。"
+  },
+  "reference": {
+    "label": "e-Informatica Software Engineering Journal — Author Guidelines and Manuscript Template",
+    "url": "https://www.e-informatyka.pl/einformatica/authors-guide/paper-requirements-and-recommendations/"
+  },
+  "params": {
+    "replication_package": {
+      "type": "string",
+      "label": {
+        "en": "Replication package",
+        "zh": "复现资料"
+      },
+      "default": "",
+      "description": "Persistent repository URL or DOI for data and code."
+    },
+    "tool_url": {
+      "type": "string",
+      "label": {
+        "en": "Tool development",
+        "zh": "开发工具"
+      },
+      "default": "",
+      "description": "URL of the research tool or software repository."
+    },
+    "coi_choice": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Supply statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      },
+      "default": "unspecified",
+      "description": "Select no competing interests only when applicable."
+    },
+    "funding_choice": {
+      "type": "string",
+      "label": {
+        "en": "Funding",
+        "zh": "经费情况"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Supply statement",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        }
+      },
+      "default": "unspecified",
+      "description": "Select no specific funding only when applicable."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-context",
+    "abstract-gap",
+    "abstract-objective",
+    "abstract-method",
+    "abstract-contributions",
+    "abstract-limitations",
+    "abstract-implications",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "ai-declaration",
+    "anonymous-conflict-of-interest",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-contributions",
+      "conflict-of-interest"
+    ]
+  }
+}

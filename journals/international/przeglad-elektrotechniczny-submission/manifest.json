@@ -1,0 +1,62 @@
+{
+  "id": "przeglad-elektrotechniczny-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pl",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/przeglad-elektrotechniczny-submission/journal.csl",
+  "name": {
+    "zh": "《电气工程评论》投稿论文",
+    "en": "Przegląd Elektrotechniczny — Submission"
+  },
+  "description": {
+    "zh": "适用于《电气工程评论》研究及综述论文投稿。",
+    "en": "For research and review articles submitted to Przegląd Elektrotechniczny."
+  },
+  "reference": {
+    "label": "Przegląd Elektrotechniczny — Information for Authors",
+    "url": "https://pe.org.pl/en/information-for-authors/"
+  },
+  "params": {
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "en": "Translated title",
+        "zh": "译题"
+      },
+      "description": "English title for Polish manuscripts, or Polish title for English manuscripts.",
+      "default": ""
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "en": "Translated keywords",
+        "zh": "译文关键词"
+      },
+      "description": "Keywords in the second language separated by commas.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pl",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "bibliography",
+    "appendix",
+    "author-biographies"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "author-biographies"
+    ]
+  }
+}

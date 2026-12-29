@@ -161,6 +161,10 @@
         let paired=user-heads.len()==translatable.len() and user-heads.enumerate().all(((i,h))=>h.at("depth",default:1)==translatable.at(i).level)
         set text(font:if english{zh-serif}else{latin-serif},size:12pt)
         set par(first-line-indent:0pt,justify:false,leading:8pt,spacing:8pt)
+        if has("toc-other") and not paired{
+          block(width:100%,above:3pt,below:6pt,text(size:10.5pt,font:if meta.lang.starts-with("zh"){zh-serif}else{latin-serif},
+            if meta.lang.starts-with("zh"){[译目录标题须与相应正文标题的数量及层级一致；未匹配项暂显示正文标题。]}else{[Translated contents headings must match the number and levels of the source headings. Unmatched titles are shown in their original language.]}))
+        }
         for h in all-heads{
           let n=counter(heading).at(h.location())
           let fixed-item=fixed-for(h)

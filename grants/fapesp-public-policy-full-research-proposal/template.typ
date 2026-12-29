@@ -40,7 +40,7 @@
     show footnote.entry: set par(first-line-indent: 0pt)
     c
   }
-  let sec(h, k, level: 1) = if has(k) { heading(level: level, h); if k == "graphic-abstract" { s(k) } else { prose(s(k)) } }
+  let sec(h, k, level: 1) = if has(k) { heading(level: level, h); if k == "graphic-abstract" { set figure(numbering:none);s(k) } else { prose(s(k)) } }
   heading[1. Títulos]
   heading(level: 2)[1.1. Descritivo]
   title

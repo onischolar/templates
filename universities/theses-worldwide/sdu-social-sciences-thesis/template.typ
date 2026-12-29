@@ -290,7 +290,11 @@
   if named and (has("cv") or has("vita")){
     fresh()
     title([ÖZGEÇMİŞ])
-    if has("cv"){s("cv")}else{s("vita")}
+    if has("cv"){s("cv")}
+    if has("vita") and s("vita")!=s("cv"){
+      if has("cv"){parbreak()}
+      s("vita")
+    }
     if private("publication_count")!=""{parbreak();strong[Bilimsel Yayınlar ve Çalışmalar];parbreak();private("publication_count")}
   }
 }

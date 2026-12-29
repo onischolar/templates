@@ -1,0 +1,124 @@
+{
+  "id": "asha-convention-research-abstract",
+  "name": {
+    "zh": "美国言语语言听力协会（ASHA）年会研究摘要",
+    "en": "ASHA Annual Convention Research Presentation Abstract"
+  },
+  "description": {
+    "zh": "适用于 ASHA 研究类报告与海报的摘要、会议系统简介及学术内容核对稿。",
+    "en": "Research presentation and poster abstract drafting copy for the American Speech-Language-Hearing Association (ASHA) Annual Convention."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ASHA Convention Call for Papers Submission Guidelines",
+    "url": "https://convention.asha.org/presenters/submission-guidelines/"
+  },
+  "params": {
+    "topic": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Topic area"
+      },
+      "description": "Topic area selected in the submission portal."
+    },
+    "instructional_level": {
+      "type": "string",
+      "label": {
+        "zh": "教学层级",
+        "en": "Instructional level"
+      },
+      "description": "Level of knowledge expected of participants.",
+      "default": "intermediate",
+      "options": [
+        "introductory",
+        "intermediate",
+        "advanced"
+      ],
+      "optionLabels": {
+        "introductory": {
+          "zh": "入门",
+          "en": "Introductory"
+        },
+        "intermediate": {
+          "zh": "进阶",
+          "en": "Intermediate"
+        },
+        "advanced": {
+          "zh": "高级",
+          "en": "Advanced"
+        }
+      }
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation type"
+      },
+      "description": "Session format preference.",
+      "default": "poster",
+      "options": [
+        "seminar",
+        "technical",
+        "poster",
+        "virtual-technical",
+        "virtual-poster"
+      ],
+      "optionLabels": {
+        "seminar": {
+          "zh": "口头研讨",
+          "en": "Oral seminar"
+        },
+        "technical": {
+          "zh": "技术研究报告",
+          "en": "Technical research session"
+        },
+        "poster": {
+          "zh": "海报",
+          "en": "Poster"
+        },
+        "virtual-technical": {
+          "zh": "线上技术报告",
+          "en": "Virtual technical research session"
+        },
+        "virtual-poster": {
+          "zh": "线上海报",
+          "en": "Virtual poster"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "program-description",
+    "abstract",
+    "body",
+    "learning-outcome-1",
+    "learning-outcome-2",
+    "learning-outcome-3",
+    "agenda",
+    "content-disclosure",
+    "scheduling-accommodations",
+    "figures",
+    "tables",
+    "bibliography",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "scheduling-accommodations",
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  }
+}

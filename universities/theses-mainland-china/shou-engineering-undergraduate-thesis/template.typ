@@ -120,7 +120,7 @@
       show heading.where(numbering:none):it=>block(height:0pt,width:100%,above:0pt,below:0pt)
       heading(cap,numbering:none)
       v(16pt)
-      align(center,text(font:sans,size:16pt,weight:"bold",if title=="" {meta.title} else {title}))
+      align(center,par(justify: false, first-line-indent: 0pt, text(font:sans,size:16pt,weight:"bold",if title=="" {meta.title} else {title})))
       v(18pt)
       {
         set text(font:if is-en {latin-serif+zh-serif} else {ser},size:9pt)

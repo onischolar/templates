@@ -187,7 +187,7 @@
       if has(s(k)) { s(k); parbreak() }
     }
   } else if mode == "graphical" {
-    if has(s("graphical-abstract")) { s("graphical-abstract") }
+    if has(s("graphical-abstract")) { set figure(numbering:none);s("graphical-abstract") }
   } else if mode == "cover" {
     field([Cover letter], s("cover-letter"))
   } else if mode == "title-page" {
@@ -196,7 +196,7 @@
     title-page()
     abstract-block()
     if has(s("graphical-abstract")) {
-      if complete { field([Graphical abstract],s("graphical-abstract")) }
+      if complete { set figure(numbering:none);field([Graphical abstract],s("graphical-abstract")) }
       else { block(above:6pt)[Select Export mode → Graphical abstract to export the separate artwork.] }
     }
     if main {capture-art(print-body())} else {print-body()}

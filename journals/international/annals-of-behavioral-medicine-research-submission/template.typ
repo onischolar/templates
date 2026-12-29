@@ -170,7 +170,7 @@
     field([Ethical approval],s("ethics"))
   }
   else if mode=="lay-summary"{field([Lay summary],s("lay-summary"))}
-  else if mode=="graphical"{s("graphical-abstract")}
+  else if mode=="graphical"{{show figure.where(kind:image):set figure(numbering:none);s("graphical-abstract")}}
   else if mode=="cover"{if has(meta.title){strong(meta.title)};field([Cover letter],s("cover-letter"));pair([Clinical Trials Registration],meta.at("trial_registration",default:""));pair([Preregistration],meta.at("preregistration",default:""))}
   else if mode=="supplement"{if has(meta.title){strong(meta.title)};supplement()}
   else if mode in ("figures","tables"){
@@ -198,7 +198,7 @@
       }
     }
     if has(s("lay-summary")){if mode=="complete"{field([Lay Summary],s("lay-summary"))}else{[Lay summary is a revision file. Select Export mode → Lay summary.]}}
-    if has(s("graphical-abstract")){if mode=="complete"{field([Graphical abstract],s("graphical-abstract"))}else{[Graphical abstract is submitted separately. Select Export mode → Graphical abstract.]}}
+    if has(s("graphical-abstract")){if mode=="complete"{{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}else{[Graphical abstract is submitted separately. Select Export mode → Graphical abstract.]}}
     if mode=="complete" and named {field([Adherence to ethical standards],s("coi-ethical-adherence"));field([Cover letter],s("cover-letter"))}
   }
 }

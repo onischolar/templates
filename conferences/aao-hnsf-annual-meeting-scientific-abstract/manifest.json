@@ -1,0 +1,150 @@
+{
+  "id": "aao-hnsf-annual-meeting-scientific-abstract",
+  "name": {
+    "zh": "美国耳鼻咽喉头颈外科学会（AAO-HNSF）年会研究摘要",
+    "en": "AAO-HNSF Annual Meeting Scientific Oral and Poster Abstract"
+  },
+  "description": {
+    "zh": "适用于 AAO-HNSF 年会科学口头报告、科学海报研究摘要的撰写与完整核对。",
+    "en": "Scientific oral and poster research abstract drafting and checking copy for the AAO-HNSF Annual Meeting & OTO EXPO."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "AAO-HNSF 2027 Call for Science — Submission Guidelines",
+    "url": "https://www.entnet.org/events/annual-meeting/call-for-science/call-for-science-submission-guidelines/"
+  },
+  "params": {
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Track"
+      },
+      "description": "Track selected in the submission form."
+    },
+    "gap": {
+      "type": "string",
+      "label": {
+        "zh": "研究缺口",
+        "en": "Promoted gap"
+      },
+      "description": "Promoted gap selected in the submission form."
+    },
+    "study_type": {
+      "type": "string",
+      "label": {
+        "zh": "研究类型",
+        "en": "Study type"
+      },
+      "description": "Choose the description that matches the research.",
+      "default": "clinical",
+      "options": [
+        "basic",
+        "clinical",
+        "database",
+        "case",
+        "review",
+        "other"
+      ],
+      "optionLabels": {
+        "basic": {
+          "zh": "基础研究",
+          "en": "Basic/Lab Science"
+        },
+        "clinical": {
+          "zh": "临床转化",
+          "en": "Clinical/Translational Science"
+        },
+        "database": {
+          "zh": "数据库研究",
+          "en": "Database Study"
+        },
+        "case": {
+          "zh": "病例研究",
+          "en": "Small Case Series/Case Report"
+        },
+        "review": {
+          "zh": "系统综述",
+          "en": "Systematic Review/Meta-analysis"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation preference"
+      },
+      "description": "Scientific oral or poster submission.",
+      "default": "poster",
+      "options": [
+        "oral",
+        "poster"
+      ],
+      "optionLabels": {
+        "oral": {
+          "zh": "口头",
+          "en": "Scientific Oral"
+        },
+        "poster": {
+          "zh": "海报",
+          "en": "Scientific Poster"
+        }
+      }
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Author designated to present."
+    },
+    "senior": {
+      "type": "string",
+      "label": {
+        "zh": "资深作者",
+        "en": "Senior author"
+      },
+      "description": "Author designated as senior author."
+    }
+  },
+  "slotOrder": [
+    "introduction",
+    "methods",
+    "results",
+    "conclusions",
+    "abstract",
+    "body",
+    "hypothesis",
+    "database-details",
+    "database-institution",
+    "comprehensive-track",
+    "submission-comments",
+    "figures",
+    "tables",
+    "bibliography",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "database-institution",
+      "competing-interests",
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

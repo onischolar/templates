@@ -1,0 +1,99 @@
+{
+  "id": "escrs-congress-research-abstract",
+  "name": {
+    "zh": "欧洲白内障与屈光外科学会（ESCRS）大会研究摘要",
+    "en": "ESCRS Congress Research and Case Report Abstract"
+  },
+  "description": {
+    "zh": "适用于 ESCRS 大会在线自由论文、海报及病例报告摘要的撰写与核对。",
+    "en": "Complete drafting copy for ESCRS congress free paper, poster and case report abstracts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ESCRS 2027 Abstract Submission Guidelines",
+    "url": "https://congress.escrs.org/abstracts/"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "主题",
+        "en": "Topic"
+      },
+      "description": "Scientific topic selected in the online form."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation type"
+      },
+      "description": "Preferred presentation type."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Name of the designated presenting author."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类型",
+        "en": "Abstract type"
+      },
+      "description": "Choose the research or case-report structure.",
+      "default": "research",
+      "options": [
+        "research",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "自由论文或海报",
+          "en": "Free paper or poster"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "setting",
+    "methods",
+    "case-report",
+    "results",
+    "conclusion",
+    "competing-interests",
+    "competing-interests-blind",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

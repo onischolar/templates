@@ -15,7 +15,7 @@
     c.text.split(" ").enumerate().map(((i,w))=>if w==""{w}else if i>0 and lower(w) in ("ve","veya","ile","ya","da","de","için","gibi"){lower(w)}else{up(w.clusters().first())+w.clusters().slice(1).join()}).join(" ")
   }else if c.has("children"){c.children.map(titlecase).join()}else{c}
   let next()=pagebreak(weak:true)
-  let cl(c,bold:false)=block(width:100%,above:0pt,below:0pt,align(center,text(weight:if bold{"bold"}else{"regular"},c)))
+  let cl(c,bold:false)=block(width:100%,above:0pt,below:0pt,align(center,par(justify: false, first-line-indent: 0pt, text(weight:if bold{"bold"}else{"regular"},c))))
   let lead=8.7pt
   set document(title:meta.title,author:if named{meta.authors.map(a=>a.name)}else{()})
   set text(font:latin-serif,size:12pt,lang:"tr",region:"TR",fill:black,top-edge:1em,bottom-edge:0pt)

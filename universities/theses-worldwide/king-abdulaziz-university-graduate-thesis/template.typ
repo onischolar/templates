@@ -4,6 +4,7 @@
   let p(k,d:"")=meta.at(k,default:d)
   let slot(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ])
+  let combined(a,b)=if has(a) and has(b) and a!=b{a+parbreak()+b}else if has(a){a}else{b}
   let ar=str(p("lang",d:"ar-SA")).starts-with("ar")
   let lng=if ar{"ar"}else{"en"}
   let tr(e,a)=if ar{a}else{e}
@@ -107,16 +108,16 @@
     front(tr([Copyright],[حقوق النشر]),if has(slot("copyright")){slot("copyright")}else{tr([The university reserves all rights. Reproduction, transmission or translation requires prior written permission from the author or the relevant academic department. The thesis must be cited when used. Include this notice with additional copies.],[جميع الحقوق محفوظة للجامعة. لا يجوز نسخ الرسالة أو نقلها أو ترجمتها دون إذن كتابي مسبق من المؤلف أو القسم العلمي، مع توثيق الاقتباس منها. ترفق هذه الصفحة بالنسخ الإضافية.])},offset:25mm,gap:62mm)
     if named and has(slot("dedication")){front(tr([Dedication],[الإهداء]),slot("dedication"),gap:15mm)}
     if named and has(slot("acknowledgements")){front(tr([Acknowledgement],[شكر وتقدير]),slot("acknowledgements"),gap:15mm)}
-    let arabic-abstract=if ar and has(slot("abstract")){slot("abstract")}else{slot("abstract_ar")}
+    let arabic-abstract=if ar{combined(slot("abstract"),slot("abstract_ar"))}else{slot("abstract_ar")}
     if has(arabic-abstract) or has(if ar{p("keywords")}else{p("keywords_ar")}) {
       set text(font:af,lang:"ar",dir:rtl,size:16pt,top-edge:16pt)
       set par(first-line-indent:(amount:1cm,all:true),justify:true,leading:3pt,spacing:3pt)
       front([المستخلص],{arabic-abstract;let kw=if ar{p("keywords")}else{p("keywords_ar")};if has(kw){v(1fr);[الكلمات المفتاحية: #kw]}},gap:15mm)
     }
-    if has(if ar{slot("abstract_en")}else{slot("abstract")}) or has(if ar{p("keywords_en")}else{p("keywords")}) {
+    if has(if ar{slot("abstract_en")}else{combined(slot("abstract"),slot("abstract_en"))}) or has(if ar{p("keywords_en")}else{p("keywords")}) {
       set text(font:latin-serif,lang:"en",dir:ltr,size:12pt,top-edge:12pt)
       set par(first-line-indent:(amount:1cm,all:true),justify:true,leading:2pt,spacing:2pt)
-      front([Abstract],{if ar{slot("abstract_en")}else{slot("abstract")};let kw=if ar{p("keywords_en")}else{p("keywords")};if has(kw){v(1fr);[Key words: #kw]}},gap:15mm)
+      front([Abstract],{if ar{slot("abstract_en")}else{combined(slot("abstract"),slot("abstract_en"))};let kw=if ar{p("keywords_en")}else{p("keywords")};if has(kw){v(1fr);[Key words: #kw]}},gap:15mm)
     }
     if not ar{front([TABLE OF CONTENTS],outline(title:none,depth:4,target:heading.where(outlined:true)))}
     context{

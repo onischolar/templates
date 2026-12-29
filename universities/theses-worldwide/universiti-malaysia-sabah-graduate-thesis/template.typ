@@ -85,7 +85,7 @@
     front(t([PENGESAHAN], [CERTIFICATION]))
     set par(first-line-indent: 0pt, leading: single, spacing: 7pt)
     let fields = ((t([NAMA], [NAME]), author), (t([NO. MATRIK], [STUDENT ID]), p("student_id")), (t([TAJUK], [TITLE]), meta.title), (t([IJAZAH], [DEGREE]), programme), (t([BIDANG], [FIELD]), g("field")), (t([TARIKH VIVA], [VIVA DATE]), g("defense_date")))
-    grid(columns: (34mm, 4mm, 1fr), align: left+top, row-gutter: 8pt, ..fields.filter(pair => has(pair.last())).map(pair => (strong(pair.first()), [:], pair.last())).flatten())
+    grid(columns: (34mm, 4mm, 1fr), align: left+top, row-gutter: 8pt, ..fields.filter(pair => has(pair.last())).map(pair => (strong(pair.first()), [:], par(justify: false, first-line-indent: 0pt, pair.last()))).flatten())
     if has(s("approval")) { parbreak(); s("approval") }
     if has(p("advisor")) { v(18mm); align(right, [#line(length: 45mm) \ #p("advisor")]) }
     next()

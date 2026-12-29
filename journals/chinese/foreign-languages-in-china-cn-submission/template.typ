@@ -197,7 +197,7 @@
     {
       set text(font:latin-serif,size:9pt)
       set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:true)
-      if p(get("title_en")){block(sticky:true,above:8pt,below:5pt,align(center,text(font:latin-sans,size:9.5pt,weight:"bold",get("title_en"))))}
+      if p(get("title_en")){block(sticky:true,above:8pt,below:5pt,align(center,par(justify: false, first-line-indent: 0pt, text(font:latin-sans,size:9.5pt,weight:"bold",get("title_en")))))}
       if p(slot("abstract-en")){[#strong[Abstract:] #slot("abstract-en")];parbreak()}
       if meta.keywords_en_list.len()>0{[#strong[Keywords:] #meta.keywords_en_list.join("; ")]}
     }

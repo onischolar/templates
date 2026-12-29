@@ -1,0 +1,299 @@
+{
+  "id": "hacettepe-university-natural-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "哈杰泰佩大学自然科学硕博学位论文",
+    "en": "Hacettepe University Institute of Science Thesis"
+  },
+  "description": {
+    "zh": "适用于哈杰泰佩大学自然科学研究所的硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses at Hacettepe University’s Graduate School of Science and Engineering. A community template by OniScholar."
+  },
+  "lang": "tr-TR",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/universities/theses-worldwide/hacettepe-university-natural-sciences-thesis/references.csl",
+  "reference": {
+    "label": "Fen Bilimleri Enstitüsü Tez Yazım Kılavuzu (2018)",
+    "url": "https://fs.hacettepe.edu.tr/fenbilimleri/dosyalar/tez_yazim/TezYazimKilavuzu2018_.pdf"
+  },
+  "slotOrder": [
+    "approval",
+    "dedication",
+    "ethics",
+    "copyright",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "ethics-decision",
+    "publications",
+    "originality",
+    "cv",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Tez türü / Degree type.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Yazı tipi / Body font.",
+      "default": "times",
+      "setup": true,
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Tam tez veya ayrı belge / Full thesis or separate document.",
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "print",
+        "abstract-tr",
+        "abstract-en"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整论文",
+          "en": "Complete thesis"
+        },
+        "print": {
+          "zh": "印刷稿",
+          "en": "Print copy"
+        },
+        "abstract-tr": {
+          "zh": "土语摘要",
+          "en": "Turkish abstract"
+        },
+        "abstract-en": {
+          "zh": "英文摘要",
+          "en": "English abstract"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Anabilim dalı / Department.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Unvan ve ad soyad / Academic title and name.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合指导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "Unvan ve ad soyad / Academic title and name.",
+      "default": "",
+      "setup": false
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee"
+      },
+      "description": "Üyeleri noktalı virgülle ayırın / Separate members with semicolons.",
+      "default": "",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Director"
+      },
+      "description": "Enstitü müdürünün adı / Institute director.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Ör. 2026 / For example, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "摘要日期",
+        "en": "Abstract date"
+      },
+      "description": "Ör. Ocak 2026 / For example, January 2026.",
+      "default": "",
+      "setup": false
+    },
+    "month_year_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文摘要日期",
+        "en": "English abstract date"
+      },
+      "description": "For example, January 2026.",
+      "default": "",
+      "setup": false
+    },
+    "title_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语题名",
+        "en": "Turkish title"
+      },
+      "description": "Tezin Türkçe başlığı.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title of the thesis.",
+      "default": "",
+      "setup": true
+    },
+    "keywords_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语关键词",
+        "en": "Turkish keywords"
+      },
+      "description": "Virgülle ayırın / Separate with commas.",
+      "default": "",
+      "setup": false
+    },
+    "pages": {
+      "type": "string",
+      "label": {
+        "zh": "论文页数",
+        "en": "Thesis page count"
+      },
+      "description": "Ör. 107 / For example, 107.",
+      "default": "",
+      "setup": false
+    },
+    "signing_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Tarih / Date.",
+      "default": "",
+      "setup": false
+    },
+    "access": {
+      "type": "string",
+      "label": {
+        "zh": "开放许可",
+        "en": "Access restriction"
+      },
+      "description": "Enstitü kararı / Authorized access restriction.",
+      "default": "none",
+      "setup": false,
+      "options": [
+        "none",
+        "two-years",
+        "months",
+        "confidential"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "No restriction"
+        },
+        "two-years": {
+          "zh": "两年",
+          "en": "Two years"
+        },
+        "months": {
+          "zh": "指定月数",
+          "en": "Specified months"
+        },
+        "confidential": {
+          "zh": "保密",
+          "en": "Confidential"
+        }
+      }
+    },
+    "embargo_months": {
+      "type": "string",
+      "label": {
+        "zh": "延迟公开月数",
+        "en": "Embargo months"
+      },
+      "description": "Yetkili kararın süresi / Authorized duration.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

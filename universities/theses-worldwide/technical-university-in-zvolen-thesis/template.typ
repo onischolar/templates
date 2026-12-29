@@ -143,19 +143,19 @@
       v(35pt)
     }
   }
-  let abst(k,english:false,words:"")=if has(s(k)){
+  let abst(body,english:false,words:"")=if has(body){
     section(if english{[Abstract]}else{[Abstrakt]},{
       set text(lang:if english{"en"}else{"sk"},region:if english{"GB"}else{"SK"})
-      s(k)
+      body
       if has(words){parbreak();[#strong(if english{[Key words:]}else{[Kľúčové slová:]}) #words]}
     },listed:false)
   }
   if en{
-    abst("abstract-sk",words:get("keywords_sk"))
-    abst("abstract",english:true,words:meta.keywords_list.join(", "))
+    abst(s("abstract-sk"),words:get("keywords_sk"))
+    abst((s("abstract"),s("abstract-en")).filter(has).join([ ]),english:true,words:meta.keywords_list.join(", "))
   }else{
-    abst(if has(s("abstract")){"abstract"}else{"abstract-sk"},words:meta.keywords_list.join(", "))
-    abst("abstract-en",english:true,words:meta.keywords_en_list.join(", "))
+    abst((s("abstract"),s("abstract-sk")).filter(has).join([ ]),words:meta.keywords_list.join(", "))
+    abst(s("abstract-en"),english:true,words:meta.keywords_en_list.join(", "))
   }
   pagebreak(weak:true)
   heading(numbering:none,outlined:false,tr([Obsah],[Contents]))

@@ -1,0 +1,116 @@
+{
+  "id": "teorija-in-praksa-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "sl",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/teorija-in-praksa-submission/journal.csl",
+  "name": {
+    "zh": "《理论与实践》（斯洛文尼亚）投稿论文",
+    "en": "Teorija in praksa — Submission"
+  },
+  "description": {
+    "zh": "适用于《理论与实践》（斯洛文尼亚）研究论文投稿。",
+    "en": "For research articles submitted to Teorija in praksa."
+  },
+  "reference": {
+    "label": "Teorija in praksa — Guidelines for Authors",
+    "url": "https://www.fdv.uni-lj.si/en/journals/science-journals/teorija-in-praksa"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "en": "Export part",
+        "zh": "导出部分"
+      },
+      "description": "Choose the required submission file. Anonymity is controlled separately.",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title",
+        "attachments",
+        "complete"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title": {
+          "en": "Separate title page",
+          "zh": "独立标题页"
+        },
+        "attachments": {
+          "en": "Figures and tables",
+          "zh": "图表附件"
+        },
+        "complete": {
+          "en": "Complete working manuscript",
+          "zh": "完整核对稿"
+        }
+      }
+    },
+    "translated_keywords": {
+      "type": "string",
+      "label": {
+        "en": "Translated keywords",
+        "zh": "译文关键词"
+      },
+      "description": "Keywords in the second language, separated by commas.",
+      "default": ""
+    },
+    "author_title": {
+      "type": "string",
+      "label": {
+        "en": "Academic title",
+        "zh": "学术职称"
+      },
+      "description": "Academic title of the corresponding author.",
+      "default": ""
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "en": "Postal address",
+        "zh": "通信地址"
+      },
+      "description": "Full institutional or postal address.",
+      "default": ""
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "description": "Corresponding author telephone number.",
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-sl",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "data-availability",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures",
+    "submission-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "submission-declaration"
+    ]
+  }
+}

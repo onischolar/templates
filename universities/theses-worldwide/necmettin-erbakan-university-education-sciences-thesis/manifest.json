@@ -1,0 +1,256 @@
+{
+  "id": "necmettin-erbakan-university-education-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "内杰梅廷·埃尔巴坎大学教育科学硕博学位论文",
+    "en": "Necmettin Erbakan University Graduate School of Educational Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于内杰梅廷·埃尔巴坎大学教育科学研究所硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses at Necmettin Erbakan University Graduate School of Educational Sciences. A community template by OniScholar."
+  },
+  "lang": "tr-TR",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Eğitim Bilimleri Enstitüsü Tez Hazırlama Kılavuzu (Aralık 2021, 2025 şablonu)",
+    "url": "https://www.erbakan.edu.tr/storage/departments/files/213359/2025/formlar/Tez%2C%20Tez%20%C3%96nerisi%2C%20Seminer%20ve%20D%C3%B6nem%20Projesi%20Haz%C4%B1rlama%20K%C4%B1lavuzu.pdf"
+  },
+  "slotOrder": [
+    "preface",
+    "acknowledgements",
+    "originality",
+    "ethics",
+    "symbols",
+    "abbreviations",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "body",
+    "extended-summary",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Tez türü / Degree.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Anabilim dalı / Department.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialization"
+      },
+      "description": "Bilim dalı / Specialization.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Unvan ve ad soyad / Title and name.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合指导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "Unvan ve ad soyad / Title and name.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Ör. 2026 / For example, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "title_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语题名",
+        "en": "Turkish title"
+      },
+      "description": "Tezin Türkçe başlığı.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English thesis title.",
+      "default": "",
+      "setup": true
+    },
+    "keywords_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语关键词",
+        "en": "Turkish keywords"
+      },
+      "description": "Virgülle ayırın / Separate with commas.",
+      "default": "",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系所",
+        "en": "Department in English"
+      },
+      "description": "Department name in English.",
+      "default": "",
+      "setup": false
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "Specialization in English"
+      },
+      "description": "Specialization name in English.",
+      "default": "",
+      "setup": false
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Ör. 0000-0002-1825-0097.",
+      "default": "",
+      "setup": false
+    },
+    "advisor_orcid": {
+      "type": "string",
+      "label": {
+        "zh": "导师 ORCID",
+        "en": "Supervisor ORCID"
+      },
+      "description": "Ör. 0000-0002-1825-0097.",
+      "default": "",
+      "setup": false
+    },
+    "coadvisor_orcid": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师 ORCID",
+        "en": "Co-supervisor ORCID"
+      },
+      "description": "Ör. 0000-0002-1825-0097.",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Destekleyen kurum ve proje numarası / Sponsor and project number.",
+      "default": "",
+      "setup": false
+    },
+    "similarity": {
+      "type": "string",
+      "label": {
+        "zh": "查重率",
+        "en": "Similarity percentage"
+      },
+      "description": "Ör. 12 / For example, 12.",
+      "default": "",
+      "setup": false
+    },
+    "similarity_date": {
+      "type": "string",
+      "label": {
+        "zh": "查重日期",
+        "en": "Similarity report date"
+      },
+      "description": "Turnitin raporu tarihi / Date of Turnitin report.",
+      "default": "",
+      "setup": false
+    },
+    "pages": {
+      "type": "string",
+      "label": {
+        "zh": "查重页数",
+        "en": "Pages analyzed"
+      },
+      "description": "Raporun içerdiği sayfa sayısı / Pages analyzed.",
+      "default": "",
+      "setup": false
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Tez veya genişletilmiş özet / Thesis or extended summary.",
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "extended-summary"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整论文",
+          "en": "Complete thesis"
+        },
+        "extended-summary": {
+          "zh": "扩展土语摘要",
+          "en": "Extended Turkish summary"
+        }
+      }
+    }
+  }
+}

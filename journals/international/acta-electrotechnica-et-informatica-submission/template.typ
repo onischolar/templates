@@ -13,10 +13,11 @@
     w.slice(0,calc.min(w.len(),8)).join(" ")+(if w.len()>8{" …"}else{""})
   }
   set document(title:meta.title,author:au.map(a=>a.name))
-  set page(paper:"a4",margin:(inside:20mm,outside:15mm,top:25mm,bottom:22mm),columns:2,
-    header-ascent:30pt,footer-descent:36pt,
+  set page(paper:"a4",margin:(inside:20mm,outside:15mm,top:25mm,bottom:18mm),columns:2,
+    header-ascent:22.3pt,footer-descent:22pt,
     header:context{
       set text(font:sans,size:9pt)
+      set par(first-line-indent:0pt,justify:false)
       let pn=counter(page).get().first()
       if calc.rem(pn,2)==1{[Acta Electrotechnica et Informatica #h(1fr) #pn]}else{[#pn #h(1fr) #short]}
       line(length:100%,stroke:.5pt)
@@ -68,6 +69,7 @@
   }
   place(top,scope:"parent",float:true,{
     set par(justify:false,first-line-indent:0pt,leading:2pt,spacing:2pt)
+    v(3.3pt)
     block(width:100%,below:17pt,align(center,text(size:12pt,weight:"bold",upper(meta.title))))
     if au.len()>0{
       let aff=au.map(a=>a.at("affiliation",default:"")).filter(x=>has(x)).dedup()
@@ -92,6 +94,13 @@
       block(width:100%,above:8pt,below:12pt,text(size:10pt,style:"italic",[*Keywords:* #meta.keywords_list.join(", ")]))
     }
   })
+  // The current guide forbids ordinary hyphenation. Only a solid token
+  // wider than a complete column gains invisible wrap opportunities.
+  show regex("[A-Za-z0-9]{30,}"): token => context {
+    if measure(token).width > 85.5mm {
+      token.text.clusters().chunks(10).map(c=>c.join()).join(sym.zws)
+    } else {token}
+  }
   if has(s("introduction")){heading([Introduction]);s("introduction")}
   s("body")
   if has(s("conclusion")){heading([Conclusions]);s("conclusion")}

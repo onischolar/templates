@@ -1,0 +1,122 @@
+{
+  "id": "revista-de-educacion-unmdp-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-AR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Revista de Educación (Universidad Nacional de Mar del Plata)",
+    "zh": "《教育杂志》（马德普拉塔国立大学）投稿"
+  },
+  "description": {
+    "en": "Research papers for Revista de Educación (Universidad Nacional de Mar del Plata), with trilingual title and abstracts, endnotes, and a separate author-information file.",
+    "zh": "适用于《教育杂志》（马德普拉塔国立大学）研究论文投稿，支持三语题名与摘要、尾注和独立作者资料。"
+  },
+  "reference": {
+    "label": "Directrices para autores/as – Revista de Educación",
+    "url": "https://revistasfh.mdp.edu.ar/index.php/r_educ/about/submissions"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for a manuscript in another language.",
+        "zh": "外语稿的西语题名。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by semicolons.",
+        "zh": "西语关键词，用分号分隔。"
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese title",
+        "zh": "葡语题名"
+      },
+      "description": {
+        "en": "Portuguese title for a manuscript in another language.",
+        "zh": "外语稿的葡语题名。"
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "en": "Portuguese keywords",
+        "zh": "葡语关键词"
+      },
+      "description": {
+        "en": "Portuguese keywords separated by semicolons.",
+        "zh": "葡语关键词，用分号分隔。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出范围"
+      },
+      "options": [
+        "main",
+        "author-info"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Article manuscript",
+          "zh": "论文主稿"
+        },
+        "author-info": {
+          "en": "Author information",
+          "zh": "作者资料"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "author_country": {
+      "type": "string",
+      "label": {
+        "en": "Countries",
+        "zh": "作者所在国家"
+      },
+      "description": {
+        "en": "Countries of affiliations in author order, separated by semicolons.",
+        "zh": "按作者顺序填写所在国家，以分号分隔。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "abstract-pt",
+    "introduction",
+    "body",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "notes",
+    "appendix",
+    "figures",
+    "tables",
+    "author-bio",
+    "project-info",
+    "supplemental-references"
+  ]
+}

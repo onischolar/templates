@@ -1,0 +1,82 @@
+{
+  "id": "european-journal-of-tourism-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/european-journal-of-tourism-research-submission/journal.csl",
+  "name": {
+    "zh": "《欧洲旅游研究杂志》投稿论文",
+    "en": "European Journal of Tourism Research — Submission"
+  },
+  "description": {
+    "zh": "适用于《欧洲旅游研究杂志》研究、综述、案例与研究简讯投稿。",
+    "en": "For research, review, case-study and research-note submissions to the European Journal of Tourism Research."
+  },
+  "reference": {
+    "label": "European Journal of Tourism Research — Author Guidelines",
+    "url": "https://ejtr.vumk.eu/index.php/about/about/submissions"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "en": "Export part",
+        "zh": "导出部分"
+      },
+      "options": [
+        "manuscript",
+        "title-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      },
+      "default": "manuscript",
+      "description": "Main manuscript or separate title page.",
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Postal address",
+        "zh": "通信地址"
+      },
+      "default": "",
+      "description": "Full postal address of the corresponding author."
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "en": "Telephone",
+        "zh": "电话"
+      },
+      "default": "",
+      "description": "Telephone of the corresponding author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "notes",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

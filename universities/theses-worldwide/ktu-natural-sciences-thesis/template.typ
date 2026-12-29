@@ -273,6 +273,10 @@
     set heading(numbering:none)
     show heading.where(level:1):h=>block(width:100%,above:0pt,below:18pt,sticky:true,align(left,strong(h.body)))
     heading(level:1)[ÖZGEÇMİŞ]
-    if has("cv"){s("cv")}else{s("vita")}
+    if has("cv"){s("cv")}
+    if has("vita") and s("vita")!=s("cv"){
+      if has("cv"){parbreak()}
+      s("vita")
+    }
   }
 }

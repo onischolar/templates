@@ -344,6 +344,10 @@
     align(right,strong(student))
     set par(first-line-indent:0pt,leading:front-lead)
     if private("orcid")!=""{[*ORCID:* #private("orcid")];parbreak()}
-    if has("cv"){s("cv")}else{s("vita")}
+    if has("cv"){s("cv")}
+    if has("vita") and s("vita")!=s("cv"){
+      if has("cv"){parbreak()}
+      s("vita")
+    }
   }
 }

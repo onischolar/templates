@@ -18,7 +18,6 @@
   let authors = if named { meta.authors } else { () }
   let units(a) = a.at("affiliation_list", default: ()).map(u => if has(u.at("name_en", default: "")) { u.name_en } else { u.name }).filter(has).dedup()
   let orgs = authors.map(units).flatten().dedup()
-  let mark(n) = str(n + 1)
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 1in, numbering: "1", number-align: bottom + right)
   set text(font: latin-serif, size: 12pt, lang: "en", region: "GB", top-edge: 0.85em, bottom-edge: -0.15em)
@@ -65,11 +64,11 @@
         for (i, a) in authors.enumerate() {
           if i > 0 { [, ] }
           a.name
-          let marks = units(a).map(u => mark(orgs.position(x => x == u)))
+          let marks = units(a).map(u => str(orgs.position(x => x == u) + 1))
           if marks.len() > 0 { super(marks.join(",")) }
         }
       })
-      for (i, u) in orgs.enumerate() { block(width: 100%, [#super(mark(i)) #u]) }
+      for (i, u) in orgs.enumerate() { block(width: 100%, [#super(str(i + 1)) #u]) }
       for a in authors.filter(a => a.at("corresponding", default: false)) {
         [*Corresponding author:* #a.name]
         if has(a.at("email", default: "")) { [, #link("mailto:" + a.email, a.email)] }

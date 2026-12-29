@@ -189,6 +189,7 @@
   let notes=nrs and q("endnotes")==true
   let nc=counter("shutcm-endnote")
   set footnote(numbering:if nrs{k=>[\[#k\]]}else{"1"})
+  set footnote.entry(separator: none, clearance: 0pt, gap: 0pt) if notes
   show footnote.entry:x=>if notes{[]}else{x}
   show footnote:x=>if not notes{x}else{
     nc.step()

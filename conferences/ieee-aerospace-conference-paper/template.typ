@@ -120,12 +120,17 @@
     if slots.bibliography != none { render-bib(slots.bibliography, size: 10pt, leading: 2pt, entry-spacing: 2pt) }
     else { slots.bib_manual }
   }
-  let bio = slots.at("biography", default: slots.at("author-bio", default: none))
-  if bio != none and not meta.is_blind {
+  let bio = slots.at("biography", default: none)
+  let author-bio = slots.at("author-bio", default: none)
+  if (bio != none or author-bio != none) and not meta.is_blind {
     heading(numbering: none)[Biography]
     set text(size: 10pt, style: "italic")
     show image: set image(width: 1.25in, height: 1.5in, fit: "contain")
     show figure: set figure(numbering: none, outlined: false)
-    bio
+    if bio != none { bio }
+    if author-bio != none and author-bio != bio {
+      if bio != none { parbreak() }
+      author-bio
+    }
   }
 }

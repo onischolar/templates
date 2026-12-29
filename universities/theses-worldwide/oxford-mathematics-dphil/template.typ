@@ -71,7 +71,7 @@
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 1pt, spacing: 1pt, first-line-indent: 0pt)
   align(center, {
-    set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
+    set par(justify: false, first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
     v(1fr)
     block(text(size: 25pt, weight: "bold", meta.title))
     if field("logo") != "" {

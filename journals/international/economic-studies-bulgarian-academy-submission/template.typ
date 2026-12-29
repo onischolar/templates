@@ -53,7 +53,7 @@
     })
   }
   if named and au.len() == 0 and has(s("author-note")) { block(width: 100%, text(size: 9pt, style: "italic", s("author-note"))) }
-  block(width: 100%, above: 9pt, below: 12pt, align(center, text(size: 12pt, weight: "bold", upper(meta.title))))
+  block(width: 100%, above: 9pt, below: 12pt, align(center, par(justify: false, first-line-indent: 0pt, text(size: 12pt, weight: "bold", upper(meta.title)))))
   block(width: 100%, inset: (x: 28.3pt), below: 12pt, {
     set text(size: 9pt, style: "italic")
     set par(leading: 1.35pt, spacing: 0pt)

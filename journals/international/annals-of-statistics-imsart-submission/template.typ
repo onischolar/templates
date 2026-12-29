@@ -45,7 +45,7 @@
   show figure.caption: set align(center)
   set math.equation(numbering: "(1)")
   show regex("[!-~]{55,}"): x => x.text.clusters().chunks(9).map(a => a.join("")).join(sym.zws)
-  align(center, block(sticky: true, above: 19pt, below: 13pt, strong(upper(meta.title))))
+  align(center, block(sticky: true, above: 19pt, below: 13pt, par(justify: false, first-line-indent: 0pt, strong(upper(meta.title)))))
   if names.len() > 0 {
     align(center, block(sticky: true, below: 8pt, [#smallcaps[By] #names.join(", ", last: " and ")]))
     align(center, {

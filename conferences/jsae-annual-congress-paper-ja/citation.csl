@@ -41,116 +41,194 @@
       <name>Andrew Dunning</name>
       <uri>https://orcid.org/0000-0003-0464-5036</uri>
     </contributor>
-    <category citation-format="numeric" />
-    <category field="engineering" />
-    <category field="generic-base" />
+    <category citation-format="numeric"/>
+    <category field="engineering"/>
+    <category field="generic-base"/>
     <summary>IEEE style as per the 2023 guidelines.</summary>
     <updated>2024-03-27T11:41:27+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
-    <link href="https://www.onischolar.com/styles/jsae-annual-congress-paper-ja" rel="self" />
-    <link href="http://www.zotero.org/styles/ieee" rel="template" />
-    <link href="https://jsae.or.jp/files_publish/page/2150/manu_guide_j31.pdf" rel="documentation" />
+    <link href="https://www.onischolar.com/styles/jsae-annual-congress-paper-ja" rel="self"/>
+    <link href="http://www.zotero.org/styles/ieee" rel="template"/>
+    <link href="https://jsae.or.jp/files_publish/page/2150/manu_guide_j31.pdf" rel="documentation"/>
   </info>
   <macro name="author">
     <names variable="author">
-      <name delimiter=", " and="text" delimiter-precedes-last="always" initialize-with=". " />
+      <name delimiter=", " and="text" delimiter-precedes-last="always" initialize-with=". "/>
       <substitute>
-        <text variable="title" />
+        <text variable="title"/>
       </substitute>
     </names>
   </macro>
   <macro name="author-ja">
     <names variable="author">
-      <name delimiter=", " and="text" delimiter-precedes-last="always" initialize-with=". " name-as-sort-order="all" initialize="false" sort-separator=" " />
+      <name delimiter=", " and="text" delimiter-precedes-last="always" initialize-with=". " name-as-sort-order="all" initialize="false" sort-separator=" "/>
       <substitute>
-        <text variable="title" />
+        <text variable="title"/>
       </substitute>
     </names>
   </macro>
   <citation collapse="citation-number">
     <layout prefix="(" suffix=")" delimiter=", " vertical-align="sup">
-      <group delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group>
+      <group delimiter=", ">
+        <text variable="citation-number"/>
+        <group delimiter=" ">
+          <label variable="locator" form="short"/>
+          <text variable="locator"/>
+        </group>
+      </group>
     </layout>
   </citation>
   <bibliography et-al-min="5" et-al-use-first="4" entry-spacing="0" second-field-align="flush">
     <layout locale="ja" suffix=".">
-      <text variable="citation-number" prefix="(" suffix=") " />
+      <text variable="citation-number" prefix="(" suffix=") "/>
       <group delimiter=", ">
-        <text macro="author-ja" />
-        <text variable="title" quotes="false" />
+        <text macro="author-ja"/>
         <choose>
-          <if type="article-journal article-magazine article-newspaper paper-conference" match="any">
-            <group delimiter=", ">
-              <text variable="container-title" form="long" />
-              <group delimiter="">
-                <text variable="volume" />
-                <text variable="issue" prefix="(" suffix=")" />
-              </group>
-              <text variable="page" />
-            </group>
+          <if type="chapter">
+            <text variable="title" prefix="“" suffix="”"/>
           </if>
           <else>
+            <text variable="title" quotes="false"/>
+          </else>
+        </choose>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
             <group delimiter=", ">
-              <text variable="publisher" />
-              <text variable="publisher-place" />
-              <text variable="edition" suffix=" ed." />
-              <text variable="page" prefix="pp. " />
+              <text variable="container-title" form="long"/>
+              <group delimiter="">
+                <text variable="volume"/>
+                <text variable="issue" prefix="(" suffix=")"/>
+              </group>
+              <text variable="page"/>
+            </group>
+          </if>
+          <else-if type="paper-conference">
+            <group delimiter=", ">
+              <choose>
+                <if variable="container-title">
+                  <text variable="container-title"/>
+                </if>
+                <else>
+                  <text variable="event-title"/>
+                </else>
+              </choose>
+              <text variable="number"/>
+              <group delimiter="">
+                <text variable="volume"/>
+                <text variable="issue" prefix="(" suffix=")"/>
+              </group>
+              <text variable="page"/>
+            </group>
+          </else-if>
+          <else-if type="chapter">
+            <group delimiter=", ">
+              <text variable="container-title"/>
+              <names variable="editor" prefix="編 ">
+                <name initialize="false" name-as-sort-order="all" sort-separator=" " delimiter=", "/>
+              </names>
+              <text variable="publisher-place"/>
+              <text variable="publisher"/>
+              <text variable="page"/>
+            </group>
+          </else-if>
+          <else>
+            <group delimiter=", ">
+              <text variable="publisher"/>
+              <text variable="publisher-place"/>
+              <text variable="edition" suffix=" ed."/>
+              <text variable="page" prefix="pp. "/>
             </group>
           </else>
         </choose>
         <date variable="issued">
-          <date-part name="year" />
+          <date-part name="year"/>
         </date>
         <choose>
           <if variable="DOI">
-            <text variable="DOI" prefix="doi: " />
+            <text variable="DOI" prefix="doi: "/>
           </if>
           <else-if variable="ISBN">
-            <text variable="ISBN" prefix="ISBN: " />
+            <text variable="ISBN" prefix="ISBN: "/>
           </else-if>
           <else>
-            <text variable="URL" />
+            <text variable="URL"/>
           </else>
         </choose>
       </group>
     </layout>
     <layout suffix=".">
-      <text variable="citation-number" prefix="(" suffix=") " />
+      <text variable="citation-number" prefix="(" suffix=") "/>
       <group delimiter=", ">
-        <text macro="author" />
-        <text variable="title" quotes="false" />
+        <text macro="author"/>
         <choose>
-          <if type="article-journal article-magazine article-newspaper paper-conference" match="any">
-            <group delimiter=", ">
-              <text variable="container-title" form="short" />
-              <group delimiter="">
-                <text variable="volume" />
-                <text variable="issue" prefix="(" suffix=")" />
-              </group>
-              <text variable="page" />
-            </group>
+          <if type="chapter">
+            <text variable="title" prefix="“" suffix="”"/>
           </if>
           <else>
+            <text variable="title" quotes="false"/>
+          </else>
+        </choose>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
             <group delimiter=", ">
-              <text variable="publisher" />
-              <text variable="publisher-place" />
-              <text variable="edition" suffix=" ed." />
-              <text variable="page" prefix="pp. " />
+              <text variable="container-title" form="short"/>
+              <group delimiter="">
+                <text variable="volume"/>
+                <text variable="issue" prefix="(" suffix=")"/>
+              </group>
+              <text variable="page"/>
+            </group>
+          </if>
+          <else-if type="paper-conference">
+            <group delimiter=", ">
+              <choose>
+                <if variable="container-title">
+                  <text variable="container-title"/>
+                </if>
+                <else>
+                  <text variable="event-title"/>
+                </else>
+              </choose>
+              <text variable="number"/>
+              <group delimiter="">
+                <text variable="volume"/>
+                <text variable="issue" prefix="(" suffix=")"/>
+              </group>
+              <text variable="page"/>
+            </group>
+          </else-if>
+          <else-if type="chapter">
+            <group delimiter=", ">
+              <text variable="container-title" prefix="in "/>
+              <names variable="editor" prefix="edited by ">
+                <name initialize-with=". " and="text" delimiter=", "/>
+              </names>
+              <text variable="publisher-place"/>
+              <text variable="publisher"/>
+              <text variable="page"/>
+            </group>
+          </else-if>
+          <else>
+            <group delimiter=", ">
+              <text variable="publisher"/>
+              <text variable="publisher-place"/>
+              <text variable="edition" suffix=" ed."/>
+              <text variable="page" prefix="pp. "/>
             </group>
           </else>
         </choose>
         <date variable="issued">
-          <date-part name="year" />
+          <date-part name="year"/>
         </date>
         <choose>
           <if variable="DOI">
-            <text variable="DOI" prefix="doi: " />
+            <text variable="DOI" prefix="doi: "/>
           </if>
           <else-if variable="ISBN">
-            <text variable="ISBN" prefix="ISBN: " />
+            <text variable="ISBN" prefix="ISBN: "/>
           </else-if>
           <else>
-            <text variable="URL" />
+            <text variable="URL"/>
           </else>
         </choose>
       </group>

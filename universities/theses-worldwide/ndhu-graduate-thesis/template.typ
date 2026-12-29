@@ -92,9 +92,9 @@
       centered([學位論文原創性聲明書],size:16pt,face:zh-kai)
       centered([DECLARATION OF THESIS/DISSERTATION ORIGINALITY],size:12pt,face:latin-serif)
       v(12pt)
-      [學位論文題目：#title]
+      par(justify: false, first-line-indent: 0pt, [學位論文題目：#title])
       parbreak()
-      [Thesis/Dissertation Title：#if m("title_en")!=""{m("title_en")}else if en{title}]
+      par(justify: false, first-line-indent: 0pt, [Thesis/Dissertation Title：#if m("title_en")!=""{m("title_en")}else if en{title}])
       v(8pt)
       [本人在此聲明，所呈交的學位論文是在指導教授#private("supervisor") 的指導下，由個人獨立研究所完成之最終版本。本人對論文內容負責，除了文中已經標註引用處的內容外，論文不包含任何其他人已經發表或撰寫過的研究成果。對本研究及學位論文做出重要貢獻的個人和組織，均已在文中以明確方式標明。]
       parbreak()

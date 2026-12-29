@@ -1,0 +1,96 @@
+{
+  "id": "interdisciplina-unam-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "INTERdisciplina (UNAM)",
+    "zh": "《跨学科研究》投稿（墨西哥国立自治大学）"
+  },
+  "description": {
+    "en": "Research articles in Spanish, Portuguese or English for INTERdisciplina. Figures and tables can be exported separately.",
+    "zh": "适用于墨西哥国立自治大学《跨学科研究》西班牙语、葡萄牙语或英语投稿，图表可单独导出。"
+  },
+  "reference": {
+    "label": "Guía para autores – INTERdisciplina",
+    "url": "https://www.revistas.unam.mx/index.php/inter/article/download/94574/82732/297349"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/interdisciplina-unam-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title of an English manuscript.",
+        "zh": "英文稿的西语题名。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by semicolons.",
+        "zh": "西班牙语关键词，以分号分隔。"
+      }
+    },
+    "academic_degree": {
+      "type": "string",
+      "label": {
+        "en": "Academic degree",
+        "zh": "学位"
+      },
+      "description": {
+        "en": "Academic qualifications of the authors, in author order.",
+        "zh": "按署名顺序填写作者学历。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "complete",
+        "artwork"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Submission manuscript",
+          "zh": "投稿主稿"
+        },
+        "complete": {
+          "en": "Complete manuscript",
+          "zh": "完整稿"
+        },
+        "artwork": {
+          "en": "Figures and tables",
+          "zh": "图表附件"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "funding",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "abstract-pt"
+  ]
+}

@@ -5,6 +5,7 @@
   let named=not meta.is_blind
   let names=if named {meta.authors.map(a=>a.name)} else {()}
   let g(k)=meta.at(k,default:"")
+  let english-title=if g("title_en")!="" {g("title_en")} else {g("title-en")}
   let p(k)=if named {g(k)} else {""}
   let face=zh-serif+latin-serif
   let next()=pagebreak(weak:true)
@@ -54,7 +55,7 @@
     h0([本科生毕业论文（设计）],sz:26pt)
     v(28pt)
     h0(meta.title,sz:18pt)
-    if g("title-en")!="" {v(8pt);h0(g("title-en"),sz:18pt,f:latin-serif)} else {v(42pt)}
+    if english-title!="" {v(8pt);align(center,par(justify: false,first-line-indent:0pt,text(font:latin-serif,size:18pt,weight:"bold",english-title)))} else {v(42pt)}
     v(50pt)
     align(center,block(width:100mm,{
       set text(size:15pt)

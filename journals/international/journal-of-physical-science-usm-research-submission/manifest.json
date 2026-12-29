@@ -1,0 +1,108 @@
+{
+  "id": "journal-of-physical-science-usm-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "物理科学杂志（马来西亚理科大学）投稿",
+    "en": "Journal of Physical Science Submission"
+  },
+  "description": {
+    "zh": "适用于《物理科学杂志（马来西亚理科大学）》的英文研究稿件。",
+    "en": "English research manuscripts for Journal of Physical Science."
+  },
+  "lang": "en",
+  "category": "journal",
+  "class": "article",
+  "reference": {
+    "label": "Guidelines for Authors",
+    "url": "https://ejournal.usm.my/jps/libraryFiles/downloadPublic/206"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-physical-science-usm-research-submission/jps-numeric.csl",
+  "slotOrder": [
+    "correspondence",
+    "author-note",
+    "author-contributions",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "figure-legends",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "cover-letter"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose main manuscript, title page or a separate file. Anonymity is independent.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "tables-file",
+        "figures-file",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript for checking"
+        },
+        "tables-file": {
+          "zh": "表格",
+          "en": "Separate tables"
+        },
+        "figures-file": {
+          "zh": "图件",
+          "en": "Separate figures"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短页眉",
+        "en": "Running head"
+      },
+      "description": "Short running title, within 50 characters.",
+      "default": "",
+      "setup": false
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Full institutional mailing address.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

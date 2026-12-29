@@ -206,9 +206,12 @@
   s("body")
   if has(s("bibliography")) or has(s("bib_manual")){
     next()
+    show heading.where(level:1):set align(center)
     heading(numbering:none)[KAYNAKLAR]
+    set text(size:10pt)
+    set par(first-line-indent:0pt,hanging-indent:12.5mm,leading:1.5pt,spacing:7.5pt)
     if has(s("bibliography")){
-      render-bib(s("bibliography"),size:10pt,hanging-indent:12.5mm,leading:1.5pt,entry-spacing:1.5pt)
+      render-bib(s("bibliography"),size:10pt,hanging-indent:12.5mm,leading:1.5pt,entry-spacing:7.5pt)
     }else{s("bib_manual")}
   }
   if has(s("appendix")){

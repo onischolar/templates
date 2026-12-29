@@ -4,6 +4,7 @@
   let get(k,d:"")=meta.at(k,default:d)
   let slot(k)=slots.at(k,default:none)
   let valid(c)=c not in (none,"",[],[ ],())
+  let combined(a,b)=if valid(a) and valid(b) and a!=b{a+parbreak()+b}else if valid(a){a}else{b}
   let ar=str(get("lang",d:"ar-SA")).starts-with("ar")
   let L(e,a)=if ar{a}else{e}
   let lang=L("en","ar")
@@ -135,12 +136,13 @@
       if a==ar and valid(meta.at("keywords",default:"")){v(10pt);meta.keywords}
     }
     if ar{
-      let primary=if valid(slot("abstract")){slot("abstract")}else{slot("abstract_ar")}
+      let primary=combined(slot("abstract"),slot("abstract_ar"))
       if valid(primary){front([المستخلص],abstract(true,primary))}
       if valid(slot("abstract_en")){front([Abstract],abstract(false,slot("abstract_en")))}
     }else{
       if valid(slot("abstract_ar")){front([المستخلص],abstract(true,slot("abstract_ar")))}
-      if valid(slot("abstract")){front([Abstract],abstract(false,slot("abstract")))}
+      let primary=combined(slot("abstract"),slot("abstract_en"))
+      if valid(primary){front([Abstract],abstract(false,primary))}
     }
     context{if query(heading.where(outlined:true)).len()>0{front(L([Table of Contents],[فهرس المحتويات]),outline(title:none,depth:4))}}
     context{

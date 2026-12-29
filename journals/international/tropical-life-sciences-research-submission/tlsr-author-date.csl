@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-GB" page-range-format="expanded">
+  <info>
+    <title>Tropical Life Sciences Research</title><id>https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/tropical-life-sciences-research-submission/tlsr-author-date.csl</id>
+    <link href="https://ejournal.usm.my/tlsr/libraryFiles/downloadPublic/11" rel="documentation"/>
+    <category citation-format="author-date"/>
+    <updated>2026-12-29T00:00:00+00:00</updated>
+  </info>
+  <macro name="author">
+    <names variable="author" suffix="."><name name-as-sort-order="all" sort-separator=" " initialize-with=" " and="text" delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title"/></substitute></names>
+  </macro>
+  <macro name="year"><choose><if variable="issued"><date variable="issued"><date-part name="year"/></date></if><else><text term="no date" form="short"/></else></choose></macro>
+  <macro name="editors"><names variable="editor"><name initialize-with=" " and="text" delimiter-precedes-last="never"/><label prefix=" (" suffix=")" form="short"/></names></macro>
+  <macro name="pub"><group delimiter=": "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <macro name="edition"><choose><if is-numeric="edition"><group delimiter=" "><number variable="edition" form="ordinal"/><text term="edition" form="short"/></group></if><else><text variable="edition"/></else></choose></macro>
+  <macro name="event"><group delimiter=", "><text variable="event"/><text variable="event-place"/><date variable="event-date" form="text"/></group></macro>
+  <macro name="access">
+    <choose>
+      <if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if>
+      <else-if variable="URL"><group delimiter=" "><text variable="URL"/><date variable="accessed" form="text" prefix="(accessed on " suffix=")"/></group></else-if>
+    </choose>
+  </macro>
+  <macro name="short-author"><names variable="author"><name form="short" and="symbol" delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true"><sort><key macro="author"/><key macro="year"/></sort><layout prefix="(" suffix=")" delimiter="; "><group delimiter=", "><group delimiter=" "><text macro="short-author"/><text macro="year"/></group><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group></layout></citation>
+  <bibliography hanging-indent="true" et-al-min="11" et-al-use-first="7">
+    <sort><key macro="author"/><key macro="year"/><key variable="title"/></sort>
+    <layout>
+      <group delimiter=". ">
+        
+        <group delimiter=" "><text macro="author"/><text macro="year" prefix="(" suffix=")"/></group>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
+            <group delimiter=". "><text variable="title"/><group delimiter=" "><text variable="container-title" form="long" font-style="italic"/><group delimiter=": "><group><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group></group></group>
+          </if>
+          <else-if type="chapter paper-conference" match="any">
+            <group delimiter=". "><text variable="title"/><group delimiter=" "><text term="in" text-case="capitalize-first"/><text macro="editors"/><group delimiter=", "><text variable="container-title" font-style="italic"/><text macro="edition"/></group></group><group delimiter=", "><text macro="event"/><text macro="pub"/><text variable="page"/></group></group>
+          </else-if>
+          <else-if type="thesis"><group delimiter=". "><text variable="title"/><group delimiter=", "><text variable="genre"/><text variable="publisher"/></group></group></else-if>
+          <else-if type="book report" match="any"><group delimiter=". "><group delimiter=", "><text variable="title" font-style="italic"/><text macro="edition"/></group><group delimiter=", "><text macro="pub"/><text variable="page"/></group></group></else-if>
+          <else><group delimiter=". "><text variable="title"/><text macro="pub"/></group></else>
+        </choose>
+        <text macro="access"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

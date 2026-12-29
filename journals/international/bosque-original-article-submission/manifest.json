@@ -1,0 +1,175 @@
+{
+  "id": "bosque-original-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Bosque – research articles",
+    "zh": "《森林科学》投稿（智利）"
+  },
+  "description": {
+    "en": "Original articles, reviews and short communications for Bosque. English, with figures/tables at the end and a separate cover letter.",
+    "zh": "适用于智利《森林科学》英文研究、综述及简报投稿，图表文末，投稿信独立导出。"
+  },
+  "reference": {
+    "label": "Authors Guidelines – Bosque",
+    "url": "https://www.revistabosque.org/index.php/bosque/author"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "en": "Corresponding author",
+        "zh": "通讯作者"
+      },
+      "description": {
+        "en": "Name of the corresponding author.",
+        "zh": "通讯作者姓名。"
+      }
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通讯地址"
+      },
+      "description": {
+        "en": "Full mailing address.",
+        "zh": "完整邮寄地址。"
+      }
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence email",
+        "zh": "通讯邮箱"
+      },
+      "description": {
+        "en": "Email address for correspondence.",
+        "zh": "通讯邮箱。"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "论文类型"
+      },
+      "options": [
+        "article",
+        "review",
+        "short"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "short": {
+          "zh": "研究简报",
+          "en": "Short communication"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "cover",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿（含文末图表）",
+          "en": "Manuscript with end figures and tables"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "supplement": {
+          "zh": "补充资料",
+          "en": "Supporting information"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Running head",
+        "zh": "短标题"
+      },
+      "description": {
+        "en": "Up to 40 characters.",
+        "zh": "40字符以内。"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "en": "Word count",
+        "zh": "总字数"
+      },
+      "description": {
+        "en": "Total word count of the manuscript.",
+        "zh": "稿件的总词数。"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Line numbering",
+        "zh": "连续行号"
+      },
+      "default": true,
+      "setup": true
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding received",
+        "zh": "无资助"
+      },
+      "description": {
+        "en": "Confirm if no external or internal funding was received.",
+        "zh": "确认未获得外部或内部资助时选择。"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "funding",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "author-contributions",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "cover-letter",
+    "originality-statement",
+    "suggested-reviewers",
+    "opposed-reviewers",
+    "supplementary"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "sleep-apss-annual-meeting-research-abstract",
+  "name": {
+    "zh": "SLEEP 睡眠医学与研究年会（APSS）研究摘要",
+    "en": "SLEEP (APSS) Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 APSS SLEEP 年会科研口头报告及海报研究摘要的撰写、完整核对。",
+    "en": "Research abstract drafting and checking copy for the APSS SLEEP Annual Meeting oral and poster research presentations."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "SLEEP 2027 Call for Abstracts — Submission Specifications",
+    "url": "https://www.sleepmeeting.org/call-for-abstracts/"
+  },
+  "params": {
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research track"
+      },
+      "description": "Track selected in the SLEEP submission form.",
+      "default": "basic",
+      "options": [
+        "basic",
+        "clinical"
+      ],
+      "optionLabels": {
+        "basic": {
+          "zh": "基础转化",
+          "en": "Basic and Translational Sleep and Circadian Science"
+        },
+        "clinical": {
+          "zh": "临床实践",
+          "en": "Clinical Sleep Science and Practice"
+        }
+      }
+    },
+    "category": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类别",
+        "en": "Abstract category"
+      },
+      "description": "Category selected within the track."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation preference"
+      },
+      "description": "Oral, poster or both according to the submission rules. Literature reviews are poster-only.",
+      "default": "poster",
+      "options": [
+        "oral",
+        "poster",
+        "both"
+      ],
+      "optionLabels": {
+        "oral": {
+          "zh": "口头",
+          "en": "Oral"
+        },
+        "poster": {
+          "zh": "海报",
+          "en": "Poster"
+        },
+        "both": {
+          "zh": "口头与海报",
+          "en": "Both"
+        }
+      }
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Author designated to present the abstract."
+    }
+  },
+  "slotOrder": [
+    "introduction",
+    "methods",
+    "results",
+    "conclusion",
+    "funding",
+    "funding-blind",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "competing-interests",
+      "acknowledgements"
+    ]
+  }
+}

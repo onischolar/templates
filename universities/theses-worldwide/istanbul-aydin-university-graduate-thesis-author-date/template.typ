@@ -85,7 +85,7 @@
     next()
   }
   let abs(t,k,title,keys)=if has(s(k)) or (keys.len()>0){
-    align(center,text(size:14pt,weight:"bold",title))
+    align(center,par(justify: false, first-line-indent: 0pt, text(size:14pt,weight:"bold",title)))
     front(t)
     s(k)
     if keys.len()>0{parbreak();block(width:100%,[#strong(if k=="abstract"{[Anahtar Kelimeler:]}else{[Keywords:]}) #keys.join(", ")])}

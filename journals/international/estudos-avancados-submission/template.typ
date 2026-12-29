@@ -70,7 +70,7 @@
     if has(value){block(width:100%)[#strong(al)];value}
     if has(keys){block(width:100%)[#strong(kl) #keys]}
   }
-  block(width:100%,align(center,text(size:16pt,weight:"bold",meta.title)))
+  block(width:100%,align(center,par(justify: false, first-line-indent: 0pt, text(size:16pt,weight:"bold",meta.title))))
   for code in ("pt","en","es").filter(c=>c!=lang){
     let v=g("title_"+code)
     if has(v){block(width:100%,align(center,text(lang:code,size:16pt,weight:"bold",v)))}

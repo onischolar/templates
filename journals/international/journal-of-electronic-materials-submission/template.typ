@@ -92,7 +92,7 @@
     front()
     sec("abstract",[Abstract])
     if meta.keywords_list.len()>0{block(width:100%,[#strong[Keywords:] #meta.keywords_list.join(", ")])}
-    if has(s("graphical-abstract")){sec("graphical-abstract",[Graphical abstract])}
+    if has(s("graphical-abstract")){{show figure.where(kind:image):set figure(numbering:none);sec("graphical-abstract",[Graphical abstract])}}
     s("body")
     if not meta.is_blind{
       sec("acknowledgements",[Acknowledgments])
@@ -126,6 +126,6 @@
   }
   if part=="graphical-abstract"{
     set page(numbering:none)
-    s("graphical-abstract")
+    {show figure.where(kind:image):set figure(numbering:none);s("graphical-abstract")}
   }
 }

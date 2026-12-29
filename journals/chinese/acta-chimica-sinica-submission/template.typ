@@ -131,7 +131,7 @@
     if support {
       align(center,block-zero(text(size:16pt,weight:"bold",[Supporting Information])))
       align(center,block-zero([Acta Chimica Sinica / 化学学报]))
-      align(center,block-zero(text(size:14pt,weight:"bold",if got("title_en")=="" {meta.title}else{got("title_en")})))
+      align(center,block-zero(par(justify: false, first-line-indent: 0pt, text(size:14pt,weight:"bold",if got("title_en")=="" {meta.title}else{got("title_en")}))))
       people(en:true,locations:false)
       if got("support_contents")=="yes" {outline(title:[Contents])}
       if "supporting-information" in slots {slots.at("supporting-information")}else{citation-body}
@@ -143,7 +143,7 @@
         if meta.keywords_list.len()>0 {block-zero([#strong[关键词：]#meta.keywords_list.join("；")])}
         {
           set text(font:latin-serif,lang:"en")
-          if got("title_en")!="" {align(center,block-zero(text(size:15pt,weight:"bold",got("title_en"))))}
+          if got("title_en")!="" {align(center,block-zero(par(justify: false, first-line-indent: 0pt, text(size:15pt,weight:"bold",got("title_en")))))}
           people(en:true)
           if "abstract-en" in slots {block-zero([#strong[Abstract: ]#slots.at("abstract-en")])}
           if meta.keywords_en_list.len()>0 {block-zero([#strong[Keywords: ]#meta.keywords_en_list.join("; ")])}
@@ -216,7 +216,7 @@
       page(paper:"a4",margin:(x:17mm,y:26mm),{
         set text(font:latin-serif,lang:"en")
         low-heading([Graphical Abstract])
-        align(center,block-zero(text(weight:"bold",got("title_en"))))
+        align(center,block-zero(par(justify: false, first-line-indent: 0pt, text(weight:"bold",got("title_en")))))
         people(en:true,locations:false)
         align(center,context {
           let content=block(width:114mm,slots.at("graphical-abstract"))

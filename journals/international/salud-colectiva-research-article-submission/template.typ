@@ -55,6 +55,7 @@
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:3pt,spacing:3pt)
   // The journal forbids notes. Keep the author's explanatory text in the body where the note was written.
   show footnote:n=>[ (#tr([Nota incorporada al texto:],[Note included in the text:],[Nota incluída no texto:]) #n.body)]
+  set footnote.entry(separator: none, clearance: 0pt, gap: 0pt)
   show footnote.entry:none
   let field(k,v)=if has(v){heading(k);v;parbreak()}
   let details()=for a in people{

@@ -1,0 +1,102 @@
+{
+  "id": "borneo-journal-of-resource-science-and-technology-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "婆罗洲资源科学与技术杂志投稿",
+    "en": "Borneo Journal of Resource Science and Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《婆罗洲资源科学与技术杂志》的英文研究稿件。",
+    "en": "Research manuscripts for Borneo Journal of Resource Science and Technology."
+  },
+  "lang": "en",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/borneo-journal-of-resource-science-and-technology-research-submission/bjrst-author-date.csl",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://publisher.unimas.my/ojs/index.php/BJRST/about/submissions"
+  },
+  "slotOrder": [
+    "correspondence",
+    "author-note",
+    "abstract",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "figure-legends",
+    "supplement"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the part to export; the anonymity switch is independent.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete",
+        "figures-file",
+        "supplement"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript for checking"
+        },
+        "figures-file": {
+          "zh": "图件文件",
+          "en": "Separate figures"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        }
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbering"
+      },
+      "description": "Show continuous review line numbers.",
+      "default": true,
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Short running title (up to seven words).",
+      "default": "",
+      "setup": false
+    }
+  }
+}

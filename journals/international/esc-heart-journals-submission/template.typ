@@ -89,7 +89,7 @@
   show figure: set par.line(numbering:none)
   show footnote.entry: set par.line(numbering:none)
   let graphical-text() = {
-    if has("structured-graphical-abstract") { part("structured-graphical-abstract", "Structured graphical abstract") }
+    if has("structured-graphical-abstract") { set figure(numbering:none);part("structured-graphical-abstract", "Structured graphical abstract") }
     for (key,title) in (("graphical-key-question","Key Question"),("graphical-key-finding","Key Finding"),("graphical-take-home","Take-home Message")) {
       if has(key) { [#strong(title) #slot(key)]; parbreak() }
     }

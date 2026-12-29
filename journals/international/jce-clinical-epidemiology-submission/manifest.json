@@ -8,22 +8,196 @@
     "en": "Original research submission manuscript for Journal of Clinical Epidemiology (JCE).",
     "zh": "适用于《临床流行病学杂志》（JCE）研究论文投稿。"
   },
-  "class": "article",
   "category": "journal",
   "lang": "en-US",
+  "requires": "0.19.0",
   "citationStyle": "journal-of-clinical-epidemiology",
   "reference": {
-    "label": "Journal of Clinical Epidemiology (JCE) – official instructions",
+    "label": "Guide for Authors",
     "url": "https://www.sciencedirect.com/journal/journal-of-clinical-epidemiology/publish/guide-for-authors"
   },
   "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Main manuscript includes text and figure captions. Complete review copy retains everything; separate files have their own options.",
+      "default": "review-copy",
+      "options": [
+        "review-copy",
+        "manuscript",
+        "title-page",
+        "message-file",
+        "highlights",
+        "figures-file",
+        "legends",
+        "tables",
+        "graphical",
+        "supplement",
+        "conflict",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table file"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "en": "Separate supplementary material",
+          "zh": "独立补充材料"
+        },
+        "conflict": {
+          "zh": "利益冲突声明",
+          "en": "Competing interests"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "review-copy": {
+          "en": "Complete review copy",
+          "zh": "完整核对稿"
+        },
+        "manuscript": {
+          "en": "Main manuscript",
+          "zh": "投稿正文"
+        },
+        "figures-file": {
+          "en": "Figures proof (source uploads separately)",
+          "zh": "图件核对稿（原图另传）"
+        },
+        "message-file": {
+          "en": "What is new?",
+          "zh": "要点独立文件"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author’s email address."
+    },
     "correspondence_address": {
       "type": "string",
       "label": {
-        "en": "Correspondence address",
-        "zh": "通讯地址"
+        "zh": "通信地址",
+        "en": "Correspondence address"
       },
-      "description": "Full postal address for the corresponding author."
+      "description": "Full postal address, including country."
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "zh": "协作组名称",
+        "en": "Collaborative group"
+      },
+      "description": "Name of the research consortium, if applicable."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现地址",
+        "en": "Present address"
+      },
+      "description": "Current postal address, if different from the research affiliation."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Select None only if there are no competing interests.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Select None only if no external funding was received.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "present_address_author": {
+      "type": "string",
+      "label": {
+        "zh": "现地址对应作者",
+        "en": "Author with present address"
+      },
+      "description": "Author name exactly as shown in the author list."
+    },
+    "text_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Text word count"
+      },
+      "description": {
+        "zh": "正文的字数，不含摘要与参考文献。",
+        "en": "Word count excluding abstract and references."
+      }
+    },
+    "preprint_url": {
+      "type": "string",
+      "label": {
+        "zh": "预印本链接",
+        "en": "Preprint URL"
+      },
+      "description": {
+        "zh": "预印本的网址（如已公开）。",
+        "en": "Public preprint URL, when available."
+      }
     },
     "word_count": {
       "type": "string",
@@ -57,81 +231,106 @@
       },
       "description": "Enter degrees in author-list order, separated by semicolons."
     },
-    "document_mode": {
+    "appendix_destination": {
       "type": "string",
       "label": {
-        "zh": "导出文件",
-        "en": "Export file"
+        "en": "Appendix placement",
+        "zh": "附录位置"
       },
-      "description": {
-        "zh": "图件稿自动汇集正文和图件栏的图及图注；补材按原导出选项另交。",
-        "en": "Figures file includes figures and legends from the manuscript and figure slots; supplementary material is separate."
-      },
-      "setup": true,
-      "default": "review-copy",
+      "description": "Include appendices in main manuscript or export separately as supplementary material.",
+      "default": "main",
       "options": [
-        "review-copy",
-        "manuscript",
-        "figures-file",
-        "supplement",
-        "message-file"
+        "main",
+        "supplement"
       ],
       "optionLabels": {
-        "review-copy": {
-          "en": "Complete review copy",
-          "zh": "完整核对稿"
-        },
-        "manuscript": {
+        "main": {
           "en": "Main manuscript",
-          "zh": "投稿正文"
-        },
-        "figures-file": {
-          "en": "Figures proof (source uploads separately)",
-          "zh": "图件核对稿（原图另传）"
+          "zh": "主稿内"
         },
         "supplement": {
           "en": "Separate supplementary material",
           "zh": "独立补充材料"
-        },
-        "message-file": {
-          "en": "What is new?",
-          "zh": "要点独立文件"
         }
       }
     }
   },
   "slotOrder": [
-    "correspondence",
-    "competing-interests",
-    "funding",
     "abstract",
-    "abstract-objectives",
-    "abstract-study-design-and-setting",
+    "abstract-background",
+    "abstract-methods",
     "abstract-results",
-    "abstract-conclusion",
+    "abstract-discussion",
+    "plain-language-summary",
+    "highlights",
+    "graphical-abstract",
+    "what-is-new",
+    "body",
     "introduction",
     "methods",
     "results",
-    "body",
     "discussion",
-    "acknowledgements",
+    "conclusion",
+    "patient-involvement",
+    "patient-involvement-blind",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
     "author-contributions",
-    "ai-disclosure",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
     "bibliography",
     "tables",
-    "figure-legends",
     "figures",
+    "figure-legends",
     "appendix",
-    "what-is-new",
+    "supplementary",
+    "cover-letter",
+    "supplementary-caption",
+    "correspondence",
+    "abstract-objectives",
+    "abstract-study-design-and-setting",
+    "abstract-conclusion",
+    "ai-disclosure",
     "key-findings",
     "adds-to-knowledge",
     "implications"
   ],
   "review": {
     "privateFields": [
-      "author_degrees",
-      "correspondence_address"
+      "correspondence_email",
+      "correspondence_address",
+      "group_name",
+      "present_address",
+      "present_address_author",
+      "preprint_url",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "patient-involvement",
+      "correspondence",
+      "ai-disclosure"
     ]
   },
-  "requires": "0.18.4"
+  "class": "article"
 }

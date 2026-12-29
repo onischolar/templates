@@ -1,0 +1,108 @@
+{
+  "id": "auc-geographica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/auc-geographica-submission/journal.csl",
+  "name": {
+    "en": "AUC Geographica — Submission",
+    "zh": "《查理大学地理学报》投稿论文"
+  },
+  "description": {
+    "en": "For research-article submissions to AUC Geographica.",
+    "zh": "适用于《查理大学地理学报》研究论文投稿。"
+  },
+  "reference": {
+    "label": "AUC Geographica — Author Guidelines and Manuscript Template",
+    "url": "https://ojs.cuni.cz/aucgeographica/about/submissions"
+  },
+  "params": {
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "en": "On",
+          "zh": "开"
+        },
+        "no": {
+          "en": "Off",
+          "zh": "关"
+        }
+      },
+      "default": "yes",
+      "description": "Number lines in the manuscript. Turn off for accessible PDF preview."
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "en": "Export part",
+        "zh": "导出部分"
+      },
+      "options": [
+        "manuscript",
+        "title-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": "Manuscript or separate title page."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "en": "Line spacing",
+        "zh": "行距"
+      },
+      "options": [
+        "double",
+        "1.5"
+      ],
+      "optionLabels": {
+        "double": {
+          "en": "Double",
+          "zh": "双倍"
+        },
+        "1.5": {
+          "en": "1.5 lines",
+          "zh": "1.5倍"
+        }
+      },
+      "default": "double",
+      "description": "Double spacing per author guidelines; 1.5 lines per linked Word sample."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements"
+    ]
+  }
+}

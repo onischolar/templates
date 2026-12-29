@@ -1,0 +1,76 @@
+{
+  "id": "apa-convention-division-poster-abstract",
+  "name": {
+    "zh": "美国心理学会（APA）年会分会海报摘要",
+    "en": "APA Annual Convention Division Poster Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国心理学会（APA）年会 Division Poster 在线研究摘要。",
+    "en": "Research abstract drafting copy for American Psychological Association (APA) Annual Convention Division Posters."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "APA 2027 Division Poster Submission Requirements",
+    "url": "https://convention.apa.org/proposals/division-posters"
+  },
+  "params": {
+    "division": {
+      "type": "string",
+      "label": {
+        "zh": "学会分会",
+        "en": "APA division"
+      },
+      "description": "APA Division selected in the submission form."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Poster preference"
+      },
+      "description": "In-person or virtual poster preference.",
+      "default": "in-person",
+      "options": [
+        "in-person",
+        "virtual"
+      ],
+      "optionLabels": {
+        "in-person": {
+          "zh": "现场",
+          "en": "In-person"
+        },
+        "virtual": {
+          "zh": "线上",
+          "en": "Virtual"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "open-science",
+    "scheduling-accommodations",
+    "figures",
+    "tables",
+    "bibliography",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "scheduling-accommodations",
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  }
+}

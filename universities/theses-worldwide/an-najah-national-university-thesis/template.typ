@@ -156,7 +156,7 @@
     let kw=if other{p("keywords_other")}else{meta.keywords_list.join(if a{"، "}else{", "})}
     if has(kw){block([#strong(if a{[الكلمات المفتاحية:]}else{[Keywords:]}) #kw])}
   }
-  let primary-abstract=if has(s("abstract")){s("abstract")}else{s(if ar{"abstract-ar"}else{"abstract-en"})}
+  let primary-abstract=(s("abstract"),s(if ar{"abstract-ar"}else{"abstract-en"})).filter(has).join(parbreak())
   if has(primary-abstract){pagebreak(weak:true);abs(primary-abstract,ar)}
   pagebreak(weak:true)
   set page(numbering:"1",number-align:center+bottom,footer:context align(center,text(font:latin-serif,size:11pt,counter(page).display("1"))))

@@ -95,7 +95,7 @@
       set par(first-line-indent: 0pt, leading: single, spacing: single)
       heading(level: 1, if malay { [ABSTRAK] } else { [ABSTRACT] })
       v(12pt)
-      align(center, strong(upper(title)))
+      align(center, par(justify: false, first-line-indent: 0pt, strong(upper(title))))
       v(12pt)
       align(center, [#if malay { [Oleh] } else { [By] } \ #candidate \ #private("defense_date")])
       v(12pt)

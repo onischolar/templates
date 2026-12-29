@@ -1,0 +1,162 @@
+{
+  "id": "aapd-annual-session-research-abstract-eposter",
+  "name": {
+    "zh": "美国儿童牙科学会（AAPD）年会研究摘要与电子海报",
+    "en": "AAPD Annual Session Research Abstract and ePoster"
+  },
+  "description": {
+    "zh": "适用于 AAPD 年会研究摘要（结构式或病例摘要）与单页 16:9 电子海报。",
+    "en": "For the American Academy of Pediatric Dentistry (AAPD) Annual Session online structured or case abstract and single-slide 16:9 research ePoster."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "AAPD 2027 Guidelines for Abstract and Poster Submission",
+    "url": "https://www.aapd.org/globalassets/2027-abstract-and-poster-guidelines.pdf"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Choose online abstract text, the single-slide 16:9 poster PDF, or a complete copy retaining all draft material.",
+      "default": "poster",
+      "options": [
+        "poster",
+        "abstract",
+        "complete"
+      ],
+      "optionLabels": {
+        "poster": {
+          "zh": "电子海报",
+          "en": "ePoster PDF"
+        },
+        "abstract": {
+          "zh": "网站摘要",
+          "en": "Online abstract checking copy"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        }
+      },
+      "setup": true
+    },
+    "abstract_type": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类型",
+        "en": "Abstract type"
+      },
+      "description": "Structured research abstract (250 words maximum) or unstructured/case abstract (150 words maximum).",
+      "default": "research",
+      "options": [
+        "research",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "结构式研究",
+          "en": "Structured research"
+        },
+        "case": {
+          "zh": "病例/非结构式",
+          "en": "Case/unstructured"
+        }
+      }
+    },
+    "abstract_authors": {
+      "type": "string",
+      "label": {
+        "zh": "摘要署名",
+        "en": "Abstract author names"
+      },
+      "description": "Surname then initials, commas between names, no periods; e.g. Smith AB, Jones C."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "One designated presenting author, not an additional author."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "研究类别",
+        "en": "Poster category"
+      },
+      "description": "Category selected in the AAPD abstract portal.",
+      "default": "poster",
+      "options": [
+        "poster",
+        "competition",
+        "rra",
+        "both"
+      ],
+      "optionLabels": {
+        "poster": {
+          "zh": "仅报告",
+          "en": "Poster presentation only"
+        },
+        "competition": {
+          "zh": "海报竞赛",
+          "en": "Poster competition"
+        },
+        "rra": {
+          "zh": "住院医师研究奖",
+          "en": "Resident Research Award"
+        },
+        "both": {
+          "zh": "竞赛及研究奖",
+          "en": "Poster competition and RRA"
+        }
+      }
+    },
+    "first_choice": {
+      "type": "boolean",
+      "label": {
+        "zh": "首选报告",
+        "en": "First choice for presentation"
+      },
+      "description": "Mark if this abstract is your first choice among multiple poster submissions.",
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "purpose",
+    "methods",
+    "results",
+    "conclusions",
+    "introduction",
+    "case-report",
+    "abstract",
+    "body",
+    "funding",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "presenter",
+      "abstract_authors"
+    ]
+  }
+}

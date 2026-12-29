@@ -1,0 +1,69 @@
+{
+  "id": "informs-meetings-research-abstract",
+  "name": {
+    "zh": "美国运筹学与管理科学协会（INFORMS）会议研究摘要",
+    "en": "INFORMS Annual and International Meetings Research Abstract"
+  },
+  "description": {
+    "zh": "适用于INFORMS 年会和国际会议个人报告、海报研究摘要的撰写与核对。",
+    "en": "Complete research abstract drafting copy for INFORMS annual and international meeting talks and posters."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "INFORMS Meeting Abstract Submission Guidelines",
+    "url": "https://meetings.informs.org/wordpress/international/submit/"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "主题",
+        "en": "Topic"
+      },
+      "description": "Topic or session selected for your submission."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation type"
+      },
+      "description": "Invited or contributed talk, or poster."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Name of the author presenting the abstract."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [
+      "presenter"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  }
+}

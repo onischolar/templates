@@ -54,7 +54,7 @@
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt)
   let field(title,key,numbered:false)=if has(s(key)){heading(numbering:if numbered{"1.1"}else{none},title);s(key)}
-  align(center,strong(upper(meta.title)))
+  align(center,par(justify: false, first-line-indent: 0pt, strong(upper(meta.title))))
   if au.len()>0{
     let affs=au.map(a=>a.at("affiliation",default:"")).filter(x=>has(x)).dedup()
     block(width:100%,above:13.8pt,below:6pt,align(left,strong(au.map(a=>{

@@ -155,6 +155,7 @@
   }
   set math.equation(supplement:[式],number-align:right)
   set footnote(numbering:"1")
+  set footnote.entry(separator: none, clearance: 0pt, gap: 0pt) if not ug
   show footnote.entry:n=>if ug{n}else{[]}
   let nt=counter("jnu-endnote")
   show footnote:n=>if ug{n}else{

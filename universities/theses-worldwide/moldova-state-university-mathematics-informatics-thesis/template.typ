@@ -132,11 +132,11 @@
     next()
   }
   if deg == "master" {
-    annotation("ro", if ro { meta.title } else { get("title_ro") }, if ro and has(s("abstract")) { s("abstract") } else { s("abstract-ro") }, if ro and has(s("abstract-structure")) { s("abstract-structure") } else { s("abstract-ro-structure") }, if ro { meta.keywords_list } else { get("keywords_ro").split(",").filter(x => x != "") })
+    annotation("ro", if ro { meta.title } else { get("title_ro") }, if ro { (s("abstract"),s("abstract-ro")).filter(has).join(parbreak()) } else { s("abstract-ro") }, if ro { (s("abstract-structure"),s("abstract-ro-structure")).filter(has).join([ ]) } else { s("abstract-ro-structure") }, if ro { meta.keywords_list } else { get("keywords_ro").split(",").filter(x => x != "") })
     if ru {
       annotation("ru", meta.title, s("abstract"), s("abstract-structure"), meta.keywords_list)
     }
-    annotation("en", if not ro and not ru { meta.title } else { get("title_en") }, if not ro and not ru { s("abstract") } else { s("abstract-en") }, if not ro and not ru { s("abstract-structure") } else { s("abstract-en-structure") }, if not ro and not ru { meta.keywords_list } else { meta.keywords_en_list })
+    annotation("en", if not ro and not ru { meta.title } else { get("title_en") }, if not ro and not ru { (s("abstract"),s("abstract-en")).filter(has).join(parbreak()) } else { s("abstract-en") }, if not ro and not ru { (s("abstract-structure"),s("abstract-en-structure")).filter(has).join([ ]) } else { s("abstract-en-structure") }, if not ro and not ru { meta.keywords_list } else { meta.keywords_en_list })
   }
   if has(s("abbreviations")) {
     front-h(tr([LISTA DE ABREVIERI], [СПИСОК СОКРАЩЕНИЙ], [LIST OF ABBREVIATIONS]))

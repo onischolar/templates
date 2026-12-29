@@ -1,0 +1,162 @@
+{
+  "id": "ambiente-e-sociedade-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt",
+  "name": {
+    "zh": "巴西《环境与社会》（Ambiente & Sociedade）投稿稿",
+    "en": "Ambiente & Sociedade Submission"
+  },
+  "description": {
+    "zh": "适用于巴西《环境与社会》（Ambiente & Sociedade）的原创研究、文献综述及书评。",
+    "en": "For research submissions to Ambiente & Sociedade, including original articles, literature reviews and book reviews."
+  },
+  "reference": {
+    "label": "Ambiente & Sociedade — Instruções aos autores",
+    "url": "https://www.scielo.br/journal/asoc/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ambiente-e-sociedade-submission/citation.csl",
+  "params": {
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Enter the title in Portuguese when the manuscript is in another language."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Exactly three keywords in Portuguese, separated by semicolons, for another manuscript language."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the title in English when the manuscript is in another language."
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文题名",
+        "en": "Spanish title"
+      },
+      "description": "Enter the title in Spanish when the manuscript is in another language."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "Exactly three keywords in Spanish, separated by semicolons, for another manuscript language."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "authorship",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "authorship": {
+          "zh": "作者信息",
+          "en": "Authorship"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "review",
+        "book"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "原创研究",
+          "en": "Original article"
+        },
+        "review": {
+          "zh": "文献综述",
+          "en": "Literature review"
+        },
+        "book": {
+          "zh": "书评",
+          "en": "Book review"
+        }
+      },
+      "default": "article"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "supplementary-material",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "anonymous-conflicts",
+    "data-availability",
+    "anonymous-data-availability",
+    "ethics",
+    "anonymous-ethics",
+    "open-science",
+    "ai-use",
+    "correspondence",
+    "reviewers",
+    "book-reference",
+    "reviewed-author"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "open-science",
+      "correspondence",
+      "reviewers"
+    ]
+  }
+}

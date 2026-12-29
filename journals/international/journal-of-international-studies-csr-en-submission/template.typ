@@ -21,7 +21,7 @@
   if part=="contributions" and au.len()>0{
     set page(paper:"a4",margin:1in,header:none,footer:none)
     block(width:100%,below:12pt,sticky:true,align(center,ft([Author Contributions],p:14pt,w:"bold")))
-    strong(meta.title)
+    par(justify: false, first-line-indent: 0pt, strong(meta.title))
     parbreak()
     let roles=get("signed_contributions").split("\n")
     for (i,a) in au.enumerate(){
@@ -46,7 +46,7 @@
       },
       footer:context{place(top+center,dy:23.05pt,ft(str(counter(page).get().first()),p:10pt))})
     v(-17.55pt)
-    block(width:295.75pt,below:12pt,sticky:true,ft(meta.title,p:16pt,w:"bold"))
+    block(width:295.75pt,below:12pt,sticky:true,par(justify: false, first-line-indent: 0pt, ft(meta.title,p:16pt,w:"bold")))
     for (i,a) in au.enumerate(){
       let r=a.at("academic_title",default:ranks.at(i,default:""))
       let e=a.at("email",default:"")

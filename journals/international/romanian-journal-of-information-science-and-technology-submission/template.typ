@@ -48,7 +48,7 @@
   if mode=="manuscript"{
     block(width:100%,below:18pt,[#text(size:10pt,weight:"bold",[ROMANIAN JOURNAL OF INFORMATION SCIENCE AND TECHNOLOGY])])
   }
-  align(center,text(size:17pt,weight:"bold",hyphenate:false,meta.title))
+  align(center,par(justify: false, first-line-indent: 0pt, text(size:17pt,weight:"bold",hyphenate:false,meta.title)))
   if not meta.is_blind and au.len()>0{
     v(14pt)
     let af=au.map(a=>a.at("affiliation",default:"")).filter(has).dedup()

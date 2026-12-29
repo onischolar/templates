@@ -4,6 +4,7 @@
   let get(k,d:"")=meta.at(k,default:d)
   let slot(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ])
+  let combined(a,b)=if has(a) and has(b) and a!=b{a+parbreak()+b}else if has(a){a}else{b}
   let ar=str(get("lang",d:"ar-SA")).starts-with("ar")
   let lng=if ar{"ar"}else{"en"}
   let tr(en,ara)=if ar{ara}else{en}
@@ -100,7 +101,7 @@
     if named and has(slot("acknowledgements")){
       front(tr([Acknowledgements],[الشكر والتقدير]),{set text(size:if ar{14pt}else{12pt});set par(first-line-indent:(amount:1cm,all:true),justify:true);slot("acknowledgements")})
     }
-    let arabic-abstract=if ar and has(slot("abstract")){slot("abstract")}else{slot("abstract_ar")}
+    let arabic-abstract=if ar{combined(slot("abstract"),slot("abstract_ar"))}else{slot("abstract_ar")}
     if has(arabic-abstract) {
       set text(font:ar-face,lang:"ar",dir:rtl,size:14pt,top-edge:14pt)
       front([مستخلص الرسالة باللغة العربية],{
@@ -108,11 +109,11 @@
         arabic-abstract
       })
     }
-    if has(if ar{slot("abstract_en")}else{slot("abstract")}) {
+    if has(if ar{slot("abstract_en")}else{combined(slot("abstract"),slot("abstract_en"))}) {
       set text(font:latin-serif,lang:"en",dir:ltr,size:12pt,top-edge:12pt)
       front([Abstract],{
         set par(first-line-indent:(amount:1cm,all:true),leading:0pt,spacing:0pt,justify:true)
-        if ar{slot("abstract_en")}else{slot("abstract")}
+        if ar{slot("abstract_en")}else{combined(slot("abstract"),slot("abstract_en"))}
       })
     }
     front(tr([Table of Contents],[قائمة المحتويات]),{

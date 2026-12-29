@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="tr-TR" page-range-format="minimal">
+  <info>
+    <title>Istanbul Medipol University Institute of Health Sciences</title>
+    <id>http://www.zotero.org/styles/istanbul-medipol-health-sciences</id>
+    <link href="http://www.zotero.org/styles/istanbul-medipol-health-sciences" rel="self"/>
+    <link href="https://www.medipol.edu.tr/sites/default/files/2022-08/Saglik_Bilimleri_Enstitusu_Tez_Yazim_Kilavuzu.pdf" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <updated>2026-12-29T00:00:00+00:00</updated>
+  </info>
+  <locale xml:lang="tr"><terms><term name="et-al">ve ark.</term><term name="page" form="short"><single>s.</single><multiple>ss.</multiple></term></terms></locale>
+  <macro name="author"><names variable="author"><name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", "/><substitute><names variable="editor"/></substitute></names></macro>
+  <macro name="title"><group delimiter=". "><text macro="author"/><text variable="title"/></group></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="publisher"><group delimiter=", "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="(" suffix=")" delimiter=","><text variable="citation-number"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></layout>
+  </citation>
+  <bibliography second-field-align="flush" et-al-min="7" et-al-use-first="6">
+    <layout suffix=".">
+      <text variable="citation-number" suffix="."/>
+      <choose>
+        <if type="article-journal article-magazine article-newspaper" match="any">
+          <group delimiter=". "><text macro="title"/><text variable="container-title" form="short"/><group delimiter=", "><group delimiter=":"><group delimiter=""><text variable="volume"/><text variable="issue" prefix="(" suffix=")"/></group><text variable="page"/></group><text macro="year"/></group></group>
+        </if>
+        <else-if type="chapter paper-conference" match="any">
+          <group delimiter=". "><text macro="title"/><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group><group delimiter=" "><text term="in" text-case="capitalize-first" suffix=":"/><names variable="editor"><name initialize-with="" name-as-sort-order="all" sort-separator=" "/><label prefix=", " form="long"/></names><text variable="container-title"/></group><group delimiter=", "><text macro="publisher"/><text macro="year"/></group></group>
+        </else-if>
+        <else-if type="webpage">
+          <group delimiter=", "><text macro="title"/><text variable="URL"/><date variable="accessed" prefix="(" suffix=")" delimiter="."><date-part name="day"/><date-part name="month" form="numeric"/><date-part name="year"/></date></group>
+        </else-if>
+        <else-if type="thesis"><group delimiter=", "><text macro="title"/><text variable="genre"/><text macro="publisher"/><text macro="year"/></group></else-if>
+        <else><group delimiter=". "><text macro="author"/><group delimiter=", "><text variable="title"/><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group><number variable="edition" suffix=". baskı"/><text macro="publisher"/><text macro="year"/></group></group></else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>

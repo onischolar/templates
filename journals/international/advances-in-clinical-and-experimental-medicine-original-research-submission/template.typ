@@ -212,7 +212,7 @@
   if mode=="metadata"{submission-metadata()}
   else if mode=="abstract"{title();abstracts()}
   else if mode=="references"{refs()}
-  else if mode=="graphical-abstract"{if has(s("graphical-abstract")){s("graphical-abstract")}else{title()}}
+  else if mode=="graphical-abstract"{if has(s("graphical-abstract")){{show figure.where(kind:image):set figure(numbering:none);s("graphical-abstract")}}else{title()}}
   else if mode=="supplement"{title();supplement();refs()}
   else if mode in ("tables","figures","legends"){
     set footnote.entry(separator:none)
@@ -250,7 +250,7 @@
       replay(image,legend:true)
       s("figure-legends")
     }
-    if mode=="complete"{supplement();field([Graphical abstract],s("graphical-abstract"))}
+    if mode=="complete"{supplement();{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}
     else if has(s("graphical-abstract")){block(width:100%,above:lead,[The graphical abstract is supplied separately. Choose Graphical abstract.])}
     if mode!="complete" and named and (has(fund) or has(conflict-value) or has(s("acknowledgements")) or has(s("author-contributions"))){
       block(width:100%,above:lead,[Funding, conflicts of interest, acknowledgments and author contributions are entered in the submission system. Choose Submission metadata.])

@@ -234,7 +234,7 @@
     }
   }
   else if mode=="supplement"{title-line();supplementary();refs()}
-  else if mode=="graphical-abstract"{title-line();s("graphical-abstract")}
+  else if mode=="graphical-abstract"{title-line();{show figure.where(kind:image):set figure(numbering:none);s("graphical-abstract")}}
   else if mode in ("artwork","tables"){capture(place-art(narrative()),source-only:true);replay(kind:if mode=="tables"{table}else{image})}
   else{
     if named{author-page();pagebreak(weak:true)}
@@ -248,7 +248,7 @@
     field([Figure legends],s("figure-legends"))
     if has(s("appendix")){pagebreak(weak:true);supplementary()}else if mode=="complete"{supplementary()}
     if (has(s("supplementary")) or has(s("supplementary-references"))) and mode!="complete"{block([Supplementary material is supplied separately. Choose Supplementary material.])}
-    if has(s("graphical-abstract")){if mode=="complete"{field([Graphical abstract],s("graphical-abstract"))}else{block([Graphical abstract is supplied separately. Choose Graphical abstract.])}}
+    if has(s("graphical-abstract")){if mode=="complete"{{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}else{block([Graphical abstract is supplied separately. Choose Graphical abstract.])}}
     if named and has(s("cover-letter")){if mode=="complete"{field([Cover letter],s("cover-letter"))}else{block(width:100%,above:6pt,below:6pt,[Choose Cover letter to export the text for the online submission system.])}}
   }
 }

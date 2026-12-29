@@ -70,7 +70,7 @@
       v(10pt)
       rule(w: 3pt)
     }))
-  block(width: 100%, above: 29pt, below: 20pt, sticky: true, align(center, text(size: 17pt, weight: "bold", meta.title)))
+  block(width: 100%, above: 29pt, below: 20pt, sticky: true, align(center, par(justify: false, first-line-indent: 0pt, text(size: 17pt, weight: "bold", meta.title))))
   if authors.len() > 0 {
     for group in authors.chunks(2) {
       grid(columns: (1fr,) * group.len(), gutter: 11pt, align: center + top, ..group.map(a => block({

@@ -31,6 +31,7 @@
   show footnote.entry:set text(size:12pt)
   show footnote.entry:set par(leading:15.6pt,first-line-indent:0pt)
   show footnote:f=>{h(0.25em,weak:true); [(#f.body)]}
+  set footnote.entry(separator: none, clearance: 0pt, gap: 0pt)
   show footnote.entry:none
   let field(label,value,level:1)=if has(value) {
     heading(level:level,numbering:none,label)

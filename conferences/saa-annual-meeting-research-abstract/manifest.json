@@ -1,0 +1,88 @@
+{
+  "id": "saa-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国考古学会（SAA）年会研究摘要",
+    "en": "Society for American Archaeology (SAA) Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于SAA 年会个人论文、研究及海报研究摘要的撰写与核对。",
+    "en": "Complete research abstract drafting copy for SAA individual papers, research reports and posters."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "SAA 2027 Submission Guidelines and Formats",
+    "url": "https://www.saa.org/AnnualMeeting/SAAAnnualMeeting/Submissions.aspx"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "主题",
+        "en": "Topic"
+      },
+      "description": "Topic or session selected for your submission."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation type"
+      },
+      "description": "Contributed paper, report or poster."
+    },
+    "human_remains": {
+      "type": "string",
+      "label": {
+        "zh": "展示遗骸影像",
+        "en": "Human remains images"
+      },
+      "description": "Indicate whether the presentation includes images of human remains.",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      },
+      "default": "unspecified"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "english-translation",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  }
+}

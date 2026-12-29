@@ -1,0 +1,99 @@
+{
+  "id": "asian-journal-of-business-and-accounting-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "亚洲商业与会计杂志投稿",
+    "en": "Asian Journal of Business and Accounting Submission"
+  },
+  "description": {
+    "zh": "适用于《亚洲商业与会计杂志》的英文研究稿件。",
+    "en": "English research manuscripts for Asian Journal of Business and Accounting."
+  },
+  "lang": "en",
+  "category": "journal",
+  "class": "article",
+  "reference": {
+    "label": "Author Guidelines",
+    "url": "https://ajba.um.edu.my/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/asian-journal-of-business-and-accounting-research-submission/ajba-apa6.csl",
+  "slotOrder": [
+    "correspondence",
+    "author-note",
+    "author-contributions",
+    "abstract",
+    "abstract-type",
+    "abstract-aim",
+    "abstract-method",
+    "abstract-results",
+    "abstract-originality",
+    "abstract-implications",
+    "abstract-limitations",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "data-availability",
+    "data-availability-blind",
+    "notes",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the manuscript or cover page; anonymity is independent.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete manuscript for checking"
+        }
+      }
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类",
+        "en": "JEL classification"
+      },
+      "description": "JEL codes, e.g. M40, G30, I14.",
+      "default": "",
+      "setup": false
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Full institutional or corresponding author mailing address.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

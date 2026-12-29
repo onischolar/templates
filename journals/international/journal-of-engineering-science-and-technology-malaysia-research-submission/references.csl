@@ -37,7 +37,16 @@
           </if>
           <else-if type="paper-conference">
             <text variable="title"/>
-            <group delimiter=", "><text variable="container-title" font-style="italic"/><text variable="event-place"/><text variable="page"/></group>
+            <group delimiter=", "><choose><if variable="container-title"><text variable="container-title" font-style="italic"/></if><else><text variable="event" font-style="italic"/></else></choose><text variable="event-place"/><text variable="page"/></group>
+          </else-if>
+          <else-if type="chapter">
+            <text variable="title"/>
+            <group delimiter=", " prefix="In ">
+              <names variable="editor"><name name-as-sort-order="all" sort-separator=", " initialize-with="." delimiter="; " and="text" delimiter-precedes-last="always"/><label form="short" text-case="capitalize-first" prefix=" (" suffix=")"/></names>
+              <text variable="container-title" font-style="italic"/>
+              <choose><if is-numeric="edition"><number variable="edition" form="ordinal" suffix=" ed."/></if><else><text variable="edition"/></else></choose>
+            </group>
+            <group delimiter=", "><text macro="pub"/><text variable="page"/></group>
           </else-if>
           <else-if type="thesis">
             <text variable="title" font-style="italic"/>

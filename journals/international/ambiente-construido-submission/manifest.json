@@ -1,0 +1,144 @@
+{
+  "id": "ambiente-construido-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt",
+  "name": {
+    "zh": "巴西《建成环境》（Ambiente Construído）投稿稿",
+    "en": "Ambiente Construído Submission"
+  },
+  "description": {
+    "zh": "适用于巴西《建成环境》（Ambiente Construído）的原创研究论文。",
+    "en": "For research submissions to Ambiente Construído."
+  },
+  "reference": {
+    "label": "Ambiente Construído — Instruções aos autores",
+    "url": "https://www.scielo.br/journal/ac/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ambiente-construido-submission/citation.csl",
+  "params": {
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Enter the title in Portuguese when the manuscript is in another language."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Exactly three keywords in Portuguese, separated by semicolons, for another manuscript language."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the title in English when the manuscript is in another language."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "authorship",
+        "supplement",
+        "complete",
+        "letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "authorship": {
+          "zh": "作者信息",
+          "en": "Authorship"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        },
+        "letter": {
+          "zh": "编辑回信",
+          "en": "Letter to editor"
+        }
+      },
+      "default": "main"
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "options": [
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "on": {
+          "zh": "显示（投稿）",
+          "en": "Show (submission)"
+        },
+        "off": {
+          "zh": "隐藏（阅读稿）",
+          "en": "Hide (reading copy)"
+        }
+      },
+      "default": "on"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "supplementary-material",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "anonymous-conflicts",
+    "data-availability",
+    "anonymous-data-availability",
+    "ethics",
+    "anonymous-ethics",
+    "open-science",
+    "ai-use",
+    "correspondence",
+    "editor-letter",
+    "anonymous-editor-letter"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "open-science",
+      "correspondence",
+      "editor-letter"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "law-and-society-global-meeting-paper-abstract",
+  "name": {
+    "zh": "法律与社会全球大会（LSA）论文摘要",
+    "en": "Global Meeting on Law and Society (LSA) Paper Abstract"
+  },
+  "description": {
+    "zh": "适用于 Law and Society Association 法律与社会全球大会个人论文摘要撰写及线上投稿字段核对。",
+    "en": "Individual paper abstract drafting and online submission field checking for the Global Meeting on Law and Society (LSA)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "2027 Global Meeting on Law and Society — Abstract Guidelines",
+    "url": "https://www.lawandsociety.org/abstract-guidelines-from-program-committee-hong-kong-2027/"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy or abstract text for copying to the conference system.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "abstract": {
+          "zh": "网站摘要文本",
+          "en": "Online abstract text"
+        }
+      },
+      "setup": true
+    },
+    "primary_keyword": {
+      "type": "string",
+      "label": {
+        "zh": "主关键词",
+        "en": "Primary keyword"
+      },
+      "description": "One primary topic or methodological keyword selected on the submission website."
+    },
+    "secondary_keyword": {
+      "type": "string",
+      "label": {
+        "zh": "次关键词",
+        "en": "Secondary keyword"
+      },
+      "description": "Optional second topic or methodological keyword."
+    },
+    "network": {
+      "type": "string",
+      "label": {
+        "zh": "研究网络",
+        "en": "CRN / RCSL"
+      },
+      "description": "Collaborative Research Network or RCSL working group, if applicable."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenter"
+      },
+      "description": "Author designated to present the paper."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "network",
+      "presenter"
+    ]
+  }
+}

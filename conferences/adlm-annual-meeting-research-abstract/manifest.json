@@ -1,0 +1,74 @@
+{
+  "id": "adlm-annual-meeting-research-abstract",
+  "name": {
+    "zh": "检验与实验室医学协会（ADLM，原 AACC）年会研究摘要",
+    "en": "ADLM Annual Meeting (formerly AACC) Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 ADLM 年度科学会与临床实验室展览会在线海报研究摘要。",
+    "en": "Poster research abstract for the ADLM Annual Scientific Meeting and Clinical Lab Expo, formerly AACC."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ADLM 2027 Poster Abstract Submission Template and Guidelines",
+    "url": "https://meeting.myadlm.org/abstracts/submission-guidelines"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "会议主题",
+        "en": "Topic"
+      },
+      "description": "Topic or scientific group selected in the submission form."
+    },
+    "secondary_topic": {
+      "type": "string",
+      "label": {
+        "zh": "第二主题",
+        "en": "Secondary topic"
+      },
+      "description": "Optional second scientific topic."
+    },
+    "presenter_id": {
+      "type": "string",
+      "label": {
+        "zh": "会员编号",
+        "en": "ADLM ID"
+      },
+      "description": "ADLM account identifier of the first author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "ai-declaration",
+    "results",
+    "conclusion",
+    "competing-interests",
+    "competing-interests-blind",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "presenter_id"
+    ]
+  }
+}

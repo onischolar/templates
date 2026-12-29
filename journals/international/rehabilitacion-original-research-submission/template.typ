@@ -198,7 +198,7 @@
     if not appendix-only{field([Supplementary material],s("supplementary"));field([Reporting checklist],s("reporting-checklist"));field([Study protocol],s("protocol"));field([Video legends],s("video-legends"))}
   }
   if mode=="title-page"{title-page()}
-  else if mode=="graphical"{title();field([Graphical abstract],s("graphical-abstract"))}
+  else if mode=="graphical"{title();{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}
   else if mode=="highlights"{title();field([Highlights],s("highlights"))}
   else if mode=="cover"{
     title(value:[Cover letter])
@@ -240,7 +240,7 @@
     field([AI disclosure],ai-value)
     refs()
     field([Figure legends],s("figure-legends"))
-    if mode=="complete"{field([Graphical abstract],s("graphical-abstract"));field([Highlights],s("highlights"));supplement();if named{field([Cover letter],s("cover-letter"));field([Prior presentation],s("presentation"));field([AI use in cover letter],s("ai-cover"))}}
+    if mode=="complete"{{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))};field([Highlights],s("highlights"));supplement();if named{field([Cover letter],s("cover-letter"));field([Prior presentation],s("presentation"));field([AI use in cover letter],s("ai-cover"))}}
     else if ("supplementary","reporting-checklist","protocol","video-legends").any(k=>has(s(k))){[Supporting files, including appendices, protocols, and reporting checklists, are submitted separately. Choose Supplementary material.];parbreak()}
     if mode=="main"{supplement(appendix-only:true)}
     if mode=="main" and has(s("graphical-abstract")){[The graphical abstract is supplied separately. Choose Graphical abstract.];parbreak()}

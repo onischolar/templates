@@ -1,0 +1,69 @@
+{
+  "id": "easd-annual-meeting-research-abstract",
+  "name": {
+    "zh": "欧洲糖尿病研究协会（EASD）年会研究摘要",
+    "en": "EASD Annual Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 EASD 大会在线研究摘要的撰写与核对。",
+    "en": "Complete drafting copy for EASD research meeting abstracts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "EASD 2026 Guidance through the Abstract Submission Programme",
+    "url": "https://www.easd.org/uploads/EASD2026_Guidance_Abstract-Submission.pdf"
+  },
+  "params": {
+    "study_group": {
+      "type": "string",
+      "label": {
+        "zh": "研究组",
+        "en": "Study group"
+      },
+      "description": "Study group name or acronym."
+    },
+    "study_type": {
+      "type": "string",
+      "label": {
+        "zh": "研究类别",
+        "en": "Study information"
+      },
+      "description": "Study category selected in the submission form."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "conclusion",
+    "trial-registration",
+    "ethics",
+    "competing-interests",
+    "competing-interests-blind",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "study_group"
+    ]
+  }
+}

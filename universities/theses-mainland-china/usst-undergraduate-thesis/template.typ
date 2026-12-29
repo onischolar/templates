@@ -129,6 +129,7 @@
   let title(t,c)={recto();heading(t,numbering:none);c}
   let notes=g("endnotes")==true
   let nc=counter("usst-note")
+  set footnote.entry(separator: none, clearance: 0pt, gap: 0pt) if notes
   show footnote.entry: note=>if notes{[]}else{note}
   show footnote: note=>if not notes{note}else{
     nc.step()

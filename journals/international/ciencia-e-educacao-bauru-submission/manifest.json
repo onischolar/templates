@@ -1,0 +1,151 @@
+{
+  "id": "ciencia-e-educacao-bauru-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "name": {
+    "zh": "《科学与教育》（Ciência & Educação，Bauru）投稿稿",
+    "en": "Ciência & Educação (Bauru) Submission"
+  },
+  "description": {
+    "zh": "适用于《科学与教育》（Ciência & Educação，Bauru）的葡英西语研究论文投稿。",
+    "en": "For Portuguese, English and Spanish research submissions to Ciência & Educação (Bauru)."
+  },
+  "reference": {
+    "label": "Ciência & Educação — Instruções aos autores",
+    "url": "https://www.scielo.br/journal/ciedu/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/ciencia-e-educacao-bauru-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, title page, cover letter or complete checking copy.",
+      "default": "main",
+      "options": [
+        "main",
+        "title",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "独立题名页",
+          "en": "Title page"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        }
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Enter the title in Portuguese when the manuscript is in another language."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Up to five keywords in Portuguese, separated by semicolons, for another manuscript language."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the title in English when the manuscript is in another language."
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文题名",
+        "en": "Spanish title"
+      },
+      "description": "Enter the title in Spanish when the manuscript is in another language."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "Up to five keywords in Spanish, separated by semicolons, for another manuscript language."
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Corresponding email"
+      },
+      "description": "Email of the corresponding author only."
+    },
+    "corresponding_name": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "Full name of the corresponding author (if supplied, only this author’s email is printed)."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "ethics",
+    "anonymous-ethics",
+    "data-availability",
+    "anonymous-data-availability",
+    "conflicts",
+    "anonymous-conflicts",
+    "open-science",
+    "ai-use",
+    "cover-letter",
+    "author-responsibility"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "ethics",
+      "data-availability",
+      "conflicts",
+      "cover-letter",
+      "author-responsibility"
+    ],
+    "privateFields": [
+      "corresponding_email",
+      "corresponding_name"
+    ]
+  }
+}

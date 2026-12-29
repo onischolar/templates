@@ -141,7 +141,7 @@
     }
     next()
   }
-  let primary-abstract=if has(s("abstract")){s("abstract")}else{s(if en{"abstract-en"}else{"abstract-hr"})}
+  let primary-abstract=(s("abstract"),s(if en{"abstract-en"}else{"abstract-hr"})).filter(has).join(parbreak())
   if seminar{
     summary(english:en,primary-abstract,meta.keywords_list)
   }else{

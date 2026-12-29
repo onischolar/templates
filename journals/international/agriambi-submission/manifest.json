@@ -1,22 +1,122 @@
 {
   "id": "agriambi-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
   "name": {
     "zh": "《巴西农业与环境工程杂志》投稿稿",
     "en": "Revista Brasileira de Engenharia Agrícola e Ambiental (Agriambi) Manuscript"
   },
   "description": {
-    "zh": "Agriambi 原创研究、文献综述投稿稿，双语摘要与连续行号。",
-    "en": "Agriambi original and literature review articles with bilingual abstracts and continuous line numbers."
+    "zh": "适用于巴西《农业与环境工程杂志》（Agriambi）的研究论文及综述投稿。",
+    "en": "For research articles and literature reviews submitted to Revista Brasileira de Engenharia Agrícola e Ambiental (Agriambi)."
   },
-  "category": "journal",
-  "lang": "en-US",
   "reference": {
-    "label": "Revista Brasileira de Engenharia Agrícola e Ambiental (Agriambi) — Instructions for authors",
-    "url": "https://new.scielo.br/journal/rbeaa/about/?ilang=en"
+    "label": "Agriambi — Instruções aos autores (2026)",
+    "url": "https://www.agriambi.com.br/instrucoes-portugues.pdf"
   },
   "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/agriambi-submission/references.csl",
-  "requires": "0.19.0",
   "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Enter the title in Portuguese when the manuscript is in another language."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Exactly three keywords in Portuguese, separated by semicolons, for another manuscript language."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": "Choose whether the research received funding; add details in Funding if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "funded",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "funded": {
+          "zh": "获资助",
+          "en": "Funded"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "Choose whether conflicts exist; provide the declaration in the manuscript setting.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "declared",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "declared": {
+          "zh": "有冲突",
+          "en": "Declared"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "No conflict"
+        }
+      }
+    },
     "article_type": {
       "type": "string",
       "label": {
@@ -39,35 +139,6 @@
         }
       },
       "default": "original",
-      "setup": true
-    },
-    "document_part": {
-      "type": "string",
-      "label": {
-        "zh": "导出文件",
-        "en": "Document output"
-      },
-      "description": "Main manuscript, supplemental data or complete proof.",
-      "options": [
-        "main",
-        "supplement",
-        "complete"
-      ],
-      "optionLabels": {
-        "main": {
-          "zh": "投稿主稿",
-          "en": "Main manuscript"
-        },
-        "supplement": {
-          "zh": "补充材料",
-          "en": "Supplementary documents"
-        },
-        "complete": {
-          "zh": "完整核对稿",
-          "en": "Complete proof"
-        }
-      },
-      "default": "main",
       "setup": true
     },
     "line_numbers": {
@@ -94,65 +165,70 @@
       "default": "on",
       "setup": true
     },
-    "title_pt": {
-      "type": "string",
-      "label": {
-        "zh": "葡文题名",
-        "en": "Portuguese title"
-      },
-      "description": "Portuguese counterpart of the English title."
-    },
-    "keywords_pt": {
-      "type": "string",
-      "label": {
-        "zh": "葡文关键词",
-        "en": "Portuguese keywords"
-      },
-      "description": "Three to five keywords separated by commas."
-    },
     "research_institution": {
       "type": "string",
       "label": {
-        "zh": "研究单位",
+        "zh": "研究开展单位",
         "en": "Research institution"
       },
-      "description": "Institution and city where the research was carried out."
+      "description": "Institution and location where the research was conducted; shown only in the named copy."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "简短页眉题名",
+        "en": "Short running title"
+      },
+      "description": "Optional brief title for even-page running heads."
     }
   },
   "slotOrder": [
+    "highlights",
     "abstract",
+    "abstract-en",
+    "abstract-pt",
     "body",
-    "bibliography",
-    "appendix",
-    "tables",
     "figures",
+    "tables",
+    "conclusions",
     "author-contributions",
-    "acknowledgements",
     "funding",
-    "competing-interests",
-    "anonymous-competing-interests",
+    "conflicts",
+    "anonymous-conflicts",
     "data-availability",
     "anonymous-data-availability",
-    "ai-use",
-    "supplementary",
-    "abstract-pt",
-    "highlights",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "annexes",
+    "supplementary-material",
     "ethics",
     "anonymous-ethics",
+    "open-science",
+    "ai-use",
+    "competing-interests",
+    "anonymous-competing-interests",
+    "supplementary",
     "anonymous-author-contributions"
   ],
+  "requires": "0.19.0",
   "review": {
     "privateSlots": [
-      "author-note",
-      "author-contributions",
       "acknowledgements",
-      "funding",
+      "author-contributions",
+      "author-note",
       "competing-interests",
+      "conflicts",
+      "correspondence",
+      "cover-letter",
       "data-availability",
       "ethics",
-      "cover-letter",
+      "funding",
+      "open-science",
       "previous-presentation"
+    ],
+    "privateFields": [
+      "research_institution"
     ]
-  },
-  "class": "article"
+  }
 }

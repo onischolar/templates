@@ -57,7 +57,7 @@
   }))
   v(20pt)
   if has(meta.title) {
-    block(width: 100%, below: 12pt, align(center, text(size: 13pt, weight: "bold", hyphenate: false, upper(meta.title))))
+    block(width: 100%, below: 12pt, align(center, par(justify: false, first-line-indent: 0pt, text(size: 13pt, weight: "bold", hyphenate: false, upper(meta.title)))))
   }
   if authors.len() > 0 {
     block(width: 100%, below: 8pt, align(center, text(size: 11pt, authors.map(a => [#a.name#if has(sup(a)) {super(sup(a))}]).join(", "))))

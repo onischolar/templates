@@ -76,11 +76,16 @@
   if g("abstract_zh")!="" or "abstract-zh" in slots or "abstract-en" in slots{
     [#metadata([摘要])<cczu-front>];v(36pt);cen(g("title_zh"));v(24pt)
     set text(font:face,lang:"zh")
+    let cn-slots=(slots.at("abstract-zh",default:[]),slots.at("abstract-en",default:[])).filter(x=>x not in (none,[]))
     if g("abstract_zh")!=""{
       let a=g("abstract_zh").split("\n\n")
       [#strong[摘要]：#a.first()]
       for b in a.slice(1){par(b)}
-    }else{[#strong[摘要]：#slots.at("abstract-zh",default:slots.at("abstract-en",default:[]))]}
+      for c in cn-slots{parbreak();c}
+    }else if cn-slots.len()>0{
+      [#strong[摘要]：#cn-slots.first()]
+      for c in cn-slots.slice(1){parbreak();c}
+    }
     let ks=if g("keywords_zh")!=""{g("keywords_zh")}else if meta.keywords_en_list.len()>0{meta.keywords_en_list.join("、")}else{""}
     if ks!=""{v(18pt);plain([#strong[关键词]：#ks])}
     new()

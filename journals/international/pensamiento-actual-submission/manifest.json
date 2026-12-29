@@ -1,0 +1,130 @@
+{
+  "id": "pensamiento-actual-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-CR",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Pensamiento Actual",
+    "zh": "《当代思想》（哥斯达黎加）投稿"
+  },
+  "description": {
+    "en": "Research manuscripts for Pensamiento Actual, with bilingual titles and abstracts, numbered sections, double-spaced text and APA references.",
+    "zh": "适用于《当代思想》（哥斯达黎加）研究论文投稿，支持双语题名与摘要、编号章节、双倍行距及APA文献。"
+  },
+  "reference": {
+    "label": "Guía para la presentación de trabajos – Pensamiento Actual",
+    "url": "https://revistas.ucr.ac.cr/index.php/rpensamiento-actual/about/submissions"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for a manuscript in another language.",
+        "zh": "外语稿的西语题名。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Spanish keywords separated by commas.",
+        "zh": "西语关键词，以逗号分隔。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出范围"
+      },
+      "options": [
+        "main",
+        "declaration"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Article manuscript",
+          "zh": "论文主稿"
+        },
+        "declaration": {
+          "en": "Originality letter",
+          "zh": "原创声明"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "author_location": {
+      "type": "string",
+      "label": {
+        "en": "Author location",
+        "zh": "作者所在地"
+      },
+      "description": {
+        "en": "City and country in author order; separate multiple values with semicolons.",
+        "zh": "按作者顺序填写城市和国家，以分号分隔。"
+      }
+    },
+    "declaration_place_date": {
+      "type": "string",
+      "label": {
+        "en": "Place and date",
+        "zh": "地点及日期"
+      },
+      "description": {
+        "en": "Place and date for the signed letter.",
+        "zh": "签署声明书的地点和日期。"
+      }
+    },
+    "declaration_nationalities": {
+      "type": "string",
+      "label": {
+        "en": "Nationalities",
+        "zh": "作者国籍"
+      },
+      "description": {
+        "en": "Author nationalities in order, separated by semicolons, for the signed letter only.",
+        "zh": "按作者顺序填写国籍，用分号分隔，仅用于声明书。"
+      }
+    },
+    "declaration_ids": {
+      "type": "string",
+      "label": {
+        "en": "Identification numbers",
+        "zh": "证件号码"
+      },
+      "description": {
+        "en": "Author identification numbers in order, separated by semicolons, for the signed letter only.",
+        "zh": "按作者顺序填写证件号码，用分号分隔，仅用于声明书。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusions",
+    "acknowledgements",
+    "funding",
+    "funding-blind",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "originality-declaration",
+    "author-bio"
+  ]
+}

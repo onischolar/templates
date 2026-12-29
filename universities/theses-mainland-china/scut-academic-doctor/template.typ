@@ -220,6 +220,7 @@
   set footnote(numbering:n=>[注#n])
   let is-end=g("endnotes")==true
   let en-counter=counter("scut-endnote")
+  set footnote.entry(separator: none, clearance: 0pt, gap: 0pt) if is-end
   show footnote.entry: note => if is-end {[]} else {note}
   show footnote: note => if not is-end {note} else {
     en-counter.step()

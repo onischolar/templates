@@ -1,0 +1,163 @@
+{
+  "id": "journal-of-polytechnic-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "《理工学报》（Journal of Polytechnic）投稿论文",
+    "en": "Journal of Polytechnic Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于加齐大学《Journal of Polytechnic》（Politeknik Dergisi）的土耳其语、英语研究论文、综述及技术简报，含摘要首页。",
+    "en": "Research articles, reviews and technical notes for the Journal of Polytechnic (Politeknik Dergisi), including the required summary page."
+  },
+  "lang": "tr-TR",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/journal-of-polytechnic-research-submission/references.csl",
+  "reference": {
+    "label": "Politeknik Dergisi Yazım Kuralları (27 Nisan 2026)",
+    "url": "https://dergipark.org.tr/tr/pub/politeknik/writing-rules"
+  },
+  "slotOrder": [
+    "highlights",
+    "graphical-abstract-text",
+    "graphical-abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-originality",
+    "abstract-results",
+    "abstract-conclusion",
+    "abstract-conclusions",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "body",
+    "symbols",
+    "abbreviations",
+    "acknowledgements",
+    "funding",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "author-contributions",
+    "competing-interests",
+    "competing-interests-blind",
+    "data-availability",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "description": "Makalenin türü / Manuscript type.",
+      "options": [
+        "research",
+        "review",
+        "technical"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        },
+        "technical": {
+          "zh": "技术简报",
+          "en": "Technical note"
+        }
+      },
+      "setup": true
+    },
+    "title_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土耳其语题名",
+        "en": "Turkish title"
+      },
+      "default": "",
+      "description": "Türkçe başlık / Turkish title if the main manuscript is in English."
+    },
+    "keywords_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土耳其语关键词",
+        "en": "Turkish keywords"
+      },
+      "default": "",
+      "description": "Türkçe anahtar kelimeler, virgülle ayırın / Turkish keywords, comma separated."
+    },
+    "ethics_status": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "default": "unspecified",
+      "description": "Etik izin durumu / Ethics approval status.",
+      "options": [
+        "unspecified",
+        "not-required",
+        "required"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "not-required": {
+          "zh": "无需审批",
+          "en": "Not required"
+        },
+        "required": {
+          "zh": "需要审批",
+          "en": "Required"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "default": "unspecified",
+      "description": "Çıkar çatışması durumu / Conflict of interest status.",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "declared": {
+          "zh": "有",
+          "en": "Declared"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "ethics-statement",
+      "competing-interests"
+    ],
+    "privateFields": []
+  }
+}

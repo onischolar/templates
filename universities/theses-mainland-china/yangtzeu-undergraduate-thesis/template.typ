@@ -84,7 +84,7 @@
     align(center,text(font:zh-sans,size:20pt,weight:"bold",[本科毕业论文（设计）]))
     v(1fr)
     fm(meta.title)
-    if english-title!="" { v(9pt); align(center,text(font:latin-serif,size:15pt,english-title)) }
+    if english-title!="" { v(9pt); align(center,par(justify: false, first-line-indent: 0pt, text(font:latin-serif,size:15pt,english-title))) }
     v(24pt)
     align(center,block(width:125mm,{
       if names.len()>0 { field("学生姓名",names.join("、")) }
@@ -133,7 +133,7 @@
     next()
     {
       let et=if english-title=="" {meta.title} else {english-title}
-      show heading.where(level:1): _=>align(center,text(font:latin-serif,size:18pt,weight:"bold",et))
+      show heading.where(level:1): _=>align(center,par(justify: false, first-line-indent: 0pt, text(font:latin-serif,size:18pt,weight:"bold",et)))
       roman-section([外文摘要])
     }
     {

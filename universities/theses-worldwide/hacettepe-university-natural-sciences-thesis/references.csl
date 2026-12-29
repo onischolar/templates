@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" page-range-format="expanded">
+  <info>
+    <title>Hacettepe University Institute of Science – Numeric</title>
+    <id>http://www.zotero.org/styles/hacettepe-university-natural-sciences-numeric</id>
+    <link href="http://www.zotero.org/styles/hacettepe-university-natural-sciences-numeric" rel="self"/>
+    <link href="https://fs.hacettepe.edu.tr/fenbilimleri/dosyalar/tez_yazim/TezYazimKilavuzu2018_.pdf" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <updated>2026-12-29T00:00:00+00:00</updated>
+  </info>
+  <macro name="author"><names variable="author"><name initialize-with="." and="text" delimiter=", " delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="publisher"/><text variable="title"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="place"><group delimiter=", "><text variable="publisher"/><text variable="publisher-place"/></group></macro>
+  <citation collapse="citation-number"><sort><key variable="citation-number"/></sort><layout prefix="[" suffix="]" delimiter=", "><text variable="citation-number"/><group prefix=", " delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></layout></citation>
+  <bibliography second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=", ">
+        <text macro="author"/>
+        <choose>
+          <if type="article-journal article-magazine" match="any">
+            <text variable="container-title"/>
+            <group delimiter=" "><text variable="volume"/><text macro="year" prefix="(" suffix=")"/><text variable="page"/></group>
+          </if>
+          <else-if type="chapter paper-conference" match="any">
+            <text variable="title"/>
+            <group delimiter=" "><text term="in"/><text variable="container-title"/><names variable="editor"><name initialize-with="." and="text"/><label form="short" prefix=" (" suffix=")"/></names></group>
+            <text macro="place"/><text variable="page"/><text macro="year"/>
+          </else-if>
+          <else-if type="webpage">
+            <text variable="title"/><text variable="URL"/><date variable="accessed" prefix="(" suffix=")" delimiter=" "><date-part name="day"/><date-part name="month"/><date-part name="year"/></date>
+          </else-if>
+          <else><text variable="title"/><text variable="genre"/><number variable="edition" form="ordinal"/><text macro="place"/><text macro="year"/></else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>

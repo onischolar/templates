@@ -1,0 +1,85 @@
+{
+  "id": "acep-research-forum-scientific-abstract",
+  "name": {
+    "zh": "美国急诊医师学会（ACEP）Research Forum 科研摘要",
+    "en": "ACEP Research Forum Scientific Abstract"
+  },
+  "description": {
+    "zh": "适用于美国急诊医师学会 Research Forum 科研口头报告和海报摘要的撰写、完整核对。",
+    "en": "Scientific abstract drafting and checking copy for the American College of Emergency Physicians (ACEP) Research Forum oral and poster presentations."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ACEP Research Forum Abstract Preparation, Submission and Presentation Guidelines (2026)",
+    "url": "https://www.acep.org/siteassets/sites/acep/media/research-forum/documents/rf-abstract-guidelines2.pdf"
+  },
+  "params": {
+    "category": {
+      "type": "string",
+      "label": {
+        "zh": "主要类别",
+        "en": "Primary category"
+      },
+      "description": "Primary abstract category selected in the online portal."
+    },
+    "category_second": {
+      "type": "string",
+      "label": {
+        "zh": "附加类别一",
+        "en": "Additional category 1"
+      },
+      "description": "First optional additional category."
+    },
+    "category_third": {
+      "type": "string",
+      "label": {
+        "zh": "附加类别二",
+        "en": "Additional category 2"
+      },
+      "description": "Second optional additional category."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "One designated author, listed first in the portal."
+    }
+  },
+  "slotOrder": [
+    "objectives",
+    "methods",
+    "results",
+    "conclusion",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "bibliography",
+    "funding",
+    "acknowledgements",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "competing-interests",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

@@ -4,6 +4,7 @@
   let get(k,d:"")=meta.at(k,default:d)
   let slot(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ],())
+  let combined(a,b)=if has(a) and has(b) and a!=b{a+parbreak()+b}else if has(a){a}else{b}
   let ar=str(get("lang",d:"ar-SA")).starts-with("ar")
   let L(e,a)=if ar{a}else{e}
   let afont=("Sakkal Majalla",)+latin-serif
@@ -182,12 +183,12 @@
       if has(kw){v(14pt);strong(if a{[الكلمات المفتاحية:]}else{[Key Words: ]});kw}
     }
     if ar{
-      let primary=if has(slot("abstract")){slot("abstract")}else{slot("abstract_ar")}
+      let primary=combined(slot("abstract"),slot("abstract_ar"))
       if has(primary){front(text(font:afont,lang:"ar",dir:rtl,[مستخلص الرسالة]),abstract(true,primary))}
       if has(slot("abstract_en")){front(text(font:latin-serif,lang:"en",dir:ltr,[Abstract]),abstract(false,slot("abstract_en")))}
     }else{
       if has(slot("abstract_ar")){front(text(font:afont,lang:"ar",dir:rtl,[مستخلص الرسالة]),abstract(true,slot("abstract_ar")))}
-      let primary=if has(slot("abstract")){slot("abstract")}else{slot("abstract_en")}
+      let primary=combined(slot("abstract"),slot("abstract_en"))
       if has(primary){front(text(font:latin-serif,lang:"en",dir:ltr,[Abstract]),abstract(false,primary))}
     }
     context{

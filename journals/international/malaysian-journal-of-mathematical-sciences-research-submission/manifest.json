@@ -1,0 +1,97 @@
+{
+  "id": "malaysian-journal-of-mathematical-sciences-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "马来西亚数学科学杂志投稿",
+    "en": "Malaysian Journal of Mathematical Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《马来西亚数学科学杂志》研究论文。",
+    "en": "Research manuscripts for the Malaysian Journal of Mathematical Sciences."
+  },
+  "lang": "en",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/malaysian-journal-of-mathematical-sciences-research-submission/mjms.csl",
+  "reference": {
+    "label": "Format of Manuscript and 2025 Template",
+    "url": "https://mjms.upm.edu.my/format.html"
+  },
+  "slotOrder": [
+    "author-note",
+    "correspondence",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the manuscript or a separate submission file.",
+      "default": "full",
+      "setup": true,
+      "options": [
+        "full",
+        "title-page"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整稿",
+          "en": "Full manuscript"
+        },
+        "title-page": {
+          "zh": "封面页",
+          "en": "Cover page"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict status"
+      },
+      "description": "Select the declaration or supply your own details.",
+      "default": "unspecified",
+      "setup": true,
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Unspecified"
+        },
+        "none": {
+          "zh": "无利益冲突",
+          "en": "No conflict"
+        },
+        "declared": {
+          "zh": "有声明",
+          "en": "Declared"
+        }
+      }
+    }
+  }
+}

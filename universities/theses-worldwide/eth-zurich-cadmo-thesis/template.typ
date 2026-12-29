@@ -74,7 +74,7 @@
     set text(font: latin-sans + zh-sans)
     move(dx: -24pt, image("ETHlogo.png", width: 2in, alt: "ETH Zurich"))
     v(.65fr)
-    align(center, text(size: 25pt, weight: "bold", meta.title))
+    align(center, par(justify: false, first-line-indent: 0pt, text(size: 25pt, weight: "bold", meta.title)))
     v(1in)
     align(center, text(size: 14pt, if g("degree_type") == "bachelor" { "Bachelor Thesis" } else { "Master Thesis" }))
     if names.len() > 0 { align(center, text(size: 14pt, names.join(", "))) }

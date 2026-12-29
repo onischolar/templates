@@ -168,7 +168,7 @@
       }
       if meta.keywords_list.len() > 0 {[*Keywords:* #meta.keywords_list.join(", ")];parbreak()}
       part("highlights", "Highlights")
-      part("graphical-abstract", "Graphical abstract")
+      {set figure(numbering:none);part("graphical-abstract", "Graphical abstract")}
       part("introduction", "Introduction")
       part("methods", "Materials and Methods")
       part("results", "Results")

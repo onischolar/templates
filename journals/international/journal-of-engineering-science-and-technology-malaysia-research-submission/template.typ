@@ -24,7 +24,7 @@
   let field(c,v)=if has(v){heading(numbering:none,c);v;parbreak()}
   let private(k)=s(if named{k}else{k+"-blind"})
   v(60pt)
-  block(width:100%,sticky:true,below:15pt,align(center,text(font:("Arial",)+latin-sans,size:11pt,top-edge:11pt,weight:"bold",upper(meta.title))))
+  block(width:100%,sticky:true,below:15pt,align(center,par(justify: false, first-line-indent: 0pt, text(font:("Arial",)+latin-sans,size:11pt,top-edge:11pt,weight:"bold",upper(meta.title)))))
   if named{
     align(center,{
       let names=authors.map(a=>[#upper(a.name)#if units(a).len()>0{super(units(a).map(u=>str(orgs.position(v=>v==u)+1)).join(","))}#if a.at("corresponding",default:false){super("*")}])

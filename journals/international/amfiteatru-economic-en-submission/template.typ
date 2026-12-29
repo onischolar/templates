@@ -45,7 +45,7 @@
   set footnote(numbering:"1")
   show footnote.entry:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
   v(18.15pt)
-  block(width:100%,sticky:true,below:6pt,align(center,text(font:latin-sans,size:14pt,top-edge:14pt,bottom-edge:0pt,weight:"black",stretch:75%,upper(meta.title))))
+  block(width:100%,sticky:true,below:6pt,align(center,par(justify: false, first-line-indent: 0pt, text(font:latin-sans,size:14pt,top-edge:14pt,bottom-edge:0pt,weight:"black",stretch:75%,upper(meta.title)))))
   if au.len()>0{
     block(width:100%,sticky:true,below:1.55pt,align(center,ft(au.map(a=>{
       let idx=own(a).map(x=>x.name).dedup().map(k=>str(ks.position(x=>x==k)+1))

@@ -46,7 +46,7 @@
     }
     s("author-note")
   }
-  block(above:0pt,below:12pt,width:100%,align(center,text(size:11pt,weight:"bold",hyphenate:false,upper(meta.title))))
+  block(above:0pt,below:12pt,width:100%,align(center,par(justify: false, first-line-indent: 0pt, text(size:11pt,weight:"bold",hyphenate:false,upper(meta.title)))))
   authors()
   if has(s("abstract")) {block(width:100%,[*Abstract:* #s("abstract")])}
   if meta.keywords_list.len()>0 {block(width:100%,[*Keywords:* #meta.keywords_list.join(", ")])}

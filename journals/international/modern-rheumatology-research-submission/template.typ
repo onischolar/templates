@@ -207,7 +207,7 @@
     refs()
   } else if mode=="artwork" { separate-art() }
   else if mode=="graphical" {
-    field([Graphical abstract], s("graphical-abstract"))
+    {show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}
     if has(s("graphical-abstract-text")) { s("graphical-abstract-text") }
   } else {
     title-page()
@@ -249,7 +249,7 @@
       else { block(above:8pt)[Submit supplementary material separately. Choose Export mode → Supplementary material.] }
     }
     if has(s("graphical-abstract")) or has(s("graphical-abstract-text")) {
-      if mode=="complete" { field([Graphical abstract], s("graphical-abstract")); s("graphical-abstract-text") }
+      if mode=="complete" { {show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}; s("graphical-abstract-text") }
       else { block(above:8pt)[Choose Export mode → Graphical abstract for this separate file.] }
     }
     if named and has(s("cover-letter")) { block(above:8pt)[Choose Export mode → Cover letter for the separate submission letter.] }

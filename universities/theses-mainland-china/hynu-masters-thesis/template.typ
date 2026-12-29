@@ -7,6 +7,7 @@
   let named=not meta.is_blind
   let names=if named { meta.authors.map(a=>a.name) } else { () }
   let g(k)=meta.at(k,default:"")
+  let english-title=if g("title_en")!="" {g("title_en")} else {g("title-en")}
   let p(k)=if named { g(k) } else { "" }
   let s(k)=slots.at(k,default:[])
   let degree="硕士学位论文"
@@ -73,9 +74,9 @@
     align(center,text(font:zh-sans,size:18pt,weight:"bold",if inner {[衡阳师范学院硕士学位论文]} else {[硕士学位论文]}))
     v(24pt)
     align(center,text(font:zh-sans,size:if inner {18pt} else {22pt},weight:"bold",meta.title))
-    if inner and g("title-en")!="" {
+    if inner and english-title!="" {
       v(9pt)
-      align(center,text(font:latin-serif,size:18pt,weight:"bold",g("title-en")))
+      align(center,par(justify:false,first-line-indent:0pt,text(font:latin-serif,size:18pt,weight:"bold",english-title)))
     }
     v(22pt)
     align(center,block(width:122mm,{

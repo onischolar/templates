@@ -222,7 +222,7 @@
     }
   }
   else if mode=="highlights"{title();field([Highlights],s("highlights"))}
-  else if mode=="graphical"{title();field([Graphical abstract],s("graphical-abstract"))}
+  else if mode=="graphical"{title();{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}
   else if mode=="supplement"{set page(numbering:none);title();supplement();refs()}
   else if mode in ("tables","figures","legends"){
     capture({sections();s("tables");s("figures")},source-only:true)
@@ -248,7 +248,7 @@
     replay(image,legend:true)
     if mode=="complete"{replay(image,caption-only:true)}
     supplement(appendix-only:true)
-    if mode=="complete"{field([Supplementary material],s("supplementary"));field([Highlights],s("highlights"));field([Graphical abstract],s("graphical-abstract"));if named{field([Cover letter],s("cover-letter"))}}
+    if mode=="complete"{field([Supplementary material],s("supplementary"));field([Highlights],s("highlights"));{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))};if named{field([Cover letter],s("cover-letter"))}}
     else if has(s("supplementary")){[Supporting files are submitted separately. Choose Supplementary material.];parbreak()}
     if mode=="main" {
       if named and has(s("cover-letter")){[Cover letter information is supplied in the Cover letter export.];parbreak()}

@@ -28,7 +28,7 @@
   set page(paper: "a4", margin: (x: 30mm, y: 20mm), numbering: none)
   {
     set text(size: 10pt, top-edge: 10pt, weight: "bold")
-    set par(first-line-indent: 0pt, leading: 1.5pt, spacing: 5pt)
+    set par(justify: false, first-line-indent: 0pt, leading: 1.5pt, spacing: 5pt)
     v(1fr)
     align(center, [#up(meta.title) \ (#deg) \ #up(author) \ Kütahya #g("year")])
   }
@@ -102,7 +102,7 @@
     set text(lang: if en { "en" } else { "tr" })
     front(if en { [ABSTRACT] } else { [ÖZET] })
     align(center, {
-      set par(first-line-indent: 0pt, leading: single, spacing: single)
+      set par(justify: false, first-line-indent: 0pt, leading: single, spacing: single)
       if has(title) { strong(if en { upper(title) } else { up(title) }); parbreak() }
       if has(author) { strong(author); parbreak() }
       [#if en { deg-en } else { deg } #g("programme")]

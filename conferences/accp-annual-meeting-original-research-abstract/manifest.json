@@ -1,0 +1,111 @@
+{
+  "id": "accp-annual-meeting-original-research-abstract",
+  "name": {
+    "zh": "美国临床药学学会（ACCP）年会原创研究摘要",
+    "en": "ACCP Annual Meeting Original Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国临床药学学会（ACCP）年会原创研究摘要、结构化摘要文本和完整核对稿。",
+    "en": "Original research abstract drafting copy for the ACCP Annual Meeting, with structured text and complete checking exports."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ACCP 2026 Annual Meeting Abstract FAQs",
+    "url": "https://www.accp.com/docs/abstracts/26AM/2026%20Annual%20Meeting%20FAQs.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Structured abstract text excludes author details, bibliography and additional checking materials. Copy this text into the online form.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "abstract-text"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "abstract-text": {
+          "zh": "结构化摘要文本",
+          "en": "Structured abstract text"
+        }
+      },
+      "setup": true
+    },
+    "focus": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research topic"
+      },
+      "description": "Research topic selected in the congress submission form."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation preference"
+      },
+      "description": "Presentation preference for the abstract.",
+      "default": "poster",
+      "options": [
+        "poster",
+        "oral"
+      ],
+      "optionLabels": {
+        "poster": {
+          "zh": "海报",
+          "en": "Poster"
+        },
+        "oral": {
+          "zh": "口头报告",
+          "en": "Oral if offered"
+        }
+      }
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Author selected to present the abstract."
+    }
+  },
+  "slotOrder": [
+    "introduction",
+    "research-question",
+    "study-design",
+    "methods",
+    "results",
+    "conclusions",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  }
+}

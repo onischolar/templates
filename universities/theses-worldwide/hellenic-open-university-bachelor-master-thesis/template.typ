@@ -81,9 +81,10 @@
       if has(s("dedication")){align(right,s("dedication"))}
       if has(s("acknowledgements")){parbreak();s("acknowledgements")}
     }
-    if has(s("abstract")) or meta.keywords_list.len()>0 {
+    let primary-abstract=(s("abstract"),s(if el{"abstract-el"}else{"abstract-en"})).filter(has).join(parbreak())
+    if has(primary-abstract) or meta.keywords_list.len()>0 {
       front(l("Περίληψη","Abstract"),{
-        s("abstract")
+        primary-abstract
         if meta.keywords_list.len()>0 {parbreak();strong(l("Λέξεις – Κλειδιά","Keywords"));parbreak();meta.keywords_list.join(", ")}
       })
     }

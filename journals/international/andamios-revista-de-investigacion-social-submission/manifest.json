@@ -1,0 +1,116 @@
+{
+  "id": "andamios-revista-de-investigacion-social-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Andamios. Revista de Investigación Social",
+    "zh": "《社会研究：Andamios》投稿（墨西哥）"
+  },
+  "description": {
+    "en": "Spanish social-science research articles for Andamios. Export author details separately; turn on anonymous review for submission.",
+    "zh": "适用于墨西哥《社会研究》西班牙语研究论文投稿，作者资料单独导出，投稿主稿请选择匿名评审。"
+  },
+  "reference": {
+    "label": "Lineamientos editoriales – Andamios",
+    "url": "https://andamios.uacm.edu.mx/index.php/andamios/es/Lineamientos_editoriales/index"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/andamios-revista-de-investigacion-social-submission/citation.csl",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for an English manuscript.",
+        "zh": "英文稿的西语题名。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Up to five terms, separated by semicolons.",
+        "zh": "最多5个词，以分号分隔。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "options": [
+        "main",
+        "author-info"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "author-info": {
+          "en": "Author details",
+          "zh": "作者资料"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "en": "Postal address",
+        "zh": "邮寄地址"
+      },
+      "description": {
+        "en": "Full postal address of each author.",
+        "zh": "作者完整邮寄地址。"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "en": "Phone",
+        "zh": "电话"
+      },
+      "description": {
+        "en": "Authors’ contact telephone numbers.",
+        "zh": "作者联系电话。"
+      }
+    },
+    "no_ai": {
+      "type": "boolean",
+      "label": {
+        "en": "No AI tools used",
+        "zh": "未使用人工智能"
+      },
+      "description": {
+        "en": "Select only when no AI tools were used in preparing the article.",
+        "zh": "确认准备论文时未使用人工智能工具后选择。"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "body",
+    "funding",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "author-bio"
+  ]
+}

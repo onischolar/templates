@@ -141,7 +141,7 @@
     set text(lang: if en { "en" } else { "tr" })
     set par(first-line-indent: 0pt, leading: lead, spacing: lead, justify: true)
     front(if en { [ABSTRACT] } else { [ÖZET] })
-    if has(title) { block(width: 100%, sticky: true, align(center, text(size: 12pt, top-edge: 12pt, weight: "bold", title))); v(pitch) }
+    if has(title) { block(width: 100%, sticky: true, align(center, par(justify: false, first-line-indent: 0pt, text(size: 12pt, top-edge: 12pt, weight: "bold", title)))); v(pitch) }
     c
     if has(keys) { parbreak(); [#strong(if en { [Keywords:] } else { [Anahtar Kelimeler:] }) #keys] }
     next()

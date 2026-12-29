@@ -1,0 +1,138 @@
+{
+  "id": "dados-social-sciences-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "name": {
+    "zh": "《DADOS 社会科学评论》投稿稿",
+    "en": "DADOS – Revista de Ciências Sociais Submission"
+  },
+  "description": {
+    "zh": "适用于《DADOS 社会科学评论》的研究论文投稿，支持葡语、英语、西语。",
+    "en": "For research manuscript submissions to DADOS – Revista de Ciências Sociais."
+  },
+  "reference": {
+    "label": "DADOS — Manual de Formatação dos Manuscritos",
+    "url": "https://www.scielo.br/journal/dados/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/dados-social-sciences-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, cover letter, anonymous reviewer response or full checking copy.",
+      "default": "main",
+      "options": [
+        "main",
+        "cover",
+        "response",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "response": {
+          "zh": "审稿回复",
+          "en": "Reviewer response"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        }
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Enter the title in Portuguese when the manuscript is in another language."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Enter 5 keywords in Portuguese, separated by semicolons when the manuscript is in another language."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the title in English when the manuscript is in another language."
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文题名",
+        "en": "Spanish title"
+      },
+      "description": "Enter the title in Spanish when the manuscript is in another language."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "Enter 5 keywords in Spanish, separated by semicolons when the manuscript is in another language."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "notes",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "ethics",
+    "anonymous-ethics",
+    "data-availability",
+    "anonymous-data-availability",
+    "conflicts",
+    "anonymous-conflicts",
+    "open-science",
+    "ai-use",
+    "cover-letter",
+    "author-biographies",
+    "editor-comments",
+    "editor-response",
+    "reviewer-response",
+    "replicability"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "ethics",
+      "data-availability",
+      "conflicts",
+      "cover-letter",
+      "author-biographies",
+      "editor-comments",
+      "editor-response"
+    ]
+  }
+}

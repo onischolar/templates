@@ -1,0 +1,165 @@
+{
+  "id": "boletin-mexicano-de-derecho-comparado-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es-MX",
+  "requires": "0.19.0",
+  "name": {
+    "en": "Boletín Mexicano de Derecho Comparado",
+    "zh": "《墨西哥比较法公报》投稿"
+  },
+  "description": {
+    "en": "Research articles for Boletín Mexicano de Derecho Comparado, with bilingual structured abstracts and separate title page, declarations and images.",
+    "zh": "适用于《墨西哥比较法公报》研究论文投稿，支持双语结构式摘要、独立题页、声明及图片。"
+  },
+  "reference": {
+    "label": "Normas para autores/as – Boletín Mexicano de Derecho Comparado",
+    "url": "https://revistas.juridicas.unam.mx/index.php/derecho-comparado/normas-boletin-derecho"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "title_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish title",
+        "zh": "西语题名"
+      },
+      "description": {
+        "en": "Spanish title for a manuscript in another language.",
+        "zh": "外语稿的西语题名。"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "en": "Spanish keywords",
+        "zh": "西语关键词"
+      },
+      "description": {
+        "en": "Keywords in Spanish separated by semicolons.",
+        "zh": "西语关键词，以分号分隔。"
+      }
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出范围"
+      },
+      "options": [
+        "main",
+        "title-page",
+        "declarations",
+        "artwork",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Article manuscript",
+          "zh": "论文主稿"
+        },
+        "title-page": {
+          "en": "Author title page",
+          "zh": "署名题页"
+        },
+        "declarations": {
+          "en": "Signed declarations",
+          "zh": "签署声明"
+        },
+        "artwork": {
+          "en": "Separate figures",
+          "zh": "独立图片"
+        },
+        "complete": {
+          "en": "Full-text preview with figures",
+          "zh": "含图全文预览"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "figure_placement": {
+      "type": "string",
+      "label": {
+        "en": "Illustration placement",
+        "zh": "图件位置"
+      },
+      "options": [
+        "separate",
+        "inline"
+      ],
+      "optionLabels": {
+        "separate": {
+          "en": "Separate images",
+          "zh": "图片另交"
+        },
+        "inline": {
+          "en": "Inline figures",
+          "zh": "图形正文内"
+        }
+      },
+      "default": "separate",
+      "setup": true,
+      "description": {
+        "en": "Use separate images for photographs and illustrations; inline figures for diagrams when applicable.",
+        "zh": "照片和插图另交，适合正文内的图形可选正文内。"
+      }
+    },
+    "no_funding": {
+      "type": "boolean",
+      "label": {
+        "en": "No funding received",
+        "zh": "无资助"
+      },
+      "default": false,
+      "description": {
+        "en": "Select only if the study received no sponsorship.",
+        "zh": "确认研究未获得任何资助后选择。"
+      }
+    },
+    "responsible_author": {
+      "type": "string",
+      "label": {
+        "en": "Signing author",
+        "zh": "签署作者"
+      },
+      "description": {
+        "en": "Full name of the author responsible for signing the declarations.",
+        "zh": "负责签署声明的作者姓名。"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-es",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusions",
+    "funding",
+    "funding-blind",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "figures",
+    "tables",
+    "conflict-of-interest",
+    "conflict-of-interest-blind",
+    "author-contributions",
+    "author-contributions-blind",
+    "originality-statement",
+    "publication-authorisation",
+    "abstract-es-objective",
+    "abstract-es-design",
+    "abstract-es-results",
+    "abstract-es-limitations",
+    "abstract-es-originality",
+    "abstract-es-findings",
+    "abstract-en-objective",
+    "abstract-en-design",
+    "abstract-en-results",
+    "abstract-en-limitations",
+    "abstract-en-originality",
+    "abstract-en-findings"
+  ]
+}

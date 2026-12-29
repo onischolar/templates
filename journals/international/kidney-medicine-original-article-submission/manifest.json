@@ -1,0 +1,331 @@
+{
+  "id": "kidney-medicine-original-article-submission",
+  "name": {
+    "en": "Kidney Medicine Original Article",
+    "zh": "《肾脏医学》原创研究论文"
+  },
+  "description": {
+    "en": "Original research submissions and separate files for Kidney Medicine.",
+    "zh": "适用于《肾脏医学》原创研究论文投稿。"
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "requires": "0.19.0",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Guide for Authors",
+    "url": "https://www.sciencedirect.com/journal/kidney-medicine/publish/guide-for-authors"
+  },
+  "params": {
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Export main text, title page, checking copy or separate files. Submit original image files independently.",
+      "default": "complete",
+      "options": [
+        "main",
+        "complete",
+        "title-page",
+        "figures",
+        "legends",
+        "tables",
+        "graphical",
+        "supplement",
+        "conflict",
+        "cover-letter"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "投稿主稿",
+          "en": "Main manuscript"
+        },
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete review copy"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures": {
+          "zh": "独立图件",
+          "en": "Figure file"
+        },
+        "legends": {
+          "zh": "图题",
+          "en": "Figure captions"
+        },
+        "tables": {
+          "zh": "独立表格",
+          "en": "Table file"
+        },
+        "graphical": {
+          "zh": "图形摘要",
+          "en": "Graphical abstract"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplementary material"
+        },
+        "conflict": {
+          "zh": "利益冲突声明",
+          "en": "Competing interests"
+        },
+        "cover-letter": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        }
+      },
+      "setup": true
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Corresponding author’s email address."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full postal address, including country."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Select None only if there are no competing interests.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding"
+      },
+      "description": "Select None only if no external funding was received.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未指定",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通信电话",
+        "en": "Correspondence phone"
+      },
+      "description": "Telephone including country and area codes."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "通信传真",
+        "en": "Correspondence fax"
+      },
+      "description": "Fax including country and area codes, if available."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": "Degrees in author order, separated by semicolons, e.g. MD; PhD."
+    },
+    "study_design": {
+      "type": "string",
+      "label": {
+        "zh": "研究设计",
+        "en": "Study design"
+      },
+      "description": "Select the study design to order the structured abstract fields.",
+      "default": "observational",
+      "options": [
+        "clinical-trial",
+        "case-series",
+        "cost-effectiveness",
+        "diagnostic-test",
+        "observational",
+        "prediction",
+        "qualitative",
+        "quality-improvement",
+        "systematic-review",
+        "systematic-review-qualitative"
+      ],
+      "optionLabels": {
+        "clinical-trial": {
+          "zh": "临床试验",
+          "en": "Clinical trial"
+        },
+        "case-series": {
+          "zh": "病例系列",
+          "en": "Case series"
+        },
+        "cost-effectiveness": {
+          "zh": "决策／成本效果分析",
+          "en": "Decision / cost-effectiveness analysis"
+        },
+        "diagnostic-test": {
+          "zh": "诊断试验",
+          "en": "Diagnostic test study"
+        },
+        "observational": {
+          "zh": "观察性研究",
+          "en": "Observational study"
+        },
+        "prediction": {
+          "zh": "预测研究",
+          "en": "Prediction study"
+        },
+        "qualitative": {
+          "zh": "定性研究",
+          "en": "Qualitative study"
+        },
+        "quality-improvement": {
+          "zh": "质量改进研究",
+          "en": "Quality improvement study"
+        },
+        "systematic-review": {
+          "zh": "系统综述／荟萃分析",
+          "en": "Systematic review / meta-analysis"
+        },
+        "systematic-review-qualitative": {
+          "zh": "定性系统综述",
+          "en": "Qualitative systematic review"
+        }
+      },
+      "setup": true
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要字数",
+        "en": "Abstract word count"
+      },
+      "description": "Word count, e.g. 275."
+    },
+    "body_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Manuscript word count"
+      },
+      "description": "Word count excluding abstract, references and legends."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-rationale",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-interventions",
+    "abstract-outcomes",
+    "abstract-results",
+    "abstract-limitations",
+    "abstract-conclusion",
+    "abstract-funding",
+    "abstract-registration",
+    "abstract-model",
+    "abstract-tests",
+    "abstract-exposures",
+    "abstract-analysis",
+    "abstract-predictors",
+    "abstract-activities",
+    "abstract-selection",
+    "abstract-extraction",
+    "plain-language-summary",
+    "graphical-abstract",
+    "abbreviations",
+    "body",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "ethics",
+    "ethics-blind",
+    "consent",
+    "consent-blind",
+    "trial-registration",
+    "trial-registration-blind",
+    "funding",
+    "funding-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "author-contributions",
+    "data-availability",
+    "data-availability-blind",
+    "ai-declaration",
+    "ai-declaration-blind",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures",
+    "figure-legends",
+    "appendix",
+    "supplementary",
+    "cover-letter",
+    "supplementary-caption",
+    "abstract-funding-blind",
+    "abstract-registration-blind"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_email",
+      "correspondence_address",
+      "correspondence_phone",
+      "correspondence_fax",
+      "author_degrees"
+    ],
+    "privateSlots": [
+      "ethics",
+      "consent",
+      "trial-registration",
+      "funding",
+      "competing-interests",
+      "author-contributions",
+      "data-availability",
+      "ai-declaration",
+      "acknowledgements",
+      "cover-letter",
+      "abstract-funding",
+      "abstract-registration"
+    ]
+  },
+  "class": "article"
+}

@@ -1,0 +1,86 @@
+{
+  "id": "transactions-on-maritime-science-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "harvard-cite-them-right",
+  "name": {
+    "zh": "《海事科学汇刊》投稿论文",
+    "en": "Transactions on Maritime Science — Submission"
+  },
+  "description": {
+    "zh": "适用于《海事科学汇刊》研究论文投稿。",
+    "en": "For research manuscripts submitted to Transactions on Maritime Science."
+  },
+  "reference": {
+    "label": "ToMS — Manuscript Preparation and Template",
+    "url": "https://www.toms.com.hr/index.php/toms/guidelines-2"
+  },
+  "params": {
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": "Mailing address of the corresponding author.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflicts of interest",
+        "zh": "利益冲突"
+      },
+      "description": "Select None only if there are no conflicts; otherwise enter the statement.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not stated",
+          "zh": "未声明"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无"
+        },
+        "declared": {
+          "en": "Statement in manuscript",
+          "zh": "已填写声明"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  }
+}

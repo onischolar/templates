@@ -1,0 +1,124 @@
+{
+  "id": "educacao-e-realidade-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "name": {
+    "zh": "《教育与现实》（Educação & Realidade）投稿稿",
+    "en": "Educação & Realidade Submission"
+  },
+  "description": {
+    "zh": "适用于《教育与现实》（Educação & Realidade）的葡英西语研究论文投稿。",
+    "en": "For Portuguese, English and Spanish research manuscripts submitted to Educação & Realidade."
+  },
+  "reference": {
+    "label": "Educação & Realidade — Instruções aos autores",
+    "url": "https://www.scielo.br/journal/edreal/about/?ilang=pt_BR"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/educacao-e-realidade-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, separate submission information or complete checking copy.",
+      "default": "main",
+      "options": [
+        "main",
+        "metadata",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "metadata": {
+          "zh": "投稿信息",
+          "en": "Submission information"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        }
+      }
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Enter the title in Portuguese when the manuscript is in another language."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Up to five keywords separated by full stops in Portuguese for another manuscript language."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the title in English when the manuscript is in another language."
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文题名",
+        "en": "Spanish title"
+      },
+      "description": "Enter the title in Spanish when the manuscript is in another language."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "Up to five keywords separated by full stops in Spanish for another manuscript language."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "bibliography",
+    "author-biographies",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "ethics",
+    "anonymous-ethics",
+    "data-availability",
+    "anonymous-data-availability",
+    "conflicts",
+    "anonymous-conflicts",
+    "open-science",
+    "ai-use"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "author-biographies",
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "ethics",
+      "data-availability",
+      "conflicts"
+    ]
+  }
+}

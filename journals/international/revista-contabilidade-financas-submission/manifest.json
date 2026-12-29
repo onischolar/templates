@@ -1,0 +1,170 @@
+{
+  "id": "revista-contabilidade-financas-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt-BR",
+  "name": {
+    "zh": "《会计与金融》（巴西 RC&F）投稿",
+    "en": "Revista Contabilidade & Finanças (RC&F) Submission"
+  },
+  "description": {
+    "zh": "适用于巴西《Revista Contabilidade & Finanças》实证研究、系统综述及Meta分析投稿，含结构化摘要和录用后葡语扩展摘要。",
+    "en": "For empirical articles, systematic reviews and meta-analyses in Revista Contabilidade & Finanças, with structured abstracts and a Portuguese extended abstract."
+  },
+  "reference": {
+    "label": "RC&F — Forma e preparação de manuscritos",
+    "url": "https://revistas.usp.br/rcf/pt_BR/onlinesubmission/index"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Main manuscript, submission information, Portuguese extended abstract or complete proof.",
+      "options": [
+        "main",
+        "metadata",
+        "extended-abstract",
+        "complete"
+      ],
+      "default": "main",
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "metadata": {
+          "zh": "投稿信息",
+          "en": "Submission information"
+        },
+        "extended-abstract": {
+          "zh": "葡语扩展摘要",
+          "en": "Extended abstract"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        }
+      },
+      "setup": true
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Portuguese translation of an English title, up to 100 characters."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation of a Portuguese title, up to 100 characters."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Up to 5 Portuguese keywords for an English manuscript, separated by commas."
+    },
+    "ethics_reviewed": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审查",
+        "en": "Ethics review"
+      },
+      "description": "Select Yes if the study was submitted to an ethics committee.",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "ethics_code": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批编号",
+        "en": "CAAE code"
+      },
+      "description": "CAAE identifier from the research ethics committee; hidden in anonymous exports."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-pt-results-contributions",
+    "abstract-pt-objective",
+    "abstract-pt-gap",
+    "abstract-pt-relevance",
+    "abstract-pt-impact",
+    "abstract-pt-methodology",
+    "abstract-en",
+    "abstract-en-results-contributions",
+    "abstract-en-objective",
+    "abstract-en-gap",
+    "abstract-en-relevance",
+    "abstract-en-impact",
+    "abstract-en-methodology",
+    "body",
+    "tables",
+    "figures",
+    "appendix",
+    "bibliography",
+    "correspondence",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "ethics",
+    "anonymous-ethics",
+    "conflicts",
+    "anonymous-conflicts",
+    "data-availability",
+    "anonymous-data-availability",
+    "open-science",
+    "ai-use",
+    "extended-abstract",
+    "extended-context-relevance",
+    "extended-question-objective",
+    "extended-method",
+    "extended-findings",
+    "extended-contributions",
+    "extended-implications"
+  ],
+  "review": {
+    "privateFields": [
+      "ethics_code"
+    ],
+    "privateSlots": [
+      "correspondence",
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "ethics",
+      "conflicts",
+      "data-availability"
+    ]
+  }
+}

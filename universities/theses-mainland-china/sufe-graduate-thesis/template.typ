@@ -164,6 +164,7 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
   let nt=counter("sufe-general-endnotes")
   let scope=state("sufe-general-note-scope",1)
+  set footnote.entry(separator: none, clearance: 0pt, gap: 0pt) if endnotes
   show footnote.entry:n=>if endnotes{[]}else{n}
   show footnote:n=>if not endnotes{n}else{
     nt.step()

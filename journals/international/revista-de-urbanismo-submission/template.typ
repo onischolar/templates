@@ -87,7 +87,7 @@
   show footnote.entry:e=>context if mode!="figures" or not query(<ru-source-note>).any(x=>x.value==e.note.location()){e}
   if mode=="figures"{
     set footnote.entry(separator:none)
-    align(left,strong(meta.title))
+    align(left,par(justify: false, first-line-indent: 0pt, strong(meta.title)))
     context for (i,a) in query(<ru-image>).map(x=>x.value).enumerate(){
       if i>0{pagebreak(weak:true)}
       art(a.num,align(center,a.body),a.title,a.translated,a.note,a.footnotes)
@@ -97,8 +97,8 @@
     block(width:100%,text(size:9pt,[Artículo Original / Article]))
     let title-main=if lang=="en" and has(m("title_es")){m("title_es")}else{meta.title}
     let title-en=if lang=="en" and has(m("title_es")){meta.title}else{m("title_en")}
-    block(width:100%,sticky:true,below:10pt,text(size:18pt,top-edge:18pt,weight:"bold",title-main))
-    if has(title-en) and title-en!=title-main{block(width:100%,sticky:true,text(size:14pt,top-edge:14pt,weight:"bold",style:"italic",title-en))}
+    block(width:100%,sticky:true,below:10pt,par(justify: false, first-line-indent: 0pt, text(size:18pt,top-edge:18pt,weight:"bold",title-main)))
+    if has(title-en) and title-en!=title-main{block(width:100%,sticky:true,par(justify: false, first-line-indent: 0pt, text(size:14pt,top-edge:14pt,weight:"bold",style:"italic",title-en)))}
     for a in people{block(width:100%,text(size:10pt,[
       #a.name
       #for u in a.at("affiliation_list",default:()){linebreak();u.name}

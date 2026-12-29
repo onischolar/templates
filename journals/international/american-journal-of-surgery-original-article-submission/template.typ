@@ -191,10 +191,11 @@
     }
   }
   let highlights()=field([Highlights],s("highlights"))
+  let graphical()={set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}
   let supplement()=field([Supplementary material],s("supplementary"))
   if mode=="title-page"{title-page()}
   else if mode=="highlights"{highlights()}
-  else if mode=="graphical"{field([Graphical abstract],s("graphical-abstract"))}
+  else if mode=="graphical"{graphical()}
   else if mode=="conflict"{title();field([Declaration of competing interests],conflict-value)}
   else if mode=="supplement"{title();supplement();refs()}
   else if mode in ("tables","figures","legends"){
@@ -205,7 +206,7 @@
     title-page()
     if ("body","abstract","abstract-background","abstract-methods","abstract-results","abstract-conclusion","introduction","methods","results","discussion","conclusion").any(k=>has(s(k))){pagebreak(weak:true)}
     abstract-page()
-    if mode=="complete"{highlights();field([Graphical abstract],s("graphical-abstract"))}
+    if mode=="complete"{highlights();graphical()}
     else{
       if has(s("highlights")){[Highlights are submitted separately. Choose Export file → Highlights.];parbreak()}
       if has(s("graphical-abstract")){[Graphical abstract is submitted separately. Choose Export file → Graphical abstract.];parbreak()}

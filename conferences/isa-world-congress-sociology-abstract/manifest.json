@@ -1,0 +1,93 @@
+{
+  "id": "isa-world-congress-sociology-abstract",
+  "name": {
+    "zh": "国际社会学协会（ISA）世界社会学大会研究摘要",
+    "en": "ISA World Congress of Sociology Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 ISA 世界社会学大会口头及海报研究摘要的撰写与核对；英语、法语、西班牙语按所选专题组要求。",
+    "en": "Research abstract drafting and checking copy for the International Sociological Association (ISA) World Congress of Sociology, in English, French or Spanish according to the session."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "XXI ISA World Congress of Sociology 2027 — Call for Abstracts and Author Guidelines",
+    "url": "https://www.isa-sociology.org/isa-events/xxi-world-congress-of-sociology/call-for-abstracts"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy or abstract text for copying to the conference system.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "abstract"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "abstract": {
+          "zh": "网站摘要文本",
+          "en": "Online abstract text"
+        }
+      },
+      "setup": true
+    },
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "专题组",
+        "en": "Session"
+      },
+      "description": "One specific session selected in the ISA Conference System."
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "研究委员会/小组",
+        "en": "RC / WG / TG"
+      },
+      "description": "Research Committee, Working Group or Thematic Group for the selected session."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "提交作者",
+        "en": "Submitting author"
+      },
+      "description": "Author responsible for entering the abstract and co-author details."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

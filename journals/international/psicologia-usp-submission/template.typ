@@ -51,6 +51,7 @@
       identity()
       
       sec("cover-letter",tr([Carta],[Letter],[Carta],[Lettre]))
+      sec("research-area",tr([Área de pesquisa],[Research area],[Área de investigación],[Domaine de recherche]))
       sec("originality",tr([Originalidade],[Originality],[Originalidad],[Originalité]))
       sec("ethics",tr([Ética],[Ethics],[Ética],[Éthique]))
       sec("author-contributions",tr([Contribuição dos autores],[Author contributions],[Contribuciones],[Contributions]))
@@ -197,8 +198,8 @@
   sec("ai-use",tr([Uso de IA],[AI use],[Uso de IA],[Usage de l’IA]))
   sec("supplementary",tr([Material suplementar],[Supplementary material],[Material suplementario],[Matériel supplémentaire]))
   if mode=="complete"{if named{cover()}}
-  else if named and ("cover-letter","funding","acknowledgements","author-contributions","ethics","open-science","originality","author-bio","suggested-reviewers").any(k=>has(s(k))){
-    notice(tr([Os dados de autoria, agradecimentos e declarações estão na exportação da carta de apresentação.],[Author details, acknowledgments and declarations are in the Cover letter export.],[Los datos de autoría, agradecimientos y declaraciones están en la carta de presentación.],[Les informations d’auteur et déclarations figurent dans l’export de la lettre de soumission.]))
+  else if named and ("cover-letter","research-area","funding","acknowledgements","author-contributions","ethics","open-science","originality","author-bio","suggested-reviewers").any(k=>has(s(k))){
+    notice(tr([Os dados de autoria, área de pesquisa, agradecimentos e declarações estão na exportação da carta de apresentação.],[Author details, research area, acknowledgments and declarations are in the Cover letter export.],[Los datos de autoría, área de investigación, agradecimientos y declaraciones están en la carta de presentación.],[Les informations d’auteur, le domaine de recherche et les déclarations figurent dans l’export de la lettre de soumission.]))
   }
   refs()
   if mode=="complete"{print-art(table);print-art(image)}

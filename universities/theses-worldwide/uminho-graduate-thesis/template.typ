@@ -176,6 +176,18 @@
     s("ai-disclosure")
   }
   next()
+  // RT-80/2026, n.º 11: Portuguese keywords in alphabetical order.
+  let keyword-key(word)= {
+    let key=lower(word)
+    for (accent,base) in (("á","a"),("à","a"),("â","a"),("ã","a"),("ä","a"),("ç","c"),("é","e"),("ê","e"),("è","e"),("ë","e"),("í","i"),("ì","i"),("î","i"),("ï","i"),("ó","o"),("ò","o"),("ô","o"),("õ","o"),("ö","o"),("ú","u"),("ù","u"),("û","u"),("ü","u")) {
+      key=key.replace(accent,base)
+    }
+    key
+  }
+  let alphabetic(words,separator)=words.sorted(key:keyword-key).join(separator)
+  let portuguese-translation=g("keywords_pt")
+  let pt-separator=if portuguese-translation.contains(";") {"; "}else{", "}
+  let pt-words=portuguese-translation.split(regex("\\s*[;,]\\s*")).filter(w=>w!="")
   let summary(k,english,kws)=if has(k) {
     let title=if en==english {meta.title}else{g("translated_title")}
     if title!="" {cent(text(size:12pt,weight:"bold",title));v(12pt)}
@@ -188,10 +200,10 @@
     next()
   }
   if en {
-    summary("abstract-pt",false,g("keywords_pt"))
+    summary("abstract-pt",false,alphabetic(pt-words,pt-separator))
     summary("abstract",true,meta.keywords)
   }else{
-    summary("abstract",false,meta.keywords)
+    summary("abstract",false,alphabetic(meta.keywords_list,", "))
     summary("abstract-en",true,g("keywords_en"))
   }
   let part(t,b)={

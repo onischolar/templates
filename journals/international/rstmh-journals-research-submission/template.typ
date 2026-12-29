@@ -214,7 +214,7 @@
   else if mode=="text-boxes" {s("text-boxes")}
   else if mode=="graphical" {
     show figure.where(kind:image):f=>context{let p=oni-parts(f);if p==none{f.body}else{p.body}}
-    s("graphical-abstract")
+    {show figure.where(kind:image):set figure(numbering:none);s("graphical-abstract")}
   }
   else {
     title-page()
@@ -250,7 +250,7 @@
       else {[Submit Supplementary data separately. Select Export mode → Separate supplement.];parbreak()}
     }
     if has(s("graphical-abstract")) {
-      if mode=="complete" {field([Graphical abstract],s("graphical-abstract"))}
+      if mode=="complete" {{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}}
       else {[Submit the graphical abstract separately. Select Export mode → Graphical abstract.];parbreak()}
     }
     if mode=="complete" and named {field([Cover letter],s("cover-letter"))}

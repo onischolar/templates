@@ -1,0 +1,131 @@
+{
+  "id": "apta-csm-research-abstract",
+  "name": {
+    "zh": "美国物理治疗协会（APTA CSM）年会研究摘要",
+    "en": "APTA Combined Sections Meeting Research Abstract"
+  },
+  "description": {
+    "zh": "适用于美国物理治疗协会联合分会年会研究、病例、理论及特别兴趣组摘要。",
+    "en": "Research, case study, theory and special interest group abstracts for the APTA Combined Sections Meeting."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "APTA CSM 2027 Call for Poster and Platform Abstracts",
+    "url": "https://csm.apta.org/globalassets/apta-csm/pdfs/csm-2027-call-for-abstracts.pdf"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "会议主题",
+        "en": "Topic"
+      },
+      "description": "Topic or scientific group selected in the submission form."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类型",
+        "en": "Abstract type"
+      },
+      "description": "Select the abstract type.",
+      "options": [
+        "research",
+        "case",
+        "theory",
+        "sig"
+      ],
+      "default": "research",
+      "optionLabels": {
+        "research": {
+          "zh": "研究报告",
+          "en": "Research Report"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case Study Report"
+        },
+        "theory": {
+          "zh": "理论报告",
+          "en": "Theory Report"
+        },
+        "sig": {
+          "zh": "特别兴趣组",
+          "en": "Special Interest Group"
+        }
+      }
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation format"
+      },
+      "description": "Select the preferred presentation.",
+      "options": [
+        "poster",
+        "platform"
+      ],
+      "default": "poster",
+      "optionLabels": {
+        "poster": {
+          "zh": "海报",
+          "en": "Poster"
+        },
+        "platform": {
+          "zh": "口头报告",
+          "en": "Platform"
+        }
+      }
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Research area"
+      },
+      "description": "APTA Research Agenda area, if applicable."
+    },
+    "sponsor": {
+      "type": "string",
+      "label": {
+        "zh": "推荐会员",
+        "en": "Sponsor"
+      },
+      "description": "Name of the supporting APTA member, if applicable."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "number-of-subjects",
+    "methods",
+    "results",
+    "conclusion",
+    "clinical-relevance",
+    "competing-interests",
+    "competing-interests-blind",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "sponsor"
+    ]
+  }
+}

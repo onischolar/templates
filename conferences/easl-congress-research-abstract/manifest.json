@@ -1,0 +1,94 @@
+{
+  "id": "easl-congress-research-abstract",
+  "name": {
+    "zh": "欧洲肝脏研究协会（EASL）年会研究摘要",
+    "en": "EASL Congress Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 EASL 大会在线研究摘要的撰写与核对。",
+    "en": "Complete drafting copy for EASL congress research abstracts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "EASL Congress 2027 Abstract Submission Guidelines",
+    "url": "https://www.easlcongress.eu/wp-content/uploads/2026/09/EASL-abstract-submission-guidelines_EASL-Congress-2027.pdf"
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "主题",
+        "en": "Topic"
+      },
+      "description": "Scientific topic selected in the online form."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation type"
+      },
+      "description": "Preferred presentation type."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Name of the designated presenting author."
+    },
+    "secondary_topic": {
+      "type": "string",
+      "label": {
+        "zh": "子主题",
+        "en": "Subtopic"
+      },
+      "description": "Official subtopic for the chosen topic."
+    },
+    "main_author": {
+      "type": "string",
+      "label": {
+        "zh": "主要作者",
+        "en": "Main author"
+      },
+      "description": "Name of the main author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "conclusion",
+    "trial-registration",
+    "ethics",
+    "competing-interests",
+    "competing-interests-blind",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests",
+      "ethics",
+      "trial-registration"
+    ],
+    "privateFields": [
+      "presenter",
+      "main_author"
+    ]
+  }
+}

@@ -89,8 +89,10 @@
   counter(page).update(1)
   let intro=[前　言]
   let fore=s("foreword")
-  if fore!=[]{part(intro,fore,body:true)}
-  else if s("introduction")!=[]{part(intro,s("introduction"),body:true,owned-heading:true)}
+  let opening=s("introduction")
+  if fore!=[] and opening!=[]{part(intro,(fore,opening).join(parbreak()),body:true,owned-heading:true)}
+  else if fore!=[]{part(intro,fore,body:true)}
+  else if opening!=[]{part(intro,opening,body:true,owned-heading:true)}
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)

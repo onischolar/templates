@@ -1,0 +1,166 @@
+{
+  "id": "production-brazil-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "巴西《生产》（Production）投稿稿",
+    "en": "Production (Brazil; formerly Produção) Submission"
+  },
+  "description": {
+    "zh": "适用于巴西《生产》（Production）的研究论文及综述投稿。",
+    "en": "For submissions to Production (Brazil; formerly Produção), including research and review articles."
+  },
+  "reference": {
+    "label": "Production — Instructions to Authors",
+    "url": "https://www.scielo.br/journal/prod/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/production-brazil-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the main manuscript, submission document, or complete checking copy.",
+      "default": "main",
+      "options": [
+        "main",
+        "authorship",
+        "cover",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "authorship": {
+          "zh": "作者信息",
+          "en": "Authorship"
+        },
+        "cover": {
+          "zh": "投稿信",
+          "en": "Cover letter"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": "Choose whether the research received funding; add details in Funding if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "funded",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "funded": {
+          "zh": "获资助",
+          "en": "Funded"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "Choose whether conflicts exist; provide the declaration in the manuscript setting.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "declared",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "declared": {
+          "zh": "有冲突",
+          "en": "Declared"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "No conflict"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-aims",
+    "abstract-originality",
+    "abstract-method",
+    "abstract-findings",
+    "abstract-implications",
+    "body",
+    "figures",
+    "tables",
+    "appendix",
+    "annexes",
+    "bibliography",
+    "author-contributions",
+    "funding",
+    "acknowledgements",
+    "correspondence",
+    "conflicts",
+    "anonymous-conflicts",
+    "data-availability",
+    "anonymous-data-availability",
+    "originality-declaration",
+    "author-responsibility",
+    "open-science",
+    "ai-use",
+    "ethics",
+    "anonymous-ethics",
+    "cover-letter",
+    "cover-scope",
+    "cover-aims",
+    "cover-method",
+    "cover-findings",
+    "cover-contribution",
+    "prior-publication"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "correspondence",
+      "conflicts",
+      "data-availability",
+      "originality-declaration",
+      "author-responsibility",
+      "ethics",
+      "cover-letter",
+      "cover-scope",
+      "cover-aims",
+      "cover-method",
+      "cover-findings",
+      "cover-contribution",
+      "prior-publication"
+    ]
+  }
+}

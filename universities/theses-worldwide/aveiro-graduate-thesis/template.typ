@@ -4,7 +4,14 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let g(k,default:"")=meta.at(k,default:default)
-  let s(k)=slots.at(k,default:none)
+  let s(k)={
+    let primary=slots.at(k,default:none)
+    if k!="abstract" or meta.lang_code not in ("pt","en"){return primary}
+    let explicit=slots.at("abstract-"+meta.lang_code,default:none)
+    if primary in (none,[],[ ],""){explicit}
+    else if explicit not in (none,[],[ ],"") and explicit!=primary{primary;parbreak();explicit}
+    else{primary}
+  }
   let has(k)=s(k) not in (none,[])
   let en=meta.lang_code=="en"
   let tr(a,b)=if en {b}else{a}

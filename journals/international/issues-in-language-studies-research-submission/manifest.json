@@ -1,0 +1,110 @@
+{
+  "id": "issues-in-language-studies-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "语言研究问题期刊投稿",
+    "en": "Issues in Language Studies Submission"
+  },
+  "description": {
+    "zh": "适用于《语言研究问题》的英语及马来语研究稿件。",
+    "en": "Research manuscripts for the Issues in Language Studies."
+  },
+  "lang": "en",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Author Guidelines and Manuscript Template",
+    "url": "https://publisher.unimas.my/ojs/index.php/ILS/about/submissions"
+  },
+  "slotOrder": [
+    "correspondence",
+    "author-note",
+    "abstract",
+    "abstract-en",
+    "abstract-ms",
+    "body",
+    "tables",
+    "figures",
+    "acknowledgements",
+    "funding",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "notes",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Select the manuscript or a separate file.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        }
+      }
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Full postal addresses of the contributing authors.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title for a Malay manuscript.",
+      "default": "",
+      "setup": false
+    },
+    "title_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语题名",
+        "en": "Malay title"
+      },
+      "description": "Malay title, if supplied with an English manuscript.",
+      "default": "",
+      "setup": false
+    },
+    "keywords_ms": {
+      "type": "string",
+      "label": {
+        "zh": "马来语关键词",
+        "en": "Malay keywords"
+      },
+      "description": "Malay keywords separated by semicolons.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

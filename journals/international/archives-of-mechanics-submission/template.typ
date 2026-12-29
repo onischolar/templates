@@ -73,6 +73,7 @@
     field("Competing interests",s("competing-interests"))
     field("Ethical approval",s("ethics-statement"))
     field("AI declaration",s("ai-declaration"))
+    if named {field("Data availability statement",s("data-availability"))}
     if has(s("bibliography")) or has(s("bib_manual")) {
       heading(level:2,numbering:none,[References])
       set text(size:9pt)

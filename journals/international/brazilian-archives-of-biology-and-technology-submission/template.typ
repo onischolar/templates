@@ -117,7 +117,7 @@
     set par(leading:8pt,spacing:8pt,first-line-indent:0pt)
     if has(g("cover_date")){block(width:100%,g("cover_date"))}
     block(width:100%,strong([Dear Editor-in-Chief of Brazilian Archives of Biology and Technology]))
-    block(width:100%,strong(meta.title))
+    block(width:100%,par(justify: false, first-line-indent: 0pt, strong(meta.title)))
     if named{
       block(width:100%,authors.map(a=>a.name).join(", "))
       section("cover-letter",[Submission letter])
@@ -131,7 +131,7 @@
   if mode=="cover"{cover();return}
   if mode=="supplement"{supplementary();refs();return}
   block(width:100%,text(style:"italic",if kind=="review"{[Review]}else{[Article]}))
-  block(width:100%,below:12pt,text(size:20pt,weight:"bold",hyphenate:false,meta.title))
+  block(width:100%,below:12pt,par(justify: false, first-line-indent: 0pt, text(size:20pt,weight:"bold",hyphenate:false,meta.title)))
   author-info()
   if has(s("highlights")) or has(s("body")){
     heading(numbering:none)[Highlights]

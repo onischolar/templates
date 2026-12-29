@@ -114,14 +114,15 @@
       v(10pt)
       c
     }
-    let arabic-abstract=if ar and has(slot("abstract")){slot("abstract")}else{slot("abstract_ar")}
+    let arabic-abstract=(if ar{slot("abstract")}else{none},slot("abstract_ar")).filter(has).join(parbreak())
+    let english-abstract=(if not ar{slot("abstract")}else{none},slot("abstract_en")).filter(has).join(parbreak())
     if has(arabic-abstract) {
       set text(font:ar-font,lang:"ar",dir:rtl,size:14pt,top-edge:14pt)
       front([الخلاصة],{set par(first-line-indent:(amount:1cm,all:true),justify:true,leading:7pt,spacing:7pt);arabic-abstract})
     }
-    if has(if ar{slot("abstract_en")}else{slot("abstract")}) {
+    if has(english-abstract) {
       set text(font:latin-serif,lang:"en",dir:ltr,size:12pt,top-edge:12pt)
-      front([Abstract],{set par(first-line-indent:(amount:1cm,all:true),justify:true,leading:6pt,spacing:6pt);if ar{slot("abstract_en")}else{slot("abstract")}})
+      front([Abstract],{set par(first-line-indent:(amount:1cm,all:true),justify:true,leading:6pt,spacing:6pt);english-abstract})
     }
     if named and has(slot("acknowledgements")){front(tr([Acknowledgement],[الشكر]),slot("acknowledgements"))}
     if named and has(slot("dedication")){front(tr([Dedication],[الإهداء]),slot("dedication"))}

@@ -98,6 +98,10 @@
   else{
     show footnote.entry:none
     set footnote.entry(separator:[])
+    show footnote:f=>context{
+      let n=counter(footnote).get().first()
+      [#metadata((n:n,body:f.body))<ngoe-note>#link(label("ngoe-note-"+str(n)),super(str(n)))]
+    }
     if part=="complete"{title-page(notes:false);pagebreak(weak:true)}
     align(center,text(size:14pt,weight:"bold",meta.title))
     if part=="main" and not meta.is_blind{
@@ -109,10 +113,6 @@
     abstract([Abstract],s("abstract"),meta.keywords_list.join(", "))
     if has(g("jel_codes")){parbreak();[*JEL codes:* #g("jel_codes")]}
     {
-      show footnote:f=>context{
-        let n=counter(footnote).get().first()
-        [#metadata((n:n,body:f.body))<ngoe-note>#link(label("ngoe-note-"+str(n)),super(str(n)))]
-      }
       field([Introduction],s("introduction"))
       s("body")
       field([Conclusions],s("conclusion"))

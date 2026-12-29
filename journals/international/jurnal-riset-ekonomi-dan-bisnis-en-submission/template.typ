@@ -61,7 +61,7 @@
    if kw.len()==0{kw=meta.at("keywords_list",default:())}
    if ok(en-abs) or kw.len()>0 {abstract-pane([Abstract],en-abs,kw.sorted(key:lower).join("; "),info:true)}
    if ok(g("title_id")){row(strong(upper(g("title_id"))),a:center,n:14pt,above:8pt,below:4pt,sticky:true)}
-   if ok(g("abstract_id")) or ok(g("keywords_id")){abstract-pane([Abstrak],text(lang:"id",g("abstract_id")),g("keywords_id"))}
+   if ok(g("abstract_id")) or ok(g("keywords_id")){abstract-pane([Abstrak],text(lang:"id",g("abstract_id")),g("keywords_id").split(regex("\s*;\s*")).filter(v=>v!="").sorted(key:lower).join("; "))}
    if authors.len()>0 and ok(g("email")){row([*Correspondence email address:* #g("email")],n:8pt,above:6pt,below:11pt)}
  })
  set heading(numbering:none)

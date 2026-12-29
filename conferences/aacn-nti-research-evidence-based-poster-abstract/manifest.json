@@ -1,0 +1,115 @@
+{
+  "id": "aacn-nti-research-evidence-based-poster-abstract",
+  "name": {
+    "zh": "美国重症护理护士协会（AACN）NTI 年会研究与循证海报摘要",
+    "en": "AACN National Teaching Institute Research and Evidence-Based Solutions Poster Abstract"
+  },
+  "description": {
+    "zh": "适用于 AACN National Teaching Institute & Critical Care Exposition 的 Research 与 Evidence-Based Solutions 海报摘要撰写、线上文本核对。",
+    "en": "For the American Association of Critical-Care Nurses (AACN) National Teaching Institute (NTI) Research and Evidence-Based Solutions poster abstract fields."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "NTI 2027 Poster Abstract Submission Guidelines (updated 2026-08-27)",
+    "url": "https://www.aacn.org/-/media/aacn-website/conference-and-events/nti/abstracts/poster-guidelines.pdf?hash=0AF0F4A442FE5BE3DC70ABBC70553148AECEC87B&la=en"
+  },
+  "params": {
+    "category": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类别",
+        "en": "Abstract category"
+      },
+      "description": "Select the accepted completed Research or Evidence-Based Solutions project category.",
+      "default": "research",
+      "options": [
+        "research",
+        "ebs"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "科研（RES）",
+          "en": "Research (RES)"
+        },
+        "ebs": {
+          "zh": "循证方案（EBS）",
+          "en": "Evidence-Based Solutions (EBS)"
+        }
+      },
+      "setup": true
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy or text fields for the online abstract, including Professional Sources.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "portal"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "portal": {
+          "zh": "网站摘要文本",
+          "en": "Online abstract fields"
+        }
+      },
+      "setup": true
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "主要作者",
+        "en": "Primary author"
+      },
+      "description": "The primary author responsible for portal submission and inviting coauthors."
+    }
+  },
+  "slotOrder": [
+    "background",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "purpose",
+    "synthesis-of-evidence",
+    "practice-change",
+    "implementation-strategies",
+    "evaluation",
+    "implications-for-practice",
+    "abstract",
+    "body",
+    "bibliography",
+    "ethics",
+    "ethics-blind",
+    "funding",
+    "figures",
+    "tables",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "funding",
+      "competing-interests",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

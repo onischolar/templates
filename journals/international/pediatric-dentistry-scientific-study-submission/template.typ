@@ -25,7 +25,7 @@
   show figure.caption.where(position:top):set block(sticky:true,below:5pt)
   set table(align:(x,y)=>if y==0 or x>0{center+top}else{left+top},inset:(x:5pt,y:5pt))
   show table.cell:set text(size:12pt)
-  let note-mark(n)=numbering("a",n)
+  let note-mark(n)=if n<=5{("*","**","†","‡","§").at(n - 1)}else{("*","†","‡","§").at(calc.rem(n - 6,4)) * (calc.floor((n - 6)/4)+3)}
   show table.cell:set footnote(numbering:note-mark)
   show table.cell:set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
   set footnote.entry(separator:none)
@@ -68,6 +68,18 @@
     }else{content}
   }
   show footnote.entry:e=>context if not query(<local-table-note>).any(m=>m.value.loc==e.note.location()) and not query(<inline-note>).any(m=>m.value==e.note.location()) and (mode not in ("tables","figures","legends") or not query(<source-note>).any(m=>m.value==e.note.location())){e}
+  let table-with-notes(body,i,note:none)={
+    counter("local-table-notes").update(0)
+    context {
+      {show footnote:f=>{
+        counter("local-table-notes").step()
+        context {let mark=note-mark(counter("local-table-notes").get().first())
+          [#super(mark)#metadata((table:i,mark:mark,loc:f.location(),body:f.body))<local-table-note>]}
+      };body}
+      if note!=none{block(note)}
+      context for item in query(<local-table-note>).filter(m=>m.value.table==i){block(width:100%,above:4pt,[#super(item.value.mark) #item.value.body])}
+    }
+  }
   let replay(kind,legend:false,without-cap:false)=context{
     set par(leading:lead,spacing:lead,first-line-indent:0pt)
     for (i,p) in query(<art-item>).map(m=>m.value).filter(x=>x.kind==kind).enumerate(){
@@ -77,16 +89,7 @@
       if kind==table{
         cap
         if not legend{
-          counter("local-table-notes").update(0)
-          context {
-            {show footnote:f=>{
-              counter("local-table-notes").step()
-              context {let mark=note-mark(counter("local-table-notes").get().first())
-                [#super(mark)#metadata((table:i,mark:mark,loc:f.location(),body:f.body))<local-table-note>]}
-            };p.body}
-            if p.note!=none{block(p.note)}
-            context for item in query(<local-table-note>).filter(m=>m.value.table==i){block(width:100%,above:4pt,[#super(item.value.mark) #item.value.body])}
-          }
+          table-with-notes(p.body,i,note:p.note)
         }
       }
       else{if not legend{align(center,p.body)};if not without-cap{cap}}
@@ -96,6 +99,12 @@
     }
   }
   let supplement()={
+    show: oni-figures.with(layout:p=>if p.kind==table{
+      p.words
+      p.captions
+      table-with-notes(p.body,("supplement",p.number),note:p.note)
+      p.footnotes
+    }else{oni-figure-layout(p)})
     let doc=s("appendix")
     if has(doc){
       set heading(numbering:(..ns)=>if ns.pos().len()==1{[ #[Appendix] #numbering("A",ns.pos().first()).]}else{numbering("A.1",..ns.pos())},supplement:[Appendix])
@@ -121,9 +130,6 @@
     }
     field([Supplementary material],s("supplementary"))
   }
-
-
-
   let title-page()={
     title()
     pair([Running title],g("running_title"))
@@ -144,7 +150,6 @@
       pair([Telephone],g("correspondence_phone"))
       pair([Fax],g("correspondence_fax"))
       field([Additional author contacts],s("author-contacts"))
-      
     }
     for (key,label) in (("abstract_words",[Abstract word count]),("body_words",[Body word count]),("table_count",[Number of tables]),("figure_count",[Number of figures])){pair(label,g(key))}
       }
@@ -155,7 +160,6 @@
       s("abstract");pair([Purpose],[#s(keys.at(0)) #s(keys.at(1))]);pair([Methods],s(keys.at(2)));pair([Results],s(keys.at(3)));pair([Conclusions],s(keys.at(4)))
     }
     pair([Keywords],meta.keywords_list.join("; "))
-    
   }
   let sections()={
     let body=s("body")
@@ -179,7 +183,6 @@
     let eth=s(if named{"ethics"}else{"ethics-blind"})
     let cons=s(if named{"consent"}else{"consent-blind"})
     let method-start()={
-
       if has(eth){eth;parbreak()}
       else if not named and has(s("ethics")){[IRB details: XXX.];parbreak()}
 
@@ -210,7 +213,6 @@
 
   let declarations()={
     if named or has(fund) or has(conflict-value) or ("data-availability","data-availability-blind","ai-declaration","ai-declaration-blind","author-contributions").any(k=>has(s(k))){
-      
       if has(s("acknowledgements")) or has(fund) or has(conflict-value) or ("data-availability","data-availability-blind","ai-declaration","ai-declaration-blind","author-contributions").any(k=>has(s(k))){
         heading(numbering:none,[Acknowledgements])
         if named{s("acknowledgements");parbreak()}
@@ -227,7 +229,6 @@
   if mode=="title-page"{title-page()}
   else if mode=="cover"{cover()}
   else if mode=="supplement"{title();supplement();refs()}
-  
   else if mode in ("tables","figures","legends"){
     capture(combined(),source-only:true)
     replay(if mode=="tables"{table}else{image},legend:mode=="legends")
@@ -237,7 +238,6 @@
     title-page()
     if has(meta.title) and ("abstract","abstract-objective","abstract-background","body","introduction","methods","results","discussion").any(k=>has(s(k))){pagebreak(weak:true)}
     abstract-page()
-    
     capture({show footnote:f=>context{pdf.artifact([#metadata(f.location())<inline-note>]);[(#f.body)]};combined()})
     declarations()
     if has(s("bibliography")) or has(s("bib_manual")){pagebreak(weak:true);refs()}

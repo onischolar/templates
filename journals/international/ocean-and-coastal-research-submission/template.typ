@@ -39,7 +39,7 @@
     set par(first-line-indent:0pt)
     block(width:100%,below:10pt,grid(columns:(1fr,auto),align:(left,right),text(size:14pt,weight:"bold",fill:rgb("#134272"))[Ocean and Coastal Research],text(size:11pt,weight:"bold",fill:rgb("#134272"))[For peer review]))
     if has(g("running_title")){block(width:100%,align(right,text(size:9pt,style:"italic")[Running title: #g("running_title")]))}
-    block(width:100%,above:12pt,below:6pt,align(center,text(size:16pt,weight:"bold",hyphenate:false,meta.title)))
+    block(width:100%,above:12pt,below:6pt,align(center,par(justify: false, first-line-indent: 0pt, text(size:16pt,weight:"bold",hyphenate:false,meta.title))))
     if named{
       let units=authors.map(a=>a.affiliation_list.map(u=>u.at("name",default:""))).flatten().filter(has).dedup()
       let corr=authors.position(a=>a.at("corresponding",default:false))

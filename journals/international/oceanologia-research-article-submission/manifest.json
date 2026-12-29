@@ -1,0 +1,136 @@
+{
+  "id": "oceanologia-research-article-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/oceanologia-research-article-submission/journal.csl",
+  "name": {
+    "zh": "《海洋学》投稿论文",
+    "en": "Oceanologia — Submission"
+  },
+  "description": {
+    "zh": "适用于 Oceanologia 研究论文投稿，支持投稿所需分件导出。",
+    "en": "For research manuscripts submitted to Oceanologia. Includes separate submission-file exports."
+  },
+  "reference": {
+    "label": "Oceanologia — Instructions for Authors",
+    "url": "https://oceanologia.eu/guidelines.html"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "en": "Export file",
+        "zh": "导出文件"
+      },
+      "description": "Choose the submission manuscript or the required separate file. Anonymity controls identifying details.",
+      "default": "initial",
+      "setup": true,
+      "options": [
+        "initial",
+        "revision",
+        "tables",
+        "figures"
+      ],
+      "optionLabels": {
+        "initial": {
+          "en": "Initial manuscript",
+          "zh": "初投稿"
+        },
+        "revision": {
+          "en": "Revised manuscript",
+          "zh": "修回主稿"
+        },
+        "tables": {
+          "en": "Separate tables",
+          "zh": "独立表格"
+        },
+        "figures": {
+          "en": "Separate figures",
+          "zh": "独立图件"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Correspondence address",
+        "zh": "通信地址"
+      },
+      "description": "Full postal address of the corresponding author.",
+      "default": ""
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Competing interests",
+        "zh": "利益冲突"
+      },
+      "description": "Select None only if all authors have no competing interests. Otherwise enter the statement in the manuscript.",
+      "default": "unspecified",
+      "setup": false,
+      "options": [
+        "unspecified",
+        "none",
+        "declared"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Not stated",
+          "zh": "未声明"
+        },
+        "none": {
+          "en": "None",
+          "zh": "无利益冲突"
+        },
+        "declared": {
+          "en": "Declared in manuscript",
+          "zh": "已填写声明"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "en": "Line spacing",
+        "zh": "行距"
+      },
+      "description": "Single or double spacing is permitted.",
+      "default": "single",
+      "setup": true,
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "en": "Single",
+          "zh": "单倍"
+        },
+        "double": {
+          "en": "Double",
+          "zh": "双倍"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "methods",
+    "body",
+    "results",
+    "discussion",
+    "acknowledgements",
+    "author-contributions",
+    "ai-declaration",
+    "competing-interests",
+    "competing-interests-blind",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figures"
+  ]
+}

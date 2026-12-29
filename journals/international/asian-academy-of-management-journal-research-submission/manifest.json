@@ -1,0 +1,157 @@
+{
+  "id": "asian-academy-of-management-journal-research-submission",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "亚洲管理学会期刊投稿",
+    "en": "Asian Academy of Management Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《亚洲管理学会期刊》的英文研究稿件。",
+    "en": "Research manuscripts for the Asian Academy of Management Journal."
+  },
+  "lang": "en-GB",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Submission Guidelines and Manuscript Template",
+    "url": "https://ejournal.usm.my/aamj/submit"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "ethics-statement",
+    "ethics-statement-blind",
+    "consent",
+    "consent-blind",
+    "data-availability",
+    "data-availability-blind",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "tables",
+    "figures",
+    "figure-legends",
+    "author-note",
+    "correspondence"
+  ],
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose the manuscript, title page or artwork file.",
+      "default": "main",
+      "setup": true,
+      "options": [
+        "main",
+        "title-page",
+        "figures-file",
+        "tables-file",
+        "legends-file",
+        "proof"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "figures-file": {
+          "zh": "图件",
+          "en": "Figures"
+        },
+        "tables-file": {
+          "zh": "表格",
+          "en": "Tables"
+        },
+        "legends-file": {
+          "zh": "图题",
+          "en": "Figure legends"
+        },
+        "proof": {
+          "zh": "完整核对稿",
+          "en": "Complete proof"
+        }
+      }
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": "Select the source of research funding.",
+      "default": "unspecified",
+      "setup": true,
+      "options": [
+        "unspecified",
+        "funded",
+        "no-grant"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Unspecified"
+        },
+        "funded": {
+          "zh": "有资助",
+          "en": "Funded"
+        },
+        "no-grant": {
+          "zh": "无专项资助",
+          "en": "No specific grant"
+        }
+      }
+    },
+    "funding_agency": {
+      "type": "string",
+      "label": {
+        "zh": "资助机构",
+        "en": "Funding agency"
+      },
+      "description": "Full agency name, e.g. Ministry of Higher Education.",
+      "default": "",
+      "setup": false
+    },
+    "grant_number": {
+      "type": "string",
+      "label": {
+        "zh": "项目编号",
+        "en": "Grant number"
+      },
+      "description": "Grant identifiers, separated by commas.",
+      "default": "",
+      "setup": false
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现工作地址",
+        "en": "Present address"
+      },
+      "description": "Author name and complete current address.",
+      "default": "",
+      "setup": false
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Full institutional mailing address.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

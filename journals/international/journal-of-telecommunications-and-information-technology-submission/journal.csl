@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+  <info>
+    <title>Journal of Telecommunications and Information Technology</title>
+    <id>http://www.zotero.org/styles/journal-of-telecommunications-and-information-technology-onischolar</id>
+    <link href="https://jtit.pl/jtit/about/submissions" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <updated>2026-12-29T00:00:00+00:00</updated>
+  </info>
+  <macro name="author"><names variable="author"><name initialize-with="." and="text" delimiter=", " delimiter-precedes-last="contextual"/><substitute><names variable="editor"/><text variable="title" form="short"/></substitute></names></macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <macro name="link">
+    <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="ISBN"><text variable="ISBN" prefix="ISBN: "/></else-if><else-if variable="URL"><text variable="URL"/></else-if></choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout delimiter=", ">
+      <group prefix="[" suffix="]" delimiter=", "><text variable="citation-number"/><group delimiter=" "><label variable="locator" form="short"/><text variable="locator"/></group></group>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush" et-al-min="7" et-al-use-first="1">
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=" ">
+        <group delimiter=", ">
+          <text macro="author"/>
+          <choose>
+            <if type="article-journal article-magazine article-newspaper" match="any">
+              <text variable="title" quotes="true"/>
+              <text variable="container-title" font-style="italic"/>
+              <text variable="volume" prefix="vol. "/>
+              <text variable="issue" prefix="no. "/>
+              <group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group>
+              <text macro="year"/>
+            </if>
+            <else-if type="paper-conference chapter" match="any">
+              <text variable="title" quotes="true"/><text variable="container-title"/><group delimiter=" "><label variable="page" form="short"/><text variable="page"/></group><text macro="year"/>
+            </else-if>
+            <else-if type="webpage post post-weblog" match="any">
+              <text variable="title" quotes="true"/><text variable="container-title"/><text macro="year"/>
+            </else-if>
+            <else><text variable="title" font-style="italic"/><group delimiter=" "><number variable="edition" form="ordinal"/><label variable="edition" form="short"/></group><text variable="publisher"/><text variable="publisher-place"/><text macro="year"/></else>
+          </choose>
+        </group>
+        <text macro="link" prefix="(" suffix=")"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

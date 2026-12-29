@@ -1,0 +1,90 @@
+{
+  "id": "studia-geotechnica-et-mechanica-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "《岩土工程与力学研究》投稿论文",
+    "en": "Studia Geotechnica et Mechanica — Submission"
+  },
+  "description": {
+    "zh": "适用于《岩土工程与力学研究》研究论文投稿。",
+    "en": "For research manuscripts submitted to Studia Geotechnica et Mechanica."
+  },
+  "reference": {
+    "label": "Studia Geotechnica et Mechanica — Submission Guidelines",
+    "url": "https://sgem.pwr.edu.pl/index.php?id=4"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "en": "Export part",
+        "zh": "导出部分"
+      },
+      "description": "Export the manuscript or the required alternative-text form.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "alt-form"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "alt-form": {
+          "en": "Alt-text submission form",
+          "zh": "替代文字表"
+        }
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "en": "Line numbers",
+        "zh": "行号"
+      },
+      "description": "Continuous line numbering is required for submission.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "en": "On",
+          "zh": "开启"
+        },
+        "no": {
+          "en": "Off (accessible review copy)",
+          "zh": "关闭（无障碍预览）"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ai-declaration",
+    "bibliography",
+    "appendix",
+    "alt-long-descriptions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "ons-congress-research-abstract",
+  "name": {
+    "zh": "美国肿瘤护理学会（ONS）Congress 研究摘要",
+    "en": "ONS Congress Research, Evidence-Based Practice and Industry-Supported Abstract"
+  },
+  "description": {
+    "zh": "适用于 Oncology Nursing Society Congress 的研究、循证实践/质量改进和行业支持摘要，支持按官方栏目导出线上正文。",
+    "en": "For Oncology Nursing Society (ONS) Congress research, evidence-based practice/quality improvement and industry-supported abstract drafting and abstract body preparation."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ONS Congress 2027 — Abstract Development Guide",
+    "url": "https://www.ons.org/education-hub/events/ons-congress/abstracts"
+  },
+  "params": {
+    "category": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类别",
+        "en": "Abstract category"
+      },
+      "description": "Select research, evidence-based practice/quality improvement, or industry-supported abstract.",
+      "default": "research",
+      "options": [
+        "research",
+        "ebp",
+        "industry"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究",
+          "en": "Research"
+        },
+        "ebp": {
+          "zh": "循证/质量改进",
+          "en": "Evidence-Based Practice / Quality Improvement"
+        },
+        "industry": {
+          "zh": "行业支持",
+          "en": "Industry-supported"
+        }
+      },
+      "setup": true
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Complete checking copy or abstract body only for copying into the online portal. Title and identifiable information are separate fields.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "portal"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "portal": {
+          "zh": "网站摘要正文",
+          "en": "Online abstract body"
+        }
+      },
+      "setup": true
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "主要作者",
+        "en": "Primary author"
+      },
+      "description": "Primary author responsible for the submission; up to eleven additional authors."
+    }
+  },
+  "slotOrder": [
+    "purpose",
+    "background",
+    "methods",
+    "results",
+    "discussion",
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "ethics",
+    "ethics-blind",
+    "competing-interests",
+    "competing-interests-blind",
+    "funding",
+    "acknowledgements",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "ethics",
+      "competing-interests",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "revista-katalysis-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "pt",
+  "name": {
+    "zh": "巴西《Katálysis》葡语投稿稿",
+    "en": "Revista Katálysis Submission (Portuguese)"
+  },
+  "description": {
+    "zh": "适用于巴西《Revista Katálysis》葡语原创研究论文投稿。",
+    "en": "For Portuguese-language research manuscripts submitted to Revista Katálysis."
+  },
+  "reference": {
+    "label": "Revista Katálysis — Instruções aos autores",
+    "url": "https://periodicos.ufsc.br/index.php/katalysis/about/submissions"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/revista-katalysis-submission/citation.csl",
+  "params": {
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Enter the title in Portuguese when the manuscript is in another language."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Separate keywords with semicolons, for example: Governança; Políticas públicas."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the title in English when the manuscript is in another language."
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "authorship",
+        "documents",
+        "supplement",
+        "artwork"
+      ],
+      "optionLabels": {
+        "main": {
+          "en": "Main",
+          "zh": "主稿"
+        },
+        "authorship": {
+          "en": "Authorship",
+          "zh": "作者信息"
+        },
+        "documents": {
+          "en": "Documents",
+          "zh": "补充声明"
+        },
+        "supplement": {
+          "en": "Supplement",
+          "zh": "补充材料"
+        },
+        "artwork": {
+          "zh": "图表文件",
+          "en": "Artwork"
+        }
+      },
+      "default": "main"
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文题名",
+        "en": "Spanish title"
+      },
+      "description": "Spanish title if supplied."
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西文关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "Separate keywords with semicolons, for example: Governança; Políticas públicas."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "supplementary-material",
+    "correspondence",
+    "author-qualifications",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "ethics",
+    "data-availability",
+    "anonymous-conflicts",
+    "anonymous-ethics",
+    "anonymous-data-availability",
+    "ai-use",
+    "open-science",
+    "anonymous-open-science"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "correspondence",
+      "author-qualifications",
+      "author-contributions",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "ethics",
+      "data-availability",
+      "open-science"
+    ]
+  }
+}

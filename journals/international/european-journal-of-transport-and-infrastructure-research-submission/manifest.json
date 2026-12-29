@@ -1,0 +1,146 @@
+{
+  "id": "european-journal-of-transport-and-infrastructure-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "requires": "0.19.0",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "《欧洲交通与基础设施研究杂志》投稿论文",
+    "en": "European Journal of Transport and Infrastructure Research — Submission"
+  },
+  "description": {
+    "zh": "适用于荷兰《欧洲交通与基础设施研究杂志》的研究、综述及补充材料投稿。",
+    "en": "For original research, reviews and supplementary materials submitted to the European Journal of Transport and Infrastructure Research."
+  },
+  "reference": {
+    "label": "European Journal of Transport and Infrastructure Research — Author Guidelines and template",
+    "url": "https://journals.open.tudelft.nl/ejtir/author-guidelines"
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "en": "Export part",
+        "zh": "导出部分"
+      },
+      "options": [
+        "manuscript",
+        "title-page",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript",
+          "zh": "主稿"
+        },
+        "title-page": {
+          "en": "Title page",
+          "zh": "题名页"
+        },
+        "supplement": {
+          "en": "Supplementary materials",
+          "zh": "补充材料"
+        }
+      },
+      "default": "manuscript",
+      "description": "Main manuscript, title page, or supplementary materials.",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "en": "Article type",
+        "zh": "论文类型"
+      },
+      "options": [
+        "Research article",
+        "Review article",
+        "Short communication",
+        "Other"
+      ],
+      "optionLabels": {
+        "Research article": {
+          "en": "Research article",
+          "zh": "研究论文"
+        },
+        "Review article": {
+          "en": "Review article",
+          "zh": "综述"
+        },
+        "Short communication": {
+          "en": "Short communication",
+          "zh": "短篇论文"
+        },
+        "Other": {
+          "en": "Other",
+          "zh": "其他"
+        }
+      },
+      "default": "Research article",
+      "description": "Article type appearing on the first page.",
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title",
+        "zh": "短题名"
+      },
+      "default": "",
+      "description": "Short running title for subsequent pages."
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "en": "Conflicts of interest",
+        "zh": "利益冲突"
+      },
+      "options": [
+        "unspecified",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "en": "Use statement field",
+          "zh": "填写声明"
+        },
+        "none": {
+          "en": "No conflict of interest",
+          "zh": "无利益冲突"
+        }
+      },
+      "default": "unspecified",
+      "description": "Select no conflict only when applicable; otherwise enter the statement.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "funding",
+    "data-availability",
+    "author-contributions",
+    "ai-declaration",
+    "acknowledgements",
+    "competing-interests",
+    "blind-competing-interests",
+    "notes",
+    "bibliography",
+    "appendix",
+    "supplement-statement",
+    "supplement",
+    "suggested-reviewers"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "author-contributions",
+      "acknowledgements",
+      "competing-interests",
+      "suggested-reviewers"
+    ]
+  }
+}

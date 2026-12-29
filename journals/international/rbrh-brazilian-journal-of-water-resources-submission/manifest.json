@@ -1,0 +1,227 @@
+{
+  "id": "rbrh-brazilian-journal-of-water-resources-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "巴西《水资源杂志》（RBRH）投稿稿",
+    "en": "RBRH — Brazilian Journal of Water Resources Submission"
+  },
+  "description": {
+    "zh": "适用于巴西《水资源杂志》（RBRH）的研究论文及技术短文投稿。",
+    "en": "For research articles and technical notes submitted to RBRH — Brazilian Journal of Water Resources."
+  },
+  "reference": {
+    "label": "RBRH — Instructions to Authors",
+    "url": "https://www.scielo.br/journal/rbrh/about/?ilang=en"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/onischolar/templates@main/journals/international/rbrh-brazilian-journal-of-water-resources-submission/citation.csl",
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "main",
+        "authorship",
+        "supplement",
+        "complete"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "authorship": {
+          "zh": "作者信息",
+          "en": "Authorship"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Supplement"
+        },
+        "complete": {
+          "zh": "完整核对",
+          "en": "Complete proof"
+        }
+      },
+      "default": "main"
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Enter the title in Portuguese when the manuscript is in another language."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Exactly three keywords in Portuguese, separated by semicolons, for another manuscript language."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "Full name of the corresponding author."
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Corresponding email"
+      },
+      "description": "Email of the corresponding author."
+    },
+    "funding_status": {
+      "type": "string",
+      "label": {
+        "zh": "资助情况",
+        "en": "Funding status"
+      },
+      "description": "Choose whether the research received funding; add details in Funding if applicable.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "funded",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "funded": {
+          "zh": "获资助",
+          "en": "Funded"
+        },
+        "none": {
+          "zh": "无资助",
+          "en": "No funding"
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "Choose whether conflicts exist; provide the declaration in the manuscript setting.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "declared",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not specified"
+        },
+        "declared": {
+          "zh": "有冲突",
+          "en": "Declared"
+        },
+        "none": {
+          "zh": "无冲突",
+          "en": "No conflict"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "technical"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Scientific article"
+        },
+        "technical": {
+          "zh": "技术短文",
+          "en": "Technical Note"
+        }
+      },
+      "default": "article"
+    },
+    "line_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示（投稿）",
+          "en": "Show (submission)"
+        },
+        "no": {
+          "zh": "隐藏（阅读）",
+          "en": "Hide (reading copy)"
+        }
+      },
+      "default": "yes"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-pt",
+    "body",
+    "figures",
+    "tables",
+    "conclusions",
+    "author-contributions",
+    "funding",
+    "conflicts",
+    "anonymous-conflicts",
+    "data-availability",
+    "anonymous-data-availability",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "annexes",
+    "supplementary-material",
+    "correspondence",
+    "ethics",
+    "anonymous-ethics",
+    "open-science",
+    "ai-use"
+  ],
+  "requires": "0.19.0",
+  "review": {
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "correspondence",
+      "conflicts",
+      "data-availability",
+      "ethics",
+      "open-science"
+    ],
+    "privateFields": [
+      "corresponding_author",
+      "corresponding_email"
+    ]
+  }
+}

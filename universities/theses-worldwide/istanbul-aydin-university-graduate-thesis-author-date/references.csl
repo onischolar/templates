@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="tr-TR">
   <info>
     <title>İstanbul Aydın Üniversitesi (2019, author–date)</title>
@@ -24,10 +24,29 @@
   <macro name="publisher"><group delimiter=", "><text variable="publisher-place"/><text variable="publisher"/></group></macro>
   <macro name="details">
     <choose>
-      <if type="article-journal article-magazine article-newspaper chapter entry-encyclopedia paper-conference" match="any">
+      <if type="article-journal article-magazine article-newspaper" match="any">
         <group delimiter=", "><text macro="title-body"/><text variable="container-title" font-weight="bold"/><text variable="volume" prefix="cilt "/><text variable="issue" prefix="sayı "/><group delimiter=""><label variable="page" form="short"/><text variable="page"/></group></group>
       </if>
-      <else-if type="thesis"><group delimiter=", "><text macro="title-body"/><text variable="genre" prefix="(" suffix=")"/><text macro="publisher"/></group></else-if>
+      <else-if type="chapter entry-encyclopedia entry-dictionary" match="any">
+    <group delimiter=", ">
+      <text macro="title-body"/>
+      <text variable="container-title" font-weight="bold"/>
+      <text variable="volume" prefix="cilt "/>
+      <names variable="editor" prefix="Ed. "><name initialize-with=". " delimiter=", "/></names>
+      <text macro="publisher"/>
+      <group delimiter=""><label variable="page" form="short"/><text variable="page"/></group>
+    </group>
+  </else-if>
+  <else-if type="paper-conference speech" match="any">
+    <group delimiter=", ">
+      <text macro="title-body"/>
+      <choose><if variable="event-title"><text variable="event-title" font-weight="bold"/></if><else><text variable="container-title" font-weight="bold"/></else></choose>
+      <text macro="publisher"/>
+      <text variable="event-place"/>
+      <group delimiter=""><label variable="page" form="short"/><text variable="page"/></group>
+    </group>
+  </else-if>
+  <else-if type="thesis"><group delimiter=", "><text macro="title-body"/><text variable="genre" prefix="(" suffix=")"/><text macro="publisher"/></group></else-if>
       <else-if type="webpage post-weblog" match="any"><group delimiter=", "><text macro="title-body"/><text variable="container-title"/><text variable="URL"/><date variable="accessed" prefix="(Erişim Tarihi: " suffix=")" delimiter="."><date-part name="day" form="numeric-leading-zeros"/><date-part name="month" form="numeric-leading-zeros"/><date-part name="year"/></date></group></else-if>
       <else><group delimiter=", "><text macro="title-body"/><names variable="translator" prefix="Çev. "><name initialize-with=". "/></names><text macro="publisher"/><number variable="edition" suffix=". Baskı"/></group></else>
     </choose>

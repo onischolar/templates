@@ -1,0 +1,99 @@
+{
+  "id": "nca-annual-convention-individual-paper",
+  "name": {
+    "zh": "美国传播学会（NCA）年会个人论文",
+    "en": "National Communication Association (NCA) Annual Convention Individual Paper"
+  },
+  "description": {
+    "zh": "适用于 NCA 年会个人完整学术论文、匿名投稿及会议系统描述。",
+    "en": "Individual scholarly paper for the NCA Annual Convention, including anonymous submission and separate Convention Central descriptions."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "NCA 2027 Convention Program Planner Guide — Submission Type Requirements",
+    "url": "https://www.natcom.org/wp-content/uploads/2026/12/2027-Planner-Guide-2-1.pdf"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "complete",
+      "options": [
+        "complete",
+        "manuscript",
+        "portal"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "manuscript": {
+          "zh": "论文投稿稿",
+          "en": "Paper for submission"
+        },
+        "portal": {
+          "zh": "会议系统描述",
+          "en": "Convention Central descriptions"
+        }
+      },
+      "description": "Choose Paper for submission and enable anonymous review when uploading. Portal descriptions are separate.",
+      "setup": true
+    },
+    "page_limit": {
+      "type": "string",
+      "label": {
+        "zh": "单位页数上限",
+        "en": "Unit page limit"
+      },
+      "description": "Choose the applicable unit’s call; title page, abstract, notes, figures, tables, references and appendices are excluded.",
+      "default": "25",
+      "options": [
+        "25",
+        "30"
+      ],
+      "optionLabels": {
+        "25": {
+          "zh": "25页",
+          "en": "25 pages"
+        },
+        "30": {
+          "zh": "30页",
+          "en": "30 pages"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "figures",
+    "tables",
+    "appendix",
+    "program-description",
+    "review-description",
+    "ai-disclosure",
+    "contact-details",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "conflicts"
+  ],
+  "review": {
+    "privateSlots": [
+      "contact-details",
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflicts"
+    ]
+  },
+  "class": "article"
+}

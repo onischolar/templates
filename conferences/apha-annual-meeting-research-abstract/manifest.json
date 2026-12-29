@@ -1,0 +1,94 @@
+{
+  "id": "apha-annual-meeting-research-abstract",
+  "name": {
+    "zh": "美国公共卫生协会（APHA）年会研究摘要",
+    "en": "APHA Annual Meeting Scientific Abstract"
+  },
+  "description": {
+    "zh": "适用于 APHA 年会科学口头报告及海报研究摘要的撰写与完整核对；摘要、学习目标及单独提交资料分栏。",
+    "en": "Research abstract drafting and checking copy for the American Public Health Association (APHA) Annual Meeting oral and poster scientific presentations."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "APHA 2026 Annual Meeting Call for Abstracts",
+    "url": "https://apha.confex.com/apha/2026/cfp.cgi"
+  },
+  "params": {
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "会员组/主题",
+        "en": "Member group or topic"
+      },
+      "description": "APHA member group and topic selected for review."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation preference"
+      },
+      "description": "Choose the preferred presentation type; the program chair assigns the final format.",
+      "default": "poster",
+      "options": [
+        "oral",
+        "poster",
+        "either"
+      ],
+      "optionLabels": {
+        "oral": {
+          "zh": "口头",
+          "en": "Oral"
+        },
+        "poster": {
+          "zh": "海报",
+          "en": "Poster"
+        },
+        "either": {
+          "zh": "不限",
+          "en": "Either"
+        }
+      }
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "One author designated to present the abstract."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "learning-objective",
+    "professional-practice-gap",
+    "qualification-statement",
+    "competing-interests",
+    "competing-interests-blind",
+    "ai-disclosure",
+    "figures",
+    "tables",
+    "bibliography",
+    "funding",
+    "acknowledgements",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "qualification-statement",
+      "competing-interests",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

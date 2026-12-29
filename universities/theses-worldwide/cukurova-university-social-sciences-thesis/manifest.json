@@ -1,0 +1,266 @@
+{
+  "id": "cukurova-university-social-sciences-thesis",
+  "requires": "0.19.0",
+  "name": {
+    "zh": "丘库罗瓦大学社会科学硕博学位论文",
+    "en": "Çukurova University Institute of Social Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于丘库罗瓦大学社会科学研究所硕士、博士及艺术专业学位论文，不含法学和神学。OniScholar 社区模板。",
+    "en": "Master’s, doctoral and proficiency-in-art theses at Çukurova University’s Institute of Social Sciences except Law and Theology. A community template by OniScholar."
+  },
+  "lang": "tr-TR",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Lisansüstü Tez Yazım Kılavuzu (APA 6) ve Örnek Tez Sayfaları",
+    "url": "https://sosyalbilimler.cu.edu.tr/cu/ogrenci/tez-islemleri"
+  },
+  "slotOrder": [
+    "approval",
+    "ethics",
+    "abstract",
+    "abstract-tr",
+    "abstract-en",
+    "preface",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "cv",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Tez türü / Degree type.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor",
+        "art"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        },
+        "art": {
+          "zh": "艺术专业学位",
+          "en": "Proficiency in Art"
+        }
+      }
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Yazı tipi / Body font.",
+      "default": "times",
+      "setup": true,
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Tam tez veya ayrı belge / Full thesis or separate document.",
+      "default": "complete",
+      "setup": true,
+      "options": [
+        "complete",
+        "print",
+        "abstract-tr",
+        "abstract-en"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整论文",
+          "en": "Complete thesis"
+        },
+        "print": {
+          "zh": "印刷稿",
+          "en": "Print copy"
+        },
+        "abstract-tr": {
+          "zh": "土语摘要",
+          "en": "Turkish abstract"
+        },
+        "abstract-en": {
+          "zh": "英文摘要",
+          "en": "English abstract"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Anabilim dalı / Department.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Unvan ve ad soyad / Academic title and name.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合指导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "Unvan ve ad soyad / Academic title and name.",
+      "default": "",
+      "setup": false
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee"
+      },
+      "description": "Üyeleri noktalı virgülle ayırın / Separate members with semicolons.",
+      "default": "",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Director"
+      },
+      "description": "Enstitü müdürünün adı / Institute director.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Ör. 2026 / For example, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "摘要日期",
+        "en": "Abstract date"
+      },
+      "description": "Ör. Ocak 2026 / For example, January 2026.",
+      "default": "",
+      "setup": false
+    },
+    "month_year_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文摘要日期",
+        "en": "English abstract date"
+      },
+      "description": "For example, January 2026.",
+      "default": "",
+      "setup": false
+    },
+    "title_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语题名",
+        "en": "Turkish title"
+      },
+      "description": "Tezin Türkçe başlığı.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title of the thesis.",
+      "default": "",
+      "setup": true
+    },
+    "keywords_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语关键词",
+        "en": "Turkish keywords"
+      },
+      "description": "Virgülle ayırın / Separate with commas.",
+      "default": "",
+      "setup": false
+    },
+    "pages": {
+      "type": "string",
+      "label": {
+        "zh": "论文页数",
+        "en": "Thesis page count"
+      },
+      "description": "Ör. 107 / For example, 107.",
+      "default": "",
+      "setup": false
+    },
+    "signing_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Tarih / Date.",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "Proje kodu ve destekleyen kurum / Grant code and sponsor.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "ipsa-world-congress-political-science-paper",
+  "name": {
+    "zh": "国际政治学协会（IPSA）世界政治学大会论文",
+    "en": "IPSA World Congress of Political Science Paper"
+  },
+  "description": {
+    "zh": "适用于 IPSA 世界政治学大会全文及投稿摘要，支持英文、法文，以及地方组意大利文。",
+    "en": "For the International Political Science Association (IPSA) World Congress full papers and paper proposal abstracts in English, French, and Italian for LOC panels."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "IPSA 2027 World Congress — Guidelines for Paper Proposals and Full Papers",
+    "url": "https://wc2027.ipsa.org/wc/submit-paper"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export"
+      },
+      "description": "Full paper PDF or the proposal abstract for copying into the online portal.",
+      "default": "full",
+      "options": [
+        "full",
+        "proposal"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "会议全文",
+          "en": "Full paper"
+        },
+        "proposal": {
+          "zh": "投稿摘要",
+          "en": "Proposal abstract"
+        }
+      },
+      "setup": true
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "The full paper may use A4 or US Letter.",
+      "default": "a4",
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "us-letter": {
+          "zh": "Letter",
+          "en": "US Letter"
+        }
+      },
+      "setup": true
+    },
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "分会方向",
+        "en": "Track"
+      },
+      "description": "Research committee, general, Congress theme or local organizing committee track."
+    },
+    "panel": {
+      "type": "string",
+      "label": {
+        "zh": "专题组",
+        "en": "Panel"
+      },
+      "description": "Panel selected in the congress submission system."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "主要作者",
+        "en": "Main author"
+      },
+      "description": "Main author responsible for submitting the proposal and full paper."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "competing-interests-blind",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "competing-interests",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
+}

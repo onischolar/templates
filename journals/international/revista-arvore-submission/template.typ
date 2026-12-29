@@ -43,7 +43,7 @@
   let safe(k,label)=section(if named{k}else{"anonymous-"+k},label)
   let field(label,v)=if has(v){block(width:100%)[#strong(label) #v]}
   let author-info(show-title:true)=if named {
-    if show-title {block(width:100%,align(center,strong(meta.title)))}
+    if show-title {block(width:100%,align(center,par(justify: false, first-line-indent: 0pt, strong(meta.title))))}
     let units=authors.map(a=>a.affiliation_list.map(u=>u.at("name",default:""))).flatten().filter(has).dedup()
     let corr=authors.position(a=>a.at("corresponding",default:false))
     let rows=authors.enumerate().map(((i,a))=>{
@@ -85,7 +85,7 @@
     if has(title)or has(body)or has(primary)or has(keys){
       set text(lang:code,region:if code=="pt"{"BR"}else{none})
       set par(first-line-indent:0pt)
-      if has(title){block(width:100%,align(center,strong(if g("title_case",d:"upper")=="upper"{upper(title)}else{title})))}
+      if has(title){block(width:100%,align(center,par(justify: false, first-line-indent: 0pt, strong(if g("title_case",d:"upper")=="upper"{upper(title)}else{title}))))}
       if code=="pt" and mode in ("complete","accepted"){author-info(show-title:false)}
       if has(body)or has(primary){block(width:100%,above:lead,inset:(left:1.25cm),strong(label));if has(primary){primary;parbreak()};if has(body)and body!=primary{body;parbreak()}}
       if has(keys){

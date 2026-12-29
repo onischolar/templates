@@ -124,7 +124,7 @@
     })
     if visible and valid(slot("dedication")){front(L([Dedication],[الإهداء]),slot("dedication"))}
     if visible and valid(slot("acknowledgements")){front(L([Acknowledgment],[الشكر والتقدير]),slot("acknowledgements"))}
-    let primary-abstract=if valid(slot("abstract")){slot("abstract")}else{slot(if ar{"abstract_ar"}else{"abstract_en"})}
+    let primary-abstract=(slot("abstract"),slot(if ar{"abstract_ar"}else{"abstract_en"})).filter(valid).join(parbreak())
     if valid(primary-abstract){front(L([Abstract],[المستخلص]),{
       set text(size:L(12pt,16pt),top-edge:"bounds",bottom-edge:"bounds")
       set par(leading:5pt,spacing:5pt,first-line-indent:0pt)

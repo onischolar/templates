@@ -199,7 +199,7 @@
       if has(extra) { grid(rows:(1fr,auto),columns:1,align:center,p.body,extra) }
       else { align(center+horizon,p.body) }
     }
-    s("graphical-abstract")
+    {show figure.where(kind:image):set figure(numbering:none);s("graphical-abstract")}
   }
   else {
     if named {title-sheet();if abstract-present {pagebreak(weak:true)}} else {title()}
@@ -231,6 +231,6 @@
       if mode=="complete" {field([Supplementary material],s("supplementary"))}
       else {block(above:8pt)[Research datasets are not accepted as manuscript supplements by JAOS. Review this content in Export file: supplement and deposit the data in a recognized repository.]}
     }
-    if has(s("graphical-abstract")) {if mode=="complete" {field([Graphical abstract],s("graphical-abstract"))} else {block[The graphical abstract is available in Export file: graphical-abstract.]}}
+    if has(s("graphical-abstract")) {if mode=="complete" {{show figure.where(kind:image):set figure(numbering:none);field([Graphical abstract],s("graphical-abstract"))}} else {block[The graphical abstract is available in Export file: graphical-abstract.]}}
   }
 }

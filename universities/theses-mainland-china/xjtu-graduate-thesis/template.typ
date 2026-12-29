@@ -7,9 +7,8 @@
   let body=slots.body
   let children=body.at("children",default:(body,)).filter(x=>x!=none)
   let has-headings=children.any(x=>x.func()==heading)
-  let degree=g("degree")
-  let doctor=degree in ("academic-doctor","professional-doctor")
-  let professional=degree in ("professional-master","professional-doctor")
+  let doctor=g("degree") in ("academic-doctor","professional-doctor")
+  let professional=g("degree") in ("professional-master","professional-doctor")
   let zh-degree=if doctor{"博士"}else{"硕士"}
   let en-degree=if doctor{"Dissertation"}else{"Thesis"}
   let names=if meta.is_blind{()}else{meta.authors.map(a=>a.name)}
@@ -228,6 +227,7 @@
         let appendix-start=query(<xjtu-appendix-start>).first(default:none)
         set text(font:latin-serif,size:12pt)
         set par(first-line-indent:0pt,justify:false,leading:4.5pt,spacing:4.5pt)
+        if has("toc-en") and not compatible{block(width:100%,above:3pt,below:6pt,text(size:10.5pt,font:if meta.lang.starts-with("zh"){zh-serif}else{latin-serif},if meta.lang.starts-with("zh"){[译目录标题须与相应正文标题的数量及层级一致；未匹配项暂显示正文标题。]}else{[Translated contents headings must match the number and levels of the source headings. Unmatched titles are shown in their original language.]}))}
         for h in heads{
           let standard=standards.find(x=>x.first()==h.body)
           let text-body=if standard!=none{standard.last()}else if compatible and h.numbering!=none{

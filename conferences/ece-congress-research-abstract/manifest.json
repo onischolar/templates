@@ -1,0 +1,115 @@
+{
+  "id": "ece-congress-research-abstract",
+  "name": {
+    "zh": "欧洲内分泌学大会（ECE）研究摘要",
+    "en": "European Congress of Endocrinology (ECE) Research Abstract"
+  },
+  "description": {
+    "zh": "适用于 ECE 研究摘要撰写及完整核对稿、摘要文本单独导出。投稿需将摘要文本写入官网提供的 Word 文件。",
+    "en": "Research abstract drafting and checking copy for ECE, with separate abstract text export for the portal’s blank Word document."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.19.0",
+  "reference": {
+    "label": "ECE 2027 Abstract Submission Guidelines",
+    "url": "https://www.ese-hormones.org/education-and-training/european-congress-of-endocrinology/ece-2027/abstracts-and-posters/abstract-submission-guidelines/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Abstract text excludes title, author details and additional materials; place this text in the official blank Word file.",
+      "default": "complete",
+      "options": [
+        "complete",
+        "abstract-text"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整核对稿",
+          "en": "Complete checking copy"
+        },
+        "abstract-text": {
+          "zh": "摘要文本",
+          "en": "Abstract text"
+        }
+      },
+      "setup": true
+    },
+    "focus": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Focus area"
+      },
+      "description": "ECE focus area selected in the submission portal."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation preference"
+      },
+      "description": "Presentation preference selected in the portal.",
+      "default": "any",
+      "options": [
+        "oral",
+        "any",
+        "poster",
+        "eposter"
+      ],
+      "optionLabels": {
+        "oral": {
+          "zh": "口头报告",
+          "en": "Oral"
+        },
+        "any": {
+          "zh": "不限",
+          "en": "Any"
+        },
+        "poster": {
+          "zh": "海报",
+          "en": "Poster"
+        },
+        "eposter": {
+          "zh": "电子海报",
+          "en": "ePoster only"
+        }
+      }
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Author selected to present the abstract."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "figures",
+    "tables",
+    "bibliography",
+    "competing-interests",
+    "competing-interests-blind",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ]
+  }
+}

@@ -1,12 +1,12 @@
 {
   "id": "escmid-global-research-abstract",
   "name": {
-    "zh": "欧洲临床微生物学与感染病学会 ESCMID Global 研究摘要",
-    "en": "ESCMID Global (ECCMID) Research Abstract"
+    "zh": "欧洲临床微生物与感染病学会（ESCMID，原 ECCMID）大会研究摘要",
+    "en": "ESCMID Global (formerly ECCMID) Research and Case Report Abstract"
   },
   "description": {
-    "zh": "适用于 ESCMID Global（原 ECCMID）普通研究摘要。题名用句首大写，题名与四栏正文合计≤350词（图题及参考文献不计）；最多3图表，采用英式英语。",
-    "en": "Regular research abstract for ESCMID Global (formerly ECCMID). Sentence-case title and four body sections share 350 words, excluding figure descriptions and references; up to three figures/tables. UK English."
+    "zh": "适用于 ESCMID Global（原 ECCMID）普通研究和病例报告摘要。题名及正文合计≤350词（图题及参考文献不计），最多3项图表，采用英式英语。",
+    "en": "Research and case report abstracts for ESCMID Global (formerly ECCMID): a 350-word title and text limit excluding figure descriptions and references; up to three figures/tables; UK English."
   },
   "class": "article",
   "category": "journal",
@@ -22,9 +22,85 @@
     "abstract-methods",
     "abstract-results",
     "abstract-conclusions",
+    "case-report",
+    "competing-interests",
+    "competing-interests-blind",
     "body",
     "bibliography",
-    "figures"
+    "figures",
+    "tables",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "supplementary"
   ],
-  "requires": "0.18.4"
+  "requires": "0.19.0",
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "主题",
+        "en": "Topic"
+      },
+      "description": "Scientific topic selected in the online form."
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "报告形式",
+        "en": "Presentation type"
+      },
+      "description": "Preferred presentation type."
+    },
+    "presenter": {
+      "type": "string",
+      "label": {
+        "zh": "报告人",
+        "en": "Presenting author"
+      },
+      "description": "Name of the designated presenting author."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类型",
+        "en": "Abstract type"
+      },
+      "description": "Choose the research or case-report structure.",
+      "default": "research",
+      "options": [
+        "research",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究摘要",
+          "en": "Research abstract"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report/series"
+        }
+      },
+      "setup": true
+    },
+    "secondary_topic": {
+      "type": "string",
+      "label": {
+        "zh": "子主题",
+        "en": "Subcategory"
+      },
+      "description": "Scientific subcategory selected in the submission form."
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "competing-interests"
+    ],
+    "privateFields": [
+      "presenter"
+    ]
+  }
 }

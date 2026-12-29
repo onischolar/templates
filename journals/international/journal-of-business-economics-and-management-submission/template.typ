@@ -53,7 +53,7 @@
   show table: set text(size: 9pt)
   set table(align: left + top)
   show footnote.entry: set text(size: 8pt)
-  let title() = block(width: 100%, below: 12pt, align(center, text(size: 12pt, weight: "bold", upper(meta.title))))
+  let title() = block(width: 100%, below: 12pt, align(center, par(justify: false, first-line-indent: 0pt, text(size: 12pt, weight: "bold", upper(meta.title)))))
   let authors() = if named and au.len() > 0 {
     let afs = au.map(a => a.at("affiliation_list", default: ()).map(x => x.name)).flatten().filter(x => x != "").dedup()
     let authors = au.map(a => {
